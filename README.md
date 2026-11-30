@@ -87,7 +87,8 @@ for exact versus floating checks, optional SciPy searches, and limitations.
 
 ## Reading and repository map
 
-- [Latest report](docs/audits/GOWERS_U3_LOW_MEAN_20261024.md): Gowers U^3 uniformity, quartic concentration, and arithmetic low-mean exponent barriers.
+- [Latest report](docs/audits/ALL_PAIR_OPERATOR_20261103.md): AP27 all-host-pair residual identities and ||L||^2<=288/p; the 3 November correction.
+- [Gowers U^3 audit](docs/audits/GOWERS_U3_LOW_MEAN_20261024.md): Gowers U^3 uniformity, quartic concentration, and arithmetic low-mean exponent barriers. Its analytic transfer claims were withdrawn on 3 November 2026; see the latest report.
 - [Multi-scale Bohr overlaps](docs/audits/MULTISCALE_BOHR_OVERLAPS_20261024.md): multi-scale Bohr host overlaps, cross-host hole decoupling, and phase transfer obstructions.
 - [Bilinear pair incidence audit](docs/audits/BILINEAR_PAIR_INCIDENCE_20261024.md): universal a^(3/2) ceiling and spatial decoupling.
 - [Current status](CURRENT_STATUS.md), [theorem ledger](VERIFIED_THEOREMS.md),
@@ -95,7 +96,7 @@ for exact versus floating checks, optional SciPy searches, and limitations.
 - [Documentation index](docs/README.md), [progress](docs/PROGRESS.md),
   and [roadmap](docs/ROADMAP.md): entry points for contributors.
 - [Status dashboard](docs/status.html): interactive research metrics and verifier matrix.
-- [Latest checkpoint](checkpoints/AUTONOMOUS_CHECKPOINT_20261024.json): current status and source hashes.
+- [Latest checkpoint](checkpoints/AUTONOMOUS_CHECKPOINT_20261103.json): current status and source hashes.
 - [checkpoints/](checkpoints/): current and historical autonomous research checkpoints.
 - [docs/audits/](docs/audits/): chronological research audits and continuation reports from September and October.
 - [verification/scripts/](verification/scripts/) and

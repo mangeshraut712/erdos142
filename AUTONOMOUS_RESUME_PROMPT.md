@@ -9,7 +9,7 @@ unproved. The October 21 closure and effective-rate claims are withdrawn
 because of missing proof steps, not merely pending external peer review.
 
 Read the [authoritative proof correction](docs/audits/OCT21_CLOSURE_CORRECTION_20261021.md) and
-[current checkpoint](checkpoints/AUTONOMOUS_CHECKPOINT_20261024.json).
+[current checkpoint](checkpoints/AUTONOMOUS_CHECKPOINT_20261103.json).
 
 For genuinely eligible AP-free hosts under failed adequate phase selection,
 prove `E_F(u)<=2U^2+2R3+a^4wmu`, where `U=wa(1-a)`, or prove adequate
