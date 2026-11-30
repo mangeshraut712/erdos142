@@ -3,13 +3,13 @@
 
 # Research journal: 22 October correction
 
-**Status: OPEN; outcome D, partial results only.** Updated 24 October 2026.
+**Status: OPEN; outcome D, partial results only.** Updated 3 November 2026 (see the correction above); previously 24 October 2026.
 The local target `r_4(N)=o(N/log N)`, DIRECT-Q-GAIN, P12 and W8 remain
 unproved. The October 21 closure and effective-rate claims are withdrawn
 because of missing proof steps, not merely pending external peer review.
 
 Read the [authoritative proof correction](docs/audits/OCT21_CLOSURE_CORRECTION_20261021.md) and
-[current checkpoint](checkpoints/AUTONOMOUS_CHECKPOINT_20261024.json).
+[current checkpoint](checkpoints/AUTONOMOUS_CHECKPOINT_20261103.json).
 
 The repository was found at commit 51854a2 with closure and effective-rate
 claims. Independent mathematical audits identified missing estimates,
