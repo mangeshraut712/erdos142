@@ -1,6 +1,7 @@
 # Reproducing finite checks
 
-Updated 24 October 2026. **Finite checks do not prove the local target.**
+Updated 30 November 2026 (suite counts); previously 24 October 2026.
+**Finite checks do not prove the local target.**
 The [proof correction](docs/audits/OCT21_CLOSURE_CORRECTION_20261021.md)
 explains why the October 21 closure claims were withdrawn even though their
 sample-based scripts passed. DIRECT-Q-GAIN and conditional P12/W8 remain open.
@@ -19,10 +20,16 @@ python verification/check_repository.py
 python verification/run_current.py --suite all --output .verification-runs/latest
 ```
 
-The runner selects 23 current suites/diagnostics and 13 original suites
-(36 total). `--suite current` and `--suite legacy` select either group.
-These choices do not include every historical experiment. The runner
-copies the research tree to a temporary directory, sets module paths,
+The runner selects 26 current suites/diagnostics and 13 original suites
+(39 total). `--suite current` and `--suite legacy` select either group.
+These choices do not include every historical experiment. The `CURRENT`
+and `LEGACY` lists at the top of
+[run_current.py](verification/run_current.py) are the source of truth for
+these counts; update this paragraph whenever a list changes. The withdrawn
+GU24 low-mean verifier (`verify_gowers_u3_low_mean_20261024.py`) is
+deliberately in neither list, because its analytic claims were withdrawn on
+3 November 2026; see the [audit](docs/audits/GOWERS_U3_LOW_MEAN_20261024.md).
+The runner copies the research tree to a temporary directory, sets module paths,
 keeps assertions enabled, and records exit statuses, source hashes,
 runtime versions, and logs. It does not overwrite saved report captures.
 In-repository log destinations must be under `.verification-runs/`, which
