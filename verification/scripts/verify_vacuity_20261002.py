@@ -2,6 +2,7 @@
 integer/cyclic transfer lemmas in VACUITY_OF_FULL_GROUP_OPEN_20261002.md."""
 from itertools import combinations
 import json
+from pathlib import Path
 
 
 def has_4ap_int(s):

@@ -3,6 +3,7 @@ MOD3_INCREMENT_20261002.md. Integers only; finite diagnostics."""
 from fractions import Fraction as Q
 import json
 import random
+from pathlib import Path
 
 
 def has_4ap(s):

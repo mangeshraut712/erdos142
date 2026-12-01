@@ -7,6 +7,7 @@ import math
 import random
 
 from verify_symmetric_candidate_20261002 import lines, log_mult, stats, build_T
+from pathlib import Path
 
 MOD = 15
 

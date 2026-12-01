@@ -10,6 +10,7 @@ import math
 import random
 
 from verify_full_group_hostile_20260914 import cells, energy
+from pathlib import Path
 
 PRIMES_GREEDY = (211, 401, 797)
 PRIMES_HOSTILE = (101, 151, 211)
