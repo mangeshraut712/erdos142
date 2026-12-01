@@ -8,6 +8,7 @@ where V runs over cells of F v P."""
 from itertools import product
 import json
 import random
+from pathlib import Path
 
 MOD = 15
 

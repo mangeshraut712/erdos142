@@ -3,6 +3,7 @@ WINDOW_LATTICE_MODEL_20261002.md. Integers only; not an asymptotic proof."""
 from itertools import product
 import json
 import random
+from pathlib import Path
 
 
 def is_prime(n):

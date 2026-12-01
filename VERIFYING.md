@@ -92,7 +92,7 @@ under `history/`; checkpoints live under `checkpoints/`. The
 [24 October 2026 checkpoint](checkpoints/AUTONOMOUS_CHECKPOINT_20261024.json)
 is a historical snapshot of the corrected October files. The repository checker
 validates current files against the lexicographically latest checkpoint,
-[25 November 2026](checkpoints/AUTONOMOUS_CHECKPOINT_20261125_maintenance.json);
+[1 December 2026](checkpoints/AUTONOMOUS_CHECKPOINT_20261201_maintenance.json);
 the authoritative mathematical status is the
 [3 November 2026 checkpoint](checkpoints/AUTONOMOUS_CHECKPOINT_20261103.json). A historical checkpoint
 records its own snapshot, not a certification of later edited sources.
