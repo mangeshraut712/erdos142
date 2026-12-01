@@ -2,8 +2,12 @@
 from __future__ import annotations
 
 import ast
+import contextlib
 import importlib.util
+import io
 from pathlib import Path
+import shutil
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,13 +42,26 @@ class TestVerificationScriptImports(unittest.TestCase):
         self.assertEqual(missing, [])
 
     def test_parameter_audit_main_resolves_path(self) -> None:
-        path = SCRIPTS / "verify_parameter_audit_20261002.py"
-        spec = importlib.util.spec_from_file_location("parameter_audit", path)
-        module = importlib.util.module_from_spec(spec)
-        assert spec.loader is not None
-        spec.loader.exec_module(module)
-        # NameError on Path was raised before any file work.
-        module.main()
+        # Run a copy inside a scratch verification/ layout so main() writes its
+        # result file there and never touches the checkpoint-hashed results.
+        name = "verify_parameter_audit_20261002.py"
+        source_json = "candidate_lemmas_verification_20261002.json"
+        with tempfile.TemporaryDirectory() as tmp:
+            scratch = Path(tmp)
+            (scratch / "scripts").mkdir()
+            (scratch / "results").mkdir()
+            shutil.copy(SCRIPTS / name, scratch / "scripts" / name)
+            shutil.copy(ROOT / "verification" / "results" / source_json, scratch / "results" / source_json)
+            spec = importlib.util.spec_from_file_location("parameter_audit", scratch / "scripts" / name)
+            module = importlib.util.module_from_spec(spec)
+            assert spec.loader is not None
+            spec.loader.exec_module(module)
+            # NameError on Path was raised before any file work.
+            with contextlib.redirect_stdout(io.StringIO()):
+                module.main()
+            self.assertTrue(
+                (scratch / "results" / "parameter_audit_verification_20261002.json").exists()
+            )
 
 
 if __name__ == "__main__":
