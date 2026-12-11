@@ -8,6 +8,7 @@ import math
 import random
 
 from verify_symmetric_candidate_20261002 import lines, log_mult
+from pathlib import Path
 
 
 def mode_on_line(r, alpha, beta):
