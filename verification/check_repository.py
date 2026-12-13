@@ -32,6 +32,7 @@ def main():
                   "formalization/lean/README.md", "docs/audits/OCT21_CLOSURE_CORRECTION_20261021.md"]
     navigation += ["docs/STUDY.md", "CONTRIBUTING.md", "docs/audits/README.md",
                    "docs/literature/OFFICIAL_142.md", "docs/PRIORITY_AND_ATTRIBUTION.md"]
+    navigation += [p.relative_to(ROOT).as_posix() for p in (ROOT / "docs/audits").glob("REVIEW_*.md")]
     navigation += [p.relative_to(ROOT).as_posix() for p in (ROOT / "output").rglob("README.md")]
     links = 0
     for name in navigation:

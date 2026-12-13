@@ -89,7 +89,9 @@ def main(path):
             local=np.maximum.reduceat(rhs,E[:-1]-A,axis=0)
             actual[:,y,:]=np.maximum(actual[:,y,:],local)
     gap=99*W-100*actual
-    assert gap.min()>0
+    assert (W.size,W.sum(),W.min(),W.max()) == (490496,286540840617,22680,1113615)
+    assert gap.min()==697
+    assert (A+5)**2*(A+1-B)>B**3
     print("Entries, sum, min, max",W.size,W.sum(),W.min(),W.max())
     print("Cell comparisons",N*N*B*(2*B-A))
     print("Margin, location",gap.min(),tuple(map(int,np.unravel_index(gap.argmin(),gap.shape))))

@@ -159,7 +159,7 @@ There are at most $24d^3$ such equations. Expand the indicator that none holds b
 surviving terms in all, since at most $s+t$ independent rows can be imposed. Each has coefficient $1$ or $-1$ before collecting identical contributions. The empty terms summed over the sizes give \eqref{base}.
 
 \paragraph{Using a singleton as an extra common site.}
-Fix one nonempty term, written $Kx=Lx'$. Exchange the sides if needed to put the singleton of the first row on the right. Thus $(Lx')_1=cj$ for a specified entry $j$ of $x'$ and $c\in\{1,-1,2,-2\}$. Any label $y$ with $y_1=cj$ determines $j$ uniquely. If $j\in D$ the left request would contain the full triple, so this part vanishes. Otherwise the right request contributing to this label necessarily contains $D\cup\{j\}$. The term, before the factorial division and sign, therefore equals
+Fix one nonempty term, written $Kx=Lx'$. Exchange the sides if needed to put the singleton of the first row on the right, conjugating the term in that case since we only bound its modulus. Thus $(Lx')_1=cj$ for a specified entry $j$ of $x'$ and $c\in\{1,-1,2,-2\}$. Any label $y$ with $y_1=cj$ determines $j$ uniquely. If $j\in D$ the left request would contain the full triple, so this part vanishes. Otherwise the right request contributing to this label necessarily contains $D\cup\{j\}$. The term in this orientation, before the factorial division and sign, therefore equals
 \[
  \sum_D\E W_D\sum_{j\in B\setminus D}\ \sum_{y:y_1=cj}
        \Phi_{K,y}(z^D)\overline{\Phi_{L,y}(z^{D\cup\{j\}})} .
@@ -422,13 +422,13 @@ Use $(a)_j=a(a-1)\cdots(a-j+1)$ for a falling factorial and $a^{\overline j}$ fo
 For larger requests set the value to zero. There is no cardinality condition beyond the stated degree.
 
 \paragraph{Counting completions.}
-In the Boolean algebra $X_S(T-s)_{k-s}$ is a sum of monomials for ordered choices of $k-s$ additional distinct sites outside $S$. One may check this at each Boolean assignment or multiply successively by the number of remaining occupied sites. In particular $Z>0$, since there exist free $k$-sets. To see existence and a useful uniform estimate, condition on the field and draw the remaining sites independently with probabilities $F_i/\sum_j F_j\le 3/N$. At each step, given success so far, at most $k+3\binom{k}{2}$ sites would cause repetitions or triples. Thus for every free initial $S$, the probability of a valid completion is at least $1-3k(k+3\binom{k}{2})/N>1/2$.
+In the Boolean algebra $X_S(T-s)_{k-s}$ is a sum of monomials for ordered choices of $k-s$ additional distinct sites outside $S$. One may check this at each Boolean assignment or multiply successively by the number of remaining occupied sites. In particular $Z>0$, since there exist free $k$-sets. To see existence and a useful uniform estimate, condition on the field and draw the remaining sites independently with probabilities $F_i/\sum_j F_j\le 3/N$. At each step, given success so far, at most $k+3\binom{k}{2}$ sites would cause repetitions or triples. Thus for every free initial $S$, the probability of a valid completion is at least $1-3k(k+3\binom{k}{2})/N>3/4$, since $3k(k+3\binom{k}{2})\le6D^3$ and $N\ge(100D)^{120D}$.
 
-The expectation in \eqref{slicef} sums weights $p^k\E F_U$ of valid completions $U$ with their orderings. For $s<k$, the ratio of the analogous completion sums starting with $S\cup\{i\}$ and $S$, for $i\notin S$, is the probability that the next site is $i$ under these weights. Conditional on the field it is at most $6/N$ by the preceding estimate. This bound survives averaging with the denominator weights. Consequently
+The expectation in \eqref{slicef} sums weights $p^k\E F_U$ of valid completions $U$ with their orderings. For free $S$ with $s<k$, the ratio of the analogous completion sums starting with $S\cup\{i\}$ and $S$, for $i\notin S$, is the probability that the next site is $i$ under these weights. Conditional on the field it is at most $(3/N)/(3/4)=4/N$ by the preceding estimate. This bound survives averaging with the denominator weights. Consequently
 \[
-            \mathcal L(X_{S\cup\{i\}})\le (6m/N)\mathcal L(X_S)
+            \mathcal L(X_{S\cup\{i\}})\le (4m/N)\mathcal L(X_S)
 \]
-including the cases of zero requests and $s\ge k$. On at most $N/(16m)$ sites inclusion-exclusion as in Section 5 is valid since $\exp(6/16)<2$. In the full vector space translation invariance of \eqref{slicef} is immediate.
+including the cases of zero requests and $s\ge k$. In fact on at most $N/(8m)$ sites inclusion-exclusion as in Section 5 is valid since $\exp(4/8)<2$. This includes the stated $N/(16m)$ range. In the full vector space translation invariance of \eqref{slicef} is immediate.
 
 \paragraph{Cardinality and homogenization.}
 Summing over the next site outside $S$ in \eqref{slicef} gives
@@ -481,7 +481,9 @@ Applied to $M'=(2N)^a$ for $a\ge2$, the constant and linear terms yield
 \]
 uniformly in $a$ for sufficiently late records. In fact $\log(N/n)=O(\log\log n)$, $L(N)/L(n)\to1$ and $\log(2N)/\log(2n)\to1$. This is enough for the repeated-copy part of Lemma~\ref{products}, since $2e(1+\delta)^a\exp(-(a-1)L(N)/5)\to0$ uniformly over $a\ge2$.
 
-Set $m=\lfloor(1+\delta)\beta_N N\rfloor$ and use Theorem~\ref{slice} on $\F_N$ at order $d=d_N$ of Theorem~\ref{one}. Indeed $D=2d_N+2$ gives $70D\log(100D)\le0.8L(N)$ eventually and $120D\log(100D)=O(L(N))=o(\log N)$. These imply the hypotheses, including $2d_N\le m\le pN/128$. Read the sites in their integer order in $[0,N)$. Every ordinary progression there is a modular one. Use this block as the sole generator. It has constant singleton value $m/N$, genuine laws up to $\lfloor N/(16m)\rfloor$ sites and the cardinality identities through degree $2d_N$. All the interval conclusions of Theorem~\ref{one} hold with $Np$ there replaced by $m$. In particular $R_{\mathcal A_N}(N)=m$ and $R_{\mathcal A_N}(2N)=r(2N)$. No assertion of a common cardinality for unrelated substituted arrays is needed.
+Set $m=\lfloor(1+\delta)\beta_N N\rfloor$ and use Theorem~\ref{slice} on $\F_N$ at order $d=d_N$ of Theorem~\ref{one}. Indeed $D=2d_N+2$ gives $70D\log(100D)\le0.8L(N)$ eventually and $120D\log(100D)=O(L(N))=o(\log N)$. These imply the hypotheses, including $2d_N\le m\le pN/128$ for the parameter $p$ of Theorem~\ref{slice}. Read the sites in their integer order in $[0,N)$. Every ordinary progression there is a modular one. Use this block as the sole generator. It has constant singleton value $m/N$, genuine laws up to $\lfloor N/(8m)\rfloor$ sites by the sharper completion estimate above, and the cardinality identities through degree $2d_N$.
+
+All the interval conclusions of Theorem~\ref{one} hold with $Np$ there replaced by $m$. Indeed $m/N\le(1+\delta)\beta_N$ and $m/r(N)\to1+\delta$ since $r(N)\to\infty$. Thus rounding preserves the one-copy covering bound, the local law range and the strict comparisons at $N,2N$. In particular $R_{\mathcal A_N}(N)=m$ and $R_{\mathcal A_N}(2N)=r(2N)$. No assertion of a common cardinality for unrelated substituted arrays is needed.
 
 \paragraph{Interpretation.}
 The fixed-size array can be constrained to satisfy the progression equations on a prime cyclic group and still overestimate the interval maximum by a fixed relative amount. Its entries are expectations in a truncated algebra. The argument does not furnish a distribution on free sets of size $m$, which would contradict the definition of the interval maximum at the chosen lengths.

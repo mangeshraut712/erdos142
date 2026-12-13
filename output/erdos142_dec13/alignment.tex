@@ -102,13 +102,13 @@ To change just the first side to a law $P'$ supported on $P$, form $P'(y)R(z\mid
 Given a current law $P$, a nonnegative fixed weight $W$ and a positive price $J$, maximize
 \[
          \log[W F_U^2]-d(U\mid P)/J
-                   \quad\text{over } d(U\mid P)\le D_0 .
+                   \quad\text{over } d(U\mid P)\le D_0 ,
 \]
 with zero moment given score $-\infty$. The maximum exists if the initial moment is positive, by compactness or by exponentiating. Suppose the maximizer $P'$ has cost at most $D_0-L^{11/10}$. Write $F'=F_{P'}$, $b=[W(F')^2]$. For every $U$ of cost $m\le L^{11/10}$ from $P'$,
 \begin{equation}\label{stab}
   [W(F_U-F')^2]\le b\big(\exp(m/J)-1+1/J\big).
 \end{equation}
-Indeed $[W F_U^2]\le b\exp(m/J)$. For $y\in\supp P'$ vary $P'$ to $(P'-t\delta_y)/(1-t)$ for $0<t<P'(y)$. This increases the cost by at most $-\log(1-t)$ and so stays feasible for small $t$. At $t=0$ the right derivative of the log moment is $2-2[WF'f_y]/b$. Maximality bounds it above by $1/J$. Thus $[W F'F_U]\ge b(1-1/(2J))$, which proves \eqref{stab}.
+Indeed $[W F_U^2]\le b\exp(m/J)$. For $y\in\supp P'$ vary $P'$ to $(P'-t\delta_y)/(1-t)$ for $0<t<P'(y)$. This increases the cost by at most $-\log(1-t)$ and so stays feasible for small $t$. At $t=0$ the right derivative of the log moment is $2-2[WF'f_y]/b$. Maximality bounds the log moment increase by $-\log(1-t)/J$, so its right derivative is at most $1/J$ even if the maximizing atom in the cost changes. Thus $[W F'F_U]\ge b(1-1/(2J))$, which proves \eqref{stab}.
 
 \section{An increase from a stable pair}\label{gram}
 
@@ -155,7 +155,7 @@ Assume $\|K_f\|_m\ge 0.7$ after interchanging sides if necessary. Put $W=G^2/A$ 
 For the odd integer $n=16m+1\le17m$, monotonicity on the entire real line and nonnegative kernel moments give
 \[
   \E Z^n\ge \E(K_f+0.998)^n
-     \ge {n\choose m}0.998^{n-m}(1/4)^m\ge 0.998^n4^m .
+     \ge \binom{n}{m}0.998^{n-m}(1/4)^m\ge 0.998^n4^m .
 \]
 We used $\binom nm\ge(n/m)^m$. In particular $M=(\E Z^n)^{1/n}>1.08$. The inequality $0.998^{17}4>1.08^{17}$ can be checked by taking integer powers.
 
@@ -186,7 +186,7 @@ Every maximizer in these rounds has $[W F_{P'}^2]\le 2L^{4a}$ by H\"older. Equat
 \[
        2L^{4a+1/20}\big(\exp(L^{11/10}/H)-1+1/H\big) .
 \]
-For either initialization the corresponding bound is $K^2(\exp(L^{11/10}/H_c)-1+1/H_c)$. Both bounds are $o(L^{-1/4})$.
+For either initialization the corresponding bound is $K^2(\exp(L^{11/10}/H_c)-1+1/H_c)$. Both bounds are $o(L^{-1/4})$. In the first case use $4a+1/20+11/10-2<-1/4$, and in the second use $2a+11/10-3/2<-1/4$.
 
 On either side remember its own most recent maximizer, prior to the edge update. The current law on this side, and any further tilt of cost at most $10L$ from that law, have cost at most
 \[
@@ -308,7 +308,11 @@ Consequently the gaps
 \[
        \Delta_s= E_{i-1}-E(\nu'_s,P),\qquad s=1,2,
 \]
-are nonnegative. Their expectations are at most $m\eta$ each. Indeed, each fixed index has law a mixture of translates of $\ell\mu_{i-1}$ before revealing anything. Its unconditional gap is nonnegative, and the average of these gaps over the $m$ indices is at most $\eta$. The expected conditional gaps equal the respective unconditional ones by linearity.
+are nonnegative. Their expectations are at most $m\eta$ each. Indeed, each fixed index has law a mixture of translates of $\ell\mu_{i-1}$ before revealing anything. Its unconditional gap is nonnegative, and the average of these gaps over the $m$ indices is at most $\eta$. For the fixed $P$ the energy is linear in the measure. In particular
+\[
+ \E\Delta_s=E_{i-1}-\E\big[F_P(X_{j+sb})^2+F_{\widetilde P}(X_{j+sb})^2\big].
+\]
+The progression of indices was fixed by its unconditional probability. We have not conditioned on its being good, which could change the law of $t_j$.
 
 We also need a bound on the effect of discarding vertices from a bipartite graph. Define
 \[
@@ -407,7 +411,7 @@ Take $T$ from \eqref{schedule}, with $L$ sufficiently large for $T\ge1$, and set
       s=8,\quad \Lambda=10^{40}L^2,\qquad
       R_*=\lceil C_*L^3\log L\rceil
 \]
-for a sufficiently large absolute $C_*$. We take $L$ sufficiently large with absolute thresholds. In particular $\delta^{-1}\le L$ and
+for a sufficiently large absolute $C_*$. We take $L$ sufficiently large with absolute thresholds. In particular $\delta^{-1}=K\le m^{1/50}=L^{o(1)}$ and
 $\Lambda\ge(10^6s/\delta)^{180}(L+1)$.
 
 We recall exactly the implication used from CB. Let $C,V'$ be regular on the same frequency list with the widths of $V'$ at most $\lambda/8$ times the corresponding widths of $C$. Suppose $f$ is nonnegative, supported on $C$, bounded by $e^{L+1}$, with average one on $C$. Let $P'$ be any law on $V'$, and put
@@ -429,7 +433,7 @@ Here $h$ additional frequencies include $h_0$ distinguished ones. This is Theore
 The integer coefficients have polynomially bounded absolute sum, and the phase of $\gamma$ is at most $1/10$ in turns when the inherited frequencies meet the widths of $V'$ divided by a fixed polynomial in $L$. All the exponents and implicit constants here are absolute for sufficiently large $L$. The available rank must allow $O(L^3\log L)$ provisional entries in addition to the current list.
 
 \paragraph{Neighborhoods used in the test.}
-Suppose that a translate of $B_{\rm old}=B(\Gamma,v)$ contains $I$ at relative density $\alpha\ge e^{-L}$. Use the full indicator $I$ of the progression-free set. We claim that either a size test below fails, or a new regular neighborhood has some translate of log density gain $u\ge T$ over $\alpha$. It satisfies (A) with $u$ replacing $g$, and (B), with all inherited frequencies multiplied by a single invertible scalar and all polynomial comparisons relative to the previous widths $v$.
+Suppose $B_{\rm old}=B(\Gamma,v)$ is regular at the usual $(\eps,\lambda)$ and its list leaves room for the provisional entries above. Let $\alpha\ge e^{-L}$ be the density of $I$ on a translate of $B_{\rm old}$. Use the full indicator $I$ of the progression-free set. We claim that either a size test below fails, or a new regular neighborhood has some translate of log density gain $u\ge T$ over $\alpha$. It satisfies the two rank bounds in (A) with $u$ replacing $g$, and (B), with all inherited frequencies multiplied by a single invertible scalar and all polynomial comparisons relative to the previous widths $v$.
 
 Take $m,J$ as in \eqref{schedule}. Let $d=((2m)!)^{J+2}$. This is invertible and a multiple of each $\ell\in\mathcal D_0$ in the integers. We have
 \[
@@ -455,7 +459,7 @@ Consider any translate $x_0+C_i$ and form
  b=1+\E_{x\in C_i}\varphi(x_0+x),\qquad
              f(x)=1_{C_i}(x)(1+\varphi(x_0+x))/b .
 \]
-The background one ensures $1\le b\le1+e^T$ and $f\le e^{L+1}$. If any test with this $f$ on $V_i$ has $S\ge 64T$, then (A) gives $g\ge 2T$. The full indicator has density at least $\alpha(be^g-1)$ on an appropriate translate of $J'$, by removing the background. The log gain $u$ is at least $g-\log 2\ge g/2\ge T$. Thus (A) holds with $u$ and absolute implicit constants. The parameter comparisons above give the required width and relation statements.
+The background one ensures $1\le b\le1+e^T$ and $f\le e^{L+1}$. If any test with this $f$ on $V_i$ has $S\ge 64T$, then (A) gives $g\ge 2T$. The full indicator has density at least $\alpha(be^g-1)$ on an appropriate translate of $J'$, by removing the background. The log gain $u$ is at least $g-\log 2\ge g/2\ge T$. Thus $u\ge S/64$ and the two rank bounds in (A) hold with $u$ in place of $g$ after increasing the absolute constants. The parameter comparisons above give the required width and relation statements.
 
 Otherwise take any law $P$ on $V$, and use $P'=iP$, whose cost from $\mu_{V_i}$ equals $D=d(P\mid\mu_V)$. For $x\in C_i^-$, $x+V_i\subset C_i$. Therefore the lack of a trigger gives
 \[

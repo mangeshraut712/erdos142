@@ -34,13 +34,13 @@ We give a local alternative for every integer moment $s\ge2$. If averaging a nor
 All logarithms are natural unless marked. On the odd cyclic group $G=\Z/M\Z$ use the uniform integral $\int$, convolution with that normalization and the characters
 $\chi_\xi(x)=\exp(2\pi i\xi x/M)$. For a probability law $P$ on $G$, write $F*P(x)=\E_{y\sim P} F(x-y)$, so a law acts as its density relative to the uniform integral. Write $\mu_S$ for the uniform law on a finite nonempty set $S$. Use $\widehat F(\xi)=\int F\overline{\chi_\xi}$ and $\widehat P(\xi)=\E_P\overline{\chi_\xi}$. Orthogonality follows by summing a geometric series. There are $M$ characters, giving Parseval. Convolution multiplies Fourier coefficients.
 
-For a frequency list $\Gamma$ and positive widths $v\le 1/8$, put
+For a frequency list $\Gamma$ and positive widths $v$, put
 \[
  B(\Gamma,v)=\{x:\|\xi x/M\|_{\R/\Z}\le v_\xi\quad(\xi\in\Gamma)\}.
 \]
-Repeated entries are permitted. Fix $0<\delta\le1$ and a rank cap $R_*$, meaning an upper bound on the number of entries, and put $\varepsilon=10^{-9}\delta$, $\lambda=\varepsilon/(100R_*)$. For a set $B=B(\Gamma,v)$ use $B^\pm=B(\Gamma,(1\pm\lambda)v)$. Call $B$ regular if $|B^+\setminus B^-|\le \varepsilon |B|$. We justify the choices of widths below.
+Repeated entries are permitted. Base widths are at most $1/8$ and we use the same definition for their dilations. Fix $0<\delta\le1$ and a rank cap $R_*\ge1$, meaning an upper bound on the number of entries, and put $\varepsilon=10^{-9}\delta$, $\lambda=\varepsilon/(100R_*)$. For a set $B=B(\Gamma,v)$ use $B^\pm=B(\Gamma,(1\pm\lambda)v)$. Call $B$ regular if $|B^+\setminus B^-|\le \varepsilon |B|$. We justify the choices of widths below.
 
-Take regular $B=B(\Gamma,v)$ and $V=B(\Gamma,w)$ with $w\le\lambda v/8$. Put $\beta=|B|/M$. Suppose
+Take $B=B(\Gamma,v)$ and $V=B(\Gamma,w)$ both regular, with $w\le\lambda v/8$. Put $\beta=|B|/M$. Suppose
 \[
        \supp\varphi\subseteq B,\qquad
        0\le\varphi\le e^L,\qquad \int\varphi=\beta,\qquad L\ge1 .
@@ -76,6 +76,7 @@ For $A_*=(R_*\Lambda)^C$, enlarging the absolute exponent if necessary, the inhe
  \sum_\eta|b_\eta|\le A_* .
 \end{equation}
 Here $\|\gamma x/M\|_{\R/\Z}\le1/10$ whenever $x\in B(\Gamma,w/A_*)$.
+One may take $k_\xi\le (4s\Lambda/\delta)^{1/120}$, independently of the rank cap.
 \end{theorem}
 
 A separate bound on the distinguished list matters because its cost recurs at each later restriction. For an application to progressions see Sections~\ref{ap}--\ref{iterate}. The local result concerns a general nonnegative input. It needs no prohibition on progressions.
@@ -99,7 +100,11 @@ This follows by integrating the power weight on each initial interval. H\"older 
 
 \section{Choosing widths and detecting characters}\label{freq}
 
-Any given widths $v_0$ may be multiplied by a common factor between $1/2$ and $1$ to make them regular. Indeed for rank $d$, the ratio of the sizes at widths $2v_0$ and $v_0/2$ is at most $9^d$. Divide each large coordinate interval into at most nine subintervals of length at most the smaller width. Differences within a largest cell lie in the smaller set. For $v=e^t v_0$, average the logarithm of $|B^+|/|B^-|$ over $-\log 2\le t\le0$. Each jump of the nondecreasing log size contributes over a length at most $3\lambda$, and the total increase in the extended interval is at most $d\log9$. Thus at some $t$ the log ratio is at most $\varepsilon/2$, which suffices. The proof applies also with a smaller $\varepsilon$ and the corresponding smaller $\lambda$.
+Any given base widths $v_0$ may be multiplied by a common factor between $1/2$ and $1$ to make them regular. For $v=e^t v_0$, average the logarithm of $|B^+|/|B^-|$ over $-\log 2\le t\le0$. The extreme widths encountered are
+\[
+      v_{\min}=(1-\lambda)v_0/2,\qquad v_{\max}=(1+\lambda)v_0 .
+\]
+For rank $d$ the ratio of the sizes at these extremes is at most $5^d$. Indeed $2v_{\max}/v_{\min}=4(1+\lambda)/(1-\lambda)<5$ coordinatewise. Divide each large coordinate interval into five parts of length at most the smaller width. Subtracting one point of a largest cell from that cell places the differences in the smaller set. Each jump of the nondecreasing log size contributes over a length at most $\log((1+\lambda)/(1-\lambda))\le 3\lambda$, and the total increase on the extended interval is at most $d\log5$. Thus at some $t$ the log ratio is at most $3\lambda d\log5/\log2\le\varepsilon/2$, which suffices since $e^{\varepsilon/2}-1\le\varepsilon$. The proof applies also with a smaller $\varepsilon$ and the corresponding smaller $\lambda$.
 
 Here is the frequency estimate used in the proof. Let $W=B(\Gamma,w_W)$ be regular. Let $\sigma$ be a law on $W$ with
 \[
@@ -147,7 +152,7 @@ Expand the $m$ integrals in $Z^m$. The expression is an integral of a product of
 
 For a law $P$ on labels at positions in $V^+$ assume $b_m(P)\ge1$. There is a useful way to increase the typical value of $Z$. We use inputs with
 \begin{equation}\label{fit}
-               \supp F+V^+\subseteq B^+,
+               \supp F+V^+\subseteq B^+.
 \end{equation}
 Choose $x_1,\ldots,x_m$ independently and uniformly in $B^+$. Give a label at $y$ weight
 \[
@@ -210,7 +215,7 @@ Apply the sampling identity to $P$ at $m=q$. Since $b_q(P)\ge b>1$, we can choos
 under the resulting product law at most $4e^{-l}$. This follows from Markov's inequality and the bound on small $a_W$. Remove positions at which the conditional failure probability given the first draw is larger than $\epsilon/2$. This deletes at most $8e^{-l}/\epsilon$ in mass. Conditioning each of the other $s-1$ draws to avoid this deletion increases the probability by a factor at most $(1-8e^{-l}/\epsilon)^{1-s}\le2$. Write $P_Y$ for the resulting probability law. It satisfies
 \begin{equation}\label{good}
  \begin{aligned}
- D(P_Y)&\le D+4T_0,\\
+ P_Y&\le e^{4T_0}P,\qquad D(P_Y)\le D+4T_0,\\
  \Pr_{P_Y^{\otimes s}}\big(Z\ge b e^{-l/q}\mid y_1=y\big)&\ge1-\epsilon
                                 &&(y\in\supp P_Y).
  \end{aligned}
@@ -309,7 +314,14 @@ Take $n=\lceil10^{15}s^2 u p^{13}\rceil$. Then $e_n\le4x_0$ and
 \[
           K_{2n}=\sum_{i<2n}e_i\ll s^2\Lambda u\log\Lambda
 \]
-by the harmonic sum, $nx_0\ll s^2 u\Lambda$ and $\log(2n)\ll\log\Lambda$. Average \eqref{chain} over $n\le i<2n$. Its right side averages at most $s^2e_n/n\le\epsilon q/100$ by substitution. Markov's inequality on both quantities gives a realization $T=T_i$ with
+by the harmonic sum, $nx_0\ll s^2 u\Lambda$ and $\log(2n)\ll\log\Lambda$.
+Choose $i$ uniformly from $n,\ldots,2n-1$ and then draw its history. For each $1\le a<s$, cancellation gives
+$\sum_{i=n}^{2n-1}(e_i-e_{i+a})\le a e_n$. Thus \eqref{chain} gives
+\[
+ \E I_{T_i}\le s^2e_n/n\le 4p^{34}/10^{15}\le\epsilon q/100 .
+\]
+Also $\E\log(|W|/|T_i|)\le K_{2n}$ by monotonicity.
+Markov's inequality on both quantities gives a realization $T=T_i$ with
 \begin{equation}\label{posterior}
       I_T\le\epsilon q/10,\qquad
               \log(|W|/|T|)\le4(1+K_{2n}).
@@ -380,7 +392,9 @@ Take $F'=\varphi*\kappa$. Since $F$ is $\varphi$ convolved with a probability, $
                      \ge\calS(F,z_j)-p^{-4}.
 \]
 
-If $\|\varphi*\mu_J\|_\infty\le e^{u/2}$ then $F'\le e^{u/2}$. We continue to the next stage, dropping earlier provisional neighborhoods. Since the last stage would violate its score bound, at some step $g>u/2$. Now $su\ge\log b\ge S/2$, proving $g\ge S/(4s)$. By \eqref{shiftcost} and \eqref{spec}, the cost is as in \eqref{cost} since $\log p\ge \log(\Lambda/L)/60$. The width ratios in Section~\ref{freq} and the choice of $W$ are polynomially bounded in $R_*\Lambda$ because $1/(z'-z),p,1/\delta,s,j_*$ are polynomial in $\Lambda$. The same bound applies to the coefficients and to the widths needed for the small phase in \eqref{relations}. This proves Theorem~\ref{inverse}.
+If $\|\varphi*\mu_J\|_\infty\le e^{u/2}$ then $F'\le e^{u/2}$. We continue to the next stage, dropping earlier provisional neighborhoods. Since the last stage would violate its score bound, at some step $g>u/2$. Now $su\ge\log b\ge S/2$, proving $g\ge S/(4s)$. By \eqref{shiftcost} and \eqref{spec}, the cost is as in \eqref{cost} since $\log p\ge \log(\Lambda/L)/60$. The width ratios in Section~\ref{freq} and the choice of $W$ are polynomially bounded in $R_*\Lambda$ because $1/(z'-z),p,1/\delta,s,j_*$ are polynomial in $\Lambda$. The same bound applies to the coefficients and to the widths needed for the small phase in \eqref{relations}. More precisely, the second maximal sublist in Section~\ref{freq} gives
+$k_\xi\le\lfloor\sqrt p\rfloor\le(\Lambda/u)^{1/120}<(4s\Lambda/\delta)^{1/120}$.
+This proves Theorem~\ref{inverse}.
 
 \section{The length-three input}\label{ap}
 
@@ -558,7 +572,7 @@ Apply \eqref{lift} to the labelled product exactly as in Section~\ref{transfer} 
 \[
         d(P_t)\le d(C_*)+9T_0<\Delta .
 \]
-Here $9T_0/H\le9\epsilon_j/10^4$. Equation \eqref{ownscore} therefore gives the upper bounds of \eqref{fibers} for the new $\epsilon_j$ and $s=2$. The lower bounds use only the first-point guarantee and the relative entropy bound. In particular the variance estimate there is at most $48\epsilon_j b$, and the final shift law satisfies
+Indeed, before translation each retained law is bounded by $e^{5T_0}P_Y$ pointwise and $P_Y\le e^{4T_0}C_*$. Here $9T_0/H\le9\epsilon_j/10^4$. Equation \eqref{ownscore} therefore gives the upper bounds of \eqref{fibers} for the new $\epsilon_j$ and $s=2$. The translated product law may leave $\supp P$. It is used only for the lower bound via sampling, where \eqref{fit} suffices. The other lower bounds use the first-point guarantee. In particular the variance estimate there is at most $48\epsilon_j b$, and the final shift law satisfies
 \[
                 K(\sigma)\ll n L^2
                     \ll L^4 u/(\epsilon_j^2 H).

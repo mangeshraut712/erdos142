@@ -1,6 +1,6 @@
 # Working papers · 13 December 2026
 
-[Study guide](../../docs/STUDY.md) · [Earlier volume](../erdos142_continuation/research.pdf) · [Verification guide](../../VERIFYING.md)
+[Study guide](../../docs/STUDY.md) · [Mathematical review and corrections](../../docs/audits/REVIEW_21.md) · [Earlier volume](../erdos142_continuation/research.pdf) · [Verification guide](../../VERIFYING.md)
 
 These are working arguments for independent review. Each paper numbers its own equations. The third column points to a selected calculation, dataset or formal dependency. The calculations cover only the stated finite steps.
 

@@ -183,8 +183,9 @@ extremum, and all $\Delta_j$ are nonnegative.
 \end{proof}
 
 \paragraph{Sharpness on these blocks.}
-For any free set supported on the same blocks, no factor smaller
-than four works in (3). We give a separate argument for this
+Even allowing any free set supported on the same blocks as a
+replacement for the union of maximizers, no factor smaller than four
+works uniformly in (3). We give a separate argument for this
 sharpness claim. It uses no quantitative upper bound.
 
 First $R_{j+1}\ge2R_j$ by separating two copies of a maximizer with
@@ -207,7 +208,9 @@ growth of $\log(1/\alpha_j)$. At such indices
  \longrightarrow \frac12
  \quad\text{on the right}.
 \]
-Take $M=0$ and $n=2\cdot3^j$. The left side of (3) is
+Take $M=0$ and $n=2\cdot3^j$. Split an interval of length $3^{j+1}$
+into lengths $n-2$, $3^j$ and $2$. Since $R_{j+1}/R_j$ lies between
+$3e^{-1/h}$ and $3$, the left side of (3) is
 $r(2\cdot3^j-2)\ge R_{j+1}-R_j-2=(2-o(1))R_j$
 along a sequence of these indices with $h\to\infty$.
 No site of the next block is yet available. This proves sharpness
@@ -389,15 +392,16 @@ Choose $\beta_j=\phi(p_j)/m$ modulo one. By factorization and (9),
 \]
 where $\log_2 m$ here means logarithm to base two.
 Take $\xi=2C_m/\log R$ for sufficiently large $R$, so $t\le\sqrt R$.
-A progression crossing from $F$ to $S$ must start at $a\le b$ and
-have $a+D\ge Rb$. Thus $D\ge(R-1)b$ and
+A progression crossing from $F$ to $S$ starts at $a\le b$. If its
+second term also belonged to $F$, the first term outside $F$ would
+be at most $2b<Rb$. Hence $a+D\ge Rb$. Thus $D\ge(R-1)b$ and
 \[
    0\le t\log(a+iD)-t\log D-t\log i
         \le \sqrt R/(R-1) \qquad(1\le i\le m).
 \]
 Modulo one the phases of these $m$ sites lie within
 $\delta=\xi\log_2 m+\sqrt R/(R-1)$ of a rotated grid of $m$ points,
-with one site per grid label. Every closed arc of length
+with one site per grid label. For $R$ large enough that $1/m+2\delta<1$, every closed arc of length
 $1/m+2\delta$ contains at least one phase. A uniform random rotation
 of such an arc captures on average the same fraction of the total
 weight. Remove the sites whose phases lie in a rotation of at most

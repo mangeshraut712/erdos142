@@ -18,7 +18,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-An observation of Szemer\'edi recorded by Erd\H{o}s concerns the ratio of the extremal sizes for two successive progression lengths. We give a partial result. For one fixed length between 3 and 64 the ratio is small throughout arbitrarily large intervals whose upper ends grow faster than every fixed power of their lower ends. A separate result applies to every sufficiently large prescribed starting point, allowing the length to depend on the starting point. Both use the integer upper bound in Raghavan's preprint and an elementary construction. We determine the best powers of interval width obtainable from the stated endpoint estimates and two elementary inequalities alone. These arguments leave the limit over all integers open.
+An observation of Szemer\'edi recorded by Erd\H{o}s concerns the ratio of the extremal sizes for two successive progression lengths. We give a partial result. For one fixed length between 3 and 64 the ratio $r_k(n)/r_{k+1}(n)$ is small throughout arbitrarily large intervals whose upper ends grow faster than every fixed power of their lower ends. A separate result applies to every sufficiently large prescribed starting point, allowing the length to depend on the starting point. Both use the integer upper bound in Raghavan's preprint and an elementary construction. We determine the best powers of interval width obtainable from the stated endpoint estimates and two elementary inequalities alone. These arguments leave the limit over all integers open.
 \end{abstract}
 
 \section{Two different orders of quantification}
@@ -53,10 +53,10 @@ The following conclusions hold for some constants $\delta_U,\delta_V>0$.
 \]
 \end{enumerate}
 \end{theorem}
-In particular a single length has ratio with lower limit zero. This last, weaker conclusion already follows by multiplying the ratios at one scale and using the pigeonhole principle. The content here is simultaneous control on an entire prescribed or recurring interval. We make no claim to historical priority.
+In particular a single length has $\liminf_{n\to\infty}r_k(n)/r_{k+1}(n)=0$. This last, weaker conclusion already follows by multiplying the ratios at one scale and using the pigeonhole principle. The content here is simultaneous control on an entire prescribed or recurring interval. We make no claim to historical priority.
 
 \paragraph{Second input, kept separate.}
-If the stronger estimate of the accompanying companion note \emph{Short grids with restricted differences in a three-term progression bound} holds, the upper endpoint $64$ can be replaced by $16$, with exponent $1/5$ on $\log n$ in both conclusions. In this version $U=136/135$, $V=(4/3)^{1/13}$, and the logarithmic divisors have powers $1/27$ and $5(V-1)$, respectively. This version needs the companion argument. Theorem~\ref{application} does not.
+If the stronger estimate of the companion note \emph{Short grids with restricted differences in a three-term progression bound} holds, the upper endpoint $64$ can be replaced by $16$, with exponent $1/5$ on $\log n$ in both conclusions. In this version $U=136/135$, $V=(4/3)^{1/13}$, and the logarithmic divisors have powers $1/27$ and $5(V-1)$, respectively. This version needs the companion argument. Theorem~\ref{application} does not.
 
 \section{Elementary facts and endpoint inputs}
 For any fixed $k\ge3$ put $E(n)=\log(2n/r_k(n))$. Then $E(n)\ge\log2$. Two useful inequalities are
@@ -215,7 +215,7 @@ Indeed, if $s\le t$, use $t-(1-z)u$ and substitute for $u$. If $s\ge t$, use $z\
 Take $\beta=B(\theta)$ and suppose that, for the fixed $L$ under consideration, all sufficiently large starting points $X=e^u$ fail to give the first assertion with $\delta=e^{-L}$. Equivalently, for each $i<m$ and every sufficiently large $u$ there is an integer $n'$ with
 \begin{equation}\label{bad}
   s=t(n')\in[u,\theta u-W(u)],\qquad
-  E_i(n')\le E_{i+1}(n')+\exp(ds).
+  E_i(n')< E_{i+1}(n')+\exp(ds).
 \end{equation}
 The interval contains integers when $u$ is large. For $i=m-1$, the endpoint estimate on $E_m$ bounds the right side of \eqref{bad} by $(C_0+1)e^{d s}$. Select $u$ by \eqref{gain} with $z=d$ and apply Lemma~\ref{compare} from $n'$ to $n$. This gives
 \[
@@ -255,7 +255,7 @@ Consider integer-valued substitutes $R_k(n)$, $3\le k\le3+m$, for $r_k(n)$. Requ
  \sum_{n\ge1}\frac{R_k(n)}{n^2}<\infty,\qquad
  \frac{R_k(2n)}{2R_k(n)}\longrightarrow1.
 \]
-Under these requirements alone the following examples exist, with $G,g$ computed from $R$.
+For each admissible $a,b,m$ the following examples exist for suitable positive constants $c_0,C_0$ in \eqref{ends}, with $G,g$ computed from $R$.
 \begin{enumerate}
 \item At $Y=X^U/(\log X)^{a/(h-a)}$, one example has $G_0(X,Y)\to0$ along a sequence $X\to\infty$.
 \item At $Y=X^V/(\log X)^{B(V)}$, one example has $G_0(X,Y)\to0$ as $X\to\infty$. In particular, every adjacent ratio has upper limit one.

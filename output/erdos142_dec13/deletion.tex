@@ -51,10 +51,17 @@ There is an absolute $C$ such that for $L=1+\log(N/|A|)$ and $q=q(A)$,
 \end{theorem}
 For example, every set of density at least $\alpha>0$ in every sufficiently long interval requires at least $N^{c_\alpha}$ rounds, where one may take $c_\alpha=c/((1+\log(1/\alpha))^3\log(2+2\log(1/\alpha)))$ for an absolute $c>0$.
 
-There is a consequence for midpoint potentials. Suppose a real function $f$ on $A$ takes values in $[0,H]$ and satisfies $f(x)+f(z)-2f(y)\ge 2$ on all the progressions in \eqref{rank}. The labels $1+\lfloor f\rfloor$ satisfy \eqref{rank}, so \eqref{claim} holds with $1+H$ in place of $q$. It also holds with the maximum expected lifetime of the following walk in place of $H$. At $y$, choose a positive admissible $h$ and jump to either $y-h$ or $y+h$ with equal probability, stopping when no choice exists. The maximum is interpreted as a supremum over policies and starting positions. The value function has the asserted defect by making a prescribed first choice and then using nearly optimal continuations. It is finite since the expected square of the position increases by at least the probability of still moving at each step. Indeed a jump of length $h$ adds $h^2$ in conditional expectation, so the expected number of jumps is at most $(N-1)^2$ by summing to a finite horizon and passing to the limit.
+There is a consequence for midpoint potentials. Suppose a real function $f$ on $A$ takes values in $[0,H]$ and satisfies $f(x)+f(z)-2f(y)\ge 2$ on all the progressions in \eqref{rank}. The labels $1+\lfloor f\rfloor$ satisfy \eqref{rank}, so \eqref{claim} holds with $1+H$ in place of $q$. It also holds with the maximum expected lifetime of the following walk in place of $H$. At $y$, choose a positive admissible $h$ and jump to either $y-h$ or $y+h$ with equal probability, stopping when no choice exists. The maximum is interpreted as a supremum over policies and starting positions. Write $V(y)$ for the supremum of the expected number of jumps starting at $y$, and $H=\max_{y\in A}V(y)$. This maximum is finite since the expected square of the position increases by at least the probability of still moving at each step. Indeed a jump of length $h$ adds $h^2$ in conditional expectation, so the expected number of jumps is at most $(N-1)^2$ by summing to a finite horizon and passing to the limit.
+
+Prescribing the first jump and taking nearly optimal continuations at its two endpoints gives
+\[
+ V(y)\ge 1+\tfrac12(V(y-h)+V(y+h)).
+\]
+Thus take $f=H-V$. It lies in $[0,H]$ and its midpoint defect is
+$2V(y)-V(y-h)-V(y+h)\ge2$. The sign matters even on $\{0,1,2\}$, where $V$ has values $0,1,0$.
 
 \paragraph{Inputs and scope.}
-For context, the individual removals defining non-mid-point reducibility occur for example in C.~Elsholtz and A.~Roth, arXiv:2611.40206v1, Definition 2.1. Here the deletion is simultaneous and its duration matters. We use Theorem~1 of the accompanying note \emph{Convolution bounds from predicting several translates at once} (CB) and the elementary counting argument in Section~7 of \emph{Short grids with restricted differences in a three-term progression bound} (SG). We recall the required statements below. At $q=1$ our argument recovers the order of the upper estimate in CB. SG gives a stronger estimate in that case. Equation \eqref{claim} goes beyond applying an ordinary three-term bound to a single label of size at least $|A|/q$, which would charge $\log q$ in every factor of $L$.
+For context, the individual removals defining non-mid-point reducibility occur for example in C.~Elsholtz and A.~Roth, arXiv:2611.40206v1, Definition 2.1. Here the deletion is simultaneous and its duration matters. We use Theorem~1 of the accompanying note \emph{Convolution bounds from predicting several translates at once} (CB) and the elementary counting argument in Section~10 of \emph{Short grids with restricted differences in a three-term progression bound} (SG). We recall the required statements below. At $q=1$ our argument recovers the order of the upper estimate in CB. SG gives a stronger estimate in that case. Equation \eqref{claim} goes beyond applying an ordinary three-term bound to a single label of size at least $|A|/q$, which would charge $\log q$ in every factor of $L$.
 
 \section{One observation at nearly maximal density}
 
@@ -84,7 +91,7 @@ Here $2D'$ means the image under multiplication by two. $V_0$ is regular on the 
 \end{equation}
 
 \begin{lemma}\label{upperpart}
-Fix $y\in G$ with $d=\E_{s\in B} I(y+s)\ge(1-10^{-14})a$. Either there is a translate of a regular neighborhood $J$ on which $I$ has density $ae^g$ with
+Assume the list of $D$ has at most $R_*/2$ entries. Fix $y\in G$ with $d=\E_{s\in B} I(y+s)\ge(1-10^{-14})a$. Either there is a translate of a regular neighborhood $J$ on which $I$ has density $ae^g$ with
 \begin{equation}\label{expensive}
  g\ge 10^{-14},\qquad h\ll X^2 g\log X,\qquad h_0\ll X^2 g ,
 \end{equation}
@@ -120,7 +127,7 @@ Here is the precise call to CB. Its height parameter is $2X$, since $0\le f\le 1
   \log\left(\frac1\beta\int(f*P_1)^2\right)>3\cdot10^{-8},\qquad
        \log(|V^+|\max P_1)\le 6nX+\log(1+\varepsilon).
 \]
-The log price divided by $\Lambda$ is below $10^{-9}$. The hypotheses for CB Theorem~1 hold for sufficiently large $X$, including $\Lambda\ge(2\cdot10^6/\delta)^{180}\,2X$. It gives $g'=\log\|f*\mu_J\|_\infty\ge 2\cdot10^{-8}/8$, $h\ll X^2 g'\log X$ and $h_0\ll X^2g'$ with the stated width and relation properties. Hence some translate has $I$-density at least $de^{g'}$ and its log gain from $a$ is at least $g'/2$. This proves \eqref{auto} in the absence of \eqref{expensive}.
+The log price divided by $\Lambda$ is below $10^{-9}$. The widths of $V$ are at most $\lambda/100$ times those of $B$, on the same list. The provisional rank allowance in CB is $O(2^2\Lambda(2X)\log\Lambda)=O(X^3\log X)$, less than $R_*/2$ for large $X$. Thus the hypotheses for CB Theorem~1 hold for sufficiently large $X$, including $\Lambda\ge(2\cdot10^6/\delta)^{180}\,2X$. It gives $g'=\log\|f*\mu_J\|_\infty\ge 2\cdot10^{-8}/8$, $h\ll X^2 g'\log X$ and $h_0\ll X^2g'$ with the stated width and relation properties. Hence some translate has $I$-density at least $de^{g'}$ and its log gain from $a$ is at least $g'/2$. This proves \eqref{auto} in the absence of \eqref{expensive}.
 
 For any $0\le u\le f$ write $p_u=\int u/\beta$. By Cauchy--Schwarz on the Fourier expansion of the even moment,
 \[
@@ -253,7 +260,7 @@ For a path of $n$ steps, $h$ total additions and $h_0$ marks, with initial neigh
       \log\frac{|D_0|}{|D_n|}
                 \ll \big((r+h_0)(n+1)+h\big)\log X .
 \end{equation}
-This is the count of SG Section~7 with final extra width factor one. The proof there uses only the above relations and invertibility of the changes of coordinates. To recall it, let $P_*\ge100$ be a common polynomial upper bound for all the factors, reciprocals of new widths and coefficient sums, and $Q=100P_*^3$. Carry each frequency to final coordinates by the subsequent divisions. Use phase cells of length at most $vQ^{-n-1}$ for an initial width $v$, $Q^{-n-1}$ for each mark and $a_\xi$ for any other addition, using the ceiling of the reciprocal as the number of equal arcs. Work on the image of the initial neighborhood by the inverse change on points, so there are only $O(Q^{n+1})$ relevant cells per initial coordinate. A difference of points in one common cell satisfies the final widths. Indeed, inductively at step $i$ the phase bounds are its widths times $Q^{-(n-i)}$. The inherited entries and marks satisfy these bounds directly. For an unmarked addition let $z$ be the difference in current coordinates and $b=Q^{-(n-i+1)}$. Test the relation for $\gamma$ at $jz$, $1\le j\le\lfloor1/(P_*b)\rfloor$. The consecutive phase increments are equal as real numbers since the phases stay in $[-1/10,1/10]$. Thus the phase of $\gamma$ at $z$ is at most $2P_*b$. The marked part contributes at most $P_*b$, and $3P_*b\le a_\xi Qb$. The initial cell bound on this addition and $k_\xi a_\xi\le1/8$ allow division without wrapping. This proves the induction. Subtract one point of a largest cell and count cells to obtain \eqref{cost}.
+This is the count of SG Section~10, equation (17), with final extra width factor one. The proof there uses only the above relations and invertibility of the changes of coordinates. To recall it, let $P_*\ge100$ be a common polynomial upper bound for all the factors, reciprocals of new widths and coefficient sums, and $Q=100P_*^3$. Carry each frequency to final coordinates by the subsequent divisions. Use phase cells of length at most $vQ^{-n-1}$ for an initial width $v$, $Q^{-n-1}$ for each mark and $a_\xi$ for any other addition, using the ceiling of the reciprocal as the number of equal arcs. Work on the image of the initial neighborhood by the inverse change on points, so there are only $O(Q^{n+1})$ relevant cells per initial coordinate. A difference of points in one common cell satisfies the final widths. Indeed, inductively at step $i$ the phase bounds are its widths times $Q^{-(n-i)}$. The inherited entries and marks satisfy these bounds directly. For an unmarked addition let $z$ be the difference in current coordinates and $b=Q^{-(n-i+1)}$. Test the relation for $\gamma$ at $jz$, $1\le j\le\lfloor1/(P_*b)\rfloor$. The consecutive phase increments are equal as real numbers since the phases stay in $[-1/10,1/10]$. Thus the phase of $\gamma$ at $z$ is at most $2P_*b$. The marked part contributes at most $P_*b$, and $3P_*b\le a_\xi Qb$. The initial cell bound on this addition and $k_\xi a_\xi\le1/8$ allow division without wrapping. This proves the induction. Subtract one point of a largest cell and count cells to obtain \eqref{cost}.
 
 \paragraph{When just one label remains.}
 Continue with the same parameters $X,R_*,\delta$ on the retained set. At one step test \eqref{caps} and \eqref{expensive}. If the cardinality test passes and there is no increment, the upper-part argument still works with $P=I$. In fact for one label all the nonconstant pairs at occupied centers are absent. We spell out the contradiction. For uniform $y$ in the present translate of $D$, both
@@ -274,7 +281,7 @@ There are at most $(\log q)/(4\cdot10^{-5}m_0)\le L$ reductions because label co
 \[
  n\ll Lm_0\ll L+\log q,\qquad h\ll X^3\log X,\qquad h_0\ll X^3 .
 \]
-The rank cap always has room, including for the provisional ranks in CB, since the count constants are independent of the cap. Applying \eqref{cost} with $r=1$, using $\log|D_n|<20X$ and $X\ll L$, proves \eqref{claim}.
+These counts apply to every partial run before a first violation of the rank restriction, including the additions at the last allowed step. Starting at rank one the resulting rank is $1+O(X^3\log X)<R_*/2$, so there is no first violation. The constants in the count are independent of the cap. Applying \eqref{cost} with $r=1$, using $\log|D_n|<20X$ and $X\ll L$, proves \eqref{claim}.
 \end{proof}
 
 \section{A construction with a bounded number of rounds}\label{slow}

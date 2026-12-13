@@ -1,6 +1,6 @@
 # A study of progression-free sets
 
-[Overview](../README.md) · [Working papers and code](../output/erdos142_dec13/README.md) · [Review guide](PEER_REVIEW_GUIDE.md)
+[Overview](../README.md) · [Working papers and code](../output/erdos142_dec13/README.md) · [Corrections to the 21 papers](audits/REVIEW_21.md) · [Review guide](PEER_REVIEW_GUIDE.md)
 
 ## What would count as an answer?
 
