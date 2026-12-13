@@ -47,7 +47,7 @@ We will select boxes so that every word in the selection visits one box at least
 
 \section{Integer weights for recovering a scalar observation}
 
-Write $\|x\|$ for distance to the nearest integer. We use large constants so that the precision estimates can be checked separately. Let $k\ge16$, $r\ge2$, $s=128r\le k$. Set
+Write $\|x\|$ for distance to the nearest integer. We use large constants so that the precision estimates can be checked separately. Let $k,r$ be integers with $k\ge16$, $r\ge2$, $s=128r\le k$. Set
 \[
  \begin{array}{lll}
  H=k^{1000000r},&V=k^{501000r},& R=k^{1041000r},\\
@@ -55,7 +55,7 @@ Write $\|x\|$ for distance to the nearest integer. We use large constants so tha
  \end{array}
 \]
 \begin{lemma}\label{weight}
-There are $r$ integer polynomials $W_j(t)$ of degrees $<s$, with coefficients in $[0,H)$, with the following simultaneous property. Write $W(t)$ for their vector. For any $s$ distinct times $T\subset[0,k)$, any $z\in\T^r$ and any $0<\eta\le\tau$, suppose
+There are $r$ integer polynomials $W_j(t)$ of degrees $<s$, with coefficients in $[0,H)$, with the following simultaneous property. Write $W(t)$ for their vector. For any set $T$ of $s$ distinct integers in $[0,k)$, any $z\in\T^r$ and any $0<\eta\le\tau$, suppose
 \[
                    \|W(t)\cdot z\|\le\eta\quad(t\in T).
 \]
@@ -99,7 +99,7 @@ Finally let $M=\lfloor\tau/\eta\rfloor$. For $j=1,\ldots,M$ use the last fact on
 \end{proof}
 
 \section{Counting from partial information}
-From now through Section 7 suppose $k\ge16D$ and $D\ge1$. Set
+From now through Section 7 suppose $k\ge16D$ for a positive integer $D$. Set
 \[
          Q=k^{2000000D},\qquad p=2D,\quad h=p+1,\quad I=[0,k)\cap\Z .
 \]
@@ -191,7 +191,7 @@ Lemma~\ref{anchor} shows that the logarithm of the number of possibilities for e
 \[
                      C_4\left(Dr+\frac{D^2 b_r}{k}\right)\log k .
 \]
-This is an upper bound on each projection of a fiber. Multiplying the two bounds is legitimate without independence.
+The sets of allowed labels at a given site are taken over all lists realizing this parent recording, so the site restrictions are common to the entire family in Lemma~\ref{anchor}. The feasible pairs of child recordings lie in the Cartesian product of the two families. This justifies multiplying their sizes, even after conditioning on further ancestors.
 
 \paragraph{Adding the costs.}
 There are $R_0/r$ nodes of size $r$. The list of all stored recordings determines the leaf recordings. We can therefore bound the number of possibilities by multiplying the root bound and the conditional bounds down the tree. After taking logarithms and dividing by $R_0$ the cost is at most
@@ -220,7 +220,7 @@ The expected number of deletions charged to a partition is at most
        \omega^m K(\pi)^d
           \le \omega\exp\big(-d D^2(\log k)^2/k\big).
 \]
-The number of partitions is fixed as $d\to\infty$. For all sufficiently large $d$ the expected number remaining is at least $\omega Q^d/2$. A choice attaining at least this many leaves no modular polynomial word whose boxes all occur at most $4D$ times. Otherwise that word gives the partition and the forbidden list which was removed. This proves the desired selection.
+The number of partitions is fixed as $d\to\infty$. For all sufficiently large $d$ the expected number remaining is at least $\omega Q^d/2$. Choose an outcome retaining at least this many boxes after deletion. Every modular polynomial word still present must visit one box at least $4D+1$ times. Otherwise that word gives the partition and the forbidden list which was removed. This proves the desired selection.
 
 \section{A common denominator on repeated visits}
 
@@ -228,7 +228,7 @@ A modular polynomial word is a sequence $x(t)\in[0,1)^d$, $0\le t<k$, such that 
 
 Use the grid from Section 3, with $Q\ge k^{10D}$. Divide the unit cube into $Q^d$ half-open boxes of side $1/Q$ using the same grid in every coordinate.
 \begin{lemma}\label{den}
-Suppose $s=4D+1$ distinct times in a set $S$ visit one box. There are rational polynomials $B,A_1,\ldots,A_d$ such that
+Let $S$ consist of exactly $s=4D+1$ distinct integer times visiting one box. If there are more visits, choose any $s$ of them. There are rational polynomials $B,A_1,\ldots,A_d$ such that
 \[
   B\ne0,\qquad \deg B\le D,\qquad \deg A_i\le2D,\qquad
                  B(t)y_i(t)=A_i(t)\quad(t\in S).                  \tag{7}
@@ -250,7 +250,7 @@ We claim $\dim W_D\le3D+1$. Otherwise we could extend the $2D+1$ independent col
 Indeed $3D+2\le k$ and $3D+2+D(2D+1)+D(D+1)<10D(D+1)$. This contradicts integrality.
 
 \emph{Growth under the shift in degree.}
-We have $W_{b+1}=W_b+T W_b$. For $b\ge1$ multiplication by $T$ maps $W_b/W_{b-1}$ onto $W_{b+1}/W_b$. Thus the dimension increments are nonincreasing. If $W_0=V_D$, the increments are at most one. Otherwise $\dim W_0\ge D+2$, so the first $D$ increments total at most $2D-1$. The last of these increments is at most one. In both cases,
+We have $W_{b+1}=W_b+T W_b$. For $b\ge1$ multiplication by $T$ maps $W_b/W_{b-1}$ onto $W_{b+1}/W_b$. Thus the dimension increments are nonincreasing. If $W_0=V_D$, then $W_b=V_{D+b}$ by the shift identity, with increments at most one. Otherwise $\dim W_0\ge D+2$, so the first $D$ increments total at most $2D-1$. The last of these increments is at most one. In both cases,
 \[
                    \dim W_{2D-1}\le3D+1+(D-1)=4D<s.
 \]
@@ -266,7 +266,7 @@ Indeed the leading coefficient in interpolation of $z^jP(z)$ on $S$ vanishes for
 
 \section{From one box to the entire word}
 
-Put $\delta_d=\exp(-d^{3/4})$. Require the $k$ values of $\|x(t)\|^2$ to lie in one interval of width $\delta_d$. Below we use the following elementary observation. If polynomials $P_i$ have fixed bounded degree and satisfy $|P_i(z)|\ll_k\sqrt d$ on $[L,2L]$ for $L\gg_k d^{3/4}$, then
+Put $\delta_d=\exp(-d^{3/4})$. Use the Euclidean squared norm $\|x\|^2=\sum_i x_i^2$ of the chosen representatives in $[0,1)^d$, even when $d=1$. Require the $k$ values of $\|x(t)\|^2$ to lie in one interval of width $\delta_d$. Below we use the following elementary observation. If polynomials $P_i$ have fixed bounded degree and satisfy $|P_i(z)|\ll_k\sqrt d$ on $[L,2L]$ for $L\gg_k d^{3/4}$, then
 \[
                   |P_i(t+1)-P_i(t)|\ll_k d^{-1/4}
                            \quad(0\le t<k-1).                      \tag{8}
@@ -291,7 +291,7 @@ The finite list of nonzero $B$ is bounded away from zero on $[d,2d]$ for large $
 \end{proof}
 
 \paragraph{Removing wraps.}
-Exclude $x$ in which some coordinate is within $d^{-1/8}$ of a multiple of $1/M$. The bound (8) ensures consecutive values of $M P_i(t)$ have the same integer part for all sufficiently large $d$. Consequently $\{M x_i(t)\}$ has consecutive differences $O_k(d^{-1/4})$. Its $(D+1)$st differences are integers since it agrees with $M U_i$ modulo one. Their absolute values are at most $2^D$ times the largest consecutive difference, hence they vanish. Newton interpolation makes each folded coordinate an ordinary polynomial of degree at most $D$.
+Exclude $x$ in which some coordinate is within $d^{-1/8}$ of a multiple of $1/M$. On a retained word, $M P_i(t)$ has distance greater than $M d^{-1/8}$ from the integers by congruence. Its step is $O_k(M d^{-1/4})$ by (8), too small to cross an integer for large $d$. Consequently $\{M x_i(t)\}$ has consecutive differences $O_k(d^{-1/4})$. Its $(D+1)$st differences are integers since it agrees with $M U_i$ modulo one. Their absolute values are at most $2^D$ times the largest consecutive difference, hence they vanish. Newton interpolation makes each folded coordinate an ordinary polynomial of degree at most $D$.
 
 \section{An integer construction for every sufficiently large length}
 Define $R_{k,D}(N)$ as the maximum size of a subset of $[0,N)\cap\Z$ containing no nonconstant word of $k$ integers given by a polynomial of degree at most $D$ on the times $0,\ldots,k-1$. Repeated terms are allowed in a word. We have $R_{k,1}=r_k$ by reversal of order.

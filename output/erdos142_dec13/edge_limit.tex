@@ -29,7 +29,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A finite step in the upper-bound argument uses disjoint pairs of functions, stability of their average norms and overlap of those averages after changes of law. We show by construction why one cannot reduce the required overlap to an arbitrarily small power of the inverse density logarithm. The functions can even come from translates of the same indicator on a cyclic group, with edges determined by this indicator and the midpoint equation. The obstruction applies at a prescribed family of base points. It is not a progression-free example.
+A finite step in the upper-bound argument uses pairs of functions with very small overlap, stability of their average norms and a lower bound for the overlap of those averages after changes of law. We show by construction that replacing the lower threshold $L^{-10^{-4}}$ by $L^{-b}$ for any fixed $b>7/5$ invalidates that step. The functions can even come from translates of the same indicator on a cyclic group, with edges determined by this indicator and the midpoint equation. The obstruction applies at a prescribed family of base points. The example contains progressions.
 \end{abstract}
 
 \section{A limit of the finite criterion}
@@ -37,7 +37,7 @@ Let $L$ be large. For a finite set $V$ and a probability $P$ on it, measure a ch
 \[
              D(P)=\log\left(|V|\max_y P(y)\right).
 \]
-For weighted averages of functions on a finite probability space use brackets for integration. In the note on the iterated logarithm bound, the finite obstruction in Section 2 uses an edge probability of at least $e^{-1.1L}$ and a lower overlap of at least $L^{-10^{-4}}$ under changes of cost at most $L^{17/10}$. Eighth norms are controlled even for some changes of order $L^2\log L$. Taking the overlap much smaller would allow a larger range of parameters later in that proof.
+For weighted averages of functions on a finite probability space use brackets for integration. In \emph{Short grids with restricted differences in a three-term progression bound}, the finite obstruction in Section 2 uses an edge probability of at least $e^{-1.1L}$ and a lower overlap of at least $L^{-10^{-4}}$ under changes of cost at most $L^{17/10}$. Eighth norms are controlled even for some changes of order $L^2\log L$. Taking the overlap much smaller would allow a larger range of parameters later in that proof.
 
 \begin{theorem}\label{limit}
 For all large $L$ let $L\le H\le L^3$, $D\ge H$ and $s\ge8$ be given, with $s$ integral. There is an odd cyclic group $G$, a subgroup $V$, and one indicator $I$ on $G$ of mean $\alpha\in[e^{-L},3e^{-L}]$ with the following properties for every $t\in V$. Use $h$ uniform in $G$ and $y,z$ in $V$. Set
@@ -56,7 +56,7 @@ Call $(y,z)$ an edge when $I(t+2z-y)=1$. Then
 \end{enumerate}
 \end{theorem}
 
-In particular take $H=L^{17/10}$, $D=10^{30}L^2\log L$ and any $s\ge8$. A proposed version of the finite obstruction requiring only $b_0=L^{-b}$ for a fixed $b>7/5$ is false, even with both norm bounds replaced by the uniform bound ten. Indeed $(L/H)^2=L^{-7/5}$ and $10\le L^{10^{-4}}$ eventually. This leaves a gap between two powers. It does not settle the best threshold.
+In particular take $H=L^{17/10}$, $D=10^{30}L^2\log L$ and $s=8$. A proposed version of the finite obstruction requiring only $b_0=L^{-b}$ for a fixed $b>7/5$ is false, even with both norm bounds replaced by the uniform bound ten. Indeed $c(L/H)^2=cL^{-7/5}\ge L^{-b}$ and $10\le L^{10^{-4}}$ eventually. This leaves a gap between two powers, including the endpoint $b=7/5$. For a larger prescribed finite norm order one can construct the example with $s$ rounded up to an integer. The group and indicator depend on this choice.
 
 \section{A set with small nonconstant Fourier coefficients}
 We give the auxiliary construction explicitly. Put $B=20sL$ and choose a power $M$ of three just above $\exp(10(D+B+L))$. In $K=\Z/M\Z$ take a subset $T$ with
@@ -162,9 +162,9 @@ Average (5) over $w$ and over the equally sized label sets, ignoring all other l
 \[
      [F_PG_C]\ge \frac{|S|}{R}(\tau/\alpha)^2
                      (0.9u^{-2}-3e^{-20L})
-                   \gg (L/H)^2,
+                   \gg (L/H)^2.
 \]
-as required.
+For example $c=10^{-11}$ works. Indeed $u\le10030H/L\le10030L^2$, so the last parenthesis is at least $0.8u^{-2}$ for all sufficiently large $L$. Now use $|S|/R\ge1/300$ and $\tau/\alpha\ge1$.
 
 \paragraph{Scope.}
 The construction verifies the small-edge hypothesis at all base points in $V$, whose relative size is $1/R$. It does not give this hypothesis at arbitrary base points of $G$. In fact the first-coordinate-zero slice contains complete copies of $K$ above each point of $E$, and hence many progressions. Any extension of the two-function argument past this example must use another hypothesis, for example the interaction between many choices of base point, or a stronger restriction on which laws give the initial overlap.

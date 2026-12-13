@@ -13,6 +13,10 @@ cd "$here"
 dir=$(mktemp -d)
 trap 'rm -rf -- "$dir"' EXIT
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+"$p" -B check_review_auxiliary.py
+"$p" -B check_review_constructions.py
+"$p" -B check_review_grids.py
+"$p" -B check_review_moments.py
 "$p" -B check_boxes.py
 "$p" -B check_encoding.py > "$dir/encoding.txt"
 cmp encoding_checks.txt "$dir/encoding.txt"

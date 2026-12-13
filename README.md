@@ -8,7 +8,7 @@
 
 **An open research notebook by Mangesh Raut · 13 December 2026**
 
-[Study guide](docs/STUDY.md) · [21 working papers](output/erdos142_dec13/README.md) · [Reproduce the calculations](VERIFYING.md) · [Review a claim](docs/PEER_REVIEW_GUIDE.md)
+[Study guide](docs/STUDY.md) · [21 working papers](output/erdos142_dec13/README.md) · [Mathematical corrections](docs/audits/REVIEW_21.md) · [Reproduce the calculations](VERIFYING.md) · [Review a claim](docs/PEER_REVIEW_GUIDE.md)
 
 Let $r_k(N)$ be the largest size of a subset of $\{1,\ldots,N\}$ containing no arithmetic progression of length $k$ with positive step. [Erdős problem 142](https://www.erdosproblems.com/142) asks for an asymptotic formula. For each fixed $k\ge 3$ we seek an independently specified $f_k$ such that
 

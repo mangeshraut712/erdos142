@@ -1,8 +1,8 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=25mm]{geometry}
+\usepackage[margin=24mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
+\setlength{\parskip}{4pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\R}{\mathbb R}
@@ -14,11 +14,11 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-The usual squared-radius argument works on words of degree at most $D$ when the number of times exceeds $2D$. Could the full list of digit counts replace that argument at shorter lengths? We show that when $3\le k\le 2D$ there are nonconstant polynomial words with identical digit counts at every time. In fact one can prescribe any finite list of columns up to translation. This rules out a family of refinements of the last step of the construction.
+The usual squared-radius argument works on words of degree at most $D$ when the number of times exceeds $2D$. Could the full list of digit counts replace that argument at shorter lengths? We show that when $3\le k\le 2D$ there are nonconstant polynomial words with identical digit counts at every time. In fact one can prescribe any finite list of nonconstant polynomial columns of the allowed degree up to integer translation. This rules out a family of refinements of the last step of the construction.
 \end{abstract}
 
 \section{Two sides of a threshold}
-At times $t=0,\ldots,k-1$ consider rows $x(t)\in\Z^d$ whose coordinates are evaluations of real polynomials of degree at most $D$. A row histogram records how often each integer occurs among its $d$ coordinates.
+At times $t=0,\ldots,k-1$ consider rows $x(t)\in\Z^d$ whose coordinates are evaluations of real polynomials of degree at most $D$. Here $k,D$ are integers. Constancy of a column always refers to its $k$ sampled values. When $D\ge k$ a nonconstant polynomial may give a constant column, which we exclude from the prescribed list. A row histogram records how often each integer occurs among its $d$ coordinates.
 
 \begin{theorem}
 Let $k\ge3$ and $D\ge1$. If $k>2D$, identical row histograms force all coordinates to be constant. If $k\le2D$, there is a finite array with identical row histograms and every coordinate nonconstant. In the second case one may specify finitely many nonconstant integer-valued columns of degree at most $D$ on the time set and require the array to include every translate of each of them fitting in $[0,L]$, for all sufficiently large $L$. The array may depend on $L$ and has entries in $[0,L]$.
@@ -54,7 +54,7 @@ At $r=1/2$, suppose a linear functional is nonnegative on every column. By (2), 
       \sum_{1\le j<k,\ j\le D} a_j\Delta^j u(0)
           +\sum_{D<j<k} b_j\Delta^j(u^2)(0)\ \ge0                 \tag{3}
 \]
-for all integer polynomial words. Indeed neither sum changes on shifting $u$ by a constant. Apply (3) to positive multiples of any polynomial with integer coefficients and let the multiple tend to infinity. By homogeneity, rational approximation and continuity, the quadratic term is a positive semidefinite form on all real polynomials of degree at most $D$.
+for all integer polynomial words. Indeed neither sum changes on shifting $u$ by a constant $c$. In the second sum the extra term $2cu+c^2$ has degree at most $D$. A polynomial giving constant samples contributes zero to both sums, so (3) holds for these polynomials as well. Apply (3) to positive multiples of any polynomial with integer coefficients and let the multiple tend to infinity. By homogeneity, rational approximation and continuity, the quadratic term is a positive semidefinite form on all real polynomials of degree at most $D$.
 
 If some $b_j\ne0$, take the least such $j$. Put $p(t)=t^{j-D}$. Then $\deg p^2=2(j-D)<j$ since $j<2D$. The quadratic form vanishes at $p$, so its associated bilinear form must vanish between $p$ and $t^D$ by testing $p+\epsilon t^D$ for both signs of small $\epsilon$. That value is $j!b_j\ne0$, a contradiction. With every $b_j=0$, both signs of $u$ in (3) force all $a_j=0$, by triangularity on the monomials of degree at most $\min(D,k-1)$.
 
@@ -91,7 +91,7 @@ Take one sufficiently large $L$ and use (5) at degree $m=L-h_u$ for each shape. 
       \sum_{u,a} c_{u,a}\,
              r^{u(t)+a}(1-r)^{L-u(t)-a}
 \]
-are consequently identical at every time $t$. The displayed basis of degree $L$ is linearly independent, as seen by dividing by $(1-r)^L$ and using powers of $r/(1-r)$. Thus the total coefficient assigned to each value $u(t)+a$ is independent of $t$. Clear the finitely many positive rational coefficients with one integer. Use the resulting positive integers as the multiplicities of the translated shapes. Every column is nonconstant and the row histograms agree. All translates fitting the interval appear. This proves the theorem.
+are consequently identical at every time $t$. The displayed basis of degree $L$ is linearly independent, as seen by dividing by $(1-r)^L$ and using powers of $r/(1-r)$. Thus the total coefficient assigned to each value $u(t)+a$ is independent of $t$. Multiply all coefficients by a common positive denominator. If a prescribed shape was requested several times, increase this multiplier to supply at least that many copies of each translate. Use the resulting positive integers as the multiplicities of the translated shapes. Every column is nonconstant and the row histograms agree. All translates fitting the interval appear. This proves the theorem.
 
 \paragraph{An immediate obstruction.}
 For $k\le2D$ take one array from the theorem. On its alphabet there cannot be functions $f_t$ with $\sum_t f_t(a)=0$ for every letter $a$ and $\sum_t f_t(u(t))>0$ for every nonconstant polynomial column on that alphabet. Summing over columns would give a positive number, whereas the common row histogram makes the sum zero. For any fixed alphabet extending that array's interval, every histogram with at least the array's multiplicity at each letter contains a forbidden polynomial word among its permutations. Append constant columns for surplus counts.

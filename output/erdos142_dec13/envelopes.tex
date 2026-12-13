@@ -133,7 +133,7 @@ We will use three properties.
 \[
      0\le r,t\le1/2,\qquad t\ge U(r)-1,                             \tag{5b}
 \]
-we have $E_p(r,t)\le V(t)-p$, $E_p(r,t)<0.9$. The function of $p$ here has slopes strictly between $-2$ and $2$.
+we have $E_p(r,t)\le V(t)-p$, $E_p(r,t)\le0.563995$. The function of $p$ here has slopes strictly between $-2$ and $2$.
 \item For $0\le r\le1/2$, $t\ge\max(0,U(r)-1)$, $t+0.3r\le0.68$, and
 \[
              b\ge-r,\qquad U(b)\le v\le1-t,
@@ -149,7 +149,12 @@ Consequently $2E_p((r+b)/2,(t+v)/2)\le E_p(r,t)+D(v)$ at all parameters, by conv
 \paragraph{Finite verification of these facts.}
 For the first, each $C$ is less than $1.414$. On the right half it suffices to test $R_p\le D+a$ at the five $(\omega,t_0)$ nodes, and $R_p\le D$ at $(\omega,t_0+a/1.568)$ at those same nodes. Here $D=V-1$ is affine. Interpolate along the two lines on each interval, then vertically. Above the upper line use the slope bound. On the left half test $R_p\le D$ at $(0,1/2),(1/2,1/2)$ and increase $t$. These comparisons extend from the knots to every parameter.
 
-For the second, test the ceilings at the vertices of (5b) at every knot. For adjacent knots split (5b) by all equalities of two of the listed forms at these knots, including the forms $0,V-1$. On each resulting polygon the slope in $p$ is affine. Its smallest and largest vertex values over all these tests are
+For the second, test the ceilings at the vertices of (5b) at every knot. In order at $(0,0)$, $(324/1169,0)$, $(1/2,0.2605)$, $(1/2,1/2)$ and $(0,1/2)$, the maxima of the listed forms over all rows are
+\[
+  0.563995,\quad 0.563995,\quad 0.4249454115,\quad
+  0.2709955,\quad 0.2342965 .
+\]
+The extra forms $0,V-1$ are at most $0.271$ there and also satisfy the ceiling $V-p$. For adjacent knots split (5b) by all equalities of two of the listed forms at these knots, including the forms $0,V-1$. On each resulting polygon the slope in $p$ is affine. Its smallest and largest vertex values over all these tests are
 \[
            -23380113/23380000,\qquad 988689/1158760000 .
 \]
@@ -293,9 +298,9 @@ To simplify formulas denote $H_0$ by $h$ in this section. The variable $\tau$ is
 \[
       \tau\ge0,\qquad 0\le\theta<1,\qquad |\tau-1|\ge e .
 \]
-This uses the raw cut even for $U>2$. In that case $\tau\in[U-1,U)$ lies wholly above one and the two lifts have the same total length as in (3). The lift pair determines $\tau$ uniquely from $t$ and the parameters because the whole window, including the additional strip below, has width less than two.
+This uses the raw cut even for $U>2$. In that case $[U-1,U)$ lies wholly above one. Before deleting the gap it has length one, as does the clipped window $[1,2)$ in (3). The actual gap removes length $(1+e-(U-1))_+$ from the raw window, at most the length $e$ removed from the clipped window. Thus (9) gives the same free contribution before gaps, and the same loss allowance suffices. The lift pair determines $\tau$ uniquely from $t$ and the parameters because the whole window, including the additional strip below, has width less than two.
 
-Put $\epsilon=10^{-5}$. The active range is $[\epsilon,0.2424)$, divided into intervals $[d,d+\epsilon)$ with $d=i\epsilon$, $1\le i\le24239$. Discard from the low part the points at distance less than $e$ in $h$ from any end of these intervals. Within one active interval define
+Put $\epsilon=10^{-5}$. The active range is $[\epsilon,0.2424)$, divided into intervals $[d,d+\epsilon)$ with $d=i\epsilon$, $1\le i\le24239$. Discard every low slice at distance less than $e$ in $h$ from any end of these intervals. This applies to the entire slice, including the extra points in (8b), on both sides of each boundary. Within one active interval define
 \[
  p_0=0.216-0.8d,\qquad a=\frac{1+p_0}{2},\qquad
  r_0=0.00302+p_0/2,\qquad L=\frac{1-p_0}{d}.
@@ -317,7 +322,7 @@ Only in the active range add $E_0$, defined by
   &r_0+L\delta\le r\le r_0+p_0+L\delta .
 \end{aligned}                                                      \tag{8b}
 \]
-Use both lifts of $t$ and only the displayed representative of $s$. Here $1.75<\tau<2$, $0<r<0.492$, and $\omega>0.78$. The last inequality follows by using $U(v,\omega)>2-0.2424$ and the largest possible value of $-0.080v$. In particular these points are disjoint from both ordinary parts. The new core is $H\cup A\cup B_f$.
+Use both lifts of $t$ and only the displayed representative of $s$. Here $1.75<\tau<2$, $0<r<0.492$, and $\omega>0.78$. For each cut the lower bound on $\omega$ follows from $\omega>(2-0.2424-b-|p|)/m_{\rm out}$, with $b,m_{\rm out},p$ the corresponding intercept, slope and parameter coefficient in Section 2. In particular these points are disjoint from both ordinary parts. The new core is $H\cup A\cup B_f$.
 
 \paragraph{Two high endpoints.}
 A positive wrap in $w$ again gives $w_x-2+w_z-2=2\omega_y$. For an ordinary low center, $t_x+t_z\ge2U(v_y,\omega_y)>2\tau_y$, so the argument in Section 2 still excludes the triple. For a center in (8b), $t_x+t_z$ is congruent to $2\tau_y$ modulo four and belongs to $[0,6)$. Since $1.75<\tau_y<2$, equality is forced. Both $t_x,t_z$ exceed one, since $U$ is affine and
@@ -386,7 +391,7 @@ Here is an explicit order for choosing constants. Set $D=16(d_{\rm out}+1)$ for 
 
 First consider real midpoints with common active interval, or three points on the same inactive side. In the latter case $\theta\in[0,1)$ forces $D_\theta=0$. If endpoints are of the same type then the center is also of that type. For $A$ this follows from $\tau<1$ and for $E_0$ from $\theta>1$. For $B_f$ use both $\tau>1$ and $\theta<1$. The input inequality applies to $R$ in each case. In $B_f$ the translation is affine within the interval. Its difference between endpoints is at most $C(|\tau_x-\tau_z|+|\theta_x-\theta_z|+|\omega_x-\omega_z|)$ for an absolute constant $C$, since $d\ge10^{-5}$. For the last coordinate in $F$ its squared distance after translation is at most twice its original squared distance plus twice the square of this shift. The coefficient two on $R$ in (8d) pays for this input distance. Take $C_0\ge2$ large enough to cover the $\omega$ terms as well. The lift bits of $t$ agree modulo four at a real midpoint in $\tau$, giving torus distance at most $|\tau_x-\tau_z|$. Sufficiently large $C_1$ therefore suffices for all common types. With different types the endpoints are separated by at least $e$ in $\tau$ or $\theta$. Increase $C_1$ so that $C_1e^2/2\ge 4M+D$.
 
-Next choose $C_2$ so that $C_2e$ covers the worst loss of the earlier terms and $D$ in the case $D_\theta=2$, and choose $C_3$ so that $0.00004 C_3$ covers the corresponding amount including $2C_2$ for $D_\theta=-2$. If the endpoints lie in different intervals, counting the inactive sides as intervals, their $h$ coordinates differ by at least $2e$. Conversely endpoints in one interval have their midpoint there. Thus $C_4$ may now be chosen by the same squared-distance argument, since $h$ has a real midpoint in all low triples. The exponential is convex there. The case with one high endpoint and a low center has $\omega_y-\omega_x\ge e/2$ for the low endpoint $x$, exactly as for $L$ in Section 4. Choose $l$ with $\exp(le/2)\ge3$ and then $C_5$ large enough. A high center is handled by $B_0$ or the original high argument. These choices require only $O_e(M+D)$ for the supremum of the new potential.
+Next choose $C_2$ so that $C_2e$ covers the worst loss of the earlier terms and $D$ in the case $D_\theta=2$, and choose $C_3$ so that $0.00004 C_3$ covers the corresponding amount including $2C_2$ for $D_\theta=-2$. If the endpoints lie in different intervals, counting the inactive sides as intervals, their $h$ coordinates differ by at least $2e$. Conversely endpoints in one interval have their midpoint there. For all low triples $\Delta(h^2)=(h_x-h_z)^2/2$. In the first case this is at least $2e^2$, so choosing $2e^2 C_4$ above $D$ plus twice the supremum of the preceding low terms covers every choice of types across the boundary. The exponential is convex there. The case with one high endpoint and a low center has $\omega_y-\omega_x\ge e/2$ for the low endpoint $x$, exactly as for $L$ in Section 4. Choose $l$ with $\exp(le/2)\ge3$ and then $C_5$ large enough. A high center is handled by $B_0$ or the original high argument. These choices require only $O_e(M+D)$ for the supremum of the new potential.
 
 
 \paragraph{Compatibility.}
@@ -449,7 +454,7 @@ For $Q_+$ require $z\le l(0)$ and
 \[
                  i/m\ge U((r+1)/m)-1+W(r/m),
 \]
-with the latter test in the original units. Each quotient in (4) is decreasing, so this suffices. In both regions $\sigma<V$ by (5b) and the hinge margin, and $\sigma<0.9$ keeps the cells away from the gap at one.
+with the latter test in the original units. Each quotient in (4) is decreasing, so this suffices. In both regions $\sigma<V$ by (5b) and the hinge margin, and $\sigma<0.564$ keeps the cells away from the strip boundaries of $T$ as well as the gap at one.
 
 Each accepted $\tau,\sigma$ cell lies in a single bilinear piece. Its exact average $m_{ij}$ is the value at the center. At mesh $1/100$ in $\tau$ and $1/1000$ in $\sigma$ the right interpolation weights are $(2(i\bmod100)+1)/200$ and $(2(j\bmod10)+1)/20$. Sum the products of the numerators for each profile knot before taking its dot product with $X$. The scalar credit is
 \[
@@ -461,7 +466,12 @@ where the sums run over full accepted triples of indices.
 \paragraph{Accounting for (5a).}
 The removed portion uses two lifts of $t$ and two of $s$. We need to reduce the comparison for $Z_d$ in the affected low slices. This step requires care because a lower profile alone does not bound the amount removed from the actual set.
 
-Before cutting, the low slice of $Z_d(\omega)$ at $\tau$ has a lower comparison obtained by integrating $X(\tau,\sigma)/\mu$ and the free input, using (9) with cut 1 and the actual rate. In the affected range $0.4\le\tau\le0.6$ the part being removed has $\sigma<1$. Apply that same comparison directly to the \emph{remaining} domain of integration. The resulting lower bound is at least the target $Z(\omega,\tau)$ minus $1/(2\mu)$ times the integral of $X(\tau,\sigma)$ over the deleted $\sigma$ interval, once we have the uniform comparison with surplus in Section 9. The factor $1/2$ is for the two $s$ lifts. Thus we use an upper estimate only for the comparison profile.
+Before cutting, the low slice of $Z_d(\omega)$ at $\tau$ has a lower comparison obtained by integrating $X(\tau,\sigma)/\mu$ and the free input, using (9) with cut 1 and the actual rate. In the affected range $0.4\le\tau\le0.6$ the part being removed has $\sigma<1$. Apply that same comparison directly to the \emph{remaining} domain of integration. More precisely, normalize the measure of this slice by $c\mu^d$ with $c$ from Section 9. Write $I$ for the deleted interval in $\sigma$ and $J$ for the low $\sigma$ window after gaps. If $B_{\rm free}$ denotes the normalized lower contribution from the free row, the retained measure in these units is at least
+\[
+ B_{\rm free}+\frac{1}{2\mu}\int_{J\setminus I} X(\tau,\sigma)\,d\sigma
+ \ \ge\ Z(\omega,\tau)-\frac{1}{2\mu}\int_I X(\tau,\sigma)\,d\sigma .
+\]
+Here Section 9 gives the inequality with the entire $J$ on the left and just $Z$ on the right. Subtract the integral over $J\cap I$ and use nonnegativity. The free row is unchanged. The factor $1/2$ is for the two $s$ lifts. Thus we use an upper estimate only for the comparison profile.
 
 With $S=10^9$, check at the knots that
 \[
@@ -577,7 +587,7 @@ Since $m\le1.5$ and $|p|\le0.08$, the respective second derivative upper bounds 
 \[
  (1.7(1.5)^2+0.2(1.5))S/2=2.0625S,\qquad 1.7(0.08)^2S/2=0.00544S.
 \]
-On each rectangle of bilinear interpolation $h$ varies by at most $1.5/1000+0.08/100<0.0024$. If any corner has a nonzero strip term, the whole rectangle lies between $2\epsilon$ and $0.2424$. Hence (10d) is available there off the gaps. If a rectangle meets an active interval, (10e) has been subtracted at all four corners. At a point in an active interval interpolate the formula with $X^-$ over the entire rectangle, even if it extends outside the active range. At an inactive point interpolate the full formula with $X$. The corner estimates for the smaller formula remain valid for the larger one. If all four strip terms vanish, use zero as the lower estimate for the extra region. For the core always use zero for this term. This treats all switches without interpolating a jump.
+On each low rectangle of bilinear interpolation $h$ varies by at most $1.5/1000+0.08/100=0.0023$. If any corner has a nonzero strip term, the entire rectangle has $0.0001<h<0.2423$, strictly inside $[2\epsilon,0.2424]$. Hence (10d) is available there off the gaps. If a rectangle meets an active interval, (10e) has been subtracted at all four corners. At a point in an active interval interpolate the formula with $X^-$ over the entire rectangle, even if it extends outside the active range. At an inactive point interpolate the full formula with $X$. The corner estimates for the smaller formula remain valid for the larger one. If all four strip terms vanish, use zero as the lower estimate for the extra region. For the core always use zero for this term. This treats all switches without interpolating a jump.
 
 \paragraph{The strip curvature.}
 For (10d), take the differentiation variable to be $v$ or $w=\omega$ and let $k=|h'|\le0.08$ or $k\le1.5$, respectively. Put $J=G_h(x)-G_h(y)$. On the rectangle used above,
@@ -621,7 +631,7 @@ Set $\mu=\lambda+10^{-9}$ and $c=10^{-12}$. We claim that outside the discarded 
 
 Divide the input lower bounds at stage $d$ by $c\mu^d$. The free input dominates $R/\mu$. Replacing $M$ by this value costs at most $M\,10^{-9}/\mu<4$, since the coefficient of the free mass is at most one. For each summand of (10a), changing $1/\lambda$ to $1/\mu$ costs at most $4S\cdot10^{-9}/(64\lambda\mu)<1$, including the larger multiplicity and using unit volume. Here the two summands refer to the two whole regions. In (8b) the analogous bound is $2S(\lambda^{-1}-\mu^{-1})/8<1$. Raising any target rate costs at most $2S\cdot10^{-9}=2$.
 
-For a fixed parameter the slice coordinate lost to the small gap above one and the active interval boundaries has length less than $10^{-12}$. Indeed $e=10^{-18}$, there are fewer than 24241 boundary points and the slope of $U$ in the slice coordinate is at least one. In each positive integral use the bounded comparison profile and remove just the affected slice lengths. This concerns the high and low terms of (9), the outer integral and the $Q$ term of (10), and the innermost slice integrations for $Q_+$ and $Q'$ in (10a), and in (8b). For the latter three, fix the preceding coordinates first so the slice parameter is fixed. The strip and the full cells already respect their outer gaps. In (9) the gap around $\tau=1$ costs at most $2e$ of length, and in (5) the two upper cuts each move by at most $e$. For a generous common bound, each of these at most ten contributions has length loss at most $2\cdot10^{-12}$ times coefficient at most one, remaining integration volume at most three and profile at most $2S$. Thus the losses are together at most $100\cdot10^{-12}\cdot2S<1$. The total change is less than ten. This leaves a surplus above 185.
+For a fixed parameter the slice coordinate lost to the small gap above one and the active interval boundaries has length less than $10^{-12}$. Indeed $e=10^{-18}$, there are fewer than 24241 boundary points and the slope of $U$ in the slice coordinate is at least one. In each positive integral use the bounded comparison profile and remove just the affected slice lengths. In (9) charge the gaps of the appropriate input ($T_d$ or $Z_d$) at each fixed parameter. For (10) this includes the integrated high and low terms and the inner integral defining $Q_Z$. In (10a) the inner argument $\sigma<0.564$ and in (8b) we use $s<0.33$. Neither can meet a discarded boundary of the preceding $T$, since even the boundary neighborhoods of cut 0 have slice coordinate above $0.78$. For (8b) the estimate is asserted only at surviving outer slices. In (9) the gap around $\tau=1$ costs at most $2e$ of length, and in (5) the two upper cuts each move by at most $e$. For a generous common bound, each of these at most ten contributions has length loss at most $2\cdot10^{-12}$ times coefficient at most one, remaining integration volume at most three and profile at most $2S$. Thus the losses are together at most $100\cdot10^{-12}\cdot2S<1$. The total change is less than ten. This leaves a surplus above 185.
 
 To specify the order of induction, first establish the three profile estimates in a given dimension using only earlier dimensions. For $Z_d$ we retain the stronger integral comparison on the affected low slices as explained before (10b). It follows in the very same step by restricting the one-dimensional integral and subtracting only its comparison integrand on the omitted interval. This is valid even if the omitted portion contains gaps, because charging the full comparison integrand can only lower the result. The scalar estimate at dimension $d+1$ now follows by integrating the profile estimates, with (10b) already charged. This proves the claim without assuming any upper bound on the actual slices.
 

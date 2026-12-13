@@ -38,7 +38,7 @@ There is an absolute constant $C$ for which
 \end{theorem}
 First let $N$ go to infinity at fixed $k$. For each such $k$ we will give an explicit bound on $B_k$. The theorem estimates these bounds as $k$ increases. It gives neither a matching estimate for arbitrary sets nor an asymptotic equivalent. The repeated-box step is useful for large $k$ and does not apply at $k=3$.
 
-Let $R_{k,D}(N)$ be the corresponding maximum when every nonconstant word of $k$ integer values of a real polynomial of degree at most $D$ at times $0,\ldots,k-1$ is forbidden. Equalities between some terms are allowed. Reversing the order if necessary gives $R_{k,1}=r_k$. At a stage with $2D<k$ we pass from $D$ to $2D$ by forming sums of squares. We first establish the geometric part of the argument, independently of $N$.
+For a positive integer $D$ let $R_{k,D}(N)$ be the corresponding maximum when every nonconstant word of $k$ integer values of a real polynomial of degree at most $D$ at times $0,\ldots,k-1$ is forbidden. Equalities between some terms are allowed. Reversing the order if necessary gives $R_{k,1}=r_k$. At a stage with $2D<k$ we pass from $D$ to $2D$ by forming sums of squares. We first establish the geometric part of the argument, independently of $N$.
 
 \section{A common denominator on repeated visits}
 
@@ -46,7 +46,7 @@ A modular polynomial word is a sequence $x(t)\in[0,1)^d$, $0\le t<k$, such that 
 
 Assume $4D<k$ and set $Q=k^{10D}$. Divide the unit cube into $Q^d$ half-open boxes of side $1/Q$ using the same grid in every coordinate.
 \begin{lemma}\label{den}
-Suppose $s=4D+1$ distinct times in a set $S$ visit one box. There are rational polynomials $B,A_1,\ldots,A_d$ such that
+Let $S$ consist of exactly $s=4D+1$ distinct integer times visiting one box. If there are more visits, choose any $s$ of them. There are rational polynomials $B,A_1,\ldots,A_d$ such that
 \[
   B\ne0,\qquad \deg B\le D,\qquad \deg A_i\le2D,\qquad
                  B(t)y_i(t)=A_i(t)\quad(t\in S).                  \tag{1}
@@ -68,7 +68,7 @@ We claim $\dim W_D\le3D+1$. Otherwise we could extend the $2D+1$ independent col
 Indeed $3D+2\le k$ and $3D+2+D(2D+1)+D(D+1)<10D(D+1)$. This contradicts integrality.
 
 \emph{Growth under the shift in degree.}
-We have $W_{b+1}=W_b+T W_b$. For $b\ge1$ multiplication by $T$ maps $W_b/W_{b-1}$ onto $W_{b+1}/W_b$. Thus the dimension increments are nonincreasing. If $W_0=V_D$, the increments are at most one. Otherwise $\dim W_0\ge D+2$, so the first $D$ increments total at most $2D-1$. The last of these increments is at most one. In both cases,
+We have $W_{b+1}=W_b+T W_b$. For $b\ge1$ multiplication by $T$ maps $W_b/W_{b-1}$ onto $W_{b+1}/W_b$. Thus the dimension increments are nonincreasing. If $W_0=V_D$, then $W_b=V_{D+b}$ by the shift identity, with increments at most one. Otherwise $\dim W_0\ge D+2$, so the first $D$ increments total at most $2D-1$. The last of these increments is at most one. In both cases,
 \[
                    \dim W_{2D-1}\le3D+1+(D-1)=4D<s.
 \]
@@ -84,7 +84,7 @@ Indeed the leading coefficient in interpolation of $z^jP(z)$ on $S$ vanishes for
 
 \section{From one box to the entire word}
 
-Put $\delta_d=\exp(-d^{3/4})$. Require the $k$ values of $\|x(t)\|^2$ to lie in one interval of width $\delta_d$. Below we use the following elementary observation. If polynomials $P_i$ have fixed bounded degree and satisfy $|P_i(z)|\ll_k\sqrt d$ on $[L,2L]$ for $L\gg_k d^{3/4}$, then
+Put $\delta_d=\exp(-d^{3/4})$. Use the Euclidean squared norm $\|x\|^2=\sum_i x_i^2$ of the chosen representatives in $[0,1)^d$, even when $d=1$. Require the $k$ values of $\|x(t)\|^2$ to lie in one interval of width $\delta_d$. Below we use the following elementary observation. If polynomials $P_i$ have fixed bounded degree and satisfy $|P_i(z)|\ll_k\sqrt d$ on $[L,2L]$ for $L\gg_k d^{3/4}$, then
 \[
                   |P_i(t+1)-P_i(t)|\ll_k d^{-1/4}
                            \quad(0\le t<k-1).                      \tag{2}
@@ -109,7 +109,7 @@ The finite list of nonzero $B$ is bounded away from zero on $[d,2d]$ for large $
 \end{proof}
 
 \paragraph{Removing wraps.}
-Exclude $x$ in which some coordinate is within $d^{-1/8}$ of a multiple of $1/M$. The bound (2) ensures consecutive values of $M P_i(t)$ have the same integer part for all sufficiently large $d$. Consequently $\{M x_i(t)\}$ has consecutive differences $O_k(d^{-1/4})$. Its $(D+1)$st differences are integers since it agrees with $M U_i$ modulo one. Their absolute values are at most $2^D$ times the largest consecutive difference, hence they vanish. Newton interpolation makes each folded coordinate an ordinary polynomial of degree at most $D$.
+Exclude $x$ in which some coordinate is within $d^{-1/8}$ of a multiple of $1/M$. On a retained word, $M P_i(t)$ has distance greater than $M d^{-1/8}$ from the integers by congruence. Its step is $O_k(M d^{-1/4})$ by (2), too small to cross an integer for large $d$. Consequently $\{M x_i(t)\}$ has consecutive differences $O_k(d^{-1/4})$. Its $(D+1)$st differences are integers since it agrees with $M U_i$ modulo one. Their absolute values are at most $2^D$ times the largest consecutive difference, hence they vanish. Newton interpolation makes each folded coordinate an ordinary polynomial of degree at most $D$.
 
 \section{How many boxes can we keep?}
 Let $m=\lceil k/(4D)\rceil$ and put
@@ -148,7 +148,7 @@ Take a nonzero $H\in\Z[z]$ of degree $r\le k$ with $(z-1)^{D+1}\mid H$. Change i
 Keep $x\in[0,1/C_H)^d$. As before, restrict $\|x\|^2$ to an interval of width $\delta_d$. We prove the same folding assertion with a fixed multiplier and the same gaps. The cost of this alternative is $a_{\rm rec}=\log C_H$.
 
 \paragraph{Extending coordinate sequences.}
-Let $\D=E-1$. For a coordinate sequence $x(t)$ of a modular polynomial word, $\D^{D+1}x$ is integral. Hence $H(E)x$ is integral wherever defined in the original $k$ slots. Each sign of the coefficients has mass $C_H$, so these integers have magnitude below one. They vanish. Continue by $H$ from the first $r$ slots. This is consistent also when $r=k$. Put $w=\D^{D+1}x$. The recurrence for $w$ has polynomial $H/(z-1)^{D+1}$, of leading coefficient $A$. Its first $r-D-1$ entries are integral, so $A^i w(i)\in\Z$ by induction. In order zero $w=0$.
+Let $\D=E-1$. For a coordinate sequence $x(t)$ of a modular polynomial word, $\D^{D+1}x$ is integral. Hence $H(E)x$ is integral wherever defined in the original $k$ slots. Each sign of the coefficients has mass $C_H$, so these integers have magnitude below one. They vanish. Continue by $H$ from the first $r$ slots. This is consistent also when $r=k$. Put $w=\D^{D+1}x$. The recurrence for $w$ has polynomial $H/(z-1)^{D+1}$, of leading coefficient $A$. Its first $r-D-1$ entries are integral, so $A^i w(i)\in\Z$ by induction. Indeed for $i\ge r-D-1>0$, multiply the recurrence for $A w(i)$ by $A^{i-1}$, which clears the denominators of all preceding terms by the induction hypothesis. In order zero $w=0$.
 
 Write $H=(z-1)^l V_0$ with $V_0(1)\ne0$. By the Euclidean algorithm choose $U,V\in\Z[z]$ and $M_0\in\Z_{>0}$ with $U(z)(z-1)^{D+1}+V(z)V_0(z)=M_0$. Put $b=k+\max(0,\deg U)$, taking $b=k$ for $U=0$, and $M=A^b M_0$. Then
 \[
@@ -158,7 +158,7 @@ Write $H=(z-1)^l V_0$ with $V_0(1)\ne0$. By the Euclidean algorithm choose $U,V\
 Indeed $A^b U(E)w$ is integral on these slots. Thus $P$ is an ordinary polynomial on the continuation.
 
 \paragraph{Bounding the polynomial.}
-Write $S(t)$ for the sum of squares of the $d$ continued sequences. Since $G(1)=0$, $S(t)-S(0)$ satisfies the recurrence $G$. With $L_0=2+\|G\|_1$, forward substitution from its first $k$ values bounds its magnitude by $L_0^t\delta_d$. Hence $S(t)\le2d$ up to $t=\lfloor d^{3/4}/(2\log L_0)\rfloor$ for large $d$. The fixed linear combinations giving $P$ have size $O_k(\sqrt d)$ up to half that time. Applying (2) on the last half of this shortened interval, then deleting the same gaps around multiples of $1/M$, gives ordinary polynomial coordinates $\{M x_i(t)\}$ of degree at most $D$, exactly as in Section 3.
+Write $S(t)$ for the sum of squares of the $d$ continued sequences. Since $G(1)=0$, $S(t)-S(0)$ satisfies the recurrence $G$. With $L_0=2+\|G\|_1$, forward substitution from its first $k$ values bounds its magnitude by $L_0^t\delta_d$. Hence $S(t)\le2d$ up to $t=\lfloor d^{3/4}/(2\log L_0)\rfloor$ for large $d$. The fixed linear combinations giving $P$ have size $O_k(\sqrt d)$ up to half that time. Applying (2) on the last half of this shortened interval, then deleting the same gaps around multiples of $1/M$, gives ordinary polynomial coordinates $\{M x_i(t)\}$ of degree at most $D$, as in Section 3. Here it is $P$ itself that is congruent to $Mx$, so its steps are compared directly with $M d^{-1/8}$.
 
 \paragraph{Existence of inexpensive recurrences.}
 The basic choice $H=(z-1)^{D+1}$, $G=(z-1)^{2D+1}$ costs $D\log 2$. To improve it set

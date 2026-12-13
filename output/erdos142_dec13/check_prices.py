@@ -50,7 +50,8 @@ def tests():
     assert 10*kappa < overshoot
     # Bounds for the harmonic sum and the product inequality.
     assert (sigma+1)/(sigma-1)==200000001
-    assert Q(146,100)**500 > 2*kappa**(-2)
+    assert Q(146,100)**498 > 16*kappa**(-2)
+    assert max(max(y,x/y) for x,y in zip(a,b)) == Q(233720000,170703229)
     assert 1+12*kappa<1+100*kappa
     r=Q(1,1)/min(a)
     assert 1/(1-r/(1-2*kappa))-1/(1-r)<50*kappa

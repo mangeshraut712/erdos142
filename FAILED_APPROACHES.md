@@ -2,6 +2,8 @@
 >
 > The material below preserves the earlier research record. Later estimates and their dependencies are described in the study guide.
 
+> **13 December 2026 corrections.** The raw walk value has the wrong midpoint sign, projecting two copies can repeat a source site, and clipping a torus window can change its length after gap deletion. See the [examples and repairs](docs/audits/REVIEW_21.md).
+
 > **11 December 2026 correction.** The November full-frame estimate has an explicit counterexample. The proposed physical shift bound also fails for quadratic quarter cells. Each correction gives the corresponding valid statement. [Spectral correction](docs/audits/CR26_CANONICAL_CEILING_20261211.md) · [Geometric correction](docs/audits/GEOMETRY_20261211.md) · [Current target](docs/audits/LOCAL_TARGET_20261211.md)
 >
 > The material below records the earlier state of the argument.

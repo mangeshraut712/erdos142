@@ -1,6 +1,8 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <!-- Copyright 2026 Mangesh Raut -->
 
+> **13 December 2026** · [Mathematical review of all 21 working papers](REVIEW_21.md)
+
 > **11 December 2026 correction.** Begin with the December proof of the local corollary, the spectral and geometric corrections, and the growing-block bound on endpoint completion. The November integration is historical. [Local target](LOCAL_TARGET_20261211.md) · [Chirp frame](CR26_CANONICAL_CEILING_20261211.md) · [Quarter cells](GEOMETRY_20261211.md) · [Endpoint completion](LOW_MEAN_FOURIER_20261211.md)
 
 Under the original low-completion test, a linear host of any rank has a Bohr subhost with a fixed multiplicative density increase. Each step adds at most $O(\log^8(2/a))$ frequencies. On regular parents, using a radius proportional to the Bohr width gives a high-completion parent even from logarithmic density. The high-completion case remains open. [Linear inverse theorem](LOCAL_INVERSE_NESTED_20261211.md) · [Iteration and radii](LOCAL_INVERSE_REGULAR_LEDGER_20261211.md) For mixed hosts see the [smoothing marginal](MIXED_RETENTION_20261211.md), [distribution of missing vertices](COMPLETION_TIPS_20261211.md), [entropy bound for their spectrum](TIP_SPECTRUM_20261211.md), and [cell increment](COMPLETION_CELL_INCREMENT_20261211.md). The [extremal scale estimates](EXTREMAL_PROFILE_20261211.md) bear directly on the official question.

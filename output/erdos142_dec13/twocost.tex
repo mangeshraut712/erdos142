@@ -68,7 +68,7 @@ There is a regular neighborhood $U$ and a probability law $C$ on $V^+$ with
           h\ll \frac{H^2}{J}g\log L,\quad
           h_0\ll\frac{H^2}{J}g .                        \tag{3}\label{rbound}
 \end{align}
-Here $h$ is the number of additional frequencies and $h_0$ the number marked as distinguished. Inherited widths are between $w/(R_*L)^{O(1)}$ and $\lambda w/8$. New widths and integer relations satisfy the conclusion of CB Theorem 1 with a polynomial in $R_* L$ in place of $A_*$. In particular every new width is at least $(R_*L)^{-O(1)}$. All implicit constants are absolute.
+Here $h$ is the number of additional frequencies and $h_0$ the number marked as distinguished. Inherited widths are between $w/(R_*L)^{O(1)}$ and $\lambda w/8$. New widths and integer relations satisfy the conclusion of CB Theorem 1 at $s=2$, $\Lambda=J$, with a polynomial in $R_* L$ in place of $A_*$. In particular every new width is at least $(R_*L)^{-O(1)}$ and the relation multiplier satisfies $k_\xi\le(8J/\delta)^{1/120}$. All implicit constants are absolute.
 \end{theorem}
 
 The first cost decreases when shifts are spread over a larger region. The second need only stay under control. This distinction matters, for instance, when a new shift looks well distributed only after adding an independent earlier shift.
@@ -222,7 +222,7 @@ Apply the frequency estimate in CB Section 2 at parameter $p$. It gives a regula
 \[
         \log[(F'*P_Y)^2]\ge\log b-100p^{-6}.
 \]
-Indeed $Q*\mu_U^{*2}$ is $F'*P_Y$ convolved with the preceding smoothing law, if present. Jensen removes that previous law. Testing the next score on $P_Y$ loses at most another $8T_0/J$, so the total score loss is at most $p^{-4}$.
+Indeed $Q*\mu_U^{*2}$ is $F'*P_Y$ convolved with the preceding smoothing law, if present. Jensen removes that previous law. Testing the next score on $P_Y$ loses at most another $8T_0/J$, so the total score loss is at most $p^{-4}$. The relation multiplier from CB Section 2 is at most $\lfloor\sqrt p\rfloor\le(8J/\delta)^{1/120}$ since $u>\delta/8$.
 
 If $g\le u/2$ we can continue with $F'$. The last cap cannot be reached, since its score is at most $u\le\delta/8$. Thus at some stage $g>u/2$ and $u\ge\log b\ge S/2$. The cost and width estimates give \eqref{rbound} since $\log p\ge(\log L)/600$. Set $C=P_Y$ from that stage and discard one of the two copies of $\mu_U$ by contraction. The total loss is at most $L^{-1/1000}$ for sufficiently large $L$, proving \eqref{still} and Theorem~\ref{twoprice}.
 
@@ -234,7 +234,14 @@ $w_o\le\lambda v/8$. Choose an inner $V$ with the same $\Gamma$ by taking a comm
   V^++\supp\rho\subseteq V_o,\qquad
                 |V_o^+|/|V|\le2                                  \tag{8}\label{nest}
 \end{equation}
-for each of the finitely many prescribed laws $\rho$ in a nonempty set $\mproj$. Use regularity of $V$ with the smaller parameter $\lambda_i=\lambda/1000$ for the superscript on $V$ and for all inner uses of the theorem, retaining the error tolerance $\varepsilon$. Such a $V$ exists by the same averaging as in CB Section 2. In detail, the log size variation within the old shell is at most $2\varepsilon$. Each jump enters the regularity ratio for a log length at most $3\lambda_i$, in an averaging interval of log length at least $\lambda/4$. Thus a log ratio at most $\varepsilon/2$ is available. Condition \eqref{nest} holds, for example, when $\supp\rho\subseteq B(\Gamma,\lambda w_o/10)$. Taking $\lambda_i$ only reduces the width choices in Theorem~\ref{twoprice} by polynomial factors. Equivalently use the cap $1000R_*$ in its application.
+for each of the finitely many prescribed laws $\rho$ in a nonempty set $\mproj$. Use regularity of $V$ with the smaller parameter $\lambda_i=\lambda/1000$ for the superscript on $V$ and for all inner uses of the theorem, retaining the error tolerance $\varepsilon$. Such a $V$ exists by the same averaging as in CB Section 2. In detail, the log size variation within the old shell is at most $2\varepsilon$. Each jump enters the regularity ratio for a log length at most $3\lambda_i$, in an averaging interval of log length at least $\lambda/4$. Thus a log ratio at most $\varepsilon/2$ is available. Condition \eqref{nest} holds, for example, when $\supp\rho\subseteq B(\Gamma,\lambda w_o/10)$.
+
+\paragraph{The two regularity parameters.}
+Keep $\lambda$ for $B^\pm,V_o^\pm$ and for the hypothesis $w\le\lambda v/8$ of Theorem~\ref{twoprice}. The stronger $w\le\lambda_i v/8$ need not hold. In Sections 2--3 use $\lambda_i$ for $V_z,W$ and the neighborhoods constructed inside $W$, using cap $1000R_*$ in the frequency estimate. The only link to the outer widths in that proof is the sampler's support condition. With $U'$ as in Section 2 each inherited coordinate of $V^++U'+U'$ has width at most
+\[
+       (1+\lambda_i)w+2\lambda_i w/8\le2w\le\lambda v .
+\]
+Thus $\supp F+V^+\subseteq B^+$ also after a provisional smoothing. The sampling volume ratio remains $|B^+|/|B|\le1+\varepsilon$. All inner width losses are still polynomial in $R_*L$, and regularity of the output here is at $\lambda_i$.
 
 Choose an integer $s$ and a price $J$ with
 \[
@@ -256,7 +263,7 @@ Assume \eqref{nest}, \eqref{sflat}, and let $L\le q\le10^5 L$ be integral. For t
      q\log b_q(\rho)&\le10^{-4}J \qquad(\rho\in\mproj).
  \end{split}\tag{10}\label{initial}
 \end{equation}
-There is a law $C$ on $V^+$ and a regular $U$ as in Theorem~\ref{twoprice}, with $g\ge0.01$ and costs \eqref{rbound}. Put
+There is a law $C$ on $V^+$ and a regular $U$ as in Theorem~\ref{twoprice} with the inner parameter just specified, with $g\ge0.01$ and costs \eqref{rbound}. Put
 \[
        Z_0=\varphi*C*\tilde C*\mu_U^{*2},\qquad b_*=[\varphi Z_0].
 \]
@@ -287,7 +294,7 @@ Run the biased sampling experiment at order $q$ from $\mu_V$ with input $\varphi
 \end{equation}
 Indeed the unshifted pair of samples has density $Z_\varphi^q/b_q(\mu_V)^q$ relative to $\mu_V^{\otimes 2}$. For fixed $t,t'$ from $\rho$ the equality $y+t=y'+t'$ permits at most $|V|$ pairs. On every such pair $Z_\varphi(y,y')=Z_\varphi(t,t')$ by translation invariance and symmetry. This proves \eqref{start} on averaging over $t,t'$.
 
-By Markov, a union bound and \eqref{initial}, the probability of $R(P)>0.001J$ tends to zero. Also $D(P)\le3qL+\log 2$ with probability tending to one. The expected fraction of pairs giving $Z_\varphi<1.055$ under $P$ is at most $(1.055/1.06)^q$, so we can also arrange $[(\varphi*P)^2]\ge1.05$. The score at $P$ is at least
+By Markov, a union bound and \eqref{initial}, the probability of $R(P)>0.001J$ is at most $2\exp((2\cdot10^{-4}-0.002)J)$, tending to zero. Also $D(P)\le3qL+\log 2$ with probability tending to one. The expected fraction of pairs giving $Z_\varphi<1.055$ under $P$ is at most $(1.055/1.06)^q$, so we can also arrange $[(\varphi*P)^2]\ge1.05$. The score at $P$ is at least
 \[
        \log(1.05)- (3qL+\log 2)/H-0.001>0.044
 \]
@@ -325,7 +332,11 @@ Indeed $\|W\|_{s/(s-1)}\le\exp(1/200)$. Thus
         \log\frac{[\varphi Z_0]}{[(W*\tilde\rho)Z_0]}
                                   \ge 0.995\log b_*-0.007>0.032
 \]
-if the denominator is positive. If $W\le\exp(0.001)(W*\tilde\rho)$ pointwise the same conclusion with $W$ in the denominator holds with $0.031$ in place of $0.032$. All these statements are uniform in the weight. No list or covering of the weights is required.
+if the denominator is positive. Under the pointwise comparison $W\le\exp(0.001)(W*\tilde\rho)$ we obtain
+\[
+          [\varphi Z_0]>\exp(0.031)[W Z_0]
+\]
+even when $[W Z_0]=0$. All these statements are uniform in the weight. No list or covering of the weights is required.
 
 \paragraph{Interpretation for a weighted input.}
 For an indicator $I$ with $IW$ supported on $B$, let $a=[IW]>0$ and $\varphi=IW/a$. If the hypotheses above and the pointwise comparison on $W$ hold, and $[W Z_0]>0$, the new weight $W'=WZ_0/[W Z_0]$ gives
@@ -338,7 +349,14 @@ The denominator is positive here, since $[\varphi Z_0]=b_*>0$. This is one step 
 
 For $s=2$ and $J=L^{2-\omega}$, $0<\omega\le2/5$, condition \eqref{sflat} fails only if CB supplies a gain at rank $O(L^{2-\omega}g\log L)$. Otherwise the comparison \eqref{comparison} has rank at most $O(L^{2+\omega}g\log L)$. This improves the power $2+2\omega$ in the constrained calculation in CB for obtaining a strict separation, with the margin here expressed relative to the achieved second moment. The marked count saves the factor $\log L$. For a growing $s$, taking $J=H/\sqrt{s}$ instead balances the ranks in the two alternatives at $O(\sqrt{s}\,L^2g\log L)$.
 
-For length three the starting moment in \eqref{initial} occurs on one side in CB Section 7 when its translate tests fail. The extra small reduction from $V_o$ to $V$ is harmless if those translate tests are made on the inner set and its half and the pair of uniform samples is taken in the inner set from the outset. This usage by itself gives an increase on an unweighted indicator.
+For length three, under the size and regularity assumptions of CB Section 7, the starting moment $b_q(\mu_V)\ge1.06$ occurs on one side when the translate tests fail. Use the smaller regularity error of the present note, test the inner set and its half and take both uniform samples in the inner set from the outset. The shell estimates use only the width upper bound on $V$. The center selection there gives a normalizing density $d$ at least
+\[
+     U_0-3(U_0-a+U_0\varepsilon)\ge (1-10^{-6})a,
+     \qquad U_0=(1+10^{-7})a ,
+\]
+where $a$ is the parent density. Thus both $g\ge10^{-3}/4$ on failure of \eqref{sflat} and $g\ge0.01$ in Theorem~\ref{simul} give a positive actual log gain $g+\log(d/a)$ or more on a translate of the output neighborhood or its half.
+
+The starting moment alone gives an unweighted increase without any comparison to previous laws. Indeed use the order-$q$ sampler with $H=10^8L^2$ and $R\equiv0$. As in the proof of Theorem~\ref{simul} the score exceeds $0.044$, so Theorem~\ref{twoprice} applies. Comparisons to prescribed laws require the additional hypotheses of Theorem~\ref{simul}.
 
 There are two limitations. First, the rank is charged to $g=\log\|\varphi*\mu_U\|_\infty$, which may exceed $\log b_*$ by a large amount. Second, an increase for a tilted input from failure of \eqref{sflat} might be explained by the earlier weight alone. Nor does the starting moment on an unweighted indicator automatically give \eqref{initial} for a specified sequence of weighted inputs. These issues prevent an iteration of \eqref{dual} here. No improved exponent for the interval or conclusion about all exceptional lengths follows from this comparison alone.
 \end{document}

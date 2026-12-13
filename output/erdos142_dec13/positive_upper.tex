@@ -54,7 +54,7 @@ Use an order-$d$ functional as above for $d\ge1$.
        C\left(\frac1d+\sqrt{\frac{\log\log(10N)}{\log(10N)}}\right).
 \]
 \end{enumerate}
-The constant $C$ is absolute. Both conclusions permit them to be intersected with the trivial upper bound one.
+The constant $C$ is absolute. Both conclusions permit them to be intersected with the trivial upper bound one. At $d=1$ that trivial bound suffices, and assigning one to every monomial of degree at most two attains it since no forbidden triple has been tested. In the proofs of the one-step estimates below we always have $d\ge2$.
 \end{theorem}
 
 \paragraph{A consequence of the conditional bound.}
@@ -75,7 +75,7 @@ $\chi_\xi(x)=e(\xi\cdot x/3)$, $e(t)=\exp(2\pi i t)$. Write $Y=F_0$, $\alpha=\cL
 \]
 The zero frequency has $\cL(Y^3)\ge\alpha^3$ by \eqref{mod}, Cauchy--Schwarz and $\cL(Y^2)\ge\alpha^2$.
 
-Suppose $d\ge2$ and $|G|\ge 10/\alpha^2$. Put $U=\alpha+\alpha^2/20$. If every affine hyperplane has mean at most $U$ under every allowed condition, then for each $\xi\ne0$
+Suppose $|G|\ge 10/\alpha^2$. Put $U=\alpha+\alpha^2/20$. If every affine hyperplane has mean at most $U$ under every allowed condition, then for each $\xi\ne0$
 \[
            |\cL(|h|^2 F_\xi)|\le \cL(|h|^2(U-Y)).
 \]
@@ -89,7 +89,7 @@ To see this, average the four quadratic expressions with weights $i^j$ for $j=0,
        \sum_{\xi\ne0}|\cL(F_\xi^3)|
          \le 2\cL(Y(U-Y))\le2\alpha(U-\alpha).
 \]
-This contradicts the two Fourier identities. Hence some condition and hyperplane give mean above $U$. Restrict to it and identify it with $\mathbb F_3^{n-1}$.
+Here the summation uses the polynomial identity $\sum_\xi |F_\xi|^2=Y$ after Boolean reduction, so it remains valid after multiplying by $U-Y$. The lower bound from the cubic identity is $\alpha^3-\alpha/|G|\ge0.9\alpha^3$, whereas the last upper bound is $0.1\alpha^3$. Hence some condition and hyperplane give mean above $U$. Restrict the conditioned functional to it and identify it with $\mathbb F_3^{n-1}$.
 
 Each step consumes one order and reduces the reciprocal of the current mean by at least $1/21$. Starting at $\alpha$ the process fails in at most $\lceil21/\alpha\rceil+1$ tests, when the order or size hypothesis fails. This proves part 1 since $\log(10/\alpha^2)=O(1/\alpha)$.
 
@@ -102,7 +102,9 @@ For a list of $r$ frequencies and widths $0<v_\xi\le1/8$, put
         B(\Gamma,v)=\{x:\ \|\xi x/M\|_{\T}\le v_\xi
                                            \text{ for every }\xi\in\Gamma\}.
 \]
-For $0<\epsilon\le1/10$ and a rank allowance $R\ge r,1$, put $\lambda=\epsilon/(100R)$. A set is regular if the difference between the sets at $(1+\lambda)v,(1-\lambda)v$ has size at most $\epsilon |B|$. Any initial widths can be multiplied by a common number in $[1/2,1]$ to make the set regular. Here is the proof. The ratio of sizes at $2v$ and $v/2$ is at most $9^r$, by dividing every coordinate into at most nine cells of length at most $v_\xi/2$ and taking differences inside a largest joint cell. Average the log size increase from $(1-\lambda)e^t v$ to $(1+\lambda)e^t v$ over $-\log 2\le t\le0$. Each jump in log size contributes over a length at most $3\lambda$, giving an average at most $3\lambda r\log(9)/\log 2\le\epsilon/2$. This suffices.
+Repeated frequencies may have separate widths and count separately toward the rank. For $0<\epsilon\le1/10$ and a rank allowance $R\ge r,1$, put $\lambda=\epsilon/(100R)$. A set is regular if the difference between the sets at $(1+\lambda)v,(1-\lambda)v$ has size at most $\epsilon |B|$, using the same defining inequalities also at the perturbed widths.
+
+Any initial widths can be multiplied by a common number in $[1/2,1]$ to make the set regular. Average the log size increase from $(1-\lambda)e^t v$ to $(1+\lambda)e^t v$ over $-\log 2\le t\le0$. The entire range goes from $(1-\lambda)v/2$ to $(1+\lambda)v$. The size ratio between these extremes is at most $5^r$. Indeed each large coordinate interval can be divided into five cells of length at most the smaller width since $4(1+\lambda)/(1-\lambda)<5$. Subtracting a fixed point of the largest joint cell from all its points gives distinct elements of the smaller set. Each jump in log size contributes over a length at most $3\lambda$, giving an average at most $3\lambda r\log(5)/\log 2\le\epsilon/2$. This suffices since $e^{\epsilon/2}-1\le\epsilon$.
 
 Let $V=B(\Gamma,v)$ be regular. Suppose that no translate of $V$ has mean exceeding $U\le2$ under any allowed condition. For every $\xi$, add this frequency, with width $\epsilon/100$, taking initial inherited widths $\lambda v/4$, then regularize. Suppose no translate of any resulting $J_\xi$ has mean exceeding $U$ under any such condition. At a fixed $z\in G$ put
 \[

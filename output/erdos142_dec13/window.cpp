@@ -111,5 +111,6 @@ int main() {
         cout<<"\n";
     }
     cerr<<N*N*B<<" weights, sum "<<sum<<", min "<<minimum<<", max "<<maximum<<", margin "<<margin<<"\n";
-    check(margin>0);
+    check(N*N*B==490496 && sum==286540840617LL);
+    check(minimum==22680 && maximum==1113615 && margin==697);
 }

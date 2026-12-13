@@ -156,7 +156,10 @@ Here $\binom nm\ge(n/m)^m$ follows by comparing the factors $(n-j)/(m-j)$. Thus
 \[
       \|Z_f\|_n\ge (1-v/64)(1+v\log(4)/5)>1+v/4 .
 \]
-For the strict inequality one may use $v\le1$ and $\log4> 4/3$, the latter by integrating $1/x$ on $[1,2]$ against its tangent lower bound at $3/2$.
+Indeed $\log 4>4/3$ by integrating $1/x$ on $[1,2]$ against its tangent lower bound at $3/2$. Using the actual range $0<v\le1/64$, we have
+\[
+    (1-v/64)(1+4v/15)-(1+v/4)=v(1-4v)/960>0.
+\]
 
 Apply \eqref{samplefact} to $P_1,f,W$ with $\tau=v/16$. This gives $P'$ and $F'=\E_{P'} f_y$ such that $[W(F')^2]\ge1+3v/16$. Its logarithmic cost relative to $P$ is at most
 \[
@@ -224,9 +227,9 @@ The maximum exists on the compact simplex over $\supp P_0$.
 
 Here is one explicit instantiation. Let $I$ be the indicator of a set in an odd cyclic group with no nonconstant modular three-term progression. The inverse of two in this group is used for division by two. Embed an interval of length $N$ into a circle of order $2N+1$ to obtain this condition from ordinary progression avoidance. Choose finite nonempty sets $B,U_0,V_0$ and a set $\Omega$ with
 \[
-       (B-U_0)\cup(B-V_0)\subseteq\Omega .
+       (B-U_0)\cup(B-V_0)\subseteq\Omega,\qquad |\Omega|\le 2|B|.
 \]
-Sites in $\Omega$ have mass $1/|B|$. Fix a center $a_0$, and write
+Sites in $\Omega$ have mass $1/|B|$, giving the total mass bound of Section 1. Fix a center $a_0$, and write
 \[
  \alpha=\E_{x\in B}I(a_0+x),\qquad
  \beta=\E_{x\in B}I(a_0+x/2) .
@@ -256,7 +259,9 @@ One can also put $g$ on the prescribed side with shifts in $U_0$. Use $f$ on the
 \paragraph{Relation to the local neighborhoods.}
 For example take the symmetric regular neighborhoods from the accompanying note on convolution bounds. Use $\Omega=B^+$, $V_0$ sufficiently narrow that $B+V_0\subset B^+$, and $U_0$ a still narrower regular set for which $U_0+V_0^-\subseteq V_0$. Take $S$ to consist of the occupied displacements in $V_0^-$. Only the relative size of $S$ is needed. The center selection in the length-three argument there works with the uniform law on $V_0^-$ in place of the difference law for the third average. Indeed the upper density test is now on translates of $V_0^-$ itself. For the lower mean the entire support still moves the old coordinates by less than the width of the inner strip, and the very same boundary count applies. If the upper tests fail to give an increase, this gives density at least $0.999$ times the parent density on $V_0^-$ as well as in the two averages on $B$. Regularity gives $|V_0^-|\ge(1-\varepsilon)|V_0|$. Thus one may use $L=\log(4/\text{parent density})$. The mass condition in \eqref{twoscales} requires regularity error at most $1/(256R^2)$.
 
-The two norm bounds in \eqref{twoscales} are additional hypotheses. A failure is itself a test for the companion note. For instance, fix $R,T\ge 2$. If $[G_C^2]>1+1/(256R^2)$ at the smaller cost, take $\delta$ less than half the logarithm of that lower bound and $\Lambda=C_R L$ with $C_R$ sufficiently large. The input is the normalized second family on $B$ and the shift law is reflected because of the sign of translation. The cost relative to $V_0^+$ differs from that relative to $Q$ by $\log(|V_0^+|/|V_0|)$. The local alternative gives a positive log gain and $O_R(L g\log(2L))$ additional frequencies for log gain $g$. For a failure of the fourth moment test, use order four and $\Lambda=C_T L^2$, with $\delta$ smaller than $\min(1,\log T)$. Both invocations use regularity and width conditions at the corresponding tolerance. One can arrange these simultaneously for fixed $R,T$ by making the regularity error and all width ratios small enough at the outset.
+The two norm bounds in \eqref{twoscales} are additional hypotheses. A failure is itself a test for Theorem 1 of \emph{Convolution bounds from predicting several translates at once}. Fix $R,T\ge2$, set $b_R=\log(1+1/(256R^2))$, and take a common $0<\delta<b_R/2$. Use the regularity, width and rank assumptions of that theorem for both tests at the outset. The input is the normalized second family on $B$ at shift zero. Reflect the law $C$ because of the sign of translation. The integrals agree since the supports lie in $\Omega$, and the cost relative to $V_0^+$ increases by only $\log(|V_0^+|/|V_0|)\le1$.
+
+If $[G_C^2]>\exp(b_R)$, use order two with $\Lambda=C_R L$. The penalized log moment is greater than $b_R-(L+1)/\Lambda\ge\delta$ for sufficiently large $C_R$. This gives $O_R(L g\log(2L))$ additional frequencies for a log gain $g$ on the normalized input. If $[G_C^4]^{1/2}>T$, use order four with $\Lambda=C_{R,T}L^2$. The corresponding score exceeds $2\log T-(64L^2+1)/\Lambda\ge\delta$ for sufficiently large $C_{R,T}$. In both cases enlarge the constants to ensure $\Lambda\ge(10^6s'/\delta)^{180}L$ at the chosen order $s'=2,4$. Here $\delta$ can be fixed as $b_R/3$.
 
 \paragraph{What the argument does not supply.}
 The progress in \eqref{budget} concerns a norm of a convolution. It is not a sequence of increases of the density on nested arithmetic progressions. For $s=2$, if $a(P)$ grows, then the energy in the companion argument grows at twice that rate. But a large part of the energy can move into a very small part of the underlying set before many increases have occurred. The alternative \eqref{obstacle} identifies exactly the failure of the sufficient test \eqref{test}. It need not prevent other ways of increasing the norm. We have no uniform exclusion of this concentration, and no improved unconditional exponent for $r_3(N)$ from the present result.

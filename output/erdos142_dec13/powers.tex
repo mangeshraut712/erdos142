@@ -59,7 +59,7 @@ We first isolate a contradiction in a probability space involving nearly disjoin
 
 The second part supplies the finite collections themselves. We make the preceding argument work in an integer box where all allowed progressions would have to move in just a few residue classes. There is a potential problem if the nested restrictions have already caused concentration on these same classes. We control the number of independent congruence conditions using a lattice with auxiliary coordinates for the frequencies. Integer relations prevent most of these coordinates from costing a dimension. The recursion is an induction at a smaller density parameter.
 
-Throughout, $L$ tends to infinity. The desired log gain $T$ will be specified in Section 5. Constants marked absolute are independent of these choices. Put
+Throughout, $L$ tends to infinity. The scalar price $H$ used in Sections 2--4 is separate from the function $H(x)$ in the theorem. The desired log gain $T$ will be specified in Section 5. Constants marked absolute are independent of these choices. Put
 \[
   a=10^{-4},\qquad H=10^6 L^2,\qquad H_c=L^{3/2},
        \qquad D_*=10^{30}L^2\log L .
@@ -113,7 +113,7 @@ with zero moment given score $-\infty$. The maximum exists if the initial moment
 \begin{equation}\label{stab}
   [W(F_U-F')^2]\le b\big(\exp(m/J)-1+1/J\big).
 \end{equation}
-Indeed $[W F_U^2]\le b\exp(m/J)$. For $y\in\supp P'$ vary $P'$ to $(P'-t\delta_y)/(1-t)$ for $0<t<P'(y)$. This increases the cost by at most $-\log(1-t)$ and so stays feasible for small $t$. At $t=0$ the right derivative of the log moment is $2-2[WF'f_y]/b$. Maximality bounds it above by $1/J$. Thus $[W F'F_U]\ge b(1-1/(2J))$, which proves \eqref{stab}.
+Indeed $[W F_U^2]\le b\exp(m/J)$. For $y\in\supp P'$ vary $P'$ to $(P'-t\delta_y)/(1-t)$ for $0<t<P'(y)$. This increases the cost by at most $-\log(1-t)$ and so stays feasible for small $t$. At $t=0$ the right derivative of the log moment is $2-2[WF'f_y]/b$. Maximality bounds the log moment increase by $-\log(1-t)/J$, so its right derivative is at most $1/J$ even if the maximizing atom in the cost changes. Thus $[W F'F_U]\ge b(1-1/(2J))$, which proves \eqref{stab}.
 
 \section{An increase from a stable pair}\label{gram}
 
@@ -160,7 +160,7 @@ Assume $\|K_f\|_m\ge 0.7$ after interchanging sides if necessary. Put $W=G^2/A$ 
 For the odd integer $n=16m+1\le17m$, monotonicity on the entire real line and nonnegative kernel moments give
 \[
   \E Z^n\ge \E(K_f+0.998)^n
-     \ge {n\choose m}0.998^{n-m}(1/4)^m\ge 0.998^n4^m .
+     \ge \binom{n}{m}0.998^{n-m}(1/4)^m\ge 0.998^n4^m .
 \]
 We used $\binom nm\ge(n/m)^m$. In particular $M=(\E Z^n)^{1/n}>1.08$. The inequality $0.998^{17}4>1.08^{17}$ can be checked by taking integer powers.
 
@@ -191,7 +191,7 @@ Every maximizer in these rounds has $[W F_{P'}^2]\le 2L^{4a}$ by H\"older. Equat
 \[
        2L^{4a+1/20}\big(\exp(L^{11/10}/H)-1+1/H\big) .
 \]
-For either initialization the corresponding bound is $K^2(\exp(L^{11/10}/H_c)-1+1/H_c)$. Both bounds are $o(L^{-1/4})$.
+For either initialization the corresponding bound is $K^2(\exp(L^{11/10}/H_c)-1+1/H_c)$. Both bounds are $o(L^{-1/4})$. In the first case use $4a+1/20+11/10-2<-1/4$, and in the second use $2a+11/10-3/2<-1/4$.
 
 On either side remember its own most recent maximizer, prior to the edge update. The current law on this side, and any further tilt of cost at most $10L$ from that law, have cost at most
 \[
@@ -324,7 +324,7 @@ Except with probability at most $e^{-2L}$,
 \[
                 \Pr(Y)\ge e^{-2L}|V+U|^{-n},
 \]
-where $\Pr(Y)$ denotes the point probability at the observed vector. This is simply the bound on the number of possible vectors. Given a specified $u$, the conditional point probability of $Y$ is at most $(e^{J L^{9/5}}/|V|)^n$ by independence. Hence on the retained event
+where $\Pr(Y)$ denotes the point probability at the observed vector. This is simply the bound on the number of possible vectors. Given a specified $u$, the conditional point probability of $Y$ is at most $(e^{J L^{9/5}}/|V|)^n$ by independence. By Bayes' rule the posterior density relative to $\mu_U$ at $u_0$ is $\Pr(Y\mid u=u_0)/\Pr(Y)$, with the fixed conditioning on the index, center and step variables understood. Hence on the retained event
 \[
           d(C_Y\mid\mu_U)
             \le 2L+n\big(J L^{9/5}+\log 2\big)
@@ -350,7 +350,7 @@ Reveal $x,w,u$ and the $t_{\pi'}$ except $t_\pi$, denoting the information by $\
 \[
                t=X_{a_0},\qquad h=X_{a_1}-X_{a_0}.
 \]
-Now $t$ and $P=P_\pi$ are known. The conditional law $\sigma$ of $h$ is uniform on a translate of $b_\pi B$. The other two sites are $t+h$ and $t+2h$, with conditional laws $\nu'_1,\nu'_2$ from \eqref{local}. Put $\Phi=\Phi_\pi$ and write
+The index triple $\pi$ is fixed by its unconditional success probability. We condition only on $\mathcal F$, leaving $t_\pi$ uniform on $B$. In particular we do not reveal the laws $P_{\pi'}$ for other triples, which might depend on $t_\pi$. Now $t$ and $P=P_\pi$ are known. The conditional law $\sigma$ of $h$ is uniform on a translate of $b_\pi B$. The other two sites are $t+h$ and $t+2h$, with conditional laws $\nu'_1,\nu'_2$ from \eqref{local}. Put $\Phi=\Phi_\pi$ and write
 \[
  d_y(t)=\E_{z\sim R_P}\varphi(t+2z-y),\qquad
  e_z(t)=\E_{y\sim R_P}\varphi(t+2z-y).
@@ -419,7 +419,7 @@ Finally for both changes of the smaller cost, \eqref{passdiff} and Cauchy--Schwa
 \[
        (2K+1)\left(2\sqrt{\kappa+4\sqrt\kappa}+o(L^{-1/8})\right).
 \]
-This is $O(K m^{-50})<\tau^2p_*/4$. This gives the hypotheses of Lemma~\ref{obstruction} with constants $b_0=\tau^2p_*/4$ and $K+1$, a contradiction since $b_0\ge L^{-a}$ and $K+1\le L^a$ eventually. This completes the proof of Lemma~\ref{translated}.
+For large $L$ the displayed error is at most $20K m^{-50}<\tau^2p_*/4$ since $L^{-1/8}=o(m^{-50})$, $K\le m^{1/50}$ and $\tau^2p_*=m^{-28}$. This gives the hypotheses of Lemma~\ref{obstruction} with constants $b_0=\tau^2p_*/4$ and $K+1$, a contradiction since $b_0\ge L^{-a}$ and $K+1\le L^a$ eventually. This completes the proof of Lemma~\ref{translated}.
 
 \section{One physical restriction}\label{physical}
 
@@ -456,10 +456,10 @@ Here $h$ additional frequencies include $h_0$ distinguished ones. This is Theore
      k_\xi\xi=\gamma+\sum_{\eta\text{ distinguished}} b_\eta\eta,
      \quad 1\le k_\xi,\quad k_\xi a_\xi\le1/8 .                    \tag{B}
 \]
-Here $k_\xi\le L$ for large $L$. Indeed in the frequency estimate of CB Section~2, $k_\xi\le \sqrt{p}$ with $p=(\Lambda/u')^{1/60}$ at the stage used. Its stage parameter $u'$ exceeds $\delta/(4s)$, so $\sqrt{p}\le(4s\Lambda/\delta)^{1/120}<L$. The integer coefficients have polynomially bounded absolute sum, and the phase of $\gamma$ is at most $1/10$ in turns when the inherited frequencies meet the widths of $V'$ divided by a fixed polynomial in $L$. All the exponents and implicit constants here are absolute for sufficiently large $L$. The available rank must allow $O(L^3\log L)$ provisional entries in addition to the current list.
+CB Theorem~1 gives $k_\xi\le (4s\Lambda/\delta)^{1/120}< L$ for large $L$, since $\delta^{-1}=L^{o(1)}$. The integer coefficients have polynomially bounded absolute sum, and the phase of $\gamma$ is at most $1/10$ in turns when the inherited frequencies meet the widths of $V'$ divided by a fixed polynomial in $L$. All the exponents and implicit constants here are absolute for sufficiently large $L$. The available rank must allow $O(L^3\log L)$ provisional entries in addition to the current list.
 
 \paragraph{Neighborhoods used in the test.}
-Suppose that a translate of $B_{\rm old}=B(\Gamma,v)$ contains $I$ at relative density $\alpha\ge e^{-L}$. Use the full indicator $I$. We claim that either the size test or \eqref{few} below fails, or a new regular neighborhood has some translate of log density gain $u\ge T$ over $\alpha$. It satisfies (A) with $u$ replacing $g$, and (B), with all inherited frequencies multiplied by $1/(id)$ for $i=1$ or $2$, and all polynomial comparisons relative to the previous widths $v$.
+Suppose $B_{\rm old}=B(\Gamma,v)$ is regular at the usual $(\eps,\lambda)$ and its list leaves room for the provisional entries above. Let $\alpha\ge e^{-L}$ be the density of $I$ on a translate of $B_{\rm old}$. Use the full indicator $I$. We claim that either the size test or \eqref{few} fails, or a new regular neighborhood has some translate of log density gain $u\ge T$ over $\alpha$. It satisfies the two rank bounds in (A) with $u$ replacing $g$, and (B), with all inherited frequencies multiplied by $1/(id)$ for $i=1$ or $2$, and all polynomial comparisons relative to the previous widths $v$.
 
 The integer $d$ of Section~\ref{setup} is at most $L$ and invertible modulo $M$. Each set below uses a common regularizing multiplier in $[1/2,1]$ on the indicated initial widths.
 \begin{itemize}
@@ -484,7 +484,7 @@ Consider any translate $x_0+C_i$ and form
  b=1+\E_{x\in C_i}\varphi(x_0+x),\qquad
              f(x)=1_{C_i}(x)(1+\varphi(x_0+x))/b .
 \]
-The background one ensures $1\le b\le1+e^T$ and $f\le e^{L+1}$. If any test with this $f$ on $V_i$ has $S\ge 64T$, then (A) gives $g\ge 2T$. The full indicator has density at least $\alpha(be^g-1)$ on an appropriate translate of $J'$, by removing the background. The log gain $u$ is at least $g-\log 2\ge g/2\ge T$. Thus (A) holds with $u$ and absolute implicit constants. The parameter comparisons above give the required width and relation statements.
+The background one ensures $1\le b\le1+e^T$ and $f\le e^{L+1}$. Use all shift laws on $V_i$ and, for $i=1$, also all shift laws on $U$, taking $V'=U$ in that test. If any of these tests at any center has $S\ge 64T$, then (A) gives $g\ge 2T$. The full indicator has density at least $\alpha(be^g-1)$ on an appropriate translate of $J'$, by removing the background. The log gain $u$ is at least $g-\log 2\ge g/2\ge T$. Thus $u\ge S/64$ and the two rank bounds in (A) hold with $u$ in place of $g$ after increasing the absolute constants. The parameter comparisons above give the required width and relation statements.
 
 Otherwise take any law $P$ on $V$, and use $P'=iP$, whose cost from $\mu_{V_i}$ equals $D=d(P\mid\mu_V)$. For $x\in C_i^-$, $x+V_i\subset C_i$. Therefore the lack of a trigger gives
 \[
@@ -508,9 +508,9 @@ by summing the convolution of $I1_E$ with $\mu_{C_1}$ over that sumset. The stri
 
 \section{Counting with an initial list}\label{volume}
 
-Keep $L,T$ and the admissible data fixed, and let $M$ be odd and coprime to $d$. Start with a regular neighborhood $B_{\rm in}=B(\Gamma_{\rm in},v_{\rm in})$ of initial rank $r\le L^{30}$, counting repetitions. Suppose the density on a translate is at least $e^{-L}$. At each stage consider the candidate $B$ of Section~\ref{physical}. Stop at the first failure of \eqref{few} or of the test $|B|\ge e^{20L}$. As long as both tests hold we can increase the log density by at least $T$, with (A) and (B).
+Keep $L,T$ and the admissible data fixed, and let $M$ be odd and coprime to $d$. Start with a regular neighborhood $B_{\rm in}=B(\Gamma_{\rm in},v_{\rm in})$ of initial rank $r\le L^{30}$, counting repetitions. Suppose the density on a translate is at least $e^{-L}$. At each stage consider the candidate $B$ of Section~\ref{physical}. Stop at the first failure of \eqref{few} or of the test $|B|\ge e^{20L}$. As long as both tests hold we can increase the log density by at least $T$, with the rank bounds of (A) and the relations (B).
 
-Since the sum of all gains cannot exceed $L$, eventually a test must fail. Include the failing candidate $B$ as the last step, with no additions. In fact we can stop this count at any candidate reached, including that candidate as the last step. Write $n$ for the resulting number of steps, $h$ for the total number of additions and $h_0$ for the total number of distinguished additions. For an absolute $C$,
+Only a direct increase on $C_i$ or a successful inverse estimate supplies the next host, so this host is regular at the usual $(\eps,\lambda)$. The candidate $B$ only needs its own $(\eps/L^2,\lambda/L^2)$ regularity. Since the sum of all gains cannot exceed $L$, eventually a test must fail. Include the failing candidate $B$ as the last step, with no additions. In fact we can stop this count at any candidate reached, including that candidate as the last step. Write $n$ for the resulting number of steps, $h$ for the total number of additions and $h_0$ for the total number of distinguished additions. For an absolute $C$,
 \begin{equation}\label{ranks}
         n\le L/T+1,\qquad h\le C L^3\log L,\qquad h_0\le C L^3.
 \end{equation}
@@ -567,7 +567,7 @@ Take pairwise coprime odd moduli $M_j$ coprime to $d$, each larger than $100s(2L
 Translate a subset of the stated density into the centered box and write $I$ for its indicator. All modular progressions in it are integer progressions in each coordinate since each second difference has magnitude smaller than $M_j$. Suppose there is no progression with permitted step. Apply Section~\ref{volume}, always using the full indicator of this translated subset. In any reached candidate $B$ the size test holds by \eqref{sizes}. We show that \eqref{few} also holds, contradicting termination.
 
 \paragraph{Coordinates at a candidate.}
-Let $A$ be the product of the positive integer inverses of the scalars $c_i$ used through the fixed candidate. Thus $A\le (2L)^n$ has all prime factors at most $L$. For $w\in B$, let $z(w)\in\Z^r$ consist of the centered residues of $A^{-1}w$ modulo the $M_j$. For the current widths $v_j$ of the initial entries put $H_j=M_j v_j\le s/2$. Then $|z_j(w)|\le H_j$ and $w$ is the image of $A z(w)$ by the residue isomorphism. In particular $w\mapsto z(w)$ is injective. We prove that for any prime $p$ with $L<p\le s$,
+Let $A$ be the product of the positive integers $1,d,2d$ whose modular inverses are the successive scalars $c_i$ used through the fixed candidate, taking one factor per step. Thus $A\le (2L)^n$ has all prime factors at most $L$. For $w\in B$, let $z(w)\in\Z^r$ consist of the centered residues of $A^{-1}w$ modulo the $M_j$. For the current widths $v_j$ of the initial entries put $H_j=M_j v_j\le s/2$. Then $|z_j(w)|\le H_j$ and $w$ is the image of $A z(w)$ by the residue isomorphism. In particular $w\mapsto z(w)$ is injective. We prove that for any prime $p$ with $L<p\le s$,
 \begin{equation}\label{spread}
    \max_{a\in(\Z/p\Z)^r}\Pr_{w\sim\mu_B}\{z(w)\equiv a\bmod p\}
                                    \le 2^{1-r/2}.
@@ -599,7 +599,7 @@ the small phase bound for $\gamma$ holds at $j y$ for $1\le j\le p$. The same si
            \|k_\xi n_\xi/p\|_{\R/\Z}\le
                  \frac1{10p}+2P_* k\delta_0<\frac1p.
 \]
-The left side is a multiple of $1/p$. It must vanish, and $1\le k_\xi\le L<p$ then gives $p\mid n_\xi$. This proves the injectivity by induction.
+The left side is a multiple of $1/p$. It must vanish, and $1\le k_\xi\le L<p$ then gives $p\mid n_\xi$. The induction now gives injectivity on $\mathcal L/p\mathcal L$. We divided the integral vector $z$ by $p$ before mapping into the residue circles. No coprimality between $p$ and their orders was used.
 
 \paragraph{Counting the residues.}
 The projection to the $z$ coordinates alone has dimension at least $k-h_0\ge r/2$. Choose $l\ge r/2$ members of $\mathcal L$ in $k\delta_0\mathcal K$ with independent $z$ projections modulo $p$, using the generation just proved. All $2^l$ subset sums have distinct $z$ residues, and each belongs to $k^2\delta_0\mathcal K$. Since $k^2\delta_0<\lambda/L^2$ for large $L$, their images after multiplying the $z$ coordinates by $A$ are shifts carrying $B$ into $B^+$, the outer set for its stronger regularity parameter. Different shifts carry the points of $B$ in any one residue class into disjoint sets. Indeed centered coordinates add with no wrap since their sums are bounded by $s$ and $M_j>2s$. Thus each such class has cardinality at most $|B^+|2^{-l}\le2^{1-r/2}|B|$, proving \eqref{spread}.
@@ -702,5 +702,5 @@ Subtracting $\log 3$ from $L$ proves the theorem since $H(N)\to\infty$. The seco
 \end{proof}
 
 \paragraph{Scope and status.}
-The leading power of $\log N$ is still $1/4$. Compared with $(\log N/\log_2 N)^{1/4}$ the additional factor is unbounded. This leaves a gap to the square-root scale of the lower construction. The proof supplies neither a multiplicative equivalent nor regularity at all dyadic lengths. It concerns three terms. This is a working draft. Finite tests of its ingredients do not certify the universal deduction, novelty, or prize eligibility.
+The leading power of $\log N$ is still $1/4$. The product here is asymptotically larger than the one in \emph{Common shifts and short grids in a three-term progression bound}. After the common scale $(\log N/\log_2 N)^{1/4}$, that note gains at most $(\log_3 N)^{1/4}$ up to constants by telescoping the remaining logarithm ratios. Our second factor alone is $(\log_2 N/\log_3 N)^{1/16}$. This leaves a gap to the square-root scale of the lower construction. The proof supplies neither a multiplicative equivalent nor regularity at all dyadic lengths. It concerns three terms. This is a working draft. Finite tests of its ingredients do not certify the universal deduction, novelty, or prize eligibility.
 \end{document}
