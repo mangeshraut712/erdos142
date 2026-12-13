@@ -1,0 +1,653 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\usepackage{xcolor}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cI}{\mathcal I}
+\title{Estimating progression-free maxima\\from counts of small sets}
+\author{Working note on Erd\H{o}s problem 142}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We stop counting progression-free sets at the first size where the
+number of ordered sets falls below a prescribed threshold. The
+estimate uses only sizes $o(r_k(N))$ at every sufficiently large
+length. It is asymptotically exact on a common set of logarithmic
+density one. A second evaluation gives a lower comparison at every
+length. We relate the remaining error to the largest sets in which
+each site belongs to few progressions. The resulting criterion
+leaves the all-length equivalent open.
+\end{abstract}
+\section{What can be learned before reaching the maximum?}
+
+Fix $k\ge3$. Let $[N]=\{1,\ldots,N\}$. A set is free if it contains
+no $k$-term arithmetic progression of positive step. Write $r=r_k(N)$
+for the largest size and $a_j=a_j(N)$ for the number of free
+$j$-subsets, including $a_0=1$. All logs are natural unless marked.
+For a real $g\ge1$ define
+\begin{equation}\label{stop}
+ t_g(N)=\min\{j\ge1:j!\,a_j\le (gj)^j\},\qquad
+ F_g(N)=(g+1)t_g(N).
+\end{equation}
+The count $j!a_j$ is of ordered tuples of distinct sites. The test
+uses no extremal numbers. It terminates by $j=\ceil{N/g}$, since
+$j!a_j\le N^j$. At the first crossing, if $t_g\le r$, the subsets of
+a maximizer give $(r-t_g+1)^{t_g}\le t_g!a_{t_g}$. In particular
+$r<F_g$ whether or not $t_g\le r$.
+
+Put $b_N=\ceil{\log_2(2N)}$, $g_N=b_N^4$, $F(N)=F_{g_N}(N)$,
+$q_N=b_N^{10k}$ and $\gamma=1/\ceil{\log_2 k}$.
+\begin{theorem}\label{main}
+For fixed $k$ and all sufficiently large $N$,
+\begin{align}
+ t_{g_N}(N)&\le r_k(N)(\log N)^{-4+o(1)},\label{speed}\\
+ \frac{F(q_N N)}{q_N(1+C_k/b_N)}&\le r_k(N)\le F(N) .\label{bracket}
+\end{align}
+For $1\le X\le Y$ and $U=\log((Y+1)/X)$,
+\begin{equation}\label{average}
+ \sum_{N=X}^Y\frac1N\log\frac{F(N)}{r_k(N)}
+ \ll_k \log(2+\log(2Y))\,(1+U)^\gamma .
+\end{equation}
+There is a common set of logarithmic density one along which
+$F(N)/r_k(N)\to1$ for every fixed $k\ge3$.
+\end{theorem}
+
+The lower comparison uses a larger input and an unspecified constant.
+It is an asymptotic inequality, not a numerical certificate at a given
+$N$. The upper estimate alone can be computed by exhaustive enumeration
+in $\exp(o(r))$ bit operations for fixed $k$. Indeed, up to the stopping
+point there are at most $(t_{g_N}+1)N^{t_{g_N}}$ candidates. Checking all
+steps and the integer threshold costs only polynomial time in $N$ per
+candidate. This is still very expensive.
+
+For $D\ge0$ put
+\[
+ M_D(N)=\max\{|B|:B\subseteq[N],\
+     \text{each site of }B\text{ belongs to at most }D
+     \text{ progressions in }B\}.
+\]
+We use integer parts for degree bounds. In particular $M_0=r$.
+\begin{theorem}\label{scale}
+Let $g=g(N)\to\infty$, $g=o(r)$, and let $\omega=\omega(N)\to\infty$
+arbitrarily slowly or quickly. Then
+\begin{equation}\label{sand}
+ (1-o(1))M_{g^{k-1}/\omega}(N)
+ \ \le F_g(N)\le\
+ (1+o(1))M_{\omega g^{k-1}}(N).
+\end{equation}
+For every fixed $\eta>0$ there is a constant $C=C(k,\eta)$ such that
+the upper bound holds with factor $1+\eta$ and $\omega=C$ for all
+large $N$. The lower bound likewise holds with $1-\eta$ and $\omega=C$.
+\end{theorem}
+
+The scale in \eqref{sand} comes from sampling approximately one in
+$g$ sites. Once one term of a progression has been retained, there
+are $k-1$ further terms to retain. The upper inequality needs a
+converse to this sampling intuition. We count the sites recorded
+during a container construction with their sampling weights.
+
+\paragraph{Context and dependence.}
+Morris, Ortega and Ru\'e \cite{mor} study counts of all free subsets
+and use supersaturation and containers. Yang \cite{yang} states the
+common logarithmic-density-one result for counting \emph{all} sizes.
+The December counting paper \cite{local} supplies a local exceptional
+mass estimate for that statistic. Here \eqref{stop} instead stops at
+a small size and \eqref{sand} tests what it measures, even at
+exceptional lengths. We give the required elementary arguments below,
+including the container procedure from \cite{local} with an extra
+weight for overlapping records. No claim of priority is made.
+
+\section{A change in the degree allowance}
+First we prove the density estimates used throughout. Write
+$\rho(n)=r_k(n)/n$ and $L(n)=-\log\rho(n)$. Then
+\begin{equation}\label{growth}
+ L(n)\ll_k(\log(2n))^\gamma,\qquad
+ L(v)-L(u)\ll_k (1+\log(v/u))^\gamma\quad(v\ge u\ge1).
+\end{equation}
+Here are details of the degree-doubling argument in \cite{local}.
+Let $R_d(n)$ exclude nonconstant words of length $k$ sampled from a
+real polynomial of degree at most $d$ at $0,\ldots,k-1$, allowing
+repetitions. More precisely it is the largest size of a set of digits
+in $\{0,\ldots,n-1\}$ containing no such word.
+
+When $2d<k$, read $a$ digits below $b=\lfloor n^{1/a}/2^d\rfloor$
+in base $2^db$, assuming $n^{1/a}\ge2^{d+1}$. Each difference of
+order $d+1$ of a polynomial word vanishes. For a single digit it has
+magnitude at most $2^d(b-1)$ by the binomial formula. Reducing
+modulo the base successively shows that each digit has all those
+differences zero. Each digit is therefore polynomial of degree at
+most $d$ by interpolation. If any digit varies, the sum of the
+squares has positive leading coefficient and degree between two and
+$2d$, hence is nonconstant on the $k$ samples.
+
+The squared norms are in $\{0,\ldots,T-1\}$ with $T=1+ab^2$.
+Some translate of a maximizing set for $R_{2d}(T)$ captures at least
+the fraction $R_{2d}(T)/(2T-1)$ of the $b^a$ words by averaging
+over shifts from $1-T$ to $T-1$. Thus
+\[
+ \log(n/R_d(n))\ll_k a+\log(T/R_{2d}(T)),\qquad
+ \log(2T)\ll\log(2a)+(\log n)/a.
+\]
+Start at $d=2^{\ceil{\log_2 k}-1}$ with the singleton bound.
+If the next loss is $O_k((\log(2T))^{1/s})$, choosing
+$a=\ceil{(\log n)^{1/(s+1)}}$ gives exponent $1/(s+1)$ at the
+current degree for all large $n$. Each halving meets $2d<k$.
+At $d=1$ the forbidden words are exactly the progressions in either
+order. This proves the first estimate in \eqref{growth}.
+
+For the second, $r_k(2um)\ge r_k(u)r_k(m)$ by using two free digit
+sets and base $2u$. Each second difference of the low digit is
+strictly smaller in magnitude than the base, so both digit sequences
+must be constant. For $v\ge2u$ use $m=\lfloor v/(2u)\rfloor$
+to obtain $\rho(v)\ge\rho(u)\rho(m)/4$. For $u\le v<2u$ use
+$r_k(v)\ge r_k(u)$.
+
+\begin{lemma}\label{dilate}
+For integers $D'\ge D\ge0$,
+\[
+ M_{D'}(N)\le M_D(N)\exp\left(C_k
+           \big(1+\log((D'+1)/(D+1))\big)^\gamma\right).
+\]
+In particular the ratio is $O_{k,\eta}(((D'+1)/(D+1))^\eta)$
+for every $\eta>0$.
+\end{lemma}
+\begin{proof}
+Take a set $B$ attaining $M_{D'}$ and let
+$m=\ceil{2(D'+1)/(D+1)}$. Choose free labels
+$A\subseteq\{0,\ldots,m-1\}$ of size $r_k(m)$. For independent
+uniform $\alpha,\beta$ on $\mathbb R/\Z$, keep $x\in B$ when
+$\alpha x+\beta$ lies in
+\[
+ \bigcup_{a\in A}\frac{a+[0,1/2)}{2m}.
+\]
+The retention probability is $p=\rho(m)/4$. If a progression
+survives, the second differences of its labels are zero. Indeed
+they differ from multiples of $2m$ by strictly less than one, and
+have absolute value less than $2m$. The labels must therefore be
+constant. The first two circle points are independent uniform since
+their difference is a nonzero integer multiple of $\alpha$ and
+$\beta$ supplies an independent translation. The probability of the
+same retained label at both is $p/(4m)$.
+
+The expected sum of the surviving degrees is at most
+$D'|B|p/(4m)$. Delete vertices whose surviving degree exceeds $D$.
+Their number is at most this degree sum divided by $D+1$ in each
+realization, using the actual sum there. The expected remainder has
+size at least $p|B|/2$. Apply \eqref{growth} at $m$.
+\end{proof}
+
+\section{Counting records by their union}
+Write $Z_V(z)=\sum_{I\subseteq V,\ I\ {\rm free}}z^{|I|}$.
+A pair of sites is in at most $b=\binom k2$ progressions, since
+two positions in a progression specify its step and start.
+
+\begin{lemma}\label{shrink}
+On $s$ sites let a $j$-uniform multihypergraph, $1\le j\le k$, have
+at least $\alpha Ds$ edges, maximum degree at most $D>0$ and
+maximum pair degree at most $\tau^{j-1}D$. Count multiplicities.
+Assume $s\tau\ge1$ and $0<\tau\le c_k\alpha$ with
+$c_k=(16k)^{-k}/32$. Each independent set can be encoded by a list
+of at most $k$ subsets of itself, each of size at most $\ceil{\tau s}$,
+and a remaining subset of a set of size at most $(1-c_k\alpha)s$
+determined by the list. The remaining subset excludes the union of
+the recorded sites. For any $z>0$ the sum of $z^{|\cup F|}$ over
+distinct lists is at most
+\begin{equation}\label{cost}
+ \exp\big(C_k\tau s\log(2+z/\tau)\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix deterministic tie breaking. At uniformity one, omit the sites
+supporting singleton edges, at least $\alpha s$ of them. Otherwise
+start with an empty $(j-1)$-graph $J$ on the original ground set.
+Repeatedly process a maximum-degree remaining vertex, deleting it
+and its incident edges. If it lies in the independent set, record
+it in $F$ and add its incident edges with this vertex removed to
+$J$. Otherwise put it in $W$. Also remove from the current graph
+all remaining vertices reaching degree $\tau D$ in $J$, putting them
+in $S$. Keep all edges of $J$. Stop when $|F|\ge\ceil{\tau s}$,
+$|W|\ge\alpha s/8$ or $|S|\ge\alpha s/8$.
+
+During this argument use the current $\alpha,D$. Before the stopping
+step fewer than $\alpha s/2$ sites have been removed since
+$|F|<\ceil{\tau s}$ and $\tau\le\alpha/32$ at every depth.
+Thus at least $\alpha Ds/2$ edges remain and the processed degree
+is at least $\alpha D/2$. If $W$ reaches its threshold, omit $W$.
+Otherwise $J$ has at least $\alpha\tau Ds/(8k)$ edges, by counting
+recorded degrees or summing the degrees at $S$. Its maximum degree
+is at most $2\tau D$, since one step adds at most
+$\tau^{j-1}D$ per site and saturated sites get no further edges.
+Its pair degree for $j>2$ is at most $\tau^{j-1}D$, since each
+edge copy was used at most once. The original independent set is
+independent in $J$.
+
+Descend on the original ground set with $D$ replaced by $2\tau D$
+and $\alpha$ by $\alpha/(16k)$. There are fewer than $k$ descents.
+The claimed omission and the inequality $\tau\le\alpha/32$ follow
+from the original choice of $c_k$. Replaying with the answer yes
+exactly on the recorded $F$ reconstructs each stage, including its
+stopping rule. Pad lists with empty sets. Remove all recorded sites
+from the final set before encoding the remainder.
+
+A union of size $u\le2k\tau s$ admits at most $2^{ku}$ assignments
+to the list. With $x=\min(1,\tau/z)$, the weighted sum is at most
+\[
+ x^{-2k\tau s}(1+2^kzx)^s,
+\]
+which proves \eqref{cost}. Counting a repeated site only once in the
+weight is necessary when $z<1$.
+\end{proof}
+
+\section{A bound uniform in the size of the ambient interval}
+
+\begin{lemma}\label{weighted}
+Let $D\ge b$ be integral, $M=M_D(N)$,
+$\sigma=(b/D)^{1/(k-1)}$ and $0<\eps\le1/2$. For
+$\sigma\le c'_k\eps$ with $c'_k$ sufficiently small and any $z>0$,
+\begin{equation}\label{upperZ}
+ \log Z_{[N]}(z)\le
+ (1+\eps)M\log(1+z)+
+ C_k M\,\frac{\sigma}{\eps}\log(2+z/\sigma).
+\end{equation}
+\end{lemma}
+\begin{proof}
+At a set $V$ of size $s=KM>(1+\eps)M$, use an auxiliary
+degree bound $D'$. For $K<K_0$ set $D'=D$. For $K\ge K_0$
+set $D'=\ceil{DK^{3(k-1)}}$. Lemma~\ref{dilate} with
+$\eta=1/(6(k-1))$ gives $M_{D'}\ll_k K^{1/2}M$ in this
+second range, so $M_{D'}\le s/2$ by fixing $K_0>2$ large enough.
+
+Greedily select progressions in $V$ up to maximum degree $D'$
+until no edge can be added. On the remaining unsaturated sites
+every induced progression is selected, so their number of sites is
+at most $M_{D'}$. Thus the selected graph has at least
+$D'(s-M_{D'})/k$ edges. Set
+\[
+ \alpha=\frac{\min(K-1,1)}{2k},\qquad
+ \tau=(b/D')^{1/(k-1)} .
+\]
+The edge count is at least $\alpha D's$. At least one site is
+saturated, hence $D'\le b(s-1)$, by the pair bound. This implies
+$s\tau\ge1$. Taking $c'_k\le c_k/(2k)$ gives the other
+hypotheses of Lemma~\ref{shrink}.
+
+Use the lemma on the selected edges. Each free set in $V$ is
+independent there. For a fixed list, its weight equals the weight
+of the union of the records times that of the remainder. Bound the
+sum on remainders by the partition function for \emph{all}
+progressions on the remaining sites. Edges crossing to recorded
+sites can only lower the true contribution. Consequently $\log Z_V$
+is at most the cost in the exponent of \eqref{cost} plus the
+largest child log partition function. Follow a child attaining
+that largest value. Stop at size at most $(1+\eps)M$ and use the
+unrestricted subset bound there.
+
+For $K\ge K_0$ each dyadic interval of $K$ occurs $O_k(1)$
+times by the fixed fractional shrinkage. Since
+$\tau\asymp_k\sigma K^{-3}$ the cost per step is at most
+\[
+ C_k M\sigma K^{-2}(\log(2+z/\sigma)+\log K).
+\]
+This is summable over those dyadic intervals. For $2\le K<K_0$
+there are $O_k(1)$ steps. For $1+\eps<K<2$ the excess $K-1$
+decreases by a fixed fraction of itself at each step, so there are
+$O_k(1+\log(1/\eps))$ such steps. Bounding this by $O_k(1/\eps)$
+gives \eqref{upperZ}.
+\end{proof}
+
+\section{From weighted counts to a stopping size}
+
+Put $z=1/g$ and $t=t_g(N)$. If $j=t-1\ge1$, minimality gives
+\[
+ \log Z_{[N]}(1/g)\ge \log(a_j/g^j)>
+ j\log j-\log(j!)\ge j-1-\log j,
+\]
+where the last bound follows by comparing the increasing logarithm
+with its integral. Since $t\le N$, this gives, also for $t=1$,
+\begin{equation}\label{extract}
+ F_g\le(g+1)(\log Z_{[N]}(1/g)+2+\log t).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{scale}, upper estimate]
+Take $D=\lfloor\omega g^{k-1}\rfloor$ and first fix $\eps>0$
+small. We have $g\sigma\ll_k\omega^{-1/(k-1)}$. The relative
+cost after multiplying the second term of \eqref{upperZ} by $g/M$
+is at most
+\[
+ C_k\eps^{-1} g\sigma\log(2+1/(g\sigma)).
+\]
+It tends to zero as $\omega\to\infty$, and can be made arbitrarily
+small with a sufficiently large fixed $\omega$. Since $t\ge r/(g+1)
+\to\infty$, the term $(2+\log t)/t$ can be absorbed on the left
+of \eqref{extract}. Use $g\log(1+1/g)\le1$ and then let
+$\eps\downarrow0$. For a prescribed accuracy choose $\eps$ first,
+then a sufficiently large fixed $\omega$, then $N$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{scale}, lower estimate]
+Choose $B$ of size $M=M_{\lfloor g^{k-1}/\omega\rfloor}(N)$
+attaining that maximum. If $t>M/g$ we are done. Otherwise take a
+uniform subset of $B$ of size $s=t+\lfloor\delta t\rfloor$
+with $0<\delta<1/2$. This is possible for large $g$. Its expected
+number of progressions is at most
+\[
+ \frac{M g^{k-1}}{k\omega}(s/M)^k\le 2^k t/\omega.
+\]
+For $\omega\ge 2^{k+1}/\delta$, at least half the subsets contain
+at most $\lfloor\delta t\rfloor$ progressions by Markov's inequality.
+Removing one site per edge leaves a free $t$-subset. Each such
+$t$-subset is in at most $\binom{M-t}{s-t}$ samples. Therefore
+\[
+ (gt)^t\ge t!a_t\ge
+ \frac{t!\binom Mt}{2\binom st}\ge
+ \frac{(M-t)^t}{2\binom st}.
+\]
+The binomial bound gives $\log\binom st\le
+\delta t\log(2e/\delta)$, including the case $s=t$. Thus
+$F_g/M\ge(1-1/g)\exp(-(\log 2)/t-\delta\log(2e/\delta))$.
+Taking $\delta$ sufficiently small proves both assertions.
+\end{proof}
+
+\section{What the interval structure adds}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Set $D=b_N^{8(k-1)}$, $\eps=1/b_N$ and $g=b_N^4$. We have
+$g\sigma=O_k(b_N^{-4})$, so the relative cost in the proof of
+Theorem~\ref{scale} is $O_k(b_N^{-3}\log(2b_N))$. Also
+$r=N^{1-o(1)}$ by \eqref{growth}. Hence the additive error in
+\eqref{extract} is $O(g\log(2N))=o(r/b_N)$ and
+\begin{equation}\label{MD}
+ F(N)\le(1+O_k(1/b_N))M_D(N).
+\end{equation}
+Lemma~\ref{dilate} applied from degree zero to $D$ gives
+\[
+ 1\le F(N)/r\le\exp\big(O_k((1+\log b_N)^\gamma)\big)
+                =(\log N)^{o(1)}.
+\]
+This proves \eqref{speed}.
+
+We next show that for every integer
+$b_N^{10k}/2^{10k}\le q\le\sqrt N$, putting $h=\lfloor N/q\rfloor$,
+\begin{equation}\label{smallN}
+ F(N)\le (1+O_k(1/b_N))\,N\rho(h).
+\end{equation}
+Let $P=q/(32b_N)$. There are $\gg P/\log P$ primes in $[P,16P]$
+for large $P$. For completeness, the sum $\theta(x)$ of log primes
+through $x$ is at most $4x\log2$ by bounding the contribution from
+$(m,2m]$ by $\log\binom{2m}m\le2m\log2$ at dyadic scales.
+For $m=\lfloor8P\rfloor$ the same log binomial is at least
+$2m\log2-\log(2m+1)$. Each prime power contributes at most one
+copy of its log prime by the floor formula for factorial valuations.
+Powers of exponent at least two contribute at most
+$\sqrt{2m}\log(2m)$ by grouping by prime. Subtract $\theta(P)$ to
+get the asserted lower bound on the number of primes.
+
+Take a set $B$ attaining $M_D(N)$. A step $d$ lies in at most
+$\log N/\log P$ of the divisibility classes $p\mid d$ for the
+chosen primes, by multiplying the distinct divisors. For some such
+prime $p$, deleting one point per progression of step divisible by
+$p$ therefore costs at most
+\[
+ O_k(D|B|\log N/P)=O_k(|B|/b_N).
+\]
+The last inequality follows from $D=b_N^{8k-8}$ and the lower bound
+on $q$. In each residue class the remaining set becomes free upon
+division of differences by $p$. Partition each rescaled interval
+into lengths at most $h$. The total remaining size is at most
+\[
+ p\ceil{\frac{\ceil{N/p}}h}r_k(h)
+ =p\ceil{\frac{N}{ph}}r_k(h)\le(1+ph/N)N\rho(h).
+\]
+Here $ph/N\le1/(2b_N)$. This proves \eqref{smallN} by \eqref{MD}.
+Apply it at $q_N N$ with $q=q_N$. For large $N$,
+$b_{q_N N}\le2b_N$ and $q_N\le N$, so the conditions hold and
+$h=N$. This proves \eqref{bracket}.
+
+For \eqref{average} take $q=b_Y^{10k}$ fixed throughout the window.
+For $N\ge q^2$, equation \eqref{smallN} gives
+\[
+ 0\le \log(F(N)/r_k(N))
+ \le L(N)-L(\lfloor N/q\rfloor)+O_k(1/b_N).
+\]
+The error summed with weight $1/N$ is $O_k(\log(2+\log(2Y)))$.
+Put $a=\log\max(X,q^2)$, $b'=\log(Y+1)$, $w=\log q$ and
+$H(x)=L(\lfloor e^x\rfloor)$. When $a<b'$, multiplying the last
+display by $\log(1+1/N)\ge1/(2N)$ and summing integrates the
+difference exactly, since $q$ is integral. That integral is
+\[
+ \int_0^w (H(b'-u)-H(a-u))\,du
+ \ll_k w(1+U)^\gamma
+\]
+by \eqref{growth}, since the ratio of the rounded arguments is at
+most $2e^U$. If $X<q^2$, the omitted range costs
+$O_k((1+\log q)^{1+\gamma})$ by $F(N)\le 2N+2g_N$
+and \eqref{growth}. Then $U\ge(\log Y)/2$ for large $Y$, which
+absorbs that cost. Bounded $Y$ changes only the constant.
+
+Finally in $e^{T/2}<N\le e^T$ with $T=2^i$, require
+$\log(F(N)/r_k(N))\le T^{-1/8}$ simultaneously for
+$3\le k\le J_i$. Choose the largest $J_i\le i$ for which the sum
+of the implied constants in \eqref{average}, enlarged to be at least
+one, is at most $T^{1/8}$, allowing the empty range. Then $J_i$
+tends to infinity. The omitted logarithmic mass is
+$O(T^{3/4}\log(2T))$ since $\gamma\le1/2$. Summing the dyadic
+blocks, including the last partial one, gives $o(\log Y)$ through
+$Y$. This proves the common-set claim.
+\end{proof}
+
+\section{Choosing lengths without access to any maxima}
+
+A density-one statement alone need not say which lengths to use.
+The following selection uses only the counts in \eqref{stop}.
+For large integer $T$ define
+\[
+ q=b_T^{10k},\qquad u=\ceil{\log_2 b_T},\qquad m=u^2,\qquad
+ n_i=Tq^i\quad(0\le i\le m).
+\]
+Choose the first $i<m$ minimizing $q F(n_i)/F(n_{i+1})$ and write
+$n(T)=n_i$. Comparisons are between rational numbers.
+\begin{corollary}\label{select}
+For every fixed $k\ge3$ this rule gives
+\[
+ T\le n(T)\le T\exp(O_k((\log\log T)^3)),\qquad
+ 1\le \frac{F(n(T))}{r_k(n(T))}
+      \le 1+O_k((\log\log T)^{-1/2}).
+\]
+\end{corollary}
+\begin{proof}
+We have $\log(n_m/T)=m\log q=O_k(u^3)$, so $n_m\le T^2$
+eventually. Throughout the chain $b_{n_i}\le 2b_T$.
+Apply \eqref{smallN} at $n_{i+1}$ with the same $q$ to obtain
+\[
+ F(n_{i+1})\le(1+O_k(1/b_T))q\,r_k(n_i).
+\]
+This is the reason for evaluating one additional length.
+The sum of the logs of all candidate ratios telescopes to
+\[
+ \log\frac{F(T)}{r_k(T)}+L(n_m)-L(T)
+      -\log\frac{F(n_m)}{r_k(n_m)}
+ \le O_k((1+\log b_T)^\gamma+(1+m\log q)^\gamma)
+\]
+by the proof of \eqref{speed} and \eqref{growth}. Dividing by $m$
+bounds the minimum by $O_k(u^{3\gamma-2})=O_k(u^{-1/2})$ on the
+log scale. Combining the two inequalities and exponentiating proves
+the result. The selection may depend on $k$. This argument gives
+no control at a predetermined member of the chain.
+\end{proof}
+
+\section{An exact criterion and a failed shortcut}
+Let $W_p$ contain each site independently with probability $p$ and
+let $r(W_p)$ be the maximum free size inside it. All limits below
+may be taken on any one fixed infinite sequence of lengths.
+
+\begin{theorem}\label{equiv}
+The following statements are equivalent.
+\begin{enumerate}
+\item For every $\eta>0$ and every fixed $C>0$, every set of at
+least $(1+\eta)r$ sites contains more than $Cr$ progressions
+eventually.
+\item For every fixed integer $D\ge0$, $M_D(N)/r\to1$.
+\item There exists $g(N)\to\infty$, $g=o(r)$, with $F_g(N)/r\to1$.
+\item For every fixed $z>0$, $\log Z_{[N]}(z)\sim r\log(1+z)$.
+\item For every fixed $0<p<1$, $r(W_p)/(pr)\to1$ in probability.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+If (2) fails, take a subset of size $\ceil{(1+\eta)r}$ at bounded
+degree on a subsequence. Its number of progressions is $O(r)$.
+Conversely, if (1) fails, deleting the vertices of degree above
+$2kC/\eta$ removes at most $\eta r/2$ vertices and contradicts (2).
+From (2), by a diagonal choice there are integers $D_N\to\infty$
+with $D_N\le\sqrt r$ and $M_{D_N}/r\to1$. Take
+$g=D_N^{1/(2(k-1))}$ and $\omega=\sqrt{D_N}$ in \eqref{sand}.
+This proves (3). In the reverse direction apply the lower bound
+there with $\omega=g^{(k-1)/2}$, so that its degree tends to infinity.
+
+Under (2), first take $\eps$ small and then $D$ fixed sufficiently
+large in \eqref{upperZ}. For fixed $z$ the cost coefficient tends
+to zero as $D$ grows. Since $Z_{[N]}(z)\ge(1+z)^r$, this proves (4).
+If (2) fails take $B$ of size $m\ge(1+\eta)r$ with degree at most
+a fixed $D$ along a subsequence. Put $p=z/(1+z)$. Then
+\[
+ Z_{[N]}(z)\ge (1+z)^m\Pr(B\cap W_p\text{ free})
+ \ge (1+z)^m(1-p^k)^{Dm/k}.
+\]
+For the second inequality the events that individual edges are
+absent are decreasing. Any two decreasing indicators on independent
+bits have nonnegative covariance by induction, conditioning on
+the last bit and using that both conditional means decrease with it.
+Apply this repeatedly to intersections. As $z\downarrow0$,
+$\log(1-p^k)=O(z^k)$ whereas $\log(1+z)\sim z$. A sufficiently small
+\emph{fixed} $z$ contradicts (4).
+
+For (2) implying (5), the proof of Lemma~\ref{weighted} with $z=1$
+covers all free sets by at most
+$\exp(C_k M_D\sigma\log(2+1/\sigma)/\eps)$ sets of size at most
+$(1+\eps)M_D$. Indeed keep the recorded vertices in each child
+for this use, and recurse on that child with the original free set.
+Each parent has at most the unweighted number of lists as children,
+and the number of leaves is bounded by multiplying the branching
+bounds along a path of largest remaining leaf counts. The size
+contraction is unchanged because the omitted sites are outside the
+independent set.
+
+Fix $0<\delta<1$ and $p>0$ as in (5). Take $\eps$ small and $D$
+large so these sizes are at most $(1+\delta/2)r$ eventually.
+For a fixed such set the probability of exceeding $(1+\delta)pr$
+sites in $W_p$ is at most $e^{-c_\delta pr}$ by the exponential
+moment bound $\exp((1+\delta/2)pr(e^u-1))$ at small $u>0$.
+Choose $D$ so the log count is below $c_\delta pr/2$ eventually.
+A union bound and concentration of the intersection with one
+fixed maximizer give (5).
+
+If (2) fails take the same $B$ as above. Choose a fixed $p$ small
+enough that $Dp^{k-1}/k\le\eta/(16(1+\eta))$. With probability
+at least $3/4$ the number of retained edges is at most
+$pm\eta/(4(1+\eta))$ by Markov's inequality. With probability
+tending to one the retained size is at least
+$pm(1-\eta/(4(1+\eta)))$ by the variance bound $pm$.
+Deleting one point per retained edge leaves at least
+$(1+\eta/2)pr$ sites with probability bounded away from zero,
+contradicting (5).
+\end{proof}
+
+The existence in (3) allows a choice depending on the unknown
+convergence in (2). It gives no explicit speed. In particular (4)
+requires arbitrarily small fixed activities in the converse. The
+single unweighted count at $z=1$ is a weaker test in this proof.
+
+\paragraph{A genuine obstruction to using very small samples.}
+For any $1/(k-1)<a<1$, take $g=N^a$. By \eqref{growth} this
+is $o(r)$. Every site of $[N]$ has degree at most $kN$ by
+choosing its position and the step. Use
+$\omega=g^{k-1}/(kN)\to\infty$ in the lower half of \eqref{sand}.
+Then $F_g\ge(1-o(1))N$. The stopping rule gives
+$F_g\le(g+1)\ceil{N/g}=(1+o(1))N$. Disjoint consecutive blocks
+of length $k$ give $r\le N-\lfloor N/k\rfloor$. Hence $F_g/r$
+cannot tend to one even on a subsequence for this choice.
+
+\section{A consequence for positive moments}
+Let $\mathcal L$ be a normalized linear functional on real Boolean
+polynomials in the $N$ sites through degree $2d$, with
+$\mathcal L(P^2)\ge0$ for $\deg P\le d$. Write $X_S$ for the squarefree
+monomial indexed by $S$. Require $\mathcal L(X_S)=0$ for every
+nonfree $S$ in range, and set $Y=\sum_x X_x$. This is the real
+version of the moment problem in the December positive-moment papers.
+No fixed-cardinality equation is assumed.
+
+\begin{corollary}\label{mom}
+For $d\ge t=t_g(N)$, one has $\mathcal L(Y)<(g+1)t$.
+At $g=g_N$ the supremum of this relaxation at order $t$ is
+asymptotic to $r$ on the common set of Theorem~\ref{main}, and
+also along the lengths selected in Corollary~\ref{select}.
+\end{corollary}
+\begin{proof}
+Put $P_0=1$, $P_j=Y(Y-1)\cdots(Y-j+1)$ and $A_j=\mathcal L(P_j)$.
+By Boolean reduction $P_j=j!\sum_{|S|=j}X_S$, since multiplying
+each term by $Y-j$ adds one fresh site. For $j\le d$,
+$0\le\mathcal L(X_S)\le1$ by squaring $X_S$ and $1-X_S$.
+Thus $0\le A_j\le j!a_j$. For $j<t$ the form
+$\mathcal L(P_j f^2)$ on linear polynomials is nonnegative, by
+writing $X_S f^2=(X_S f)^2$ with degree of $X_S f$ at most $d$.
+
+Suppose $m=\mathcal L(Y)>t-1$, the other case being immediate.
+When $A_j>0$ put $m_j=\mathcal L(YP_j)/A_j$, so $m_0=m$ and
+$A_{j+1}=(m_j-j)A_j$. If $m_j\ge m$ then $A_{j+1}>0$ for $j<t$.
+For $j<t-1$ positivity gives
+\[
+ m_{j+1}-m_j=
+ \frac{\mathcal L(P_j(Y-m_j)^2)}{A_{j+1}}\ge0 .
+\]
+Induction yields $(m-t+1)^t\le A_t\le t!a_t\le(gt)^t$.
+Hence $m\le(g+1)t-1$. A point mass on an actual free maximizer
+gives the lower bound $r$ for the supremum, so the two conclusions
+follow. This proof gives no guarantee of comparable accuracy at
+fixed order.
+\end{proof}
+
+\section{Remaining task for problem 142}
+For the explicit $g_N=b_N^4$, the expansion of $M_D/r$ at degrees
+of order $b_N^{4(k-1)}$ matters. For example, the upper half of
+\eqref{sand} would suffice at $D=b_N^{8(k-1)}$ if $M_D/r\to1$.
+Conversely, $F(N)\sim r$ would imply $M_D/r\to1$ for every
+$D=o(b_N^{4(k-1)})$ by the lower half. Even the fixed-degree
+condition in Theorem~\ref{equiv} has not been proved here for all
+lengths. The averaging argument cannot exclude isolated exceptions.
+The stopping rule also leaves a difficult counting problem in place
+of an explicit growth law. These limitations prevent a resolution
+of the full problem.
+
+For example the exact check at $N=16$, $k=4$ gives $r=10$ and
+$M_1=11$. A witness for the latter is
+$\{1,2,3,5,6,8,9,10,13,14,15\}$. This rules out literal equality
+at all lengths. It says nothing about a limiting ratio.
+
+\paragraph{Scope of the checks.}
+The companion Lean file verifies the stopping bound and termination
+for integer $g$ and the finite sample double count, given its
+witness hypothesis. The Python program checks small examples. The
+asymptotic arguments, the weighted iteration and the choice of
+lengths are ordinary mathematical proofs open to review.
+
+\begin{thebibliography}{9}
+\bibitem{mor} P. Morris, M. Ortega and J. Ru\'e,
+\emph{Counting subsets of integers free of arithmetic configurations},
+\href{https://arxiv.org/abs/2607.17746}{arXiv:2607.17746}.
+\bibitem{yang} T. Yang, \emph{Hypergraph containers with deferred constraints},
+\href{https://arxiv.org/abs/2611.39808}{arXiv:2611.39808}, Theorem 5.2.
+\bibitem{local} M. Raut research notebook, \emph{Counting by matchings
+in residue classes and the loss at exceptional lengths}, 13 December 2026,
+\href{https://github.com/mangeshraut712/erdos142/blob/e7dbbf3b89acfe9670ddb36ed0dd235c82f36c22/output/erdos142_dec13/counting.tex}{sections 3--7}.
+\end{thebibliography}
+\end{document}

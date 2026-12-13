@@ -51,6 +51,10 @@ $$
 
 This is a construction bound. The threshold in $N$ may depend on $k$. A separate [ratio paper](../output/pdf/ratios.pdf) uses the integer estimate specified in [Raghavan, Theorem 1.4](https://arxiv.org/abs/2603.27045v3). It distinguishes a length chosen for each starting scale from a single length between 3 and 64 that works on arbitrarily late intervals. Neither quantifier proves convergence of $r_k(N)/r_{k+1}(N)$ to zero along all integers. The version with upper endpoint 16 additionally requires the restricted grid claim above.
 
+## Estimating the maximum from small sets
+
+The [follow-up working note](../output/erdos142_sparse_counts/small_sets.pdf) studies how early one can stop counting free subsets. Its estimate uses counts at sizes asymptotically smaller than the maximum. The proposed relative error tends to zero along a common set of logarithmic density one, which can still miss infinitely many lengths. Section 7 gives a rule for selecting lengths using only the counts. The [gap analysis and verification record](../output/erdos142_sparse_counts/README.md) explains the remaining all-length condition and the scope of the three Lean checks.
+
 ## How to read the older record
 
 - [December 11 correction](audits/LOCAL_TARGET_20261211.md) explains the earlier logarithmic target. The [spectral](audits/CR26_CANONICAL_CEILING_20261211.md) and [geometric](audits/GEOMETRY_20261211.md) audits supersede the November closure claims.
