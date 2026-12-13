@@ -1,0 +1,333 @@
+\section{A covering formulation and finite gap certificates}
+\label{sec:official142-certificates}
+
+Write $[n]=\{0,\ldots,n-1\}$ and fix $k\ge3$. Let $g_k(n)$ be the
+smallest positive $q$ for which some $k$-progression-free subset of
+$[n]$ meets every interval of $q$ consecutive sites in $[n]$. Let
+$H_k(q)$ be the smallest $n$ with $g_k(n)>q$. The function $g_k$ is
+nondecreasing by restriction. Put $b_k(n)=\log(n/r_k(n))$, and use
+natural logarithms in this section.
+
+\paragraph{A logarithmic comparison at every scale.}
+For $n\ge3$ the following inequalities have absolute implied constants:
+\begin{align}
+ b_k(n)-\log 2 &\le \log g_k(n),\label{eq:official-gap-lower}\\
+ \log g_k(n)&\le b_k(n)+\log\log(2n)
+       + O\!\left(1+\sqrt{b_k(n)+\log\log(2n)}\right).
+       \label{eq:official-gap-upper}
+\end{align}
+Consequently, on any sequence where either $b_k(n)$ or $\log g_k(n)$
+divided by $\log\log(2n)$ tends to infinity, their ratio tends to one.
+This preserves the leading constant in a conjectured equivalent for
+the logarithmic density loss on such a sequence. Exponentiation would
+require an additive $o(1)$ error in that loss to give an equivalent
+for $r_k(n)$.
+
+\paragraph{Proof.}
+If $s$ occupied sites leave no $q$ consecutive zeros, the $s+1$ zero
+runs have total length at most $(s+1)(q-1)$. Hence
+$q\ge(n+1)/(s+1)\ge n/(2r_k(n))$.
+For the reverse direction let $\chi_k(n)$ be the least number of colors
+in a coloring of $[n]$ with progression-free color classes. Embed an
+extremizer $A$ in the cyclic group of order $2n$. Each translate is
+cyclically progression-free: a modular progression in $A$ has integer
+second differences divisible by $2n$ and of magnitude at most $2(n-1)$.
+All second differences vanish; if its modular step is nonzero then its
+integer step is nonzero as well. Choose
+$t=\lceil (2n/r_k(n))\log(n+1)\rceil$ independent uniform translates of
+$A$. The expected number of uncovered sites of $[n]$ is at most
+$n\exp(-t r_k(n)/(2n))<1$. Assigning each site to its first covering
+translate therefore gives $\chi_k(n)\le t$.
+
+For any such coloring $i\mapsto c(i)$ using $s$ colors, choose $m$ with
+$r_k(m)\ge s$ and assign to the colors distinct symbols $e_c$ in a
+progression-free subset of $[m]$. Occupy the $n$ integers
+\[
+                        2mi+e_{c(i)},\qquad 0\le i<n.
+\]
+In any progression the symbol second differences are divisible by $2m$
+and have magnitude $<2m$. Its symbols form an integer progression, hence
+are constant. The row indices would then form a monochromatic nonconstant
+progression. Each block of $2m$ consecutive sites starting at $2mi$ has
+one occupied site. The inter-site distances are at most $3m-1$, and each
+end gap is shorter than $2m$. The resulting word of length $2mn$ avoids
+$3m$ consecutive zeros. Restricting to its first $n$ sites yields
+$g_k(n)\le3m$.
+
+For completeness $r_k(m)\ge m\exp(-C\sqrt{\log(2m)})$ follows by taking
+$d=\lfloor\sqrt{\log_2 m}\rfloor$ base-$2^d$ digits, each in
+$[2^{d-1}]$, and keeping a largest class with fixed squared Euclidean
+norm. There are at most $1+d2^{2(d-1)}$ such norms; the $2^{d^2}$
+ambient integers fit inside $[m]$ and $\log_2 m<d^2+2d+1$. In a
+three-term progression the coordinate second differences vanish
+successively modulo the base, and strict convexity then forces all
+three vectors equal. Increasing $C$ treats the smallest $m$. It
+follows that a suitable $m$ for $s$ colors satisfies
+$\log m\le \log s+C'\sqrt{\log(2s)}+C'$: substitute the ceiling of
+$\exp(\log s+C'\sqrt{\log(2s)}+C')$ in the preceding lower bound,
+with $C'$ sufficiently large. Taking $s=t$ proves
+\eqref{eq:official-gap-upper}. The ratio conclusion follows by dividing
+the errors by the larger of the two logarithmic losses.
+
+\paragraph{A limit of the covering argument for near-extremizers.}
+For any extremizer $A\subset[n]$, and all sufficiently large $n$,
+there is a subset $A'\subset A$ with $|A'|=(1-o(1))|A|$ such that
+covering $[n]$ by invertible affine images of $A'$ modulo $2n$ takes
+at least
+\[
+              (1-o(1))\frac{n}{|A|}\frac{\log n}{\log\log n}
+\]
+images. This applies in particular to translates. A near-maximal
+cardinality assumption alone thus cannot remove the covering loss in
+\eqref{eq:official-gap-upper}. The coloring number minimizes over all
+progression-free color classes, which can have different shapes.
+
+To prove the statement put $L=\log n$, $D=n/|A|$, $\zeta=L^{-1/4}$,
+and retain each point of $A$ independently with probability $1-1/L$.
+Take $t=\lfloor(1-4\zeta)DL/\log L\rfloor$. For fixed affine maps
+$T_1,\ldots,T_t$, set
+$S_x=A\cap\{T_i^{-1}(x):1\le i\le t\}$ for each $x\in[n]$.
+Since $\sum_x |S_x|\le t|A|$, at least $n\zeta/(1+\zeta)$ of the
+targets have $|S_x|\le (1+\zeta)t/D$. Choose a disjoint subfamily of
+their supports greedily, treating the supports as indexed by targets.
+Each selected support has at most $t$ elements and each element is in
+at most $t$ supports. Hence one obtains at least
+$n\zeta/((1+\zeta)(1+t^2))$ targets with mutually independent
+uncoverage events. Each is uncovered with probability
+$L^{-|S_x|}\ge\exp(-(1-3\zeta)L)$. The probability of full coverage
+for this tuple is at most
+\[
+        \exp\left(-\frac{\zeta\exp(3\zeta L)}
+                             {(1+\zeta)(1+t^2)}\right).
+\]
+There are at most $(2n)^{2t}$ tuples. The elementary sphere bound
+gives $\log(2+t)=O(\sqrt L+\log L)$, so the union bound tends to zero.
+The probability of losing more than $|A|/\sqrt L$ points is at most
+$L^{-1/2}$ by Markov. Some retained subset has both asserted
+properties.
+
+\paragraph{Ramsey thresholds.}
+Let $W(k,s)$ be the least interval length forcing a monochromatic
+$k$-term progression in every $s$-coloring. Then
+\[
+ H_k(q)\le W(k,q)+q-1,\qquad
+ H_k(3m)\ge 2m\big(W(k,r_k(m))-1\big)+1 .
+\]
+For the first inequality, if there is no empty $q$-interval, color each
+of the first $W(k,q)$ starting points by the distance to the first
+occupied point at or to its right. A monochromatic progression
+translates into the occupied set. The reverse inequality uses the
+symbol encoding above on a coloring of length $W(k,r_k(m))-1$.
+There is a sharper obstruction for periodic words. Let $C_k(q)$ be
+the least positive cutoff such that every periodic word avoiding
+$k$-term progressions of steps up to that cutoff has a run of $q$
+zeros. The window argument gives $C_k(q)\le\lfloor(H_k(q)-1)/(k-1)\rfloor$.
+An explicit upper bound for all three thresholds follows from
+(R9). If $n=\max((k-1)!,N_k(3q))$, then $r_k(n)<n/q$, so
+$W(k,q)\le n$ by pigeonholing. The displayed bounds for
+$H_k$ and $C_k$ then apply.
+
+For lower estimates write $s=\lceil\log_2 k\rceil$. Use the constants
+\[
+  K_3=2\sqrt{\log(1/g)},\qquad K_4=2\sqrt{2\log(9/5)},\qquad
+  K_k=c_s[\log(1/g)/(2\log2)]^{1/s}\quad(k\ge5),
+\]
+where $g$ is the area in (T53). These come from (T53), (F2) and
+the polynomial lift, respectively. Then
+\[
+                \log C_k(q)\ge(K_k^{-s}-o(1))(\log q)^s .
+\]
+Indeed the translate covering argument applies to the whole cyclic
+group of order $P=2n$ with $\log(n+1)$ replaced by $\log(2n+1)$.
+Use the symbol construction with $m=\lfloor q/3\rfloor$ and interpret
+the rows cyclically. In the cyclic group of order $2mP$, every
+progression in the encoded set has constant symbol: its symbol second
+differences are zero modulo $2m$ and have smaller absolute value.
+The row indices then form a monochromatic progression modulo $P$,
+so its step must be zero modulo $2mP$. Consequently the periodic lift
+has no integer progression of any step $1,\ldots,2mP-1$.
+Its inter-site distances, including across the seam, lie between
+$m+1$ and $3m-1$. To obtain enough symbols take any fixed
+$0<\eta<1$ and
+$n=\lfloor\exp((1-\eta)K_k^{-s}(\log q)^s)\rfloor$. By the corresponding construction the
+logarithm of the number of colors needed is at most
+$((1-\eta)^{1/s}+o(1))\log q$, whereas $\log r_k(m)=(1-o(1))\log q$.
+Thus $C_k(q)\ge2mP$. Letting $\eta$ decrease to zero proves the claim.
+In particular a polynomial cutoff in $q$ cannot force a $q$-site gap.
+
+More generally, put $p_k(n)=\min\{q:C_k(q)>n\}$. This is the
+smallest $q$ for which some periodic word avoids both $q$ consecutive
+zeros and progressions with steps up to $n$. Restricting such a word
+to $[n]$ gives $p_k(n)\ge g_k(n)$. Conversely, the cyclic encoding
+just used has period $2mP>n$. With $m$ chosen for the whole-group
+cover, it gives $p_k(n)\le3m$. Replacing $\log(n+1)$ by
+$\log(2n+1)$ in the proof of \eqref{eq:official-gap-upper}
+therefore gives both \eqref{eq:official-gap-lower} and
+\eqref{eq:official-gap-upper} also for $p_k(n)$.
+
+Finiteness of $W$ can be seen directly. The case $k=2$ follows from
+pigeonholing. Given $W(k-1,s)$ for every $s$, fix a palette of $r$
+colors. A fan of size $j$ at an integer $z$ consists of $j$ monochromatic
+$(k-1)$-term progressions ending one step before $z$, with distinct
+colors, all distinct from the color of $z$. A word without a monochromatic
+$k$-term progression has a fan of size zero on one site. If every
+length-$M$ such word contains a size-$j$ fan, take
+$2R$ consecutive $M$-blocks, where $R=W(k-1,r^M)$. Among the first
+$R$ blocks find $k-1$ in arithmetic progression with identical
+color words, with block stride $s>0$. A further block at that stride
+lies among the $2R$ blocks. Copy the fan in the first selected block
+to the others. Use the focus offset $z$ in the further block as the
+new focus. At the old focus offset the $k-1$ identical blocks give
+one monochromatic progression of step $sM$. For each old fan step
+$h$, use offsets $z-(k-1)h,\ldots,z-h$ successively in the selected
+blocks. These points give another monochromatic progression of step
+$sM+h$ ending one step before the new focus. All $j+1$ colors are
+distinct, and none can equal the new focus color. Iteration to $j=r$
+gives a contradiction. This proves the finiteness used above.
+
+\paragraph{The exponent detected by the thresholds.}
+Define
+\[
+ \beta_k^+=\limsup_{n\to\infty}
+     \frac{\log(1+b_k(n))}{\log\log n},\qquad
+ \beta_k^-=\liminf_{n\to\infty}
+     \frac{\log(1+b_k(n))}{\log\log n}.
+\]
+Then
+\begin{align*}
+ \beta_k^+
+ &=\left(\liminf_{q\to\infty}\frac{\log\log H_k(q)}{\log\log q}\right)^{-1}
+  =\left(\liminf_{q\to\infty}\frac{\log\log W(k,q)}{\log\log q}\right)^{-1},\\
+ \beta_k^-
+ &=\left(\limsup_{q\to\infty}\frac{\log\log H_k(q)}{\log\log q}\right)^{-1}
+  =\left(\limsup_{q\to\infty}\frac{\log\log W(k,q)}{\log\log q}\right)^{-1},
+\end{align*}
+with $1/\infty=0$. Both identities also hold with $C_k(q)$ in place
+of $H_k(q)$. Indeed $n/r_k(n)\le\chi_k(n)\le t$, and
+\eqref{eq:official-gap-lower}--\eqref{eq:official-gap-upper} control
+$g_k(n)$ and $p_k(n)$. For $F$ equal to $g_k,p_k$, or $\chi_k$,
+replacing $b_k(n)$ by $\log F(n)$ in
+these indices changes the quotient by $o(1)$: the extra inner term
+$O(1+\log\log n+\sqrt{b_k(n)})$ changes the numerator by at most
+$O(1+\log(1+\log\log n))$.
+Each $F$ is nondecreasing and unbounded by the coloring argument.
+For $T(q)=\min\{n:F(n)>q\}$, one has
+$T(F(n)-1)\le n<T(F(n))$ and
+$F(T(q)-1)\le q<F(T(q))$. These pairs of inequalities, in turn,
+bound the upper and lower limits of $\log\log F(n)/\log\log n$ by
+those of $\log\log q/\log\log T(q)$ in both directions. A unit
+shift changes the relevant double logarithm by a relative $o(1)$.
+The three inverse thresholds are respectively $H_k,C_k$, and
+$W(k,\cdot)$. Determining the common indices still
+requires an upper or lower estimate beyond these transfers.
+
+For three terms, (U123) gives
+$b_3(n)\gg(\log n)^{1/5}$.
+Thus at every sufficiently large scale the comparison errors above
+are $o(b_3(n))$, and
+\[
+ \log g_3(n)\sim\log p_3(n)\sim\log\chi_3(n)\sim b_3(n).
+\]
+Together with (T53) this gives, for each of
+$T(q)=H_3(q),C_3(q),W(3,q)$,
+\[
+ \exp\!\left[\left(\frac{1}{4\log(1/g)}-o(1)\right)(\log q)^2\right]
+                 \le T(q)
+ \le\exp\!\left[C(\log q)^5\right]
+\]
+with an absolute $C$. Indeed for the corresponding $F$ we now have
+$c(\log n)^{1/5}\le\log F(n)\le(2\sqrt{\log(1/g)}+o(1))
+\sqrt{\log n}$. Choose $n$ on either side of the thresholds where
+these explicit bounds cross $\log q$, and use $T(q)=\min\{n:F(n)>q\}$.
+
+\paragraph{A second term for the lower estimates.}
+Write $x=\log q$, $A=K_3$ and $D=0.495521$ using (T58).
+For the earlier profile of (T33) the same argument uses
+$A=2\sqrt{\log(1/g)}$ and $D=0.494$ by (T36). We have
+\[
+ \begin{aligned}
+ \log W(3,q)&\ge x^2/A^2-2D x^{3/2}/A^{5/2}-O(x\log x),\\
+ \log\min(H_3(q),C_3(q))
+ &\ge x^2/A^2-2(A+D/\sqrt A)x^{3/2}/A^2-O(x^{5/4}).
+ \end{aligned}
+\]
+Indeed for a palette of $s$ colors let $z=\log s$ and take
+$n=\lfloor e^y\rfloor$ with
+\[
+ y=z^2/A^2-2D z^{3/2}/A^{5/2}-K z\log z .
+\]
+By (T58) the number of colors used by the cover of the cyclic
+group of size $2n$ has logarithm at most
+$A\sqrt y+D y^{1/4}+O(\log y)$. Taylor expansion gives
+$A\sqrt y=z-D\sqrt{z/A}-(A^2K/2)\log z+O(1)$ and
+$D y^{1/4}\le D\sqrt{z/A}$. Thus a sufficiently large fixed $K$
+suffices. Restrict the coloring to $[n]$ and use $s=q$ for the
+first estimate. For the second take $m=\lfloor q/3\rfloor$ and
+$s=r_3(m)$. The periodic encoding with these symbols gives
+$C_3(q)\ge 4mn$, and restriction to $[n]$ gives $H_3(q)>n$.
+Now $x-A\sqrt x-O(x^{1/4})\le z\le x$ by (T58), which yields
+the asserted expansion.
+
+\paragraph{A finite loss from bounded differences.}
+Let $u_D(n)$ be the largest size when only steps $1,\ldots,D$ are
+forbidden, and let $\delta_D$ be the supremum of densities of periodic
+subsets of $\mathbb Z$ obeying this restriction. Then
+$\delta_D n\le u_D(n)\le\delta_D(n+D)$: average an $n$-window of a
+periodic set for the first inequality, and repeat an optimizing
+$n$-word separated by $D$ zeros for the second. For a periodic density maximizer and any interval of length $L$, the
+occupied count differs from $L\delta_D$ by at most $D\delta_D$.
+Indeed remove whole periods and apply the upper bound to the remaining
+arc and to its complementary arc. A finite graph attaining the periodic
+supremum is described in Section~\ref{sec:cutoffs}.
+
+Fix $q>D$, write $H=H_k(q)$, and take
+$d\ge\max(D,\lfloor(H-1)/(k-1)\rfloor)$. Then
+\begin{equation}
+ u_d(n)\le\delta_D\left(n+D-
+       \frac{q-D}{H-D}(n-H+1)_+\right),\qquad
+ \delta_d\le\delta_D\left(1-\frac{q-D}{H-D}\right).
+ \label{eq:official-gap-decrement}
+\end{equation}
+Here $(x)_+=\max(x,0)$. Take a $d$-avoiding subset $A$ of $[n]$ and
+shorten each maximal run of $\ell>D$ consecutive empty sites to $D$
+empty sites. This keeps every occupied point in the compressed word.
+Any progression of step at most $D$ cannot straddle a shortened gap:
+two consecutive terms straddling it would be at distance at least
+$D+1$. Between shortened gaps the word is unchanged. Thus the
+compressed word still avoids these steps. The total shortened length
+$R=\sum_{\rm runs}(\ell-D)_+$ counts the sites ending $D+1$ consecutive
+zeros in the original word. Each length-$H$ window has an empty interval
+of length $q$, because any progression in that window would have step
+at most $d$. At least $q-D$ of the counted endpoints occur among its
+last $H-D$ sites. An endpoint can occur there in at most $H-D$ windows,
+giving $R\ge(q-D)(n-H+1)_+/(H-D)$. Now
+$|A|\le u_D(n-R)\le\delta_D(n-R+D)$. Taking an optimizing word gives
+the first claim and letting $n\to\infty$ gives the second. Thus each
+fixed cutoff incurs a strict density loss at a larger cutoff.
+Iterating this inequality would require quantitative control of its
+accumulated losses.
+
+\paragraph{Exact finite gap thresholds.}
+For $k=3$ the values of $H_k(q)$ at $q=1,\ldots,9$ are
+\[
+             3,\ 9,\ 23,\ 34,\ 73,\ 113,\ 193,\ 238,\ 384.
+\]
+For $k=4$ the values at $q=1,\ldots,4$ are $4,18,62,229$.
+For example $\delta_4\le 7/12$ at $k=3$, using $D=1$,
+$q=2$, $H=9$ and $\delta_1=2/3$ (repeat $110$, and partition into
+triples for the upper bound). These are exact finite thresholds and
+consequences of the transfer, without a claim of priority.
+
+The enumeration normalizes the first occupied point to zero. If $S$ is
+the largest possible last point of a progression-free list beginning at
+zero with every gap at most $q$, padding by $q-1$ zeros at each end
+shows $H_k(q)=S+2q$. The reverse implication removes the end padding
+from any nonempty admissible word. One may restrict the search to
+lists in which every pair of adjacent gaps has sum greater than $q$:
+delete intervening points whenever that sum is at most $q$. This
+preserves both endpoints and progression-freeness. Starting at zero,
+append each allowed gap and reject it if the resulting last point
+ends a $k$-term progression. This tree exhausts every remaining
+list. For $k=3,q=9$ it has $6\,643\,426\,155$ nodes, and for $k=4,q=4$
+it has $569\,904\,587$ nodes, counting the root. The accompanying
+verifier includes the recurrence and extremal witnesses.

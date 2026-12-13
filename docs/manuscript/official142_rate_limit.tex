@@ -1,0 +1,346 @@
+\section{Optimizing the exponential rate on the refined support}
+\label{sec:official142-rate-limit}
+
+With exactly the same $g,A_*$ as in (T53), we obtain for $L=\log N$
+\[
+    \log(N/r_3(N))\le 2\sqrt{A_* L}+0.495521 L^{1/4}
+                                      +O(\log L).                    \tag{T58}
+\]
+We also characterize the infimum of the second coefficient certified
+by a class of weighted separators. The lower estimate for this
+infimum uses actual adverse progressions and applies to arbitrary
+subsets in a single slab subject to (T46). It gives no upper bound
+on $r_3(N)$.
+
+\paragraph{Class of certificates.}
+Use the unguarded support $G$ of (T53), including the full base.
+Write $\nu$ for its normalized Haar measure, so that $G$ has
+unconditional mass $g$. Keep the base, allow any measurable deletion
+on $E$, and allow any nonnegative measurable vertical guard on $R$,
+as in the setup of (T46). Use the resulting block $G_\lambda$ in
+every coordinate, of mass $g_\lambda$. Keep $F$ exactly as in (T56),
+now with any fixed positive step function $w$ on $[0,C]$ having
+finitely many pieces, extended by its last value to $0.8$.
+Use right limits at interior jumps. As there,
+\[
+      J_w(s)=\int_s^C w(v)\,dv,\qquad C_w=J_w(0).
+\]
+Require the nonnegative defect condition on all retained torus
+triples with projections in the interior of the base.
+Allow $r,\lambda,W$ to vary with $N$ with $\lambda\to\infty$.
+A certificate is a measurable $S\subset G_\lambda^r$ in one
+width-$W$ interval of $\sum_i F_i$ satisfying (T46) with some
+constant $K$ independent of $N$. Here each $F_i=F$.
+Write $|S|$ for unconditional Haar measure.
+
+For $s\in[0,C]$ and a projected site $u=(x,y)$ put
+\[
+ \begin{aligned}
+   M(s)&=\nu\{x>1/2,\ h_s(u)>0\},\\
+   \omega(u)&=\mathbf 1_{\{x>1/2\}}\int_0^C
+                          w(s)\mathbf 1_{\{h_s(u)>0\}}\,ds,\\
+   \mu_w&=\int\omega\,d\nu=\int_0^C w(s)M(s)\,ds .
+ \end{aligned}
+\]
+Use $x=A+d$, $z=x-1/2+v_i$, $Y=x+2v_i$ with the maximizing
+index of (T56), and write
+\[
+    \tau_0(d)=z\log(Y/z),\qquad
+    Q_w=\frac1{4g}\int_{d_0}^b\frac{\tau_0(d)}{w(c(d))}\,dd .
+\]
+Then every such certificate has
+\[
+ \liminf_{N\to\infty}
+ \frac{\log(1/|S|)-2\sqrt{A_* L}}{L^{1/4}}
+       \ge B(w)=\frac{2\sqrt{Q_w(C_w-\mu_w)}}{A_*^{1/4}} .          \tag{T59}
+\]
+For each $\epsilon>0$ there are certificates with limsup at most
+$B(w)+\epsilon$, also giving this upper coefficient for
+$\log(N/r_3(N))$. Over fixed finite step functions the precise
+infimum is
+\[
+ \begin{aligned}
+ B_*&=\frac2{A_*^{1/4}}\int_{d_0}^b
+       \sqrt{\frac{\tau_0(d)c'(d)(1-M(c(d)))}{4g}}\,dd,\\
+                 0.495445&<B_*<0.495521 .
+ \end{aligned}                                                     \tag{T60}
+\]
+
+\paragraph{A necessary cost at each fiber.}
+Let $\eta_\lambda(d)$ be the guard on $R$, clipped at the available
+height $H(d)-T(2d-b)$. At all $d_0<d<b$ except the preimages under
+$c$ of the jumps of $w$ and corners of $p$, we claim
+\[
+         \liminf_{\lambda\to\infty}
+              \lambda w(c(d))\eta_\lambda(d)\ge\tau_0(d).           \tag{T61}
+\]
+The excluded set is finite by strict increase. Fix any other $d$
+and suppose along a subsequence the left expression before passage
+to the limit is below a fixed $\beta<\tau_0(d)$. Set
+$c=c(d)$, $w_0=w(c)$ and $h=\beta/(\lambda w_0)$.
+The height available at this $d$ is positive. For large $\lambda$
+use the endpoints with labels $R$ and base, and the base midpoint
+\[
+ \begin{aligned}
+   u&=(x,1-H(d)+h),\\
+   v&=(0,1-T(d)-(1-x)c/2-h),\\
+   m'&=((1+x)/2,1-T(d)).
+ \end{aligned}
+\]
+These have projected carry $(-1,0)$. The site $u$ clears the guard.
+At $v$ the height is strictly between $a$ and $1$, since
+$T(d)\le b<0.375$, $x>0.61$, $c<0.75$, $a<0.27$ and $h=o(1)$.
+Although $v$ and $m'$ are on boundaries, replacing $v$ by
+$v+(\delta,-4\delta)$ and $m'$ by
+$m'+(\delta/2,-2\delta)$ gives interior sites for all sufficiently
+small $\delta>0$ by the Lipschitz upper cut. The endpoint labels
+and carry obey the parity rule of (T38), so these are actual
+torus progressions. Continuity of (T56) gives the inequality
+also at the limiting sites.
+
+All hinges vanish at $v$. Near $c$, putting $t=\lambda w_0(s-c)$,
+the hinges at $u$ and $m'$ are exactly
+\[
+    \frac{[\beta+zt]_+}{\lambda w_0},\qquad
+    \frac{[Yt/2]_+}{\lambda w_0}.
+\]
+This follows from $p(c)+xc/2=T(d)$ and affinity at $c$.
+In units of $e^{\lambda J_w(c)}/(\lambda w_0)^2$, the defect
+of the integral in (T56) tends to
+\[
+   \int_{-\beta/z}^{\infty}e^{-t}(\beta+zt)\,dt
+                   -Y\int_0^\infty e^{-t}t\,dt
+             = z e^{\beta/z}-Y<0 .
+\]
+Indeed for fixed $d$ the hinges vanish below a fixed neighborhood
+of $c$ for large $\lambda$, and above that neighborhood the tail
+decays exponentially by positivity of the minimum rate. The squares
+give $O(1/\lambda)$ in these units. Since $J_w(c)>0$, the loss
+after multiplication by $10^6\lambda^6$ dominates the
+$O(\lambda^4)$ range of $F_0$. This contradiction proves (T61).
+Fatou's lemma and the area factor $1/4$ give
+\[
+       \liminf_{\lambda\to\infty}
+                 \lambda\log(g/g_\lambda)\ge Q_w .                 \tag{T62}
+\]
+
+\paragraph{The cost of a slab with enough curvature.}
+Write $\kappa$ for the smaller Hessian eigenvalue as in (T46).
+For almost every point of the base,
+\[
+                 \kappa(u)\ll_w \lambda^6 e^{\lambda\omega(u)} .
+\]
+Indeed the integral vanishes on the left half. For $x>1/2$
+the hinge argument is strictly increasing in $s$ and thus has
+at most one zero. The Hessian contribution from a moving zero
+$s_0$ of the unsquared hinge has rank at most one. Explicitly,
+before the prefactor in (T56), it is the outer product of
+$(s_0,1)$ with itself times
+$e^{\lambda J_w(s_0)}/(x-1/2+p'(s_0))$ by differentiation of
+the moving endpoint. The square has zero first derivative there.
+In a direction perpendicular to $(s_0,1)$ only the ordinary
+quadratic part and the integral of the second derivatives of
+active squares remain. Throughout the active interval
+$J_w(s)\le\omega(u)$, proving the estimate, also when there is
+no zero. As for (T46), only finitely many lines need be excluded,
+since the slope partition is fixed.
+
+Fix $0<\epsilon<\min(Q_w,(C_w-\mu_w)/3)$.
+The event $\omega\ge C_w-\epsilon$ has positive $\nu$-probability.
+For instance take $0.6<x<0.7$ on the base and $y$ sufficiently
+near one, so that the hinge is active from a sufficiently small
+positive slope onwards. Wherever $\omega\ge C_w-\epsilon$,
+\[
+                  \partial_y F\gg_w e^{\lambda(C_w-\epsilon)} .
+\]
+Indeed the first active slope in the sense of infimum has
+$J_w(s_0)=\omega$. Integrate on
+$[s_0,s_0+1/\lambda]\subset[0,0.8]$ for large $\lambda$,
+using $J_w(s)\ge\omega-\max(w)/\lambda$.
+The separator increases in $y$ and this event is an upper interval
+on each vertical line. Thus the area in the event and in any
+width-$W$ interval of $F$ is $O_w(W e^{-\lambda(C_w-\epsilon)})$,
+including the bounded multiplicity of labels.
+
+Call a word typical when it has such a coordinate and
+$\sum_i\omega(u_i)\le r(\mu_w+\epsilon)$.
+For a typical word in $S$, (T46) and the upper bound on
+$\kappa$ imply
+\[
+      W\ll_{K,w} rN^{-1/r}\lambda^6 e^{\lambda(\mu_w+\epsilon)} .
+\]
+Choose the large-activation coordinate in at most $r$ ways,
+condition on the others and apply the vertical area estimate.
+This gives a bound for typical words of
+\[
+      O_{K,w}\left(g_\lambda^{r-1} r^2 N^{-1/r}\lambda^6
+                e^{-\lambda(C_w-\mu_w-2\epsilon)}\right).
+\]
+
+For the atypical words, work under the unguarded product law.
+Some coordinate must have $\kappa\ge Z=N^{1/r}W/(Kr)$
+by (T46). After removing any one coordinate, atypicality requires
+that the remaining sites all avoid $\omega\ge C_w-\epsilon$
+or that their sum exceed $r(\mu_w+\epsilon)-C_w$.
+For independent unguarded sites these alternatives have combined
+probability $O_{w,\epsilon}(e^{-c_\epsilon r})$ for some
+$c_\epsilon>0$. The first is geometric. For the second,
+$\mathbb E_\nu e^{t(\omega-\mu_w)}=1+O_w(t^2)$ for small $t$
+by boundedness, so exponential Markov with small fixed $t>0$
+suffices. For each possible removed coordinate use (T50)
+conditionally, costing $O(W/Z)$. Its proof applies to $\nu$
+because this base too is a finite union of polygons up to null
+sets and $F$ is convex and smooth off finitely many lines.
+This bounds the atypical contribution by
+$O_{K,w,\epsilon}(g^r r^2 N^{-1/r}e^{-c_\epsilon r})$.
+
+Using (T62) for the typical term, and absorbing $\lambda^6$
+at a cost $\epsilon\lambda+O_\epsilon(1)$, gives
+\[
+ \begin{aligned}
+ \log(1/|S|)\ge{}&rA_*+L/r-O_{K,w,\epsilon}(\log(2+r))\\
+ &+\min\{c_\epsilon r,\,
+        r(Q_w-\epsilon)/\lambda+\lambda(C_w-\mu_w-3\epsilon)\}.
+ \end{aligned}
+\]
+In the second entry replacing $r-1$ by $r$ costs only $O_w(1)$.
+Unless $r/\sqrt{L/A_*}\to1$, a subsequence staying away from
+one has excess of order at least $\sqrt L+r$ already in the
+first two terms. Along sequences with ratio tending to one use
+arithmetic-geometric mean in the second entry, divide the excess
+by $L^{1/4}$ and let $\epsilon$ decrease to zero. This proves (T59).
+
+\paragraph{Attaining the coefficient as an infimum.}
+Fix a rate $w$ and put $a_0=\min w>0$. Repeat (T56) with the
+same $E$ guard. For small fixed $\xi>0$ use the $R$ guard
+\[
+ \frac{\tau_0(d)+\xi}{\lambda w(c(d))}
+\]
+except within $(50/a_0)(\log\lambda)/\lambda$ in the $c$
+coordinate of zero, $C$, any corner of $p$ or jump of $w$.
+There use $(10+10/a_0^2)/\lambda$.
+The proof at (T56) carries over. At a nonexceptional site the
+same affine formulas and constant rate hold for
+$|t|\le 50\log\lambda$, yielding the positive margin
+$Y(e^{\xi/z}-1)-o(1)$ uniformly in the units used there.
+The tail beyond the specified slope neighborhood is
+$O_w(\lambda^{-50})$ before the polynomial rescaling and after
+division by $e^{\lambda J_w(c)}$. In the exceptional region
+the endpoint hinge exceeds $(9+10/a_0^2)/\lambda$ on
+$[c-1/\lambda,c]$, which is available since the hinge vanishes
+at zero and is $3/4$-Lipschitz. Its contribution in units of
+$e^{\lambda J_w(c)}/\lambda^2$ beats the midpoint cost of at most
+$Y/a_0^2+O_w(1/\lambda)$. All remaining carries are unchanged.
+
+The resulting guard cost is bounded as after (T56) with
+$Q_w+O_w(\xi)$ as coefficient of $1/\lambda$ and
+$O_w((\log\lambda)/\lambda^2)$ remainder.
+The midpoint weight in (T57) converges in mean to $\mu_w$ by
+bounded convergence. For $Q'>Q_w$ and $0<\mu'<\mu_w$, choose
+$\xi$ sufficiently small and take the parameters after (T57)
+with $Q',\mu'$ in place of $Q_0,\mu_0$. The short-triple argument
+uses $\max w$ in place of $1.10$ in its exponential lower bound.
+The slab constructed there satisfies (T46) for a fixed $K$, since
+the same local quadratic lower bound at an interior point gives
+the Hessian lower bound by letting the endpoints approach that
+point. The resulting upper coefficient, both for the negative log
+of the slab mass and after deletion for $\log(N/r_3(N))$, is
+$2\sqrt{Q'(C_w-\mu')}/A_*^{1/4}$ with $O(\log L)$ remainder.
+Letting $Q'\downarrow Q_w$ and $\mu'\uparrow\mu_w$ proves the
+approximation assertion.
+
+Finally $C_w-\mu_w=\int_0^C w(s)(1-M(s))\,ds$. Change variables
+$s=c(d)$ in $Q_w$. Cauchy--Schwarz gives the integral in (T60)
+as a lower bound for $B(w)$. Equality in the corresponding
+integral optimization is obtained with
+\[
+         w(c(d))=\sqrt{\frac{\tau_0(d)}
+                          {4g c'(d)(1-M(c(d)))}} .
+\]
+This function is bounded above and away from zero since
+$c'$ has those bounds on its smooth pieces, $z\ge0.11$,
+$Y-z\ge1/2$, and the left part of the base never activates.
+It is piecewise continuous with finitely many pieces because
+$c$ is piecewise rational and $M$ is continuous by bounded
+convergence off the zero lines of the affine hinge arguments.
+Step approximation, uniformly bounded above and away from zero,
+therefore gives (T60) as the infimum over the stated class.
+
+\paragraph{A finite instance giving (T58).}
+Use $32$ equal bins in (T56) in place of eight with rates equal
+to the following integers divided by $100$:
+\[
+ \begin{array}{rrrrrrrrrrrrrrrr}
+ 109&108&108&107&105&103&101&100&98&97&96&95&95&94&93&91\\
+ 90&89&91&92&94&95&97&98&100&102&104&106&108&110&112&114.
+ \end{array}
+\]
+Keep $\xi=10^{-7}$. The exact sums of (T57), with the same
+rounding and grids and the bin indices now taken among $32$
+bins, become
+\[
+ \begin{gathered}
+     \text{guard sum}=10275161240390,\qquad
+     \text{activation sum}=2597092675907194794,\\
+     C_w=0.6491440555211875,\qquad
+     Q'=0.1124402,\qquad \mu'=0.0480124 .
+ \end{gathered}                                                     \tag{T63}
+\]
+The guard sum divided by $mn\cdot10^9\cdot4\cdot0.297471903$
+is below $Q'$. The activation sum times
+$C/(100\cdot 2n\cdot128\cdot16P\cdot4\cdot0.297475)$
+exceeds $\mu'$. Substitution in the final rational comparison
+of (T53) with $0.495521$ replacing $0.4956$ proves (T58)
+and the upper half of (T60).
+
+\paragraph{Verifying the lower half of (T60).}
+We detail the lower sum so the arithmetic uses only the rational
+data and the integer operations of (T53)--(T57).
+Keep $n,P,m$ from (T55), set $D=mn$, $R_0=10^9$, $q=1024$.
+Use $X_j=1/2+j/(2n)$ from (T57) and $s_l=lC/q$.
+At each slope take the same active lengths as in (T57),
+now bounded from above on $[X_j,X_{j+1}]$ by
+\[
+           [\min(a_{j+1,l},t_{j+1,i})-U_j]_+
+                   \qquad(i=0,1,2).
+\]
+This follows by monotonicity of $T,H$, and of $2d+e(d)$
+(the successive drops of $e_i$ are at most $P/n$).
+Round $a$ up in units of $1/(4P)$, with $t_{j,0},t_{j,1},U_j$
+exact. Use $\lceil2(H_{jm/2}+1)/m\rceil$ for $t_{j,2}$ in those
+units, using the extended integer list of (T57). Sum the lengths
+in integer units over all three labels and $0\le j<n$, divide by
+$2n\cdot16P\cdot0.297471903$ and round up in units $1/R_0$
+to get an integer $M_l^+\ge R_0 M(s_l)$.
+
+Next use the fine grid $x_j=1/2+j/D$ and $d_j=x_j-A$,
+$265m\le j<D/2$. In the formulas below $i_j$ is the largest
+maximizing index at $d_j$ in (T54)'s construction. All
+$c_j=c(d_j)$ are computed exactly by the ratios before (T55).
+On the cell starting at $d_j$ take
+\[
+ \begin{aligned}
+ \tau_j^- &\le R_0\tau_0(d)
+       &&\text{using } x_j,v_{i_{j+1}},\\
+ b_j^-&=\left\lfloor R_0\frac{2T'-c_{j+1}}
+                           {x_{j+1}+2v_{i_j}}\right\rfloor,\qquad
+ l_j=\lceil q c_{j+1}/C\rceil .
+ \end{aligned}
+\]
+For the first integer evaluate $R_0 z\log(Y/z)$ with those
+inputs and round down. Use the logarithm procedure of (T57)
+with all roundings down and the tail omitted. This is valid
+by the two monotonicities of (T44) and nonincrease of $i_j$.
+The slope $T'$ is constant inside the cell, so $b_j^-\le R_0 c'(d)$
+almost everywhere by the derivative formula before (T54).
+Also $M^+_{l_j}\ge R_0 M(c(d))$. Taking integer square roots gives
+\[
+   I=\sum_{j=265m}^{D/2-1}
+    \left\lfloor\sqrt{
+       \frac{\tau_j^- b_j^- (R_0-M^+_{l_j})}
+            {4 R_0\cdot0.297475}}\right\rfloor
+                =19963752718209.
+\]
+Thus the integral in (T60) is at least $I/(D R_0)$. The rational
+check $16(I/(D R_0))^4>0.495445^4\cdot 2.202213^2/4$
+together with (T53) finishes the lower comparison.

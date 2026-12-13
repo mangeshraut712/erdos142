@@ -1,0 +1,134 @@
+\section{Exterior progressions if an enlargement adds few sites}
+\label{sec:official142-plateau}
+
+Let $r(n)=r_3(n)$, $m=r(N)$ and let $B\subset[0,N)$ be
+three-term-progression-free. For integers $1\le L\le N$ put
+\[
+   \Delta=r(N+L)-|B|,\qquad I^+=[N,N+L),\quad I^-=[-L,0),
+   \qquad Q=\left\lceil\frac{N+\lfloor(L-1)/2\rfloor}{m}\right\rceil .
+\]
+For either exterior interval $I=I^+,I^-$ and any integer $J\ge1$,
+one has
+\[
+   |I\setminus(2\cdot B-B)|\le \lfloor L/2^J\rfloor+JQ\Delta .
+                                                                     \tag{D71}
+\]
+More precisely, except for at most this many $t\in I$ we can
+choose representations $t=2b-a$ with $a,b\in B$ so that
+each site of $B$ occurs in at most $(2Q+1)J$ representations,
+counting both roles together. If just one role is counted
+the bound improves to $JQ$.
+
+Consequently, if $L$ is a fixed positive fraction of $N$ and
+$r(N+L)\sim m$, then for every $|B|\sim m$ almost all the
+exterior sites on each side belong to $2\cdot B-B$.
+The conclusion holds uniformly after arbitrary $o(m)$ deletions
+from such a set. Indeed with $\epsilon=\Delta/m$, the exceptional
+count in (D71) is $O(N\epsilon(1+\log(1/\epsilon)))$ when
+$0<\epsilon\le1/2$, by taking
+$J=\lceil\log_2(1/\epsilon)\rceil$ and using $Q\le3N/m$.
+At $\Delta=0$ there are no exceptions by taking $2^J>L$.
+
+\paragraph{A comparison on one exterior interval.}
+By reflection it suffices to consider the right side. Measure
+distance $u=t-(N-1)$ from the last site of the original interval.
+For any integers $1\le c\le h\le L$ with $h<2c$ let $U$ consist
+of the sites of distances $c\le u\le h$, with $v=|U|$.
+In any triple meeting both $U$ and $B$, exactly one site lies
+in $U$ and it is the final endpoint. Indeed a crossing step
+is at least $c$ and $U$ has diameter $h-c<c$.
+
+For $S\subseteq U$, let $C\subseteq B$ meet every pair
+$a,b\in B$ with $2b-a\in S$. Then
+\[
+       |C|+\Delta\ge
+          \begin{cases}
+           |S|&\text{if }S\text{ is progression-free},\\
+           m|S|/(N+\lfloor(v-1)/2\rfloor)&\text{for arbitrary }S.
+          \end{cases}                                              \tag{D72}
+\]
+Indeed, after removing $C$ from $B$ we can adjoin
+any progression-free subset of $S$. For the second bound repeat
+an extremizer of length $N$ with gaps of $\lfloor(v-1)/2\rfloor$
+zeros. Its restriction to any interval of length $v$ is
+progression-free, since a triple crossing a gap must have
+step greater than $\lfloor(v-1)/2\rfloor$. Averaging translates
+gives a subset of $S$ of at least the asserted size.
+
+\paragraph{Assigning both roles at once.}
+Give each $t\in U$ the choices of one of its representing pairs
+or no pair. Pay a nonnegative price $x_a$ for each use of $a\in B$
+and a price $y\ge0$ for leaving a site of $U$ unmatched.
+The minimum cost $f_t$ at $t$ is the minimum of $y$ and the
+available $x_a+x_b$. For $0<w\le y$, every pair for a site
+with $f_t\ge w$ meets $C_w=\{a:x_a\ge w/2\}$.
+By (D72) there are at most $Q(|C_w|+\Delta)$ such sites.
+Integrating in $w$ gives
+\[
+            \sum_{t\in U} f_t
+                 \le 2Q\sum_{a\in B}x_a+Q\Delta y .               \tag{D73}
+\]
+
+Thus one may distribute mass one among the choices at each $t$
+with total mass at most $2Q$ using each site of $B$ and unmatched
+mass at most $Q\Delta$. To see this, consider the compact convex
+set of attainable vectors of these loads, including the final
+unmatched coordinate. Put $c=(2Q,\ldots,2Q,Q\Delta)$ and choose
+a vector $v$ minimizing $\sum_i(v_i-c_i)_+^2$. If
+$p=(v-c)_+\ne0$, differentiation toward any attainable $v'$
+gives $p\cdot v'\ge p\cdot v>p\cdot c$. But taking $p$ as
+prices, the cheapest individual choices contradict (D73).
+
+Round as follows. Keep every zero or one fixed. Suppose $n>0$
+weights $w$ are strictly fractional, spread over $l$ sites of
+$U$. Preserve the $l$ unit sums. The fractional weights have
+total slack $\sum(1-w)=n-l$. For every site of $B$ whose
+incident fractional weights have slack at least two, also
+preserve that site's load. There are at most $n-l$ such sites
+since each choice uses at most two sites. In case of equality
+each fractional choice is a pair with both sites preserved.
+Then the sum of these load rows equals twice the sum of the
+unit rows on the fractional variables. Thus in every case
+the homogeneous constraints have rank below $n$.
+
+Choose a nonzero direction preserving these rows, with sign
+chosen so that unmatched mass does not increase. Move until
+a fractional weight reaches zero or one and repeat until
+integral. At the first step when a site's load is left
+unconstrained, its total possible increase through the end
+is strictly below two, since fixed weights never change.
+Every final load is thus at most $2Q+1$, with at most
+$Q\Delta$ unmatched.
+
+\paragraph{One role and additional representations.}
+When counting just the midpoints, join $t\in U$ to the possible
+midpoints $b\in B$. For the other role use the possible first
+endpoints instead. The neighbor set of every $S\subseteq U$
+meets all its pairs. Replace each right vertex by $Q$ copies.
+By (D72) every $S\subseteq U$
+has at least $|S|-Q\Delta$ neighbors. This yields a matching
+leaving at most $Q\Delta$ left vertices unmatched. Indeed add
+$Q\Delta$ dummy right vertices adjacent to all left vertices
+and apply Hall's marriage theorem. Removing dummy matches costs
+at most $Q\Delta$ vertices.
+
+For $i=0,\ldots,J-1$ use the shells
+\[
+          \lfloor L/2^{i+1}\rfloor<u\le\lfloor L/2^i\rfloor.
+\]
+Each nonempty shell has $h<2c$. Apply the appropriate
+assignment to each shell separately, leaving also the innermost
+$\lfloor L/2^J\rfloor$ sites aside. Combining the assignments
+proves (D71).
+
+For an individual $b_0\in B$, take
+$S=(2b_0-B)\cap U$ in any such shell. Then, except for at
+most $\Delta+1$ sites of $S$, there are simultaneous
+representations with distinct midpoints in $B\setminus\{b_0\}$.
+Indeed $S$ is progression-free, so use the first part of (D72)
+on all its subsets and delete just one right vertex before
+applying Hall's theorem. The same assertion for alternative
+first endpoints holds on $(2\cdot B-a_0)\cap U$ for any
+$a_0\in B$. The restriction to a shell prevents two new
+sites from forming a triple with one old site. No such
+restriction is needed for the resulting coverage in (D71).

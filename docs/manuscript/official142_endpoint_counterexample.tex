@@ -1,0 +1,195 @@
+\section{A numerical obstruction to testing one doubling per window}
+\label{sec:official142-endpoint-counterexample}
+
+In (D135) one might hope to take $p=2$ and use only inequalities
+for the cardinalities. We give a counterexample to that deduction,
+even with samples in shorter windows. Fix $k\ge3$, put
+$d=\lceil\log_2 k\rceil$, $\theta=1/d$, and fix any $L>\sqrt2$.
+There is a sequence of integers $R(n)$ with $R(0)=0$ and increments
+zero or one, such that
+\[
+ \begin{aligned}
+   \log(n/R(n))&\asymp (\log n)^\theta,\\
+   \lim_{s\to\infty}\max_{s\le n\le Ls}
+         \frac{R(2n)}{2R(n)}&=1,\qquad
+   \liminf_{j\to\infty}\frac{R(2^{j+1})}{2R(2^j)}<1 .
+ \end{aligned}                                                       \tag{D140}
+\]
+Here $s,n$ are integers. The linear interpolant obeys splitting,
+(D51) and $R(2xy)\ge R(x)R(y)$ for all nonnegative real arguments.
+There are also rational cutoff densities and integer bounds satisfying
+all the numerical comparisons in (D1). This construction concerns
+scalar inequalities only. It supplies no progression-free sets.
+
+\paragraph{Lengths and costs.}
+Choose a rational $a$ with $\sqrt2<a\le71/50$ and $a<L$. Fix
+an integer $M\ge\max\{10^6 k,100/(a^2-2)\}$ and set
+$\kappa=1/M$, $X=M^2$, $\sigma=101/100$. Use lengths
+$x_j=Xa^j$ for $j\in\mathbb Z$. For $j\ge0$ let $P(j)$ be the
+least $d$th power of a nonnegative integer at least $j$, and put
+\[
+   \epsilon_j=\kappa\sigma^{j-P(j)},\qquad
+   w_j=1\ (j\le0),\qquad w_{j+1}=(1-\epsilon_j)w_j\ (j\ge0),
+         \qquad c_j=x_j w_j .                                      \tag{D141}
+\]
+The costs $c_j$ strictly increase, the rates $w_j$ do not increase,
+and $0<\epsilon_{j+1}\le\sigma\epsilon_j$.
+Define $f(t)$ for $t\ge0$ as the infimum total cost of a finite
+multiset of lengths with sum at least $t$. The empty multiset
+is allowed at zero. Define $R(n)=\lceil f(n)\rceil$ for integer $n$.
+
+The function $f$ is nondecreasing and subadditive by combining
+covers, and $f(t)\le t$ by using arbitrarily small lengths of
+rate one. Thus it is $1$-Lipschitz. Also $f(x_j)=c_j$ since a
+cover using only shorter lengths pays at least rate $w_j$, and any
+longer length already costs more. In particular $f(t)=t$ up to $X$.
+Rounding gives the stated increments and integer splitting.
+Real splitting follows by dividing each unit square along the
+line where the sum is an integer, since on each resulting triangle
+the inequality is affine with integer vertices.
+
+\paragraph{Exact doubling at the designated lengths.}
+We claim that
+\[
+                         f(2x_j)=2c_j\qquad(j\ge8).                 \tag{D142}
+\]
+Use units of length $x_j$ and cost $c_j$. A cover using only
+indices at most $j$ pays at least two. An index at least $j+2$
+already costs at least $a^2(1-\kappa)^2>2$, and two copies of
+index $j+1$ also cost more than two. It remains to consider one
+copy of index $j+1$. Its cost is $a(1-\epsilon_j)$, so the
+remaining lengths of rate at least one suffice if their total
+is at least $2-a+10^{-5}$.
+
+Otherwise their total belongs to $[2-a,2-a+10^{-5})$.
+Each has index at most $j-2$ since $a^{-1}>2-a+10^{-5}$.
+There is room for at most one copy of index $j-2$. If it occurs,
+all further indices are at most $j-8$, since
+\[
+     2-a-a^{-2}+10^{-5}
+        \le 2-\sqrt2-1/2+10^{-5}<0.08581<(71/50)^{-7}.
+\]
+The first inequality follows by differentiation. For $h\le8$
+and $h\ge1$, all indices at most $j-h$ pay rate at least
+\[
+     \frac{w_{j-h}}{w_j}\ge1+\epsilon_j S_h,\qquad
+                     S_h=\sum_{i=1}^h\sigma^{-i},
+\]
+by (D141) and the product of the inverse factors.
+If index $j-2$ is absent, the cost above rate one is at least
+$\epsilon_j(2-a)S_3$. If present, it is at least
+$\epsilon_j(a^{-2}S_2+(2-a-a^{-2})S_8)$. Both compensate the
+saving $a\epsilon_j$, since
+\[
+       0.58 S_3>1.42,\qquad
+       \tfrac12 S_2+0.08 S_8>1.42,
+\]
+using $S_8>S_2$ and $a^{-2}\le1/2$. This proves the lower bound
+in (D142), and two copies give equality.
+
+The integers $m_j=\lceil x_j\rceil$ satisfy
+$R(m_j)\le c_j+2$ and $R(2m_j)\ge2c_j$. Their successive ratios
+tend to $a<L$, so every sufficiently large window of (D140)
+contains such a sample. Conversely, take $j$ through perfect
+$d$th powers, and $n_j=\lfloor x_{j+1}/2\rfloor$.
+Every cover of $n_j$ costs at least $n_j w_j$ since a length
+of index $j+1$ already costs more. Thus
+\[
+     \frac{R(2n_j)}{2R(n_j)}
+        \le\frac{c_{j+1}+1}{2n_j w_j}=1-\kappa+o(1).              \tag{D143}
+\]
+Here $c_j\to\infty$ by geometric growth. If the consecutive dyadic
+ratios tended to one, the splitting argument of
+Section~\ref{sec:official142-transfer} would give that limit on
+every doubling. This proves both ratio assertions of (D140).
+
+\paragraph{Controlling the costs between designated lengths.}
+Put $u_j=\log(1/w_j)$. For integers $i,h\ge0$,
+\[
+ \begin{aligned}
+  u_{i+h}-u_i&\le102\kappa((i+h)^\theta-i^\theta+2),\\
+  u_h&\ge\kappa(101h^\theta-10400).
+ \end{aligned}                                                       \tag{D144}
+\]
+Indeed $\epsilon_j\le-\log(1-\epsilon_j)\le
+\epsilon_j/(1-\kappa)$. Group indices by $P(j)$.
+Each group has total $\epsilon_j$ at most $101\kappa$ by
+geometric summation. At most $(i+h)^\theta-i^\theta+2$
+groups meet the interval $[i,i+h)$, including a possible last
+incomplete group. For the lower bound, among $0\le j<h$
+there are at least $h^\theta-2$ complete groups with positive
+$d$th power. The group ending at $l^d$ has length
+$l^d-(l-1)^d\ge l$ and contributes at least
+$101\kappa(1-\sigma^{-l})$. Summing the losses costs at most
+$10100\kappa$. This proves (D144).
+
+For $t>0$ let $j(t)=\lfloor\log_a(t/X)\rfloor$ and
+$W(t)=w_{j(t)}$. We have
+\[
+        e^{-12\kappa}tW(t)\le R(t)\le e^{12\kappa}tW(t).           \tag{D145}
+\]
+For the lower bound on $f$ use $f(t)\ge t w_{j(t)+1}$, by
+distinguishing whether the next or a larger length occurs.
+For the upper bound greedily take lengths in decreasing order
+starting at index $j=j(t)$, using one whenever it fits the
+remaining demand. Since $a<2$ one copy per index suffices.
+The remaining demand tends to zero and can be covered at cost
+arbitrarily close to its length. The excess over $t w_j$ is at most
+\[
+    x_j w_j\sum_{l\ge1}a^{-l}\big((1-\kappa)^{-l}-1\big)
+     =x_jw_j\frac{a\kappa}{(a-1)(a(1-\kappa)-1)}
+     \le9\kappa x_j w_j .
+\]
+Interpolation and rounding change $f$ by at most two by its
+Lipschitz bound. The change vanishes up to $X$, and thereafter
+$f(t)\ge X=M^2$. This yields (D145) and proves the growth order
+in (D140) by (D144).
+
+\paragraph{The remaining scalar inequalities.}
+For positive $x,y$ put $i=\max(0,j(x))$, $h=\max(0,j(y))$
+and by symmetry take $i\ge h$. Since $\theta\le1/2$,
+$(i+h)^\theta-i^\theta\le h^\theta/2$. Thus (D144) gives
+$u_{i+h}\le u_i+u_h+10600\kappa$. Also
+$j(2xy)\le i+h+C$ with $C=\lceil\log_a(2X)\rceil+2$,
+and each increase of $u$ is at most $2\kappa$. Therefore
+\[
+       \frac{R(2xy)}{R(x)R(y)}
+          \ge 2\exp\big(-(10636+2C)\kappa\big)>1.                \tag{D146}
+\]
+For the last inequality use $C\le3\log(2M^2)+3$ and
+$M\ge3\cdot10^6$. A zero argument gives equality in the
+product inequality.
+
+For $0<t\le z$ the index change is at most
+$1+\log_a(z/t)$, so (D145) yields
+\[
+    \frac{R(t)}{R(z)}
+       \le e^{26\kappa}(t/z)^{1-6\kappa}
+       \le t/z+40\kappa .                                         \tag{D147}
+\]
+Here $\log a>1/3$, and the tangent at one gives
+$v^{1-6\kappa}\le v+6\kappa$ on $[0,1]$.
+In (D51) the two lengths $x,y$ have sum at most
+$(1-1/k)z$ for $z=x+y+h$ with gap $h$. Applying (D147) to each
+gives the inequality since $80\kappa<1/k$.
+
+Finally set $\delta_*(D)=\max_{n\ge1}R(n)/(n+D)$ and
+$B_*(N,D)=\max\{R(N),\lceil N\delta_*(D)\rceil\}$ for integer
+arguments. The maximum exists by (D140). For integer $m\ge1$,
+splitting off whole blocks of length $m$ and applying (D147)
+to the remainder gives
+\[
+                R(n)\le(n/m+40\kappa)R(m).
+\]
+For $D\ge1$ and $m\le(k-1)(D+1)$ this implies
+$\delta_*(D)\le R(m)/m$ since $D/m\ge1/(2(k-1))$.
+For $D\ge2$, $R(2)=2$ gives $D\delta_*(D)\ge1$, covering the
+rounding cost in $B_*$. For $D=1$ a maximizer has $R(n)=n$.
+Indeed if $n<2X$ and $R(n)<n$ then
+$R(n)/(n+1)\le(n-1)/(n+1)<X/(X+1)$. If $n\ge2X$, use
+$\lfloor n/x_1\rfloor$ copies of length $x_1$ and cover the
+remainder at rate one. Since $w_1=1-\kappa$, this gives
+$R(n)\le(1-\kappa/2)n+1$, again with ratio below $X/(X+1)$.
+Thus $\delta_*(1)=n/(n+1)$ for some $n$ and the rounding cost is
+at most $\delta_*(1)$. At $D=0$ we have $\delta_*(0)=1$.
+The definitions now give all comparisons in (D1).

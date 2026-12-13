@@ -1,0 +1,281 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+\title{Families of torus blocks for three-term progressions}
+\author{Private research note on Erd\H{o}s problem 142}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We let the cut in a torus construction depend on the next coordinate. The key invariant concerns three members of a family at once. Their indices form a real arithmetic progression. This permits a continuous choice of cuts at every dimension. An integer computation and one-sided interpolation estimates establish an improved lower bound.
+\end{abstract}
+
+\section{The result}
+Let $r_k(N)$ be the largest size of a subset of $\{1,\ldots,N\}$ containing no arithmetic progression of length $k$ and positive integer step. Write
+\[
+ \lambda=560583/10^6,\qquad a=\log(1/\lambda).
+\]
+Logarithms are natural unless indicated.
+
+\paragraph{Theorem.}
+For all sufficiently large integers $N$,
+\[
+ r_3(N)\ge N\exp(-\sqrt{8a}\sqrt{\log N}).                         \tag{1}
+\]
+Here $\sqrt{8a}<2.151796$ and the base-two coefficient $\sqrt{8a/\log 2}$ is less than $2.584570$. The proof is computer assisted. It does not give a matching upper estimate.
+
+\paragraph{Idea.}
+Previously each block had a fixed cut. The high and low portions of a new block now use different members of the previous family. Even when the relevant three points come from different members, a wrap in the outer coordinate forces the indices of those members to have a common midpoint. By imposing the exclusion for every such triple of indices we can repeat the operation indefinitely.
+
+We retain the auxiliary deletion and addition of the previous local note. The new dependence also requires allowing one cut to reach a ceiling. Section 4 checks the extra midpoint case at that ceiling. Sections 5--8 certify the volumes and Section 9 passes to integers. Section 10 describes the prior work and scope.
+
+\section{The family invariant}
+Represent each circle by $[0,4)$ with measure $dt/4$. Use product probability measure. For $-1\le v\le1$ take sets $B(v)$ in dimension $d$ with nonnegative uniformly bounded potentials $f_v$. Require joint Borel measurability of the graphs of membership and the functions on these graphs. Whenever $v_x+v_z=2v_y$ over the reals and $x,y,z$ are in the corresponding members with $x+z\equiv2y\pmod4$, require
+\[
+ f_{v_x}(x)+f_{v_z}(z)-2f_{v_y}(y)\ge \|x-z\|_2^2 .                \tag{2}
+\]
+Use the given real representatives, allowing equal endpoints. For a block family additionally require that the last coordinate $t$ belongs to $[0,3)$ and that no such triple satisfies $t_x+t_z=2t_y+4$. An unrestricted set needs (2) for a single member only.
+
+\paragraph{A new floor.}
+Use a block family $B$ and an unrestricted set $F$ in dimension $d-1$. Write $B(r)_s=\{u:(u,s)\in B(r)\}$. Use one of three cuts
+\[
+ U(v,r)=b+mr+pv,\qquad
+ \begin{array}{c|rrr}
+  &1000b&1000m&1000p\\ \hline
+ 0&491&1497&-80\\
+ 1&556&1422&-11\\
+ 2&672&1162&0
+ \end{array}
+\]
+and let $C(v,r)=\min(2,U(v,r))$. Take $e=10^{-10}$ and coordinates $(u,t,w)$, with $\tau=t\bmod 2$ in $[0,2)$. Set $P(r,\tau)=B(r)_\tau$ for $\tau<1$, and $P(r,\tau)=F$ otherwise. Define
+\[
+ \begin{aligned}
+ H:\ &1+e\le w<3,\quad (u,t)\in B(w-2),\quad t\ge U(v,w-2),\\
+ L:\ &0\le w=\omega<1,\quad C(v,\omega)-1\le\tau<C(v,\omega),\\
+     &u\in P(\omega,\tau),\quad |\tau-1|\ge e .
+ \end{aligned}                                                     \tag{3}
+\]
+The low part uses both lifts $t=\tau,\tau+2$.
+
+\paragraph{Excluding the positive wrap.}
+For cuts 0 and 1 use $H\cup L$. A positive wrap in $w$ forces both endpoints into $H$ and the center into $L$. Now $w_x-2,w_y,w_z-2$ have real midpoint $w_y$. By affinity in both arguments,
+\[
+ t_x+t_z\ge 2U(v_y,w_y)>2\tau_y.
+\]
+The sum is congruent to $2\tau_y$ modulo four and less than six. It must be $2\tau_y+4$, forcing $\tau_y<1$. The center $(u_y,\tau_y)$ belongs to $B(w_y)$, contradicting the family exclusion for $B$.
+
+\section{The auxiliary floor}
+Cut 2 uses $U(\omega)=0.672+1.162\omega$, so there is no clipping. Put $h(\tau,\omega)=1+\tau-U(\omega)$. We modify (3) to produce an unrestricted set. It will never serve as a block.
+Let $\mathcal P=\{(0.5,0.15),(0.56,0.075),(0.64,0)\}$. On $[0.5,1)$ let $g$ interpolate these data linearly, then stay zero from $0.64$ onwards. On $[0,0.5)$ put
+\[
+ W(\omega)=\min_{(y,z)\in\mathcal P}\frac{y-\omega+2\omega z}{y+\omega}.
+                                                                    \tag{4}
+\]
+Delete from $L$ just those points with $\omega\ge0.5$ and $h<g(\omega)$. Add a part $Q$ with
+\[
+ w=2+\omega,\quad 0\le\omega<0.5,\quad t=\tau\in[0,1-e],
+ \quad (u,t)\in B(\omega),\quad 0\le h(\tau,\omega)\le W(\omega)-e.          \tag{5}
+\]
+Since $W\le1$, points in $Q$ have $t<U(w-2)$, disjoint from $H$. Write $Y$ for the retained low part together with $Q$, and use $(\omega,\tau)$ for their common coordinates. For ordinary floors take $Y=L$.
+
+\paragraph{A convex function on these coordinates.}
+Set $\theta=(1+h)/2$ at a point of $Q$ and define
+\[
+ q(s)=\max\left(0,\max_{(y,z)\in\mathcal P}\frac{s-z}{y}\right),
+ \qquad
+ \Psi(h,\omega)=\sum_{s\in\mathcal S} \exp(-ks)(s-h-q(s)\omega)_+ ,
+                                                                    \tag{6}
+\]
+where $r_+=\max(r,0)$, $k>0$ is a parameter and $\mathcal S$ is an equally spaced mesh on $[0,1]$ including both endpoints, of spacing at most $e/8$. Thus $\Psi$ is convex and nonnegative. On $Y$ with $\omega\ge0.5$ it vanishes, since $s-q(s)y\le z$ at every node, hence $s-q(s)\omega\le g(\omega)$ throughout by interpolation and monotonicity.
+
+At a point of $Q$,
+\[
+ \theta-h-\frac{\theta-z}{y}\omega
+  =\frac{y-\omega+2\omega z-(y+\omega)h}{2y}\ge e/2.
+\]
+Also $\theta-h\ge e/2$, proving the same gap with slope $q(\theta)$. A mesh point $s\in[\theta-e/4,\theta-e/8]$ therefore gives a hinge of height at least $e/4$, since $q$ is nondecreasing. If $h'\ge\theta$ and $\omega'\ge0$, then
+\[
+ \Psi(h,\omega)-2\Psi(h',\omega')
+ \ge \exp(-k\theta)\big((e/4)\exp(ke/8)-2|\mathcal S|\big).           \tag{7}
+\]
+Fix $k$ large enough for the parentheses to exceed one. The right side is at least $\exp(-k)$. On ordinary floors set $\Psi=0$.
+
+\section{Why the potentials still work}
+Let $M\ge1$ bound the input potentials and $D=16(d+1)$ bound squared distances. On $Y$ let $r$ mean the potential of $(u,\tau)$ in $B(\omega)$ when $\tau<1$, and of $u$ in $F$ otherwise. Use
+\[
+ f=\begin{cases}
+ f_{w-2}(u,t)+2w^2 &\text{on }H,\\
+ B_0+A\tau^2+K(2-\tau)+r+2\omega^2+
+       E\exp(-l\omega)+P\Psi(h,\omega)&\text{on }Y .
+ \end{cases}                                                       \tag{8}
+\]
+The first line uses the input family. Choose $B_0>2(M+18)+D$, $A\ge2+(2M+D)/(2e^2)$ and $2K>8A+2M+D$.
+
+\paragraph{Triples within one part.}
+Within $H$, $w$ satisfies a real midpoint equality since its range has width less than two. Apply (2) in $B$ at the indices $w-2$ and use the quadratic identity for $2w^2$.
+
+Within $Y$, reducing modulo two gives a real midpoint equation in $\omega\in[0,1)$. Since $C$ is concave, the endpoint sum in $\tau$ is strictly below $2C(v_y,\omega_y)\le2\tau_y+2$. Thus $\tau_x+\tau_z-2\tau_y$ is either zero or $-2$. In the latter case the cut must be ordinary, since an affine unclipped cut also gives a strict lower bound of $-2$ for the difference. The linear term earns $2K$, covering $8A+2M+D$. The exponential is convex.
+
+In the equality case the endpoint lift bits agree for both $t$ and $w$ by congruence modulo four. Their distances equal the differences in $\tau,\omega$. The exponential and auxiliary hinges are convex along this midpoint. On a common side of one in $\tau$, apply (2) to $B$ at the indices $\omega$, or to $F$ as appropriate. On different sides the term $(A-2)(\tau_x-\tau_z)^2/2$ absorbs $2M+D$.
+
+\paragraph{Mixed triples.}
+A center in $H$ with an endpoint in $Y$ is covered by $B_0$. Two high endpoints with a center in $Y$ are impossible as in Section 2, since $2<w_x+w_z<6$ forces $w_x+w_z=2\omega_y+4$. Let $z\in H$, $x,y\in Y$ and put $J_0=B_0+4A+2K+M+2$.
+
+For $x\in L$, $w_z=2\omega_y-\omega_x$, so $\omega_y\ge0.5$, $\Psi_y=0$ and $\omega_y-\omega_x\ge e/2$. Choose $\exp(le/2)\ge3$ and $E=(2J_0+D+1)\exp(l)$. The exponential contribution exceeds $2J_0+D$.
+
+For $x\in Q$, $w_z=2+2\omega_y-\omega_x$ and $t_z=2\tau_y-\tau_x$ since $t_z+\tau_x$ and $2\tau_y$ are in $[0,4)$. The high inequality gives $2h_y\ge1+h_x$. By (7) take $P=(2J_0+2E+D+1)\exp(k)$. This proves (2) with all output potentials bounded by $C_e(M+d+1)$ for a fixed finite $C_e$ by taking the free choices just above their thresholds.
+
+\section{The volume operators}
+Let $T_d,Z_d$ be block families and $F_d$ unrestricted sets. Take $F_j=[0,2)^j$ for $j=1,2$ with potential $2\|x\|_2^2$. Start $T_2=Z_2$ independently of the parameter using (3) with $U=0.5+r$, the constant block $[0,2)$ and a one-point space in dimension zero. These initial slices have volume at least $1/8$ off $[1,1+e)$ in $[0,3)$. Indeed high slices have length at least $0.5$, and low slices before lifting have length at least $0.5-2e$. For $d\ge2$ use
+\[
+ \begin{aligned}
+ T_{d+1}&=\text{cut 0 on }(T_d,F_{d-1}),\\
+ Z_{d+1}&=\text{cut 1 on }(T_d,F_{d-1}),\\
+ F_{d+1}&=\text{cut 2 on }(Z_d,F_{d-1}).
+ \end{aligned}
+\]
+All sets and potentials are jointly Borel by the displayed rules. The largest potential through dimension $d$ is at most $\exp(O_e(d))$ by Section 4.
+
+\paragraph{Without the small gaps.}
+For an input profile $X(r,t)$ take $A(r,x)=\int_0^x X(r,t)\,dt$. Now $M$ denotes an input volume. At $1\le w<3$ put $r=w-2$ and $u=\max(0,U(v,r))$. The high slice is
+\[
+ O_j(X,M)(v,w)=(A(r,3)-A(r,u))/4 .
+\]
+At $0\le w<1$ put $r=w$, $u=C(v,r)$, $a_0=(u-1)_+$, $b_0=\min(1,u)$. Take $\Delta=g(w)$ for cut 2 on $[0.5,1)$ and zero otherwise. The two lifts give
+\[
+ O_j(X,M)(v,w)=
+ \frac{A(r,b_0)-A(r,a_0+\Delta)+M a_0}{2}.                       \tag{9}
+\]
+The deletion occurs only where $u>1$ and $a_0+g\le0.834+0.15<1$, so it leaves the free row intact.
+
+Cut 2 ignores $v$. Its total volume is
+\[
+ \mathcal F(Z,M)=\frac14\int_0^3 O_2(Z,M)(0,w)\,dw
+     +\frac1{16}\int_0^{1/2} Q_Z(w)\,dw,                           \tag{10}
+\]
+where $Q_Z(w)=\int_{a_0}^{\min(1,u-1+W(w))} Z(w,t)\,dt$ uses the low formulas for $u,a_0$. Here $u-1+W>0$ since $W\ge(0.5-w)/(0.5+w)$ and $1.162w-0.328+(0.5-w)/(0.5+w)>0$ by completing the square after clearing the denominator. The added region uses only one lift.
+
+\section{The finite witness}
+Use $S=10^9$, $n=1000$, $J=100$. Both $X,Z$ are bilinear on rectangles of mesh $1/J$ in the family parameter and $1/n$ in the slice coordinate. Use all knots on $[-1,1]\times[0,3]$, with separate low and high values at one. Endpoint values at the right of a half-open interval mean its left limit. There are $201\cdot3002$ entries per profile. Start them and $R$ at $S$.
+
+\paragraph{One simultaneous update.}
+Put $M=\lfloor R/\lambda\rfloor$. Evaluate $O_0(X,M),O_1(X,M)$ at the knots. For $\mathcal F(Z,M)$ take the trapezoidal sums of (10) at spacing $1/n$, separating at $0.5$ and $1$ and using the appropriate one-sided values. For each evaluation round down as follows.
+\begin{itemize}
+\item In (9) round $g$ up to a multiple of $10^{-6}$. In (10) round $W$ down to that mesh. The cuts already lie on this mesh.
+\item Replace an integral from $x$ to $y$ by $\lfloor A(r,y)\rfloor-\lfloor A(r,x)\rfloor-1$. Replace $Ma_0$ by its floor. Use the analogous rule for $Z$. Floor the scalar trapezoidal total after summation.
+\item Divide each result by $\lambda$ and take its floor. These form the next state. All inputs for this step use the old state.
+\end{itemize}
+
+\paragraph{Evaluation of primitives.}
+Integrate the linear interpolant up to whole cells by trapezoids. On a fraction $z$ of the next cell, with heights $l,h$ already interpolated in the parameter, add $z((2-z)l+zh)/(2n)$. The two values at one are never connected by a trapezoid.
+
+\paragraph{What is checked.}
+At step 40, $R=801181245$ and $M=1429192902$. Before the last division of the next update, subtract $\lambda$ times the current target $X,Z,R$, respectively. The floors of the minimum differences are
+\[
+                   1416,\qquad 2188,\qquad 5282.                  \tag{11}
+\]
+No limit of the iteration is used. Both profiles $Y=X,Z$ and $M,R$ are positive and at most $2S$. On each open rectangle $|Y_t|\le3S$ and $|Y_r|\le S/4$. At every parameter knot,
+\[
+ Y(r,1^-)\le Y(r,1^+),\qquad
+ Y(r,1^-)\le M\le Y(r,0)+Y(r,1^-).                                \tag{12}
+\]
+The scripts check these assertions by adjacent differences and comparisons. Bilinearity extends them to all relevant points.
+
+\section{Bounding the interpolation error}
+For a continuous, piecewise twice differentiable function on an interval of length $h$, suppose the smooth second derivatives are at most $B$ and all derivative jumps are downward or zero. Subtracting $Bx^2/2$ gives a concave function. The original function is therefore at least its chord minus $Bh^2/8$. We use this lower estimate even where the curvature is negative and large.
+
+\paragraph{Ordinary outputs.}
+In each open grid interval, $r$ is fixed or varies at speed one without crossing a parameter knot, since $J$ divides $n$. On a smooth piece with an affine integration limit $u$,
+\[
+ \frac{d^2}{dx^2} A(r,u)= 2r'u'X_r(r,u)+(u')^2X_t(r,u).
+\]
+Indeed $A$ is affine in $r$ there. For a low slice, only one of the two limits moves at a time. In a high slice the limit at three is fixed. Before the factors $1/2$ or $1/4$, as a function of the raw cut, the low derivative runs through
+\[
+ X(r,u),\quad M-X(r,u-1),\quad 0
+\]
+below one, between one and two, and above two. Its jumps are downward by (12). The high derivative goes from zero to $-X(r,u)$ at zero and drops weakly at one. Terms from the motion of $r$ are continuous at these crossings. Traversing a cut backwards also gives a downward jump of the derivative in the traversal variable.
+
+Since $m\le1.5$ and $|p|\le0.08$, the respective second derivative upper bounds in $w,v$ are
+\[
+ (3(1.5)^2+0.5(1.5))S/2\le4S,\qquad 3(0.08)^2S/2<0.01S.
+\]
+First interpolate in $w$ at the parameter knots, then in $v$ at fixed $w$. The errors add because the interpolation weights are nonnegative and sum to one. The bilinear target interpolates exactly. Thus the loss from (11) is at most
+\[
+              \frac{4S}{8n^2}+\frac{0.01S}{8J^2}=625.               \tag{13}
+\]
+These estimates include crossings very near cell edges.
+
+\section{The auxiliary integral and the induction}
+For cut 2 the ordinary bound $4S$ in $w$ still holds. On the two deletion segments the moving lower limit has slopes $1.162-1.25$ and $1.162-0.9375$, both of magnitude below $1.5$. All deletion corners are knots. Its jump at $0.5$ is handled by two separate intervals.
+
+For the extra term in (10) each quotient in (4) has derivative $-2y(1-z)/(y+w)^2$ and second derivative $4y(1-z)/(y+w)^3$. Thus the upper limit has speed at most three and second derivative at most 16 on smooth pieces. Taking the minimum with other branches and with one gives only downward derivative jumps. The lower limit is a maximum of affine functions, with only upward jumps. These signs persist in $Q_Z$ since the profile is nonnegative and the lower integral is subtracted. The limits stay within the low piece of $Z$. The extra second derivative term in the primitive formula is $u''Z(r,u)$. Thus an upper bound for $Q_Z''$ is
+\[
+ S\left(3(3^2+1.5^2)+0.5(3+1.5)+2\cdot16\right)<70S .
+\]
+The scalar trapezoidal lower estimate therefore costs at most
+\[
+          (3\cdot4/4+70/32)S/(8n^2)<650.
+\]
+All rounding in Section 6 was inward. By (11)--(13) all three unthinned comparisons exceed $\lambda$ times their targets by at least 350, even using just 1000 of the verified margins.
+
+\paragraph{Uniform bounds at every dimension.}
+Set $\mu=\lambda+10^{-8}$ and $c=10^{-12}$. We claim that outside $[1,1+e)$ the slices of $T_d,Z_d$ dominate $c\mu^dX,c\mu^dZ$ for every parameter, and $|F_d|\ge c\mu^d R$. Initial cases follow from Section 5 and $2Sc<1/8$.
+
+Divide the input lower bounds at stage $d$ by $c\mu^d$. The free input then dominates $R/\mu$. Replacing $M$ by that value costs at most $M\,10^{-8}/\mu<40$, since the coefficient of the free mass is at most one. Raising the target rate costs at most $2S\cdot10^{-8}=20$.
+
+Use the bounded comparison profiles in the positive operators. The input gap removes length $e$ from high integrals at most. Low slices lose at most $2e$ of row length, with no input gap below one. The missing output interval in (10) has width $e$ and profile at most $2S$. In (5) the two upper cuts each move by at most $e$. These losses together are at most $10e\cdot2S=2$. Hence all comparisons hold anew at this step, proving the claim.
+
+\section{From the torus to integers}
+Put $a_*=\log(1/\mu)$, $L=\log N$, $d=\lfloor L^{1/4}\rfloor$ and let $q$ be a nearest integer to $\sqrt{2L/a_*}/d$. For sufficiently large $N$ these parameters are positive and $d\ge2$. Put $D=qd$ and $\delta=N^{-1/D}$. The product $F_d^q$ has volume at least $c^q\mu^D$. The sum of the potentials on its factors satisfies (2) by additivity of squared distances. Its range is contained in $[0,H]$ for some $H=q\exp(O_e(d))\ge1$.
+
+\paragraph{Separation.}
+Choose $\alpha$ uniformly on the $D$-dimensional torus. For each integer $1\le h<N$ the point $2h\alpha$ is uniform, since multiplication by a positive integer maps equal subintervals linearly around the circle. Its chance of having every coordinate within torus distance $\delta$ of zero is $(\delta/2)^D$. Since
+\[
+ (N-1)(\delta/2)^D<1,
+\]
+some $\alpha$ avoids all such events. In particular, for every positive step $h<N$, representatives of two points differing by $2h\alpha$ have Euclidean distance at least $\delta$.
+
+\paragraph{Selection.}
+Partition the potential range into at most $1+3H/\delta^2$ intervals of width at most $\delta^2/3$. Some inverse image inside the product has measure at least $c^q\mu^D/(1+3H/\delta^2)$. Choose a uniform translation $\beta$. The expected number of $j\in\{1,\ldots,N\}$ with $j\alpha+\beta$ in this inverse image is at least
+\[
+ \frac{Nc^q\mu^D}{1+3H/\delta^2}.                               \tag{14}
+\]
+Some translation achieves this many hits. Three hits in progression of positive step $h$ give a modular midpoint. By separation the right side of (2) is at least $\delta^2$, while the potential difference is at most $2\delta^2/3$. Thus the hit set is free.
+
+\paragraph{Rounding.}
+Taking logarithms in (14) gives
+\[
+ \log\frac{N}{r_3(N)}\le a_*D+\frac{2L}{D}+O_e(q+d+\log q).
+\]
+With $D_*=\sqrt{2L/a_*}$ we have $|D-D_*|\le d/2$ and
+\[
+ a_*D+2L/D-\sqrt{8a_*L}=a_*(D-D_*)^2/D.
+\]
+This is bounded, while $q+d=O(L^{1/4})$. As $e$ is fixed and $a_*<a$, the fixed saving $(\sqrt{8a}-\sqrt{8a_*})\sqrt L$ eventually exceeds this entire error. This proves (1).
+
+\section{Numerical values and scope}
+For $x>1$ put $z=(x-1)/(x+1)$. Integration of the geometric expansion of $2/(1-z^2)$ gives
+\[
+ 0\le\log x-2\sum_{i=0}^{m-1}\frac{z^{2i+1}}{2i+1}
+ \le\frac{2z^{2m+1}}{(2m+1)(1-z^2)} .
+\]
+At $m=20$ for $x=1/\lambda$ and $x=2$, the rational comparisons after squaring give
+\[
+ \begin{aligned}
+ 2.15179546&<\sqrt{8a}<2.151796,\\
+ 2.58456975&<\sqrt{8a/\log 2}<2.584570.
+ \end{aligned}
+\]
+The second expression accounts for changing the base of both the exponential and the logarithm.
+
+\paragraph{Prior work.}
+The starting point is the tower construction of Elsholtz and Roth, arXiv 2611.40206 version 1, Sections 3 and 6. The affine cuts, auxiliary recursion and added region draw on A. LaVerdi's revision c46e51b and R. R. Kawane's public summary and reported piecewise linear certificate. Our preceding private note supplied the deletion, convex hinges and transfer argument. Its rate was $0.560515$. The present variation uses families indexed by a real variable, a clipped low cut and a two-variable interpolation bound. No outside numerical assertion is needed in the proof. We make no claim of priority.
+
+\paragraph{Limits.}
+A three-term-free set is free of each longer progression by taking its first three terms. Thus (1) also bounds $r_k$ from below for $k>3$. The midpoint argument does not apply to an arbitrary set free only of longer progressions. The constants used in Section 9 may require extremely large $N$ before the new coefficient gives a useful numerical comparison.
+
+The proof improves one side while leaving the square-root power unchanged. It does not establish the disappearance of exceptional density drops or an equivalent for $r_k(N)$. Even matching leading terms in $\log(N/r_k(N))$ could leave an unbounded multiplicative gap in $r_k(N)$.
+\end{document}

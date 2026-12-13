@@ -1,0 +1,120 @@
+\section{An obstruction to prediction for independent summands}
+\label{sec:official142-opaque-sums}
+
+The two density bounds and a nearly certain high event alone
+cannot supply a predictor to contradict (U88). Use $u,\tau$ of
+(U85) with fixed $0<\gamma<1/3$. There are odd cyclic groups $G$
+and independent $A,B$, each uniform on a subset, with respective
+densities $f,b$ in normalized counting measure, such that
+$R=f*b$ satisfies
+\[
+ \|f\|_\infty\le e^u,\qquad
+ \log\|b\|_\infty=O(u^2\log u)=o(L^2),\qquad
+ \Pr(R(A+B)\le\tau)\le\tau^{-1/2}.                         \tag{U93}
+\]
+For any $v=o(u)$ with $v\ge1$, every finite observation $D$ making
+$A,B$ conditionally independent with $I(D;(A,B))\le v$, and every
+real function $g$, we have uniformly
+\[
+ \Pr\big(|\log R(A+B)-g(D)|\le v\big)=o(1).                 \tag{U94}
+\]
+In particular $v=w$ is permitted. Here the ambient set is all
+of $G$, so $\beta=1$.
+
+\paragraph{Labels.}
+Put $q=\lfloor\log_2 u\rfloor-6$, $m=\lfloor u/128\rfloor$,
+$r=m+q$, and $n=2^q-1$. Use independent uniform bit strings
+$x,y$ of lengths $r-1,m$, respectively. Let $X=(1,x)$ and
+$Y_j=(1,0^j,y,0^{q-1-j})$ for $0\le j<q$, with $0^i$ denoting
+$i$ zeroes. Write $e_j=1_{X\cdot Y_j=0\bmod 2}$.
+For any nonempty set of indices $S$, the sign
+$(-1)^{\sum_{j\in S}e_j}$ is $(-1)^{x\cdot M_S y}$.
+Here $M_S$ takes the sum over $\mathbb F_2$ of the shifts
+$y\mapsto (0^j,y,0^{q-1-j})$. It is injective because it
+multiplies a polynomial of degree below $m$ by the nonzero
+polynomial $\sum_{j\in S}z^j$ without truncation.
+
+Use two label coordinates of respective moduli $P,Q$, the least
+powers of $3,5$ at least $2^{r-1},2^m$, respectively.
+The labels of $A$ are $(x,0)$ and those of $B$ are $(0,y)$,
+encoding strings as integers. Thus a sum reveals both labels.
+
+\paragraph{Columns.}
+Use $2^j$ columns of type $j$, giving $n$ in all. Each has $r$
+cyclic coordinates, viewed as points in $\mathbb R/\mathbb Z$
+by dividing residues by their moduli. Use distinct prime powers
+of different odd primes other than $3,5$, each at least $u^{10}$.
+All moduli are coprime, so their product with the label
+coordinates gives an odd cyclic group.
+Conditional on the labels the columns are independent.
+In one column with moduli $N_i$, $0\le i<r$, put
+$h=\lfloor N_0/2\rfloor/N_0$. Draw the column $a$ of $A$
+uniformly subject to
+\[
+                       X\cdot a\pmod 1\in [0,h).
+\]
+For every choice of the other coordinates this selects exactly
+$hN_0$ values of coordinate zero, since $X_0=1$.
+For the column of $B$, draw a fair bit $\lambda$. Independently
+in each coordinate $i$ draw a uniform residue from the
+$\lfloor\epsilon N_i\rfloor$ successive residues starting at
+$\lfloor\lambda (Y_j)_i N_i/2\rfloor$, where $\epsilon=u^{-5}$.
+The two boxes are disjoint in coordinate zero. The sizes on
+each side are independent of the labels, so both laws are
+uniform on subsets. In particular
+\[
+ \|f\|_\infty\le 15\cdot 2^m 3^n,\qquad
+ \|b\|_\infty\le 15\cdot 2^{r-1}(2/\epsilon)^{rn},
+\]
+giving the first two estimates of (U93).
+
+Except with probability $O(nr\epsilon)$ all projections
+$X\cdot a\pmod1$ lie in $[5r\epsilon,1/2-5r\epsilon]$.
+Indeed the mesh in each first coordinate is at most $u^{-10}$.
+Evaluate $R(A+B)=\mathbb E_{B'}f(A+B-B')$ with $B'$ independent
+of the same law as $B$. The second label forces $y'=y$.
+In a column the change in the projection is within $4r\epsilon$
+of $(\lambda-\lambda')X\cdot Y_j/2$ modulo one.
+Thus the constraint passes always if $e_j=1$ and exactly when
+$\lambda=\lambda'$ if $e_j=0$. Outside the exceptional event
+we have exactly
+\[
+ \log R(A+B)=c_*+(\log 2)\sum_{j=0}^{q-1}2^j e_j,\qquad
+ c_*=\log\frac{PQ}{2^{r-1+m}}+
+                     \sum_{\rm columns}\log\frac1{2h}=O(1).   \tag{U95}
+\]
+
+\paragraph{Prediction with side information.}
+Put $a_*=\sqrt{mv}$. For each observation value discard points
+on each side whose conditional density relative to its original
+law exceeds $e^{a_*}$. As in (U91), the mean discarded probability
+is at most $(v+2/e)/a_*$ by conditional independence. For fixed
+$D$ the retained product subprobability induces on the two labels
+densities $p(x),s(y)$ relative to uniform, each bounded by
+$e^{a_*}$ with mean at most one. For every nonempty $S$,
+orthogonality of the distinct characters indexed by $M_S y$
+and Cauchy--Schwarz give
+\[
+ \left|\mathbb E_{x,y} p(x)s(y)(-1)^{x\cdot M_S y}\right|
+ \le \|p\|_2\big(2^{-m}\mathbb E_y s(y)^2\big)^{1/2}
+ \le e^{a_*}2^{-m/2}.                                        \tag{U96}
+\]
+The expectation uses independent uniform labels.
+Expanding the indicator of any prescribed $q$ bits $e_j$
+as a product of $q$ factors $(1\pm(-1)^{e_j})/2$ therefore
+bounds its retained mass by $2^{-q}+e^{a_*}2^{-m/2}$.
+An interval of length $2v$ in (U95) selects at most
+$1+2v/\log 2$ bit patterns. Averaging and adding the discarded
+and exceptional probabilities proves (U94), since
+$2^q\asymp u$ and $a_*=o(m)$.
+With no observation or deletion, the same bound on patterns
+gives $\Pr(R(A+B)\le\tau)\ll (1+\log\tau)/u+nr\epsilon$,
+which proves (U93).
+
+This example addresses only the size and probability conditions
+for a single convolution. It supplies neither the family of
+triple intersections in (U87) nor a progression-free input.
+Indeed $f$ itself has a cheap density increase. Restricting the
+second label coordinate to distance at most $1/L$ from zero
+in the circle gives a rank-one neighborhood containing the
+support of $f$ with ambient mass at most $2/L+1/Q$.

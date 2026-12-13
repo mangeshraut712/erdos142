@@ -1,0 +1,189 @@
+\section{A limitation of combining level tests by total variation}
+\label{sec:official142-level-transport}
+
+In (U91)--(U92) the distribution after the walk is close to its
+initial distribution on every event. One might try to split the
+high event into levels and insert (U40) separately on each piece.
+We show a limitation of this approach even for signed separable
+tests. A sum can move to a much lower level on almost every path
+while the distribution of levels changes little.
+
+\paragraph{Statement.}
+Fix any constant $C>0$. For arbitrarily large integers $u$ there
+are odd cyclic groups $G$, probability densities $f,b$ with $b$
+uniform on a subset, and $R=f*b$, $H=b\circ b$, such that
+\[
+ \|f\|_\infty\le e^u,\qquad \log\|b\|_\infty=O(u^2),
+ \qquad R(E)=1,\qquad E=\{R\ge e^{c u}\}                      \tag{U105}
+\]
+for an absolute $c>0$. Here densities use normalized counting
+measure and $R(E)=\int_E R$. For $R_j=R*H^{*j}$, all $j\ge0$
+and $1\le m=o(u)$,
+\[
+ \mathsf D(R_j\Vert R_{j+1})\ll_C u^{-2},\qquad
+ \|R_m-R\|_{\rm TV}\asymp_C m/u,\qquad R_m(E)=1-o(1).           \tag{U106}
+\]
+We use $\mathsf D(p\Vert q)=\int p\log(p/q)$ for relative
+entropy and $\|p-q\|_{\rm TV}=\tfrac12\int|p-q|$.
+
+Nevertheless for $m\to\infty$, $m=o(u)$, uniformly over all
+finite sums $K(x,y)=\sum_i a_i(x)b_i(y)$ satisfying
+\[
+ |K(x,y)|\le R(x),\qquad
+                     \sum_i\|a_i\|_2\|b_i\|_2\le e^{Cm},
+\]
+we have
+\[
+ \left|\iint K(x,y)H^{*m}(y-x)\,dx\,dy\right|
+               \ll_C m/u+e^{-m/100}=o(1).                       \tag{U107}
+\]
+This includes arbitrary disjoint source bins with a bounded
+target test for each bin, subject to the displayed norm budget.
+In contrast, $K(x,y)=R(x)1_E(y)$ has integral $1-o(1)$ against
+the same walk. The norm budget is motivated by the sum of
+Cauchy--Schwarz bounds in a termwise application of (U40).
+
+\paragraph{An almost fair coordinate update.}
+Choose a fixed integer $A\ge100$ with
+$\log((A-2)/8)\ge4(C+1)$. Take $n=As$ with $s$ tending to infinity
+and set $u=n$. Use $n$ pairwise coprime odd prime powers $N_i$,
+each greater than $n^{10}$, with $\sum_i\log N_i=O(n^2)$.
+For existence, if there are $r$ primes up to $2^{4n}$, writing
+each integer up to that bound as a square times a squarefree
+integer gives $2^{4n}\le 2^{2n}2^r$. Choose distinct odd primes
+there and the first power of each exceeding $n^{10}$.
+The product of the cyclic groups of orders $N_i$ is cyclic.
+
+Define $k(x)$ as the number of odd coordinates, using representatives
+in $[0,N_i)$. Take $b$ uniform on the $n^9$ elements obtained by
+placing an integer from $1$ to $n^8$ in one coordinate and zero
+in the others. Adding or subtracting a draw from $b$ chooses a
+uniform coordinate. Its new parity is fair up to $O(n^{-8})$
+uniformly in the starting point, since at most one wrap can split
+the consecutive residues into two intervals.
+
+Let $P$ be the transition matrix on weights for an exactly fair
+update, with nonzero entries
+\[
+ P_{k,k}=1/2,\quad P_{k,k+1}=(n-k)/(2n),\quad
+ P_{k,k-1}=k/(2n)
+\]
+where the unavailable neighbors are omitted.
+For any nonnegative function of the weight, either signed update
+has expectation within factors $1\pm O(n^{-8})$ of the action of
+$P$ pointwise. Two successive updates give the analogous comparison
+with $P^2$ by positivity. Under the uniform group law each particular
+bit string has probability $2^{-n}(1+O(n^{-9}))$ by independence.
+
+\paragraph{A slowly varying distribution of weights.}
+Set $p_k=0$ outside $s\le k<2s$ and inside that interval put
+\[
+ p_k=\frac{(k-s+1)^2(2s-k)^2}{Z},\qquad
+ Z=\sum_{j=1}^s j^2(s+1-j)^2\asymp s^5.
+\]
+Write $\pi_k=2^{-n}\binom nk$ and let
+$f(x)=p_{k(x)}/(c_0\pi_{k(x)})$, where the normalizing constant
+$c_0=1+O(n^{-9})$ follows from the bit string estimate.
+Then $\|f\|_\infty\le e^n$ for large $n$.
+On its support $f\ge e^{n/2}$ for large $n$, since
+$p_k\gg s^{-3}$ and
+$\binom nk\le(eA/2)^{2s}$ there. The support of $R$ consists
+of the levels $s-1\le k\le 2s$. Each can reach the support of
+$f$ by a subtracted update with probability bounded below in
+terms of $A$. This proves (U105), for example with $c=1/3$.
+
+For the entropy estimate put $q=pP^2$ with $p$ a row vector.
+On $s-2\le k\le2s+1$, all transitions of length two from
+neighbors within distance two to $k$ have probability bounded
+below in terms of $A$ for large $s$. The column sum of $P^2$
+there is $(1+1/n)^2$, since each interior column of $P$ sums
+to $1+1/n$. Hence
+\[
+ q_k\gg_A\sum_{|i-k|\le2}p_i,\qquad
+ |q_k-p_k|\ll p_k/n+\sum_{|i-k|\le2}|p_i-p_k|.
+\]
+Using $\log t\le t-1$, Cauchy--Schwarz, and
+$(a-b)^2/(a+b)\le2(\sqrt a-\sqrt b)^2$ for $a,b\ge0$,
+with zero terms omitted, gives
+\[
+ \mathsf D(p\Vert q)\le\sum_{q_k>0}\frac{(p_k-q_k)^2}{q_k}
+ \ll_A n^{-2}+\sum_k(\sqrt{p_k}-\sqrt{p_{k-1}})^2
+ \ll_A n^{-2}.                                                  \tag{U108}
+\]
+The last differences are $O(s/\sqrt Z)$, including the endpoints.
+The matrix $P$ is reversible for $\pi$ since
+$\pi_k(n-k)=\pi_{k+1}(k+1)$. Thus $f*H$ at weight $k$
+is $q_k/(c_0\pi_k)$ up to relative error $O(n^{-8})$ wherever
+$q_k>0$, and is zero elsewhere. On the support of $p$, the ratios
+$q_k/p_k$ lie between positive constants depending only on $A$
+since adjacent positive $p_i$ differ by at most a factor four.
+The bit string comparison now gives
+$\mathsf D(f\Vert f*H)=\mathsf D(p\Vert q)+O_A(n^{-8})$.
+Convolution by the same probability law on both sides decreases
+relative entropy by convexity of $t\log t$ applied to the local
+ratios. This proves the first part of (U106).
+The same comparison and (U108) give
+$\|f*H-f\|_{\rm TV}\ll_A1/n$ by Cauchy--Schwarz. Telescoping
+and convolution contraction give the upper bounds for both
+$\|f*H^{*m}-f\|_{\rm TV}$ and $\|R_m-R\|_{\rm TV}$.
+
+\paragraph{Motion along a path.}
+A step of $H$ is two signed updates.
+Starting in the support of either $R$ or $f$, all weights through
+$2m$ updates are at most $3s$ for $m=o(u)$ and $s$ large. At
+each update the conditional mean weight increase is at least
+$1/2-3/A-O(n^{-8})\ge0.46$. The mean increase in $k/n$ gives
+the lower bound of (U106) because this test lies in $[0,1]$.
+Starting with density $f$, denote the initial and final points
+by $X,Y$. Except with probability at most $e^{-m/100}$,
+$k(Y)-k(X)\ge2m/3$. Indeed after subtracting conditional means
+the log moment generating function of each change is at most
+$t^2/2$ by (U15) rescaled to an interval of length two.
+Iterating conditional expectations gives the bound $mt^2$
+for the sum, and taking $t=-1/8$ suffices.
+On successive positive levels the ratio of the larger-weight
+density to its predecessor is at most $4(2s)/(n-2s)$.
+Consequently on these paths
+\[
+                    f(Y)\le e^{-2(C+1)m} f(X).                  \tag{U109}
+\]
+This also holds if the path ends above the support.
+
+\paragraph{The separable tests.}
+Put $f_m=f*H^{*m}$. Under the path law starting at $f$ the
+event $f_m(Y)>2f(Y)$ has probability at most
+$2\|f_m-f\|_{\rm TV}\ll_C m/u$. Also
+$\|R-f\|_{\rm TV}\ll_C1/u$: indeed the calculation of (U108)
+works with one update, replacing $q$ by $pP$ and considering
+only neighbors within distance one. Thus the path law starting
+at $R$ gives total probability $O_C(m/u+e^{-m/100})$ to the
+exceptional events just considered, including $f(X)=0$.
+The pointwise bound on $K$ pays for this part of (U107).
+
+On the remaining pairs use the path law starting at $f$.
+The integral of each absolute summand against the walk kernel
+on those pairs is the expectation there of
+\[
+ \frac{|a_i(X)|}{\sqrt{f(X)}}\,
+ \frac{|b_i(Y)|}{\sqrt{f(Y)}}\,
+ \sqrt{\frac{f(Y)}{f(X)}} .
+\]
+Zero-probability pairs can be omitted. By (U109) and
+Cauchy--Schwarz this is at most
+$\sqrt2\, e^{-(C+1)m}\|a_i\|_2\|b_i\|_2$, using
+$f_m(Y)\le2f(Y)$ for the second factor.
+Summing proves (U107).
+
+\paragraph{Scope.}
+With $W=G$ this is precisely the posterior kernel of (U37)
+for one observation. Given the observed sum, the initial and
+resampled noise points are independent draws from $b$.
+The example does not give that posterior for the much larger
+sample size in (U92). Nor does it impose (U87), the relation
+of $E$ to $Q$, or failure of a cheap increment.
+In fact every character on just one coordinate has
+$|\widehat b|\ge1-2/n$ since the update leaves that coordinate
+unchanged with probability $1-1/n$. The large spectrum can
+therefore see all single coordinates. The obstruction concerns
+the passage from total variation to a collection of tests with
+the stated norm budget.

@@ -1,0 +1,73 @@
+\section{Prescribing the sign of a defect}
+\label{sec:official142-signed-defects}
+Fix $k\ge3$. We refine the unsigned count (D95) for a positive
+integer offset $q$. Write $q=vp$ with $v$ a power of two (possibly one) and $p$ odd,
+and put $r=r_k$, $r(0)=0$. For a $k$-term-progression-free set
+$A\subseteq[0,N)$ write $a=|A|$. For $\sigma\in\{-1,1\}$ let
+$\nu^\sigma(q)$ count a largest family of triples
+$x+z-2y=\sigma q$ in $A$ using disjoint sets of sites across triples.
+Repetitions inside a triple are allowed. Then for each sign separately,
+\[
+ 2k\nu^\sigma(q)\ge
+ (1+1/(2v))a-r(2N)-r(q-1).                                  \tag{D179}
+\]
+For $k\ge 2v+2$ we also have
+\[
+ 2k\nu^\sigma(q)\ge 2a-r(2N)-r(2q-p-1).                                       \tag{D180}
+\]
+In the second assertion the two signs can be realized in the same
+selected $k$-tuples, disjoint across tuples.
+
+Choose $i$ so that the class $i\bmod 2v$ contains at least $a/(2v)$
+points. For $x\in A$ let $h(x)$ be the unique member of
+$\{0,p,\ldots,q-p\}$ congruent to $x-i-p\bmod v$. Use the image
+$2x-h(x)$ for every $x$ and the additional image $2x-h(x)+q$
+for $x\equiv i\bmod 2v$. Every image $t$ of $x$ satisfies
+$t\equiv x+i+p\bmod v$ and $t\equiv2x\bmod p$.
+Thus it determines $x\bmod q$. If two images are equal,
+their sources differ by a multiple of $q$ and their $h$ values
+coincide. The possible extra $q$ cannot cancel a nonzero multiple
+of $2q$, proving injectivity on the labelled images.
+
+For the additional images $h(x)=q-p$. Hence the errors $t-2x$
+are in $[p-q,p]$ and the images lie in an interval of $2N+q-1$
+sites. Every consecutive triple in an image progression has
+source second difference divisible by $q$ by the congruences.
+It is at most $q$ in absolute value by the error range.
+Equality with $-q$ requires errors $p,p-q,p$ in this order.
+Both endpoints then have source residue $i\bmod 2v$ and the
+midpoint has source residue $i\bmod v$. This would give a
+second difference divisible by $2v$, contradicting $q=vp$ with
+$p$ odd. Some source second difference is nonzero in any
+nonconstant image progression of length $k$, since otherwise
+the sources form a progression in $A$ and no source has three
+images. Therefore some triple has defect $+q$. Repeatedly
+select such a progression and delete all images of its sources,
+at most $2k$ each time. At termination the remaining size is
+at most $r(2N)+r(q-1)$ by splitting the interval. Reflection
+of $A$ gives the negative sign.
+
+For the second bound give every source both images. The
+errors divided by $p$ are now in $[1-v,v]$ and the ambient
+length is $2N+2q-p-1$. Along a $k$-term progression the
+successive differences of the divided errors are all congruent
+modulo $2v$, because the source second differences are multiples
+of $q$. There must be a change, as above. So the differences
+take both values $s$ and $s-2v$ for some $1\le s<2v$.
+If there is only one change, each value occurs in a single run.
+One run has step of absolute value at least $v$ so has length
+at most one, and the other has length at most $2v-1$.
+This gives $k-1\le 2v$, impossible. Two changes include both
+directions, giving both signed defects in the same tuple.
+Selection and deletion finish the proof.
+
+For fixed $k$ and $q=o(N)$ both error terms are $o(r(N))$
+by the product construction following (D2). Indeed for
+$m=2q$ it gives $r(m)r(\lfloor N/(2m)\rfloor)\le r(N)$
+and the second factor tends to infinity by taking powers of two. Thus for $k\ge2v+2$ a
+fixed drop in density upon doubling forces linearly many
+disjoint tuples of the stated kind in every near-extremizer.
+For three terms and odd $q$, the first inequality forces
+both signs separately if $r(2N)/r(N)\le 3/2-\eta$ with fixed
+$\eta>0$. It does not establish either the existence or
+the exclusion of such a drop.

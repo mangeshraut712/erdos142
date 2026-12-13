@@ -1,0 +1,414 @@
+\section{Reusing the conditional distribution of a shift}
+\label{sec:official142-posterior-sampling}
+
+There is an absolute $c_*>0$ such that, for all sufficiently large $N$,
+\[
+  r_3(N)\le N\exp\!\left[-c_*
+             \left(\frac{\log N}{\log\log N}\right)^{1/5}\right].
+                                                                    \tag{U110}
+\]
+The improvement uses a different sampling argument. During an
+initial sequence of steps we smooth both summands. The growth in
+entropy of the first summand controls the change in the law of
+their sum. The growth in entropy of the second pays for the
+information needed to choose the next distribution of the shift.
+Only the final step contributes a frequency list. We first prove
+the estimate for general probability laws.
+
+\paragraph{One observation scheme.}
+Use normalized counting measure for densities on the finite
+abelian group, and write $\mathsf h(p)$ for the entropy of the point
+probabilities of a law of density $p$. Use $\|p-q\|_{\rm TV}
+=\tfrac12\int|p-q|$, equivalently the supremum of changes in
+event probabilities. Convolution by any probability density
+contracts this distance by averaging translates.
+
+Fix a nonempty set $W$. For a prior density $\sigma$ on $W$ and
+a noise density $b$ on the group put
+\[
+   K(\sigma)=\log|W|-\mathsf h(\sigma),\qquad
+   e_b(\sigma)=\mathsf h(b*\sigma)-\mathsf h(b).
+\]
+Both quantities are nonnegative. Draw a shift $v$ of law $\sigma$
+and observe $v+y_1,\ldots,v+y_\ell$ with independent noise
+points of law $b$, independent of $v$. Let $U$ be the random
+conditional density of $v$ given these observations. Use the
+deterministic probability kernel $H=\mathbb E(U\circ U)$.
+Then for any probability densities $p,b$,
+\[
+ \begin{aligned}
+   \mathbb E K(U)&\le K(\sigma)+\ell e_b(\sigma),\\
+   \mathbb E e_b(U)&\le\mathsf h(b*H)-\mathsf h(b),\\
+   2\ell\,\|p*b-p*b*H\|_{\rm TV}^2
+            &\le\mathsf h(p*H)-\mathsf h(p).
+ \end{aligned}                                                       \tag{U111}
+\]
+The first inequality expands the difference as the information
+in the tuple about $v$. The entropy of the tuple is at most the
+sum $\ell\mathsf h(b*\sigma)$ of its marginal entropies. Given
+$v$ it equals $\ell\mathsf h(b)$. For the second inequality,
+write $\widetilde U(x)=U(-x)$. Concavity of entropy gives
+\[
+   \mathsf h(b*H)\ge\mathbb E\mathsf h(b*U*\widetilde U)
+                          \ge\mathbb E\mathsf h(b*U),
+\]
+since an extra convolution averages translates. For the third,
+resample $v'$ independently from the posterior. The new noise
+tuple $(v+y_i-v')_i$ again has the original product law.
+The one-step argument of (U38) with starting density $p$ and
+test $1_T$ for any event $T$ now bounds the squared change by
+$(\mathsf h(p*H)-\mathsf h(p))/(2\ell)$. It uses only this
+product law and independence of the starting point from the
+experiment. Taking the supremum proves (U111).
+
+For any further probability density $D$ we have
+\[
+                       e_{b*D}(\sigma)\le e_b(\sigma).              \tag{U112}
+\]
+Indeed $e_b(\sigma)$ is the information that one noisy
+observation gives about $v$. Adding independent noise of law
+$D$ makes the new posterior a conditional average of the old
+one, so its mean entropy can only increase by concavity.
+
+\paragraph{Sampling over successive stages.}
+Fix an integer $m\ge2$, initial densities $p_0,b_0$ and
+$0<\delta_0<1$. Suppose $\mathcal A,\mathcal C$ contain the
+supports of $p_0,b_0$, respectively, translated by every sum
+of at most $3m$ members of $W-W$, including the empty sum. Set
+\[
+    D_A=1+\log|\mathcal A|-\mathsf h(p_0),\qquad
+    D_B=1+\log|\mathcal C|-\mathsf h(b_0).
+\]
+We claim that there are probability densities $p_*,b_*$,
+each obtained from the corresponding input by convolution with
+a probability law, and a final kernel $H=\mathbb E(U\circ U)$
+from an observation scheme on $W$, with
+\[
+ \begin{aligned}
+   \|p_0*b_0-p_* * b_* * H^{*m}\|_{\rm TV}&\le\delta_0,\\
+   \mathbb E K(U)&\ll_{\delta_0} D_A D_B\log(2m).
+ \end{aligned}                                                       \tag{U113}
+\]
+The asterisks in subscripts here indicate the two final densities.
+
+Put $J_0=\lceil\log_2 m\rceil$, $n_j=2^j$ and
+\[
+       \ell_0=\left\lceil 32\delta_0^{-2}D_A(J_0+1)\right\rceil,
+       \qquad \ell_j=n_j\ell_0\quad(0\le j\le J_0).
+\]
+Start with $\sigma_0=\mu_W$. Stage $j<J_0$ consists of $n_j$
+updates. Throughout it use the same prior $\sigma_j$ and
+$\ell_j$ samples. At each update use the current second
+density $b$ for the noise. Form $H_i=\mathbb E(U_i\circ U_i)$
+as above and replace the two current densities by
+\[
+                       p'=p*H_i,\qquad b'=b*H_i .                  \tag{U114}
+\]
+These are deterministic updates using the full average over
+observations. An individual posterior will be chosen only
+for use as the prior of the next stage.
+
+Write $b^{[j]}$ for the second density at the start of stage $j$
+and $b^{[j+1]}$ for its value at the end. Define
+\[
+       P_j=K(\sigma_j)+\ell_j e_{b^{[j]}}(\sigma_j).
+\]
+At each update $i$ in stage $j$, equations (U111)--(U112) give
+\[
+  \mathbb E K(U_i)\le P_j,\qquad
+  \mathbb E e_{b^{[j+1]}}(U_i)
+      \le\mathbb E e_b(U_i)\le\mathsf h(b')-\mathsf h(b).
+\]
+For the first comparison $b$ is a convolution of $b^{[j]}$ with
+a probability law. For the second, $b^{[j+1]}$ is likewise a
+convolution of $b$. The intervening kernels are fixed once
+$\sigma_j,b^{[j]}$ are fixed. Choose the update uniformly in
+the stage and then take its random posterior. The mean cost of
+using that posterior as the next prior is at most
+\[
+    P_j+\frac{\ell_{j+1}}{n_j}
+       \big(\mathsf h(b^{[j+1]})-\mathsf h(b^{[j]})\big).
+\]
+Some choice therefore gives a prior $\sigma_{j+1}$ satisfying
+\[
+     P_{j+1}\le P_j+2\ell_0
+           \big(\mathsf h(b^{[j+1]})-\mathsf h(b^{[j]})\big).       \tag{U115}
+\]
+For $P_0$ we need $b_0*\mu_W$ supported on a set of size at most
+$|\mathcal C|$. Subtracting any fixed member of $W$ from the
+support puts it in $\mathcal C$. Thus $P_0\le\ell_0D_B$.
+There are $n_{J_0}-1<2m$ updates, so the shifted support
+bounds apply throughout. Entropy differences in (U115) telescope
+to at most $D_B$, giving $P_{J_0}\le3\ell_0D_B$.
+
+Let $p_*,b_*$ be the final densities. At index $J_0$ perform
+just the observation scheme with $\sigma_{J_0}$, $b_*$ and
+$\ell_{J_0}$ samples to obtain $H$. The first line of (U111)
+proves the second line of (U113). For the first line, an update
+(U114) changes the sum law by at most
+\[
+  2\|p*b-p*b*H_i\|_{\rm TV}
+       \le \sqrt{2(\mathsf h(p')-\mathsf h(p))/\ell_j}
+\]
+by the triangle inequality and contraction under $H_i$.
+For the final $m$ steps hold $b_*$ fixed and convolve only
+the first density with $H$ each time. The same bound applies
+with $\ell_{J_0}$ by (U111), since $H$ does not depend on
+the first density. The support bound on $\mathcal A$ holds
+even after these steps. The first entropy differences therefore
+sum to at most $D_A$. Cauchy--Schwarz bounds the total change by
+\[
+  \sqrt{2D_A\left(\sum_{j<J_0}\frac{n_j}{\ell_j}
+                  +\frac{m}{\ell_{J_0}}\right)}
+      \le\sqrt{2D_A(J_0+1)/\ell_0}\le\delta_0 .
+\]
+This proves (U113). The two entropy sums are distinct. In
+particular we do not multiply the cost of the final posterior
+by the number of updates that led to it.
+
+\paragraph{The frequency list for the last kernel.}
+When $W$ is regular as in (U37), apply (U39) to the final
+kernel with
+\[
+          n=\lceil32(1+\mathbb E K(U))\rceil .
+\]
+For each posterior choose phases under its own law. Jensen on
+its support gives $\int U\log P_*\le K(U)+\log\mathbb E_W P_*$
+for the positive product in the proof of (U39). Thus the
+same averaging gives a contradiction if the list reaches
+length $n$. We obtain a regular $J'$ on the inherited list
+and at most $n$ additional frequencies, satisfying
+\[
+   |\widehat{\mu_{J'}}(\xi)|^2\ge1-1/(100m^3)
+                        \quad\text{if }\widehat H(\xi)\ge1/2 .      \tag{U116}
+\]
+Its inverse relative width with respect to $W$ is polynomial
+in $n,m$ and the rank cap, as before. All earlier kernels in
+(U114) are used as probability laws only.
+
+\section{Two thresholds for three-term progressions}
+\label{sec:official142-two-thresholds}
+
+Use the local data from (U13)--(U14), assuming no direct test
+succeeds. Put $\mathcal B=b_*d^2\beta$, where $b_*$ again
+denotes the tilt height, and $P=\varphi*\mu_Y$. Then
+\[
+   b_*\ge1.06,\quad
+   (0.999/1.005)\mathcal B\le\int P^2\le4e\mathcal B,\quad
+   \log(4/\delta)\ll L^2 .                                        \tag{U117}
+\]
+The lower bound follows from the pair condition in (U14).
+We use $c=10^{-7}$ and $\varepsilon=10^{-9}$ for the local
+tests. Write $w_V$ for the width of $V$.
+
+\paragraph{A truncated average.}
+Let $F=\varphi$ or $F=\varphi*\mu_J*\mu_J$ with $J$ as
+constructed below, and put $Q=F*\mu_Y$. In either case
+$\int F=d\beta$, $0\le F\le1$, $\int Q^2\le4e\mathcal B$.
+Suppose $t\ge1$ and $\int_{\{Q>td\}}Q^2\le0.001\mathcal B$.
+Take $m=20$, $W$ regular on $\Gamma/2$ of initial width
+$\lambda w_V/(8m)$, and use the single observation scheme
+with uniform prior on $W$, noise $\mu_Y$ and
+$\ell=\lceil C t^2 L\rceil$ for a sufficiently large absolute $C$.
+Since $Y+W\subseteq V^+$, (U111) gives $\mathbb E K(U)\ll t^2L^3$.
+Use its last inequality $m$ times on the first density starting
+from $F/(d\beta)$ with the second fixed. The first density
+has point probabilities at most $1/(d|B_1|)$ and stays in
+$B_1^+$. Indeed each shift costs at most $2\,\mathrm{width}(W)$
+in the inherited coordinates and each copy of $J$ costs at most
+$\lambda v_1/8$ by the choice after (U39). Cauchy--Schwarz
+bounds the total variation change by
+$\sqrt{m\log((1+\varepsilon)/d)/(2\ell)}\le0.001/t$.
+Testing against $D=\min(Q/(td),1)$ gives
+\[
+ \int Q(Q*H^{*m})\ge td\int Q(D*H^{*m})
+              \ge\int Q^2-0.002\mathcal B .
+\]
+Here we used symmetry of $H$, the tail bound, and
+$\int Q=d\beta$. In the Fourier sum the cost of discarding
+$\widehat H<1/2$ is at most $4e\,2^{-20}\mathcal B$.
+Apply (U116) to this single scheme, calling the set $J_t$.
+Using $|\widehat P|\ge|\widehat Q|$ gives
+\[
+  \int|P*\mu_{J_t}*\mu_{J_t}|^2\ge\int Q^2-0.003\mathcal B,
+           \qquad \text{extra frequencies}\ll t^2L^3 .           \tag{U118}
+\]
+The margin suffices since $4e(2^{-20}+2/(100\cdot20^3))<0.001$.
+
+\paragraph{The high event.}
+Suppose instead that $\int_E Q^2>0.001\mathcal B$ for
+$E=\{Q>td\}$ and $F\le sd$, with $s=e^u$, $1\ll u\le L$
+and $u$ tending to infinity. Choose a pair as in (U35)--(U36),
+with $\rho=10^{-5}$. Thus with $X=X_h$, $T=T_h$, $Z=Z_h$,
+$\chi=\int X$ we have
+\[
+ \frac{|T|}{|Z|}\ge\delta^2/s^2,\qquad
+ \chi\ge\rho d^2\beta,\qquad
+ \int_E X*\mu_T\ge\rho\chi .                                      \tag{U119}
+\]
+Indeed the three failures cost at most
+$2d^2\beta/s,\rho d^2\beta,4e\rho\mathcal B$, respectively,
+by the same counting. These sum to less than $0.001\mathcal B$.
+
+Take $m=\lceil40\log(2s)\rceil$, $W$ regular on $\Gamma/2$
+of initial width $\lambda w_V/(16m)$, and apply (U113) with
+\[
+       p_0=X/\chi,\quad b_0=\mu_T,\quad
+       \mathcal A=B_1^+,\quad\mathcal C=Z,\quad\delta_0=\rho/2 .
+\]
+Each sum of up to $3m$ differences from $W-W$ has coordinates
+at most $3\lambda w_V/8$. Hence both shifted supports are
+contained as required, using $T\subseteq V\cap(V+h)$ and the
+bound on $J$ above. As $X\le s^2d^2$ we have
+$D_A\le1+\log((1+\varepsilon)s^2/\rho)\ll u$ and
+$D_B\le1+2\log(s/\delta)\ll L^2$. Write $R_*$ for $\chi$
+times the convolution of the two final densities in (U113).
+Then
+\[
+   \int R_*(Q*H^{*m})\ge \rho t d\chi/2,\qquad
+     \text{extra frequencies in (U116)}\ll L^2u\log(2u).            \tag{U120}
+\]
+For the first inequality the final sum law after all $m$ shifts
+gives $E$ mass at least $\rho/2$ by (U119) and (U113).
+The density $R_*$ is a convolution of $X*\mu_T$ with a probability
+law. It has integral $\chi\le sd^2\beta$, and $R_*\le s^2d^2$.
+Consequently the interpolation argument (U40) is unchanged.
+Indeed $\|R_*\|_2\|Q\|_2\le s^2d^3\beta$, and the error in
+inserting $K'$ is at most
+$(40^{-m}+5\cdot2^{-m})s^2d^3\beta\le\rho t d\chi/8$
+for large $u$. Every term after insertion is bounded before its
+coefficient by $\chi\|\varphi*\mu_{J'}\|_\infty$. Their absolute
+coefficients sum to at most four. Thus the new occupied density
+is at least $\rho t d/32$ on a translate of $J'$ or $J'/2$.
+
+\paragraph{Choosing the thresholds.}
+For large $L$ start with $F=\varphi$, $u=L$, $t=L^{1/4}$,
+so $sd\ge1$. If the high event occurs, (U120) costs
+$O(L^3\log L)$ for log gain at least $(\log L)/8$.
+Otherwise (U118) with $J=J_t$ gives
+$\int |P*\mu_J*\mu_J|^2\ge0.99\mathcal B$ by (U117).
+If $\|\varphi*\mu_J\|_\infty>e^{\sqrt L}d$, take this gain
+at cost $O(L^{7/2})$. In the remaining case take
+$F=\varphi*\mu_J*\mu_J$, $u=\sqrt L$, $t=10^9$.
+Then $F\le e^u d$ and $\int Q^2\ge0.99\mathcal B$.
+The high event now costs $O(L^{5/2}\log L)$ for a density
+of at least $\rho t d/32>1.04a$. The other case costs $O(L^3)$
+by (U118), giving density at least
+$0.987\mathcal B/(d\beta)\ge1.04a$ by division by the integral
+and averaging. In both cases the initial $J$ can be discarded.
+
+\paragraph{Iteration.}
+For bounded $L$, the truncated test with $F=\varphi$ and
+$t=1/d$ suffices at bounded cost, since the high event is empty.
+Direct tests give fixed log gain at unchanged rank. Thus at every
+step with new density $a'$ we have
+\[
+     \log(a'/a)\gg1,\qquad
+     \text{number of extra frequencies}\ll L^3\log(a'/a).        \tag{U121}
+\]
+Start from the embedded extremizer of density $a_0=r_3(N)/M$
+on the full group of order $M=2N+1$ with the zero frequency
+and width $1/8$. Put $L_0=\log(4/a_0)$. Total log gain is
+at most $L_0$, and $L\le L_0$. Take the rank cap to be a
+sufficiently large constant times $L_0^4$, rounded up. This
+includes the ranks already used and any prospective test above.
+All inverse relative widths are polynomial in $2L_0$, since
+all new frequencies enter only in the final spectral selection
+of each test, and $m,n,1/\lambda$ are polynomially bounded.
+After $O(L_0)$ steps every candidate $B_1$ therefore satisfies
+\[
+                     \log(1/\beta)\ll L_0^5\log(2L_0).
+\]
+Indeed the log inverse width is $O(L_0\log(2L_0))$ and the
+volume bound preceding (U2) applies. If $\log M$ exceeded a
+sufficiently large multiple of $L_0^5\log(2L_0)$, all candidates
+would have $|B_1|\ge100/a_0^3$, so the iteration would force a
+density greater than one. Hence $\log M\ll L_0^5\log(2L_0)$.
+Since $r_3(N)\ge1$, $\log(2L_0)\ll\log\log M$.
+Taking fifth roots and absorbing the fixed embedding factor
+proves (U110).
+
+\subsection*{Comparisons between different lengths}
+
+For $D$ sufficiently large put $\alpha=\delta_3(D)$,
+$L=\log(4/\alpha)$ and $\rho(E)=r_3(E)/E$. The following
+strengthening of (U42) holds with an absolute $C$ for every
+integer $E\ge1$ and real $0\le T\le L$.
+\[
+    \log E\ge C L^3(\log D+T^2\log L)
+       \quad\Longrightarrow\quad
+       \delta_3(E)\le\rho(E)\le\alpha e^{-T}.                      \tag{U122}
+\]
+In particular $E\ge D^{2CL^3}$ suffices for
+$T=\min\{L,\sqrt{\log D/\log L}\}$. If $\log D\asymp L^2$ and
+$\log E\asymp L^5$, (U110) alone gives a lower bound of order
+$L/(\log L)^{1/5}$ on the log loss, below the initial loss
+$L-\log4$.
+
+Take $U=\max\{\sqrt L,T\}$. Since $L^2\ll\log D$ by (D1) and (P2),
+this changes the size requirement by at most an absolute factor.
+If $\rho(E)>\alpha e^{-T}$, the embedding of (U26) starts at
+density $\alpha e^{-U}/3<a_0\le\alpha$ in the group of order
+$M=2E+1$, so $\log(4/a_0)\le3L$. Stop the iteration at log
+density gain at least $4U$. Before the last step the rank
+is $O(L^3U)$ by (U121). A whole prospective step, including any
+temporary tests, costs $O(L^{7/2})$ by the two thresholds above.
+Thus a rank cap of $\lceil C_1L^3U\rceil$ suffices for an
+absolute $C_1$. There are $O(U)$ steps and each inverse
+relative width is polynomial in $L$. Consequently
+$\log(M/|B_1|)\ll L^3U^2\log L\le(\log E)/2$ for each candidate,
+with $C$ large enough. This gives $|B_1|\ge100/a_0^3$, so
+either density exceeds one or the target is reached.
+
+At the stopping host with rank $r$ and width $v$ take
+$t=\lceil U\rceil$ and $m=\lceil D^{1/t}\rceil$. Then
+\[
+  r\log\frac{2tm}{\lambda v}
+       \ll L^3U\left(\frac{\log D}{U}+U\log L\right)
+       \le(\log E)/2
+\]
+for large enough $C$, and
+$\log(m(2m-1)^t)\ll\log D+t=o(\log E)$.
+Now (U28) gives $a_0e^{4U}\le(1+\varepsilon)(2^t+1)\alpha$,
+impossible since $U\to\infty$ and $a_0>\alpha e^{-U}/3$.
+This proves (U122).
+
+\paragraph{Consequence for the period.}
+In the setting of (B9) put $Y(x)=\log\log x$,
+$J(x)=(Y(x)/\log Y(x))^{1/5}$ and $V(x)=J(x)^{5/4}$.
+For sufficiently large $P$ and $0<\kappa<1$, with absolute
+$b_0,c_0>0$, we have
+\[
+  \lambda=\log(2/\kappa)\le b_0 J(P)
+  \quad\Longrightarrow\quad
+  \nu\{s:\gcd(s,P)\ge P^\kappa\}
+        \le\exp(-c_0 V(P)\lambda^{-1/4}).                          \tag{B20}
+\]
+Indeed take $\ell=Y(P)/2$ and $t=\lfloor b V(P)\lambda^{-5/4}\rfloor$.
+Choose $b>0$ small, then $b_0$ small enough that the quantity
+rounded down is at least two. As in (B18), the probability of a
+small increase before the target is at most
+$(t\ell+\ell e^\ell)/\log P=o(\kappa)$ uniformly, since
+$\lambda=o(Y(P))$ and $t=O(V(P))$. Thus the argument of (B9)
+and (U110) yield
+\[
+  e^{-t\lambda}\nu\{s:\gcd(s,P)\ge P^\kappa\}
+       \le\exp\big(-c(t\ell/\log(t\ell))^{1/5}\big)
+       \le\exp\big(-c'J(P)t^{1/5}\big)
+\]
+using $\log(t\ell)\le2\log Y(P)$ and monotonicity for large
+arguments. Now $t\lambda\le bV(P)\lambda^{-1/4}$ and
+$J(P)t^{1/5}\ge(b/2)^{1/5}V(P)\lambda^{-1/4}$. Taking
+$c'(b/2)^{1/5}>2b$ proves the claim.
+
+In (B19) one can therefore use these $J,V$ and replace the
+power $-3/13$ on $\lambda_\gamma$ by $-1/4$, with the new
+constants in (B20). Indeed $V(D)\lambda_\gamma^{-1/4}\gg J(D)$,
+$\log H=O(V(D))$ and
+$\gamma\log D\ge16e^{-b_0J(D)}\log D=(\log D)^{1-o(1)}$.
+Thus $\alpha H^j=o(1)$ by (U110) and (D1), and
+$D^{-\gamma/2}H^j/\alpha^j=o(1)$ by (P2) and (D1), for
+each fixed $j>0$. Applying (B20) to the parameter $\kappa/2$
+of the proof of (B19) gives its exceptional mass bound $H^{-5}$
+since $\log(4/\kappa)\le\lambda_\gamma\le b_0J(P)$.
+All remaining steps there use just these bounds.

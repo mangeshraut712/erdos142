@@ -1,0 +1,263 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\title{Changing the scale at every cut of a progression-free set}
+\author{Private research note on Erd\H{o}s problem 142}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+If doubling costs a fixed fraction of density, a weighted extremizer has many cuts at which every near-optimal replacement of the suffix creates many disjoint long progressions. A discrete change of measure bounds the variation of the weighted maximum by the losses of a single set. A mean-preserving change of weights lets one fixed prefix and a translated copy of the same optimizer serve for an interval of shifts. The density limit remains open.
+\end{abstract}
+
+\section{One set and a moving comparison scale}
+For $k=3$ call a subset of the nonnegative integers free if it contains no three-term arithmetic progression with positive step. All arguments below also work for each fixed $k\ge3$, with free meaning that $k$-term progressions are forbidden. Let $r(n)$ be the maximum size of a free subset of $[0,n)$, $\rho(n)=r(n)/n$ and $D(n)=1-\rho(2n)/\rho(n)$. For $s>0$ write
+\[
+ w_s(m)=\frac{s}{(s+m)(s+m+1)},\qquad
+ S_i(s)=\sum_{m\ge0}w_s(m)\mathbf1_A(i+m),\qquad
+ V(s)=\max_{A\ {\rm free}} S_0(s).
+\]
+A diagonal subsequence gives attainment since freeness is closed and the weight beyond $m-1$ is $s/(s+m)$. The function $V$ is nonincreasing. Indeed, if $b>s$, solve $w_b=p*w_s$ successively. Then $p_0>0$. For $i<n$,
+\[
+ \frac{w_s(n-i)}{w_s(n-1-i)}\le \frac{w_b(n)}{w_b(n-1)}
+\]
+by the ratio formula $(s+m-1)/(s+m+1)$. Induction gives $p_n\ge0$ by comparing to the equation at $n-1$. Summing yields $\sum p_n=1$, so $S_0(b)$ averages $S_i(s)\le V(s)$. Also $V(b)\ge (s/b)V(s)$ by pointwise weight comparison.
+
+Fix $t>0$ and a single free set $A$. Put $s_i=t+i$, $x_i=\log(s_i/t)$, $\Delta_i=x_{i+1}-x_i$, and set
+\[
+ F(x)=\frac{V(te^x)}{V(t)},\qquad T_i=\frac{S_i(s_i)}{V(t)},\qquad
+ D_i=F(x_i)-T_i,\qquad H=H_t(A)=\sum_{i\ge0} e^{-x_i/2}\Delta_i D_i .
+\]
+Here $D_i$ denotes a suffix loss, whereas $D(n)$ denotes a doubling loss. Each $D_i\in[0,1]$. The bounds on $V$ make $F$ nonincreasing and $1$-Lipschitz on $[0,\infty)$. Write $u=-F'$ almost everywhere. Thus $0\le u\le1$, $\int_0^\infty u\le1$, and interval integrals give the drops of $F$.
+
+\paragraph{Theorem.}
+For $t\ge100$ and every free $A$,
+\[
+ J(t):=\int_0^\infty e^{-z/2}u(z)\,dz
+ \le 6D_0+35H_t(A),\qquad J(t)\le 53\sqrt{H_t(A)}.                 \tag{1}
+\]
+In particular, at a $V(t)$-maximizer the first bound is linear in $H_t(A)$.
+
+\section{Exact changes of scale}
+For a fixed $i$ abbreviate $a_j=s_i/s_j$ for $j\ge i$. For $\lambda>0$ put
+\[
+ Q_j=\frac{w_{\lambda s_i}(j-i)}{w_{s_i}(j-i)}
+ =\frac{\lambda}{(1+(\lambda-1)a_j)(1+(\lambda-1)a_{j+1})},
+ \quad L_{ii}=Q_i,\quad L_{ij}=a_j(Q_j-Q_{j-1})\quad(j>i).
+\]
+These coefficients depend on $\lambda$. Since the mass from $j$ onwards in $S_i(s_i)$ is $a_jS_j(s_j)$, summation by parts gives
+\[
+ \frac{S_i(\lambda s_i)}{V(t)}=\sum_{j\ge i} L_{ij} T_j,\qquad
+ \sum_{j\ge i} L_{ij}=1.                                          \tag{2}
+\]
+The second identity uses the same calculation on the constant sequence one. The bounded monotone sequence $Q_j$ has finite variation. For $j>i$ the tail is
+\[
+ P_{ij}=\sum_{m\ge j}L_{im}
+ =\frac{\lambda(\lambda-1)a_{j-1}a_j}
+ {(1+(\lambda-1)a_{j-1})(1+(\lambda-1)a_j)}.                       \tag{3}
+\]
+Indeed $P_{ij}-P_{i,j+1}=L_{ij}$ and the displayed expression tends to zero.
+
+The infinitesimal version provides a check. Differentiating (2) at $\lambda=1$ gives
+\[
+ -\frac{s_i S_i'(s_i)}{V(t)}
+ =\sum_{j>i}a_j(a_{j-1}-a_{j+1})(T_i-T_j).
+\]
+The derivative of $L_{ij}$ near one is bounded by a constant times $a_j(a_{j-1}-a_{j+1})$, a summable sequence by telescoping. The proof of (1) uses a full doubling.
+
+\section{Integrating the doubling inequality}
+Take $\lambda=2$, $h=\log 2$. The coefficients $L_{ij}$ are nonnegative. The suffix starting at $i$ is free, so (2) gives
+\[
+ \int_{x_i}^{x_i+h}u(z)\,dz
+ \le \int_{x_i}^\infty P_i(z)u(z)\,dz + \sum_{j\ge i}L_{ij}D_j,     \tag{4}
+\]
+where $P_i(z)=P_{ij}$ for $x_{j-1}<z\le x_j$, $j>i$. Indeed substitute $T_j=F(x_j)-D_j$ in (2), bound the left side there by $F(x_i+h)$, then use (3) to sum the drops $F(x_i)-F(x_j)$.
+
+For $x_i\le x<x_{i+1}$ and $z>x$ we have
+\[
+ P_i(z)\le cP(z-x),\qquad
+ P(y)=\frac{2}{(1+e^y)^2},\qquad c=101/100 .
+\]
+In (3), $a_j\le e^{x-z}$ and $a_{j-1}\le c e^{x-z}$, since $s_j/s_{j-1}\le c$. Apply monotonicity of $a/(1+a)$ and the bound $ca/(1+ca)\le ca/(1+a)$. In (4) cancel the contribution of $[x_i,x]$ on the right using $P_i\le1$. Put $l=h-1/100>0$. Since $\Delta_i\le1/100$, we obtain
+\[
+ \int_x^{x+l}u(z)\,dz-c\int_x^\infty P(z-x)u(z)\,dz
+ \le \sum_{j\ge i} L_{ij}D_j .                                    \tag{5}
+\]
+
+\paragraph{An atom at the initial scale.}
+Integrate (5) with respect to $d\mu(x)=b\,d\delta_0(x)+e^{-x/2}\,dx$ on $[0,\infty)$, with $b=2/3$ and $\delta_0$ the unit point mass at zero. Both integrals on the left are absolutely integrable. For $0<z<l$ the coefficient of $u(z)$ is at least $b(1-c/2)$, since $P\le1/2$. For $z>l$, its coefficient multiplied by $e^{z/2}$ is
+\[
+ 2(e^{l/2}-1)-c\left(\int_0^z e^{y/2}P(y)\,dy+b e^{z/2}P(z)\right).
+\]
+As $P(z+y)\ge e^{-2y}P(z)$ for $y\ge0$, the last term inside parentheses is at most the omitted integral from $z$ to infinity. Moreover $P(y)\le\min(e^{-y}/2,2e^{-2y})$. Splitting at $\log4$ gives $\int_0^\infty e^{y/2}P(y)\,dy\le1/2+1/6=2/3$. Since $e^{l/2}\ge(141/100)(199/200)$, the coefficient of $u(z)$ is at least $e^{-z/2}/8$ in both cases. The integrated left side is thus at least $J(t)/8$.
+
+\paragraph{Charging the suffix losses.}
+The diagonal terms on the right contribute at most $bD_0+H$, since $L_{ii}\le1$. For $j>i$,
+\[
+ L_{ij}\le 2a_j(a_{j-1}-a_{j+1})
+ =\frac{4a_j^2s_j}{s_j^2-1}\le 5a_j^2\Delta_j .
+\]
+Here $\Delta_j\ge1/(s_j+1)$ and $s_j\ge100$. For $x_i\le x<x_{i+1}$, $a_j^2\le e^{-2(x_j-x)}$. Therefore the integrated coefficient from all $i<j$ is at most
+\[
+ 5\Delta_j\int_{[0,x_j)}e^{-2(x_j-x)}\,d\mu(x)
+ =\tfrac{10}{3}\Delta_j e^{-x_j/2}\qquad(j>0).
+\]
+Thus $J(t)/8\le bD_0+(13/3)H$, proving the first bound of (1).
+
+For the other bound, $T_0\ge e^{-x_i}T_i$ by taking the tail, and $F(x_i)\ge e^{-x_i}$. Hence $D_0\le2x+D_i$ for $x_i\le x<x_{i+1}$. Integrating over $[0,a]$ gives $D_0\le a+e^{a/2}H/a$. For $0<H\le1$ take $a=\sqrt H$ to get $D_0\le3\sqrt H$. When $H=0$, $D_0=0$ directly, and when $H>1$ use $J(t)\le1$. This completes (1).
+
+\section{A window test with varying suffix scales}
+We use the elementary comparison
+\[
+ \frac{V(s)}{1+n/s}\le\rho(n)\le(1+2s/n)V(s).                      \tag{6}
+\]
+This is the preliminary form of (21) in the 13 December density-drop note. For the first inequality partition into $n$-blocks. Each has at most $r(n)$ sites of a free set, and the first weights sum to at most $w_s(0)+1/n$ by monotonicity.
+
+For the second let $K$ have one column for each $i\in[0,n)$, giving weight $w_s(|a-i|)$ on the longer of the two rays from $i$ within the interval, including $i$, and zero elsewhere. Break ties arbitrarily. Let $(Lf)_a=\sum_{|b-a|=1}(f_b-f_a)$ within the interval. Off the diagonal $LK$ is nonnegative by convexity of $w_s$ on a ray, monotonicity at its far end, and nonnegativity adjacent to the start on the empty side. Column sums vanish, so $I+\eta LK$ is column stochastic for small $\eta>0$. A subsequential limit of running averages of iterates of a probability vector gives a fixed probability vector $p$. Then $Kp$ is constant by the maximum principle. It is positive by column sums of $K$. Rescale to $Kp=\mathbf1$. Every column has mass $h_i/(s+h_i)\ge n/(2s+n)$ for ray length $h_i\ge n/2$. Thus $\sum p_i\le n+2s$. Pair with an extremal indicator, observing that each column scores at most $V(s)$ by translation or reflection. This proves (6).
+
+Suppose $D(N)\ge\delta>0$, fix $K>1$, and put
+\[
+ \frac{\delta N}{4K}\le t\le\frac{\delta N}{4},\qquad
+ B=8N/\delta,\qquad j_* =\frac{\delta^2}{4\sqrt{32K}} .
+\]
+By (6),
+\[
+ \frac{V(B)}{V(t)}\le(1+\delta/4)(1-\delta)(1+\delta/2)
+ \le1-\delta/4 .
+\]
+Integration up to $\log(B/t)$ gives $J(t)\ge(\delta/4)\sqrt{t/B}\ge j_*$. Consequently for every fixed $K>1$,
+\[
+ D(N)\longrightarrow0\quad\Longleftrightarrow\quad
+ \inf_{s\le t\le Ks}\ \inf_{A\ {\rm free}} H_t(A)\longrightarrow0
+ \quad(s\to\infty).                                                \tag{7}
+\]
+Indeed, the reverse implication follows by taking $s=\delta N/(4K)$ and using (1) on this entire window.
+
+For the forward implication, $D(N)\to0$ makes densities asymptotically equal at growing integer lengths of bounded ratio. Put both lengths in $[2^m,2^{m+C}]$ with $C$ a fixed integer, take $b=2^{m-q}$ and $P=2^{m+C}$ for fixed positive integer $q$. Splitting each length $n$ and its complement in $P$ into $b$-blocks gives
+\[
+ 1-(P/n)(1-\rho(P)/\rho(b))-b/n\le\rho(n)/\rho(b)\le1+b/n .
+\]
+The $C+q$ doubling factors in $\rho(P)/\rho(b)$ tend to one. Send $m$ and then $q$ to infinity. Now (6) at $n=\lfloor t/M\rfloor$ and $n=\lceil Mt\rceil$ for fixed $M>1$, followed by $M\to\infty$, gives $V(t)\sim\rho(\lfloor t\rfloor)$ and hence $V(t/2)/V(t)\to1$.
+
+Take any $V(t)$-maximizer $A$. In (2) with $i=0$ and $\lambda=1/2$ we have $T_0=1$ and for $j>0$,
+\[
+ -L_{0j}\ge \tfrac14 a_j(a_{j-1}-a_{j+1})
+ \ge\tfrac12 e^{-2x_j}\Delta_j .
+\]
+The first bound follows by subtracting successive $Q_j$ and the second by $\Delta_j\le1/s_j$. Thus
+\[
+ \tfrac12\sum_{j>0}e^{-2x_j}\Delta_j D_j
+ \le\sum_{j>0}(-L_{0j})(1-T_j)
+ = S_0(t/2)/V(t)-1\le V(t/2)/V(t)-1.
+\]
+For $t\ge100$ and $X\ge0$ the sum of $e^{-x_j/2}\Delta_j$ over $x_j\ge X$ is at most $3e^{-X/2}$ by integration on each cell, with factor $e^{1/200}$. Hence $H\le2e^{3X/2}(V(t/2)/V(t)-1)+3e^{-X/2}$. Send $t$ and then $X$ to infinity. This proves (7).
+
+\section{What a replacement must encounter}
+Keep the drop hypothesis and window above. Set
+\[
+ d=j_*/80,\qquad R=(12/d)^2,\qquad p=\frac{d}{24(1+R)},\qquad
+ \gamma=(p/160)^2 .
+\]
+Assume $t\ge\max(100,2/\gamma)$ and $D_0\le p$. Then $H\ge d$ by (1). The cuts $i>Rt$ contribute at most $3/\sqrt{1+R}\le d/4$ by the tail bound just proved. Cuts with $D_i<d/12$ contribute at most $d/4$ since the total coefficient mass is at most three. Each coefficient is at most $1/t$, so there are at least $dt/2$ distinct cuts $1\le i\le Rt$ with $D_i\ge d/12$.
+
+For every such cut and every free $B_i$ with
+\[
+ \sum_{m\in B_i}w_{s_i}(m)\ge (1-d/48)V(s_i),
+\]
+the set $C=(A\cap[0,i))\cup(i+B_i)$ has $w_t$-mass at least
+\[
+ V(t)\left(1-p+\frac{d/12-d/48}{1+R}\right)
+ =V(t)(1+p/2).
+\]
+This uses $w_t(i+m)=e^{-x_i} w_{s_i}(m)$. In particular deleting sites to make $C$ free must cost at least $pV(t)/2$.
+
+\paragraph{Disjoint long progressions.}
+Discard all sites at or beyond $L=\lceil(R+8/p)t\rceil$. They belong to a single free suffix and so cost at most $tV(t+L)/(t+L)\le pV(t)/8$. Also discard the last $n=\lfloor\gamma t\rfloor$ positions before $i$, intersecting with $[0,i)$ if necessary. Their cost is at most $r(n)/t$. To bound this let $m=\lfloor t\rfloor$, $b=\lfloor m/(2n)\rfloor\ge t/(8n)$. The digit product gives $r(n)r(b)\le r(2nb)\le r(m)$. In fact in $x+2ny$ with digits from free subsets of $[0,n)$ and $[0,b)$ each second difference of low digits in a progression is divisible by $2n$ and has smaller magnitude, so the low digits form a progression and must be constant, then the high digits must be constant too. Also $r(b)\ge\sqrt{b/3}$ by the integers with $\lfloor\log_3 b\rfloor$ ternary digits in $\{0,1\}$, free by the carry-free midpoint equation. Finally $r(m)\le(m+2t)V(t)\le3tV(t)$ by (6). Thus
+\[
+ r(n)/t\le3\sqrt{24n/t}\,V(t)\le pV(t)/8.
+\]
+The remaining mass is at least $(1+p/4)V(t)$. A maximal vertex-disjoint family of $k$-term progressions meets every remaining progression. Removing its vertices leaves a free set. Since each vertex weighs at most $1/t$, this family has at least $ptV(t)/(4k)$ members. Each crosses the cut because the two pieces are separately free. Each step is at least $n\ge\gamma t/2$ because of the discarded gap. The families are selected separately for each cut and each replacement.
+
+\paragraph{Unresolved implication.}
+This conclusion gives a necessary pattern at every bad doubling. It does not show that the many disjoint families at different cuts conflict with one another. Excluding the pattern, or proving the small-loss condition of (7) for one fixed ratio, is still required for this route to density regularity. The value of a slowly varying density would remain to be determined.
+
+\section{Using a copy of one optimizer}
+Let $A$ attain $V(t)$, and let $W_t(C)=\sum_{m\in C}w_t(m)$ even for sets containing progressions. Replace a suffix by a translated copy of the original set. Write
+\[
+ C_{i,j}=(A\cap[0,i))\cup(j+A)\quad(j\ge i),\qquad
+ B_t(A)=\sup_{i\ge0}\left(\frac{W_t(C_{i,i})}{V(t)}-1\right).
+\]
+This supremum is nonnegative by $i=0$. We show that (7) holds with $H_t$ replaced by $B_t$, restricting the inner infimum to maximizers of $V(t)$.
+
+\paragraph{A probability kernel with prescribed mean.}
+In (2) start at cut zero and use $\lambda=(t+i)/t$. Denote the coefficients by $p_{ij}$ for $j\ge0$. They are nonnegative, sum to one and satisfy
+\[
+ p_{i0}=\frac{t+1}{t+i+1},\qquad
+ \sum_{m\ge j}p_{im}=\frac{i(t+i)}{(t+i+j-1)(t+i+j)}
+ \quad(j\ge1).
+\]
+Summing the tails telescopes to $\sum_j j p_{ij}=i$. With $E_j=1-T_j$ we have $0\le E_j\le1$ and $E_0=0$. Since $w_t(i+m)=(t/s_i)w_{s_i}(m)$, (2) gives exactly
+\[
+ \frac{W_t(C_{i,i})}{V(t)}-1
+   =\frac{t}{s_i}\left(E_i-\sum_{j\ge0}p_{ij}E_j\right).           \tag{8}
+\]
+
+\paragraph{A bad scale forces a gain.}
+Keep the drop hypothesis and the whole $t$-window of Section 4. Define
+\[
+ c=\frac{\delta^3}{256K},\quad \eta=\frac{\delta}{8(1+1/c)^2},
+ \qquad i_0=\lceil 8N/\delta-t\rceil .
+\]
+Then $E_{i_0}\ge1-V(t+i_0)/V(t)\ge\delta/4$ and $ci_0/t\le\delta/8$ for $t\ge1$. Choose $i$ maximizing $E_i-ci/t$, with maximum $h$. This maximum exists because the expression tends to minus infinity. We have $h\ge\delta/8$, $i>0$ and $i/t\le1/c$. The line $h+cj/t$ dominates $E_j$ and exceeds it at zero by $h$. Taking expectations and using the mean identity,
+\[
+ \sum_j p_{ij}E_j\le h+ci/t-p_{i0}h=E_i-p_{i0}h.
+\]
+Thus (8) is at least $\eta$, since $p_{i0}\ge t/s_i$. The same optimizer serves as both the prefix source and the new suffix source.
+
+\section{A fixed prefix and a whole interval of shifts}
+For every integer $j$ with $i+\eta t/8\le j\le i+\eta t/4$ the prefix in $C_{i,j}$ is unchanged. Each weight on the translated copy is at least $(1+(j-i)/t)^{-2}\ge1-\eta/2$ times its previous value. The copy at $i$ has mass at most $V(t)$ by freeness. Thus
+\[
+ W_t(C_{i,j})\ge(1+\eta/2)V(t).
+\]
+Restrict the copy source to $A\cap[0,L)$, $L=\lceil8t/\eta\rceil$. The omitted mass is at most $tV(t+j+L)/(t+j+L)\le\eta V(t)/8$. The same truncation preserves the prefix since $L>i$.
+
+\paragraph{Long crossing progressions.}
+Select a nonconstant $k$-term progression whenever one exists and erase both images, when present, of every source it uses. Each selection costs at most $2k/t$ in mass. The remaining free set has mass at most $V(t)$. Thus at least $3\eta tV(t)/(16k)$ selections are possible for every such shift. Their source sites are disjoint between selections. Each progression crosses from the fixed prefix to the shifted copy and has step at least $\eta t/8$. For three terms each source triple satisfies $|a+c-2b|=j$, since exactly one or two final terms have been translated.
+
+\paragraph{Distinct sources.}
+Initially a progression may use both copies of one source $x$. For such a progression of step $d$ we have $j=\ell d$, $1\le\ell<k$. At least one further source $y$ occurs. In its own piece it lies $md$ away from the copy of $x$ there, $1\le m<k$. The pair $x,y$ and the numbers $m,\ell$ determine $d,j$. Specifying the position of the first copy of $x$ determines the progression. Summed over the whole shift interval, the number of progressions with a repeated source is therefore
+\[
+ O_k(r(L)^2)=O_{\delta,K,k}(t^2 V(t)^2)
+\]
+by (6). Except at $O_{\delta,K,k}(t V(t))$ shifts, fewer than $\eta t V(t)/(16k)$ selected progressions have a repetition. At each remaining shift at least $\eta t V(t)/(8k)$ selections use mutually distinct sources, including within each progression.
+
+On any infinite sequence of bad doublings with fixed $\delta$, the exceptional count is $o(t)$. Indeed, splitting at multiples of any fixed length $b$ gives $\limsup_n \rho(n)\le\rho(b)$, hence $\rho$ tends to its infimum. A positive limit would imply $D(N)\to0$. Thus $\rho(n)\to0$ on this hypothesis and $V(t)\to0$ by (6) at $n=\lfloor t\rfloor$. The prefix, truncated set and range of shifts above all depend on the chosen optimizer. Once it is chosen they are fixed together.
+
+\section{The converse and the outstanding question}
+For $t\ge100$, Section 4 at $\lambda=1/2$ gives
+\[
+ \frac{V(t/2)}{V(t)}-1\ge\sum_{j>0}\frac{t^2}{2s_j^3}E_j.
+\]
+Indeed $a_j(a_{j-1}-a_{j+1})/4=t^2/(2s_j(s_j^2-1))$. For $i>0$ put $\epsilon=E_i$. On $i\le j\le i+\epsilon s_i/2$ the unnormalized tail mass can only fall, so $T_j\le(s_j/s_i)T_i$ and $E_j\ge\epsilon/2$. There are at least $\epsilon s_i/2$ sites and $s_j\le3s_i/2$. Their contribution is at least $\epsilon^2(t/s_i)^2/27$. By (8),
+\[
+ B_t(A)^2\le27\left(V(t/2)/V(t)-1\right).                          \tag{9}
+\]
+Consequently $D(N)\to0$ forces $B_t(A)\to0$ uniformly over maximizing sets by Section 4. Conversely, for any one fixed $K>1$, if
+\[
+ \inf_{s\le t\le Ks}\ \inf_{A:\,S_0(t)=V(t),\ A\ {\rm free}} B_t(A)
+ \longrightarrow0\qquad(s\to\infty),
+\]
+Section 6 excludes every fixed drop by taking $s=\delta N/(4K)$.
+
+\paragraph{A concrete sufficient condition.}
+For $C_{i,i}$ write $d_t(A,i)$ for the infimum of the $w_t$-mass removed to make it free. Then
+\[
+ B_t(A)\le\sup_{i\ge0} d_t(A,i)/V(t),
+\]
+since every free remainder has weight at most $V(t)$. It suffices for this upper bound to vanish at a sequence of choices covering every sufficiently large window of one fixed ratio. Cuts $i>Rt$ contribute at most $1/(1+R)$ by deleting the translated copy. The argument therefore needs uniform control only at bounded ratios $i/t$, with the bound allowed to grow as the desired accuracy increases.
+
+The progressions in Section 7 may still be chosen separately at each shift. We have no proof that the corresponding families of disjoint source sets cannot coexist. Nor would the disappearance of drops alone determine the size of the extremal sets.
+\end{document}

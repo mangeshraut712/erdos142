@@ -1,0 +1,150 @@
+\section{Mixed sumsets and a simultaneous comparison of interval lengths}
+\label{sec:official142-mixed-gluing}
+
+Fix $k\ge3$ and $N\ge1$. Write $r(n)=r_k(n)$, $r(0)=0$ and
+$\rho(n)=r(n)/n$ for $n\ge1$. Let $A,B\subset[0,N)$ be nonempty
+$k$-term-progression-free sets. Put
+\[
+    a=|A|,\qquad b=|B|,\qquad H=\min(|A+B|,|A-B|),\qquad
+    \gamma=\frac{a+b}{2N}.
+\]
+We first obtain a lower bound for both mixed sets at every scale.
+A stronger bound follows when the density at any one of a range of
+other lengths is below $\gamma$. The comparison uses two blocks
+per period, with a variable gap between them.
+
+\paragraph{A lower bound without any density drop.}
+We have
+\[
+      H^2\ge\max\{b|A+A|,\,a|B+B|\}.
+      \qquad
+      a,b\ge c r(N)\ \Longrightarrow\
+      H\gg_{c,k}N\sqrt{\rho(N)} .                                  \tag{D41}
+\]
+The second assertion for fixed $0<c\le1$ follows from the first
+and (G11) for each set. To prove the first, change $B$ to $-B$ if
+needed so that $|A+B|=H$. Choose a nonempty $X\subset B$ minimizing
+$K=|X+A|/|X|$, so $K\le H/b$. For a finite list $c_1,\ldots,c_j$
+write $C=\{c_1,\ldots,c_j\}$. We claim $|X+A+C|\le K|X+C|$.
+When inserting $c_i$, let $Y$ be the set of $x\in X$ with $x+c_i$
+already in $X+\{c_1,\ldots,c_{i-1}\}$. The increase in $|X+C|$
+is $|X|-|Y|$. The increase in $|X+A+C|$ is at most
+$|X+A|-|Y+A|\le K(|X|-|Y|)$, since every point of $Y+A+c_i$
+was already present. This proves the claim after summation.
+Taking $C=A$ gives $|A+A|\le K^2|X|\le H^2/b$.
+Interchanging the two sets proves (D41).
+
+\paragraph{A periodic construction.}
+For each integer $T\ge0$ set
+\[
+   P=2N+T,\qquad
+   L=(k-2)N+\lfloor(k-1)/2\rfloor T,\qquad
+   D=\lfloor L/(k-1)\rfloor .
+\]
+Then simultaneously for $1\le M\le(k-1)(D+1)$,
+\[
+   \rho(M)\ \ge\ \delta_k(D)\ \ge\
+   \frac{a+b}{2N+T}\left(1-\frac{H}{T+1}\right)_+ .               \tag{D42}
+\]
+Here $\delta_k(D)$ is the periodic density for steps through $D$
+from (D1). Reflect $B$ to $N-1-B$ if necessary so that $|A+B|=H$.
+In one period put $A$ at its original sites and $B$ at $N+p+B$
+for $0\le p\le T$. The two blocks are disjoint.
+Mark a member $x$ of the first block if $2x-N-p$ is congruent to
+a sum in $A+B$ modulo $P$. Mark $N+p+y$ of the second if
+$2y+N+p$ is congruent to such a sum. Each choice of a site in the
+unshifted sets and a sum specifies at most one $p$, since $T<P$.
+Thus some $p$ has at most $(a+b)H/(T+1)$ marks. Delete these sites
+in every period. No remaining triple in progression can have its
+two endpoints of different types, even across different periods.
+
+Consequently in any surviving $k$-term progression the types repeat
+every two terms. If the type is constant, the progression must jump
+between distinct copies of the same type, since it cannot lie in one
+copy. This requires a step at least $P-N+1=N+T+1$, giving span
+greater than $L$. If the types alternate, each step advances by
+at least one block in the ordered list of all copies. The first
+and last blocks are separated by at least $k-1$ block spacings,
+alternately $N+p$ and $N+T-p$. Their left endpoints therefore differ
+by at least $(k-1)N+\lfloor(k-1)/2\rfloor T$. Subtracting $N-1$
+still gives span at least $L+1$. In both cases the step exceeds $D$,
+which proves the periodic bound. Averaging $M$-windows gives the
+other inequality by (D1), also for $D=0$.
+
+The possible alternation matters even for small examples. Take
+$k=3$, $N=5$, $T=p=0$, $A=\{0,4\}$ and $B=\{2\}$.
+The occupied residues modulo ten are $0,4,7$. The tests mark none
+of them, but $4,7,10$ is a progression of step $D+1=3$.
+
+\paragraph{A test at any shorter length.}
+Put $D_0=\lfloor(k-2)N/(k-1)\rfloor$. For $0<\epsilon\le1$,
+\[
+  \delta_k(D_0)\le(1-\epsilon)\gamma
+       \quad\Longrightarrow\quad H\ge\epsilon^2 N/2 .             \tag{D43}
+\]
+Indeed take $T=\lceil\epsilon N\rceil-1$ in (D42). As
+$D\ge D_0$, the hypothesis implies
+$1-H/(T+1)\le(1-\epsilon)(1+T/(2N))\le1-\epsilon/2$.
+This proves (D43). Its hypothesis follows already from
+$\rho(M)\le(1-\epsilon)\gamma$ at any single
+$M\le(k-1)(D_0+1)$ by (D1). In particular this includes every
+$M\le(k-2)N$.
+
+For $a,b=(1-o(1))r(N)$, the condition $H=o(N)$ would therefore
+force $\rho(M)\ge(1-o(1))\rho(N)$ uniformly for all
+$1\le M\le(k-2)N$. For $k\ge4$ this includes the doubling scale.
+For $k=3$ the period can contain alternating triples. The next
+argument also treats certain larger lengths for this case.
+
+\paragraph{Comparing portions of the two sets.}
+For intervals $I,J\subseteq[0,N)$ of integer lengths $u,v$ let
+$a_I=|A\cap I|$ and $b_J=|B\cap J|$. For every integer $T\ge0$,
+\[
+ (T+1)\big(a_I+b_J-r(u+v)-r(T)\big)_+
+                    \le H\max(a_I,b_J).                           \tag{D44}
+\]
+This is the separated construction of (D11) with unequal lengths.
+Translate the two portions to $[0,u)$ and $[0,v)$ respectively,
+reflecting the second portion together with its interval if needed.
+Their sumset $S$ has size at most $H$. Place the second portion
+at offset $u+p$, $0\le p\le T$. A crossing progression has a
+consecutive triple with endpoints in different portions. Mark its
+possible middle sites by the two tests
+$2x-u-p\in S$ and $2y+u+p\in S$, using local coordinates $x,y$.
+The first can use only sums below $u$, the second only sums at least
+$u$. Each sum thus contributes at most $\max(a_I,b_J)$ marks over
+all $p$. After deleting all marks the size is at most
+$r(u+v+T)\le r(u+v)+r(T)$, proving (D44).
+
+For every fixed integer $j\ge1$, take all of $A$ and a most
+populated piece of $B$ among $j$ consecutive pieces of lengths
+at most $\lceil N/j\rceil$. Equation (D44) gives
+\[
+   r(N+\lceil N/j\rceil)
+        \ge a+b/j-r(T)-r(N)H/(T+1).                              \tag{D45}
+\]
+If $H=o(N)$, choose $T=\lceil\sqrt{NH}\rceil$. Then $T=o(N)$ and
+$r(T)=o(r(N))$, since the product in (D2) gives
+$r(T)r(q)\le r(N)$ for $q=\lfloor N/(2T)\rfloor\to\infty$.
+Thus when $a,b=(1-o(1))r(N)$ the lower density comparison also
+holds at all the lengths in (D45) for every $k\ge3$.
+For $j=1$ the reverse bound is exact by interval splitting.
+
+There is also a restriction on where the sites can lie. Put
+\[
+     Q=2r(N)-a-b+r(T)+r(N)H/(T+1).
+\]
+For each length $0\le u\le N$ the population of any $u$-interval
+in $A$ is at most $Q$ plus the population of either end interval
+of length $u$ in $B$. Indeed take $J$ to be the complement of that
+end interval in (D44), so $b_J=b-|B\setminus J|$. The reverse
+comparison holds on interchanging $A,B$. Thus the four end counts
+at any one length differ by at most $2Q$. For the near-extremizers
+and choice of $T$ above this is $o(r(N))$ uniformly in the length.
+Conversely, a fixed positive discrepancy on the scale of $r(N)$
+would force $H\gg N$ along the affected sequence, even without a
+density drop.
+
+The unconditional bound in (D41) still allows $H=o(N)$ since
+$\rho(N)\to0$. The comparisons do not establish whether pairs with
+such small mixed sets exist at all large dyadic scales.

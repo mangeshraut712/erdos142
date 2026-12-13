@@ -1,0 +1,287 @@
+\section{A doubling bound and growth near the golden ratio}
+\label{sec:official142-dyadic-refinement}
+
+For $k\ge3$ and integer $N\ge1$ we obtain
+\[
+ \begin{aligned}
+  r_k(2N)&\ge\frac{160}{137}r_k(N),\\
+  r_k\big(\lceil(\varphi-2^{-300})N\rceil\big)
+       &\ge(1+2^{-1060})r_k(N),\qquad \varphi=\frac{1+\sqrt5}{2}.
+ \end{aligned}                                                     \tag{D46}
+\]
+The first factor exceeds $7/6$ by $1/822$. It is best possible
+from the two interval inequalities below on lengths at most $2N$.
+The second comparison uses a finite product of progression-free
+sets as well. We show why that extra ingredient matters and obtain
+a smaller length factor for every $k\ge4$.
+
+\paragraph{A certificate for the doubling factor.}
+Let $R$ be the linear interpolation of $r_k$, with $R(0)=0$.
+As in (D3), for real $0\le x\le y$ we have
+\[
+                R(x+y)\le R(x)+R(y)\le R(x+2y).                    \tag{D47}
+\]
+In the second inequality place the two intervals with a gap of
+length $y$. Any crossing triple would have a step longer than
+either interval, yet two of its terms must be in the same interval.
+The common random lattice shift in (D3) allows arbitrary real
+lengths in both inequalities.
+
+Write $R_j=R(jN/54)$. The nonnegative differences are
+\[
+ S_i=R_i+R_{54-i}-R_{54},\qquad
+ P_{i,j}=R_{i+2j}-R_i-R_j\quad(0\le i\le j).
+\]
+Use the weights
+\[
+ \begin{gathered}
+ \begin{array}{c|rrrrrrrrrrr}
+ i&9&10&11&12&13&14&18&20&22&24&26\\ \hline
+ w_i&8&8&8&20&24&24&8&8&8&20&24
+ \end{array}
+ \\
+ \begin{array}{c|rrrrrrrrrr}
+ i&18&20&22&24&26&28&30&32&34&36\\ \hline
+ v_i&8&8&8&20&24&24&20&8&8&9
+ \end{array}
+ \end{gathered}
+\]
+with all omitted weights zero. Collecting coefficients gives
+\[
+ \begin{aligned}
+ 137R_{108}-160R_{54}
+   ={}&\sum_i w_i S_i+\sum_{i:v_i>0}v_i P_{i,54-i/2}\\
+      &+8\sum_{i=9}^{11}P_{i,14}+10P_{12,12}+12P_{13,13}.
+ \end{aligned}                                                     \tag{D48}
+\]
+This proves the first claim. The same identity controls the
+positions of any extremizer. For example, take $54\mid N$ and
+set $E=137r_k(2N)-160r_k(N)$. For each $i$ with $w_i>0$, either
+end interval of length $iN/54$ in an extremizer on $[0,N)$ has population
+between $R_i-E/w_i$ and $R_i$. Its complement has population at
+most $R_{54-i}$ and $S_i\le E/w_i$.
+
+For sharpness of this particular method, define a piecewise
+linear function $F$ on $[0,324]$ with knots given by
+\[
+ \begin{array}{c|rrrrrrrrrrrrr}
+ x&0&3&27&36&39&40&41&42&45&54&72&78&80\\ \hline
+ 2F(x)&0&12&68&80&86&89&93&96&102&114&126&132&135 .
+ \end{array}
+\]
+Include their reflections $F(162-x)=137-F(x)$ and the final
+knot $F(324)=160$. This function is nondecreasing and satisfies
+(D47) whenever the three arguments of the respective inequality
+belong to its domain. Here is a finite way to check the claim.
+For $s=1,2$ draw the lines $x=t$, $y=t$ and $x+sy=t$ for every
+knot abscissa $t$. In the first case use the full triangle
+$x,y\ge0$, $x+y\le324$. In the second impose also the line $x=y$
+and use $0\le x\le y$, $x+2y\le324$. On every cell the difference
+$F(x)+F(y)-F(x+sy)$ is affine. At the pairwise intersections
+in the stated regions its minimum for $s=1$ and maximum for $s=2$
+are both zero. The accompanying rational check enumerates
+$1126$ and $397$ distinct vertices respectively. Thus
+$F(324)/F(162)=160/137$ attains the bound using just these local
+inequalities.
+
+\paragraph{Transferring a small increase to shorter lengths.}
+Suppose $3a/2<b<2a$ and let $u=R(a)$, $d=R(b)-R(a)$.
+For any integer $J\ge1$ put
+\[
+  h=(b-3a/2)2^{-J},\qquad
+    a'=2a-b+h,\qquad b'=b-a-h .
+\]
+Then
+\[
+   R(a')\ge u/2-(J+1/2)d,\qquad
+   R(b')-R(a')\le(2J+1)d.                                         \tag{D49}
+\]
+Indeed start at $y_0=a/2$ and set $y_{i+1}=(b-a+y_i)/2$.
+These values increase towards $b-a$, with $y_J=b'$.
+We have $2R(y_0)\le R(b)$ by (D47). At every step,
+$a-y_i\le y_{i+1}$, so
+\[
+     R(y_{i+1})\le R(b)-R(a-y_i)\le d+R(y_i).
+\]
+This bounds $R(b')$ from above. Now $a'+b'=a$ gives the lower
+bound for $R(a')$ and proves (D49).
+With $h$ set to zero, the ratio $t=b/a$ would change to
+$(t-1)/(2-t)$, which fixes $\varphi$.
+
+Put $q=2-\varphi=\varphi^{-2}$ and
+$(a_0,b_0)=N(1,\varphi-2^{-300})$. Perform $96$ transfers with
+$J=302$. For $0\le j\le96$ let
+\[
+     e_j=\left\|\frac{(a_j,b_j)}{Nq^j}-(1,\varphi)\right\|_\infty .
+\]
+We claim $e_j<1/1000$ throughout. This ensures the hypotheses
+$3a_j/2<b_j<2a_j$ at each step. The map with $h=0$ sends
+$(1,\varphi)$ to $q(1,\varphi)$ and has maximum absolute row
+sum three. Whenever $e_j<1/1000$ we have $h\le2Nq^j2^{-302}$.
+Thus $q>3/8$ gives
+\[
+          e_{j+1}\le8e_j+6\cdot 2^{-302}.
+\]
+Starting at $e_0=2^{-300}$ and summing the geometric series
+proves the claim by induction. In particular
+$2^{133}a_{96}\le N$, since $q<0.381967$ and
+$1.001\cdot2^{133}(0.381967)^{96}<1$.
+
+Write $u_j=R(a_j)$ and $d_j=R(b_j)-u_j$. From (D49),
+\[
+ 2^{j+1}d_{j+1}\le1210\cdot2^j d_j,\qquad
+ 2^{j+1}u_{j+1}\ge 2^j u_j-605\cdot2^j d_j .
+\]
+If $d_0\le2^{-1060}u_0$, summation yields
+$2^{96}u_{96}\ge u_0-1210^{96}d_0>(15/16)u_0$.
+
+Now take $12$ digits in base $2^{11}$, each in $[0,2^{10})$.
+The largest level of their squared norm contains more than
+\[
+       \frac{2^{120}}{12\cdot2^{20}}=\frac43\,2^{96}
+\]
+words, since the number of levels is at most $1+12(2^{10}-1)^2$.
+The resulting set $S\subset[0,2^{132})$ avoids nonconstant
+triples by absence of carries and strict convexity.
+For every $s>0$, placing intervals $[2is,(2i+1)s)$ for $i\in S$
+gives $R(2^{133}s)\ge |S|R(s)$. Indeed any real triple meeting
+these intervals has label second difference zero since the offsets
+within the intervals have second difference strictly below $2s$
+in absolute value. Thus it stays within one interval, and the
+lattice averaging argument applies. Taking $s=a_{96}$ contradicts
+$u_0\ge |S|u_{96}$. This proves the second part of (D46) by
+monotonicity.
+
+\paragraph{The length factor for general $k$.}
+Write $n=k-2$, $B=n+1$ and set
+\[
+ \tau=\frac{1+\sqrt{1+4/n}}2,\qquad p=\tau-1,\qquad
+ Q=p/\tau=1-np .
+\]
+Thus $Q<p$, $1/B<p<1/n$, $Q<1/B$ and $\tau=\varphi$ for $k=3$.
+There exist $\epsilon_k,c_k>0$ such that for every integer $N\ge1$
+\[
+       r_k\big(\lceil(\tau-\epsilon_k)N\rceil\big)
+                            \ge(1+c_k)r_k(N).                     \tag{D50}
+\]
+The next comparison accounts for all the ways a real $k$-term
+progression can cross two disjoint intervals. For $x,y,h\ge0$,
+\[
+  R(x)+R(y)\le R(x+y+h)\quad\text{if}\quad
+  x\le mh,\quad y\le(B-m)h
+       \quad\text{for some integer }1\le m<B .                  \tag{D51}
+\]
+Indeed with gap $h$ a crossing progression has step greater than
+$h$. It can place at most $m$ terms on the left and $B-m$ on
+the right. Apply lattice averaging as before. Conversely for
+positive lengths and gap, if the condition fails, then
+$\lceil x/h\rceil+\lceil y/h\rceil\ge k$. Choose $1\le i<k$
+with $i\le\lceil x/h\rceil$, $k-i\le\lceil y/h\rceil$.
+Use a sufficiently small $\delta>0$, putting the last of $i$
+left terms at $x-\delta$ and the first right term at $x+h$.
+The step $h+\delta$ fits all terms, since $(i-1)h<x$ and
+$(k-i-1)h<y$.
+
+To prove (D50), take $1+1/B<b/a<1+1/n$ and
+$d=R(b)-R(a)$. Put $x_0=a/B$, $y_0=na/B$ and iterate
+\[
+       x_{j+1}=(b-a+x_j)/2,\qquad
+       y_{j+1}=n(b-a+y_j)/B .
+\]
+The sequences increase to $b-a$ and $n(b-a)$ respectively.
+By (D51) with $m=1$, the lengths $x_{j+1},a-x_j$ fit in
+$b$ with gap $x_{j+1}$, and $a-y_j,y_{j+1}$ fit with gap
+$y_{j+1}/n$. Splitting at $x_j$ or $y_j$ shows that each of
+$R(x_j),R(y_j)$ increases by at most $d$ per step. Also
+$R(x_0)+R(y_0)\le R(b)$. Thus for any $J\ge1$, with
+$a'=a-y_J$, $b'=x_J$,
+\[
+   R(a')\ge R(x_0)-(J+1)d\ge R(a)/B-(J+1)d,\qquad
+   R(b')-R(a')\le(2J+1)d .
+\]
+As $J\to\infty$ the linear map $(a,b)\mapsto(a',b')$
+converges to $(a,b)\mapsto(Ba-nb,b-a)$, sending
+$(1,\tau)$ to $Q(1,\tau)$.
+
+Choose a fixed integer $l$ large enough that
+$m=\lfloor Q^{-l}/3\rfloor$ satisfies $r_k(m)>B^l$.
+This is possible by (P2) since $BQ<1$. As $2mQ^l<1$,
+continuity of the finitely many iterates permits fixing $J$
+sufficiently large and $\epsilon_k>0$ sufficiently small such that
+the first $l$ transfers starting at $N(1,\tau-\epsilon_k)$
+all have input ratios in $(1+1/B,1+1/n)$ and the last output
+$(a_l,b_l)$ has $2ma_l<N$. This choice is uniform in $N$ by
+linearity. Writing $d_0=R((\tau-\epsilon_k)N)-R(N)$, we obtain
+$R(a_l)\ge B^{-l}R(N)-C_k d_0$ for a finite $C_k>0$.
+The interval product above with a $k$-term-progression-free label
+set of size $r_k(m)$ gives $R(N)\ge r_k(m)R(a_l)$.
+Indeed every consecutive triple of labels has zero second
+difference, so all $k$ labels must coincide. This proves (D50)
+with $c_k=(B^{-l}-1/r_k(m))/C_k>0$.
+
+\paragraph{The exact limitation of the two interval method.}
+For each $k$ there is a nondecreasing function $F_*$ on the
+nonnegative half-line with
+\[
+       F_*(0)=0,\qquad F_*(1)=F_*(\tau)=1                         \tag{D52}
+\]
+satisfying splitting and every inequality (D51) in place of $R$.
+Thus the finite product in (D50) rules out a plateau allowed by
+both of those tests.
+
+Let $f$ be the distribution function on $[0,1]$ of
+$p\sum_{j\ge0} Q^j Z_j$ with independent uniform digits
+$Z_j\in\{0,\ldots,n\}$. Write $\bar f(t)=f(\min(t,1))$ for
+$t\ge0$. The first digit selects one of the disjoint intervals
+$[ip,ip+Q]$ covering the support, with $np+Q=1$ and $Q<p$.
+Thus different digit sequences give different sums and there are
+no atoms. Symmetry and the first digit give
+\[
+   f(1-x)=1-f(x),\qquad
+   Bf(ip+QX)=i+\bar f(X)
+   \quad(0\le i\le n,\ 0\le X\le\tau,\ ip+QX\le1).
+\]
+Extend to all $x\ge0$ by $F_*(x)=B^j f(Q^j x)$ whenever
+$Q^j x\le1$ and $j\ge0$ is integral. The definition is consistent
+and $Q\tau=p$ gives (D52).
+
+By scaling, check both inequalities with rightmost length at
+most one. Let $M$ be the supremum of the positive parts of
+violations, over both tests in that range. It is finite.
+We prove every violation is at most $M/B$. Write
+$x=ip+QX$, $y=jp+QY$ with $0\le X,Y\le\tau$.
+
+For splitting suppose $x+y\le1$. If $X+Y\le\tau$, it suffices
+to bound $\bar f(X+Y)-\bar f(X)-\bar f(Y)$ by $M$.
+For $X+Y\le1$ this is the definition of $M$, and otherwise
+symmetry and monotonicity give a nonpositive difference.
+If $X+Y>\tau$, carrying one digit reduces the claim to
+\[
+       1+\bar f(X+Y-\tau)\le\bar f(X)+\bar f(Y)+M .
+\]
+This is immediate when either input exceeds one. Otherwise put
+$U=1-X$, $V=1-Y$. The claim becomes
+$f(U)+f(V)\le f(U+V+p)+M$. Here $U+V<1-p<np$.
+We can use the packing test with gap $p$, since
+$\lceil U/p\rceil+\lceil V/p\rceil\le n+1$ when both are
+positive. A zero input gives the inequality directly.
+
+For packing put $G=h/Q$, $W=X+Y+G$. The constraints imply
+$X\le mG$, $Y\le(B-m)G$. When $W\le1$, apply the packing
+bound with error $M$ to $X,Y$ with gap $G$. If $W\ge2\tau$,
+the output has reached at least digit $i+j+2$, so the claim is
+immediate. In the remaining range $1<W<2\tau$ the output
+after multiplying by $B$ is at least $i+j+1$. Thus it is
+enough to consider $\bar f(X)+\bar f(Y)>1$.
+This forces $G>p$ since $f(mp)+f((B-m)p)=1$. It also forces
+$X+Y>1$ by symmetry. Hence $W-\tau>X+Y-1>0$, and we need only
+\[
+      \bar f(X)+\bar f(Y)-1\le\bar f(W-\tau)+M .
+\]
+When either input exceeds one this follows by monotonicity.
+Otherwise apply splitting with error $M$ to $X+Y-1$ and $1-Y$
+and use symmetry. In every case the possible error is at most
+$M$ after multiplying by $B$, whence $M\le M/B$ and $M=0$.
+
+The growth factors here do not imply that the dyadic density
+ratios converge to one.

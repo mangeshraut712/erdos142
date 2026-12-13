@@ -1,0 +1,253 @@
+\section{A test for repeating the smoothing}
+\label{sec:official142-resampling}
+
+We isolate a sufficient extra estimate and quantify its failure.
+The large moment in this test is taken with the original measure
+$K=\mu_V\circ\mu_V$. The pair law of a single selected $Y$ can give a
+much larger weight to rare differences. The tests here are conditional routes to improving (U33).
+Later, (U110) gives the fifth-power estimate independently.
+
+\paragraph{The test and its cost.}
+Use the local hypotheses of (U29) and suppose
+$|V|\ge\exp(L^3)$. Fix $1\le\sigma<4/3$ and put
+\[
+ \begin{gathered}
+   p=\lceil L^\sigma\rceil,\quad
+   w=L^{(12-5\sigma)/8}(\log L)^{1/8},\quad
+   v_*=L^{(4+\sigma)/8}(\log L)^{3/8},\\
+   H=pw,\qquad t=L^{1/8},\qquad
+   W=L^{(20+5\sigma)/8}/(\log L)^{1/8}.
+ \end{gathered}
+\]
+Use $w_V$ for the width of $V$. Let $J_1$ be any neighborhood
+from (U30), retaining the corresponding $P$ from (U29), and put
+\[
+       F=\varphi*\mu_{J_1}*\mu_{J_1},\qquad
+       Z_F=(F\circ F)/(d^2\beta).
+\]
+Consider the following condition for at least one such choice.
+\[
+     \|\varphi*\mu_{J_1}\|_\infty>d e^w
+              \quad\text{or}\quad
+               \|Z_F\|_{L^p(K)}\ge1.03 .                         \tag{U47}
+\]
+Whenever it holds, a density increase is possible with at most
+$O(W)$ new frequencies per unit increase in log density for large $L$.
+The gain is bounded below by an absolute positive constant in log
+density, and the width loss is polynomial in $L$ and the rank cap.
+In particular, if (U47) always holds for sufficiently large $L$
+in these local applications to maximizers, then
+\[
+ r_3(N)\le N\exp\!\left(-c_\sigma
+   \frac{(\log N)^{8/(36+5\sigma)}}{(\log\log N)^{7/(36+5\sigma)}}\right).
+                                                                    \tag{U48}
+\]
+For $\sigma=1$ the exponent on $\log N$ would be $8/41$.
+As $\sigma$ approaches $4/3$ it decreases to $3/16$.
+
+\paragraph{A second selection with bounded weights.}
+In the first case of (U47) take the increment on $J_1$, with
+log gain at least $w/2$ for large $L$ and cost $O(L^4)$.
+In the other case we may assume $F\le d e^w$. We have
+$\int F=d\beta$, so $0\le Z_F\le e^w$. The moment selection
+in (U29) applies starting at order $p$, with at most
+$\lceil 3w/\eta\rceil$ slope differences. Indeed the slopes
+now lie between $\log(1.03)$ and $w$, and $w=O(p)$.
+It yields an integer $q=O(p)$, a number $b'\ge1.03$ and a law
+$\nu$ of density $K Z_F^q/M_q$ where $M_q=\int K Z_F^q$.
+For $S=\{Z_F\ge b'/(1+\eta)\}$ we have $\nu(S^c)\le\eta^4$
+and $\mathbb E_\nu(Z_F-b'/(1+\eta))_+\le3\eta b'$.
+
+Let $B_1^+=B(\Delta,(1+\lambda)v_1)$ have mass $\beta_+$.
+Draw $q$ independent uniform $s_i$ there. Given them, perform
+independent Bernoulli trials for every pair $(i,y)$, $y\in V$,
+with success probability $F(s_i+y)/(d e^w)$. Keep the $y$ passing
+all $q$ trials in a set $Y'$, and write $\delta'=|Y'|/|V|$.
+The support of $F$ minus $V$ is in $B_1^+$ since the inherited
+widths of $J_1$ and $V$ are at most $\lambda v_1/8$.
+For distinct $y,y'$ a single row has simultaneous success
+probability $(\beta/\beta_+)e^{-2w}Z_F(y-y')$.
+For a repeated point it is $(\beta/\beta_+)e^{-w}$.
+Hence, with $c_0=\beta/\beta_+$,
+\[
+ \begin{aligned}
+  A&=c_0^q e^{-2wq} M_q,\qquad
+  D=|V|^{-1}c_0^q(e^{-wq}-e^{-2wq}Z_F(0)^q),\\
+  \mathbb E[(\delta')^2]&=A+D,\qquad
+       \operatorname{law}(y-y')=\frac{A\nu+D\delta_0}{A+D}.
+ \end{aligned}                                                     \tag{U49}
+\]
+Here the draws for the last law are weighted by $(\delta')^2/(A+D)$
+before choosing $y,y'$ independently from $Y'$, and $\delta_0$
+is the unit atom at zero. We have $D\ge0$ and
+$e^wD/A\le e^{(q+1)w}/|V|=o(1)$ since $M_q\ge1$ and $pw=O(L^2)$.
+Also $Z_F(0)=\max Z_F\ge b'$ by Cauchy--Schwarz and the slope bound.
+Consequently the lower tail under (U49) is at most $\eta^4$, and
+the mean excess is at most $4\eta b'$ for large $L$.
+
+Under this weighted law the probability that $(\delta')^2<A/4$
+is at most $1/4$. The two other tests of (U29) fail with probabilities
+at most $\eta^2$ and $1/3$ by Markov. Thus one draw gives
+$\log(4/\delta')=O(H)$, pair probability at most $\eta^2$ outside
+$S$, and
+\[
+  (1-\eta)b'd^2\beta\le\int (F*\mu_{Y'})^2
+                         \le(1+12\eta)b'd^2\beta .
+\]
+For the lower bound use $(1-\eta^2)/(1+\eta)=1-\eta$.
+
+\paragraph{Rank bookkeeping.}
+Apply the proofs of (U30)--(U41) with $F,Y',b'$ in place of
+$\varphi,Y,b_*$, and use $e^{v_*}$ in place of $s$ there.
+We detail the costs and the support changes. The first sampling
+in (U15)--(U18) uses $O(H)$ draws and gives a second smoothing
+set $J_2$ of rank cost $O(H^2)$. The estimate for the squared error
+in (U30) uses only the pair selection and Parseval.
+If $\|F*\mu_{J_2}\|_\infty>d e^{v_*}$ take this gain, otherwise
+the function $F*\mu_{J_2}*\mu_{J_2}$ is bounded by $d e^{v_*}$.
+
+In the truncated test (U31), $F\le1$ since it averages an indicator.
+Hence the same $O(tL)$ draws suffice and the rank cost is $O(tLH)$
+by (U16). The lower bound $0.997 b'd$ on the resulting maximum
+is at least $1.02a$ because $b'\ge1.03$ and $d\ge0.999a$.
+If this test fails, the proof of (U34)--(U40) uses
+$m=O(v_*)$, $\ell=O(v_*^2)$ and
+$\log(|Z_h|/|T_h|)=O(H+v_*)=O(H)$ on the selected intersection.
+Thus (U39) costs $O(Hv_*^2)$. The resulting gain is at least a
+fixed positive multiple of $t$ in density ratio, as $b'\ge1$
+suffices for (U34)--(U38). All shifted supports required here
+stay in $B_1^+$, since the four copies of $J_1,J_2$ together use
+at most $\lambda v_1/2$ in the inherited coordinates and the walk
+uses at most $\lambda w_V/4$. All sample counts, frequency counts
+and inverse relative tolerances are polynomial in $L$ and the
+rank cap. Thus the same width estimates apply.
+
+Every bound on $\|F*\mu_B\|_\infty$ from below is also a lower
+bound on $\|\varphi*\mu_B\|_\infty$ by averaging. Only the chosen
+final list beyond $\Delta$ is charged, since the auxiliary
+convolutions commute. The four costs per unit of log gain are
+therefore bounded up to constants by
+\[
+              L^4/w,\qquad H^2/v_*,\qquad tLH,\qquad
+                    Hv_*^2/\log L ,
+\]
+all $O(W)$ by substitution. In particular $tLH/W\ll
+L^{1/8-\sigma/4}(\log L)^{1/4}=o(1)$.
+
+As in the iteration following (U32), replace each occupied set
+by a maximizer on its current host. If (U47) holds whenever
+needed, the total rank cap can be a sufficiently large multiple
+of $L_0W(L_0)$, including the $O(L_0^4)$ prospective cost.
+Bounded $L$ uses (U30) directly and direct tests have zero rank cost.
+All candidate widths, including the width of $V$, have log inverse
+$O(L_0\log(2L_0))$. If $\log M$ were a sufficiently large multiple
+or more of $L_0^2W(L_0)\log(2L_0)$, (U2) and its volume estimate
+would ensure $|V|\ge\exp(L^3)$ and $|B_1|\ge100/a_0^3$ throughout,
+allowing gains past density one. As in (U33), inversion of the
+resulting bound gives (U48).
+
+\paragraph{Concentration required by failure.}
+We now use the original order $q$ and the original tilt height $b_*$
+in (U29). Write $\omega$ for the probability law on draws of $Y$
+weighted by $D_Y^2/A_*$ there. For each draw write $\nu_Y$ for
+the law of $y-y'$ on independent uniform points of $Y$.
+There is a collection of draws of $\omega$-probability at least
+$1/5$ satisfying (U29) for which the following is true.
+If (U47) fails, then for every $J_1$ produced by the proof of
+(U30) on one of those draws, $S_F=\{h:Z_F(h)>1.04\}$ satisfies
+\[
+        \int_{S_F} K\le(1.03/1.04)^p,\qquad
+                          \nu_Y(S_F)>0.85 .                       \tag{U50}
+\]
+The first inequality is Markov's. To prove the second, recall
+that the average of $\nu_Y$ under $\omega$ has density
+$K Z^q/M_q$ with $Z=(\varphi\circ\varphi)/(d^2\beta)$.
+The next slope in (U29) bounds
+$M_{q+2}/M_q\le e^\eta b_*^2$ by convexity, while the previous
+slope gives $M_{q+1}/M_q\ge b_*$. Thus
+\[
+ \mathbb E_\omega\mathbb E_{\nu_Y}(Z/b_*-1)^2
+                         \le e^\eta-1\le 2\eta .
+\]
+We may require $\mathbb E_{\nu_Y}(Z/b_*-1)^2\le16\eta$
+at additional failure cost at most $1/8$. Together with the
+three tests used in (U29), whose failure costs sum to at most
+$1/2+\eta^2$, this gives the asserted collection.
+
+For each such draw,
+$\mathbb E_{\nu_Y} Z_F^2\le\mathbb E_{\nu_Y} Z^2$.
+Indeed the Fourier coefficients of $Z$ are nonnegative, and
+those of $Z_F$ are obtained by multiplying them by
+$|\widehat{\mu_{J_1}}|^4\le1$. Squaring in physical space
+convolves the coefficients, preserving the pointwise ordering
+of the two nonnegative lists. The coefficients of the density
+of $\nu_Y$ are also nonnegative, namely $|\widehat{\mu_Y}|^2$.
+On the other hand the spectral retention in the proof of (U30)
+gives
+\[
+ \mathbb E_{\nu_Y}Z_F
+    =\frac{\|P*\mu_{J_1}*\mu_{J_1}\|_2^2}{d^2\beta}
+    \ge (1-\eta)^2(1-3\eta)b_*\ge(1-5\eta)b_* .
+\]
+Combining these inequalities with $\mathbb E_{\nu_Y}Z\le(1+12\eta)b_*$
+gives $\mathbb E_{\nu_Y}(Z_F/b_*-1)^2\le50\eta$.
+On $S_F^c$ the absolute deviation is at least
+$1-1.04/1.06=1/53$, so its probability is at most
+$50\eta\cdot53^2<0.15$.
+
+\paragraph{How many neighborhoods would be necessary.}
+Suppose a list of $m$ choices of $J_1$ suffices to give at least
+one valid output of the proof of (U30) for each draw in this
+collection. Let $S$ be the union of their exceptional sets $S_F$,
+discarding unused entries. Under failure of (U47) the averaged
+law of the differences assigns $S$ mass at least $0.85/5$.
+Its mass on $Z>20 b_*$ is at most $(1+\eta)/20$ by (U29).
+On the remainder its density relative to $K$ is at most
+$(20 b_*)^q$, since $M_q\ge1$. Consequently
+\[
+        m\ge \tfrac1{10}(1.04/1.03)^p(20 b_*)^{-q}.
+\]
+For example, at fixed $\sigma>1$ and $\log b_*=o(L^{\sigma-1})$,
+failure would require $\exp(\Omega(L^\sigma))$ different
+neighborhoods. This also shows why proving retention on an
+individual draw leaves a gap. Neither a small list nor the
+required bound on the tilt height has been proved in general.
+The example of (U44) has a large moment from the middle coordinate
+and does not decide this question.
+
+\paragraph{A stronger hypothesis on a sequence of moments.}
+There is also a version using only (U30) after each selection.
+Set $w_0=L$, and put $w_i=w_{i-1}^2/(2L)$ until $w_i\le\sqrt L$.
+This takes $O(\log\log L)$ steps because $w_i=2^{1-2^i}L$.
+Start at $F_0=\varphi$ and at each stage take the smoothing set
+$J_i$ from the proof of (U30) with input $F_{i-1}$. If
+$\|F_{i-1}*\mu_{J_i}\|_\infty>d e^{w_i}$, stop with that gain.
+Otherwise set $F_i=F_{i-1}*\mu_{J_i}*\mu_{J_i}$.
+At the first $i$ with $w_i\le\sqrt L$ and no gain yet, make
+one last selection from $F_i$ for a constant gain.
+Assume it is possible to make these choices so that every new
+input $F_i$ needed after the initial selection satisfies
+\[
+       \|(F_i\circ F_i)/(d^2\beta)\|_{L^{\lceil L\rceil}(K)}
+                                  \ge 1.03 .                      \tag{U51}
+\]
+If this is always possible in the same local applications as above,
+then $r_3(N)\le N\exp(-c(\log N/\log\log N)^{1/5})$.
+
+Indeed (U13) supplies the first moment test at its own order $O(L)$.
+Use (U49) at subsequent selections with $w$ replaced by the current
+input height parameter $w_i>1/2$. The diagonal error is still
+negligible. Cap the initial width for each final regularization in
+(U18) by $\lambda v_1/(100L)$. This only improves character
+retention, still gives inverse polynomial relative widths, and
+keeps every input support minus $V$ inside $B_1^+$.
+From input $F_{i-1}$ the cost in (U30) is $O((Lw_{i-1})^2)$,
+which is $O(L^3 w_i)$, and an early stop yields log gain at least
+$w_i/2$. From the last input the cost is $O(L^3)$, and the
+squared error in (U30) gives density at least
+$(\sqrt{1-\eta}-\sqrt{18\eta})^2\,1.03d\ge1.01a$ by division
+by $d\beta$ as in (U41). As before, only the final smoothing set
+used to take the gain contributes new frequencies to the next host.
+Thus the cost per unit log gain is $O(L^3)$, and the iteration
+gives $\log M\ll L_0^5\log(2L_0)$ as claimed.
+Neither (U47) nor (U51) has been established in general here.

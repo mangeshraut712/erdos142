@@ -1,0 +1,256 @@
+\section{Fractional dilation and intervals of obstructed scales}
+\label{sec:official142-fractional-dilation}
+
+Fix $k\ge3$, write $r(n)=r_k(n)$, $r(0)=0$, $\rho(n)=r(n)/n$
+for $n\ge1$, and put $b=k-1$. We first give an insertion argument
+valid at every real dilation. A failure of slow variation will
+force the resulting obstructions throughout an interval of lengths
+of ratio strictly larger than $b$. We then give a separate criterion
+that tests only a single pair of lengths per multiplicative window.
+
+\paragraph{A restricted family of tuples.}
+Call a tuple $(a_i)_{0\le i<k}$ of integer sites admissible at $q\ge1$
+if its consecutive differences are not all equal and
+\[
+       a_i=a_0+i d+q\lfloor i\beta+\xi\rfloor,
+       \qquad d\in\mathbb Z,\quad 0\le\beta,\xi<1 .               \tag{D129}
+\]
+Its steps take the two values $d,d+q$. In any two runs of the same
+number of consecutive steps, the counts of the larger step differ
+by at most one, by subtraction of the floors. Every second difference
+is $0$ or $\pm q$, and at least one is nonzero.
+
+For a progression-free $A\subset[0,n)$ let $\chi_A(q)$ be the maximum
+number of such tuples in $A$ with pairwise disjoint sets of sites.
+Repetitions within each tuple are allowed. In particular
+$\chi_A(q)\le\nu_A(q)$ in (D95). Let $R$ be the linear interpolant
+of $r$ on the nonnegative real axis. For all integers $M,q\ge1$,
+\[
+ \begin{aligned}
+   \lambda&=\frac{M}{n-1+q},\\
+   r(M)&\ge R(\lambda)\big(|A|-k\chi_A(q)\big),\\
+   \min_{1\le M\le bn}\frac{\rho(M)}{\rho(n)}
+     &\ge \frac{n}{n-1+q}\,
+             \frac{|A|-k\chi_A(q)}{r(n)} .
+ \end{aligned}                                                       \tag{D130}
+\]
+In particular a single $q=o(n)$ with $\chi_A(q)=o(r(n))$ in a
+near-extremizer transfers its density simultaneously to all the
+lengths in the minimum, up to a relative error tending to zero.
+
+\paragraph{Proof of the dilation bound.}
+Delete the sites of a maximum family, leaving a set $B$ without
+any tuple (D129). Choose any integer $c$ coprime to $q$ and a real
+$t$ uniform on $[0,q)$. For each $a\in B$ use the fiber
+\[
+       Y_a(t)=\{x\in\mathbb Z:x\equiv ca\pmod q,\quad
+                  \lambda a+t\le x<\lambda(a+q)+t\}.              \tag{D131}
+\]
+The fibers are disjoint. Two distinct sources with the same image
+residue are at distance at least $q$, and their intervals do not
+overlap. All fibers lie in $[t,t+M)$, which contains exactly $M$
+integers. Their sizes lie in
+$\{\lfloor\lambda\rfloor,\lceil\lambda\rceil\}$ and have mean
+$\lambda$ by translation over a period. Each fiber is a segment
+of a residue class. Select a progression-free subset of it of size
+$r(|Y_a(t)|)$, of mean $R(\lambda)$.
+
+Suppose the selected sites contain an increasing progression
+$x_i=x_0+iD$ of length $k$, with sources $a_i$. Choose an integer
+$u$ with $uc\equiv1\pmod q$. Then $a_i\equiv a_0+iuD\pmod q$.
+Since $0\le(x_i-t)/\lambda-a_i<q$, necessarily
+\[
+    a_i=a_0+iuD+q\lfloor\xi+i\omega\rfloor,\qquad
+    \xi=\frac{(x_0-t)/\lambda-a_0}{q},\qquad
+    \omega=\frac{D/\lambda-uD}{q}.
+\]
+Taking $d=uD+q\lfloor\omega\rfloor$ and
+$\beta=\omega-\lfloor\omega\rfloor$ gives the stated floor formula.
+If the source steps are all equal, the sources form a nonconstant
+progression in $B$ or the selected sites form one in a single fiber.
+Both are impossible. Thus we have (D129), a contradiction.
+Averaging proves the first inequality of (D130). For $M\le bn$
+we have $\lambda\le b$ and $R(\lambda)=\lambda$, proving the second.
+
+\paragraph{A whole interval forced by one deficit.}
+Fix $0<\epsilon\le1/2$ and define
+\[
+   K=6+2\lceil\log_b(32b/\epsilon)\rceil,\qquad
+   \theta=\frac{\epsilon}{32K},\qquad B_*=b(1+\theta).
+\]
+Suppose $N$ is sufficiently large in terms of $k,\epsilon$, and
+$\rho(2N)\le(1-\epsilon)\rho(N)$. There is an integer $s$ with
+\[
+ \begin{gathered}
+     \left\lceil\frac{\epsilon N}{16b}\right\rceil
+            \le s\le\left\lceil\frac{2N}{b}\right\rceil,\\
+     \text{for each integer } n\in[s,B_*s]
+     \text{ some integer } M\in[n,bn]\text{ satisfies}\qquad
+     \rho(M)<(1-5\theta)\rho(n).
+ \end{gathered}                                                       \tag{D132}
+\]
+Indeed call $n$ good if every such $M$ satisfies the reverse weak
+inequality. Suppose each indicated window has a good integer. Start
+at the largest good $x_0$ in the first window, so $x_0\le\epsilon N/8$
+for large $N$. While $bx_i<2N$, take $x_{i+1}$ to be the largest
+good integer in $[x_i+1,B_*(x_i+1)]$, an allowed window. Whenever
+$x_{i+2}$ is chosen it exceeds $B_*(x_i+1)$ by maximality of
+$x_{i+1}$. Thus every two advances multiply the length by more
+than $b$. The chain reaches $bx_i\ge2N$ within $K-1$ advances
+since $2N/x_0\le32b/\epsilon$.
+
+By goodness and monotonicity of $r$, for each advance and every
+integer $y\in[x_i,x_{i+1}]$,
+\[
+     \rho(y)\ge (1-5\theta)\rho(x_i)\min\{1,bx_i/y\}
+             \ge(1-7\theta)\rho(x_i).
+\]
+Here $1/x_0\le\theta$ for large $N$. Stop at $2N$ if an advance
+would overshoot it. Otherwise transfer from the final good $x_i$
+to $2N\le bx_i$ by goodness. Splitting gives
+$\rho(x_0)\ge\rho(N)/(1+x_0/N)$, and hence
+$\rho(2N)\ge(1-7K\theta)\rho(N)/(1+\epsilon/8)$, contradicting
+the deficit.
+
+\paragraph{Many disjoint lifts for every multiplier.}
+For each $n$ in (D132) fix one witnessing $M$. For every
+progression-free $A\subset[0,n)$ with $|A|\ge(1-\theta)r(n)$,
+every integer $1\le q\le\theta n$ and every $c$ coprime to $q$,
+use the fibers (D131) of all sources in $A$. For a set of phases
+$t\in[0,q)$ of measure at least $\theta q$, their union contains
+increasing $k$-term progressions with pairwise disjoint sets of
+sources, numbering at least
+\[
+                    \frac{\theta r(n)}{2k}.                         \tag{D133}
+\]
+Their source tuples all have form (D129), with the parameters
+prescribed by the lift. In particular the same lower bound holds
+for $\chi_A(q)$ at every such offset.
+
+In fact $M/n>1/(1-5\theta)$ by monotonicity of $r$, so
+$1<\lambda\le b$. Let $Y(t)$ be the union. Its mean excess satisfies
+\[
+   \mathbb E_t |Y(t)|-r(M)
+      \ge\lambda r(n)\big(1-\theta-(1-5\theta)(1+\theta)\big)
+      \ge3\theta\lambda r(n).
+\]
+Since $|Y(t)|\le2\lambda r(n)$, the excess is at least
+$\theta\lambda r(n)$ on a fraction at least $\theta$ of the
+phases. At each such phase select a progression and delete all
+fibers of its sources until none remains. Each step costs at most
+$k\lceil\lambda\rceil\le2k\lambda$ sites, proving (D133).
+No single fiber contains $k$ sites.
+
+For fixed $n,A$, outside at most
+\[
+            O_{k,\epsilon}\big(E(A)/r(n)^2\big)
+                     \le r(n)\rho(n)^{1/3-o(1)}                      \tag{D134}
+\]
+offsets, at least half the bound (D133) holds with all sources
+within each progression distinct, for every choice of multiplier
+and all the indicated phases. Indeed a repeated source at
+separation $j<k$ forces $jd+hq=0$ for an integer $0\le h\le j$.
+Some adjacent sources have nonzero distance $iq/j$ with
+$1\le i\le j$. Thus in any disjoint family the number of tuples
+with repetitions is at most $\sum_{1\le i\le j<k}R_A(iq/j)$,
+using the difference count of (D98) and zero for noninteger
+arguments. The sum over $q$ of the squares of these bounds is
+$O_k(E(A))$ by Cauchy--Schwarz and injectivity for fixed $i,j$.
+This gives (D134) by (E18).
+
+Consequently, it suffices for slow variation to find, in every
+window $[s,bs]$ for sufficiently large $s$, just one $n$ with
+a near-extremizer and a single $q=o(n)$ for which
+$\chi_A(q)=o(r(n))$, with the errors tending to zero as $s\to\infty$.
+Indeed (D132)--(D133) would exclude this throughout a window for
+each sufficiently large dyadic deficit of fixed relative size.
+
+\paragraph{An endpoint criterion with a different dilation.}
+For any fixed integer $p\ge4$, independently of $k$, the all-scale
+transfer of Section~\ref{sec:official142-transfer} is equivalent to
+\[
+       \lim_{s\to\infty}
+          \max_{s\le n\le ps}\frac{\rho(pn)}{\rho(n)}=1,           \tag{D135}
+\]
+where $s,n$ are integers. Only the two endpoints at the sampled
+length are tested. Necessity follows from slow variation and
+splitting. For sufficiency put
+\[
+         H(n)=\max_{0\le z\le n}\big(r(z)-z\rho(n)\big),
+                     \qquad e(n)=p r(n)-r(pn)
+\]
+with integer $z$. Splitting off whole blocks of length $n$ gives
+$r(z)-z\rho(n)\le H(n)$ for every nonnegative integer $z$.
+In particular for $n\le m\le p(n+1)$,
+\[
+ \begin{aligned}
+      H(m)&\le H(n)+\big(m\rho(n)-r(m)\big)_+,\\
+      m\rho(n)-r(m)&\le
+      \begin{cases}
+        (H(n)+e(n))/\lfloor pn/m\rfloor & (m\le pn),\\
+        e(n)+p & (m>pn).
+      \end{cases}
+ \end{aligned}                                                       \tag{D136}
+\]
+Indeed the first line follows by changing slope in the maximum.
+For the second, split $pn$ into $\lfloor pn/m\rfloor$ blocks of
+length $m$ and a remainder, applying the global bound to the
+remainder. For $m>pn$ use $r(m)\ge r(pn)$ and $\rho(n)\le1$.
+Also, if $2n\le m\le(2+\tau)n$, then
+\[
+                 m\rho(n)-r(m)\le\tau r(n)+e(n),                 \tag{D137}
+\]
+since splitting $pn$ at $2n$ gives $r(2n)\ge2r(n)-e(n)$.
+
+Call $n$ sampled if $e(n)/r(n)$ is minimal in at least one window
+$[s,ps]$ containing it. By (D135), $e(n)=o(r(n))$ on the sampled
+lengths, since $s\ge n/p$. Fix $J\ge1$, let $n_0=N$, and through
+step $2J$ choose $n_{i+1}$ to be the least sampled integer in
+$[s_i,ps_i]$ for $s_i=\lfloor(n_i-1)/p\rfloor$. These lengths
+are strictly decreasing, $n_i\le p(n_{i+1}+1)$, and
+$n_{i+2}<s_i$ by minimality, since $n_{i+2}$ is sampled. Thus
+\[
+    n_i>p n_{i+2},\qquad
+    r(n_i)\ge p r(n_{i+2})-e(n_{i+2}),\qquad
+    H(n_i)\le 2H(n_{i+1})+e(n_{i+1})+p .                           \tag{D138}
+\]
+Throughout the argument $J,p$ are fixed as $N\to\infty$.
+All lengths in the chain are $\gg_{J,p}N$ and their cardinalities
+are $\gg_{J,p}r(N)$ by splitting. All errors in (D138) are
+$o_{J,p}(r(N))$.
+
+Suppose along a sequence $H(N)\ge\delta r(N)$ for some fixed
+$0<\delta\le1$. Since $p\ge4$, (D138) shows that
+$H(n_i)/r(n_i)\ge\delta-o(1)$ at every even index by induction.
+At each odd index it is at least $\delta/2-o(1)$ by the one-step
+bound and monotonicity. Put $\tau=\delta/10$. Whenever
+$n_i/n_{i+1}\le2+\tau$, (D136)--(D137) improve the factor $2$
+in (D138) to $3/2$ for large $N$, allowing the same additive error.
+Indeed below ratio $2$ the floor in (D136) is at least two, and
+above it $\tau r(n_{i+1})\le H(n_{i+1})/2$.
+
+For each consecutive pair of advances, either one ratio is at
+most $2+\tau$ or their product is greater than $(2+\tau)^2$.
+Using $n_i/n_{i+2}>p$ in the first case gives in both cases
+\[
+   \frac{H(n_i)}{n_i}\le
+      \gamma\frac{H(n_{i+2})}{n_{i+2}}+o_{J,p}(\rho(N)),
+   \qquad
+   \gamma=\max\{3/4,4/(2+\tau)^2\}<1.                             \tag{D139}
+\]
+Iterating and using $H(n_{2J})\le r(n_{2J})$ yields
+$\delta\le\gamma^J\rho(n_{2J})/\rho(N)+o_{J,p}(1)$.
+For large $N$ we have $p^J\le N/n_{2J}\le2p^{2J}$ by the
+recursion. Put $v=\lfloor N/(2n_{2J})\rfloor$. The product
+used in (D2) gives
+\[
+     \frac{\rho(n_{2J})}{\rho(N)}
+         \le \frac{N}{n_{2J}r(v)}
+         \le \frac{4v}{r(v)}
+         \le \exp\big(O_{k,p}(\sqrt J)\big)
+\]
+by (P2). Taking $N\to\infty$ first and then $J\to\infty$ is a
+contradiction. Hence $H(N)=o(r(N))$. Since
+$H(2N)\ge r(N)-r(2N)/2$, this proves the dyadic ratio and the
+sufficiency of (D135). It remains open whether the samples in
+(D135) always exist with the required accuracy.

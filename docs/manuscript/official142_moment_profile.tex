@@ -1,0 +1,368 @@
+\section{Rapidly changing moments despite a progression deficit}
+\label{sec:official142-moment-profile}
+
+Can we force one of (U52) and (U56) by varying the moment order
+and the number of observed points? We give a negative answer if the
+only progression hypothesis is the averaged deficit leading to (U12).
+The construction uses several groups of frequencies. A different
+group forces the ratios to increase at each range of orders.
+
+Fix an integer $D\ge6$ and $0<\eta<1$. There are indicators $I$
+on odd cyclic groups $G$, with densities $a\to0$, $L=\log(4/a)$
+and $L^{2D+2}\le\log|G|\le L^{2D+3}$, satisfying
+\[
+ \frac{a}{|G|}<\Lambda(I):=\mathbb E_{x,h} I(x-h)I(x)I(x+h)
+       =o(a^3),\qquad
+ \|I*\mu_B\|_\infty\le(1+o(1))a .                                 \tag{U58}
+\]
+The last bound holds for every sequence of Bohr sets of rank
+$r=o(L^{1-\eta}/\log L)$ and width $0<v\le1/8$ with
+$\log(1/v)=O(\log L)$. Take $V=B_1=G$ in (U56), and denote the
+number of observed points by $s$. For a nonnegative function $W$ put
+\[
+ C_s(W;\boldsymbol y)=\mathbb E_x\prod_{j=1}^s W(x+y_j),\qquad
+ M_{q,s}=\mathbb E_{\boldsymbol y\in G^s}
+                (C_s(I;\boldsymbol y)/a^s)^q .
+\]
+Thus $M_{0,s}=1$ and $b_{q,s}=M_{q+1,s}/M_{q,s}$ by reversing
+the averages over the rows and points. In particular $M_{q,2}=M_q$.
+With $q_*$ as in (U13) we have
+\[
+ \begin{gathered}
+   M_{q_*}^{1/q_*}\ge1.06,\qquad
+   \log b_{q_*,2}=O(L^\eta(\log L)^2),\\
+   b_{q,s}-q(b_{q,s}-b_{q-1,s})\le1+o(1)
+                   \qquad(1\le q\le L^D),\\
+   b_{q,s}-q(b_{q,s}-b_{q-1,s})\le-b_{q,s}/2
+                   \qquad(q_*\le q\le L^D).
+ \end{gathered}                                                     \tag{U59}
+\]
+Both ranges hold uniformly for integers $2\le s\le L^\eta/2$.
+Since $M_{1,s}=1$ and the ratios are nondecreasing, neither
+sufficient condition triggers. Dilation by two and translation
+preserve the moments, covering both choices of $\varphi$ in (U13).
+For $f(x)=I(x)$ and $g(x)=I(x/2)$ the mean of $f\circ g$ on
+the support of $I$ is $\Lambda(I)/a=o(a^2)$. Subtracting the means
+and applying Jensen gives (U12) with $\beta=1$. The strict lower
+inequality in (U58) records the presence of nonconstant progressions.
+
+\paragraph{Choice of frequencies.}
+Let $n$ run through large integers, $S=\lfloor n^\eta\rfloor$,
+$\kappa=10^{-5}$,
+$R=n^{1-\eta}/\log n$ and $Q_0=\lceil R^2\rceil$. Form a list of positive
+amplitudes $u_i$ with the following multiplicities.
+\[
+ \begin{array}{c|c|c}
+ \text{group}&\text{amplitude}&\text{multiplicity}\\ \hline
+ \text{initial}&u_*=1/R&
+            m_*=\lfloor\kappa n^{1-\eta}/u_*^2\rfloor\\
+ Q=2^jQ_0,\quad j\ge0,\quad Q\le(2n)^D
+       & u_Q=1/\sqrt Q&m_Q=\lceil Q\log n\rceil
+ \end{array}                                                       \tag{U60}
+\]
+The length $m$ is of order $n^D\log n$ and
+\[
+ B_2=\sum_i u_i^2\le 2\kappa n^{1-\eta},\qquad
+ \sum_i u_i^3=\kappa\log n+o(1).
+\]
+Indeed the later groups contribute $O_D((\log n)^2)$ and
+$O((\log n)/\sqrt{Q_0})$ respectively. In particular $\max_i u_i=1/R$.
+
+Use $K_0=3^{n^{D+2}}$, $G=\mathbb Z/K_0^m$ and $\xi_i=K_0^i$
+for $0\le i<m$. With $c(t)=\cos(2\pi t)$ and $p(t)=c(t)-c(2t)$,
+define
+\[
+  H(x)=\prod_{i=0}^{m-1}(1+u_i p(\xi_i x/|G|)),
+  \qquad H_0(x)=\min(H(x),e^{n/10}).
+\]
+No nonzero relation among the $\xi_i$ modulo $|G|$ has integer
+coefficients of magnitude less than $K_0$. Successive reduction
+modulo $K_0$ proves this. Thus an average of a product of
+trigonometric polynomials in these coordinates agrees with the
+average for independent uniform circle coordinates whenever the
+degree at each coordinate is below $K_0$. For several independent
+group variables apply the same fact separately. In particular $H$
+is positive of mean one. Using the Fourier coefficients $u_i/2$
+at $\pm1$ and $-u_i/2$ at $\pm2$ in each factor gives
+\[
+ \Lambda(H)=\prod_i(1-u_i^3/4)=n^{-\kappa/4}(1+o(1)).
+\]
+Indeed the one-coordinate triple sum is
+$\sum_j\widehat h(j)^2\widehat h(-2j)$ for $h=1+u_i p$.
+Only $0,\pm1$ can contribute, and $\sum_i u_i^6=o(1)$.
+
+\paragraph{Clipping and independent selection.}
+We need multiplicative accuracy even for many shifted factors.
+For $1\le s\le S$ set
+\[
+ V_{s,u}(\boldsymbol t)=\int_0^1\prod_{j=1}^s
+                  (1+u p(x+t_j))\,dx .
+\]
+Then $C_s(H;\boldsymbol y)$ is the product of these functions
+at $u=u_i$ and $t_j=\xi_i y_j/|G|$. For large $n$ we have
+\[
+ |V_{s,u}-1|\le4s^2u^2\quad(su\le 1/10),\qquad
+ e^{-4sB_2}\le C_s(H;\boldsymbol y)\le e^{4s^2B_2}.              \tag{U61}
+\]
+For the first estimate the linear part integrates to zero and the
+rest is at most $e^{2su}-1-2su$. For $su>1/10$ one can instead use the exponential
+moment estimate for a centered variable, proved below. In fact
+$V_{s,u}\le\int\exp(u\sum_j p(x+t_j))\,dx\le e^{2s^2u^2}$
+since the sum has range of length at most $4s$.
+Multiplication gives the stated upper bound. For the lower bound take logarithms inside the
+average by Jensen and use $\log(1+t)\ge t-t^2$ for $|t|\le1/4$.
+
+Inserting one more copy of a factor already present in the
+$x$ average increases its value by a ratio of at most $1+20su^2$
+in one coordinate. For $su>1/10$ use the pointwise bound
+$1+2u$. Otherwise the extra linear term has zero mean
+and is bounded in absolute value by $2u$. The original integrand
+differs from one by at most $e^{2su}-1\le3su$ and has mean at
+least $1/2$. The same estimates apply to the three factors in
+the triple average, using the uniformity of each linear form.
+Consequently under weighting by the full product the probability
+that a given $H$ exceeds $e^{n/10}$ is at most
+$\exp(-n/10+20sB_2)$ by Markov, taking $s=3$ for the triples.
+A union bound shows that replacing $H$ by $H_0$ changes each
+average by relative $O(e^{-n/12})$, uniformly in the shifts.
+
+Independently select sites with probabilities $\rho H_0(x)$,
+$\rho=4e^{-n}$. We can choose an indicator $I$ with every
+$C_s(I;\boldsymbol y)$, every Fourier coefficient and the triple
+average within $e^{-4nS}$ of its expectation. In fact each bit
+changes any real or imaginary component by at most $S/|G|$.
+Revealing the bits one at a time gives martingale differences
+whose conditional ranges have that length. For a centered
+variable in an interval of length $d$ the log exponential moment
+at $t$ is at most $t^2 d^2/8$. Its second derivative is the
+variance under exponential weighting, at most $d^2/4$ by
+measuring from the midpoint. Iteration and exponential Markov
+for both signs therefore give tail probability at most
+$2\exp(-2z^2|G|/S^2)$ at deviation $z$. Use $z=e^{-4nS}/2$
+and sum over at most $4S|G|^S$ components.
+
+It follows that $a=\rho(1+O(e^{-n/12}))$, $L=n+o(1)$, giving
+the claimed size bounds on $G$. The expected triple count equals
+$\rho^3\Lambda(H_0)+O(1/|G|)$, since repeated sites occur only for
+step zero in this odd group. This proves the triple part of (U58).
+For distinct $y_j$, independence gives the expectation
+$\rho^s C_s(H_0;\boldsymbol y)$. By (U61) this gives
+$C_s(I;\boldsymbol y)/a^s=(1+O(e^{-n/13}))C_s(H;\boldsymbol y)$.
+The proportion of tuples with collisions is at most $S^2/|G|$.
+At those tuples both quantities are at most $e^{2nS}$ by the
+trivial bound for the indicator and (U61) for the product.
+Their contribution even to powers $q\le(2n)^D+2$ is at most
+$|G|^{-1/2}$. The model moments are at least one by Jensen.
+Digit independence now gives
+\[
+ M_{q,s}=(1+O(e^{-n/14}))\prod_i U_{q,s}(u_i),\qquad
+ U_{q,s}(u)=\int_{[0,1]^s}V_{s,u}(\boldsymbol t)^q\,d\boldsymbol t .
+                                                                    \tag{U62}
+\]
+Indeed the degree in each shift coordinate is at most $2q<K_0$.
+
+\paragraph{Uniform variance under weighting.}
+Fix $s\ge2$ and write $V=V_{s,u}$, $U_j=U_{j,s}(u)$,
+$w_j=U_{j+1}/U_j$. We have $w_0=1$. Let $\nu_q$ be the probability
+measure on the $s$ circles with density $V^{q-1}/U_{q-1}$.
+We claim, uniformly for $q\ge1$ and all sufficiently small $u>0$,
+\[
+   \frac{w_q}{w_{q-1}}-1
+     =\frac{\operatorname{Var}_{\nu_q}V}{(\mathbb E_{\nu_q}V)^2}
+     \gg\min(u^4,q^{-2}) .                                         \tag{U63}
+\]
+The equality follows by expanding the variance. For the inequality
+condition on all angles except the first two. Write $V=A W$,
+where $A$ is the integral of the product of the remaining factors
+and $W$ is the average of the first two against the resulting
+probability measure in $x$. Thus $1/2\le W\le2$ for small $u$.
+It is a trigonometric polynomial of degree at most two in each
+angle. Its Fourier coefficient at $(1,-1)$ is exactly $u^2/4$,
+independent of the conditioning, because the two $x$ phases cancel.
+
+Divide the unit square successively into four equal squares.
+Stop a square when the oscillation of $W$ there is at most $1/q$.
+Continuity makes this a finite partition. On every stopped square
+the conditional density proportional to $W^{q-1}$ has maximum
+to minimum ratio at most $e^2$. If the original square stops,
+its unweighted variance is at least $u^4/16$ by the mixed
+coefficient. Otherwise, on each stopped square $D'$ of side
+$\delta\le1/2$ with parent $D''$ we have, for every real $b$,
+\[
+   \sup_{D''}|W-b|^2\ll \mathbb E_{D'}|W-b|^2 .
+\]
+Indeed multiply by $e^{4\pi i(t_1+t_2)}$ to obtain a polynomial
+of degree at most four in each of $e^{2\pi i t_1},e^{2\pi i t_2}$.
+Interpolate in both variables on a five by five grid in $D'$ of
+mesh $\delta/5$, translating the grid by a uniform offset in its
+first little square. Each numerator distance in the interpolation
+products is at most $4\pi\delta$ and each denominator distance at
+least $4\delta/5$, by the chord length formula. Cauchy--Schwarz
+bounds the supremum squared by an absolute constant times the sum
+of squared values at the nodes. Averaging the offset gives the claim.
+The parent has oscillation greater than $1/q$, so the unweighted
+variance in $D'$ is $\gg q^{-2}$ by minimizing over $b$.
+The density ratio transfers these lower bounds to the conditional
+variances. Average within the partition and then over the fixed
+angles, using the decomposition of variance into the mean of
+conditional variances and the variance of conditional means.
+This gives $\operatorname{Var}_{\nu_q}V\gg
+\min(u^4,q^{-2})\mathbb E_{\nu_q} A^2$. Since $V\le2A$,
+this proves (U63).
+
+A second lower estimate applies if $2\le h\le s$ and
+$qhu\le4$. This time keep $h$ angles free and write $V=A W$
+as before. The bounds $(1-2u)^h\le W\le(1+2u)^h$ show that
+$W$ is bounded above and below by positive absolute constants,
+and so is the conditional density proportional to $W^{q-1}$.
+Each pair of free angles gives a distinct mixed coefficient
+$u^2/4$. Thus Parseval, the density bound and the same variance
+decomposition give
+\[
+                  w_q/w_{q-1}-1\gg h^2u^4.                        \tag{U64}
+\]
+
+\paragraph{Checking all orders and all numbers of points.}
+Put $\ell_q=\log(b_{q,s}/b_{q-1,s})$. By (U62) it is the sum
+of $\log(w_q/w_{q-1})$ over the coordinates, up to $O(e^{-n/14})$.
+The summands are nonnegative. For $R\le q\le Q_0$, (U63) on the
+initial group alone gives $q\ell_q\gg q m_*/R^4\gg\log n$.
+For $Q_0\le q\le(2n)^D$ use a group $Q\le q<2Q$ and obtain
+$q\ell_q\gg q m_Q/Q^2\gg\log n$. Here and below the constants may
+depend on $\kappa$. Since $q\ge R\to\infty$, we have
+$q(1-e^{-\ell_q})>3/2$ uniformly in these ranges.
+They include every order from $q_*$ through $L^D$.
+
+For $1\le q<R$ take $h=\max(2,\lceil\sqrt{R/q}\rceil)$.
+If $s\ge h$, then $qhu_*\le2$ and (U64) gives
+$q\ell_q\gg q m_*h^2/R^4\gg\log n$. For $q\ge2$ this implies
+$q(1-e^{-\ell_q})>1$ for large $n$, since $q(1-e^{-c/q})$
+is increasing in $q$ for fixed $c>0$. For $q=1$ the tested
+expression equals $b_{0,s}=1$.
+
+In the remaining case $s<h$ we have $qs^2u_i^2\le4/R$.
+Each $V$ has variance
+\[
+    \operatorname{Var}V=(1+o(1))\binom{s}{2}u_i^4/4 .
+\]
+Indeed in its expansion by subsets of factors, terms supported on
+distinct subsets are orthogonal since $p$ has mean zero. A two-element
+term divided by $u_i^2$ equals
+$(c(t_j-t_l)+c(2t_j-2t_l))/2$, of mean square $1/4$.
+Higher terms have total squared norm at most
+$\sum_{d\ge3}(4su_i^2)^d/d!=O(s^3u_i^6)$.
+For $j\le q$ the density of $\nu_j$ is $1+o(1)$ uniformly by
+(U61), so its variance of $V$ has the same estimate by minimizing
+squared error over constants. Hence
+\[
+   \ell_j=(1+o(1))T_s\quad(1\le j\le q),\qquad
+   T_s=\tfrac14\binom{s}{2}\sum_i u_i^4
+       \asymp s^2(\log n)/R .
+\]
+The later groups contribute only $O((\log n)/R^2)$ to the sum.
+For $qT_s>3$ and $q\ge2$ we have
+$q(1-e^{-\ell_q})\ge2(1-e^{-2.9/2})>1$ eventually.
+For $qT_s\le3$ put $t=q^{-1}\sum_{j=1}^q\ell_j$. Since
+$q|\ell_q-t|=o(1)$, the tested expression is
+\[
+    e^{qt}\big(1-q(1-e^{-\ell_q})\big)
+       =e^{qt}\big(1-q(1-e^{-t})\big)+o(1)\le1+o(1)
+\]
+by $(1-x)^q\ge1-qx$ on $[0,1]$. This proves both uniform
+inequalities of (U59).
+
+For $s=2$, (U63) already gives $\ell_j\gg(\log n)/R$ for
+$1\le j\le\lfloor R\rfloor$. As $q_*/R\to\infty$, monotonicity
+gives $\log M_{q_*}/q_*\gg\log n$. For $\eta<1/2$ we have
+$q_*u_*^2=o(1)$, so the unweighted variance calculation just
+given applies through $q_*$ at $s=2$. It yields
+$\log b_{q_*,2}=O(q_* T_2)=O(n^\eta(\log n)^2)$.
+For $\eta\ge1/2$ use the exact two-angle formula
+$V_{2,u}=1+u^2(c(t_1-t_2)+c(2t_1-2t_2))/2$, so
+$\log b_{q_*,2}\le B_2+o(1)=O(n^{1-\eta})$.
+This proves the first line of (U59).
+
+\paragraph{All translates of small rank neighborhoods.}
+The Fourier coefficient bound for the rounding error and
+$H_0\le H$ reduce the remaining part of (U58) to
+$\|H*\mu_B\|_\infty\le1+o(1)$. Indeed
+$\sum|\widehat{\mu_B}|\le(C\log |G|/v)^r=e^{o(n)}$.
+For this bound each defining interval pulled back from a
+character of order $d$ has nonconstant Fourier coefficients
+bounded by $1/(2|j|)$ for $0<|j|\le(d-1)/2$, by the geometric
+series. Multiply the absolute sums and use the volume estimate
+before (U2).
+
+Truncate each interval series to $|j|\le e^{6n}$. Its $L^2$
+error is $O(e^{-3n})$ by Parseval, and its absolute sum is
+$O(\log |G|)$. Telescoping the product of the series and dividing
+by the original mass of $B$ gives an approximation to $\mu_B$
+with $L^2$ error $e^{-3n+o(n)}$. Its Fourier coefficients have
+modulus at most $1+o(1)$ and are supported on sums of the $r$
+defining characters with integer multipliers at most $e^{6n}$
+in absolute value. Since $\|H\|_2^2=\prod_i(1+u_i^2)\le e^{B_2}$,
+this replacement incurs uniform convolution error $o(1)$.
+
+The frequencies of $H$ correspond to vectors
+$d\in\{-2,-1,0,1,2\}^m$, of absolute coefficient
+$\prod_{i:d_i\ne0}(u_i/2)$. Those in the truncated support have
+rational linear span of dimension $h\le2r$ for large $n$.
+Indeed take $h$ independent vectors. Their sums with integer
+multipliers from $0$ through $\lfloor e^{10n}\rfloor$ are all
+distinct as frequencies by digit independence, since
+$4he^{10n}<K_0$. Counting the representations on the other
+$r$ characters gives
+\[
+       (1+\lfloor e^{10n}\rfloor)^h\le(1+2he^{16n})^r .
+\]
+This implies the claim since $h\le m$ is polynomial in $n$.
+Project to $h$ coordinates on which the span projects injectively.
+Dropping the factors at other coordinates only increases the
+absolute coefficients. The nonconstant ones therefore sum to at
+most $(1+2\max_i u_i)^h-1$.
+
+Since $r\max_i u_i=r/R=o(1)$, this sum is $o(1)$.
+The constant term is $1+o(1)$, proving (U58).
+
+The example limits what can be inferred from a small average
+progression count and the moment ratios alone. It leaves open
+both the use of exact exclusion in these tests and other ways
+to increase density at the larger ranks allowed by (U56).
+
+There is also a version with almost linearly many points.
+Take $S=\lfloor n/(\log n)^3\rfloor$ and $R=(\log n)^2$,
+replacing $n^{1-\eta}$ in the initial multiplicity by $(\log n)^3$.
+The later groups still cost $O_D((\log n)^2)$ in $B_2$ and $o(1)$
+in the sum of cubes. The clipping estimate uses only
+$S B_2\le2\kappa n$, and the variance argument uses
+$m_*\asymp R^3\log n$ and $R\to\infty$. Thus the same conclusions
+hold for $2\le s\le L/(2(\log L)^3)$, with the rank condition
+$r=o((\log L)^2)$ and $\log b_{q_*,2}=O((\log L)^3)$.
+
+\paragraph{Conditional cost of finding an order.}
+Here is one precise implication for the original extremal
+function. Fix a constant $m_0\ge2$ and $\theta\ge0$.
+Suppose that at each sufficiently large $L$ in the iteration
+of (U33), whenever the direct tests fail and the size condition
+$M\beta\ge100/a_0^3$ holds, we can make the simultaneous choices
+above and find a successful (U56) with
+$2\le m\le m_0$, $q\le Q_0=\lceil C L^{1+\theta}\rceil$
+for a fixed $C$. Then
+\[
+      r_3(N)\le N\exp\!\left[-c
+        \left(\frac{\log N}{\log\log N}\right)^{1/(4+\theta)}
+                         \right] .                                \tag{U65}
+\]
+Indeed every step costs $O(L^{2+\theta})$ frequencies and gains
+a fixed positive amount in log density. For bounded $L$ use the
+bounded-cost alternative following (U41). Starting with
+$L_0=\log(4/a_0)$ as there, a rank cap of order $L_0^{3+\theta}$
+allows every prospective step. Each of $O(L_0)$ steps decreases
+the width by at most a polynomial factor in $2L_0$. The volume
+bound before (U2) gives $\log(1/\beta)\ll
+L_0^{4+\theta}\log(2L_0)$. A larger $\log M$ by a sufficiently
+large constant factor would preserve the size condition until
+the density exceeded one. Inverting this inequality gives (U65)
+as in (U33). The case $\theta=0$ would give exponent $1/4$.
+The existence of these orders for progression-free sets remains
+a hypothesis.

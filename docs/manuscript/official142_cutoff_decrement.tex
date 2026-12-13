@@ -1,0 +1,204 @@
+\section{A reciprocal density drop between two cutoffs}
+\label{sec:official142-cutoff-decrement}
+Write $\rho(n)=r_3(n)/n$ and let $\delta(D)=\delta_3(D)$ be the
+maximum periodic density avoiding three-term progressions of steps
+$1,\ldots,D$. For each $0<\varepsilon<1/8$ there exist
+$C_\varepsilon,D_\varepsilon$ such that, with $\alpha=\delta(D)$,
+\[
+ \delta(E)\le\rho(E)\le\alpha-(1/2-\varepsilon)\alpha^2
+ \quad\text{if}\quad D\ge D_\varepsilon,\qquad
+ E\ge C_\varepsilon(D+1)^2\alpha^{-4}.                         \tag{D14}
+\]
+In particular, for every sequence of integer pairs with $D\to\infty$
+and $E\alpha^4/(D+1)^2\to\infty$,
+\[
+ \liminf\left(\frac1{\delta(E)}-\frac1{\delta(D)}\right)
+ \ \ge\ \liminf\left(\frac1{\rho(E)}-\frac1{\delta(D)}\right)
+ \ \ge\ \frac12 .                                                \tag{D15}
+\]
+These estimates hold starting at every sufficiently large cutoff $D$.
+
+\paragraph{Windows and changes of variable.}
+An $m$-site word avoiding steps through $D$ has population at most
+$(m+D)\alpha$ because appending $D$ zeros and repeating gives a periodic
+word obeying the same restrictions. Every progression entering a
+successive copy would have a gap of at least $D+1$ between consecutive
+occupied terms. The argument works also when $m\le D$. Conversely,
+some $E$-window of a periodic maximizer for $\delta(E)$ has density
+at least $\delta(E)$ by averaging the starting point over a period.
+Every triple inside the window has step at most $\lfloor(E-1)/2\rfloor$,
+so this proves $\delta(E)\le\rho(E)$.
+
+If $I$ is a progression-free subset of an interval and
+$P=\{x+jh:0\le j<m\}$ lies in the interval, with integer $h\ge1$,
+then $\{j:x+jh\in I\}$ is progression-free. An index step $d$
+would give a physical step $dh$ in $I$. In particular
+\[
+                       \frac{|I\cap P|}{m}\le\alpha(1+D/m).       \tag{D16}
+\]
+Here the host $I$ avoids all progressions. If one instead starts with
+a word avoiding only steps through $E$, the same argument checks
+index steps through $D$ whenever $hD\le E$; this inequality is
+unnecessary for the unrestricted host used below.
+
+\paragraph{Applying one unpadded parity increment.}
+The congruence class $0\pmod{D+1}$ shows $\alpha\ge1/(D+1)$.
+Also $\alpha\le\rho(D)\to0$ by (D1) and Section~\ref{sec:parity-upper}.
+Set $\eta=\varepsilon/8$ and take an extremizer on $E$ sites. Append
+zero, one, two or three empty sites to obtain a length $N=4\lceil E/4\rceil$.
+The new set is still progression-free, with density $a$ satisfying
+\[
+  0\le\rho(E)-a\le3/E,\qquad a\le\alpha(1+D/N).
+\]
+For all sufficiently large $D$ the hypotheses give $3/E\le\eta\alpha^2$
+and $a\le\eta/8$, uniformly in $E$. If $\rho(E)\le\alpha-\alpha^2$,
+(D14) holds already. Otherwise
+$a\ge\alpha-(1+\eta)\alpha^2$. By enlarging $D_\varepsilon$ this
+ensures $a\ge\alpha/2$ and $a^2\ge(1-\eta)\alpha^2$.
+
+Section~\ref{sec:parity-upper} gives positive constants $K_\eta,c_\eta$
+such that, when $N\ge K_\eta a^{-6}$, the unpadded quarter or
+subprogression $P$ produced at tolerance $\eta$ has length
+$m\ge c_\eta a\sqrt N$ and density at least $a+(1/2-\eta)a^2$.
+Both choices are integer progressions of the original host.
+Since $(D+1)^2\alpha^{-4}\ge\alpha^{-6}$ and $a\ge\alpha/2$,
+choosing $C_\varepsilon\ge64K_\eta$ suffices. Increasing
+$C_\varepsilon$ further gives
+\[
+  m\ge (c_\eta\sqrt{C_\varepsilon}/2)(D+1)/\alpha,
+  \qquad \alpha D/m\le\eta\alpha^2.
+\]
+Apply (D16) before padding the new progression. It yields
+\[
+ \begin{aligned}
+ \rho(E)&\le a+\eta\alpha^2
+       \le \alpha+2\eta\alpha^2-(1/2-\eta)a^2\\
+       &\le\alpha-\big((1/2-\eta)(1-\eta)-2\eta\big)\alpha^2
+        \le\alpha-(1/2-\varepsilon)\alpha^2 .
+ \end{aligned}
+\]
+For $c=1/2-\varepsilon$, taking reciprocals in (D14) gives a drop in
+density corresponding to a gain of at least $c/(1-c\alpha)$ in the
+reciprocal. Along a sequence satisfying (D15), (D14) applies eventually
+for each fixed $\varepsilon$. Letting $\varepsilon$ decrease proves (D15).
+
+For instance, $E=\lfloor D^{2+\gamma}\rfloor$ works for each fixed
+$\gamma>0$, since (D1) and (P2) give
+$\alpha\ge\rho(D)/2\ge\exp(-O(\sqrt{\log D}))$. The reciprocal gap
+can accumulate across many successive doublings. Its size on an
+individual doubling and an asymptotic equivalent for $r_3(N)$ remain open.
+
+\paragraph{An obstruction within cyclic progression-free sets.}
+Fix $0<\gamma<1/2$. For odd primes $p\to\infty$ write $a$ for the
+maximum density of a three-term-progression-free subset of
+$\mathbb Z/p\mathbb Z$ and $d=\lceil p^{1/2+\gamma}\rceil$.
+There exist cyclically progression-free sets $A'$ of density
+$a'=(1-o(1))a$ for which
+\[
+ \max_{\xi\ne0}|\widehat{1_{A'}}(\xi)|\ge (1-o(1))(a')^2,\qquad
+ \max_{P}\left(\frac{|P\cap A'|}{|P|}-a'\right)=o((a')^2).        \tag{D17}
+\]
+Here $P$ ranges over ordinary integer progressions contained in
+$[0,p)$ of length at least $d$, so the individual progressions do
+not wrap around the cyclic group. The second assertion bounds gains
+in density. Large decreases on some progressions are compatible
+with the estimate.
+
+Choose a cyclic extremizer $A$ and put $t=a^2/\log p$.
+One has $a\ge\exp(-O(\sqrt{\log p}))=p^{-o(1)}$ because an unrestricted
+extremizer in $[0,\lfloor p/2\rfloor)$ embeds without wrapped triples,
+and (P2) applies. Take a random affine image $B=uA+v$, with $u\ne0$
+and $v$ uniform and independent in their respective domains.
+Every ordered pair of distinct points is sent uniformly to the
+ordered pairs of distinct points. Thus for each fixed set of
+$\ell$ sites its occupancy $X$ has mean $a\ell$ and variance
+$a(1-a)\ell(p-\ell)/(p-1)\le a\ell$.
+
+Set $\ell=\lfloor td/4\rfloor$ and $K=\lfloor(a+t)\ell\rfloor$.
+For large $p$ we have $t\ell\ge2$, so $K-a\ell\ge t\ell/2$.
+Consequently $(X-K)_+\le 2(X-a\ell)^2/(t\ell)$, giving
+$\mathbb E(X-K)_+\le2a/t$.
+For each possible physical step $1\le h\le(p-1)/(d-1)$ partition
+each ordinary residue class modulo $h$ into blocks of length $\ell$
+followed by a remainder shorter than $\ell$. Over all steps
+there are at most $2p^2/(d\ell)$ full blocks. Some choice of $B$ has
+total excess over $K$ on these blocks bounded by
+\[
+ \frac{4ap^2}{td\ell}\ll\frac{ap^2}{t^2d^2}=o(tp),
+\]
+since the last ratio to $tp$ is $O(p^{-2\gamma}a/t^3)=o(1)$.
+From each overfull block select its excess number of occupied sites
+and delete the union of the selections. This yields $A'\subseteq B$
+with $a'\ge a-o(t)$ and every full block of occupancy at most $K$.
+Each $P$ of length $m\ge d$ consists of complete blocks and at most
+two endpoint pieces of total length at most $2\ell$, including any
+final remainder. Therefore its density is at most
+$a+t+2\ell/m\le a+2t$. Since $[0,p)$ itself is eligible, the maximum
+in (D17) lies between zero and $2t+o(t)=o((a')^2)$.
+
+Finally normalized Fourier inversion and cyclic progression-freeness
+give $\sum_\xi\widehat{1_{A'}}(\xi)^2\widehat{1_{A'}}(-2\xi)=a'/p$,
+by counting just the constant triples. The zero term is $(a')^3$
+and $\sum_\xi|\widehat{1_{A'}}(\xi)|^2=a'$ by Parseval. The largest
+nonzero coefficient thus has magnitude at least $(a')^2-1/p$,
+which gives (D17). In particular, even for cyclically admissible sets
+within $o(a^2)$ of the maximum density, a large coefficient alone
+cannot force a density increment of order $(a')^2$ on an ordinary
+progression of length $p^{1/2+\gamma}$ or longer.
+
+The same deletion argument gives a power saving for every fixed $k\ge3$.
+Let $a_k$ be the prime cyclic maximum density for length $k$ and
+keep $d=\lceil p^{1/2+\gamma}\rceil$. Set
+$t=(a_k p/d^2)^{1/3}$. The half-interval three-term construction
+gives $a_k\ge p^{-o(1)}$, so $t^2d=(a_k^2p^2/d)^{1/3}\to\infty$.
+Thus $\ell=\lfloor td/4\rfloor\ge td/8$ and $t\ell\ge2$ eventually.
+Affine changes and deletion preserve $k$-term-progression-freeness.
+The preceding excess bound, divided by $p$, is at most
+$32a_k p/(t^2d^2)=32t$. We obtain a cyclically admissible set of
+density $b\ge a_k-32t$ whose density on every ordinary progression
+of length at least $d$ is at most $b+34t$. Both errors are
+$O(p^{-2\gamma/3})$, smaller than every fixed power of $a_k$ as
+$p\to\infty$. The Fourier conclusion in (D17) used the three-term
+count specifically.
+
+\paragraph{Decimation with wrapping permitted.}
+There is a stronger two-scale comparison for the cyclic extremal
+density. For an odd prime $p$, let $A\subseteq\mathbb Z/p\mathbb Z$ be
+cyclically three-term-progression-free of density $b$. For
+$1\le m\le p$, $D\ge1$ and $\alpha=\delta(D)$, one has
+\[
+ b+(b^2-1/p)_+\frac{\sin(\pi m/p)}{m\sin(\pi/p)}
+                      \le (1+D/m)\alpha .                          \tag{D18}
+\]
+Indeed, choose $\xi\ne0$ where the maximum magnitude of the nonzero
+Fourier coefficients is attained. The same triple identity gives
+$|\widehat{1_A}(\xi)|\ge(b^2-1/p)_+$. Let $h=\xi^{-1}\bmod p$.
+The probability density $\mu$ of the uniform distribution on
+$\{0,h,\ldots,(m-1)h\}$ has Fourier coefficient at $\xi$ of
+magnitude $\sin(\pi m/p)/(m\sin(\pi/p))$ by the geometric sum.
+For $g=1_A*\mu$, taking the nonzero coefficient of $\max g-g$ gives
+$\max g-b\ge|\widehat g(\xi)|$. Each value of $g$ is the density of
+an $m$-term cyclic progression whose index word is unrestrictedly
+progression-free. Indeed, any positive index step in a triple there is less
+than $p$ and has nonzero product with $h$ modulo $p$. Thus the
+completion bound (D16) applies to that word and proves (D18).
+
+In particular, let $a_p$ be the cyclic maximum density. Along any
+sequence of cutoffs $D\to\infty$ and primes $p$ with
+$p\delta(D)/D\to\infty$ one has
+\[
+                \liminf\big(1/a_p-1/\delta(D)\big)\ge1 .           \tag{D19}
+\]
+Take $m=\lfloor\sqrt{pD/\alpha}\rfloor$, so $m=o(p)$,
+$D/m=o(\alpha)$ and the sine ratio tends to one. Moreover
+$D\alpha\to\infty$ by (P2) and (D1), so $1/p=o(\alpha^2)$.
+If $a_p\le\alpha-2\alpha^2$ the reciprocal gap is at least two.
+Otherwise (D18) gives $a_p\le\alpha+o(\alpha^2)$ and hence
+$a_p/\alpha\to1$ along that case. Substituting this into (D18)
+yields $a_p\le\alpha-(1-o(1))\alpha^2$ and proves (D19).
+
+The accompanying finite check exhausts small periodic and interval
+words to verify zero padding, period averaging, and the transfer of
+step restrictions to index progressions. It checks the affine
+moments, the deletion rule, the Fourier identity and smoothing on finite examples.
+The limiting estimates follow from the inequalities above.

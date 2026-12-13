@@ -1,0 +1,43 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\title{Bounds for sets without arithmetic progressions}
+\author{Private research notes on Erd\H{o}s problem 142}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+These seven notes give partial results. The target is an independently specified equivalent for $r_k(N)$, the largest size of a subset of $\{1,\ldots,N\}$ containing no $k$-term arithmetic progression of positive step. A matching upper bound remains missing even for three terms.
+\end{abstract}
+
+\paragraph{Three terms.}
+The first note gives a computer-assisted construction for all sufficiently large $N$. With natural logarithms it yields
+\[
+ r_3(N)\ge N\exp\!\left(-\sqrt{8\log(10^6/560583)}\,\sqrt{\log N}\right).
+\]
+Two integer implementations reproduce the finite calculation. The induction uses interpolation bounds between the tested points.
+
+\paragraph{Longer progressions.}
+For $n=\lceil\log_2 k\rceil$ the second and third notes give
+\[
+ B_k=\limsup_{N\to\infty}
+ \frac{\log(N/r_k(N))}{(\log N)^{1/n}}\le\mathcal A_k,\qquad
+ k^{3/8}(\log k)^{3/2}\ll\mathcal A_k\ll k^{3/8}(\log k)^2.
+\]
+Here $\mathcal A_k$ is the best coefficient in the specified integer recurrence method with singleton terminal selection. The lower estimate on $\mathcal A_k$ does not transfer to $B_k$. Take $N$ to infinity at fixed $k$ before comparing lengths.
+
+\paragraph{Reading guide.}
+Numbers below are PDF pages. Each note has its own numbering for pages, sections and equations. The bookmarks lead to the start of each note.
+\begin{itemize}
+\item Pages 2--11. Families of torus blocks for three-term progressions.
+\item Pages 12--21. Short recurrences for long progression-free sets.
+\item Pages 22--26. The cost of integer recurrences in the polynomial construction.
+\item Pages 27--32. A common filter for folding long modular progressions.
+\item Pages 33--37. Simultaneous crossing triples in nearly optimal free sets.
+\item Pages 38--40. How far a nearly optimal weighted set must extend.
+\item Pages 41--47. Finite digit tests and two regimes for torus constructions.
+\end{itemize}
+The accompanying files contain the verification programs, source references and a separate conditional upper-bound calculation. The work has had local review only.
+\end{document}

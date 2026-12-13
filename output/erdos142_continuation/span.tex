@@ -1,0 +1,90 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\title{How far a nearly optimal weighted set must extend}
+\author{Private research note on Erd\H{o}s problem 142}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Exact weighted optimizers occupy every sufficiently large multiplicative interval. With relative loss $\epsilon$, truncation requires a length factor $\epsilon^{-1+o(1)}$ uniformly in the starting scale. This determines how much weight can be forced by a particular kind of matching of distant triples.
+\end{abstract}
+
+\section{Replacing the tail}
+Fix $k\ge3$, $t\ge1$. Call a set of nonnegative integers free if it has no $k$-term arithmetic progression of positive step. Write $r_k(H)$ for its maximum size in $[0,H)$. Put
+\[
+ w_t(j)=\frac{t}{(t+j)(t+j+1)},\quad W(A)=\sum_{j\in A}w_t(j),
+ \quad V=\max_{A\ {\rm free}}W(A),\quad e(A)=V-W(A).
+\]
+An optimizer exists by diagonal extraction and summable tails. For integral $H\ge t$ put $x=t/H$, $Z=t r_k(H)/H^2$. Every free $A$ satisfies
+\[
+          W(A\cap[H,16H))+e(A)\ge(15/784)Z .                       \tag{1}
+\]
+
+Append to $A\cap[0,H)$ an extremizer in $[2H,3H)$ or its reflection about $(5H-1)/2$. Both unions are free. An increasing progression using both blocks would have a step larger than either diameter and two successive points in one block. Reflected weights average at least $w_t((5H-1)/2)$ by convexity, since $w_t(s)=t/(t+s)-t/(t+s+1)$ has positive second derivative. Thus the better new block has weight at least $Z/(x+5/2)^2$.
+
+Each interval of length $H$ contains at most $r_k(H)$ sites. Thus for any integer $l\ge1$,
+\[
+ W(A\cap[lH,\infty))\le Z\sum_{j\ge l}(x+j)^{-2}
+                 \le\frac{Z}{x+l-1}.                               \tag{2}
+\]
+Compare $V$ with the replacement and subtract (2) at $l=16$. On $[0,1]$ the function $(x+5/2)^{-2}-(x+15)^{-1}$ decreases since $2/(7/2)^3>1/15^2$. Its value at one is $15/784$, proving (1).
+
+An optimizer therefore contains at least $(15/784)r_k(H)$ sites in $[H,16H)$, since each weighs at most $t/H^2$. Conversely every free extension of an optimizer prefix on $[0,H)$ has loss at most $2Z$, by the first bound in (2) and $\sum_{j\ge1}j^{-2}\le2$.
+
+\section{Uniform bounds for the required length}
+Write $u=H/t$. With absolute constants $c,C>0$ we have
+\[
+         c u^{-1}\exp(-C\sqrt{\log u})\le Z/V\le24/u.               \tag{3}
+\]
+Put $m=\lceil t\rceil$. Test an extremizer in $[0,m)$ for a lower estimate, and apply (2) at block size $m$ and $l=1$ for the upper estimate. Thus
+\[
+ \frac{r_k(m)}{6t}\le r_k(m) w_t(m-1)\le V
+ \le\frac{r_k(m)}{t+1}+\frac{r_k(m)}{m}\le\frac{2r_k(m)}t .
+\]
+Since $r_k(H)\le\lceil H/m\rceil r_k(m)\le2u r_k(m)$, this proves the upper bound in (3).
+
+\paragraph{Two scales.}
+For $H\ge2m$ let $q=\lfloor H/(2m)\rfloor$. Use extremizers $B\subset[0,m)$ and $D\subset[0,q)$ and form $B+2mD\subset[0,H)$. In a progression every consecutive second difference of low digits is a multiple of $2m$ of magnitude at most $2m-2$, hence zero. Both digit words would be ordinary progressions and must be constant by freeness and reversal. The digits are unique, proving $r_k(H)\ge r_k(m)r_k(q)$.
+
+For completeness $r_k(q)\ge r_3(q)\ge c q\exp(-C\sqrt{\log q})$. For large $q$ take $d=\lceil\sqrt{\log q}\rceil$, base $b=\lfloor q^{1/d}\rfloor$ and $d$ digits in $[0,\lceil b/2\rceil)$. Keep the most frequent sum of digit squares. Midpoints have no carries, so strict convexity forces equal endpoints. The size is at least $(b/2)^d/(1+db^2)$. Use $b\ge q^{1/d}/2$ and $\log b\le(\log q)/d$, then decrease $c$ to cover bounded $q$.
+
+Now $u/8\le q\le u$ and $Z/V\ge r_k(q)/(2u^2)$, proving (3). For $H<2m$ use $u<4$ and $r_k(H)\ge r_k(m)$.
+
+\paragraph{Truncation.}
+For $0<\epsilon<1$ let $R_\epsilon(t)$ be the least integer $H\ge t$ such that some free set supported on $[0,H)$ has $e(A)\le\epsilon V$. Write $L=\log(1/\epsilon)$. Equations (1) and (3) imply that such an $H$ satisfies
+\[
+                      \log u\ge L-O(1+\sqrt L).                    \tag{4}
+\]
+Indeed take logarithms and separate the case $\log u>L$. Conversely truncating an optimizer at $\lceil48t/\epsilon\rceil$ works by $e(A)\le2Z$ and (3). Therefore $\log(R_\epsilon(t)/t)/L\to1$ uniformly in $t\ge1$ and $k\ge3$ as $\epsilon\downarrow0$.
+
+\section{The weight of distant disjoint triples}
+Now take $k=3$ and fix $0<a\le1/4$, $b>4a$. Let $4at\le i\le j\le bt$ be integers. For a free $A$ with $e(A)\le\epsilon V$ form
+\[
+ C_{i,j}(A)=(A\cap[0,i))\cup(j+A).
+\]
+Take any family of pairwise disjoint triples in this copy of the form $x,j+z,j+y$ in increasing arithmetic progression, with $x\in A\cap[0,i)$ and $z,y\in A\cap[H,\infty)$. Define the score of this family to be the sum of the minimum site weight in each triple, divided by $V$. This is exactly the normalized minimum weight needed to hit this family.
+
+\paragraph{Two restrictions on the location.}
+Suppose either $A\subset[0,6H)$ or $A\cap[H,16H)=\varnothing$. In the first case use (4) at $6H$, and in the second apply (1) directly with empty intersection and use (3). In either case $\log(H/t)\ge L-O(1+\sqrt L)$.
+
+There are at most $(b+1)(b+2)tV$ possible early sites, since each weighs at least $1/((b+1)(b+2)t)$. Each triple has a site of weight at most $t/H^2$. Thus the score is at most
+\[
+             (b+1)(b+2)u^{-2}\le C_b\epsilon^2\exp(C\sqrt L).       \tag{5}
+\]
+
+\paragraph{A simultaneous lower example.}
+Take $H=\lceil\max(b,1/\epsilon)t\rceil$. Section 1 of the companion note on simultaneous crossing triples gives, for all sufficiently large $t$ in terms of $a,b$, one free set in $[0,6H)$ with $e(A)\le\epsilon V$. For every such $i,j$ there is a disjoint family as above of score at least
+\[
+               \frac{a^2 t w_t(6H+\lceil bt\rceil)}{32(b+1)}
+                    \gg_{a,b}\epsilon^2.                           \tag{6}
+\]
+This follows by taking its full early set $X$ in (2) of that note. The bound on $H$ also gives the last inequality. For large $t$ the pair range is nonempty since $b>4a$.
+
+Consequently the supremum of the score under the stated alternatives is $\epsilon^{2+o(1)}$ as $\epsilon\downarrow0$, uniformly over those $t,i,j$. The same order in the exponent holds when maximizing the worst score across the cuts with one common $A,H$ and a separate matching per pair.
+
+\paragraph{Limit of the conclusion.}
+The score bounds the cost of hitting a specified disjoint family from below for any deletion that makes the copy free. Its upper estimate does not control all deletions needed to make the copy free, or apply to arbitrary sets without the location restrictions. In particular we have no contradiction to a density drop at exact optimality.
+\end{document}

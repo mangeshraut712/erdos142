@@ -1,0 +1,243 @@
+\section{Mixed sumsets, residue classes and replacement along progressions}
+\label{sec:official142-transplant}
+
+Fix $k\ge3$, put $r(n)=r_k(n)$ with $r(0)=0$, and let $m=r(N)$.
+Suppose $A,B\subset[0,N)$ are nonempty and avoid nonconstant
+$k$-term progressions. Define
+\[
+  H=\min(|A+B|,|A-B|),\qquad
+  E=2m-|A|-|B|+r(k^2T)+mH/T
+\]
+for any integer $T\ge1$. Reflect $B$ to $N-1-B$ if necessary
+to have $|A+B|=H$. The conclusions are invariant under this
+reflection. Implied constants depend only on $k$.
+
+\paragraph{Several copies with prescribed residues.}
+For $1\le d\le k-1$, $C\in\{A,B\}$ and every class $j$ modulo $d$,
+\[
+  0\le dm-r(dN)\ll_k E,\qquad
+  \left|\,|C\cap(j+d\mathbb Z)|-m/d\,\right|\ll_k E .              \tag{D58}
+\]
+Place $d$ copies alternately of $A$ and $B$ in order, beginning
+with either one. For $0\le i<d$ translate copy $i$ by
+\[
+       p_i=i(N+dT)+b_i+d t_i,\qquad
+       0\le b_i<d,\quad 0\le t_i<T .
+\]
+Here $b_i$ fixes any prescribed residue of $p_i$ modulo $d$,
+and the $t_i$ are independent uniform integers. The length-$N$
+blocks are disjoint inside $[0,d(N+dT))$.
+
+For two copies $i,j$ of different types, mark a site $z$ in
+any copy $h$ if $2z-p_i-p_j\in A+B$. For a specified original
+site in copy $h$, condition on all shifts except one of the
+endpoint copies different from $h$. Its shift is injective in
+its random parameter, so the probability of this test is at most
+$H/T$. There is a choice with $O_k(mH/T)$ marks in total.
+
+After deletion, any progression has the same types two terms apart.
+A progression of constant type that leaves a block must jump over
+an entire intervening block, hence has step greater than $N$.
+It then uses at most one site per block. Alternation also uses
+at most one site per block. Neither can supply $k$ sites, and
+one copy by itself is progression-free. Splitting off the last
+$d^2T$ sites now proves the first bound of (D58), the opposite
+inequality following by splitting into $d$ intervals.
+
+Prescribe the shifts so that each copy puts its most populated
+class into the physical class zero modulo $d$. That class is an
+arithmetic progression of length $N+dT$, so it retains at most
+$m+r(dT)$ sites. Before deletions every copy contributes at
+least its own size divided by $d$. Consequently the largest
+class of either type is at most $m/d+O_k(E)$, and the total
+size gives the lower bound on the other classes. Here $d=1$
+is immediate.
+
+\paragraph{A replacement estimate.}
+If $k\ge4$, $q$ is odd, $d$ is a power of two with $1\le d\le k-1$, then
+for every finite progression $R\subset[0,N)$ of step $dq$,
+\[
+         \left|\,|C\cap R|-m|R|/N\,\right|\ll_k E
+                  \qquad (C=A,B).                                \tag{D59}
+\]
+In particular this holds for every step whose largest dividing
+power of two is at most $k-1$. The bound is uniform in the odd
+part, even when that part grows with $N$.
+
+Write $P=(p+qj)_{0\le j<L}$ and $Q=(u+qj)_{0\le j<L}$ for
+progressions in $[0,N)$, and $P_c,Q_e$ for their respective
+subsets with indices congruent to $c,e$ modulo $d$. We first show
+\[
+     |B\cap Q_e|\le |A\cap P_c|+O_k(E) .                           \tag{D60}
+\]
+For $d=1$ take arbitrary $P,Q$. Otherwise require
+$P\subset[0,N/4)$ if $d\le k-2$ and
+$P\subset[N/3,N/2)$ if $d=k-1$. This last case has
+$k\ge5$ since $d$ is a power of two.
+The reverse roles of $A,B$ work as well.
+
+Use the construction of (D58) beginning with $A$. In the first
+block remove all sites from $P$ in local coordinates. Transplant
+$B\cap Q$ into $P$ by sending index $j$ to $j+t$, discarding
+overflow, where
+\[
+     t=b+d w,\qquad 0\le b<d,\qquad b\equiv c-e\pmod d,
+                    \qquad 0\le w<T .
+\]
+Choose $w$ independently and uniformly. At most $r(dT)$ sites
+are discarded, since the last $\min(L,t)$ indices of $Q$ form
+a progression and $B$ is progression-free. The extra piece has
+type $B$ and translation $p_0+p-u+qt$ from its original sites.
+
+Use the same marking tests with the extra piece considered as
+another copy. In every test involving it, the coefficient of $w$
+is one of $-qd,qd,2qd$ since it cannot occupy both endpoint
+roles. Conditioning on the other shifts gives the same bound
+even when we first count potential sites before the clipping.
+Thus $O_k(mH/T)$ deletions again suffice to exclude triples
+with endpoints of different types.
+
+A constant-type progression using only full blocks is excluded
+as before. If it uses the inserted piece and two distinct later
+$B$-blocks, the step exceeds $N$ on crossing between those
+blocks. If it uses the inserted piece and just one later
+$B$-block, the step exceeds $N/2$, allowing at most one term
+in the inserted piece and two in the later block. Neither case
+gives $k$ terms.
+
+An alternating triple $B,A,B$ in the first block is impossible.
+Its endpoints lie in $P$, whose integer midpoints belong to
+$P$ since $q$ is odd. In particular there is no alternating
+four-term progression within that block. This settles $d=1$.
+For $d\ge2$, each later block can supply at most one term
+of an alternating progression. Thus the first block supplies
+at least $k-d+1$ terms and at most three.
+If $d\le k-2$ they must have types $A,B,A$.
+The second term is below $N/4$ in local coordinates and the
+step is at most this second coordinate. The fourth term must
+therefore also lie in the first block, a contradiction.
+
+If $d=k-1$, consider first the case of exactly two initial
+terms in the first block. The progression must visit every
+later block, so the third term has type $B$. The first term
+has type $B$ as well and local coordinate $x\ge N/3$. The
+step is below $N-x$, and the last term is below
+$x+(k-1)(N-x)\le(k-2)N$, too early to reach the last block.
+With exactly three initial terms the types must be $A,B,A$.
+The second coordinate $y<N/2$ bounds the step above. The last
+term is at most $(k-1)y<(k-1)N/2\le(k-3)N$, yet another
+$k-3$ distinct blocks are needed.
+
+Now count in the physical residue $p_0+p+qc$ modulo $d$.
+The original $d$ full copies contributed $m+O_k(E)$ there
+by (D58). The removal costs exactly $|A\cap P_c|$ since
+$(q,d)=1$. The insertion adds at least $|B\cap Q_e|-r(dT)$.
+After the marks are deleted at most $m+r(dT)$ sites remain
+in the residue. This proves (D60).
+
+\paragraph{From comparisons to uniform counts.}
+For $d=1$, applying (D60) both ways shows that any two counts
+in either set on progressions of the same length and same odd
+step differ by $O_k(E)$. Use the other set as an intermediary
+if both counts concern one set. For step one compare an interval
+to each of its cyclic translates in $[0,N)$. A wrapping translate
+has two pieces, which we compare to the same splitting of the
+original interval. Averaging gives (D59) on intervals.
+
+For general odd $q\le N$ let $K=\lfloor N/q\rfloor$. On
+$[0,qK)$ the $q$ residue classes give progressions of length
+$K$. For any $L\le K$, average the counts on length-$L$
+cyclic windows along these progressions, using all $qK$
+starting sites. As before, splitting a wrapping window into
+two pieces changes the comparison by only $O_k(E)$. The
+average is
+\[
+        \frac{L}{qK}|C\cap[0,qK)|=\frac{Lm}{N}+O_k(E)
+\]
+by the interval result. This proves (D59) for $d=1$ since
+a progression of step $q$ has length at most $K+1$ and a
+single site costs at most $1\le E$. The same single-site
+bound suffices for $q>N$.
+
+For $d\ge2$ we may assume $N\ge12$, as $E\ge1$ suffices
+for smaller $N$. The allowed interval for $P$ contains at
+least $N/12$ consecutive integers in either case. Partition
+$[0,N)$ into at most twelve integer intervals no longer
+than this run, and split $Q$ accordingly, relabelling the
+desired index class on each piece. Each nonempty piece of
+length $L'$ can be translated into the allowed interval.
+Use this translate for $P$ in (D60) and average over $c$. The result
+for $d=1$ gives the upper bound $mL'/(dN)+O_k(E)$ on any
+one index class of the piece. Summing shows that
+$|B\cap Q_e|\le mL/(dN)+O_k(E)$. The bound for the other
+$d-1$ classes and the count of all of $B\cap Q$ give the
+matching lower bound. Interchange $A,B$ to conclude. Any
+nonempty $R$ as in (D59) is $Q_0$ for a $Q$ of length
+$d(|R|-1)+1$, and the rounding costs at most one.
+
+\paragraph{The three-source variant.}
+For $k=3$ suppose we have three progression-free sets
+$A,B,C\subset[0,N)$ and, after a consistent choice of
+reflections, each pair of different sets has sumset size
+at most $H$. Replace the deficit term in $E$ by
+$3m-|A|-|B|-|C|$. Then (D58) holds for all three sets
+through $d=3$. In addition, for every interval $I\subset[0,N)$,
+$d=1,2$, and every $j$ modulo $d$,
+\[
+       |A\cap I\cap(j+d\mathbb Z)|=m|I|/(dN)+O(E),                \tag{D61}
+\]
+and likewise for $B,C$.
+
+Indeed any three portions, one interval from each set, can
+be put consecutively in any order with arbitrarily prescribed
+residues of the starts modulo $d\le3$. Use the cumulative
+lengths of the previous portions in place of $iN$ in the
+shifts of (D58), taking coordinates local to each interval.
+The added length is at most $3dT$. The same marking bound
+applies since translations of the original pairwise sumsets
+preserve cardinality. Every crossing triple has endpoints of
+different types, so this suffices. Three full portions give
+(D58) at $d=3$ by its proof.
+
+Partition $[0,N)$ into three consecutive intervals
+$I_1,I,I_2$. For any $J$ of length $|I|$ put together
+$A\cap I_1$, $B\cap J$, $C\cap I_2$. The combined count
+is at most $m+O(E)$. The end comparison following (D45)
+gives $|C\cap I_2|=|A\cap I_2|+O(E)$. Hence
+$|B\cap J|\le |A\cap I|+O(E)$. Interchange the sets and
+intervals and average cyclic translates as above for $d=1$.
+Finally, take $A\cap I$, a portion of $B$ of length $N-|I|$
+and all of $C$. Put their most populated parity classes into
+the even sites. Their total size is $2m+O(E)$ and at most
+$m+O(E)$ even sites may occur, proving (D61) for $d=2$.
+
+\paragraph{Consequences for the comparison of scales.}
+For $k\ge4$ with the original two sets put $b=k-1$. For $k=3$
+under the three-source assumption put $b=3$. Uniformly in
+$1\le M\le bN$ we have
+\[
+                    r(M)\ge M m/N-O_k(E).                        \tag{D62}
+\]
+Take the construction of (D58) with $b$ blocks, using three
+distinct types in the three-source case. Truncate the last
+part of the construction at length $M$. Before the deletions
+the sampled portions are intervals of total length at least
+$M-b^2T$. Apply (D59) or (D61) and use
+$m\min(b^2T,bN)/N\le b r(b^2T)$, by splitting $[0,N)$ into
+pieces of length at most $b^2T$. The deletion cost is $O_k(E)$.
+
+Suppose the deficits are $o(m)$ and $H=o(N)$. With
+$T=\lceil\sqrt{NH}\rceil$, the product (D2) gives
+$r(k^2T)=o(m)$ as in (D45), so $E=o(m)$. In these cases
+(D62) extends the comparison of (D42) to all lengths up to
+$bN$, with
+\[
+            \inf_{1\le M\le bN}\frac{r(M)/M}{m/N}=1-o(1).
+\]
+For $M\ge N\sqrt{E/m}$ use (D62), and for smaller $M$
+use $m\le\lceil N/M\rceil r(M)$. In particular, in the
+two-source case with $k\ge4$, a fixed positive discrepancy
+in (D59) on the scale of $m$, or a fixed relative loss of
+density at any one of these lengths, forces both mixed sets
+to have size $\gg N$ for near-extremizers. The estimates
+do not require that such pairs with small $H$ exist.

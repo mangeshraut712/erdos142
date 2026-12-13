@@ -83,13 +83,20 @@ class TestRepoIntegrity(unittest.TestCase):
         self.assertGreater(total_links, 100, f"Expected >100 local links checked, got {total_links}")
 
     def test_latest_checkpoint_structure(self) -> None:
-        """Latest checkpoint file must exist, assert target is open, and specify file hashes."""
+        """Latest checkpoint file must exist, record the scope of the proof and specify file hashes."""
         checkpoint_paths = sorted((ROOT / "checkpoints").glob("AUTONOMOUS_CHECKPOINT_*.json"))
         self.assertGreater(len(checkpoint_paths), 0, "No checkpoint files found in checkpoints/")
         latest = checkpoint_paths[-1]
         data = json.loads(latest.read_text(encoding="utf-8"))
         self.assertIn("target_proved", data)
-        self.assertFalse(data["target_proved"], "Current research target should not be falsely marked proved")
+        self.assertEqual(data["target_id"], "official_142")
+        self.assertEqual(data["target_proved"], data["official_142_proved"])
+        self.assertEqual(data["target_basis"], "partial_results")
+        self.assertTrue(data["older_interval_target"]["target_proved"])
+        self.assertEqual(data["older_interval_target"]["target_basis"], "external_corollary")
+        self.assertFalse(data["independent_iteration_proved"])
+        self.assertFalse(data["official_142_proved"])
+        self.assertTrue((ROOT / data["report"]).is_file())
         self.assertIn("file_sha256", data)
         self.assertGreater(len(data["file_sha256"]), 800, "Checkpoint should track >800 repository files")
 

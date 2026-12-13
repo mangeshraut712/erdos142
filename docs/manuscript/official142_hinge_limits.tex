@@ -1,0 +1,127 @@
+\section{Two limits of the separating function in (T12)}
+\label{sec:official142-hinge-limits}
+
+Fix $1/3\le b\le2/5$, set $a=1-2b$, $C=3-b$ and
+$T=\{a\le J=2x+y\le C\}\cap[0,1)^2$. Keep the base sheet
+$(0,0)$ over all of $T$. Write $F_\eta=F_0+(2K_0+2)H$ for the
+function of (T12) and $D F=F(e)+F(v)-2F(m)$ for a projected triple.
+The examples here use two points on the base sheet and one proposed
+additional point. A negative defect already precludes the separating
+inequality of (T12).
+
+For $x>1/2$ write $U(x,y)=\max(0,1-(1-y)/(x-1/2))$ and set
+$U(x,y)=0$ for $x\le1/2$. This function is continuous at all points
+of the square with $y<1$. Throughout this square $U<1$. The integrated
+hinges vanish when $U=0$; when $U>0$ they equal
+\[
+ H(x,y)=(x-1/2)
+       \frac{e^{\lambda U(x,y)}-1-\lambda U(x,y)}{\lambda^2},
+ \qquad \lambda=10/\eta .
+\]
+In particular, for any fixed triple with $U(m)>\max(U(e),U(v))$,
+$D H\to-\infty$ as $\eta\downarrow0$. Since $F_0$ has range
+length at most $K_0$, $D F_\eta<0$ for all sufficiently small $\eta$.
+
+\paragraph{The lower boundary of the third sheet.}
+Let $1-b<x<1$ and $G(x)=4-2b-(1-b)/x$. At the point $e$ with
+first coordinate $x$ and $J_e=G(x)$, and throughout a sufficiently
+small interval $G(x)-d_x<J_e<G(x)$, the third label $(1,0)$ at $e$
+fails the separating inequality for all sufficiently small $\eta$
+(depending on $b,x,J_e$).
+
+In fact take
+\[
+  v=(0,4-2b-J_e-\epsilon),\qquad
+  m=(e+v+(1,0))/2 ,
+\]
+where $\epsilon=0$ at equality and
+$\epsilon=x(G(x)-J_e)/(2(x-1/2))$ below the boundary.
+Then $J_m=C-\epsilon/2$. At equality, $y_v=(1-b)/x$ is strictly
+between $1-b$ and one, hence $v\in T$. The inequalities for $G$ in
+(T13) give $0<y_e<1$, $a<J_e<C$, and $U(e)>0$ since
+$S_e\ge2-b>3/2$. All heights stay strictly between zero and one
+and all three projections stay in $T$ for sufficiently small
+$G(x)-J_e\ge0$. Indeed $x_m=(1+x)/2<1$ and $y_m=(y_e+y_v)/2$.
+Using the signed angle $u_*=(S-3/2)/(x-1/2)$ before taking its
+positive part, direct subtraction gives
+\[
+ (x-1/2)x\,[u_*(e)-u_*(m)]
+      =x(J_e-G(x))+(x-1/2)\epsilon.
+\]
+Below the boundary $U(m)>U(e)>0$ and $U(v)=0$. At equality the two
+positive angles agree, but $2(x_m-1/2)=x>x-1/2$, so again
+$D H\to-\infty$. In each case the negative carry in $x$ is compatible
+with labels $(1,0),(0,0),(0,0)$ at $e,m,v$, respectively. Indeed for
+torus points $z=(u+s)/2$, one has $D u=(-1,0)$ and $D s=(1,0)$.
+
+\paragraph{A fourth sheet over the base.}
+For each $\eta,b$ let $Q_{\eta,b}\subseteq T$ be any measurable
+region on which the label $(0,1)$ can be added preserving the
+inequalities of (T12) with $F_\eta$. Then
+\[
+       \lim_{\eta\downarrow0}\;
+       \sup_{1/3\le b\le2/5}\ \sup_{Q_{\eta,b}}|Q_{\eta,b}|=0 ,
+                                                                    \tag{T18}
+\]
+where $|\cdot|$ is planar area. For an interior point $e=(x,y)$
+of the square and of $T$ with $J_e>b$, first choose
+$0<\tau<\min(x,1-b,(J_e-b)/2)$. Take
+\[
+ v=(1-x+\tau,1-y-\epsilon),\qquad
+ m=(e+v+(0,1))/2=(1/2+\tau/2,1-\epsilon/2).
+\]
+As $\epsilon\downarrow0$, $v$ tends to an interior point of the
+square with $J=3-J_e+2\tau$ strictly between $a$ and $C$
+(use $b\ge a$). Also $J_m\to2+\tau<C$.
+Thus $v,m$ are interior to $T$ for sufficiently small positive
+$\epsilon$. The angle $U(m)\to1$, whereas $U(e)$ and the limiting
+$U(v)$ are strictly below one. Fix $\epsilon$ small enough to
+separate these angles. This gives $D F_\eta<0$ for all sufficiently
+small $\eta$. For $a<J_e<b$, take $v=e$ and $m=e+(0,1/2)$. Here
+$x<b/2<1/2$, $y<b<1/2$ and $a<J_m=J_e+1/2<C$. All hinges
+vanish, while $F_0$ is strictly increasing in $y$ at fixed $x$,
+giving negative defect for every $\eta$. In both cases $D u=(0,-1)$
+and the proposed endpoint label gives $D s=(0,1)$.
+
+For uniformity consider arbitrary $\eta_j\to0$, parameters $b_j$
+and proposed regions $Q_j$. Pass to a subsequence on which $b_j\to b$.
+Exclude the boundary of the square and the three lines
+$J=1-2b,b,3-b$, all of area zero. Points outside $T(b)$ are eventually
+outside $T(b_j)$. For the remaining points the witnesses just given
+have strict $T(b)$ inequalities at $e,v,m$ and hence still belong
+to $T(b_j)$ for large $j$. Their negative defects depend only on
+$\eta_j$ and the fixed points. Thus $1_{Q_j}\to0$ almost everywhere
+along this subsequence. Bounded convergence proves (T18).
+
+\paragraph{Diagonal lines at small projected sum.}
+There is also a restriction independent of the choice of hinge. Keep
+the base and $(1,1)$ sheets used in (T12), and consider the fourth
+label $(0,1)$ at projected sum $S=x+y\in[0,1/2]$. On its physical
+torus diagonal $z_1+z_2=(1+S)/2\pmod1$, parameterize by $z_1$ in
+the circle. Suppose that for almost every such $S$ the retained set
+on this line is measurable and has a bounded measurable function $F$
+with the following property. For each $0<d<1/2$ there is
+$c(S,d)>0$ such that any retained progression with first coordinates
+$t-h,t,t+h$ and $\|4h\|_{\mathbb T}\ge d$ has defect at least $c(S,d)$.
+The bound may depend on the line and on the template. The section
+of the fourth sheet at $S$ then has projected $x$-length at most
+$\eta$ almost everywhere, and its area over $0\le S\le1/2$ is
+at most $\eta/2$.
+
+Indeed the circle argument proving (M2)'s transverse bound gives
+at most $1/2$ measure on each line satisfying the hypothesis. If
+its retained measure is $m>1/2$, choose $2d<2m-1$ and take a
+retained midpoint with $F$ within $c(S,d)/3$ of its essential
+supremum. The two endpoint sets reflected in this midpoint overlap
+in measure at least $2m-1$, whereas $\|4h\|_{\mathbb T}<d$ excludes
+only $2d$. Endpoints below or equal to the essential supremum give
+the contradiction.
+On this line the old two sheets occur at projected sum $s=1+S$.
+The base occupies the full $x$ interval from $s-1$ to $1$ up to
+endpoints, since $1\le J=s+x\le5/2<C$. The second sheet keeps the
+subinterval $s+x>2+\eta$, of length $\max(0,s-1-\eta)$.
+The physical circle measure contributed by these two disjoint pieces
+is one half their combined projected length, hence at least
+$(1-\eta)/2$. Each unit of new $x$-length contributes another half
+unit of physical measure on the same line. Integrating in $S$ proves
+the area bound since $(x,y)\mapsto(x,S)$ has unit Jacobian.

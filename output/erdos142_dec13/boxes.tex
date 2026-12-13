@@ -1,0 +1,243 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\D}{\Delta}
+\newcommand{\fracpart}[1]{\{#1\}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Repeated boxes and polynomial lifts for sets without long arithmetic progressions}
+\author{Working paper on Erd\H{o}s problem 142}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A random selection of boxes forces frequent visits to one box by every retained polynomial sequence on a product of circles. Small integer determinants then give a common rational denominator across all coordinates on the visiting times. A restriction on the sum of squares lets us pass from these times back to the entire sequence. Together with short integer recurrences this reduces the dependence on the progression length in a construction bound. The power of $\log N$ stays unchanged.
+\end{abstract}
+
+\section{The bound and its meaning}
+For $k\ge3$ write $r_k(N)$ for the largest size of a subset of
+$\{0,\ldots,N-1\}$ containing no $k$-term arithmetic progression of positive step. Translation gives the same maximum on $\{1,\ldots,N\}$. Put
+\[
+ n=\lceil\log_2 k\rceil,\qquad
+ B_k=\limsup_{N\to\infty}
+       \frac{\log(N/r_k(N))}{(\log N)^{1/n}} .
+\]
+All logarithms without a base are natural.
+\begin{theorem}\label{main}
+There is an absolute constant $C$ for which
+\[
+                   B_k\le C k^{1/5}(\log k)^2 \qquad (k\ge3).
+\]
+\end{theorem}
+First let $N$ go to infinity at fixed $k$. For each such $k$ we will give an explicit bound on $B_k$. The theorem estimates these bounds as $k$ increases. It gives neither a matching estimate for arbitrary sets nor an asymptotic equivalent. The repeated-box step is useful for large $k$ and does not apply at $k=3$.
+
+Let $R_{k,D}(N)$ be the corresponding maximum when every nonconstant word of $k$ integer values of a real polynomial of degree at most $D$ at times $0,\ldots,k-1$ is forbidden. Equalities between some terms are allowed. Reversing the order if necessary gives $R_{k,1}=r_k$. At a stage with $2D<k$ we pass from $D$ to $2D$ by forming sums of squares. We first establish the geometric part of the argument, independently of $N$.
+
+\section{A common denominator on repeated visits}
+
+A modular polynomial word is a sequence $x(t)\in[0,1)^d$, $0\le t<k$, such that $x_i(t)=\{U_i(t)\}$, where $\{u\}=u-\lfloor u\rfloor$ and $\deg U_i\le D$. Reducing each coefficient modulo one preserves these values. Thus take $U_i$ with coefficients in $[0,1)$ and write $y_i(t)=U_i(t)-x_i(t)$. Each $y_i$ is an integer vector on the time set and has entries between zero and $(D+1)k^D$.
+
+Assume $4D<k$ and set $Q=k^{10D}$. Divide the unit cube into $Q^d$ half-open boxes of side $1/Q$ using the same grid in every coordinate.
+\begin{lemma}\label{den}
+Suppose $s=4D+1$ distinct times in a set $S$ visit one box. There are rational polynomials $B,A_1,\ldots,A_d$ such that
+\[
+  B\ne0,\qquad \deg B\le D,\qquad \deg A_i\le2D,\qquad
+                 B(t)y_i(t)=A_i(t)\quad(t\in S).                  \tag{1}
+\]
+For fixed $k,D$, all these polynomials can be chosen from a finite list independent of $d$. Zeros of $B$ on $S$ are allowed.
+\end{lemma}
+\begin{proof}
+In $\R^S$ write $V_a$ for the evaluations of polynomials of degree at most $a$, and $T$ for multiplication by the time variable. Use coordinatewise products to form
+\[
+             W_b=V_{D+b}+\sum_{i=1}^d y_i V_b,\qquad b\ge0 .
+\]
+Using $x_i$ instead gives the same spaces since $U_i V_b\subset V_{D+b}$.
+
+\emph{Integral minors.}
+We claim $\dim W_D\le3D+1$. Otherwise we could extend the $2D+1$ independent columns $1,t,\ldots,t^{2D}$ by $D+1$ columns $t^a y_i$, $0\le a\le D$, and find a nonzero $(3D+2)$-row minor. It is integral. On $S$ replace each added column by $t^a(c_i-x_i)$ with $c_i$ the lower endpoint of the common box in coordinate $i$. The change is a linear combination of the initial columns, so the determinant stays the same. Its absolute value is at most
+\[
+    (3D+2)!\, k^{D(2D+1)+D(D+1)}Q^{-(D+1)}<1.
+\]
+Indeed $3D+2\le k$ and $3D+2+D(2D+1)+D(D+1)<10D(D+1)$. This contradicts integrality.
+
+\emph{Growth under the shift in degree.}
+We have $W_{b+1}=W_b+T W_b$. For $b\ge1$ multiplication by $T$ maps $W_b/W_{b-1}$ onto $W_{b+1}/W_b$. Thus the dimension increments are nonincreasing. If $W_0=V_D$, the increments are at most one. Otherwise $\dim W_0\ge D+2$, so the first $D$ increments total at most $2D-1$. The last of these increments is at most one. In both cases,
+\[
+                   \dim W_{2D-1}\le3D+1+(D-1)=4D<s.
+\]
+All the generating columns using $y_i$ are rational. Take a nonzero rational vector $(c_t)_{t\in S}$ orthogonal to $W_{2D-1}$.
+
+\emph{Interpolation.}
+Put $L(z)=\prod_{t\in S}(z-t)$. For $0\le a\le s-2$ the vectors orthogonal to $V_a$ are exactly
+\[
+            (P(t)/L'(t))_{t\in S},\qquad \deg P\le s-a-2.
+\]
+Indeed the leading coefficient in interpolation of $z^jP(z)$ on $S$ vanishes for $j\le a$, and the dimensions agree. For rational vectors one may interpolate over $\Q$. Apply this first to $c$ with $a=3D-1$ and then to $(c_t y_i(t))$ with $a=2D-1$. The results give $B,A_i$ in (1). There are only finitely many possible $S$ and finitely many vectors $y_i|_S$. Choose one $c$ for each $S$ and each \emph{subset} of these vectors, ignoring repetitions. This proves the uniform finiteness.
+\end{proof}
+
+\section{From one box to the entire word}
+
+Put $\delta_d=\exp(-d^{3/4})$. Require the $k$ values of $\|x(t)\|^2$ to lie in one interval of width $\delta_d$. Below we use the following elementary observation. If polynomials $P_i$ have fixed bounded degree and satisfy $|P_i(z)|\ll_k\sqrt d$ on $[L,2L]$ for $L\gg_k d^{3/4}$, then
+\[
+                  |P_i(t+1)-P_i(t)|\ll_k d^{-1/4}
+                           \quad(0\le t<k-1).                      \tag{2}
+\]
+Interpolate $P_i(Lu)$ at equally spaced points in $[1,2]$. The coefficient and derivative bounds on $[0,2]$ are $O_k(\sqrt d)$ by the Lagrange formula. This proof works also for integer samples if the scaled points have a fixed positive minimum separation.
+
+\begin{lemma}\label{project}
+In the situation of Lemma~\ref{den}, under the restriction on squared norms, there is an integer $M\ge1$ depending only on $k,D$ such that
+\[
+ Mx_i(t)\equiv M P_i(t)\pmod1 \qquad(0\le t<k)
+\]
+for polynomials $P_i$ of degree at most $2D$ satisfying (2).
+\end{lemma}
+\begin{proof}
+Let $F_i=BU_i-A_i$. For $t\in S$, $F_i(t)=B(t)x_i(t)$. With $b=\|x(t_0)\|^2$ at any $t_0\in S$, the polynomial
+\[
+                    E(z)=\sum_i F_i(z)^2-b B(z)^2
+\]
+has degree at most $4D$. At the $4D+1$ sites of $S$ it has magnitude $O_k(\delta_d)$ by (1), including possible zeros of $B$. Interpolation bounds every coefficient by $O_k(\delta_d)$. In particular $|E(z)|\le1$ on $[d,2d]$ for all large $d$.
+
+The finite list of nonzero $B$ is bounded away from zero on $[d,2d]$ for large $d$. Since $b\le d$, each $|F_i(z)/B(z)|$ is $O_k(\sqrt d)$ there. Divide $A_i=B H_i+J_i$ over $\Q$ with $\deg J_i<\deg B$ or $J_i=0$. Every $J_i/B$ is bounded there, uniformly by finiteness. Thus $P_i=U_i-H_i=F_i/B+J_i/B$ satisfies (2). Clear all coefficient denominators of the finite list of $H_i$ with one $M$. At \emph{all} integer times $Mx_i(t)\equiv M U_i(t)\equiv M P_i(t)\pmod1$. No division at a time in $S$ was used.
+\end{proof}
+
+\paragraph{Removing wraps.}
+Exclude $x$ in which some coordinate is within $d^{-1/8}$ of a multiple of $1/M$. The bound (2) ensures consecutive values of $M P_i(t)$ have the same integer part for all sufficiently large $d$. Consequently $\{M x_i(t)\}$ has consecutive differences $O_k(d^{-1/4})$. Its $(D+1)$st differences are integers since it agrees with $M U_i$ modulo one. Their absolute values are at most $2^D$ times the largest consecutive difference, hence they vanish. Newton interpolation makes each folded coordinate an ordinary polynomial of degree at most $D$.
+
+\section{How many boxes can we keep?}
+Let $m=\lceil k/(4D)\rceil$ and put
+\[
+ H=kQ(D+2)k^D,\qquad K=(H+1)^{D+1},\qquad
+            a_{\rm box}=\frac{\log(K/Q)}{m-1}.                    \tag{3}
+\]
+In particular $m\ge2$. We will exhibit a subcollection of at least
+$Q^d\exp(-a_{\rm box}d-O(1))$ boxes such that every modular polynomial word in their union visits some one box at least $4D+1$ times.
+
+\paragraph{Counting.}
+A single coordinate gives at most $K$ different sequences of cell labels. In the coefficient cube $[0,1)^{D+1}$ the boundaries of the labels are among the at most $H$ hyperplanes
+\[
+                   \sum_{a=0}^D u_a t^a=j/Q,
+       \qquad 0\le t<k,\quad 0\le j\le Q(D+1)k^D .
+\]
+Boundary labels occur also off the hyperplanes by increasing $u_0$ slightly. The number of regions of $H$ hyperplanes in dimension $D+1$ is at most $\sum_{a=0}^{D+1}\binom Ha\le (H+1)^{D+1}$. Indeed a newly added hyperplane creates at most as many extra regions as the preceding arrangement cuts out on it, proving the sum by induction. For the last inequality one may encode every subset of size at most $D+1$ by its increasing list padded with zeros. Thus there are at most $K^d$ words of box labels.
+
+\paragraph{Selection.}
+Independently keep each box with probability
+$p=(Q^d/(2K^d))^{1/(m-1)}$. For every still present word of labels using at least $m$ distinct boxes, delete one of them. The expected remaining count is at least
+\[
+                      pQ^d-p^m K^d=pQ^d/2 .
+\]
+This furnishes the asserted count by (3). Every surviving word has fewer than $m$ distinct boxes, and $4D(m-1)<k$. This proves the repeated-visit property. Since $m-1\ge k/(8D)$ and $\log K=O(D^2\log k)$, the cost satisfies
+\[
+                  a_{\rm box}\ll D^3(\log k)/k.                   \tag{4}
+\]
+
+\section{An alternative for the later degrees}
+
+Here $2D<k$ suffices. This section recalls and proves the integer-recurrence method from the earlier companion notes on lifts and costs. It does not require Lemma~\ref{den}.
+
+Take a nonzero $H\in\Z[z]$ of degree $r\le k$ with $(z-1)^{D+1}\mid H$. Change its sign if necessary to make the leading coefficient $A$ positive. Put $C_H=\|H\|_1/2$, half the sum of its absolute coefficients. Suppose all solutions of $H(E)x=0$, with $E$ the forward shift on infinite sequences starting at zero, have their squares annihilated by one monic real polynomial $G(E)$ of degree at most $k$ with $G(1)=0$.
+
+Keep $x\in[0,1/C_H)^d$. As before, restrict $\|x\|^2$ to an interval of width $\delta_d$. We prove the same folding assertion with a fixed multiplier and the same gaps. The cost of this alternative is $a_{\rm rec}=\log C_H$.
+
+\paragraph{Extending coordinate sequences.}
+Let $\D=E-1$. For a coordinate sequence $x(t)$ of a modular polynomial word, $\D^{D+1}x$ is integral. Hence $H(E)x$ is integral wherever defined in the original $k$ slots. Each sign of the coefficients has mass $C_H$, so these integers have magnitude below one. They vanish. Continue by $H$ from the first $r$ slots. This is consistent also when $r=k$. Put $w=\D^{D+1}x$. The recurrence for $w$ has polynomial $H/(z-1)^{D+1}$, of leading coefficient $A$. Its first $r-D-1$ entries are integral, so $A^i w(i)\in\Z$ by induction. In order zero $w=0$.
+
+Write $H=(z-1)^l V_0$ with $V_0(1)\ne0$. By the Euclidean algorithm choose $U,V\in\Z[z]$ and $M_0\in\Z_{>0}$ with $U(z)(z-1)^{D+1}+V(z)V_0(z)=M_0$. Put $b=k+\max(0,\deg U)$, taking $b=k$ for $U=0$, and $M=A^b M_0$. Then
+\[
+ M x(t)\equiv P(t)\pmod1 \quad(0\le t<k),\qquad
+ P=A^b V(E)V_0(E)x,\qquad \D^l P=0 .
+\]
+Indeed $A^b U(E)w$ is integral on these slots. Thus $P$ is an ordinary polynomial on the continuation.
+
+\paragraph{Bounding the polynomial.}
+Write $S(t)$ for the sum of squares of the $d$ continued sequences. Since $G(1)=0$, $S(t)-S(0)$ satisfies the recurrence $G$. With $L_0=2+\|G\|_1$, forward substitution from its first $k$ values bounds its magnitude by $L_0^t\delta_d$. Hence $S(t)\le2d$ up to $t=\lfloor d^{3/4}/(2\log L_0)\rfloor$ for large $d$. The fixed linear combinations giving $P$ have size $O_k(\sqrt d)$ up to half that time. Applying (2) on the last half of this shortened interval, then deleting the same gaps around multiples of $1/M$, gives ordinary polynomial coordinates $\{M x_i(t)\}$ of degree at most $D$, exactly as in Section 3.
+
+\paragraph{Existence of inexpensive recurrences.}
+The basic choice $H=(z-1)^{D+1}$, $G=(z-1)^{2D+1}$ costs $D\log 2$. To improve it set
+\[
+      F=\min(D,(k/D)^{1/3}),\qquad h=\lfloor F/8\rfloor .
+\]
+When $h<2$ use the basic choice. Otherwise set $R=8h^2$ and record, for $0\le c_j\le R$ integral, the $h$ numbers $\sum_{j=0}^R c_j j^a$, $0\le a<h$, with $j^0=1$. There are at most $(R+1)^{h(h+3)/2}<(R+1)^{R+1}$ records, since each entry takes at most $(R+1)^{a+2}$ values. Subtract the coefficient vectors of two distinct equal records and remove any initial power of $z$ to get a nonzero integer polynomial $P$ with nonzero constant term. Its degree is $\le R$, its coefficient norm is $\le R(R+1)$, and $(z-1)^h$ divides $P$ by the falling factorial formulas for derivatives.
+
+Use $H=P^b$ with $b=\lceil(D+1)/h\rceil\le3D/h$. For roots $\alpha_i$ of $P$ with multiplicities $m_i$, a suitable common recurrence is
+\[
+          G(z)=\prod_{i\le j}(z-\alpha_i\alpha_j)^{b(m_i+m_j)-1}.
+\]
+Indeed the complex solution space of $H$ has the basis $t^a\alpha_i^t$, $0\le a<bm_i$. The factor $E-\alpha_i$ lowers the polynomial degree for that root, while other factors preserve it. This also proves independence by annihilating all other roots separately. The number of displayed basis vectors is the recurrence order. Products of basis sequences give the asserted recurrence for squares. Complex conjugation preserves $G$, and $1$ is a root. Its degree is at most $2bR^2\le384Dh^3\le3k/4$, by summing the exponents, and $\deg H\le bR\le k$. Thus we may take
+\[
+ a_{\rm rec}=\min\{D\log 2,\ b\log(R(R+1))\}
+ \quad(h\ge2),\qquad
+                  a_{\rm rec}\ll (\log k) D/F .                   \tag{5}
+\]
+Using an upper estimate for a cost only weakens the final bound. The last estimate includes $h<2$.
+
+\section{An integer construction for every sufficiently large length}
+Write $L=\log N$ and $d=\lfloor t L^\gamma\rfloor$ for fixed $t>0$, $0<\gamma<1$. Let $P=N^{1/d}$ and choose distinct primes $q_1,\ldots,q_d$ in $[P,16P]$, all larger than the fixed $M$. Such a choice is possible for all large $N$.
+
+\paragraph{Prime count.}
+For completeness, let $\theta(x)=\sum_{p\le x}\log p$ over primes. Every prime in $(m,2m]$ divides $\binom{2m}m\le4^m$. Summing at dyadic $m$ and rounding up to the next power of two gives $\theta(x)\le4x\log 2$ for $x\ge1$. Conversely the same binomial coefficient is at least $4^m/(2m+1)$. In the factorial formula each prime power contributes at most one copy of its prime to the valuation. Prime powers of exponent at least two contribute at most $\sqrt{2m}\log(2m)$ in log mass since each base contributes at most $\log(2m)$. Taking $m=\lfloor8P\rfloor$ gives $\theta(16P)-\theta(P)\gg P$. Hence the number of available primes is $\gg P/\log P$, more than $d$.
+
+\paragraph{The first selection.}
+For $a=0,\ldots,N-1$ take
+\[
+                   x_i(a)=\frac{(a+b_i)\bmod q_i}{q_i}
+\]
+with independent uniform shifts $b_i\bmod q_i$. Apply either the selected boxes in Section 4 or the product of intervals in Section 5. Delete the gaps around multiples of $1/M$. In each fixed one-dimensional cell of length $l>0$ used in either choice, the probability in that coordinate after the gaps is at least
+$l(1-O_k(d^{-1/8}+1/P))$. Indeed there are at most $M+1$ gap centers and the grid of mesh $1/q_i$ gives a counting error of at most two mesh lengths per interval. All cell lengths, however small, are fixed before $d$ grows. Independence, disjointness and (3) or (5) give a probability at least $\exp(-a_D d-o(d))$, where $a_D$ denotes the chosen cost. Some shifts attain at least this fraction of the $N$ integers. Finally keep a fullest interval of width $\delta_d$ for $\|x\|^2$ in $[0,d]$. The extra logarithmic loss is $O(\log d+d^{3/4})=o(d)$.
+
+\paragraph{Folding and the second selection.}
+Use
+\[
+       z_i(a)=q_i\{M x_i(a)\},\quad R(a)=\sum_i z_i(a)^2,
+       \qquad T=1+d\lceil16P\rceil^2 .
+\]
+Each $z_i(a)$ is an integer congruent to $M(a+b_i)$ modulo $q_i$. For a polynomial word of degree at most $D$ among the remaining integers, its images form a modular polynomial word. By the folding argument, each $z_i$ is an ordinary polynomial of degree at most $D$ on the $k$ times. If all these polynomials are constant, each difference of the original integers is divisible by $\prod_i q_i\ge N$, since the primes do not divide $M$. The word is then constant.
+
+Otherwise $R$ is a nonconstant polynomial of degree at most $2D$. Its top coefficient is a positive sum of squares, and $k>2D$ ensures the values cannot all coincide. They lie in $[0,T)$. Translate an extremal set for $R_{k,2D}(T)$ by the $2T-1$ possible shifts from $1-T$ to $T-1$. Each radius lies in exactly $R_{k,2D}(T)$ such translates. Restricting to the best translate therefore eliminates every forbidden nonconstant word and gives
+\[
+ \log\frac{N}{R_{k,D}(N)}
+   \le a_Dd+o(d)+\log\frac{T}{R_{k,2D}(T)},\qquad
+       \log T=2L/d+O_k(\log L).                                    \tag{6}
+\]
+Here the extra loss of at most $\log 2$ is included in $o(d)$.
+
+\section{Optimization and the dependence on $k$}
+For $j=0,\ldots,n-2$ take $D=2^j$, so $2D<k$. Let $a_j$ now denote the minimum of the cost in (5) and, when $4D<k$, the cost in (3). At degree $2^{n-1}$ use the singleton bound $R_{k,2^{n-1}}(N)\ge1$.
+
+If $s=n-1-j$ and the next stage has coefficient $B>0$ with power $1/s$ of $\log T$, choose $\gamma=1/(s+1)$ in (6). Rounding $d$ and adding $O_k(\log L)$ to $2L/d$ do not change the leading coefficient. Since $T\to\infty$, the resulting coefficient for power $1/(s+1)$ is at most
+\[
+                    \min_{t>0}\big(a_jt+B(2/t)^{1/s}\big).
+\]
+Differentiation gives the $(s+1)$st power of this minimum as
+$(s+1)^{s+1}2a_j B^s/s^s$. Multiplication from the terminal coefficient one yields the explicit bound
+\[
+            B_k\le n\left(2^{n-1}\prod_{j=0}^{n-2} a_j\right)^{1/n}.       \tag{7}
+\]
+
+\paragraph{Estimating the product.}
+Write $x=j/n$ and
+\[
+     f(x)=\begin{cases}
+             3x-1,&0\le x\le2/5,\\
+             (4x-1)/3,&2/5\le x\le1 .
+           \end{cases}
+\]
+For $x\le2/5$, $4D<k$ for all sufficiently large $n$, and (4) gives $\log_2 a_j\le n f(x)+\log_2 n+O(1)$. For $x>2/5$ we have $D^4>k$ and use (5) with $F=(k/D)^{1/3}$ to obtain the same inequality. The errors are absolute since $\log_2 k=n+O(1)$. The two branches agree at $2/5$. Piecewise linearity and bounded slope imply
+\[
+ \sum_{j=0}^{n-2}\log_2 a_j
+ \le n^2\int_0^1 f(x)\,dx+n\log_2 n+O(n)
+ =\frac{n^2}{5}+n\log_2 n+O(n).
+\]
+The two contributions to the integral are $-4/25$ and $9/25$. Substitution in (7) proves Theorem~\ref{main}, increasing the constant to cover small $n$.
+
+\paragraph{Scope.}
+The earlier restriction to interval costs and common recurrences for all squares gives a different optimization problem. Here boxes are selected jointly in $d$ dimensions. Their effect depends on the entire word. Thus a lower bound on the cost of the earlier class cannot be applied to (7). This construction leaves the asymptotic formula in problem 142 undetermined.
+\end{document}

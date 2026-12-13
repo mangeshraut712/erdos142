@@ -1,0 +1,599 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{How long must a density drop persist?}
+\author{Working paper on Erd\H{o}s problem 142}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+Let $r(n)=r_k(n)$ denote the maximum size of a subset of $[0,n)\cap\Z$
+with no $k$-term arithmetic progression of positive common difference.
+Fix $k\ge3$. Define the fractional loss on doubling and its minimum
+over a multiplicative interval by
+\[
+ D(n)=1-\frac{r(2n)}{2r(n)},\qquad
+ W_L(s)=\min_{n\in[s,Ls]\cap\Z}D(n)
+ \qquad(n,s\in\Z_{\ge1},\ L\ge1).
+\]
+Splitting the interval gives $D\ge0$. A smooth asymptotic of the
+form $r(n)\sim n\ell(n)$ with $\ell$ slowly varying would force $D(n)\to0$.
+One obstruction to proving this is that the density might lose a fixed
+fraction at infinitely many widely separated scales.
+
+\begin{theorem}\label{th:main}
+Let $\lambda>1$ solve $\lambda^2(\lambda-1)=1$ and put
+$L_0=2/\lambda=1.36465560\ldots$, $\tau=1/208$. For some $C_k$,
+\[
+ D(N)\le C_k\max_{1\le s\le2N}
+          \left(\frac{s}{2N}\right)^\tau W_{L_0}(s).
+ \tag{1}
+\]
+In particular $D(N)\to0$ if and only if $W_{L_0}(s)\to0$.
+\end{theorem}
+
+Indeed, split the maximum at a fixed large cutoff for one implication
+and take $s=N$ in the definition of $W$ for the other. If $D(N)\ge\delta>0$,
+some integer $s$ satisfies
+\[
+ 2N(\delta/C_k)^{208}\le s\le2N,\qquad
+ D(n)\ge(\delta/C_k)(2N/s)^\tau\quad(s\le n\le L_0s).
+ \tag{2}
+\]
+The conclusion is a necessary condition on exceptions. No step below
+proves the vanishing of the window minimum for the actual $r_3$.
+
+\begin{theorem}\label{th:bad}
+Let $\psi$ be increasing, continuous, unbounded and concave on $[0,\infty)$
+with $\psi(0)=0$ and $\psi(t)=O(\sqrt t)$ at infinity. There is a
+nondecreasing subadditive integer sequence $R$ starting at zero,
+with increments in $\{0,1\}$, whose linear interpolation satisfies
+$R(2xy)\ge R(x)R(y)$ for all $x,y\ge0$, and
+\[
+ \log(n/R(n))=\psi(\log n)+O_\psi(1).
+\]
+Using $R$ in the definitions of $D,W$, we have
+\[
+ \limsup_{n\to\infty}D(n)>0,\qquad
+ W_L(s)\longrightarrow0
+ \quad\left(L>\frac{233720000}{170703229}=1.36915980\ldots\right).
+ \tag{3}
+\]
+\end{theorem}
+
+Thus even two-sided constant-factor bounds for a chosen profile,
+such as $n\exp(-c\sqrt{\log n})$, would leave room for exceptions in
+this class. The sequence has no asserted realization by sets.
+The methods of the earlier companion note on density drops gave $4/3$
+in (1) and $726/527$ in (3). The new estimates leave a gap less than
+$0.00451$ for the threshold obtainable from the stated numerical
+properties alone. We give the details of both finite certificates.
+
+\section{Inequalities at three successive ratios}
+
+Put $r(0)=0$ and interpolate linearly. Then $r$ is nondecreasing,
+$1$-Lipschitz and subadditive on $[0,\infty)$. For subadditivity,
+split each unit square of the two arguments into triangles along the
+line where the sum is integral. The inequality is affine on each triangle
+and holds at the vertices. Put
+\[
+ \rho(m)=r(m)/m,\quad e(m)=2r(m)-r(2m),\quad
+ F_m(t)=r(t)-t\rho(m).
+\]
+We use upper bounds for $F_m$, which can have either sign. In particular
+$F_m(t)\le F_m(m\{t/m\})$ by subadditivity and $F_m(m)=0$.
+Here braces denote the fractional part. For $n\le m\le 2n$,
+splitting $2n$ at $m$ gives
+\[
+ F_m(t)\le F_n(t)+\frac{t}{m}\big(F_n(2n-m)+e(n)\big).
+ \tag{4}
+\]
+
+For real $m>0$ define
+\[
+ \eta(m)=\max_{m/4\le s\le m/2}\ \min_{s\le q\le L_0s}e(q).
+\]
+These extrema exist by continuity. Take $n$ to be the least point
+of $[m/2,m/\lambda]$ with $e(n)\le\eta(m)$. There is a $p$ with
+$n/L_0\le p\le m/2$ and $e(p)\le\eta(m)$. To see this, take $s$
+increasing to $n/L_0$ from below. In each corresponding interval
+a minimizer is less than $n$, hence below $m/2$ by minimality of $n$.
+Pass to a convergent subsequence.
+
+Iterate the rule for $n$, giving $m_0=m$, $m_1=n$, $m_2$, $m_3=w$, and
+so on. Write
+\[
+ x=m/n,\quad y=n/m_2,\quad z=m_2/w,\quad v=yz=n/w,\quad u=p/n.
+\]
+Each ratio $x,y,z$ is in $[\lambda,2]$. Thus
+\[
+ \lambda/2\le u\le x/2,\qquad (2u-1)v\ge\lambda^2(\lambda-1)=1.
+ \tag{5}
+\]
+The last inequality allows us to reduce a full copy of $w$.
+
+\paragraph{Three ways to estimate $F_n(tn)$.}
+Take $0\le t\le1$. For $t\ge u$, split off $p$ and use
+$2F_n(p)=F_n(2p)+e(p)$ to obtain
+\[
+ F_n(tn)\le \tfrac12F_n((2u-1)n)+F_n((t-u)n)+\tfrac12e(p).
+ \tag{6}
+\]
+If $uv\le2$, put $X=F_w((2u-1)n)$ and $Y=F_w(2w-p)$. Splitting $2p$
+at $n$ and $2w$ at $p$ gives
+\[
+ -F_w(n)\le X-2F_w(p)+e(p)\le X+2Y+e(p)+2e(w).
+\]
+By the exact change of slope $F_n(tn)=F_w(tn)-t F_w(n)$, we get
+\[
+ F_n(tn)\le F_w(tn)+t(X+2Y+e(p)+2e(w)).
+ \tag{7}
+\]
+When both restrictions hold, substitute (7) into (6) at $2u-1$
+and $t-u$. The resulting bound is
+\[
+ F_n(tn)\le F_w((t-u)n)+tX+(2t-1)Y+t e(p)+(2t-1)e(w).
+ \tag{8}
+\]
+We also use (7) on the first term of (6) alone, which bounds
+$\tfrac12(F_n((2u-1)n)+e(p))$ by
+$u X+(2u-1)Y+u e(p)+(2u-1)e(w)$.
+All coefficients used in passing to upper bounds are nonnegative.
+
+\section{A certificate for contraction}
+
+Use integers $A=702$, $B=479$ so $A/B<\lambda<(A+1)/B$, as checked
+by cubing in (5). Let $I_i=[i/B,(i+1)/B]$, $0\le i<B$. Use the $32$
+bins with endpoints $E_a/B$, where $E_a=A+5a$ for $0\le a\le31$
+and $E_{32}=2B$. Each bin is closed, with consistent choices at ties.
+
+Let $G_{ab,i}$ be an array of positive integers. For each pair of bins
+$b,f$ write
+\[
+ g_i=G_{bf,i},\quad g_i^*=\max_{a,b}G_{ab,i},\quad
+ c=\frac{E_bE_f}{B^2},\quad d=\frac{E_{b+1}E_{f+1}}{B^2}.
+\]
+Define
+\[
+ P(l,r)=\max_{\lfloor Bl\rfloor\le j<\ceil{Br}}g^*_{j\bmod B},
+ \qquad a_i=P(ci/B,d(i+1)/B).
+\]
+Here $0\le l<r$. This controls the excess on all fractional parts in
+the range, including a right endpoint at an integer because the excess
+there reduces to zero.
+
+\paragraph{Intermediate row for $A\le h<2B$.}
+For every $A\le j\le h$, put $l=\lfloor j/2\rfloor$. Call $j$
+admissible when $d(j+1)\le4B$. For such $j$, set
+\[
+ \begin{aligned}
+ X_j&=P\big(\max(1,c(j/B-1)),d((j+1)/B-1)\big),\\
+ Y_j&=P\big(2-d(j+1)/(2B),2-cj/(2B)\big).
+ \end{aligned}
+\]
+Start with $U_i=g_i$. If $h$ is admissible replace $U_i$ by the
+minimum of its value and
+\[
+ \ceil{\frac{B a_i+(i+1)\max_{A\le j\le h}(X_j+2Y_j)}{Bc}}.
+ \tag{9}
+\]
+For $i>\lfloor h/2\rfloor$ put $g'_{il}=\max(g_{i-l-1},g_{i-l})$
+and define $a'_{il}$ analogously. Let $V_{ij}$ be the minimum of
+the applicable rows below. Replace $U_i$ by the minimum of its
+value and $\max_{A\le j\le h}V_{ij}$.
+\[
+ \begin{array}{ll}
+ \ceil{g_{j-B}/2}+g'_{il} &\text{always},\\[3pt]
+ \displaystyle\ceil{\frac{(j+1)X_j+2(j+1-B)Y_j}{2Bc}}+g'_{il}
+                    &j\text{ admissible},\\[7pt]
+ \displaystyle\ceil{\frac{B a'_{il}+(i+1)X_j+(2i+2-B)Y_j}{Bc}}
+                    &j\text{ admissible}.
+ \end{array} \tag{10}
+\]
+
+\paragraph{Final row.}
+For each $a,b,i$, take $T_{ab,i}$ to be the maximum over $f$ and
+$E_a\le h<E_{a+1}$ of
+\[
+ \ceil{\frac{B\max_{j\in J}U_{j\bmod B}+(i+1)U_{2B-1-h}}{h}},
+ \qquad
+ J=\Z\cap\left[\left\lfloor\frac{ih}{B}\right\rfloor,
+                       \ceil{\frac{(i+1)(h+1)}{B}}\right).
+ \tag{11}
+\]
+Here $U$ uses $b,f,h$. This completes the definition of the operator
+$G\mapsto T(G)$.
+
+\paragraph{Finite calculation.}
+Start with all entries $10^6$ and perform 33 simultaneous applications
+of the operator. Denote the resulting array by $G$. A direct evaluation
+of $T=T(G)$ gives
+\[
+ \begin{aligned}
+ \#G&=490496,& \sum G&=286540840617,\\
+ \min G&=22680,&\max G&=1113615,\\
+ \min(99G-100T)&=697>0.
+ \end{aligned} \tag{12}
+\]
+There is no appeal to convergence. The accompanying \texttt{window.cpp}
+creates $G$ and checks (12). The independent \texttt{check\_window.py}
+reads just $G$ and checks all $125566976$ candidates in (11). It computes
+the range maxima using pairs of overlapping intervals of power-of-two
+lengths. All divisions specifying integer bounds use integer arithmetic.
+In particular $T\le\gamma G$ with $\gamma=99/100$.
+
+\section{Applying the certificate}
+
+Let $b_j$ be the bin of $m_j/m_{j+1}$ and define
+\[
+ A_j=\max_{i,\ t\in I_i}
+        \frac{F_{m_j}(tm_j)}{m_jG_{b_j b_{j+1},i}}\ge0.
+\]
+Set $(a,b,f)=(b_0,b_1,b_2)$ and $K=\max(A_1,A_3)$. Choose $h$
+from bin $a$ with $x\in[h/B,(h+1)/B]$. We have $c\le v\le d$, and
+may place $2u$ in $[j/B,(j+1)/B]$ for some $A\le j\le h$. We claim
+\[
+ F_n(tn)\le nK U_i+e(p)+2e(w)\qquad(t\in I_i).
+ \tag{13}
+\]
+
+The initial value uses $A_1$. For admissible $j$, $uv\le2$, and
+(5) gives $v(2u-1)\ge1$. Reducing modulo $w$ in $X,Y$ gives
+$X\le wKX_j$, $Y\le wKY_j$. Similarly $F_w(tn)\le wK a_i$.
+When $h$ is admissible all possible $j$ are admissible, so
+(7) and $w\le n/c$ prove (9).
+
+If $i>\lfloor h/2\rfloor$, then $t\ge u$, $2u-1\in I_{j-B}$ and
+$t-u\in I_{i-l-1}\cup I_{i-l}$. In (10) the first row follows from (6),
+the second from the partial substitution following (8), and the third
+from (8). The error in each is at most $e(p)+2e(w)$. This proves (13)
+for the true $j$ and thus also after taking the maximum.
+
+For $F_m(tm)$ apply (4) at $tm$. Reducing modulo $n$ uses the cells
+in $J$ for $xt$ and cell $2B-1-h$ for $2-x$. Apply (13) twice and
+use $1/x\le B/h$. From (11) and (12) we obtain
+\[
+ A_0\le\gamma\max(A_1,A_3)+
+        \frac{e(n)+2e(p)+4e(w)}{m\min G}.
+ \tag{14}
+\]
+The same inequality holds starting from any later index.
+
+\paragraph{Iteration.}
+Set $M=2N$ and let $K_N$ denote the maximum in (1). For $6\le m\le M$
+one has
+\[
+ \eta(m)\le2r(m)K_N(4M/m)^\tau+4.
+ \tag{15}
+\]
+Indeed, take an integer minimizer $j$ for $W_{L_0}(\ceil{s})$
+with $s\in[m/4,m/2]$. We have $j\le L_0(s+1)\le m$. Clipping to
+$q=\min(j,L_0s)$ gives $e(q)\le e(j)+2(j-q)$ by monotonicity and
+the Lipschitz bound. Use $e(j)=2r(j)D(j)$.
+
+For every $\epsilon>0$, uniformly for $1\le t\le M$,
+\[
+ \rho(t)\ll_\epsilon (M/t)^\epsilon\rho(M).
+ \tag{16}
+\]
+To see this, for positive integers $a,b$ we have
+$r(2ab)\ge r(a)r(b)$ by taking all $x+2ay$ from two extremal sets.
+In a progression the second differences of the low digits are
+multiples of $2a$ of magnitude less than $2a$. These digits therefore
+form a progression and must be constant. The high digits must then
+also be constant. Further, $r(b)\gg_\epsilon b^{1-\epsilon}$.
+Take fixed $d>2/\epsilon$ and digits $0,\ldots,t_0-1$ in base $2t_0$
+where $t_0=\lfloor b^{1/d}/2\rfloor$ for large $b$. A squared-norm
+level has at least $t_0^d/(1+d(t_0-1)^2)$ points. The midpoint equation
+has no carries and strict convexity rules out nonconstant triples.
+Now use $a=\ceil{t}$ and $b=\lfloor M/(2a)\rfloor$ for $M\ge4a$.
+Otherwise monotonicity suffices.
+
+If $N<\ceil{k/2}$ then $D(N)=0$. Otherwise $K_N\ge M^{-\tau}/(2k)$,
+since every integer $j$ in the window at $s=\ceil{k/2}$ satisfies
+$j<k\le2j$. In (14) follow the larger descendant until $m<24$.
+Each previous $m$ has $m_2\ge m/4\ge6$. Use
+$e(n),e(p)\le\eta(m)$ and $e(w)\le\eta(m_2)$.
+By (15) the error in (14) is
+\[
+ \ll \rho(m)K_N(M/m)^\tau+1/m.
+\]
+The same bounds cover the terminal value since $1\le m<24$ there.
+Taking $t=1$ and the upper scale $m$ in (16) with exponent $\tau$
+absorbs $1/m$ into the first term up to a constant depending on $k$.
+
+Choose $\epsilon>0$ with $\gamma 8^{\tau+\epsilon}<1$,
+possible since $8\cdot99^{208}<100^{208}$. After $j$ choices the
+length is at least $M/8^j$. Equation (16) now gives
+\[
+ A_0\ll_k\rho(M)K_N\sum_{j\ge0}(\gamma8^{\tau+\epsilon})^j
+ \ll_k\rho(M)K_N.
+\]
+Since $F_M(N)=r(N)D(N)$ and $\rho(M)\le\rho(N)$, this proves (1).
+For sequences as in Theorem~\ref{th:bad} the same proof gives the
+estimate with $K_N+M^{-\tau}$, absorbing the rounding term directly.
+The bound $\log(n/R(n))=O(\sqrt{\log n})$ supplies the growth used
+in (16).
+
+\section{A construction with nearly the same window ratio}
+We prove Theorem~\ref{th:bad}. All finite decimals in the construction
+specify exact rational numbers. Put
+\[
+ \kappa=10^{-30},\qquad \sigma=1+10^{-8},\qquad X_0=\kappa^{-2}.
+\]
+Use three periodic arrays, indexed from zero modulo three,
+\[
+ \begin{aligned}
+ a&=(1.46075,1.46075,1.46744),\\
+ d&=(1.00582,1.00490,0.98928),\\
+ z&=(0.16880,0.18306,0.17036),\qquad
+ b_j=a_j a_0/2-10^{-7}.
+ \end{aligned}
+\]
+Let $x_0=X_0$ and $x_{j+1}=a_j x_j$ for all integers $j$. Fix integers
+$0=s_0<s_1<\cdots$ with nondecreasing successive gaps. They will
+be chosen later. Put $\mathcal J=\{3s_l:l\ge0\}$. Set $w_j=1$ for $j\le0$,
+$\eps_j=0$ for $j<0$, and use
+\[
+ \eps_j=\kappa\sigma^{-\operatorname{dist}(j,\mathcal J)},\qquad
+ w_{j+1}=(1-d_j\eps_j)w_j\qquad(j\ge0).
+\]
+
+Allow pieces of lengths $p x_j$, $p\in\{1,b_j\}$, with cost per unit
+length $w_j(1+\chi_{j,p}\eps_j)$, where
+$\chi_{j,1}=0$ and $\chi_{j,b_j}=z_j$.
+Define $f(t)$ to be the infimum cost of finite lists of pieces whose
+total length is at least $t$. Let $R(n)=\ceil{f(n)}$ at integers and use
+linear interpolation between them. Combining lists proves
+subadditivity. Arbitrarily short pieces at unit rate give $f(t)\le t$.
+Thus $f$ is nondecreasing and $1$-Lipschitz. The ceiling preserves
+subadditivity at integers, gives increments zero or one and permits
+the triangle argument for the interpolation.
+
+Absolute prices increase strictly with length, since
+$a_j(1-2\kappa)>b_j(1+\kappa)$. All pieces at indices at most $j$
+have rates at least $w_j$. Hence $f(x_j)=x_jw_j$ and $f(t)=t$
+up to $X_0$. Also $x_jw_j\to\infty$ by geometric growth.
+For $j\in\mathcal J$ take $n=\lfloor x_{j+1}/2\rfloor$. Then
+$f(n)\ge n w_j$ since every later piece costs more than $n w_j$.
+One piece at $j+1$ covers $2n$, so
+\[
+ D(n)\ge d_j\kappa-o(1)\ge0.98\kappa-o(1).
+ \tag{17}
+\]
+
+\begin{lemma}\label{le:double}
+For $j\ge24$ and $p\in\{1,b_j\}$ we have
+\[
+ f(2p x_j)=2p x_jw_j(1+\chi_{j,p}\eps_j).
+\]
+\end{lemma}
+
+\begin{proof}
+Use $x_j$ for the unit of length and $x_jw_j$ for the unit of cost.
+Set $T=2p$. Two copies suffice. A piece at index at least $j+2$
+already costs too much since
+$a_j a_{j+1}\ge2b_j+2\cdot10^{-7}$ and
+$w_{j+2}/w_j\ge (1-2\kappa)^2$. All remaining rates are at least
+$1-2\kappa$, so length exceeding $T+10^{-12}$ also costs too much.
+
+For a piece with index $j-h$, where $-1\le h<23$, define the length
+$u$ and number $q$ by
+\[
+ u=p'\frac{x_{j-h}}{x_j},\qquad
+ q=D_h+\chi_{j-h,p'},\qquad
+ D_h=\sum_{i=1}^h d_{j-i},\quad D_{-1}=-d_j.
+\]
+At all larger ages pool the lengths into $v\ge0$ with number $D_{23}$.
+Each rate is at least $1+(q-10^{-5})\eps_j$, with $q=D_{23}$ for the
+pooled terms. Indeed, for $0\le h\le23$ expand the product
+of inverse factors using $(1-x)^{-1}\ge1+x$. Each relevant $\eps$
+is at least $\sigma^{-23}\eps_j$, and
+$(1-\sigma^{-23})(1.02\cdot23+1)<10^{-5}$. For $h=-1$ the
+additional surcharge is at least
+$\chi_{j+1,p'}(1-2\kappa)\eps_j/\sigma$.
+For older pieces use just the last 23 inverse factors.
+
+The finite inequality we need is the following. Count pieces with
+multiplicity, with at most one occurrence of the particular piece
+$(h,p')=(0,p)$. Then
+\[
+ T\le\sum u+v\le T+10^{-12}
+ \quad\Longrightarrow\quad
+ \sum u q+vD_{23}\ge T\chi_{j,p}+10^{-3}.
+ \tag{18}
+\]
+The case with at least two copies already pays the required cost.
+Since $10^{-5}(T+10^{-12})<10^{-3}$, (18) proves the lower bound.
+
+\paragraph{Verification of (18).}
+There are six cases from the phase and type. For each, order the
+48 types by increasing $(q,u)$ and then the two indices. The relaxed
+last rate $D_{23}$ exceeds all 48. At a node with remaining length
+$r$ and accumulated surcharge $s$, try each multiplicity from
+$0$ to $\lfloor(r+10^{-12})/u\rfloor$ and recurse with $r$ decreased
+by the length taken and $s$ increased by that length times $q$.
+At every node, including the final relaxed variable, a lower bound is
+\[
+ s+q\begin{cases}
+ \max(r,0)&q\ge0,\\
+ r+10^{-12}&q<0.
+ \end{cases}
+\]
+Prune if it is at least the right side of (18). At the last node
+this bound is exact since $v$ is real and $D_{23}>0$.
+Starting with $r=T,s=0$, allowing also the double case as a check,
+the rational recursion gives
+\[
+ \begin{array}{c|rr|rr|rr}
+ j\bmod3&\multicolumn{2}{c|}{0}&\multicolumn{2}{c|}{1}&\multicolumn{2}{c}{2}\\
+ p&1&b_j&1&b_j&1&b_j\\\hline
+ \text{nodes}&130&148&152&177&147&144\\
+ \text{pruned}&11&16&12&22&15&15\\
+ \text{surviving leaves}&1&1&1&1&1&1
+ \end{array}
+\]
+Each surviving leaf is precisely two copies of the target and no other
+discrete pieces. Thus (18) holds. The source \texttt{check\_prices.py}
+uses integers with common denominators. A separate encoding of the
+negation of (18) in \texttt{check\_prices\_z3.py} gives six unsatisfiable
+mixed integer linear systems.
+\end{proof}
+
+By subadditivity the lemma forces the corresponding single-piece
+equality at $p x_j$. Taking $n=\ceil{p x_j}$ gives
+$R(n)\le p x_jw_j(1+\chi_{j,p}\eps_j)+2$ and
+$R(2n)\ge 2p x_j w_j(1+\chi_{j,p}\eps_j)$. Thus $D(n)\to0$
+along these samples. The successive unrounded ratios are $b_j,a_j/b_j$,
+whose maximum is $233720000/170703229$. Rounding changes the ratios
+by $o(1)$. Every sufficiently late window of any fixed larger ratio
+contains a sample. Together with (17) this proves (3).
+
+\section{Keeping the product inequality for arbitrary peak spacings}
+
+For $j\ge0$ set $u_j=\log(1/w_j)$. We establish a uniform estimate
+independent of the spacings,
+\[
+ u_{i+h}-u_i\le u_h+10^{-20}\qquad(i,h\in\Z_{\ge0}).
+ \tag{19}
+\]
+The distinction between absolute prices and rates in the construction
+allows the peaks to become sparse while preserving (18).
+
+\paragraph{A prefix estimate.}
+Fix $r\in\{0,1,2\}$ and $q\in\Z_{\ge0}$. Consider the indicator of
+$\operatorname{dist}(3n+r,\mathcal J)\le q$ on $n\ge0$.
+Writing $l=\lfloor(q+r)/3\rfloor$, $b=l+\lfloor(q-r)/3\rfloor+1$,
+this equals the indicator at $n+l$ of
+\[
+ \bigcup_{m\ge0}[s_m,s_m+b)\cap\Z .
+\]
+For $b=0$ the union is empty. Otherwise the first consecutive run
+of ones has length at least $b$ and all further runs have length $b$,
+because the gaps $s_{m+1}-s_m$ are nondecreasing. The intervening
+runs of zeros have nondecreasing lengths. It follows that an interval
+of $a$ indices has at most as many ones as the prefix of length $a$.
+Indeed, starting after the first run, $t$ successive ones must cross
+at least $\lfloor(t-1)/b\rfloor$ gaps, each at least as long as the
+corresponding gap encountered from the start. Starting in the first
+run can only shorten the initial supply of ones. The conclusion
+also holds for one infinite run.
+
+The counts of residue $r$ in $[i,i+h)$ and $[0,h)$ differ by at most
+one. Applying the prefix estimate and then discarding at most $l$
+initial indices, the first interval has at most $l+1\le q+1$ more
+hits at level $q$ than the second. For the cost in phase $r$, put
+\[
+ t_{r,q}=-\log(1-d_r\kappa\sigma^{-q}).
+\]
+At distance $a$ the cost $t_{r,a}$ is the sum of the positive
+differences $t_{r,q}-t_{r,q+1}$ over $q\ge a$. Hence the excess
+in (19) is at most
+\[
+ \sum_{r=0}^2\sum_{q\ge0}(q+1)(t_{r,q}-t_{r,q+1})
+ =\sum_{r=0}^2\sum_{q\ge0}t_{r,q}
+ \le 6\kappa\sigma/(\sigma-1)<10^{-20}.
+\]
+The tests in \texttt{check\_bursts.py} check finite examples of the
+prefix argument. Its proof holds for every length.
+
+\paragraph{Comparison with the primary pieces.}
+Let $j(t)=0$ when $t<X_0$ and otherwise take $j$ with $x_j\le t<x_{j+1}$.
+For $t>0$ we have
+\[
+ (1-100\kappa)t w_{j(t)}\le R(t)\le (1+100\kappa)t w_{j(t)}.
+ \tag{20}
+\]
+Below $X_0$ this is exact at rate one. For $j=j(t)$ and $t\ge X_0$,
+any cover costs at least $t w_{j+1}$ by considering whether a piece
+of index at least $j+1$ occurs. For the other direction take primary
+lengths $x_j,x_{j-1},\ldots$ greedily, at most one of each since
+$a_i<2$. The residual tends to zero and can be covered at arbitrarily
+small cost. The excess over $t w_j$ is bounded by
+\[
+ x_jw_j\sum_{h\ge1}a_0^{-h}\big((1-2\kappa)^{-h}-1\big)
+ \le50\kappa x_jw_j.
+\]
+Rounding and interpolation change $f$ by at most two, which is
+absorbed since $x_j w_j\ge X_0$.
+
+Write $\alpha=(a_0 a_1 a_2)^{1/3}$. We have
+$\tfrac12 X_0\alpha^j\le x_j\le2X_0\alpha^j$
+by periodicity, by checking residues $0,1,2$. For $i=j(x)$, $h=j(y)$,
+\[
+ 2xy\le8X_0^2\alpha^{i+h+2}<x_{i+h+500}
+\]
+since $1.46^{498}>16X_0$. Each increase in $u$ is at most $2\kappa$.
+By (19) and (20), when $x,y>0$,
+\[
+ \frac{R(2xy)}{R(x)R(y)}
+ \ge\frac{2(1-100\kappa)}{(1+100\kappa)^2}
+               \exp(-10^{-20}-1000\kappa)>1 .
+\]
+If an argument is zero the product inequality is automatic.
+
+\section{Choosing the loss profile}
+
+The total cost of an isolated peak in the sequence of logarithmic
+increments is the finite positive number
+\[
+ Q=\sum_{j\in\Z}-\log(1-\kappa d_{j\bmod3}\sigma^{-|j|}).
+\]
+All peak positions are multiples of three, so this number is the same
+for each peak. Define the increasing convex function
+$F(y)=\psi^{-1}(Qy)/(3\log\alpha)$ for $y\ge0$.
+Unboundedness and concavity ensure strict increase of $\psi$.
+Choose
+\[
+ s_0=0,\qquad s_{l+1}-s_l=\ceil{F(l+1)-F(l)}.
+\]
+These are positive nondecreasing integers. We have
+$F(l)\le s_l\le F(l)+l$. Moreover $F(l)\gg_\psi l^2$ for large $l$,
+so by convexity $F(l+1)-F(l)\ge F(l)/l\gg_\psi l$.
+
+For $3s_l\le j<3s_{l+1}$ we claim
+\[
+ u_j=Ql+O_\psi(1).
+ \tag{21}
+\]
+Assign each nonnegative index to its nearest peak, breaking ties
+consistently. Its logarithmic increment is exactly the cost at
+the corresponding offset from that peak. A complete group around
+peak $3s_m$, $m\ge1$, misses from $Q$ at most the two tails beyond
+half of its neighboring gaps, up to endpoint rounding. Each tail
+is $O_\psi(\sigma^{-c_\psi m})$ by the lower bound on the gaps,
+so the total error is bounded. The first group and at most two
+partially counted or boundary groups change the comparison by
+$O(Q)$. This proves (21).
+
+Finally $3s_l\log\alpha=\psi^{-1}(Ql)+O(l)$.
+For $t>0$, $b\ge0$, concavity gives
+$\psi(t+b)-\psi(t)\le b\psi(t)/t$.
+Thus $\psi(3s_l\log\alpha)=Ql+O_\psi(1)$ since
+$\psi^{-1}(Ql)\gg_\psi l^2$. The same estimate with $l+1$ and
+monotonicity give $\psi(j\log\alpha)=Ql+O_\psi(1)$ throughout
+that gap. For $j=j(n)$ we have $\log n=j\log\alpha+O(1)$ as
+$n\to\infty$. A bounded shift changes $\psi$ by a bounded amount.
+Now (20) and (21) give
+$\log(n/R(n))=\psi(\log n)+O_\psi(1)$, proving
+Theorem~\ref{th:bad}.
+
+\paragraph{Scope.}
+The certificate uses subadditivity at many nearby lengths. It leaves
+the following arithmetic question for $k=3$. Can the actual maxima
+lose a fixed fraction at every doubling in one of the intervals (2)
+at arbitrarily large scales? The second theorem shows why a bound
+on the growth of the extremal function, even one accurate to constant
+factors in the stated range, would require further structural
+information to answer that question.
+\end{document}

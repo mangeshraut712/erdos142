@@ -1,0 +1,455 @@
+\section{Moving the upper cut and estimating the guard loss}
+\label{sec:official142-slab-refinement}
+
+A small cut at the bottom of the base sheet lets us move the upper
+cut of (T24) to the left. The saving at the top exceeds the area lost
+at the bottom. We can also extend the third sheet to the left of
+$x=1-b$. Using different guard widths on the two added sheets gives
+an explicit second term in the resulting upper bound for the loss.
+
+Write $g$ for the constant in (T33) below, $A_0=\log(1/g)$ and
+$L=\log N$. We obtain
+\[
+ \begin{aligned}
+ \log(N/r_3(N))
+  &\le 2\sqrt{A_0L}
+       +\frac{2\sqrt{C Q}}{A_0^{1/4}}L^{1/4}+O(\log L),\\
+ g&>0.29742405,\qquad
+ 2\sqrt{A_0}<2.202360,\qquad
+ \frac{2\sqrt{C Q}}{A_0^{1/4}}<0.522 .
+ \end{aligned}                                                    \tag{T32}
+\]
+This is a lower bound on the unrestricted cardinality. The two
+coefficients describe this construction and need not be optimal.
+
+\paragraph{Choice of regions.}
+Use the coordinates and labels of (T23), including $J=2x+y$,
+$S=x+y$. Choose the parameters
+\[
+ \begin{gathered}
+ b=0.37,\quad A=1-b,\quad a=1-2b,\quad
+ D=0.169,\quad \nu=0.35,\quad \ell=0.15,\quad q=D-\ell,\\
+ M=\ell^2/(2\nu),\qquad
+ C=2b-D^2/\nu,\qquad \tau=0.35,\qquad
+ Q=(b+M/2)\tau/(4g).
+ \end{gathered}
+\]
+Use $p(s)=Ds-\nu s^2/2$ up to $s=D/\nu$ and the constant
+$D^2/(2\nu)$ thereafter. Thus $p(C)+C/2=b$,
+$D/\nu<C<0.66$, and $p(0.8)+0.4<1/2$.
+Allow slopes $0\le s\le0.8$ in the hinges
+$h_s=[y-1+s(x-1/2)+p(s)]_+$. For $d\ge0$ the deletion height
+on the line $x=1/2-d$ remains
+$f(d)=\max_s(p(s)-sd)=(D-d)_+^2/(2\nu)$.
+
+Define two functions on the whole real line by
+\[
+ V(u)=\min\left(M,\frac{(\ell-u)_+^2}{2\nu}\right),\qquad
+ B(t)=M-V(t).
+\]
+The function $V$ is nonincreasing, constant to the left of zero,
+convex on $[0,\infty)$ and Lipschitz with constant
+$\ell/\nu<0.43$. In particular
+\[
+                  V(u)-B(t)\le V(u+t)\qquad(u,t\in\mathbb R).
+\]
+For $t\le0$ this is monotonicity. For $t>0$ the drop over length
+$t$ is largest starting at zero, by convexity on the right and
+constancy on the left.
+
+Use as the base $T\subset[0,1)^2$ the points satisfying
+\[
+ \begin{gathered}
+ a+B(x-a/2+q)\le J\le3-b-V(2x-1-A)/2,\\
+ y\le1-f(1/2-x)\quad\text{when }x\le1/2 .
+ \end{gathered}
+\]
+For a large parameter $\lambda$ write $\epsilon=\lambda^{-2}$
+and $\eta=\tau/\lambda$. Keep the base label $(0,0)$ on $T$
+and the label $(1,1)$ on
+\[
+          E=\{(x,y)\in T:x>1/2,\quad
+                    J>2-V(x-1/2-q)+\epsilon\}.
+\]
+The height gained at $x=1/2+d$ before applying the guard is
+$V(d-q)=\min(M,f(d))$.
+
+For the third label $(1,0)$ write $x=A+d$ and take
+$-M/2<d<b$. Put
+\[
+ T_d=d+V(d)/2,\qquad
+ p(c)+xc/2=T_d,\qquad
+ Y(d)=1-T_d+(1-x)c/2 .
+\]
+Here $c=c(d)$ is unique in $(0,C)$. Indeed $T_d>0$, and at $C$
+the left side minus $T_d$ is
+$(b-d)(1-C/2)-V(d)/2$, positive also for $d\le\ell$
+since $b-\ell=0.22$. Use
+$R=\{(x,y)\in T:-M/2<d<b,\ y>Y(d)+\eta\}$.
+The unguarded height $1-Y=p(c)+(x-1/2)c$ is positive.
+We have $Y\ge A$ since $Y\ge1-\ell-M/2$ for $d\le\ell$
+and $Y\ge1-d$ otherwise. Finally
+$3-b-2x-Y=(b-d)(1-c/2)+V(d)/2>0$.
+
+\paragraph{Area including the two corner cuts.}
+Let $I_0=\ell^3/(6\nu)$,
+$r_0=\sqrt{(2\nu-\ell)^2+4\nu q}-(2\nu-\ell)$ and
+\[
+  K_{\rm low}=\frac{\ell r_0^2}{2\nu}-\frac{r_0^3}{6\nu}
+                       -(r_0-q)^2 .
+\]
+The limiting Haar mass of the three sheets is
+\[
+ \begin{aligned}
+ 4g={}&1+b-\tfrac32 b^2-\frac{D^3}{6\nu}-K_{\rm low}
+             +(Mq+I_0)\\
+      &+\int_{-M/2}^b\big(1-Y(d)\big)\,dd
+              -\frac{b^2}{4}-3\left(\frac{M^2}{16}+\frac{I_0}{4}\right).
+ \end{aligned}                                                     \tag{T33}
+\]
+In fact start with the base on $a\le J\le3-b$ and the second sheet
+on its part $J>2$. Together their area is $1+b-3b^2/2$.
+The cut at $x\le1/2$ removes $\int_0^D f(d)\,dd=D^3/(6\nu)$.
+To compute the extra lower cut put $t=x-a/2+q$. Its new lower
+bound on $y$ is $B(t)-2(t-q)$. This function decreases and vanishes
+at $r_0\in(q,\ell)$. On $[0,r_0]$ integrate
+$B(t)=\ell t/\nu-t^2/(2\nu)$, then subtract
+$\int_q^{r_0}2(t-q)\,dt$ to count only the extra loss.
+The changed portion is confined to $x<0.14$, $y<0.05$ and meets
+neither the left deletion nor the added sheets. On the second sheet
+the gain $\int_0^D V(d-q)\,dd=Mq+I_0$ is inside the square
+because the lower boundary $1-2d-V(d-q)$ is positive there.
+The third sheet contributes the integral in (T33) less the original
+upper corner $J>3-b$, of area $b^2/4$.
+
+The final upper cut uses $h=3-b-J$, $u=2x-1-A$ and $1-y=h+u$.
+The region $0\le h<V(u)/2$, $h>-u$ has area $M^2/16+I_0/4$
+by the Jacobian $1/2$ as in (T24). It lies at $0.80<x<0.90$
+and meets all three sheets throughout, up to null edges.
+Indeed there $d=x-A>\ell$ and
+$3-b-2x-Y\ge(1-x)(1-C/2)>M/2$.
+This proves (T33). The guarded mass $g_\lambda$ therefore satisfies
+\[
+   g_\lambda\ge g-\tfrac14\big((b+M/2)\eta+\epsilon/2\big).
+                                                                  \tag{T34}
+\]
+
+\paragraph{The changed carry tests.}
+Use $D_2$ for the midpoint second difference and
+$\delta=D_2(x,y)$, to distinguish the operator from the parameter
+$D$. Write $e,v$ for the endpoints and $m$ for the midpoint.
+If $e\in E$ at $x_e=1/2+d$ and $v$ is on the base, then
+$\delta=(-1,-1)$ would require, with $t=x_v-a/2+q$,
+\[
+  2h_m=2(3-b)-3-J_e-J_v
+       < V(d-q)-B(t)\le V(d-q+t)=V(2x_m-1-A).
+\]
+This contradicts the upper cut. When $\delta=(-1,1)$,
+$x_v<1/2-d$. All hinges vanish at $v$, so
+$S_v<3/2-d-p(s)+sd$ for every slope.
+Maximizing $p(s)-sd$ gives $S_e-S_v>\epsilon$ because
+$f(d)\ge V(d-q)$.
+
+For $e\in R$ at $x=A+d$ and $v\in E$, the carry $(0,-1)$
+requires $y_e+y_v<1$. If $x_v\le1/2+D$ this is impossible since
+$y_v>1-2D-M$ and $y_e>A$. Otherwise $J_v>2$ and
+\[
+   2h_m=1-y_e-2d-(J_v-2)<V(d)/2-d<V(d)
+                      \le V(d+x_v-1)=V(2x_m-1-A).
+\]
+Here the strict inequality uses $T_d>0$.
+
+For $e\in R$ and $v$ on the base, the carry $(-1,0)$ gives
+$2x_m-1-A=d+x_v$ and $1-y_m=d+x_v+h_m$.
+Using $h_m\ge V(d+x_v)/2$ and the Lipschitz bound for $V$ gives
+for every $0\le s\le0.8$
+\[
+ \begin{aligned}
+ y_m-1+s(x_m-1/2)+p(s)
+ &\le p(s)+xs/2-T_d+
+           \big(0.43/2-1+s/2\big)x_v\\
+ &\le (x/2+p'(c))(s-c).
+ \end{aligned}
+\]
+The last step uses concavity. At $e$, $h_c(e)=y_e-Y(d)>\eta$.
+All other cases have $D_2h_s\ge0$. Opposite signs give
+$x_m<1/2$ or $y_m<1/2$ so the hinges vanish at $m$.
+Nonnegative carries preserve the affine inequality, and equal
+labels give ordinary convexity.
+
+\paragraph{A quantitative guard.}
+For the single negative carry set
+\[
+     H=\int_0^{0.8} e^{\lambda(C-s)}h_s\,ds,\qquad
+     z=x-1/2+p'(c),\qquad T'=x+2p'(c).
+\]
+We show uniformly that
+\[
+      z\log(T'/z)<0.349<\tau .                                    \tag{T35}
+\]
+If $p'(c)=0$, the quantity is
+$(x-1/2)\log(x/(x-1/2))\le(\log 2)/2$
+by monotonicity. Otherwise
+\[
+        (T')^2=(A+2D+d)^2-8\nu\big(d+V(d)/2\big).
+\]
+For $-M/2\le d\le0$ the quadratic on the right is convex, so
+its maximum is at an endpoint and gives $T'<0.952$.
+Here $z=(x-1+T')/2\le0.291$. Since
+$z\log(0.952/z)$ increases up to $0.952/\mathrm e$, the upper
+bound is $0.291\log(0.952/0.291)<0.349$.
+For $0\le d\le\ell$ the squared expression equals
+$(A+2D+d)^2-8\nu d-2(\ell-d)^2$ and decreases.
+For $\ell\le d\le b$ it is convex. Evaluation at $0,\ell,b$
+gives $T'<0.945$, so $z\log(T'/z)\le0.945/\mathrm e<0.349$.
+
+The midpoint bound just proved implies
+\[
+         2H(m)\le T'e^{\lambda(C-c)}/\lambda^2 .
+\]
+The derivative of $p$ is $\nu$-Lipschitz. At $e$ and $s=c+t/\lambda$
+the affine argument of the positive part is at least
+$(\tau+zt)/\lambda-\nu t^2/(2\lambda^2)$.
+Consequently
+\[
+     H(e)\ge\frac{e^{\lambda(C-c)}}{\lambda^2}
+             \left(z e^{\tau/z}-O(1/\lambda)\right).
+\]
+Indeed integrate the lower bound with weight $e^{-t}$ from
+$-\tau/z$ up to $\lambda(0.8-c)$.
+If part of this range gives $s<0$, extend $p$ linearly there with
+slope $D$. The argument at $e$ is negative there, hence the lower
+bound contributes at most zero. The upper tail beyond
+$\lambda(0.8-c)$ is exponentially small since $C<0.66$.
+The identity
+$\int_{-\tau/z}^\infty e^{-t}(\tau+zt)\,dt=ze^{\tau/z}$
+and $z>0.11$ give uniformity.
+By (T35), $ze^{\tau/z}-T'$ has an absolute positive lower bound.
+Since $c\le C$, this proves $D_2H\gg\lambda^{-2}$.
+
+With $B_0=32/\epsilon^2$, take $F_0$ of the proof of (T22)
+with $B_0$ in place of $B$. The opposite-sign gap above is
+$\epsilon$, so the same estimates give $D_2F_0>1$ at all
+different-label carries except $(-1,0)$.
+The range of $F_0$ is $O(\lambda^4)$.
+Thus for an absolute constant $K$ large enough,
+$F=F_0+K\lambda^6 H$ has $D_2F>1$ on all different-label
+triples and the original quadratic lower bound on equal labels.
+Its range length is $O(\lambda^6e^{\lambda C})$.
+
+\paragraph{Slab loss and arithmetic bounds.}
+Take $r$ nearest to $\sqrt{L/A_0}$ and
+$\lambda=\sqrt{rQ/C}$. The same rotation and width as in (T22)
+give
+\[
+   \log(N/r_3(N))\le r A_0+L/r+rQ/\lambda+\lambda C
+                              +O(r/\lambda^2+\log r).
+\]
+Here (T34) gives the term $rQ/\lambda$ by expansion of the
+logarithm. This proves (T32) before the numerical evaluations.
+
+For a reproducible enclosure of (T33) use midpoint quadrature with
+$1024$ equal intervals on each of $[-M/2,0]$ and $[0,b]$.
+On each interval of smoothness,
+$|T_d'|\le1$, $|T_d''|\le1/(2\nu)$ and
+\[
+  (p'(c)+x/2)c'=T_d'-c/2,\qquad
+  (p'(c)+x/2)c''=T_d''-p''(c)(c')^2-c' .
+\]
+Since $x/2>0.30$, $|p''|\le\nu$ and $T_d'\ge1-\ell/(2\nu)$,
+$0<c'\le10/3$, $|c''|<29$ and $|Y''|<11$.
+The first derivatives match across $d=\ell$ and the join of
+the two formulas for $p$. Hence the midpoint error is at most
+$11((M/2)^3+b^3)/(24\cdot1024^2)$, by integrating the quadratic
+remainder on each cell. At each midpoint one may bracket $c$ by
+$48$ bisections of $[0,C]$ using the monotone defining equation.
+Likewise bracket $r_0$ by bisection on $[q,\ell]$.
+Including the quadrature error gives
+$0.29742405<g<0.29742408$.
+For example, to bound the logarithm use
+$\log(1/g)=2\sum_{i\ge0}t^{2i+1}/(2i+1)$,
+$t=(1-g)/(1+g)$, with the tail from $i=20$ bounded by
+$2t^{41}/(41(1-t^2))$. Substitution gives both numerical
+inequalities in (T32).
+
+For the polynomial lift one may use $g$ instead of $g_\ddagger$.
+The changes are piecewise Lipschitz cuts, with the derivative bound
+for $Y$ just proved. The grid argument at fixed $\lambda$ therefore
+applies unchanged, followed by $\lambda\to\infty$.
+
+\subsection{Using curvature at the selected midpoint}
+
+Adding the squares of the hinges gives curvature in both coordinates
+where a hinge is active. This allows a larger width in a random
+rotation and deletion argument. Also the guard can depend on $d$.
+In the notation of (T35) set
+\[
+ \tau_1(d)=z\log(T'/z)+0.0005,\qquad
+ Q_1=\frac1{4g}\int_{-M/2}^b\tau_1(d)\,dd,\qquad
+ \mu_0=0.0427 .
+\]
+Here $T'$ denotes the quantity $x+2p'(c)$ throughout. We claim
+\[
+ \begin{aligned}
+ \log(N/r_3(N))&\le 2\sqrt{A_0L}
+  +\frac{2\sqrt{(C-\mu_0)Q_1}}{A_0^{1/4}} L^{1/4}+O(\log L),\\
+ &\hspace{12mm}\frac{2\sqrt{(C-\mu_0)Q_1}}{A_0^{1/4}}<0.494 .
+ \end{aligned}                                                     \tag{T36}
+\]
+This changes the upper bound for the term of order $L^{1/4}$ at
+the same exact leading coefficient.
+
+\paragraph{Two modifications to the separating function.}
+Keep $\epsilon=\lambda^{-2}$ on $E$ and use
+$\eta(d)=\tau_1(d)/\lambda$ on $R$. Thus
+$\log(1/g_\lambda)\le A_0+Q_1/\lambda+O(\lambda^{-2})$
+for the new guarded mass. Replace $H$ in the definition of $F$ by
+\[
+               H_1=\int_0^{0.8}e^{\lambda(C-s)}(h_s+h_s^2)\,ds .
+\]
+Taking the square of a nonnegative hinge preserves every
+nonnegative-defect case. In the carry $(-1,0)$, the new positive
+contribution needed at $e$ already follows from the unsquared
+hinge, since
+$z e^{\tau_1(d)/z}=T'e^{0.0005/z}$ exceeds $T'$ by a uniform
+positive amount. The estimate leading to (T35) is uniform for
+this choice since $0<\tau_1(d)<0.35$ and $z>0.11$.
+The additional midpoint cost is at most
+\[
+  2\int_c^{0.8} e^{\lambda(C-s)}(T'/2)^2(s-c)^2\,ds
+                \le (T')^2 e^{\lambda(C-c)}/\lambda^3 .
+\]
+Therefore the same scaling $K\lambda^6$ with a sufficiently large
+absolute $K$ still gives $D_2F>1$ for different endpoint labels.
+The range remains $O(\lambda^6e^{\lambda C})$.
+
+\paragraph{A weight on the midpoint.}
+For $j=0,\ldots,31$ set $s_j=jC/32$. On a retained point define
+\[
+     w_\lambda=\frac C{32}\sum_{j=0}^{31}
+             \mathbf 1_{\{x>1/2,\ h_{s_j}>2/\lambda\}} .
+\]
+When $w_\lambda>0$, it equals $C-s_j$ for the first qualifying $j$
+by monotonicity in the slope. With respect to normalized measure
+on the guarded block we have
+\[
+                   \liminf_{\lambda\to\infty}
+                             \mathbb E w_\lambda>0.0427 .            \tag{T37}
+\]
+Here is a finite lower sum for this assertion. In the limit the
+condition on a hinge becomes $h_{s_j}>0$, by bounded convergence
+as the guards vanish. For $0\le i<64$ put $x_i=1/2+i/128$ and
+$x_i^+=x_i+1/128$. Use
+\[
+ \begin{aligned}
+ U_i&=\min(1,3-b-2x_i^+-V(2x_i^+-1-A)/2),\\
+ L_{i,0}&=0,\qquad L_{i,1}=2-2x_i-V(x_i-1/2-q),\\
+ L_{i,2}&=\begin{cases}1&x_i\le A-M/2,\\Y(x_i-A)&x_i>A-M/2,\end{cases}\\
+ Z_{ij}&=1-p(s_j)-s_j(x_i-1/2).
+ \end{aligned}
+\]
+The upper height of $T$ is nonincreasing on $x>1/2$ by the
+Lipschitz bound on $V$. Its lower cut there is automatic.
+The bottom of $E$ is nonincreasing for the same reason, and $Y$
+decreases since
+$Y'=-T_d'-c/2+(1-x)c'/2<0$ by the derivative bounds above.
+The lower height needed for hinge activation is nonincreasing as
+well. Hence the limiting expectation is at least
+\[
+     \frac{C}{32\cdot128\cdot4g}
+        \sum_{i=0}^{63}\sum_{j=0}^{31}\sum_{k=0}^2
+                    [U_i-\max(L_{i,k},Z_{ij})]_+
+           >0.04279 .
+\]
+The last comparison uses $g<0.29742408$ and the upper bracket for
+$c$ after the same $48$ bisections as in (T33). Endpoints of bins
+do not affect the areas. This proves (T37).
+
+\paragraph{Curvature in a short triple.}
+Suppose the total defect on a product of $r$ blocks is at most
+$2W<1$ with $\lambda\sqrt W\to0$. Then all endpoint labels agree
+blockwise. In any one block let $(a_1,a_2)$ be the difference of
+the two projected endpoints. Ordinary quadratic curvature gives
+$a_1^2+a_2^2\le4W$ and the projected midpoint is their average.
+If the midpoint weight $w_\lambda$ is positive, use its first
+qualifying slope $s_j$. On $[s_j,s_j+1/\lambda]$ the hinge
+remains positive at the midpoint by monotonicity, and is positive
+at both endpoints since its affine argument changes by $O(\sqrt W)$.
+These slopes lie below $0.8$ for large $\lambda$. On them the defect
+of the squared hinge is $(a_2+s a_1)^2/2$. Moreover
+\[
+ \int_{s_j}^{s_j+1/\lambda}(a_2+s a_1)^2\,ds
+  =\frac1\lambda\left(a_2+(s_j+1/(2\lambda))a_1\right)^2
+                     +\frac{a_1^2}{12\lambda^3}
+  \gg \frac{a_1^2+a_2^2}{\lambda^3}.
+\]
+The exponential weight throughout the interval is at least
+$e^{\lambda w_\lambda-1}$. Multiplication by $K\lambda^6$ and
+the original quadratic term give, also at weight zero,
+\[
+                 D_2F\gg e^{\lambda w_\lambda}(a_1^2+a_2^2).
+\]
+
+\paragraph{Counting and deleting progressions.}
+Take $r$ nearest to $\sqrt{L/A_0}$,
+$\lambda=\sqrt{rQ_1/(C-\mu_0)}$ and
+$W=c_0r N^{-1/r} e^{\lambda\mu_0}$ with $c_0>0$ a sufficiently
+small absolute constant. Then $\lambda\sqrt W\to0$.
+By (T37), independence and the boundedness of the weights, the
+condition $\sum_i w_{\lambda,i}\ge r\mu_0$ keeps at least
+three quarters of the product mass for large $r$.
+Intersect it with a window of length
+$O(\sqrt r\lambda^6e^{\lambda C})$ retaining three quarters
+of the mass by variance, and subdivide into width-$W$ slabs.
+Some such slab with the weight condition has Haar measure
+\[
+                    \gg g_\lambda^r W/(\sqrt r\lambda^6 e^{\lambda C}).
+\]
+
+Use independent uniform initial translation and rotation $\theta$.
+For a fixed integer midpoint and positive step $h$, condition on the
+actual selected torus midpoint. Then $4h\theta$ remains uniform.
+The distance to zero of each component of $4h\theta$ is at most
+the corresponding absolute projected endpoint difference on a
+retained triple. Thus the centered lift of this step belongs to
+an ellipsoid in $2r$ dimensions with squared radius $O(W)$ and
+quadratic weights $e^{\lambda w_{\lambda,i}}$ repeated twice per block.
+Its volume is at most
+\[
+        \frac{(C_1 W)^r}{r!} e^{-\lambda\sum_i w_{\lambda,i}}
+                        \le 2^{-r}/N
+\]
+for small enough $c_0$. The expected number of progressions is
+at most $2^{-r}$ times the expected population. Deleting one point
+per progression and using the averaging argument from (T3) gives
+\[
+   \log(N/r_3(N))\le rA_0+L/r+rQ_1/\lambda
+           +\lambda(C-\mu_0)+O(\log r+r/\lambda^2).
+\]
+This proves the first inequality in (T36).
+
+\paragraph{Bounding the local guard integral.}
+For completeness an upper sum gives
+$4gQ_1/(b+M/2)<0.3362$.
+Divide each of $[-M/2,0]$, $[0,\ell]$, $[\ell,b]$
+into $64$ equal intervals. On an interval $[a_1,a_2]$ write
+$P(d)=(A+2D+d)^2-8\nu T_d$ and choose
+\[
+  U=\max\{A+a_2,\,
+     10^{-6}(1+\lfloor10^6\sqrt{\max(P(a_1),P(a_2))}\rfloor)\}.
+\]
+This bounds $T'$ by the quadratic checks of (T35), including the
+flat case $T'=x$. With $z=(x-1+T')/2$, the function
+$z\log(T'/z)$ increases in $T'$ at fixed $x$ because its derivative
+is $(\log(T'/z)-1)/2+z/T'>0$. With $T'$ replaced by $U$ it is
+concave in $x$. The tangent at $x=A+a_1$ therefore bounds
+$\tau_1$ on this interval by
+\[
+    z_0\log(U/z_0)+\tfrac12(a_2-a_1)[\log(U/z_0)-1]_++0.0005,
+        \qquad z_0=(A+a_1-1+U)/2 .
+\]
+Multiply each bound by its interval length, sum, and divide by
+$b+M/2$. Using the same logarithm series as in (T33), rounding
+each bound up to the next multiple of $10^{-8}$, gives a value
+below $0.33614$. Even the bound $0.3362$ and the mass enclosure
+of (T33) suffice for the final numerical inequality of (T36).

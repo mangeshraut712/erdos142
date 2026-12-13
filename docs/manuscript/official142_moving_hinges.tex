@@ -1,0 +1,252 @@
+\section{Moving the left cut at finitely many contact points}
+\label{sec:official142-moving-hinges}
+
+Write $g$ for the exact mass in (T53) and (T58), and
+$K(q)=2\sqrt{\log(1/q)}$. We construct another polygonal left cut
+of limiting mass $g_+$ and prove, for $L=\log N$,
+\[
+ \begin{gathered}
+ \log(N/r_3(N))\le K(q)\sqrt L+
+                 O\big(L^{1/6}(\log L)^{2/3}\big)
+                      \qquad(q=g,\ g_+),\\
+ 0.297471904184640<g_+<0.297471904184641,\\
+ 2.20221297623246<K(g_+)<2.20221297623247,\\
+ 2.20221297799105<K(g)<2.20221297799106 .
+ \end{gathered}                                                     \tag{T64}
+\]
+For each choice of $q$ the guarded block is a subset of the
+corresponding unguarded support. In particular the $o(L^{1/4})$
+remainder for $q=g$ holds without expanding the support of (T58).
+The construction changes the base and the hinges with $N$,
+outside the fixed class in (T59)--(T60), where the infimum
+of the second coefficient exceeds $0.495445$.
+
+\paragraph{Changing the limiting mass.}
+Keep all data of (T53) except for the left upper cut $f$ and its
+dependent quantities $p,c,H$. Take minima defining $p$ over
+$0\le v\le1/2$, which agrees with the old rule since $f(1/4)=0$.
+On each maximal interval $[l,u]\subset[0,C]$ of affinity of $p$,
+write $p(s)=f(v)+sv$ for its contact point $v$. These intervals
+have positive length. On the final one $v=0$. On every other one set
+\[
+ h=u-l,\qquad w=\frac{C-u}{(2-l)^2},\qquad
+ s_j=l+jh/8,\qquad D(s_j)=\frac w2(s_j-l)(u-s_j)
+                   \quad(0\le j\le8).
+\]
+Interpolate $D$ linearly and put $D=0$ on the final interval.
+The new cut $f_+(z)$ is the maximum of $f(z)$ and all lines
+$p(s_j)+D(s_j)-s_jz$ from the nonfinal intervals.
+Set $p_+(s)=\min_z(f_+(z)+sz)$ over the same domain.
+Interpolation gives $p_+\ge p+D$ on $[0,C]$.
+
+The finite checks below give $wh/2<v\le1/4$ for each nonfinal
+interval. To see the cost of its lines, let $d_j$ be the slopes
+of $D$ on its eight subintervals, in decreasing order. At
+$z=v+t$, $t\ge0$, subtract the lower bound $p(l)-lz$ for $f(z)$.
+The excess from these lines is at most
+\[
+  \max_{l\le s\le u}\big(D(s)-(s-l)t\big)
+       =\frac h8\sum_{j=1}^8(d_j-t)_+ .
+\]
+At $v-t$ the same estimate holds by symmetry using $p(u)-uz$.
+Thus $f_+=f$ at $0$ and on a neighborhood of $1/2$, since
+$|d_j|<wh/2<v\le1/4$. The new cut is nonincreasing,
+$0.63$-Lipschitz and still majorizes $e$, since the nonfinal
+intervals end at or below $0.63$. In particular $p_+\le f(0)$
+and $p_+=p=f(0)$ on the final interval. The Lipschitz constant of $p_+$
+is at most $1/2$. The integral cost of each set of lines is at most
+\[
+  \frac h{16}\sum_{j=1}^8d_j^2
+      =\frac{w^2 h^3}{24}(1-8^{-2})
+      =\frac w2\int_l^u D(s)\,ds .                                  \tag{T65}
+\]
+Indeed $d_j=wh(9-2j)/16$. Summing these costs bounds the cost
+of the maximum.
+
+Define $c_+,H_+$ by the root and height formulas preceding (T54)
+with $p_+$.
+For either profile the root $c$ of $p(c)+xc/2=T(x-A)$
+increases continuously from zero to $C$ on $A+d_0\le x\le1$.
+Indeed $p(0)=0$, $p(C)=f(0)$, and $T(x-A)-xs/2$ has positive
+slope for each $0\le s\le C$. Denote the inverse in $x$ by
+$X(s)$ or $X_+(s)$. The formula $H=T-(1-x)c/2$ gives
+\[
+ \int_{d_0}^b(H_+-H)\,dd
+     =\frac12\int_0^C\int_{X(s)}^{X_+(s)}(1-x)\,dx\,ds .
+                                                                    \tag{T66}
+\]
+Here $X_+-X\ge2D(s)/(2-s)$ by the upper slope bound for $T$.
+Also $T(t)\ge t$ and $p_+\le f(0)$ give
+$1-X_+\ge(C-s)/(2-s)$. Thus the contribution on $[l,u]$
+is at least $w\int_l^u D$, twice the cost bound in (T65).
+The area formula (T41) applies since $H_+\ge H$,
+$H_+\le T\le b$ and the left upper and lower boundaries
+remain disjoint. In particular
+\[
+       g_+-g\ge\sum_{v>0}\frac{(1-8^{-2})w^2h^3}{96}
+                         >5.01\cdot10^{-10}.                       \tag{T67}
+\]
+This strict gain uses the exact areas.
+
+\paragraph{Directed area checks.}
+Here are reproducible details for the rational arithmetic in
+\texttt{official142\_moving\_hinges.py}. For a polygonal cut,
+take the lower convex hull of its vertices in increasing abscissa,
+deleting the middle of three consecutive points whenever the two
+successive slopes fail to increase. Each deleted point lies on or
+above the chord, so this preserves the minimum defining $p$.
+The negatives of the surviving slopes in reverse order give
+the breakpoints on $[0,C]$, retaining distinct interior values.
+For $f$ there are $508$ intervals. On the $507$ nonfinal intervals
+one checks $wh/2<v\le1/4$ and the sum of the floors of
+$10^{20}$ times the summands in (T67) is $50100814676$.
+To compute $f_+$, take the lower hull of the pairs
+$(s_j,-p(s_j)-D(s_j))$ for $1\le j\le7$.
+Negating its minimum against $(z,1)$ gives the maximum of
+the new lines. Merge its breakpoints with those of $f$ and insert
+every strict crossing on the merged cells, then take the maximum.
+The resulting list has $5763$ vertices including redundant ones,
+with $4055$ intervals for $p_+$.
+
+The integration rule in (T66) gives
+$\int H=\int T-\tfrac14\int_0^C(1-X(s))^2\,ds$
+for each profile, with the first two integrals over $[d_0,b]$.
+Split the last integral at the profile knots and where $X-A$
+crosses a grid point of $T$. The two counts of cells are
+$1441,4988$. On a cell $[l,u]$ with $T'=t$, $p'=v$, put
+$R=X(l)+2v$, $M=1+2v$, $U=(u-l)/(2t-l)$. Solving the affine
+equation gives $X(s)+2v=R/(1-(s-l)/(2t-l))$. The mean of
+$(1-X)^2$ on the cell is
+\[
+ M^2-2MR\sum_{i=0}^\infty\frac{U^i}{i+1}
+                 +\frac{R^2}{1-U}.
+\]
+One checks $0<U<1/10$. Retain terms through $i=14$, bounding
+the remaining series between zero and $U^{15}/(1-U)$.
+Round each cell integral and each trapezoid for the left cut
+outwards to multiples of $10^{-23}$. The other polygonal integrals
+in (T41) use exact trapezoids. This gives the enclosures for $g_+$
+in (T64) and $0.297471903608616<g<0.297471903608617$.
+For each proposed endpoint $a'$ for $K(q)$, compare
+$q\exp(z)$ to one with $z=(a')^2/4$, retaining terms through
+degree $22$ and bounding the tail by
+$z^{23}/(23!(1-z/24))$. The comparisons use the unrounded mass
+bounds before the displayed decimal enclosures.
+
+\paragraph{Small additional cuts at all contacts.}
+Use either fixed cut above, writing $f,p,c,H$ for its data and
+$q$ for its mass. Let $\lambda$ tend to infinity and put
+$\delta=1/\lambda$. For every maximal interval $[l,u]$ of
+affinity of $p$ on $[0,C]$, now including the final interval,
+put $t=(l+u)/2$. Define
+\[
+ f_\lambda(z)=\max\big\{f(z),\ \max_t(p(t)+\delta-tz)\big\},
+ \qquad
+ p_\lambda(s)=\min_{0\le z\le1/2}(f_\lambda(z)+sz)
+                         \quad(0\le s\le0.8).
+\]
+Relative to the lines at $l,u$ the excess for this contact $v$
+is at most $(\delta-(u-l)|z-v|/2)_+$. Thus the left base loses
+$O(\delta^2)$ in area, since the number and lengths of these
+intervals are fixed. In both cases $f$ vanishes on a neighborhood
+of $1/2$, so every contact has $v<1/2$ and $f_\lambda(1/2)=0$
+for sufficiently large $\lambda$. Also $f_\lambda$ is
+nonincreasing and $C$-Lipschitz, with
+$f_\lambda(0)=f(0)+\delta<0.05$. The profile $p_\lambda$
+is nondecreasing, $1/2$-Lipschitz and vanishes at zero.
+By interpolation of the three supporting lines on $[l,u]$,
+\[
+ p_\lambda(s)-p(s)\ge
+       \frac{2\delta}{u-l}\min(s-l,u-s)\qquad(l\le s\le u).
+                                                                    \tag{T68}
+\]
+If $t_*$ is the last midpoint, the excess is exactly $\delta$
+on $[t_*,C]$ by the line at $t_*$ and the value at zero.
+
+Use the new root $c_\lambda$ and height $H_\lambda$ computed
+with $p_\lambda$. The root increases from zero to
+$C_\lambda=C-2\delta$, since $C_\lambda>t_*$ for large
+$\lambda$. On smooth pieces its derivative is
+$(2T'-c_\lambda)/(x+2p_\lambda'(c_\lambda))\le4$, since $x\ge0.61$.
+Put $Z_\lambda=\{0,C_\lambda\}$ together with the interior
+knots of $p$ on $[0,C]$ and set
+$\rho(s)=\operatorname{dist}(s,Z_\lambda)+\delta$.
+For $s=c_\lambda(d)$ we have
+$c(d)-s\ge p_\lambda(s)-p(s)$ since $p(s)+xs/2$ is
+$1$-Lipschitz as a function of $s$. Also $1-x\ge(C_\lambda-s)/4$.
+When $s\le t_*$, $C_\lambda-s\ge0.004$ for all large $\lambda$,
+as $t_*\le(0.63+C)/2$. When $s\ge t_*$, use the exact excess
+$\delta$. Indeed in the first case (T68) gives at least
+$2\delta\operatorname{dist}(s,Z_\lambda)$, and in the second
+$C_\lambda-s\ge\operatorname{dist}(s,Z_\lambda)$. Hence
+\[
+ H_\lambda(d)-H(d)+\delta^2
+       =(1-x)(c(d)-s)/2+\delta^2
+       \ge\frac{\rho(s)}{1000\lambda}.                              \tag{T69}
+\]
+Keep the original $E,R$ bottoms with the same additional
+vertical guard $\delta^2$ on each, using $H$ at $R$.
+Use $f_\lambda$ on the left of the base. The total guarded
+mass $q_\lambda$ is at least $q-O(\delta^2)$.
+
+\paragraph{A weight concentrated near the knots.}
+Use $h_s=[y-1+(x-1/2)s+p_\lambda(s)]_+$,
+$F_0$ from (T38) with $B_0=32\lambda^4$, and
+\[
+ J(s)=\int_s^{0.8}\frac{10^4}{\rho(t)}\,dt,\qquad
+ F=F_0+\lambda^{10}\int_0^{0.8}e^{\lambda J(s)}h_s\,ds .          \tag{T70}
+\]
+Since the knot count is bounded, $J(0)=O(\log\lambda)$ by
+integration on each side of each nearest knot. All hinges vanish
+on the retained left base by definition, and when $y\le1/2$
+by $p_\lambda\le0.05$. The tests of (T38) apply to $E$
+against the base since $f_\lambda\ge e$ and
+$z+f_\lambda(z)$ is increasing. In particular the $S$ gap
+for $(-1,1)$ exceeds $\delta^2$. For $R$ against $E$ the
+exclusion of $(0,-1)$ still applies since $y_R>1-T(d)\ge A$
+and the bottom of $E$ is unchanged apart from the guard.
+For opposite signs the midpoint hinges
+vanish. For nonnegative carries each hinge has nonnegative
+defect, and equal endpoint labels give ordinary convexity.
+
+It remains to check $(-1,0)$ with endpoint $u\in R$ and the
+other endpoint on the base. Put $s=c_\lambda(d)$ for $u$.
+The midpoint estimate in (T38) gives
+$h_t(m)\le[p_\lambda(t)+xt/2-T(d)]_+\le(t-s)_+$,
+using the $1/2$-Lipschitz bound. Set $D=\rho(s)/(10^4\lambda)$.
+By (T69), $h_s(u)>10D$. As $h_0(u)=0$ and the hinge is
+$1$-Lipschitz in slope, $s>D$ and $h_t(u)>9D$ on $[s-D,s]$.
+The endpoint integral in (T70) is therefore at least
+$9D^2e^{\lambda J(s)}$. On the right of $s$, the Lipschitz
+bound $\rho(s+t)\le\rho(s)+t$ gives
+\[
+ \begin{aligned}
+ \int_0^{0.8}e^{\lambda J(t)}h_t(m)\,dt
+ &\le e^{\lambda J(s)}
+       \int_0^\infty t(1+t/\rho(s))^{-10^4\lambda}\,dt\\
+ &=e^{\lambda J(s)}
+       \frac{\rho(s)^2}{(10^4\lambda-1)(10^4\lambda-2)}
+ \le 2D^2 e^{\lambda J(s)} .
+ \end{aligned}
+\]
+Hence the gain after multiplication by $\lambda^{10}$
+dominates the $O(\lambda^4)$ possible loss in $F_0$, since
+$D\ge10^{-4}\lambda^{-2}$ and $J(s)\ge0$.
+The other $F_0$ estimates of (T38) with guard $\delta^2$ give
+defect greater than one for all unequal endpoint labels.
+Equal endpoint labels retain the lower bound of half the squared
+projected distance.
+
+Finally the range is bounded by $\exp(O(\lambda\log\lambda))$.
+The rotation and interval argument following (T41), with $r$
+nearest to $\sqrt{L/\log(1/q)}$ and
+$\lambda=(r/\log r)^{1/3}$, gives logarithmic loss
+\[
+ r\log(1/q)+L/r+O(r/\lambda^2+\lambda\log\lambda+\log r),
+\]
+as asserted in (T64). The constants here may depend on the fixed
+polygonal profile. For each fixed sufficiently large $\lambda$
+the boundaries are piecewise Lipschitz and the same carry
+inequalities hold. Thus the polynomial lift following (T41)
+also permits $g_+$ in (T12) and (T14) by letting $\lambda$
+increase after the limit in $N$.

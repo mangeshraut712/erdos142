@@ -1,0 +1,169 @@
+\section{A positivity test independent of the Fourier phases}
+\label{sec:official142-positive-spectra}
+
+The failure of positivity in (B8) can be detected even if every
+nonzero Fourier phase may be changed. The test below uses the
+frequencies whose doubles stay in a proposed region of concentration.
+It applies to sets free of three-term progressions, and also to
+nonnegative functions satisfying two scalar equalities.
+
+Use normalized averages on $G=\mathbb Z/P\mathbb Z$ with $P$ odd.
+Write $c_t=\widehat w(t)$ for a real nonnegative function $w$ of
+mean $a>0$, and define
+\[
+   \Lambda(g,w,g)=\mathbb E_{x,h} g(x-h)w(x)g(x+h).
+\]
+If $g\ge0$ is nonzero with Fourier support contained in $T$, then
+\[
+  \Lambda(g,w,g)=\sum_t \widehat g(t)^2 c_{-2t}
+        \ \ge\ \frac{(\mathbb E_x w(x)g(x))^2}{a|T-T|}.           \tag{B13}
+\]
+Indeed $U(h)=\mathbb E_x g(x-h)w(x)g(x+h)$ is nonnegative.
+The two endpoint frequencies enter the $h$ variable with opposite
+signs, so the Fourier support of $U$ is contained in $T-T$.
+Each coefficient has magnitude at most $\mathbb E_h U(h)$, giving
+$U(0)\le |T-T|\Lambda(g,w,g)$. Weighted Cauchy--Schwarz gives
+$aU(0)\ge(\mathbb E wg)^2$. The formula for the mean follows by
+expanding all three factors.
+
+\paragraph{Mass outside a prescribed set.}
+Assume $\sum_t |c_t|^2=a$ and $\Lambda(w,w,w)=a/P$.
+These hold for indicators of cyclically progression-free sets, in
+particular after embedding any three-term-progression-free subset of
+$[0,N)$ in the group of order $2N+1$.
+Let $F=-F$ contain zero. Define
+\[
+   D=\{t\in F:-2t\in F\},\qquad
+   \eta=\frac{1}{a}\sum_{t\notin F}|c_t|^2,\qquad
+   \beta=\frac{1}{a^3}\sum_{t\in F\setminus D}|c_t|^4 .
+\]
+Here $\beta\le1$ since $|c_t|\le a$. For any nonnegative kernel $K$
+of mean one with $\kappa_t=\widehat K(t)\ge0$, let
+$T=\{t:\kappa_t>0\}$. Then
+\[
+ \frac{a}{|T-T|}
+ \ \le\ \frac1{aP}+\eta+\sqrt{\beta\eta}
+   +\frac1{a^2}\sum_{t\in D}(1-\kappa_t^2)|c_t|^2|c_{-2t}| .      \tag{B14}
+\]
+Indeed $0\le\kappa_t\le1$ and $g=w*K$ has $\mathbb E wg\ge a^2$
+by the zero frequency. Compare (B13) to $\Lambda(w,w,w)$.
+The difference contributed by $t\notin F$ has absolute value at
+most $a^2\eta$. On $F\setminus D$ the frequencies $-2t$ are
+distinct and outside $F$. Cauchy--Schwarz bounds this part by
+$(a^3\beta)^{1/2}(a\eta)^{1/2}$. The remaining terms give (B14).
+When $D=\{0\}$ one may take $K=1$, giving
+$\eta+\sqrt{\beta\eta}\ge a-1/(aP)$.
+For an indicator on $m$ sites, $\beta$ is at most its cyclic
+additive energy divided by $m^3$ by orthogonality. The integer
+lift following (E10) therefore gives
+$\beta\le 2(16\cdot17282\,r_3(m)/m)^{1/5}$.
+
+\paragraph{Kernels on arbitrary lists of generators.}
+Let $\pi:\mathbb Z^d\to G$ be a homomorphism and $Q\ge1$ an integer.
+There is a kernel as in (B14) with
+\[
+  T\subseteq\pi([-2Q,2Q]^d\cap\mathbb Z^d),\qquad
+       1-\kappa_{\pi(j)}^2\le 3\|j\|_2^2/Q^2
+                  \quad(j\in\mathbb Z^d).                        \tag{B15}
+\]
+For $v(n)=(1-|n|/Q)_+$ on $\mathbb Z$, the sums of squares of
+$v$ and its unit difference are $(2Q^2+1)/(3Q)$ and $2/Q$.
+Telescoping translations in $\ell^2$ gives
+\[
+    1-\frac{\sum_n v(n)v(n+l)}{\sum_n v(n)^2}
+      =\frac{\sum_n(v(n)-v(n+l))^2}{2\sum_n v(n)^2}
+      \le\frac{3l^2}{2Q^2}.
+\]
+Take $u(n)=\prod_{i=1}^d v(n_i)$ on $\mathbb Z^d$ and set
+$b_z=(\sum_{\pi(n)=z}u(n)^2)^{1/2}$ for $z\in G$. Use
+\[
+      K(x)=\left|\sum_z b_z e^{2\pi izx/P}\right|^2
+                              \bigg/\sum_z b_z^2 .
+\]
+This kernel has mean one and nonnegative Fourier coefficients
+with the asserted support. For each $j$, Cauchy--Schwarz applied
+separately over the preimages of every $z$ gives
+\[
+    \kappa_{\pi(j)}
+      =\frac{\sum_z b_z b_{z+\pi(j)}}{\sum_z b_z^2}
+      \ge\frac{\sum_n u(n)u(n+j)}{\sum_n u(n)^2}.
+\]
+The last ratio factors into the one-dimensional ratios, all in
+$[0,1]$. Their product differs from one by at most the sum of their
+individual deficits. Using $1-\kappa^2\le2(1-\kappa)$ proves (B15)
+even if many vectors have the same image.
+
+\paragraph{When the internal doublings lie on one progression.}
+Suppose $D\subseteq\{j\omega:|j|\le J\}$ for an integer $J\ge1$
+and $\omega\in G$. With $Q=216J^3$ we have
+\[
+     Pa^2\ge36Q
+      \quad\Longrightarrow\quad
+       \eta+\sqrt{\beta\eta}\ge\frac{a}{18Q}.                      \tag{B16}
+\]
+Use (B15) in dimension one with $\pi(1)=\omega$. Then
+$|T-T|\le8Q+1\le9Q$. The zero frequency costs nothing in (B14).
+There are at most $2J$ other terms in its last sum, so their total
+after division by $a^2$ is at most $6aJ^3/Q^2=a/(36Q)$. The
+diagonal term $1/(aP)$ costs at most the same amount. This proves
+(B16) without restrictions on the other elements of $F$.
+
+For example take the generators in (B8), and enlarge the frequency
+set to
+\[
+     F=\left\{j+\sum_i n_i\xi_i: |j|\le J,\ n_i\in\{-1,0,1\}\right\}.
+\]
+Require no nonzero coefficient vector in $\{-3,\ldots,3\}^r$
+to map into $[-3J,3J]$. This costs at most $7^r(6J+1)/P$ in
+failure probability for independent uniform generators at prime $P$.
+If $t,-2t\in F$, their coefficient vectors $n,n'$ must satisfy
+$2n+n'=0$ coordinatewise, so both are zero. Thus (B16) applies.
+For the parameters of (B8), $Pa^2/J^3\to\infty$, and a nonnegative
+function satisfying the two equalities cannot have $\eta=0$.
+In particular changing phases alone cannot produce an indicator
+for these choices of the list. Even for the original, smaller
+support in (B8), the exclusion of relations into $[-2J,2J]$ there
+already puts all internal doublings in $[-J,J]$.
+The enlarged-set argument holds with probability tending to one
+for $J=P^{o(1)}$ and any
+$r\le(1-\epsilon)\log P/\log 7$, with fixed $0<\epsilon<1$,
+subject to the size condition in (B16).
+
+\paragraph{A separated set of frequencies in several generators.}
+Let $D\subseteq V=-V\subseteq F$, put $s=|V-V|$, and suppose
+the kernel in (B14) satisfies
+\[
+         T\cap F\subseteq V,\qquad
+         \sum_{t\in V}(1-\kappa_t)\le\frac{1}{16s}.
+\]
+Then, omitting the term with $\beta$ in the denominator if it is zero,
+\[
+   Pa^2\ge4s
+   \quad\Longrightarrow\quad
+   \eta\ge\min\left\{\frac{a}{256|T|s^2},
+                     \frac{a^2}{36\beta s^2}\right\}.             \tag{B17}
+\]
+Suppose $\eta<a/(256|T|s^2)$. The real function
+$f(x)=\sum_{t\in V}c_t e^{2\pi itx/P}$ differs from $w*K$ in
+supremum norm by at most
+\[
+    a\sum_{t\in V}(1-\kappa_t)+\sqrt{|T|a\eta}\le a/(8s),
+\]
+by the separation and Cauchy--Schwarz on $T\setminus F$.
+Thus $g=f+a/(8s)$ is nonnegative with $\mathbb E wg\ge a^2$.
+Equation (B13) gives $\Lambda(g,w,g)\ge a^3/s$.
+Relative to $\Lambda(w,w,w)$, omission of all frequencies outside
+$V$ costs at most $a^2(\eta+\sqrt{\beta\eta})$ as in (B14),
+since $D\subseteq V$. The increase at zero costs at most
+$a^3((1+1/(8s))^2-1)\le a^3/(3s)$.
+Consequently $\eta+\sqrt{\beta\eta}\ge a/(3s)$, whence
+$\sqrt{\beta\eta}\ge a/(6s)$ under the supposition. This proves
+(B17). For a set $V$ contained in $\pi([-J,J]^d\cap\mathbb Z^d)$,
+(B15) gives the required sum of deficits whenever
+$Q^2\ge48s|V|dJ^2$. It suffices then to check the stated separation
+from $F\setminus V$ on the larger box of radius $2Q$.
+
+These results bound the mass that must remain outside certain
+frequency sets, even for some lists longer than those in (B7).
+The lower bounds can tend to zero. They do not extend the
+$o(a)$ conclusion of (B7) to all longer lists.

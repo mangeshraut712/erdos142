@@ -1,0 +1,199 @@
+\subsection{Four classes at odd degree with one missing slot}
+
+We exclude rank at most one for $k=2D-1$, $D=2u+1\ge5$ and
+$s=4$, the case $h=2$ in the small-rank test. Here $k=4u+1$.
+The two smallest classes must cover at least $k-D=2u$ slots.
+Their sizes therefore have sum $2u$, and both equal $u$ since a
+second size above $u$ would force total size at least $4u+2$.
+The profile is $u,u,u,u+1$. Let $A,B,C,E$ be the monic root
+polynomials of the four classes, in that order. We also use these
+letters to denote the corresponding classes.
+
+\paragraph{The polynomial identities.}
+Let $\mathcal W$ be the space of polynomials of degree at most $D$
+constant on each class. Evaluation on the slots is injective.
+No element of $\mathcal W$ can be supported on just one class,
+since each class has size below $k-D$. Thus the rank is nonzero,
+and the assumed rank bound makes $\dim\mathcal W=3$ by (N1).
+Every pair of classes supports a nonzero element by dependence of
+the two corresponding columns. It is nonzero on both classes.
+
+For a pair of regular classes its complement has size $D$, so the
+supporting polynomial is determined up to scaling by its roots.
+Consequently $EA,EB,EC\in\mathcal W$. They vanish on $E$, hence
+are linearly dependent because the constant polynomial belongs
+to $\mathcal W$. Dividing by $E$ gives a dependence among
+$A,B,C$, with every coefficient nonzero since the three are
+distinct and monic of the same degree. Put $H=B-A$. Comparing
+leading coefficients gives $C=A+zH$ with $z\ne0,1$.
+The polynomial $H$ is nonconstant. Otherwise $EH\in\mathcal W$
+would imply $E\in\mathcal W$. Subtracting its value on $A$ would
+give $E-e_A=A(t)(t-b)$ for some $b$. On $B$ the factor $A$ is a
+nonzero constant, while $t-b$ varies, impossible for $u\ge2$.
+
+Now take a supporting polynomial for each of the pairs consisting
+of $E$ and one regular class. These polynomials have the forms
+$BC L_A, AC L_B, AB L_C$ where the $L$'s have degree at most one,
+since each specified product has degree $2u=D-1$.
+They are independent by evaluation on the three regular classes.
+Thus a linear combination is the constant one. Substituting
+$B=A+H$, $C=A+zH$ in that identity gives
+\[
+               1=\alpha A^2+\beta A H+\gamma H^2,
+      \qquad \deg\alpha,\deg\beta,\deg\gamma\le1.
+\]
+The coefficient of degree $2u+1$ forces $\alpha$ to be constant,
+and $\alpha\ne0$ since $H$ is nonconstant. At degree $2u$ the
+term $\alpha A^2$ can be cancelled only by $\beta AH$, so
+$\deg\beta=1$ and $\deg H=u-1$.
+
+\paragraph{Reduction to a differential equation.}
+Set $P=A+\beta H/(2\alpha)$. Completing the square gives
+\[
+        P^2-\frac{\beta^2-4\alpha\gamma}{4\alpha^2}H^2=1/\alpha .
+\]
+The coefficient of $H^2$ following the minus sign has degree two
+and positive leading coefficient, so $\deg P=u$.
+Differentiating and using $\gcd(P,H)=1$ shows $H\mid P'$,
+hence $P'=cH$ with $c\ne0$. After substitution the quadratic
+multiplying $(P')^2$ must have leading coefficient $1/u^2$ by
+comparison in degree $2u$. With $y=t-t_0$ and $U=y^2-b$ for
+real constants $t_0,b$ we obtain
+\[
+    P^2-U(P')^2/u^2=1/\alpha,\qquad
+    UP''+yP'=u^2P,
+\]
+the second identity by differentiation and cancellation of $P'$.
+Each regular polynomial has the form $P+LP'$ with $L$ affine.
+
+If $b=0$, the product $(P-yP'/u)(P+yP'/u)$ is a nonzero constant,
+forcing $P$ constant. Suppose $b<0$. Then $U>0$ everywhere and
+$P'$ has at most one real zero. Indeed a negative right side in
+the first identity excludes such zeros. For a positive right side,
+$P$ has constant sign and all its critical values are the same.
+Two consecutive critical points would contradict strict monotonicity
+between them. At a root of $A=P+LP'$ we have $P'\ne0$, and
+\[
+          (A/P')'=\frac{U(1+L')-u^2L^2-yL}{U}
+                      \qquad\text{at that root}.
+\]
+This follows from $P=-LP'$ there and the differential equation.
+The numerator is a polynomial of degree at most two, nonzero at
+all $u$ roots of $A$ because they are simple. On each interval
+avoiding zeros of $P'$, the derivative of $A/P'$ alternates sign
+at consecutive roots of $A$. There are at most two such intervals,
+so the numerator has at least $u-2$ distinct real zeros. This
+excludes $u\ge5$ when $b<0$.
+
+For $b>0$ set $R=\sqrt b$. Up to a nonzero scalar $P$ is
+$T_u(y/R)$, where $T_u(\cos\theta)=\cos(u\theta)$.
+Indeed these are polynomials by the cosine recurrence, and
+differentiation gives $(x^2-1)T_u''+xT_u'=u^2 T_u$.
+After scaling, the differential equation for $P$ is the same.
+A solution of degree $j<u$ would have leading coefficient multiplied
+by $j^2-u^2\ne0$ in the difference of the two sides, giving uniqueness
+after matching the leading coefficients.
+At the points $t_j=t_0+R\cos(j\pi/u)$, $1\le j\le u-1$,
+we have $P'(t_j)=0$ and the signs of $P(t_j)$ alternate.
+Thus each open gap $(t_{j+1},t_j)$ contains a root of each of
+$A,B,C$. They are three distinct integers in $[0,4u]$.
+
+For $u\ge17$, the first and last gaps imply $t_2,t_{u-2}\in[0,4u]$,
+so $2R\cos(2\pi/u)\le4u$. The first gap has length
+\[
+ t_1-t_2\le
+ \frac{2u(\cos(\pi/u)-\cos(2\pi/u))}{\cos(2\pi/u)}
+ \le \frac{3\pi^2u}{u^2-2\pi^2}
+ <\frac{30u}{u^2-20}<2.
+\]
+Here $\sin x\le x$ for $x\ge0$ gives both cosine estimates by
+integration, $\pi^2<10$, and $u^2-15u-20$ is positive and increasing
+from $u=17$. This contradicts the three distinct integers in the gap.
+
+\paragraph{The small odd degrees.}
+For $4\le u\le16$, join slots $i,i+p$ for all primes
+$2u+3\le p\le4u+1$ with $0\le i<4u+1-p$.
+By (N3) with $r=1$ every edge is internal to a class.
+The following largest component sizes all exceed $u+1$.
+\[
+ \begin{array}{c|rrrrrrrrrrrrr}
+ u&4&5&6&7&8&9&10&11&12&13&14&15&16\\\hline
+ \text{size}&6&8&8&12&14&14&18&16&20&24&26&24&28
+ \end{array}
+\]
+For reproduction test primality by trial division through
+$\lfloor\sqrt p\rfloor$. Start with a distinct label per slot.
+For each edge replace every occurrence of its second label by its
+first label. Take the maximum multiplicity of a final label.
+
+When $u=3$ use $p=13=k$ and $D=7$. Over $\mathbb F_{13}$ the
+kernel words are polynomial evaluations by the proof of (N3).
+For $0\le j\le3$ their products with $t^j$ have degree at most
+$10\le p-2$, hence sum to zero. The vectors of class power sums
+of orders $0,1,2,3$ are therefore in the row space, of dimension
+at most one. The order-zero vector is $(3,3,3,4)$, so each positive
+order gives the same sum for the three regular classes. Newton's
+identities, valid since $1,2,3$ are invertible, make the three
+monic cubics identical modulo $13$, contradicting their distinct
+root sets.
+
+When $u=2$, (N3) for $p=7$ ties $0,7$ and $1,8$. These pairs are
+in different classes. If both classes are regular, dependence of
+the three regular quadratics says that their root-sum and
+root-product pairs are collinear. The first two pairs are
+$(7,0),(9,8)$, so the third class $\{x,y\}\subseteq\{2,\ldots,6\}$
+satisfies $(x-4)(y-4)=-12$, impossible.
+Otherwise reflect the slots if necessary to get $A=\{0,7\}$ and
+$E=\{1,8,z\}$, $2\le z\le6$. At $t=2,\ldots,6$ the values of
+$EA$ equal $t-z$ times the respective factors $60,120,144,120,60$.
+The four nonzero values have to split into two equal-value pairs.
+Signs force $z$ even. For $z=2$ the four values are
+$120,288,360,240$, and $z=6$ follows by negating and reversing
+this list. For $z=4$ the resulting regular classes are
+$\{2,3\}$ and $\{5,6\}$. But the three pairs $(7,0),(5,6),(11,30)$
+are not collinear. This completes the four-class exclusion.
+
+\subsection{Consequences for the last digit stage}
+
+Combining the preceding four-class exclusion with the argument
+for $h\ge3$ and the singleton example gives, for every $D\ge3$,
+\[
+  a_{2D-1,D}=\frac{D-2}{2D-2},\qquad
+  R_{2D-1,D}(N)\gg_D N^{(D-2)/(2D-2)}.                            \tag{N5}
+\]
+In particular the removal of the exponential loss in (P16)
+holds in both parities. The value of $a_{k,D}$ is sharp for
+the rank criterion regardless of whether a different construction
+can give a larger polynomial alphabet.
+
+Consider either $23\le k\le31$, or $k=2^n-1$ for $n\ge5$.
+In the first range put $n=5$. Let $D=2^{n-1}$ and put
+$\sigma=D/(2\lfloor(k-1)/2\rfloor)$. By (N2) and (N5),
+$\log(T/R_{k,D}(T))\le\sigma\log T+O_k(1)$. Therefore the
+unrestricted progression-free extremum satisfies, with $L=\log N$,
+\[
+ \log\frac{N}{r_k(N)}
+ \le c_n\left[
+       \sigma\frac{\log(3/2)}{\log 2}
+             \frac{\log(18/5)}{2\log 2}
+          \right]^{1/n}L^{1/n}+O_k(\log L).                       \tag{N6}
+\]
+Indeed, use the fixed circle sets of masses $2/3$ and $5/18$
+in (L8) and ordinary digit intervals thereafter. The recurrence
+for (P9) propagates an error $O_k(1+\log\log T)$ as
+$O_k(1+\log L)$ because $\log T=2L/d+O_k(1+\log L)$.
+Replacing that logarithm by $2L/d$ in a power $1/s$ with
+$s\ge1$ also costs at most that error by the mean value theorem.
+Rounding the optimizing $d$ changes the digit cost by $O_k(1)$
+and changes $(2L/d)^{1/s}$ by $O_k(1)$ since $d$ is comparable
+to $L^{1/(s+1)}$. This proves the displayed remainder through
+all the finitely many stages.
+
+For $k=23,24$ the exponent $1-\sigma$ is $3/11$. It is $1/3$
+at $25,26$, $5/13$ at $27,28$, $3/7$ at $29,30$ and $7/15$
+at $31$. Each exceeds both the exponent in (P6) and
+$\log_{19}2$ in its range. At $30$ and $31$ the exponents
+also match (P13) and (P9) respectively, with a smaller error.
+At powers of two the exponent $1/2$ of (P3) is stronger than
+the rank exponent. None of these comparisons bounds the size
+of an arbitrary progression-free set from above.

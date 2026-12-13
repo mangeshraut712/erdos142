@@ -1,0 +1,203 @@
+\section{Collecting several frequencies in one density increment}
+\label{sec:official142-batch}
+
+The local argument in Section~\ref{sec:bohr} retains one large Fourier
+coefficient. A positive product of characters collects a weighted
+family of coefficients to give the following unrestricted estimate:
+\[
+        r_3(N)\ll \frac{N(\log\log N)^3}{\log N}
+                 \qquad(N\text{ sufficiently large}).                 \tag{U3}
+\]
+We derive the spectral estimate and its use on the local sets here. All
+convolutions, integrals and Fourier coefficients use normalized counting
+measure on the odd cyclic group of Section~\ref{sec:bohr}.
+
+\paragraph{A weighted frequency selection lemma.}
+Write $\chi_\xi(t)=e^{2\pi i\xi t/M}$. Let $V=B(\Delta,w)$ satisfy
+(U2) with parameters $\varepsilon,\lambda$ and let $K=\mu_V*\mu_V$.
+Suppose $0\le I_0\le1$, $b=\int K I_0>0$, and
+$u=K(I_0-b)$. Let $\nu$ be any probability distribution on the
+frequencies, with $\mathbb E_\nu|\widehat u|\ge\eta b$ for some
+$0<\eta\le1$. Put
+\[
+  m=\lceil 20\eta^{-1}\log(4/b)\rceil .
+\]
+Choose a set $Q$ on $\Delta$ by (U2), with initial width
+$\lambda w/(4m)$, and set
+$D=\{\gamma:|\widehat{\mu_Q}(\gamma)|\ge1/2\}$. There is a set
+$\Lambda$ of at most $m$ frequencies such that
+\[
+ \nu\bigl(D+\operatorname{Span}_{\pm}(\Lambda)\bigr)\ge\eta/8 .
+                                                                    \tag{U4}
+\]
+Here the span has coefficients $-1,0,1$.
+
+By the triangle inequality, either
+$\mathbb E_\nu|\widehat{KI_0}|/b\ge\eta/2$ or
+$\mathbb E_\nu|\widehat K|\ge\eta/2$.
+Put $F=I_0$ in the first case or $F=1$ in the second, and write
+$b_F=\int KF\ge b$. Choose unit phases $\omega_\xi$ so that
+$\int KF\Re(\omega_\xi\chi_\xi)=|\widehat {KF}(\xi)|$ at every frequency.
+For independent samples $\xi_1,\ldots,\xi_m$ of law $\nu$, the
+nonnegative product $P=\prod_j(1+\Re(\omega_{\xi_j}\chi_{\xi_j}))$
+satisfies
+\[
+ \mathbb E\int KP\ \ge\ \mathbb E\int KFP
+  =\int KF\big(1+\mathbb E_{\xi\sim\nu}\Re(\omega_\xi\chi_\xi)\big)^m
+  \ge b(1+\eta/2)^m                                             \tag{U5}
+\]
+by convexity.
+
+Let $V_+=B(\Delta,(1+\lambda)w)$. Since every sum of $2m$ elements
+of $Q$ has $\Delta$-coordinates of magnitude at most $\lambda w$,
+\[
+ K\le(1+\varepsilon)\,\mu_*,\qquad
+ \mu_*=\mu_{V_+}*\mu_V*\mu_Q^{*2m}.
+\]
+Indeed on $V$ the function $\mu_{V_+}*\mu_Q^{*2m}$ is identically
+$M/|V_+|$, and $|V_+|\le(1+\varepsilon)|V|$. The Fourier coefficients
+of $\mu_*$ outside $D$ have magnitude at most $2^{-2m}$.
+
+Process the samples in order, retaining $\xi_j$ unless it lies in
+$D+\operatorname{Span}_\pm(\Lambda_j)$ for the previously retained
+set $\Lambda_j$. Every nonempty signed sum of distinct retained
+frequencies lies outside $D$, as seen by considering its last retained
+member and using $D=-D$. Thus the retained factors have product with
+constant coefficient one. Its remaining terms have total absolute
+coefficient sum at most $2^m$ and frequencies outside $D$, by direct
+expansion. Their product has $\mu_*$-integral at most $1+2^{-m}$.
+Each of the $d$ discarded factors is bounded above by two. If every
+span of at most $m$ generators caught $\nu$-mass less than
+$\eta/8$ after adding $D$, then
+$\mathbb E 2^d\le(1+\eta/8)^m$ by successive conditioning.
+Consequently $\mathbb E\int KP\le2(1+\eta/8)^m$. This contradicts
+(U5), since $\log((1+\eta/2)/(1+\eta/8))\ge\eta/4$ and
+$m\ge20\eta^{-1}\log(4/b)$. This proves (U4).
+
+\paragraph{Weighting the coefficients by their contribution.}
+On a parent Bohr set of density $a\ge a_0$ use
+$\delta=c a$ as the proposed increment with a sufficiently
+small absolute $c>0$, and $U=a+\delta$. Use throughout
+$\varepsilon=c_\varepsilon a_0^8$ for a sufficiently small absolute
+$0<c_\varepsilon\le10^{-10}$ and $\lambda=\varepsilon/(100R)$ with a rank
+cap $R$ chosen below. Repeat the construction of $B_0,B_1,V,K$ in
+Section~\ref{sec:bohr}. If one of the directly tested translates has
+density greater than $U$, this is already the desired increase.
+Otherwise the three averages $x_z,y_z,b_z$ there lie below $U$, and
+their means are at least $a-\varepsilon$. At a common center $z$ each
+shortfall from $U$ is at most $3(\delta+\varepsilon)$. Use $x=x_z$,
+$y=y_z$, $b=b_z$, $I_0(h)=I(z+h)$ and the same $f,g,T$ as before.
+In particular $x,y,b=a+O(\delta+\varepsilon)$ and $\beta=|B_1|/M$.
+The product estimate and diagonal argument in Section~\ref{sec:bohr}
+give
+\[
+ \left|\int u(h)T(h)\right|\ge0.8a^3\beta,\qquad
+ \|f\|_2\|g\|_2=\sqrt{xy}\,\beta\le U\beta,                       \tag{U6}
+\]
+provided $M\beta\ge100/a_0^3$. Indeed the lower bound before the
+diagonal subtraction is $b\beta U[x+y-(1+\varepsilon)U]$.
+
+In the Fourier expansion of (U6), terms with
+$|\widehat u(\xi)|<ab/8$ contribute at most $abU\beta/8$ in
+absolute value. The other frequencies, forming a set $S$, have
+$ab/8\le|\widehat u(\xi)|\le2b$, since $\int K|I_0-b|\le2b$. Put
+\[
+ H=\sum_{\xi\in S}|\widehat f(\xi)\widehat g(\xi)|,\qquad
+ W=\sum_{\xi\in S}|\widehat u(\xi)\widehat f(\xi)\widehat g(\xi)|
+                 \gg a^3\beta.                                     \tag{U7}
+\]
+Give $S$ the weights $|\widehat f\widehat g|/H$ and take
+$\eta=\min(1,W/(bH))$. The weighted mean of $|\widehat u|$ is
+$W/H\ge\eta b$. Also $\eta\ge a/8$ and $\eta H\ge W/(2b)$.
+Use (U4) with $\Delta=\Gamma/2$ and $V$ as just constructed. For
+$X=S\cap(D+\operatorname{Span}_{\pm}(\Lambda))$, it gives
+$\sum_X|\widehat f\widehat g|\ge\eta H/8$, so
+\[
+     \sum_{\xi\in X}(|\widehat f(\xi)|^2+|\widehat g(\xi)|^2)
+                                  \gg a^2\beta.                     \tag{U8}
+\]
+
+\paragraph{Removing the constant density on the old host.}
+Because $\int u=0$, Cauchy--Schwarz under $K$ gives, on $S$,
+\[
+ (ab/8)^2\le|\widehat u(\xi)|^2
+ \le b(1-b)\int K\,|\chi_\xi-1|^2
+ \le 2b(1-\widehat K(\xi)).
+\]
+Here $I_0$ is an indicator and $\widehat K$ is real and nonnegative.
+Each displacement in the support $V+V$ of $K$ changes $1_{B_1}$
+on at most $2\varepsilon\beta$ of the group by (U2). Thus Parseval gives
+\[
+ 2\sum_\xi(1-\widehat K(\xi))|\widehat{1_{B_1}}(\xi)|^2
+    =\int K(h)\|1_{B_1}(\cdot+h)-1_{B_1}\|_2^2
+    \le2\varepsilon\beta .
+\]
+It follows that $\sum_S|\widehat{1_{B_1}}|^2\le
+128\varepsilon\beta/(ba^2)$. Since $b\ge0.99a$,
+the contribution of the multiples $x1_{B_1},y1_{B_1}$ to the
+squared norms in (U8) is $O(\varepsilon\beta/a)$. This is absorbed in
+(U8) by the choice of $c_\varepsilon$.
+Therefore, with $f_0=f-x1_{B_1}$ and $g_0=g-y1_{B_1}$,
+\[
+       \sum_X (|\widehat f_0|^2+|\widehat g_0|^2)\gg a^2\beta .
+                                                                    \tag{U9}
+\]
+
+\paragraph{Smoothing the collected frequencies.}
+Choose $J$ on $(\Gamma/2)\cup\Lambda$ using (U2) with initial width
+$\lambda w_Q/8$, where $w_Q$ is the width of $Q$. For $t\in J$,
+translation by $t$ changes $\mu_Q$ by at most $2\varepsilon$ in $L^1$.
+Thus $|\chi_\gamma(t)-1|\le4\varepsilon$ for $\gamma\in D$, by
+taking the Fourier coefficient at $\gamma$. A signed sum of the
+members of $\Lambda$ gives phase error at most $2\pi m\lambda w_Q/8$.
+As $w_Q\le\lambda w/(4m)$, every $\xi\in X$ therefore satisfies
+$|\widehat{\mu_J}(\xi)|\ge0.9$. From (U9) and Parseval,
+\[
+          \|f_0*\mu_J\|_2^2+\|g_0*\mu_J\|_2^2\gg a^2\beta.         \tag{U10}
+\]
+Put $p=f*\mu_J$ and $\rho=1_{B_1}*\mu_J$. They are supported in
+$B_1+J$, of mass at most $(1+\varepsilon)\beta$, and
+$\int p=x\beta$, $\int \rho=\beta$. If $p\le U$ everywhere then
+\[
+  \int_{B_1+J}(p-x)^2\le[x(U-x)+\varepsilon x^2]\beta,\qquad
+  \int_{B_1+J}(1-\rho)^2\le\varepsilon\beta .
+\]
+The latter follows from $0\le\rho\le1$. Consequently
+$\|f_0*\mu_J\|_2^2\le[2x(U-x)+4\varepsilon x^2]\beta$. The identical
+estimate holds for $g,y$ if $g*\mu_J\le U$. As $U-x,U-y\le
+3(\delta+\varepsilon)$, these bounds together contradict (U10) for
+sufficiently small absolute $c$ and $\varepsilon/a_0^8$. Hence
+$f*\mu_J$ or $g*\mu_J$ exceeds $U$ somewhere. In the first case a
+translate of $J$ has $I$-density exceeding $U$, and in the second
+case a translate of $J/2$ does. Division by two preserves group
+measure and (U2) in this odd group.
+
+\paragraph{Total rank and width.}
+Either the new host was one of the four direct alternatives or it is
+$J$ or $J/2$. Its rank increases by at most
+$m\ll a^{-1}\log(4/a)$ and its width is at least
+$c_1\lambda^4v/(1+m)$ for an absolute $c_1>0$, where $v$ is the
+previous width. This follows by multiplying the four width ratios in
+the choices of $B_0,V,Q,J$, including the possible halving in (U2).
+Start as in Section~\ref{sec:bohr} with $a_0=r_3(N)/(2N+1)$ on
+the whole group, and put $L_0=\log(4/a_0)$. While the density lies
+in $[2^ja_0,2^{j+1}a_0)$, there are at most $C$ steps since
+each gain is at least $ca$. There are at most $C' L_0$ nonempty
+such ranges, so at most $CC' L_0$ steps before the density would exceed
+one. Summing the rank increases over the same ranges gives
+\[
+                1+\sum m\ll1+\sum_{j\ge0}
+                   (2^ja_0)^{-1}L_0
+                   \ll a_0^{-1}L_0 .
+\]
+Choose $R=\lceil C'' a_0^{-1}L_0\rceil$ with $C''$ large enough to
+allow every prospective rank. Each step adds $O(L_0)$ to the logarithm
+of the inverse width. Thus at every attempted step the old host and the
+prospective $B_1$ have logarithmic inverse width $O(L_0^2)$. Their
+logarithmic inverse masses are $O(a_0^{-1}L_0^3)$ by the elementary
+Bohr volume bound. If $\log(2N+1)$ exceeded a sufficiently large
+multiple of $a_0^{-1}L_0^3$, each diagonal condition in (U6) would
+hold and the gains would continue past density one. Hence
+$\log(2N+1)\ll a_0^{-1}L_0^3$. If $a_0\le1/\log(2N+1)$ there is
+nothing further to prove. Otherwise $L_0\ll\log\log(2N+1)$, proving
+(U3).

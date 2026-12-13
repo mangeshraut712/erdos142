@@ -11,6 +11,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,7 +22,7 @@ def compute_sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def update_checkpoint(add_files: list[str] | None = None, check_only: bool = False) -> int:
+def update_checkpoint(add_files: list[str] | None = None, check_only: bool = False, tracked: bool = False) -> int:
     checkpoint_paths = sorted((ROOT / "checkpoints").glob("AUTONOMOUS_CHECKPOINT_*.json"))
     if not checkpoint_paths:
         sys.stderr.write("No checkpoint file found in checkpoints/\n")
@@ -31,9 +32,23 @@ def update_checkpoint(add_files: list[str] | None = None, check_only: bool = Fal
     data = json.loads(latest_cp_path.read_text(encoding="utf-8"))
     file_hashes: dict[str, str] = data.get("file_sha256", {})
 
+    if tracked:
+        names = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")
+        current = latest_cp_path.relative_to(ROOT).as_posix()
+        expected = {name for name in names if name and name != current}
+        if check_only and expected != set(file_hashes):
+            print("FAILED: checkpoint differs from the Git file list.")
+            for name in sorted(expected.symmetric_difference(file_hashes)):
+                print(f"  {name}")
+            return 1
+        file_hashes = {name: file_hashes.get(name, "") for name in expected}
+
     if add_files:
         for f in add_files:
-            rel = str(Path(f).resolve().relative_to(ROOT))
+            rel = Path(f).resolve().relative_to(ROOT).as_posix()
+            if ROOT / rel == latest_cp_path:
+                sys.stderr.write("The checkpoint cannot contain its own digest.\n")
+                return 1
             if rel not in file_hashes:
                 file_hashes[rel] = ""
 
@@ -43,7 +58,7 @@ def update_checkpoint(add_files: list[str] | None = None, check_only: bool = Fal
 
     for rel_path in sorted(file_hashes.keys()):
         full_path = ROOT / rel_path
-        if not full_path.exists():
+        if not full_path.is_file():
             missing_files.append(rel_path)
             continue
         actual = compute_sha256(full_path)
@@ -56,6 +71,7 @@ def update_checkpoint(add_files: list[str] | None = None, check_only: bool = Fal
         sys.stderr.write(f"Warning: {len(missing_files)} tracked files missing on disk:\n")
         for m in missing_files[:5]:
             sys.stderr.write(f"  {m}\n")
+        return 1
 
     if check_only:
         if mismatches:
@@ -74,11 +90,14 @@ def update_checkpoint(add_files: list[str] | None = None, check_only: bool = Fal
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Update or check SHA-256 hashes in latest checkpoint.")
-    parser.add_argument("--add", nargs="*", default=[], help="Additional file paths relative to root to track.")
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--tracked", action="store_true",
+                       help="Use the Git file list, excluding the current checkpoint.")
+    scope.add_argument("--add", nargs="*", default=[], help="Additional file paths relative to root to track.")
     parser.add_argument("--check", action="store_true", help="Check hashes without updating the checkpoint.")
     args = parser.parse_args()
 
-    sys.exit(update_checkpoint(add_files=args.add, check_only=args.check))
+    sys.exit(update_checkpoint(add_files=args.add, check_only=args.check, tracked=args.tracked))
 
 
 if __name__ == "__main__":

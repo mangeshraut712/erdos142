@@ -1,0 +1,248 @@
+\section{A converse at logarithmic scale for general quadratic digit levels}
+\label{sec:official142-ellipses}
+
+An arbitrary positive-definite real quadratic form, with a real linear
+term, still restricts the number of points in one digit layer, even
+when every pair of coordinates interacts. We use the same cubes
+$\{0,\ldots,m-1\}^d$ and the radix $2m-1$ as in the squared-norm
+construction. Let $A(N)$ maximize the size of one such level over
+all these forms and cubes with $(2m-1)^d\le 2N-1$. Then
+\[
+ \lim_{N\to\infty}\frac{\log(N/A(N))}{\sqrt{\log N}}
+                         =2\sqrt{2\log2}.                            \tag{E1}
+\]
+This specifies the leading logarithmic loss for this entire family.
+
+\paragraph{A uniform lattice-point estimate on planar ellipses.}
+For every $\varepsilon>0$, every real ellipse contains at most
+$C_\varepsilon m^\varepsilon$ lattice points of $[m]^2$, where
+$[m]=\{0,\ldots,m-1\}$. A singleton or empty level satisfies the
+claim. For a genuine ellipse it suffices to treat the case of at
+least five points. Any line contains at most two of them. Their five
+evaluations on polynomials of degree at most two are independent.
+For each specified point the product of the equations of lines
+joining the other four in pairs vanishes on those four alone.
+Accordingly the six coefficients of the quadratic are determined up
+to scale by a full-rank five-row integer matrix. Its signed maximal
+minors give an integer equation
+\[
+                   a x^2+bxy+cy^2+ex+fy+g=0
+\]
+with coefficients of size $O(m^{10})$ by the determinant expansion.
+Choose its sign so $a>0$ and let $D=4ac-b^2>0$. Completing the
+squares gives an injection into integer solutions of
+\[
+ z^2+D v^2=M,\quad z=Dy+2af-be,\quad v=2ax+by+e,\quad
+ M=(2af-be)^2-D(4ag-e^2).
+\]
+Here $M$ is a positive integer of size $O(m^{40})$. A zero value
+would force $z=v=0$ and allow at most one point.
+
+Write $D=d_0 b_0^2$ with $d_0$ squarefree and positive. Replacing
+$v$ by $b_0v$ gives at most the number of representations of
+$M=z^2+d_0 y^2$. A common divisor $h=\gcd(|z|,|y|)$ satisfies
+$h^2\mid M$. For a primitive representation of $M'=M/h^2$,
+$y$ is invertible modulo $M'$. The residue $s=z/y$ modulo $M'$
+satisfies $s^2\equiv-d_0\pmod{M'}$. For an odd prime power
+$\ell^e$ dividing $M'$ with $\ell\nmid d_0$ there are at most two
+roots, since for two roots the product of their sum and difference
+is divisible by $\ell^e$ and at most one factor is divisible by
+$\ell$. If $2\nmid d_0$ there are at most four roots modulo $2^e$,
+since for odd roots one of the sum and difference is twice an odd
+number (the cases $e\le2$ follow directly).
+When $\ell\mid d_0$, primitivity and squarefreeness imply
+$\ell\mid z$, $\ell\nmid y$, and $\ell$ divides $M'$ exactly once.
+Only the zero root occurs modulo $\ell$ in this case.
+The elementary Chinese remainder bijection gives at most
+$4\cdot2^{\omega(M')}$ residues, with the trivial modulus included.
+
+Two representations with the same residue have
+$zy'-z'y$ divisible by $M'$. Its magnitude is at most
+$M'/\sqrt{d_0}$ by the area bound on two vectors of length
+$\sqrt{M'}$ after rescaling their second coordinates.
+For $d_0>1$ the determinant must vanish, allowing only a common
+direction and its negative. For $d_0=1$ perpendicular directions
+may also occur, giving at most four vectors. Summing over $h$ bounds
+the count by $16\tau(M)^2$. For any $\delta>0$ one has
+$\tau(M)\le C_\delta M^\delta$, since $e+1\le 2^e\le\ell^{\delta e}$
+for all sufficiently large primes $\ell$, and
+$\sup_e(e+1)/\ell^{\delta e}$ is finite for each of the remaining
+finitely many primes. This proves the uniform ellipse estimate.
+
+\paragraph{Deduction of (E1).}
+Fixing all but two coordinates on any positive-definite quadratic
+level in $d\ge2$ gives an ellipse, a singleton or the empty set.
+Its size is consequently at most $C_\varepsilon m^{d-2+\varepsilon}$.
+For the opposite estimate, the uncentered integer squared norm on
+$[m]^d$ has at most $1+d(m-1)^2$ distinct values. Its largest level
+has size at least $m^d/(1+d(m-1)^2)$.
+
+For completeness put $L=\log(2N-1)$. Increasing $m$ cannot reduce the
+best level at a fixed $d$, so use
+$m=\lfloor((2N-1)^{1/d}+1)/2\rfloor$. Taking $d$ nearest
+$\sqrt{2L/\log2}$ in the lower bound gives an upper bound
+$2\sqrt{2\log2}+o(1)$ for the normalized loss. Conversely, fix
+$0<\varepsilon<1$. For $2\le d\le c\sqrt L$ the planar estimate
+is at most $C_\varepsilon\exp(L-(2-\varepsilon)L/d)$.
+For $d\ge C\sqrt L$, the cube size is at most
+$\exp(L)(2/3)^d$ since $m/(2m-1)\le2/3$. The dimension $d=1$
+permits at most two points. Choose $c$ small and $C$ large to make
+these cases negligible. On the remaining range $d\asymp\sqrt L$,
+$\log m=L/d-\log2+o(1/d)$ uniformly, so the loss is at least
+\[
+ d\log 2+(2-\varepsilon)L/d-O_\varepsilon(1)
+ \ \ge\ 2\sqrt{(2-\varepsilon)(\log2)L}-O_\varepsilon(1).
+\]
+Finally let $\varepsilon\downarrow0$. Relative upper bounds for the
+unrestricted extremal function would require additional structure
+of general progression-free sets.
+
+\subsection*{A modular bound for interacting coordinates of unequal sizes}
+
+In fact an arbitrary positive-definite real quadratic level, even with
+different digit sizes $m_i\ge2$ and mixed radices $2m_i-1$ whose product
+is at most $X_0=2N-1$, has at most
+\[
+       O\!\left(N(1+\log\log N)^2
+                          e^{-2\sqrt{2(\log2)\log N}}\right)        \tag{E2}
+\]
+points as $N\to\infty$. In particular the annular construction exceeds
+this entire family by an unbounded factor already at the common
+exponential scale. We give a proof over a prime field that avoids
+restrictions on the real coefficients of the quadratic.
+
+\paragraph{Finding a nonsingular integral equation.}
+Let $V=\prod_{i=1}^v[m_i]$, put $m_*=\max m_i$, and suppose a
+nonempty subset $A$ of $V$ lies on a real quadratic level with
+nonsingular Hessian. Form the evaluation matrix on $A$ of all
+$J=\binom{v+2}{2}$ monomials of degree at most two, including the
+constant. Its rows have integer entries bounded by $m_*^2$. Choose
+$t$ independent rows of full row rank $t$ for this matrix and an
+invertible $t$-column minor of those rows. Here $t<J$. For each free
+column set its coefficient to that minor's determinant and the other
+free coefficients to zero, solving on the pivot columns by Cramer's
+rule. The resulting integer vectors span the real kernel and have
+entries bounded by $t!m_*^{2t}$.
+
+The determinant of the Hessian in an arbitrary linear combination of
+these kernel vectors is a polynomial in the combination coefficients.
+It has degree at most $v$ and is nonzero at some real point by
+hypothesis. It cannot vanish throughout the grid $\{0,\ldots,v\}^{J-t}$,
+by iterating the univariate root bound. This supplies an integer
+polynomial $f$ vanishing on $A$ whose integral Hessian $H$ satisfies
+\[
+               0\le\log|\det H|\ll v^3\log(2v m_*).                \tag{E3}
+\]
+Indeed the coefficient heights are at most $vJt!m_*^{2t}$, and a
+determinant expansion gives the bound. This new certificate needs
+only nonsingularity.
+
+\paragraph{An interval containing a good prime.}
+For all sufficiently large real $P$, primes in $(P/16,P]$ have
+product of logarithm at least $cP$ for an absolute $c>0$.
+To see this write $\vartheta(x)=\sum_{p\le x}\log p$.
+Every prime in $(n,2n]$ divides $\binom{2n}{n}\le4^n$.
+Summing at powers of two gives $\vartheta(x)\le4x\log2$.
+Also $\binom{2n}{n}\ge4^n/(2n+1)$, and its prime exponents
+are bounded by summing one per prime power at most $2n$, by the
+factorial formula. Hence
+\[
+  2n\log 2-O(\log n)
+  \le\vartheta(2n)+\sum_{j=2}^{\lfloor\log_2(2n)\rfloor}
+                                      \vartheta((2n)^{1/j})
+  \le\vartheta(2n)+O(\sqrt n\log n).
+\]
+These inequalities imply the assertion by subtraction and monotonicity.
+In particular a prime $p$ in this range avoids the divisors of
+$\det H$ whenever $\log|\det H|=o(P)$.
+
+\paragraph{The modular count in a box.}
+Let $M=(\prod_i m_i)^{1/v}$. We use the regime
+$\log M\asymp v\to\infty$, $\log(2m_*)=O(v)$, with fixed
+comparison constants. For a small fixed $c_0>0$, put
+$P=c_0 M^2/(1+\log v)^2$. We first assume $m_*\le P$.
+By (E3) choose an odd good prime $P/16<p\le P$.
+For each digit interval define $h_i=\lceil m_i/v\rceil$. On
+$\mathbb F_p$ periodize the integer indicator of
+$[0,m_i+h_i-2]\cap\mathbb Z$, retaining multiplicities, and denote
+it by $B_i$. Form $W_i(x)=h_i^{-1}\sum_{j=0}^{h_i-1}B_i(x+j)$.
+Each $W_i$ majorizes the number of representatives of $x$ in $[m_i]$,
+since every such integer plus any one of these shifts lies in the
+longer interval. Its sum is $m_i+h_i-1$.
+
+Use normalized Fourier coefficients on $\mathbb F_p$ and write
+$|t|_p$ for the magnitude of the centered residue. At $t\ne0$ the
+geometric sums yield
+\[
+ |\widehat W_i(t)|\le
+ \min\left(\frac{m_i+h_i-1}{p},\frac{1}{2|t|_p}\right)
+ \min\left(1,\frac{p}{2h_i |t|_p}\right).
+\]
+Summation up to $p/(m_i+h_i-1)$, then to $p/h_i$, then on the
+remaining tail gives $\sum_t|\widehat W_i(t)|\le C(1+\log v)$.
+In this estimate the zero mode costs $O(1)$ since $m_i\le16p$,
+and $(m_i+h_i-1)/h_i\le v+1$.
+
+For each $a\ne0$ modulo $p$ the complete exponential sum of
+$a f(x)+u\cdot x$ has magnitude $p^{v/2}$ for every frequency $u$.
+Upon squaring the modulus, a shift by $h$ gives a linear inner sum
+at frequency $aHh$. Only $h=0$ contributes, by choice of $p$.
+Fourier expansion of the $W_i$ and character orthogonality for
+$f(x)=0$ therefore give
+\[
+ |A|\le \frac{\prod_i(m_i+h_i-1)}p
+                  +p^{v/2}[C(1+\log v)]^v.
+\]
+The first numerator is at most $e\prod_i m_i$. Taking $c_0$
+sufficiently small in terms of the upper bound for $(\log M)/v$
+makes the second term at most $M^{v-3}$. Thus
+\[
+              |A|\ll (1+\log v)^2 M^{v-2}.                        \tag{E4}
+\]
+If $m_*>P$ and the original quadratic is positive definite, fix
+all but a largest coordinate. At most two choices remain, giving
+$|A|\le2M^v/m_*$, which also implies (E4).
+
+\paragraph{Completing the optimization.}
+Set $L=\log X_0$. Ignore levels of size less than
+$X_0\exp(-C\sqrt L)$ for a fixed $C>2\sqrt{2\log2}$. As follows
+from the cube size and the two-choice estimate at its largest
+coordinate, the number of coordinates and every $\log m_i$ are
+$O(\sqrt L)$. Retain those with $\log m_i\ge L^{1/4}$. The others
+have total log size $O(L^{3/4})$, so the retained number $v$ obeys
+$v\asymp\sqrt L$. Their geometric mean $M$ has $\log M\asymp v$.
+Fix the small digits. The remaining quadratic has positive-definite
+Hessian on the $v$ large coordinates, so (E4) applies.
+
+Write $P_s,Q_s$ for the products of the small digit sizes and their
+radices, and $Q_b$ for the product of the large radices. Now
+$M^v=(1+o(1))Q_b/2^v$ since every retained digit is large.
+Multiplying (E4) by $P_s$ and using $Q_b\le X_0/Q_s$ gives
+\[
+ O\!\left((1+\log v)^2X_0 e^{-v\log2-2L/v}\right)
+                                  \ P_s Q_s^{-1+2/v}.
+\]
+The last multiplier is at most one, since each of its factors is
+at most $(2/3)\exp(O(L^{1/4}/v))<1$. Minimizing the exponential
+cost over $v>0$ proves (E2).
+
+\paragraph{How many levels can cover an extremizer?}
+The upper bound also measures the complexity of a cover. Suppose
+$A_N\subset[0,N)$ has at least $\theta r_3(N)$ elements for a fixed
+$\theta>0$. Cover it with $h_N$ sets, each the image under a translation
+or a nonzero integer dilation and translation of any level allowed in
+(E2). The forms, radices, centers, dimensions and affine maps can vary
+from one set to another; each box is charged its full original span as
+in (E2). Then
+\[
+ \liminf_{N\to\infty}\frac{\log h_N}{\sqrt{\log N}}
+          \ge 2\sqrt{2\log2}-2\sqrt{\log(1/g_*)}>0.                 \tag{E5}
+\]
+Each set in the cover has at most the cardinality in (E2), even if it
+is clipped to the host interval. Multiplying by $h_N$ bounds $|A_N|$.
+Its required lower bound and (T12) give (E5) on taking logarithms. This
+consequence applies in particular to any unrestricted extremizer. It
+continues to hold for covers of sets with at least $\theta r_k(N)$
+elements, since $r_k(N)\ge r_3(N)$. For $k\ge5$ the stronger (P2)
+removes the subtracted term entirely: its logarithmic loss is
+$o(\sqrt{\log N})$, so the liminf is at least $2\sqrt{2\log2}$.

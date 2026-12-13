@@ -1,15 +1,20 @@
-> **3 November 2026 correction — authoritative current status.** AP27 proves the all-host-pair residual identities and the bound ||L||^2<=288/p. P12, DIRECT-Q-GAIN and the target remain unproved. GU24's weighted U3 transfer, 5/2 low-mean coefficient and universal inverse-exponent barrier are unsupported and withdrawn. BP24's ceiling applies only to bounded inputs to its specified operator; it does not rule out every incidence-based approach. Earlier conflicting claims below are retained as superseded history.
-> Read the [current proof and exact next task](docs/audits/ALL_PAIR_OPERATOR_20261103.md) and [current checkpoint](checkpoints/AUTONOMOUS_CHECKPOINT_20261103.json).
+> **13 December 2026** · [Study guide](docs/STUDY.md) · [Working papers and checks](output/erdos142_dec13/README.md) · [Current checkpoint](checkpoints/AUTONOMOUS_CHECKPOINT_20261213_release.json)
+>
+> The material below preserves the earlier research record. Later estimates and their dependencies are described in the study guide.
+
+> **11 December 2026 correction.** The November full-frame estimate has an explicit counterexample. The proposed physical shift bound also fails for quadratic quarter cells. Each correction gives the corresponding valid statement. [Spectral correction](docs/audits/CR26_CANONICAL_CEILING_20261211.md) · [Geometric correction](docs/audits/GEOMETRY_20261211.md) · [Current target](docs/audits/LOCAL_TARGET_20261211.md)
+>
+> The material below records the earlier state of the argument.
 
 # Failed approaches: October 22 audit
 
-**Status: OPEN; outcome D, partial results only.** Updated 3 November 2026 (see the correction above); previously 24 October 2026.
+**Status: OPEN; outcome D, partial results only.** Updated 9 November 2026.
 The local target `r_4(N)=o(N/log N)`, DIRECT-Q-GAIN, P12 and W8 remain
 unproved. The October 21 closure and effective-rate claims are withdrawn
 because of missing proof steps, not merely pending external peer review.
 
 Read the [authoritative proof correction](docs/audits/OCT21_CLOSURE_CORRECTION_20261021.md) and
-[current checkpoint](checkpoints/AUTONOMOUS_CHECKPOINT_20261103.json).
+[current checkpoint](checkpoints/AUTONOMOUS_CHECKPOINT_20261109.json).
 
 Withdrawn October 21 steps:
 

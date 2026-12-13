@@ -1,8 +1,12 @@
-> **3 November 2026 correction — authoritative current status.** AP27 proves the all-host-pair residual identities and the bound ||L||^2<=288/p. P12, DIRECT-Q-GAIN and the target remain unproved. GU24's weighted U3 transfer, 5/2 low-mean coefficient and universal inverse-exponent barrier are unsupported and withdrawn. BP24's ceiling applies only to bounded inputs to its specified operator; it does not rule out every incidence-based approach. Earlier conflicting claims below are retained as superseded history.
-> Read the [current proof and exact next task](ALL_PAIR_OPERATOR_20261103.md) and [current checkpoint](../../checkpoints/AUTONOMOUS_CHECKPOINT_20261103.json).
-
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <!-- Copyright 2026 Mangesh Raut -->
+
+> **11 December 2026 correction.** Begin with the December proof of the local corollary, the spectral and geometric corrections, and the growing-block bound on endpoint completion. The November integration is historical. [Local target](LOCAL_TARGET_20261211.md) · [Chirp frame](CR26_CANONICAL_CEILING_20261211.md) · [Quarter cells](GEOMETRY_20261211.md) · [Endpoint completion](LOW_MEAN_FOURIER_20261211.md)
+
+Under the original low-completion test, a linear host of any rank has a Bohr subhost with a fixed multiplicative density increase. Each step adds at most $O(\log^8(2/a))$ frequencies. On regular parents, using a radius proportional to the Bohr width gives a high-completion parent even from logarithmic density. The high-completion case remains open. [Linear inverse theorem](LOCAL_INVERSE_NESTED_20261211.md) · [Iteration and radii](LOCAL_INVERSE_REGULAR_LEDGER_20261211.md) For mixed hosts see the [smoothing marginal](MIXED_RETENTION_20261211.md), [distribution of missing vertices](COMPLETION_TIPS_20261211.md), [entropy bound for their spectrum](TIP_SPECTRUM_20261211.md), and [cell increment](COMPLETION_CELL_INCREMENT_20261211.md). The [extremal scale estimates](EXTREMAL_PROFILE_20261211.md) bear directly on the official question.
+
+>
+> The material below records the earlier state of the argument.
 
 # Research audits (chronological trail)
 
@@ -69,7 +73,15 @@ Key notes exploring structural geometry, generic factors, and the select operato
 - [OCT21_CLOSURE_CORRECTION_20261021.md](OCT21_CLOSURE_CORRECTION_20261021.md) (Authoritative proof correction)
 - [LOW_MEAN_MOMENT_CONE_20261023.md](LOW_MEAN_MOMENT_CONE_20261023.md) · [OVERLAP_CONSTRAINTS_20261023.md](OVERLAP_CONSTRAINTS_20261023.md)
 - [GROWING_OVERLAP_SYSTEMS_20261024.md](GROWING_OVERLAP_SYSTEMS_20261024.md) · [BILINEAR_PAIR_INCIDENCE_20261024.md](BILINEAR_PAIR_INCIDENCE_20261024.md)
-- [MULTISCALE_BOHR_OVERLAPS_20261024.md](MULTISCALE_BOHR_OVERLAPS_20261024.md) · [GOWERS_U3_LOW_MEAN_20261024.md](GOWERS_U3_LOW_MEAN_20261024.md) (Latest mathematical report)
+- [MULTISCALE_BOHR_OVERLAPS_20261024.md](MULTISCALE_BOHR_OVERLAPS_20261024.md) · [GOWERS_U3_LOW_MEAN_20261024.md](GOWERS_U3_LOW_MEAN_20261024.md)
+
+## November 2026 audits (all-pair lift, cross-phase non-degeneracy & low-mean phase forcing)
+
+- [ALL_PAIR_OPERATOR_20261103.md](ALL_PAIR_OPERATOR_20261103.md) (B-independent all-pair lift L, exact AP1 identities, 24-placement cross-phases)
+- [CHIRP_RESIDUAL_LOW_MEAN_20261109.md](CHIRP_RESIDUAL_LOW_MEAN_20261109.md) (CR26 tight frame resolution of cubic pairing, quadratic chirp l1 scaling, and low-mean linear phase forcing)
+- [END_TO_END_INTEGRATION_CR26_20261109.md](END_TO_END_INTEGRATION_CR26_20261109.md) (End-to-end iteration integration, 3-branch classification, presentation complexity decay, terminal contradiction)
+- [QUADRATIC_BOHR_REGULARITY_20261109.md](QUADRATIC_BOHR_REGULARITY_20261109.md) (Quadratic Bohr slice regularity, 4-arc partition projection, boundary decoupling ratio <= 0.01 delta_Q, and physical density increment)
+- [RECURRENCE_CLOSURE_LEAN_20261109.md](RECURRENCE_CLOSURE_LEAN_20261109.md) (Master recurrence closure, twelve-slot terminal contradiction 7/11 < 4/5, gap 9/55, and complete Lean 4 formalization)
 
 Python checkers live in `verification/scripts/`; captured JSON in
 `verification/results/`. Checkpoints live in `checkpoints/`.

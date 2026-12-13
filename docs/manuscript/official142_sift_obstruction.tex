@@ -1,0 +1,135 @@
+\section{Concentration after selecting popular differences}
+\label{sec:sift-obstruction}
+
+Consider the proposed strengthening of (U14) that would also control
+the third moment of $P=\varphi*\mu_Y$. We give two obstructions to the
+bound $\int P^3\le C d^3\beta$ with absolute $C$. Here $d$ denotes
+the relative density of $\varphi$ on $B_1$ and averages use uniform
+probability on the ambient cyclic group $G$. Both examples take the
+initial full-group host with the single zero frequency. Then
+$B_0=B_1=V=G$, $\beta=1$, and $K=1$. All directly tested translates
+have the original density. In particular, they do not satisfy the
+strict inequality in the direct increment test.
+
+Write $Z=(\varphi\circ\varphi)/d^2$, let $b_*$ be the tilt height in
+(U20), and put $S=\{Z\ge b_*/1.005\}$. We use only the necessary
+condition
+\[
+       \Pr_{y,y'\in Y}(y-y'\in S)\ge0.999                         \tag{U21}
+\]
+from (U14), with independent uniform samples. If $S$ is contained in
+a subgroup $H$, write $w_j$ for the fraction of $Y$ in the $j$th
+coset. Then $\max_j w_j\ge\sum_j w_j^2\ge0.999$. If $H$ has index
+$Q$ and $\varphi$ has mean $u$ on some coset of $H$, the mean of $P$
+on the sum of this coset and a largest coset of $Y$ is at least
+$u\max_j w_j$. Indeed, averaging $\varphi(x-y)$ over that coset of
+$x$ gives $u$ for every $y$ in the chosen coset of $Y$. Jensen gives
+\[
+               \int P^3\ge Q^{-1}(0.999u)^3 .                       \tag{U22}
+\]
+
+\paragraph{A progression-free example on large local volume.}
+For $n$ large, (P2) provides a three-term-progression-free
+$E\subset[0,n)$ with exactly
+$\lfloor n\exp(-C_0\sqrt{\log n})\rfloor$ points, on taking a large
+absolute $C_0$ and discarding any excess. Choose an odd integer $Q$
+between $\exp(\sqrt{\log n})$ and twice that value. Put
+$M=Q(2n+1)$, $N=(M-1)/2$, $G=\mathbb Z/M\mathbb Z$ and $A=Q E$.
+Then $A\subset[0,N)$, and every midpoint relation in $A$ modulo $M$
+lifts to one in $E$ modulo $2n+1$ and then to an integer relation.
+With $a=|A|/M$ one has $\log(1/a)\asymp\sqrt{\log n}$ and
+$M a^C\to\infty$ for each fixed $C>0$. In particular the diagonal
+volume hypothesis of (U11) holds with this initial density.
+
+Either choice of $\varphi$ in (U13) is a translate of the indicator
+of $A$ or $2A$. Its density is $d=a$, and it is supported on one
+coset of $H=QG$. Thus $Z$ vanishes off $H$ and $\int Z=1$.
+Jensen on $H$ gives $\|Z\|_{q_*}\ge Q^{1-1/q_*}$, so convexity of
+$\log\int Z^q$ yields $b_*\ge Q^{1-1/q_*}$. In particular
+$S\subseteq H$. Since the mean on the occupied coset is $Qa$,
+(U22) gives $\int P^3/a^3\ge0.999^3Q^2$ for every $Y$ in (U14).
+The Bohr set of width less than $1/Q$ for frequency $M/Q$ is
+exactly $H$, giving a one-character density increment by a factor $Q$.
+The example uses a selected progression-free set as the initial set.
+Its scale is $\log M\asymp(\log(1/a))^2$, below the hypothetical
+regime $\log M\gg (\log(1/a))^5\log\log(1/a)$ relevant to a
+fifth-power iteration.
+
+\paragraph{A bounded tilt height at arbitrarily large volume.}
+We next construct Boolean indicators with $b_*$ bounded and with
+the same failure of the third-moment estimate. Fix an odd integer
+$t\ge21$, put $Q=t^2$, $\rho=1/Q$, and take $M=Qn$ with $n$ odd.
+In each residue class $j$ modulo $Q$ retain each site independently
+with probability $\rho c_j$, where
+\[
+             c_0=t,\qquad c_j=t/(t+1)\quad (j\ne0).
+\]
+The mean of these multipliers is one. Write $I$ for the resulting
+indicator and $d=\int I$. For $h\ne0$ the two site indicators in
+$I(x)I(x+h)$ are independent, even when $h$ is in the kernel $H=QG$.
+Direct multiplication of the coset means gives
+\[
+ \frac{\mathbb E (I\circ I)(h)}{\rho^2}=
+ \begin{cases}
+ A=2t/(t+1),&h\in H,\\
+ B=1-1/(t+1)^2,&h\notin H .
+ \end{cases}                                                       \tag{U23}
+\]
+
+For fixed $t$ and arbitrarily large $n$, a realization has all the
+nonzero correlations within $10^{-5}\rho^2$ of their expectations,
+$d$ within $10^{-5}\rho$ of $\rho$, and class-zero density at least
+$(1-10^{-5})t\rho$. To see the simultaneous assertion, changing
+one site changes $(I\circ I)(h)$ by at most $2/M$. Expose the sites
+one at a time. The successive conditional expectations form a
+martingale whose centered increments, conditional on prior sites,
+lie in intervals of length at most $2/M$. For a centered random
+variable in an interval of length $v$, its log exponential moment
+at $s$ is at most $s^2v^2/8$, by the tilted variance bound used in
+(U15). Iterating this estimate and optimizing $s$ gives probability
+at most $2\exp(-M u^2/2)$ for a correlation error above $u$.
+Use the union bound on all $M-1$ shifts. The same argument for the
+two densities uses respectively $M$ and $n$ independent variables,
+so the three requirements hold with probability tending to one.
+
+For $\varphi=I$ the resulting normalized correlations differ from
+$A$ or $B$ by less than $0.001$ at every nonzero shift.
+Translation and invertible dilation by two preserve these estimates
+and the coset means, up to permuting the cosets and shifts.
+Let $q_{\max}$ bound the finite set of moment orders used in (U20)
+for all densities $d\in[(1-10^{-5})\rho,(1+10^{-5})\rho]$.
+We can require $M>10^5(2/\rho)^{q_{\max}}$ as well. Put
+$M_q=\int Z^q$ as before. For the exponents in (U20),
+\[
+ M_q\le (A+0.001)^{p_0}M_{q-p_0}+10^{-5},
+\]
+because the zero shift alone has $Z(0)=1/d$. Since
+$M_{q-p_0}\ge1$, every admissible tilt height satisfies
+$b_*\le A+0.002$. The nonzero kernel shifts have mass at least
+$1/(2Q)$. Consequently
+\[
+     b_*\ge\|Z\|_{q_*}\ge(A-0.001)(2Q)^{-1/q_*}>1.8 .
+\]
+The last inequality uses $q_*\ge32000\log(4/d)$ and $t\ge21$.
+Off the kernel $Z\le B+0.001$, while on its nonzero shifts
+$Z\ge A-0.001>(A+0.002)/1.005$. The zero shift also belongs to
+$S$, proving $S=H$.
+
+The heavy coset has mean $u\ge (1-10^{-5})t\rho$. Formula (U22)
+now gives $\int P^3/d^3\ge0.99t$ for every permissible $Y$.
+The heavy density $t\rho=\sqrt\rho$ tends to zero while exceeding
+the ambient density by a growing factor. The size of $G$ may be
+increased with $t$ as much as desired. The all-kernel choice $Y=H$
+has relative size $1/Q$. All its differences lie in $S$, and
+its pair mean of $Z$ is at most $A+0.002$ after the single diagonal
+contribution is included. Thus $Y=H$ satisfies all three inequalities
+in (U14) for large $n$. The character $x\mapsto e^{2\pi ix/Q}$
+again isolates $H$ at width less than $1/Q$. The heavy coset gives
+a one-character increment of factor at least $(1-10^{-5})t\rho/d$.
+
+This second construction tests the deduction from the correlation
+moment, the tilt and the successful pair selection. It imposes no
+progression-freeness hypothesis. The first construction does have
+that hypothesis and already admits a separate density increment.
+Controlling the third moment or finding such an alternative for the
+sets arising in a hypothetical extremal counterexample remains open.

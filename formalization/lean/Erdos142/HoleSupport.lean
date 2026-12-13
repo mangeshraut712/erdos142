@@ -73,9 +73,58 @@ lemma indicator_ne_zero_iff (A : Finset (ZMod p)) (x : ZMod p) :
 lemma slotProd_ne_zero_imp_ap (A : Finset (ZMod p)) (j : ℕ) (hj : j ∈ Slot)
     (v h : ZMod p) (hv : v ∈ A) (hprod : slotProd j A v h ≠ 0) :
     ∃ x : ZMod p, x ∈ A ∧ (x + h) ∈ A ∧ (x + 2 * h) ∈ A ∧ (x + 3 * h) ∈ A := by
-  -- For each slot j ∈ {0, 1, 2, 3}, the non-zero product forces all 3 other points to lie in A.
-  -- Combined with v ∈ A, this forms a 4-AP with base point x = v - j*h.
-  sorry
+  simp only [Slot, Finset.mem_insert, Finset.mem_singleton] at hj
+  rcases hj with rfl | rfl | rfl | rfl
+  · -- Case j = 0: x = v
+    dsimp [slotProd] at hprod
+    have h3_ind : indicator A (v + 3 * h) ≠ 0 := right_ne_zero_of_mul hprod
+    have h12_ind := left_ne_zero_of_mul hprod
+    have h1_ind : indicator A (v + h) ≠ 0 := left_ne_zero_of_mul h12_ind
+    have h2_ind : indicator A (v + 2 * h) ≠ 0 := right_ne_zero_of_mul h12_ind
+    rw [indicator_ne_zero_iff] at h1_ind h2_ind h3_ind
+    exact ⟨v, hv, h1_ind, h2_ind, h3_ind⟩
+  · -- Case j = 1: x = v - h
+    dsimp [slotProd] at hprod
+    have h2_ind : indicator A (v + 2 * h) ≠ 0 := right_ne_zero_of_mul hprod
+    have h01_ind := left_ne_zero_of_mul hprod
+    have h0_ind : indicator A (v - h) ≠ 0 := left_ne_zero_of_mul h01_ind
+    have h1_ind : indicator A (v + h) ≠ 0 := right_ne_zero_of_mul h01_ind
+    rw [indicator_ne_zero_iff] at h0_ind h1_ind h2_ind
+    refine ⟨v - h, h0_ind, ?_, ?_, ?_⟩
+    · have heq : (v - h) + h = v := sub_add_cancel v h
+      rw [heq]; exact hv
+    · have heq : (v - h) + 2 * h = v + h := by ring
+      rw [heq]; exact h1_ind
+    · have heq : (v - h) + 3 * h = v + 2 * h := by ring
+      rw [heq]; exact h2_ind
+  · -- Case j = 2: x = v - 2*h
+    dsimp [slotProd] at hprod
+    have h1_ind : indicator A (v + h) ≠ 0 := right_ne_zero_of_mul hprod
+    have h01_ind := left_ne_zero_of_mul hprod
+    have h0_ind : indicator A (v - 2 * h) ≠ 0 := left_ne_zero_of_mul h01_ind
+    have hm1_ind : indicator A (v - h) ≠ 0 := right_ne_zero_of_mul h01_ind
+    rw [indicator_ne_zero_iff] at h0_ind hm1_ind h1_ind
+    refine ⟨v - 2 * h, h0_ind, ?_, ?_, ?_⟩
+    · have heq : (v - 2 * h) + h = v - h := by ring
+      rw [heq]; exact hm1_ind
+    · have heq : (v - 2 * h) + 2 * h = v := by ring
+      rw [heq]; exact hv
+    · have heq : (v - 2 * h) + 3 * h = v + h := by ring
+      rw [heq]; exact h1_ind
+  · -- Case j = 3: x = v - 3*h
+    dsimp [slotProd] at hprod
+    have hm1_ind : indicator A (v - h) ≠ 0 := right_ne_zero_of_mul hprod
+    have h01_ind := left_ne_zero_of_mul hprod
+    have h0_ind : indicator A (v - 3 * h) ≠ 0 := left_ne_zero_of_mul h01_ind
+    have hm2_ind : indicator A (v - 2 * h) ≠ 0 := right_ne_zero_of_mul h01_ind
+    rw [indicator_ne_zero_iff] at h0_ind hm2_ind hm1_ind
+    refine ⟨v - 3 * h, h0_ind, ?_, ?_, ?_⟩
+    · have heq : (v - 3 * h) + h = v - 2 * h := by ring
+      rw [heq]; exact hm2_ind
+    · have heq : (v - 3 * h) + 2 * h = v - h := by ring
+      rw [heq]; exact hm1_ind
+    · have heq : (v - 3 * h) + 3 * h = v := by ring
+      rw [heq]; exact hv
 
 /--
 Pointwise Hole Support Theorem:

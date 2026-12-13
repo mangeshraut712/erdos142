@@ -1,0 +1,343 @@
+\section{Smoothing and sampling pairs at a fixed difference}
+\label{sec:official142-smoothed-pairs}
+
+We prove the following unconditional estimate for some absolute $c_2>0$
+and all sufficiently large $N$.
+\[
+ r_3(N)\le N\exp\!\left(-c_2
+   \frac{(\log N)^{3/16}}{(\log\log N)^{1/8}}\right).             \tag{U33}
+\]
+The key point is that the neighborhood in (U30) can be used to
+change the function being sampled. Unless that neighborhood already
+gives a large density increase, the smoothed function is bounded by
+a much smaller multiple of its local mean than the original indicator.
+We can then use a second sampling argument whose cost depends on
+this smaller multiple. The final neighborhood does not have to retain
+the extra frequencies used for smoothing in (U30).
+
+\paragraph{Parameters and the initial alternatives.}
+Write $R_{\rm cap}$ for the rank cap in (U2). Use the local hypotheses preceding (U29), with $L=\log(4/a)$
+sufficiently large. In particular $|B_1|\ge100/a^3$ and we may
+assume no direct test succeeds. Set
+\[
+   t=L^{1/4},\qquad u=L^{2/3}(\log L)^{1/3},\qquad s=e^u .
+\]
+We have $1\le t\le\min(L,1/d)$ since $d\le(1+c)a$.
+Use $Y,P,\mathcal B,\eta,\delta$ of (U29) and $J$ of (U30).
+If $\|\varphi*\mu_J\|_\infty>sd$, take that increment at cost
+$O(L^4)$. Otherwise put
+\[
+       F=\varphi*\mu_J*\mu_J,\qquad Q=F*\mu_Y,\qquad
+       E=\{x: Q(x)>td/2\}.
+\]
+Both $F,Q$ are bounded between zero and $sd$ and have integral
+$d\beta$. We have $\int(P-Q)^2\le18\eta\mathcal B$ by (U30)
+and $\int Q^2\le\int P^2\le(1+12\eta)\mathcal B$ by averaging.
+If $\int_{\{P>td\}}P^2\le10^{-3}\mathcal B$, use (U31) at cost
+$O(tL^3)$. In the remaining case,
+\[
+       \int_E Q^2\ge\tfrac14(10^{-3}-72\eta)\mathcal B
+                             >2\cdot10^{-4}\mathcal B .            \tag{U34}
+\]
+Indeed on $\{P>td\}$ either $Q<P/2$, where $P^2\le4(P-Q)^2$,
+or $Q\ge P/2$, where $x\in E$.
+
+\paragraph{Disintegrating the square.}
+Write $V=B(\Delta,w)$ with $\Delta=\Gamma/2$, and
+$V^+=B(\Delta,(1+\lambda)w)$. For $h\in G$ put
+\[
+ \begin{gathered}
+   T_h=Y\cap(Y+h),\qquad Z_h=V^+\cap(V^++h),\qquad
+   p_h=|T_h|/|Y|^2,\\
+   X_h(x)=F(x)F(x+h),\qquad R_h=X_h*\mu_{T_h}\quad(p_h>0).
+ \end{gathered}
+\]
+The $p_h$ sum to one. We have
+\[
+       \sum_{h:p_h>0} p_hR_h(x)=Q(x)^2,\qquad
+                      \sum_{h\in G}|Z_h|=|V^+|^2 .                      \tag{U35}
+\]
+The first identity groups the ordered pairs $(y,y')$ in the
+square according to $h=y-y'$, so $x-y'=x-y+h$. The second
+counts all pairs in the enlarged set, including differences
+that never occur in $Y$.
+Using $Z_h$ as the ambient set for $T_h$ avoids any dependence
+on the size of $V-V$ compared with $V$.
+
+In the next estimates $R$ denotes the selected convolution.
+Put $\rho=10^{-5}$. Some $h$ with $p_h>0$ satisfies, on dropping
+the subscript $h$ and writing $\chi=\int X=\int R$,
+\[
+        |T|/|Z|\ge\delta^2/s^2,\qquad
+        \chi\ge\rho d^2\beta,\qquad \int_E R\ge\rho\chi .         \tag{U36}
+\]
+Indeed the weight violating the first inequality is at most
+$(1+\varepsilon)^2/s^2$ by (U35). For every $h$,
+$\int X_h\le sd^2\beta$, so their contribution to (U34)
+is at most $2d^2\beta/s$. Failure of the second inequality
+costs at most $\rho d^2\beta$, and failure of the third at most
+$\rho\int Q^2$. Since $\mathcal B\ge d^2\beta$ and $s$ is large,
+these costs sum to less than (U34).
+
+\paragraph{Sampling on the intersection.}
+Fix this $h$. Put $m=\lceil40\log(2s)\rceil$ and
+$\ell=\lceil C m\log(2s)\rceil$ for a sufficiently large absolute
+$C$. Define
+\[
+          g(x)=\mathbb E_{y\in T}1_E(x+y),\qquad
+          A(z)=\chi^{-1}\int X(x)g(x+z).
+\]
+Then $A(0)\ge\rho$ by (U36). Choose a regular $W$ on $\Delta$
+of initial width $\lambda w/(8m)$. We have $T+W\subseteq Z$.
+For any sum $z$ of at most $m$ differences from $W-W$,
+the support of $X$ shifted by $z$ lies in
+$B_1^+=B(\Delta,(1+\lambda)v_1)$. Indeed the support of $X$ is
+contained in $B_1+J+J$. The inherited widths of $J$ in (U30)
+are at most $\lambda v_1/8$ by the choices in (U18), and the
+coordinates of $z$ are at most $\lambda w/4$.
+
+In this sampling experiment use $v$ for a shift. Draw $v$ uniformly in $W$ and independently draw
+$\boldsymbol y$ uniformly in $T^\ell$. Observe
+$\boldsymbol b=\boldsymbol y+v$, adding $v$ in every coordinate.
+Conditional on $\boldsymbol b$, the shift $v$ is uniform on
+\[
+         U_{\boldsymbol b}
+            =\{w'\in W:\boldsymbol b-w'\in T^\ell\}.
+\]
+Resample $v'$ independently from this conditional distribution.
+Then $\boldsymbol y'=\boldsymbol b-v'$ is again uniform on $T^\ell$
+unconditionally. The law of $v'-v$, represented by its density
+$H$ in normalized counting measure, satisfies
+\[
+    H=\mathbb E_{\boldsymbol b}
+      (\mu_{U_{\boldsymbol b}}\circ\mu_{U_{\boldsymbol b}}),
+    \qquad
+    \mathbb E_{\boldsymbol b}\log\frac{|W|}{|U_{\boldsymbol b}|}
+                      \le \ell\log\frac{|Z|}{|T|}.                \tag{U37}
+\]
+Indeed, write $\mathsf h(B)=-\sum_j p_j\log p_j$ for the entropy
+of a finite variable $B$ with probabilities $p_j$, omitting zero terms.
+Conditional entropy is the average entropy given the conditioning
+variable. By expanding the joint probabilities as products of
+marginal and conditional probabilities, the left side of the
+inequality is
+$\mathsf h(v)-\mathsf h(v\mid\boldsymbol b)
+=\mathsf h(\boldsymbol b)-\mathsf h(\boldsymbol b\mid v)$.
+The first term on the right is at most $\ell\log|Z|$ because
+$\boldsymbol b\in Z^\ell$. The second equals $\ell\log|T|$.
+
+\paragraph{Entropy of the walk.}
+Start $S_0$ with density $X/\chi$. At each step draw a fresh
+copy of the preceding experiment independently of $S_i$ and set
+$S_{i+1}=S_i+v'-v$. For a tuple $\boldsymbol y$, define
+$g_{\boldsymbol y}(x)=\ell^{-1}\sum_j1_E(x+y_j)$.
+Pointwise we have
+$g_{\boldsymbol y}(S_i)=g_{\boldsymbol y'}(S_{i+1})$.
+The mean on the left is $\mathbb E g(S_i)$. The argument and
+tuple on the right may be dependent, but their mutual information
+is at most
+\[
+ \begin{aligned}
+ I_i&=\mathsf h(S_{i+1})-\mathsf h(S_{i+1}\mid\boldsymbol y')\\
+    &\le\mathsf h(S_{i+1})-\mathsf h(S_i).
+ \end{aligned}
+\]
+Indeed conditioning further on $v,v'$ leaves a translate of the
+law of $S_i$. Conditioning decreases entropy by concavity of
+$-x\log x$, which also gives the entropy bound by log support size.
+
+For clarity, let $p$ be the joint probability of
+$(S_{i+1},\boldsymbol y')$ and $q$ the product of its marginals.
+Then $\sum p\log(p/q)=I_i$ by expansion. For any real statistic $D$
+and $b>0$, Jensen's inequality for the logarithm gives
+$b\mathbb E_pD\le I_i+\log\mathbb E_q e^{bD}$, by averaging
+$\log(e^{bD}q/p)$ on the support of $p$. Under $q$ the statistic
+$D=g_{\boldsymbol y'}(S_{i+1})-g(S_{i+1})$ has log moment
+generating function at most $b^2/(8\ell)$ by (U15), conditioning
+on $S_{i+1}$. The same holds for $-D$. Optimizing in $b$ gives
+\[
+        |\mathbb E g(S_i)-\mathbb E g(S_{i+1})|
+                              \le\sqrt{I_i/(2\ell)} .
+\]
+The starting law has point probabilities at most
+$s^2/(\rho |B_1|)$ by (U36) and $X\le s^2d^2$. The final law is
+supported on $B_1^+$. Hence
+\[
+ \sum_{i=0}^{m-1} I_i
+   \le \mathsf h(S_m)-\mathsf h(S_0)
+   \le \log((1+\varepsilon)s^2/\rho).
+\]
+Cauchy--Schwarz now bounds the total change by
+$\sqrt{m\log((1+\varepsilon)s^2/\rho)/(2\ell)}\le\rho/2$
+for the chosen large constant $C$. Since $\mathbb E g(S_0)=A(0)$,
+symmetry of $H$ and the definition of $g$ give
+\[
+ \begin{aligned}
+   \int R(1_E*H^{*m})&=\int X(g*H^{*m})\ge\rho\chi/2,\\
+   \int R(Q*H^{*m})&\ge \rho t d\chi/4 .
+ \end{aligned}                                                    \tag{U38}
+\]
+The factor $\log(2s)$ in the sample size comes from the initial
+smoothing. The linear dependence on $m$ comes from using the total
+entropy change over the entire walk.
+
+\paragraph{Capturing the spectrum of the mixture.}
+Set $\mathcal D=\{\xi:\widehat H(\xi)\ge1/2\}$, where
+$0\le\widehat H\le1$ by (U37). Put
+\[
+ n=\left\lceil 32(1+\ell\log(|Z|/|T|))\right\rceil
+                                    \ll L^2u^2                    \tag{U39}
+\]
+by (U29), (U36) and $u\le L$. Choose an auxiliary regular
+$B'$ on $\Delta$ with initial width $\lambda w_W/(4n)$, with
+$w_W$ the width of $W$. Use (U2) for $B'$ with the smaller
+error $\varepsilon'=\varepsilon/m^3$ and
+$\lambda'=\varepsilon'/(100R_{\rm cap})$, as the displacement parameter. Let
+$D'=\{\xi:|\widehat{\mu_{B'}}(\xi)|\ge1/2\}$.
+Then $\mathcal D\subseteq D'+\operatorname{Span}_{\pm}(\Lambda)$
+for a list of fewer than $n$ frequencies.
+
+To prove this, suppose the greedy procedure of (U18) selected $n$
+members of $\mathcal D$ with every nonempty signed sum outside $D'$.
+For each observed tuple use its own phases in the product $P_*$
+of (U18), chosen to have mean real part
+$|\widehat{\mu_{U_{\boldsymbol b}}}(\xi)|$ on $U_{\boldsymbol b}$.
+The majorant for $\mu_W$ in (U18) with $B'$ in place of the
+auxiliary neighborhood there still applies, since it uses only its
+width. Hence $\mathbb E_W P_*\le2$ for each such choice.
+By positivity, Jensen's inequality and
+$\log(1+x)\ge x-x^2$ for $|x|\le1/4$ we get
+\[
+ \log\frac{2|W|}{|U_{\boldsymbol b}|}
+     \ge\log\mathbb E_{U_{\boldsymbol b}}P_*
+     \ge\tfrac14\sum_{\xi\in\Lambda}
+          |\widehat{\mu_{U_{\boldsymbol b}}}(\xi)|-n/16 .
+\]
+Averaging, each absolute value contributes at least its mean square,
+namely $\widehat H(\xi)\ge1/2$. This would imply
+$n/16\le\log 2+\ell\log(|Z|/|T|)$, a contradiction.
+
+Choose $J'$ on $\Delta\cup\Lambda$ with initial width
+$\lambda'w_{B'}/8$ and regularize with the original error
+$\varepsilon$. As in (U18), translation of $\mu_{B'}$ by members
+of $J'$ bounds the character errors on $D'$ by $4\varepsilon'$,
+and the signed sums add at most $\varepsilon'$. Thus
+\[
+ z_\xi=|\widehat{\mu_{J'}}(\xi)|^2
+          \ge1-10\varepsilon'\ge1-1/(100m^3)
+                   \quad(\xi\in\mathcal D).
+\]
+
+\paragraph{Controlling signed Fourier terms by interpolation.}
+The mixed expression in (U38) need not have nonnegative Fourier
+summands. A fixed small error in its multiplier could cost more
+than the entire desired increment. To get exponential accuracy
+from polynomial precision, define
+\[
+  b_j=\prod_{\substack{1\le i\le m\\i\ne j}}
+               \frac{i^4}{i^4-j^4},\qquad
+  p(z)=\sum_{j=1}^m b_j z^{j^4}.
+\]
+Then
+\[
+   \sum_j|b_j|\le4,\qquad |1-p(z)|\le40^{-m}
+                         \quad(1-1/(100m^3)\le z\le1).             \tag{U40}
+\]
+Indeed factoring $i^4-j^4$ gives
+\[
+ |b_j|=\frac{2(m!)^2}{(m-j)!(m+j)!}
+                 \prod_{i\ne j}\frac{1}{1+j^2/i^2}
+             \le 2\cdot2^{-(j-1)} ,
+\]
+by multiplying the factors $|i-j|$ and $i+j$ separately.
+The weights evaluate at zero the polynomial of degree at most
+$m-1$ interpolating $x\mapsto z^x$ at $j^4$. Subtract this
+polynomial and then a multiple of $\prod_j(x-j^4)$ so the
+difference also vanishes at zero. Applying Rolle's theorem $m$
+times on $[0,m^4]$ shows
+\[
+       |1-p(z)|\le|\log z|^m(m!)^4/m!\le(1/50)^m ,
+\]
+since $|\log z|\le1/(50m^3)$ on the specified range.
+
+Let $K'=\sum_{j=1}^m b_j\mu_{J'}^{*2j^4}$, whose multiplier is
+$p(z_\xi)$ by symmetry. Since $R\le s^2d^2$, $\int R=\chi\le sd^2\beta$
+and $Q\le sd$ with integral $d\beta$, Parseval gives
+\[
+  \sum_\xi|\widehat R(\xi)\widehat Q(\xi)|
+               \le\|R\|_2\|Q\|_2\le s^2d^3\beta .
+\]
+On $\mathcal D$ use (U40), and off $\mathcal D$ use
+$\widehat H^m\le2^{-m}$ and $|1-p(z_\xi)|\le5$. Therefore
+\[
+ \left|\int R(Q*H^{*m})-\int R(Q*H^{*m}*K')\right|
+         \le (40^{-m}+5\cdot2^{-m})s^2d^3\beta
+         \le \rho t d\chi/8
+\]
+for sufficiently large $L$, by (U36) and the choice of $m$.
+In each term of $K'$ at least one copy of $\mu_{J'}$ acts on
+$\varphi$ and all other convolution factors are probability
+densities. Thus (U38) and (U40) imply
+\[
+    \rho t d\chi/8
+       \le\int R(Q*H^{*m}*K')
+       \le4\chi\|\varphi*\mu_{J'}\|_\infty .
+\]
+The final host uses only the inherited frequencies and $\Lambda$.
+As in (U19), a translate of $J'$ or $J'/2$ has occupied density
+at least $\rho t d/32$. No intersection with $J$ is required.
+
+\paragraph{Iteration and volume.}
+The three alternatives beyond the direct tests have the following
+costs for large $L$, writing $a'$ for the new density.
+\[
+ \begin{array}{c|c|c}
+ \text{neighborhood} & \text{extra frequencies}
+                                  & \text{lower bound for }\log(a'/a)\\ \hline
+ J   & O(L^4) & u/2\\
+ J_t & O(L^{13/4}) & \log(1.05)\\
+ J'  & O(L^2u^2) & (\log L)/8
+ \end{array}                                                       \tag{U41}
+\]
+The last line uses $d\ge0.999a$ and $t=L^{1/4}$.
+For bounded $L$ take (U30) directly. Indeed the triangle
+inequality and (U29) give
+$\int Q^2\ge(\sqrt{1-\eta}-\sqrt{18\eta})^2\mathcal B$
+for $Q=P*\mu_J*\mu_J$, even without a bound on $F$.
+Dividing by $d\beta$ gives $\|\varphi*\mu_J\|_\infty\ge1.04a$,
+at bounded cost. A direct test always preserves rank and gives
+at least a fixed positive log increase.
+
+Embed an extremizer as in (U11), with $M=2N+1$,
+$a_0=r_3(N)/M$ and $L_0=\log(4/a_0)$. Since
+$u=L^{2/3}(\log L)^{1/3}$, the number of new frequencies per
+unit increase in log density is
+$O(L_0^{10/3}/(\log(2L_0))^{1/3})$ in all cases.
+There are $O(L_0)$ increases with total log gain at most $L_0$.
+A sufficiently large absolute multiple of
+$L_0^{13/3}/(\log(2L_0))^{1/3}$, rounded up, therefore suffices
+as the rank cap, including a prospective $O(L_0^4)$ frequencies.
+Use $\lambda=\varepsilon/(100R_{\rm cap})$ throughout.
+
+Writing $v$ again for the parent width, the successive choices for $J'$ through $B_0,V,W,B',J'$ give
+width at least $v\lambda^4\lambda'/(C' m n)$, including all
+regularizations. For the other alternatives use the width estimates
+after (U31). Since $n,m,1/\lambda,1/\lambda'$ are bounded by fixed
+powers of $2L_0$ up to constants, the log inverse width of every
+candidate $B_1$ is $O(L_0\log(2L_0))$. By the volume estimate
+preceding (U2), this gives
+\[
+          \log(1/\beta)\ll L_0^{16/3}(\log(2L_0))^{2/3}.
+\]
+If $\log M$ exceeded a sufficiently large multiple of this last
+expression, every candidate would have $M\beta\ge100/a_0^3$.
+The iteration would force density greater than one. Thus the same
+upper bound holds for $\log M$. For $L_0\le\log M$ use
+$\log(2L_0)\ll\log\log M$ and take the power $3/16$.
+The complementary case already gives a stronger estimate.
+Absorbing the fixed embedding factor proves (U33).
+
+This argument does not prove the extra tail hypothesis following
+(U32). It uses a separate increment on the range where the
+truncated test fails. The resulting exponent $3/16$ still falls
+short of the square-root scale of the construction.

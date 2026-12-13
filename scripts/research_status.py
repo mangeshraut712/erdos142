@@ -2,7 +2,7 @@
 """CLI research status dashboard for Erdős 142 research pack.
 
 Prints an ANSI-formatted status overview including:
-- Formal research status (Target: OPEN, Oct 21 claims: WITHDRAWN)
+- External local bound, official problem status, and the independent proof attempt
 - Verified theorems ledger (BP24, MS24, PC24, GI24, IE24, OD23, CL23, LM23, etc.)
 - Active physical obstructions (Spatial Decoupling, Bilinear Ceiling, Factorial Scarcity)
 - Verification suite metrics (total checks across all test runs)
@@ -15,6 +15,10 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.evidence import results
 
 # ANSI color codes
 BOLD = "\033[1m"
@@ -38,10 +42,12 @@ def main() -> int:
     print(f"{BOLD}{CYAN}══════════════════════════════════════════════════════════════════════{RESET}\n")
 
     # 1. Target and Program Status
-    print(f"{BOLD}Target:{RESET}            {YELLOW}r_4(N) = o(N / log N){RESET} [Local weaker form of Erdős #142]")
-    print(f"{BOLD}Status:{RESET}            {RED}OPEN (Single Final Obstruction){RESET}")
-    print(f"{BOLD}October 21 Status:{RESET} {MAGENTA}Closure and effective-rate claims WITHDRAWN{RESET}")
-    print(f"{BOLD}Latest Audit:{RESET}      {GREEN}MS24 — Multi-Scale Bohr Host Overlaps (24 Oct 2026){RESET}")
+    print(f"{BOLD}Target:{RESET}            {YELLOW}Official Erdős 142, asymptotic equivalent for r_k(N){RESET}")
+    print("                   Study guide: docs/STUDY.md · Working papers: output/erdos142_dec13/README.md")
+    print(f"{BOLD}Earlier target:{RESET}    {GREEN}r_4(N) = o(N / log N), proved by external corollary{RESET}")
+    print(f"{BOLD}Independent proof:{RESET} {YELLOW}OPEN — phase selection on mixed hosts{RESET}")
+    print(f"{BOLD}Latest audit:{RESET}      docs/audits/LOCAL_TARGET_20261211.md")
+    print("                   The December audit supersedes the November closure claims.")
 
     # 2. Checkpoint Summary
     checkpoint_paths = sorted((ROOT / "checkpoints").glob("AUTONOMOUS_CHECKPOINT_*.json"))
@@ -58,8 +64,8 @@ def main() -> int:
     obstructions = [
         ("Spatial Decoupling", "Pointwise hole annihilation B(v)K(v,c)=0 forces <u, Kf> = -a <g,f> identically"),
         ("Universal Bilinear Ceiling", "|E[psibar Kf]| <= 6w a^(3/2) <= 6 a^(3/2); ratio to a^(3/2) uniformly bounded"),
-        ("Factorial Scarcity", "Pattern triples grow factorially (n >= 1/a), but completion triples remain O(aw)"),
-        ("Cross-Host Invariance", "Density discrepancy <u, psi> is invariant under host shifts for zero-mean psi"),
+        ("Factorial Scarcity", "Only a sparse subfamily of triples extends to a four-term progression"),
+        ("Cross-Host Invariance", "On the overlap, changing the centering constant preserves pairings against mean-zero tests"),
         ("Local Law CL23", "Consistent Boolean laws on floor(1/a)+1 vertices satisfy R3+R4 = -a^4 on 4-APs"),
     ]
     for name, desc in obstructions:
@@ -67,6 +73,7 @@ def main() -> int:
 
     print(f"\n{BOLD}{BLUE}── Key Verified Theorems (Selected) ───────────────────────────────────{RESET}")
     theorems = [
+        ("Quarter arc (Dec 11)", "A selected phase with correlation delta gives cell discrepancy at least delta/4"),
         ("MS24 (Oct 24)", "Multi-scale Bohr host overlap invariance and cross-host spatial decoupling"),
         ("BP24 (Oct 24)", "Universal bilinear pair incidence ceiling: |E[psibar Kf]| <= 6 a^(3/2)"),
         ("PC24 (Oct 24)", "Arithmetic completion pairs have <= 9 valid extensions in 4-AP geometry"),
@@ -81,43 +88,20 @@ def main() -> int:
 
     # 3. Aggregate Verification Results
     print(f"\n{BOLD}{BLUE}── Verification Suite Status ──────────────────────────────────────────{RESET}")
-    results_dir = ROOT / "verification/results"
-    total_checks = 0
-    passed_results = 0
-    total_results = 0
+    evidence = results(ROOT)
+    total_checks = sum(row["checks"] or 0 for row in evidence)
+    passed_results = sum(row["status"] == "passed" for row in evidence)
+    total_results = len(evidence)
 
-    if results_dir.exists():
-        for res_file in sorted(results_dir.glob("*.json")):
-            try:
-                data = json.loads(res_file.read_text(encoding="utf-8"))
-                total_results += 1
-                if data.get("status") == "passed":
-                    passed_results += 1
-                # Try to count checks
-                c = data.get("checks")
-                if isinstance(c, int):
-                    total_checks += c
-                elif isinstance(c, dict):
-                    total_checks += sum(v for v in c.values() if isinstance(v, int))
-                else:
-                    tot = data.get("total_checks") or data.get("counts")
-                    if isinstance(tot, int):
-                        total_checks += tot
-                    elif isinstance(tot, dict):
-                        total_checks += sum(v for v in tot.values() if isinstance(v, int))
-            except Exception:
-                pass
-
-    print(f"  • Result artifacts: {BOLD}{passed_results}/{total_results} passing{RESET}")
-    print(f"  • Total finite assertions verified: {BOLD}{format_num(total_checks)}{RESET}")
-    print(f"  • Verified counterexamples to local target: {BOLD}{GREEN}0 (Target remains strictly open){RESET}")
+    print(f"  • Result artifacts: {BOLD}{passed_results}/{total_results} marked passed after corrections{RESET}")
+    print(f"  • Total finite checks reported: {BOLD}{format_num(total_checks)}{RESET}")
 
     print(f"\n{BOLD}{BLUE}── Open Conjectures and Lemmas ────────────────────────────────────────{RESET}")
     open_lemmas = [
         ("DIRECT-Q-GAIN", "Super-critical density gain delta >= c_eps a^(3/2) F_eps(a) with F_eps(a) -> inf"),
         ("P12", "Quadratic phase correlation under failed linear selection"),
-        ("W8", "Pointwise Bohr host localization without boundary density loss"),
-        ("Low-Mean Branch", "Elimination of arithmetic zero-completion hosts m <= 2 a^3 T / w"),
+        ("W8", "Weighted energy bound controlling the cubic and quartic residuals"),
+        ("Low-Mean Branch", "Uniform phase gain when the completion mean satisfies m <= 2 a^3 T / w"),
     ]
     for tag, desc in open_lemmas:
         print(f"  {YELLOW}?{RESET} {BOLD}{tag}:{RESET} {desc}")

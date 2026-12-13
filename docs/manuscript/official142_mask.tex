@@ -1,0 +1,155 @@
+\section{A sharp obstruction for scalar masks in the two-sheet construction}
+\label{sec:official142-mask}
+This section determines the largest possible limiting area for a class
+of templates that includes the construction in Section~\ref{sec:official142-torus}.
+It permits both disconnected sum ranges and disconnected transverse fibers.
+
+Use the sheets $(0,0)$ and $(1,1)$ from that section and parameterize
+a projected point by $(s,v)=(u_1+u_2,u_1)$. The full interval of
+$v$ at sum $s\in[0,2]$ has length $w(s)=\min(s,2-s)$. Suppose the
+points retained on sheet $i$ at sum $s$ occupy a measurable set
+of $v$-values of length $p_i(s)$. Assume the following two properties.
+\begin{enumerate}
+\item There are measurable sets $E\subseteq T\subseteq[0,2]$.
+There are no retained points outside $T$, and $p_0+p_1\le w$ on
+$T\setminus E$. The sum masks rule out the doubly negative carry by
+satisfying
+\[
+                    ((E+T+2)/2)\cap T=\varnothing .                  \tag{M1}
+\]
+Endpoint conventions at finitely many boundaries can be enforced by
+deleting those slices, at zero cost in area.
+\item At almost every fixed $s$, the retained torus points admit a
+bounded measurable function $F$ with the following property.
+For every $b>0$ there is $c(s,b)>0$ such that a retained torus
+progression with first coordinates $x,y,2y-x$ obeys
+\[
+ F(z_0)+F(z_2)-2F(z_1)\ge c(s,b)
+                      \quad\text{if }\|4(x-y)\|_{\mathbb T}\ge b.    \tag{M2}
+\]
+Here all three projected sums equal $s$. The quadratic separation
+in the preceding construction gives this property, with a possible
+exception on the threshold slice of zero area.
+\end{enumerate}
+We claim that $\int_0^2 (p_0+p_1)\,ds\le9/8$, so the Haar area is at
+most $9/32$. The templates in Section~\ref{sec:official142-torus} attain this value, up to changes on sets of area zero.
+
+\paragraph{The transverse bound.}
+The line $z_1+z_2=s/2\pmod 1$ in the torus is parameterized by its
+first coordinate $x\in\mathbb T$. Within the two allowed sheets, the
+retained part $H_s$ of this line has circle measure $m=(p_0+p_1)/2$.
+Indeed each sheet scales $v$ by $1/2$ and the sheets occupy disjoint
+first-coordinate half intervals. If $m>1/2$, every $y\in H_s$ has
+at least $2m-1$ units of circle measure of points $x$ with
+$x,2y-x\in H_s$. Choose $0<b<(2m-1)/2$. The set of $x$ with
+$\|4(x-y)\|_{\mathbb T}<b$ has measure $2b$. Let $L$ be the
+essential supremum of $F$ on this line, restricted to $H_s$. Choose
+$y\in H_s$ with $F(y)>L-c(s,b)/3$, writing $F$ in the line
+parameter. We may choose $x,2y-x$ both outside the null exceptional
+set where $F>L$, with $\|4(x-y)\|_{\mathbb T}\ge b$. The progression
+on the line then has defect less than $2c(s,b)/3$, contradicting
+(M2). Consequently $p_0+p_1\le\min(2w,1)$ almost everywhere.
+The allowed extra width on $E$ is at most
+\[
+              f(s)=\min(2w(s),1)-w(s)=\|s\|_{\mathbb T}.              \tag{M3}
+\]
+
+\paragraph{The weighted cost of a doubled slice.}
+If $E$ is empty the area before division by four is at most
+$\int_0^2 w=1$. Otherwise let $H=2-T$ and $D=\sup(2-E)$, where
+$2-T=\{2-s:s\in T\}$. Both $w$ and $f$ are invariant under $s\mapsto2-s$.
+The preceding bound gives unscaled area at most
+\[
+        \int_H g_D(t)\,dt,\qquad
+        g_D(t)=w(t)+f(t)\mathbf 1_{[0,D]}(t).
+\]
+For any $v\in 2-E$ and $0\le t\le v/2$, (M1) forbids
+$t,\,x=2t+2-v$ from both lying in $H$. Indeed $s_e=2-v$,
+$s_0=2-x$ and $s_m=2-t$ would obey $2s_m=s_e+s_0+2$.
+Set $a(v)=\max(0,3v/4-1)$. On $a(v)\le t\le v/2$ the possible
+$t$ and $x$ lie in disjoint intervals up to an endpoint, since
+$x\ge v/2$. Changing variables $dx=2\,dt$ in the second interval
+therefore gives
+\[
+ \int_{[0,2]\setminus H}g_D
+ \ \ge\ \int_{a(v)}^{v/2}\min\{g_D(t),2g_D(2t+2-v)\}\,dt
+ \ \ge\ \int_{a(v)}^{v/2}\min(2t,1,2v-4t)\,dt .
+\]
+Here $t\le v/2\le1$ and $t\le D$, so $g_D(t)=\min(2t,1)$.
+Also $2x\ge2t$ and $2(2-x)=2v-4t$, whence the second inequality.
+Let $v$ tend to $D$ through the reflected set $2-E$. The last integral
+is continuous in $v$ and its value at $D$ is
+\[
+ I(D)=
+ \begin{cases}
+ D^2/6-a(D)^2,& 0\le D\le3/2,\\
+ D/2-3/8-a(D)^2,&3/2\le D\le2.
+ \end{cases}                                                        \tag{M4}
+\]
+To see this, integrate the tent $\min(2t,2D-4t)$ on $[0,D/2]$,
+capping it at height one. The uncapped area is $D^2/6$. When the
+cap is active the deficits at the two ends from a height-one interval
+have areas $1/4$ and $1/8$. The omitted part $[0,a(D)]$ is always
+on the initial ramp, of area $a(D)^2$.
+
+It remains to bound $\int_0^D f-I(D)$ by $1/8$. For $0\le D\le1/2$
+it is $D^2/3$. For $1/2\le D\le1$ it is
+$1/8-2(D-3/4)^2/3$. For $1\le D\le3/2$, subtracting $a(D)^2$
+from this difference gives $1/4+(D-1)^2/2-D^2/6$, a decreasing
+function with initial value $1/12$, and $a(D)^2\le1/64$.
+For $3/2\le D\le2$ the difference is $D^2/16-1/8$.
+These estimates prove the claim since $\int_0^2g_D=1+\int_0^D f$.
+
+Condition (M1) describes how the sign of a carry is excluded using
+the sums alone. Extra geometric restrictions on the transverse
+coordinates can also exclude progressions. This argument gives an
+area bound only under (M1) and (M2).
+
+\subsection*{Sharpness for the slanted planar construction}
+There is a separate bound for the slanted block in (T5). Write
+$\mathbf 1=(1,1)$ and let $T\subseteq[0,1)^2$ be an arbitrary measurable
+base support on sheet $(0,0)$, duplicated on a measurable $E\subseteq T$
+on sheet $(1,1)$. Suppose $2u_1+u_2\ge2$ throughout $E$ and that no
+retained progression has projected defect $(-1,-1)$. Then
+\[
+                            (|T|+|E|)/4\le7/24 .                    \tag{M5}
+\]
+The supports need not be determined by scalar cuts. The area in (T5)
+approaches this bound.
+
+In reflected coordinates every duplicate deficit $\mathbf 1-e$ belongs
+to the triangle
+$C=\{v\in[0,1]^2:2v_1+v_2\le1\}$, of area $1/4$.
+The opposite corners $C$ and $\mathbf 1-C$ are disjoint.
+For a unit direction $\theta$ in the positive quadrant let $R$ be the
+radial endpoint of $C$, and let $D$ be the supremum of all radii $v$
+for which $\mathbf 1-v\theta\in E$, taking $D=0$ for an empty slice.
+The resulting estimates can be integrated without needing a measurable
+choice of extremizing radii. Equivalently take $D$ to be the essential
+supremum on each ray: it is measurable by Fubini, and any positive
+measure slice has actual retained radii approaching $D$.
+
+The potential bonus on the ray, before accounting for holes in $T$,
+is at most $\int_0^D t\,dt=D^2/2$ in the polar area element $t\,dt$.
+Where $\mathbf 1-t\theta\notin T$ for $t\le D$, both its base mass
+and its potential bonus must be subtracted. Fix an actual duplicate
+radius $v\le D$. For $0\le t\le v/2$ the two points
+\[
+                   (v-2t)\theta,qquad \mathbf 1-t\theta
+\]
+cannot both lie in $T$. Indeed the first as a zero-sheet endpoint and
+$\mathbf 1-v\theta$ as a duplicated-sheet endpoint give the second as
+a zero-sheet midpoint, with projected defect $(-1,-1)$. The addition
+of the endpoint label $(1,1)$ cancels this defect in the torus
+representation. Losing the first point costs $2(v-2t)\,dt$ in the
+low corner, by the radial change of variable. Losing the second
+costs $2t\,dt$ in the high corner. Each parametrization is injective
+on the open interval and the two corners are disjoint. They are
+also disjoint between different ray directions except at their
+centers. Thus the total forced cost per ray is at least
+\[
+       \int_0^{v/2}\min\{2t,2(v-2t)\}\,dt=v^2/6 .
+\]
+Taking $v$ up to $D$ leaves net bonus at most
+$D^2/3\le(2/3)\int_0^R t\,dt$. Integrating in direction gives
+$|T|+|E|\le1+(2/3)|C|=7/6$ and proves (M5).

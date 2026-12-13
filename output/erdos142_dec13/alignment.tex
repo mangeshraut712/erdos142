@@ -1,0 +1,547 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.3pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Dinf}{D_{\infty}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\title{Simultaneous control at two sites\\of a three-term progression}
+\author{Working paper on Erd\H{o}s problem 142}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We obtain a growing factor in the exponent of the previous fourth-root estimate. Given two distributions on compatible shifts, we keep their joint density relative to the product of the marginals under control. An auxiliary random progression starts the argument with two averages that overlap even after changes in the distributions. Each term of this progression omits its own random variable. Once a base point has been chosen, that variable supplies the randomness of the step. The many distributions in the selection all use a single physical width.
+\end{abstract}
+
+\section{Claim and dependencies}
+
+Write $r_3(N)$ for the maximum size of a subset of $\{1,\ldots,N\}$ containing no arithmetic progression of three distinct terms. For $x\ge 1$ put $\ell_0(x)=x$ and $\ell_{j+1}(x)=\max(1,\log\ell_j(x))$. Define
+\[
+        W(x)=\prod_{j\ge0}\left(\frac{\ell_{2j+1}(x)}
+                                      {\ell_{2j+2}(x)}\right)^{4^{-j-1}} .
+\]
+Only finitely many factors differ from one. All are at least one.
+\begin{theorem}\label{main}
+For an absolute constant $c>0$ and all sufficiently large $N$,
+\[
+   \log\frac{N}{r_3(N)}\ \ge\
+       c W(N)\ \ge\ c\left(\frac{\log N}{\log_2 N}\right)^{1/4}
+          \left(\frac{\log_3 N}{\log_4 N}\right)^{1/16}.
+\]
+\end{theorem}
+
+We use the accompanying note \emph{Convolution bounds from predicting several translates at once}, abbreviated CB. The inputs are Theorem~1 at order eight and the earlier interval bound of its Section~8. That bound uses only order two and is proved independently of the present argument. We repeat the final volume count. In this note $\log_j$ means the $j$-fold natural logarithm at large arguments. The proof uses ordinary induction on a smaller interval to retain the entire product.
+
+\paragraph{Plan.}
+A large value of an eighth moment at a moderate cost gives the required density increment. Supposing there is no such value, we work first in a finite probability space. At certain pairs of indices the corresponding functions have disjoint supports, up to a small error. We increase a mixed fourth moment while keeping this relation between the indices. To start the iteration it matters that the two initial averages have some overlap even after cheap changes in the index laws. We construct them using auxiliary distributions, all supported near the same original neighborhood. Finally the physical scales are specified and the estimates are iterated in a cyclic group.
+
+Throughout, $L$ tends to infinity. The parameter $T$ specifying the minimum gain and the auxiliary scales in Sections 5--8 are allowed to grow at explicit rates. Constants marked absolute are independent of these choices. Put
+\[
+  a=10^{-4},\qquad H=10^6 L^2,\qquad H_c=L^{3/2},
+       \qquad D_*=10^{30}L^2\log L .
+\]
+For two finite probability laws on the same index set put
+\[
+  d(P'\mid P)=\log\max_{P(y)>0}P'(y)/P(y)
+\]
+when $P'$ is supported on $\supp P$, and $+\infty$ otherwise. We call this the cost of the change. It satisfies the triangle inequality by multiplication. In statements about two sides the cost limits apply to each side separately.
+
+\section{A finite obstruction}\label{finite}
+
+Let $[\cdot]$ denote integration on a finite probability space $\Omega$. All function norms in Sections 2--4 are on this probability space. Take two finite index sets with reference laws $P_0,C_0$ and functions $f_y,g_z$ on $\Omega$ in $[0,e^L]$. Set
+\[
+     F_P=\E_{y\sim P} f_y,\qquad G_C=\E_{z\sim C}g_z.
+\]
+An edge is an allowed pair $y,z$ satisfying $[f_y g_z]\le e^{-10L}$. We may specify only a subset of such pairs.
+
+\begin{lemma}\label{obstruction}
+Suppose $b_0\ge L^{-a}$ and $2\le K\le L^a$. For sufficiently large $L$ the following three conditions are incompatible.
+\begin{enumerate}
+\item The edge probability under $P_0\otimes C_0$ is at least $e^{-1.1L}$.
+\item For all changes of cost at most $L^{17/10}$ from the reference laws,
+\[
+  [F_P G_C]\ge b_0,\qquad
+           \max(\|F_P\|_8,\|G_C\|_8)\le K.
+\]
+\item For all changes of cost at most $D_*$ from the reference laws,
+$\max(\|F_P\|_8,\|G_C\|_8)\le L^a$.
+\end{enumerate}
+\end{lemma}
+
+We include all details of the argument. In particular, the distributions of the two indices used for the norm comparisons are the separate marginals. The distribution used on edges can be different.
+
+\paragraph{Keeping the edge condition.}
+For a nonnegative measure $R$ of mass at most one on edges, suppose $R\le e^l P\otimes C$. Set $r=\sqrt L$. Repeatedly delete a row or a column whose remaining mass is less than $e^{-r}$ times its reference probability under $P$ or $C$, respectively. Only rows and columns still present are considered. Each index is removed at most once. This loses at most $2e^{-r}$ in all. If the remaining mass is $w>0$, normalize to a joint law with marginals $P_1,C_1$. For surviving rows $P_1(y)\ge e^{-r}P(y)/w$ and likewise for columns. Thus the joint law is bounded by $e^{l+2r}P_1\otimes C_1$, since $w\le1$.
+
+First take the product $P_0\otimes C_0$ conditioned on edges, with $l=1.1L$. After deletion the joint law $R$ has marginals $P,C$ of cost at most $1.2L$ from the references. We maintain
+\begin{equation}\label{edge}
+     R\le e^l P\otimes C,\qquad l\le 2L .
+\end{equation}
+To change just the first side to a law $P'$ supported on $P$, form $P'(y)R(z\mid y)$. Its second marginal is at most $e^l C$ and the joint law is at most $e^l P'\otimes C$. Apply the deletion procedure with these last two reference laws $P',C$. The new first marginal is at most $(1-2e^{-r})^{-1}P'$, the second at most $e^l(1-2e^{-r})^{-1}C$. The exponent in \eqref{edge} increases by at most $2r$. The same operation works on the second side. There will be at most $2+\lceil\log L\rceil$ changes, so \eqref{edge} holds throughout. Each adjusted marginal costs at most one extra unit on the chosen side and $3L$ on the opposite side.
+
+\paragraph{A maximizing law and its nearby laws.}
+Given a current law $P$, a nonnegative fixed weight $W$ and a positive price $J$, maximize
+\[
+         \log[W F_U^2]-d(U\mid P)/J
+                   \quad\text{over } d(U\mid P)\le D_0 .
+\]
+with zero moment given score $-\infty$. The maximum exists if the initial moment is positive, by compactness or by exponentiating. Suppose the maximizer $P'$ has cost at most $D_0-L^{11/10}$. Write $F'=F_{P'}$, $b=[W(F')^2]$. For every $U$ of cost $m\le L^{11/10}$ from $P'$,
+\begin{equation}\label{stab}
+  [W(F_U-F')^2]\le b\big(\exp(m/J)-1+1/J\big).
+\end{equation}
+Indeed $[W F_U^2]\le b\exp(m/J)$. For $y\in\supp P'$ vary $P'$ to $(P'-t\delta_y)/(1-t)$ for $0<t<P'(y)$. This increases the cost by at most $-\log(1-t)$ and so stays feasible for small $t$. At $t=0$ the right derivative of the log moment is $2-2[WF'f_y]/b$. Maximality bounds it above by $1/J$. Thus $[W F'F_U]\ge b(1-1/(2J))$, which proves \eqref{stab}.
+
+\section{An increase from a stable pair}\label{gram}
+
+Abbreviate the two current averages to $F,G$ and put
+\[
+    A=[F^2G^2].
+\]
+Suppose \eqref{edge} holds, the two current eighth norms are at most $L^a$, and $A\ge L^{-2a}$. We say the pair is stable here if, whenever a marginal is changed at cost at most $10L$ from its current law, its average changes in $L^2(\Omega)$ norm by at most $L^{-1/10}$. We show that on at least one side a change of cost at most $1000L^2$ increases $A$ by a factor at least $1.05$ with the other side held fixed.
+
+\paragraph{Removing small derivatives.}
+On the two sides let
+\[
+          d_y=[F G^2 f_y]/A,\qquad d'_z=[G F^2 g_z]/A.
+\]
+Each variable has marginal mean one. The set of $y$ with $d_y<0.999$ has $P$-mass less than $e^{-10L}$. Otherwise conditioning on this set gives an allowed change to an average $F_1$, with
+\[
+  |[F G^2(F_1-F)]| \le
+         \|F\|_4\|G\|_8^2\|F_1-F\|_2\le L^{3a-1/10}=o(A),
+\]
+a contradiction. The same reasoning works for $d'_z$. Condition $P,C$ separately on the retained indices, obtaining $P_1,C_1$, and condition $R$ on retaining both indices. This last law is dominated by $2 e^{2L} P_1\otimes C_1$. Its marginals need not equal $P_1,C_1$.
+
+In the real Hilbert space on $\Omega$ with inner product $[uv]$, use vectors
+\[
+    v_y=G(f_y-F)/\sqrt A,\qquad w_z=F(g_z-G)/\sqrt A .
+\]
+On retained edges their inner product is
+\[
+     [F G f_y g_z]/A-d_y-d'_z+1 \le e^{-8L}/A-0.998 \le -0.99 .
+\]
+Let $m$ be the least even integer at least $10L$, so $m\le12L$. The $m$-norm of the mixed inner product under $P_1\otimes C_1$ is at least $0.99(2e^{2L})^{-1/m}>0.7$ for large $L$.
+
+\paragraph{Two Gram kernels.}
+For $K_f(y,y')=[v_yv_{y'}]$ use the product of two independent $P_1$ laws, and similarly for $K_g$ under $C_1$. Cauchy--Schwarz gives
+\[
+    \|[v_y w_z]\|_m^2\le\|K_f\|_m\|K_g\|_m .
+\]
+Indeed the $m$-th moment of the mixed inner product is the inner product, on $\Omega^m$, of $\E_{P_1}\prod_i v_y(x_i)$ with $\E_{C_1}\prod_i w_z(x_i)$. The squared norms of these functions are precisely the two kernel moments. The same expansion with identical sides gives nonnegative kernel moments of every positive integral order, including odd orders.
+
+Assume $\|K_f\|_m\ge 0.7$ after interchanging sides if necessary. Put $W=G^2/A$ for this calculation. Then
+\[
+     Z(y,y')=[W f_y f_{y'}]=K_f(y,y')+d_y+d_{y'}-1
+                           \ge K_f(y,y')+0.998 .
+\]
+For the odd integer $n=16m+1\le17m$, monotonicity on the entire real line and nonnegative kernel moments give
+\[
+  \E Z^n\ge \E(K_f+0.998)^n
+     \ge {n\choose m}0.998^{n-m}(1/4)^m\ge 0.998^n4^m .
+\]
+We used $\binom nm\ge(n/m)^m$. In particular $M=(\E Z^n)^{1/n}>1.08$. The inequality $0.998^{17}4>1.08^{17}$ can be checked by taking integer powers.
+
+\paragraph{Selecting the change of law.}
+Set $B=e^{2L}[W]$, so $1.08<B\le e^{3L}$ for large $L$. Sample $n$ positions from the density $W/[W]$ independently and form $w_y=e^{-nL}\prod_j f_y(x_j)$, $b=\E_{P_1}w_y$. Bias the sample by $b^2/\E b^2$ and use $P'=wP_1/b$. Expanding the square gives $\E b^2=(M/B)^n$ before bias. In the biased experiment the average of $[W F_{P'}^2]$ is $\E Z^{n+1}/\E Z^n\ge M$. This follows since the denominators $b^2$ cancel. After bias the event
+\[
+           b<(M/B)^{n/2}/\sqrt{100 B}
+\]
+has probability at most $1/(100B)$. As $[W F_{P'}^2]\le B$, some sample outside it attains at least $M-0.01$. The logarithmic cost from $P$ is at most $\log 2+(n/2)\log B+\frac12\log(100B)<1000L^2$. This proves the required increase, including the case where the second side was chosen by symmetry.
+
+\section{Repeating the increase}\label{repeat}
+\begin{proof}[Proof of Lemma~\ref{obstruction}]
+After the initial deletion, perform two changes using the maximization of Section 2, first on $P$, then on $C$, in both cases with $W=1$, $J=H_c$ and $D_0=L^{33/20}$. After each choice use the edge update. All candidates and adjusted laws in this initialization lie within $L^{17/10}$ of the references. Their individual second norms are between $b_0/K$ and $K$ by the assumptions and Cauchy--Schwarz. Comparing the score with the starting one gives each maximizer cost $O(H_c\log L)$, so \eqref{stab} applies. At the end $A\ge b_0^2$ by Jensen.
+
+Thereafter take $\lceil\log L\rceil$ rounds. In each we use Section~\ref{gram} to specify a side. Suppose it is the first. Instead of using just the change found in that section, choose a maximizer of the score in Section 2 at
+\[
+    W=G^2+L^{-1/20},\qquad J=H,\qquad D_0=10^8 L^2\log L.
+\]
+Write $P'$ for this choice and $d=d(P'\mid P)$. The small extra weight will ensure stability also where $G$ is small. Assuming for now the cost bounds below, the price paid by the test from Section~\ref{gram} is at most $0.001$. It follows that
+\begin{equation}\label{improve}
+ \log[W F_{P'}^2]-d/H
+        \ge \log A+\log(1.05)-0.001\ge \log A+0.04 .
+\end{equation}
+For a change on the other side interchange the letters in these formulas.
+
+\paragraph{Uniform stability.}
+Every maximizer in these rounds has $[W F_{P'}^2]\le 2L^{4a}$ by H\"older. Equation \eqref{improve} and $A\ge b_0^2$ give $d\le H(4a\log L+\log(2/b_0^2))$, leaving the room required for \eqref{stab}. For any further change of cost at most $L^{11/10}$ from this maximizer, \eqref{stab} thus bounds the squared distance of the two averages by
+\[
+       2L^{4a+1/20}\big(\exp(L^{11/10}/H)-1+1/H\big) .
+\]
+For either initialization the corresponding bound is $K^2(\exp(L^{11/10}/H_c)-1+1/H_c)$. Both bounds are $o(L^{-1/4})$.
+
+On either side remember its own most recent maximizer, prior to the edge update. The current law on this side, and any further tilt of cost at most $10L$ from that law, have cost at most
+\[
+       1+3L(2+\lceil\log L\rceil)+10L\le L^{11/10}
+\]
+from this remembered maximizer. Indeed only the other side was chosen in intervening rounds. By comparison with the remembered average, the pair is stable at each use of Section~\ref{gram}. This comparison avoids compounding an error once per round.
+
+\paragraph{The new mixed moment.}
+Apply the edge update. Denote the adjusted averages by $F_+,G_+$ and the new mixed moment by $A_+$. The bound just proved gives
+$\|F_+-F_{P'}\|_2+\|G_+-G\|_2\le 2L^{-1/10}$ for large $L$. By factoring the differences of squares and applying H\"older with exponents $2,4,8,8$,
+\[
+ |A_+-[W F_{P'}^2]|\le 4L^{3a-1/10}+L^{2a-1/20}=o(A).
+\]
+Consequently \eqref{improve} yields
+\begin{equation}\label{actual}
+                 \log A_+\ge\log A+0.03+d/H .
+\end{equation}
+
+\paragraph{Checking the budgets.}
+Inductively start each round with $A\ge b_0^2$ and cumulative maximizer cost from the completed rounds at most
+\[
+                 H\big(4a\log L-\log b_0^2\big).
+\]
+The second bound follows after each round by telescoping \eqref{actual} and using the eighth norms to give $A_+\le L^{4a}$. Initially the sum is zero. Including initialization, the edge adjustments and any trial at cost up to $10^8 L^2\log L$, each cost from the references is below $D_*$ for large $L$. Thus the assumed eighth norm bounds are available before they are used. All comparisons are uniform over the stated number of rounds.
+
+Finally $\log A$ grows by at least $0.03\lceil\log L\rceil$ in total. Since $\log b_0^2\ge-2a\log L$, this contradicts $\log A\le 4a\log L$ and proves the lemma.
+\end{proof}
+
+\section{A consequence for translated indicators}\label{setup}
+
+Work on $G=\Z/M\Z$ with $M$ odd, with the further divisibility conditions below. For a law $\sigma$ write $\ell\sigma$ for the law of $\ell x$ with $x\sim\sigma$, and $\sigma^{*n}$ for the law of the sum of $n$ independent draws. These have different meanings. Let $I$ be the indicator of a set with no nonconstant modular three-term progression. Use
+\[
+  \varphi=I/\alpha,\qquad e^{-L}\le\alpha\le1,\qquad
+                F_P(x)=\E_{y\sim P}\varphi(x+y).
+\]
+Thus $F_P$ here is $\varphi$ convolved with the reflected law $-P$. Let $B,V$ be nonempty symmetric subsets of $G$, and $\mu_B,\mu_V$ their uniform laws. We reserve $jB,jV$ for dilations. Let $A(n)=\log(n/r_3(n))$. By CB Section 8, $A(n)\to\infty$. Put
+\begin{equation}\label{schedule}
+ \begin{gathered}
+       m=\lfloor(\log L)^{1/10000}\rfloor,\quad J=m^{82},\quad
+       T=\frac{A(m)}{1000},
+       \quad K=e^{20T},\\
+       \kappa=m^{-60},\quad \eta=m^{-80},\quad
+            \tau=K^{-12},\quad \rho=K^{-20},\quad p_*=m^{-4}.
+ \end{gathered}
+\end{equation}
+Since $A(m)\le\log m$, we have $T\to\infty$ by the preceding decay result, $K\le m^{1/50}$, $r_3(m)/m<\rho$, and every fixed power of $m$ is $L^{o(1)}$. Assume $M$ is coprime to $(2m)!$. Let $\mathcal D_i$ consist of products of at most $J-i$ positive integers at most $2m$, including the empty product one. These are all invertible modulo $M$.
+
+\begin{lemma}\label{translated}
+For all sufficiently large $L$ the following hypotheses cannot hold together.
+\begin{enumerate}
+\item $|B|\ge e^{20L}$. For each $\ell\in\mathcal D_0$, shifts in any sum of at most ten copies of $V$ change the uniform law of $\ell B$ in total variation by at most $L^{-1}$.
+\item For every translate of $\ell B$ in this range and every $P$ of cost at most $L^{19/10}$ from $\mu_V$, both $F_P$ and $F_{2P}$ have eighth norm at most $K$ under its uniform law.
+\item On these translates $F_P$ has eighth norm at most $L^{a/2}$ whenever $d(P\mid \mu_V)\le 2D_*$.
+\item For the laws $\mu_j$ defined below, some translate of $\mu_J$ has mean of $F_{\mu_V}$ at least $1/2$.
+\end{enumerate}
+\end{lemma}
+
+\paragraph{Distributions at many levels.}
+Put $\mu_0=\mu_B$. From $\mu_i$ form $\mu_{i+1}$ by taking independent $t_0,\ldots,t_m$ with law $\mu_i$, and then choosing $j$ uniformly and independently in $\{1,\ldots,m\}$. The output is
+\begin{equation}\label{word}
+                  t_0+\sum_{k=1}^m (j-k)t_k .
+\end{equation}
+Even after fixing $j$ this is a mixture of translates of $\mu_i$, because of $t_0$. In particular every $\ell\mu_i$ is a mixture of translates of the uniform law on $\ell B$.
+
+\paragraph{Two consequences of the hypotheses.}
+All moment bounds extend to mixtures of the specified translates. They also apply to functions obtained by averaging translates of an allowed $F_P$ or $F_{2P}$, by Jensen and the uniformity in the center. We will integrate against these mixtures and write $\nu(f)$ for an integral.
+
+Under a shift in the first item, if both eighth norms of $f$ are bounded by $K$ before and after the shift, the change of its mean is $O(L^{-1/2}K)$ by H\"older applied to the absolute difference of the measures. For products of up to four such functions the change is at most $O(L^{-1/2}K^4)=o(L^{-1/3})$ by the same argument. For $P$ as in the second item, put
+\[
+      \widetilde P=-P,\qquad R_P=P*\widetilde P,\qquad
+      \Phi=F_{R_P},\qquad q(x)=\E_{y,z\sim R_P}\varphi(x+2z-y).
+\]
+All pairs from stated marginal laws are independent unless specified otherwise. The function $\Phi$ is an average of translates of either $F_P$ or $F_{\widetilde P}$. Symmetry of $R_P$ gives $q(x)=\E_{u,v\sim P}\Phi(x+2u-2v)$. We obtain
+\begin{equation}\label{preserve}
+ \begin{aligned}
+   \nu(F_P)&=\nu(\Phi)+o(L^{-1/3})=\nu(F_{\widetilde P})+o(L^{-1/3}),\\
+   \nu(\Phi q)
+       &=\nu\left(\left(\E_{u\sim P}\Phi(\cdot+2u)\right)^2\right)+o(L^{-1/3})
+              \ \ge\ \nu(\Phi)^2-o(L^{-1/3}).
+ \end{aligned}
+\end{equation}
+The second equality of integrals follows by shifting the variable of integration by $2v$ separately for each $u,v$. Every translation used is a sum of at most four members of $V$ and so is covered by the first item.
+
+\paragraph{A choice with nearly maximal energy on two levels.}
+Let $\nu_{x,\ell,i}$ denote translation by $x$ of $\ell\mu_i$. Define
+\[
+ \begin{aligned}
+  E(\nu,P)&=\nu(F_P^2+F_{\widetilde P}^2),\\
+  E_i&=\max_{x,\ \ell\in\mathcal D_i,\ d(P\mid\mu_V)\le (J+1-i)L^{9/5}}
+                          E(\nu_{x,\ell,i},P).
+ \end{aligned}
+\]
+These are maxima on finite unions of compact sets. The largest allowed deficit is below $L^{19/10}$ for large $L$ since $J=L^{o(1)}$. We have
+\[
+      2K^2\ge E_0\ge\dots\ge E_J\ge1/4 .
+\]
+Indeed the admissible laws and dilations only decrease, \eqref{word} preserves the mixture property, and the last bound follows from the mean assumption.
+
+Since $J>2K^2/\eta$ we can take $i\ge1$ with $E_{i-1}-E_i\le\eta$. Fix a maximizing $x,\ell,P$ at level $i$ and write $\nu=\nu_{x,\ell,i}$. There is room for any further change to $P$ of cost at most $L^{9/5}$ at the preceding level. By the interpolation inequality $\|f\|_2\le\|f\|_1^{3/7}\|f\|_8^{4/7}$ for nonnegative $f$, one of $F_P,F_{\widetilde P}$ has mean at least $(1/\sqrt8)^{7/3}K^{-4/3}$. Consequently \eqref{preserve} yields $\nu(\Phi q)\ge K^{-4}$ for sufficiently large $L$. Both $\Phi$ and $q$ have eighth norms at most $K$. We get
+\begin{equation}\label{goodpoints}
+                \nu\{\Phi\ge\tau,\ q\ge\tau\}\ge 2\rho .
+\end{equation}
+Indeed the contribution to $\nu(\Phi q)$ from the complement is at most $2\tau K$, and its contribution on a set of probability $p$ is at most $K^2\sqrt p$.
+\section{A progression with a fresh random step}\label{line}
+
+Sample $t_0,\ldots,t_m$ at level $i-1$ in \eqref{word}. For $1\le j\le m$ put
+\[
+                   X_j=x+\ell t_0+\ell\sum_{k=1}^m(j-k)t_k .
+\]
+Call an index good if $X_j$ lies in the set of \eqref{goodpoints}. The expected fraction of good indices is at least $2\rho$. With probability at least $\rho$ the fraction is at least $\rho$. Since $r_3(m)<\rho m$, there is then a progression of good indices. This assertion is about indices, so coincident values of the $X_j$ cause no problem. There are at most $m^2$ possible progressions. One fixed progression $j,j+b,j+2b$ with $b>0$ has all three indices good with probability at least $\rho/m^2\ge p_*$.
+
+Reveal every variable except $t_j$, and write $\mathcal F$ for this information. Put
+\[
+      t=X_j,\qquad h=\ell b\sum_{k=1}^m t_k.
+\]
+The three sites are $t,t+h,t+2h$. The zero coefficient at index $j$ is crucial. The site $t$ is already known given $\mathcal F$, and has unconditional law a mixture of translates of $\ell\mu_{i-1}$. The conditional law $\sigma$ of $h$ is a translate of $(\ell b)\mu_{i-1}$. Thus the conditional laws $\nu'_1,\nu'_2$ of the last two sites are translates of $(\ell b)\mu_{i-1},(2\ell b)\mu_{i-1}$ respectively. Both dilations are permitted at level $i-1$ since $2b\le 2m$.
+
+Consequently the gaps
+\[
+       \Delta_s= E_{i-1}-E(\nu'_s,P),\qquad s=1,2,
+\]
+are nonnegative. Their expectations are at most $m\eta$ each. Indeed, each fixed index has law a mixture of translates of $\ell\mu_{i-1}$ before revealing anything. Its unconditional gap is nonnegative, and the average of these gaps over the $m$ indices is at most $\eta$. The expected conditional gaps equal the respective unconditional ones by linearity.
+
+We also need a bound on the effect of discarding vertices from a bipartite graph. Define
+\[
+  d_y(t)=\E_{z\sim R_P}\varphi(t+2z-y),\qquad
+  e_z(t)=\E_{y\sim R_P}\varphi(t+2z-y).
+\]
+The expected value, over $t$, of
+$\E_{R_P}d_y(t)^2+\E_{R_P}e_z(t)^2$ is at most $2K^2$. This follows from the second hypothesis of Lemma~\ref{translated}, since the functions are averages of translates of $F_{2P}$ and $F_P$, respectively.
+
+Put $B_1=m^6$. By Markov the probability that either gap exceeds $\kappa$ or the sum of degree second moments exceeds $B_1$ is at most
+\[
+       2m\eta/\kappa+2K^2/B_1<p_*/4 .
+\]
+We can therefore fix a realization of $\mathcal F$ outside these exceptions with conditional probability at least $p_*/2$ for all three indices to be good. In particular
+\begin{equation}\label{overlap}
+   q(t)\ge\tau,\qquad
+      \E_{h\sim\sigma}\Phi(t+h)\Phi(t+2h)\ge\tau^2 p_*/2 .
+\end{equation}
+The conditional law of $h$ is the same in both terms of this product.
+
+\section{Protecting the overlap under changes of law}\label{protect}
+
+Take either $\nu'=\nu'_1$ or $\nu'=\nu'_2$. Use the same $P$ as in Section 5. Under $\nu'$ the squared norm sum $E'=E(\nu',P)$ is within $\kappa$ of $E_{i-1}$. For every $P'$ dominated by $e^{L^{9/5}}P$ we have $E(\nu',P')\le E'+\kappa$, by the available cost and the mixture representation. Define
+\[
+ u_y=\nu'\big(F_P(\cdot)\varphi(\cdot+y)
+                     +F_{\widetilde P}(\cdot)\varphi(\cdot-y)\big).
+\]
+Its mean under $P$ is $E'$. Delete labels $y$ with $u_y<E'-\sqrt\kappa$. Less than $\sqrt\kappa$ in probability is deleted. Indeed if the removed probability is $b>0$, the complementary mean exceeds or equals $E'+b\sqrt\kappa/(1-b)$. Writing $s=1-b$, the upper bound $u_y\le2e^{2L}$ gives
+$E'\le(1-s)(E'-\sqrt\kappa)+2s e^{2L}$. Thus
+$s\ge\sqrt\kappa/(2e^{2L}+\sqrt\kappa)$ and $-\log s\le 2L+30\log m+\log 3<L^{9/5}$. Conditioning on the complement is allowed, and the squared norm sum then increases by at least $2b\sqrt\kappa/(1-b)$ by expanding the two squares. This proves the claim.
+
+For all $P'$ under the same domination bound and supported on the retained labels, the same square expansion gives
+\begin{equation}\label{bothsigns}
+       \nu'\big((F_{P'}-F_P)^2+
+          (F_{-P'}-F_{\widetilde P})^2\big)\le \kappa+2\sqrt\kappa .
+\end{equation}
+Indeed the two linear terms now have sum at least $-2\sqrt\kappa$. Intersect the retained sets for $\nu'_1,\nu'_2$, calling the result $D$. It has $P$-probability at least $1-2\sqrt\kappa$.
+
+\paragraph{Passing to differences of labels.}
+Use pairs of labels $(u,v)$ from $P\otimes P$, with position $y=u-v$. For a law $U$ on the pairs supported on $D\times D$ with
+\[
+              d(U\mid P\otimes P)\le L^{17/10}+1,
+\]
+we assert, for either of the two measures $\nu'$,
+\begin{equation}\label{passdiff}
+ \big\|\E_{(u,v)\sim U}\varphi(\cdot+u-v)-\Phi\big\|_{L^2(\nu')}
+              \le 2\sqrt{\kappa+2\sqrt\kappa}+o(L^{-1/8}).
+\end{equation}
+To verify this, condition on $v$. Except on $U$-probability at most $e^{-L^{17/10}}$, its marginal density relative to $P$ is at least $e^{-L^{17/10}}$. Thus for such a $v$ the conditional law of $u$ costs at most $2L^{17/10}+1<L^{9/5}$. For the other $v$ bound the error by $2e^L$ before multiplying by their probability. Apply the first term of \eqref{bothsigns} to replace the conditional law by $P$. Translation of the resulting squared error by $-v$ changes the integral by $o(L^{-1/3})$ uniformly, since the two functions have eighth norms at most $K$ on all translates and $\nu'$ is a mixture as above. The triangle inequality bounds the cost of the replacement in norm by $\sqrt{\kappa+2\sqrt\kappa}+o(L^{-1/8})$. Now average in $u$ first as an outer integral, and apply the second term of \eqref{bothsigns} to replace the marginal of $v$ by $P$, with translation by $u$. This costs the same bound. The remaining function is $\Phi$.
+
+\paragraph{Building the graph.}
+On $\Omega$ with variable $h$ of law $\sigma$, set
+\[
+    f_y(h)=\varphi(t+2h+y),\qquad
+    g_z(h)=\varphi(t+h+z).
+\]
+First consider both sides under the full law $R_P$ on positions. Allow an edge when
+\[
+                         I(t+2z-y)=1 .
+\]
+As final reference laws use the two independent reference laws given by $P\otimes P$ conditioned on $D\times D$, retaining the pair as index and using its difference as the position. Thus the previous full laws are used only to estimate the probability of the edge event before restriction.
+
+Under the full laws the normalized edge probability is $q(t)$, where normalization means division by $\alpha$. Each side loses at most $4\sqrt\kappa$ of its marginal mass. By Cauchy--Schwarz with the degree estimates, the loss of normalized edge probability before renormalizing the two sides is at most $2\sqrt{4\sqrt\kappa B_1}$. This is $4m^{-12}<\tau/2$ by \eqref{schedule}. The edge probability after conditioning is at least $\alpha\tau/2\ge e^{-1.1L}$ for large $L$.
+
+When $f_y(h)g_z(h)>0$ on an edge the sites
+\[
+                 t+2z-y,\quad t+h+z,\quad t+2h+y
+\]
+form a modular progression in the occupied set. Hence $h=z-y$ is the only possible value. Its mass is at most $1/|B|$, because $\sigma$ is a mixture of translates of the uniform law on $(\ell b)B$. This proves $[f_y g_z]\le e^{-18L}$.
+
+The conditioning cost from $P\otimes P$ is at most one for small $\kappa$. For any further tilt of either reference law at cost $d\le D_*$, the conditional law of $u$ given $v$ costs at most $d+1+2L$ from $P$ except on mass at most $e^{-2L}$, by the same disintegration as above. Thus the cost from $\mu_V$ for the inner average is at most
+\[
+            d+1+2L+(J+1)L^{9/5}\le 2D_* .
+\]
+This is at most $L^{19/10}$ when $d\le L^{17/10}$. Average translates of the conditional functions by the triangle inequality, bounding the exceptional contribution by $e^{-L}$. This gives eighth norms at most $K+1$ in the smaller range and at most $L^a$ in the larger one for large $L$, where we used the spare exponent in Lemma~\ref{translated}.
+
+Finally for both changes of the smaller cost, \eqref{passdiff} and Cauchy--Schwarz bound the change in the product integral from \eqref{overlap} by
+\[
+       (2K+1)\left(2\sqrt{\kappa+2\sqrt\kappa}+o(L^{-1/8})\right).
+\]
+This is $O(K m^{-15})<\tau^2p_*/4$. This gives the hypotheses of Lemma~\ref{obstruction} with constants $b_0=\tau^2p_*/4$ and $K+1$, a contradiction since $b_0\ge L^{-a}$ and $K+1\le L^a$ eventually. This completes the proof of Lemma~\ref{translated}.
+
+\section{One physical restriction}\label{physical}
+
+We give the details connecting Lemma~\ref{translated} with the inverse estimate of CB. Write
+\[
+  B(\Gamma,v)=\{x\in G:\|\xi x/M\|_{\R/\Z}\le v_\xi
+                                          \text{ for each }\xi\in\Gamma\}
+\]
+with widths at most $1/8$ and a list of at most $R_*$ characters. All such lists may include repetitions. For a number $\delta\in(0,1]$ take $\eps=10^{-9}\delta$ and $\lambda=\eps/(100R_*)$. Regularity means that the difference between the sets at $(1+\lambda)v$ and $(1-\lambda)v$ has size at most $\eps |B(\Gamma,v)|$. We use superscripts $+,-$ for these two sets. A common multiplier in $[1/2,1]$ makes any initial widths regular by CB Section 2. Scaling a set by an invertible $d$ replaces its frequency list by $\Gamma/d$, keeping all widths and all cardinalities.
+
+\paragraph{Constants and the inverse estimate.}
+Take $T$ from \eqref{schedule}, with $L$ sufficiently large for $T\ge1$, and set
+\[
+ K=\exp(20T),\quad \delta=\exp(-20T),\quad
+      s=8,\quad \Lambda=10^{40}L^2,\qquad
+      R_*=\lceil C_*L^3\log L\rceil
+\]
+for a sufficiently large absolute $C_*$. We take $L$ sufficiently large with absolute thresholds. In particular $\delta^{-1}\le L$ and
+$\Lambda\ge(10^6s/\delta)^{180}(L+1)$.
+
+We recall exactly the implication used from CB. Let $C,V'$ be regular on the same frequency list with the widths of $V'$ at most $\lambda/8$ times the corresponding widths of $C$. Suppose $f$ is nonnegative, supported on $C$, bounded by $e^{L+1}$, with average one on $C$. Let $P'$ be any law on $V'$, and put
+\[
+  S=\log\left(\frac1{|C|}\sum_{x\in G}
+                   \big(\E_{y\sim P'} f(x+y)\big)^8\right)
+       -\frac{\log(|(V')^+|\max_y P'(y))}{\Lambda}.
+\]
+If $S\ge\delta$ there is a regular neighborhood $J'$ with
+\[
+  g=\log\|f*\mu_{J'}\|_\infty\ge S/32,\qquad
+          h\ll L^2 g\log L,\qquad h_0\ll L^2 g .                 \tag{A}
+\]
+Here $h$ additional frequencies include $h_0$ distinguished ones. This is Theorem~1 of CB with the shift law reflected and with $L+1$ in place of its height parameter. Its factor $\log\Lambda/\log(\Lambda/(L+1))$ is bounded absolutely. The inherited widths are at least the respective widths of $V'$ divided by a fixed polynomial in $L$, and new widths are at least the reciprocal of such a polynomial. Every undistinguished addition $\xi$ of width $a_\xi$ satisfies
+\[
+     k_\xi\xi=\gamma+\sum_{\eta\text{ distinguished}} b_\eta\eta,
+     \quad 1\le k_\xi,\quad k_\xi a_\xi\le1/8 .                    \tag{B}
+\]
+The integer coefficients have polynomially bounded absolute sum, and the phase of $\gamma$ is at most $1/10$ in turns when the inherited frequencies meet the widths of $V'$ divided by a fixed polynomial in $L$. All the exponents and implicit constants here are absolute for sufficiently large $L$. The available rank must allow $O(L^3\log L)$ provisional entries in addition to the current list.
+
+\paragraph{Neighborhoods used in the test.}
+Suppose that a translate of $B_{\rm old}=B(\Gamma,v)$ contains $I$ at relative density $\alpha\ge e^{-L}$. Use the full indicator $I$ of the progression-free set. We claim that either a size test below fails, or a new regular neighborhood has some translate of log density gain $u\ge T$ over $\alpha$. It satisfies (A) with $u$ replacing $g$, and (B), with all inherited frequencies multiplied by a single invertible scalar and all polynomial comparisons relative to the previous widths $v$.
+
+Take $m,J$ as in \eqref{schedule}. Let $d=((2m)!)^{J+2}$. This is invertible and a multiple of each $\ell\in\mathcal D_0$ in the integers. We have
+\[
+        \log d\le (J+2)2m\log(2m)=o(\log L),\qquad
+        (1+m^2)^J=L^{o(1)} .
+\] We use the following scales, each obtained by a common regularizing multiplier in $[1/2,1]$ applied to the indicated initial widths.
+\begin{itemize}
+\item Use $B$ on $\Gamma$ at initial widths $L^{-12}v$ with the stronger accuracy $\eps/L^2$ and parameter $\lambda/L^2$. Our size test is $|B|\ge e^{20L}$.
+\item For $i=1,2$ take $C_i$ on $\Gamma/(id)$ at initial widths $L^{-30}v$, regular at the usual accuracy.
+\item Take $V$ on $\Gamma/d$ at initial widths $L^{-55}v$, regular at the usual accuracy. Write $V_i=iV$, so these are regular on the lists of $C_i$.
+\end{itemize}
+Here $id$ denotes the integer product. A direct log gain of at least $T$ on any $C_i$ suffices with no new entries. Assume none occurs.
+
+For clarity, these scales have the following consequences. The ratio of widths of $V_i$ to $C_i$ is at most $2L^{-25}<\lambda/8$. For $\ell\in\mathcal D_0$, phases on $\Gamma/\ell$ of elements of $C_i$ are at most $(id/\ell)L^{-30}v$, by integral multiplication of characters. The same bound with $L^{-55}$ holds on $V_i$. For large $L$ the former is below $(\lambda/L^2)L^{-12}v/20$, since $d\le L$ and $\lambda\ge L^{-5}$ eventually. Thus
+\begin{equation}\label{smallshifts}
+   |\ell B+C_i|\le (1+\eps/L^2)|B| ,
+\end{equation}
+and all the small shifts required in Lemma~\ref{translated} change the uniform laws by at most $2\eps/L^2$. We do not require $B$ itself to be regular at the coarser accuracy used for the output.
+
+\paragraph{Uniform moment bounds.}
+Consider any translate $x_0+C_i$ and form
+\[
+ b=1+\E_{x\in C_i}\varphi(x_0+x),\qquad
+             f(x)=1_{C_i}(x)(1+\varphi(x_0+x))/b .
+\]
+The background one ensures $1\le b\le1+e^T$ and $f\le e^{L+1}$. If any test with this $f$ on $V_i$ has $S\ge 64T$, then (A) gives $g\ge 2T$. The full indicator has density at least $\alpha(be^g-1)$ on an appropriate translate of $J'$, by removing the background. The log gain $u$ is at least $g-\log 2\ge g/2\ge T$. Thus (A) holds with $u$ and absolute implicit constants. The parameter comparisons above give the required width and relation statements.
+
+Otherwise take any law $P$ on $V$, and use $P'=iP$, whose cost from $\mu_{V_i}$ equals $D=d(P\mid\mu_V)$. For $x\in C_i^-$, $x+V_i\subset C_i$. Therefore the lack of a trigger gives
+\[
+ \sum_{x\in C_i^-} F_{iP}(x_0+x)^8
+       \le |C_i|(1+e^T)^8
+                       \exp(64T+(D+1)/\Lambda).
+\]
+Sum over $x_0$ in $t+\ell B+C_i^-$ for any $t$. Each point of $t+\ell B$ occurs $|C_i^-|$ times because of symmetry. Using \eqref{smallshifts} and $|C_i|/|C_i^-|\le(1-\eps)^{-1}$ gives
+\begin{equation}\label{eighth}
+     \E_{x\in t+\ell B} F_{iP}(x)^8
+        \le 2(1+e^T)^8\exp(64T+(D+1)/\Lambda).
+\end{equation}
+This implies both eighth norm hypotheses of Lemma~\ref{translated}. For $D\le L^{19/10}$ the eighth root is below $e^{20T}$. For $D\le2D_*$ the term $(D+1)/\Lambda$ is at most $3\cdot10^{-10}\log L$ for large $L$. We have $T=o(\log L)$, so the eighth root is below $L^{a/2}$.
+
+\paragraph{The initial mean.}
+Let $U$ be the old translate. Every point in the support of $\mu_J*\mu_V$ moves the old phases by at most $\lambda v/4$ for large $L$. Indeed the support of $\mu_J$ consists of sums with total absolute coefficient at most $(1+m^2)^J$ on elements of $B$. Both this bound and $d$ are at most $L$ eventually. Hence only the occupied points in the inner boundary strip of $U$, of relative width $\lambda/4$, might be lost on averaging over centers in $U$. For any set $E$, the absence of a direct increase on $C_1$ gives
+\[
+                \sum_{x\in E}I(x)\le e^T\alpha\,|E+C_1|
+\]
+by summing the convolution of $I1_E$ with $\mu_{C_1}$ over that sumset. The strip enlarged by $C_1$ is contained in the old regularity shell because $dL^{-30}<\lambda/4$. The average of $\varphi$ over old centers plus an independent draw from $\mu_J*\mu_V$ is therefore at least $1-e^T\eps>1/2$. Some translate of $\mu_J$ has the required mean of $F_{\mu_V}$. All hypotheses of Lemma~\ref{translated} now hold, a contradiction. This proves the claimed one-step alternative.
+
+\section{Returning to intervals and iterating the estimate}\label{end}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Choose
+\[
+      u_*=\lceil(\log\log(10N))^{1/10000}\rceil+2,\quad
+      D=(2u_*)!,\qquad M=1+D\lceil 2N/D\rceil .
+\]
+Then $2N<M\le 3N$ for large $N$, since $\log D=o(\log N)$. Embed an extremal set in the cyclic group of order $M$. Any second difference has absolute value smaller than $M$, so all modular progressions in this set are constant. Put
+\[
+               L=\log(M/r_3(N)).
+\]
+We have $L\to\infty$ by CB Section 8 and $L\le\log M$. Therefore $m$ in \eqref{schedule} is at most $u_*$, and the group order is coprime to $(2m)!$ as required.
+
+Start with the zero frequency of width $1/8$. Keep this $L$ fixed throughout. Every successful step gives an actual log gain $u\ge T$ and all gains together sum to at most $L$. Consequently the total number of new frequencies is $O(L^3\log L)$, and the total number of distinguished ones is $O(L^3)$, with absolute constants. We can take the absolute constant $C_*$ large enough to allow these and all provisional lists. In fact the constants in (A) at fixed order eight are independent of the rank cap. Only the width estimates use a polynomial in that cap.
+
+There must be a failed size test, since otherwise the density eventually exceeds one. Include its candidate $B$ as the last step, with no new entries. Thus there are $n\le L/T+1$ steps including this one. Each step multiplies the inherited frequencies by a single invertible scalar $c_i$. Use a common $P_*\ge100$, polynomial in $L$ with absolute exponent, such that every inherited width retains at least $1/P_*$ of its preceding value, all new widths are at least $1/P_*$, the coefficient sum in (B) is at most $P_*$ and the phase bound there holds when inherited phases meet the preceding widths divided by $P_*$. This is possible also for a direct increase on $C_i$ and for the final size test.
+
+We recall the counting argument to specify precisely where $T$ is gained. Put $Q=100P_*^3$. Carry every frequency introduced at step $i$ to the final step by multiplying it by $c_{i+1}\cdots c_n$. Divide its circle into $\lceil Q^{n+1}\rceil$ equal arcs for a distinguished entry, and $\lceil1/a_\xi\rceil$ arcs for any other addition with initial width $a_\xi$. Use half-open arcs. If two points are in the same joint cell, let $x$ be their difference. For each frequency present at step $i$, carried forward to the final step, its phase on $x$ is at most its width at step $i$ times $Q^{-(n-i)}$.
+
+Indeed this assertion holds initially for the zero frequency and follows directly for inherited and distinguished entries. For another addition set $q=Q^{-(n-i+1)}$, $y=c_{i+1}\cdots c_nx$. The induction hypothesis on inherited phases yields a bound $1/10$ for the phase of the remainder $\gamma$ from (B) at $jy$, $1\le j\le\lfloor1/(P_*q)\rfloor$. The signed representatives starting with zero have constant successive difference, since all these differences are congruent and lie in $[-1/5,1/5]$. Therefore the phase of $\gamma$ at $y$ is at most $2P_*q$. The distinguished part costs at most $P_*q$. We obtain
+\[
+          \|k_\xi\xi y/M\|_{\R/\Z}\le3P_*q\le a_\xi Qq.
+\]
+The original arc gives $\|\xi y/M\|_{\R/\Z}\le a_\xi$ and $k_\xi a_\xi\le1/8$, so ordinary division by $k_\xi$ is valid. This proves the assertion.
+
+Subtracting a fixed point of a largest cell places a translate of the cell inside the final $B$. By the numbers of the two kinds of entries and $|B|<e^{20L}$ we find
+\begin{equation}\label{volume}
+  \log M \le 20L+C\left(L^3\log^2 L+
+                            (L/T+2)L^3\log L\right)
+\end{equation}
+with an absolute $C$. The parameter choices in \eqref{schedule} imply $T\ll\log L$, so
+\[
+               \log M\ll L^4\log L/T .
+\]
+Since $\log M\asymp\log N$ this first gives $\log L\asymp\log_2 N$ by using $T\ge1$ and $L\le\log M$. Write $A(N)=\log(N/r_3(N))$ as in Section 5. Since $L=A(N)+O(1)$ and $A(N)\to\infty$, we obtain the inequality
+\begin{equation}\label{iterate}
+           A(N)^4\ge c_2\,\frac{\log N}{\log_2 N}\, A(m)
+\end{equation}
+for some absolute $c_2>0$. The estimate used on the shorter progression is simply $r_3(m)/m=e^{-A(m)}<e^{-400T}$. There is no assumption of the theorem at length $N$ in this deduction.
+
+\paragraph{The full product.}
+Let $x=\ell_2(N)$. For large $N$,
+\[
+           x^{1/20000}\le m\le x,\qquad
+           W(N)^4=(\log N/\log_2 N)\,W(x).
+\]
+For $0<b\le1$ and $x^b\le y\le x$ one has $\ell_i(y)\ge b\ell_i(x)$ for every $i\ge1$. This holds immediately at $i=1$. To pass to the next iterate use
+$\max(1,\log(bt))\ge b\max(1,\log t)$ for $t\ge1$. Its tightest case for $t\ge e$ is at $t=e/b$, where $b(1-\log b)\le1$. The denominator factors in $W(y)$ are at most those in $W(x)$. Consequently
+\[
+                       W(y)\ge b^{1/3}W(x)
+\]
+by summing the geometric series of exponents. With $b=1/20000$ we get $W(m)\ge b^{1/3}W(x)$.
+
+Choose an absolute $c>0$ with $c^3\le c_2 b^{1/3}$. Decrease $c$ if needed so that $A(n)\ge cW(n)$ from $n=3$ through a fixed threshold after which all the preceding estimates hold. This is possible because $r_3(n)<n$ for every $n\ge3$. Beyond this threshold, $3\le m<N$. The induction hypothesis at $m$ and \eqref{iterate} give
+\[
+     A(N)^4\ge c_2 c b^{1/3} (\log N/\log_2 N)\, W(x)
+                   \ge c^4 W(N)^4.
+\]
+This proves the theorem. The comparison does not require $r_3(n)/n$ to be monotone.
+\end{proof}
+
+\paragraph{Scope.}
+The extra factor grows without bound. The exponent $1/4$ of $\log N$ is unchanged. There is still a gap to the square-root scale of the construction. The argument gives neither a multiplicative equivalent for $r_3(N)$ nor regularity at every pair of successive dyadic lengths. For larger fixed lengths the contradiction on the edges need not hold.
+
+\paragraph{Status.}
+This is an internal mathematical argument. The finite checks supplied with the note examine its inequalities and its distributional identities. They do not verify the universal argument, its novelty, or eligibility for an award. CB is only needed for the order-eight inverse estimate and qualitative decay. The dependence on the shorter length is explicit in \eqref{iterate}.
+\end{document}

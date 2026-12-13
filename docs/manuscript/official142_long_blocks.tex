@@ -1,0 +1,126 @@
+\section{Denser circle sets for longer progressions}
+\label{sec:official142-long-blocks}
+
+For $k\ge5$ the first-stage factor $\log(9/5)$ in (F3) can be replaced
+by $\log(1/\gamma_k)$, where the following densities are attainable:
+\[
+\begin{array}{c|ccccc}
+k&5&6&7&8&k\ge9\\\hline
+\gamma_k&7/12&3/5&9/14&31/48&2/3
+\end{array}                                                          \tag{L1}
+\]
+There are also choices, as $k\to\infty$, with
+\[
+                       \gamma_k\ge1-\frac{\log4+o(1)}{\log k}.        \tag{L2}
+\]
+Each set has a real coordinate in which all its retained $k$-term circle
+progressions form ordinary progressions. Thus the first stage does not
+require a slab to force vanishing carries.
+
+\paragraph{Consequence for the unrestricted lower construction.}
+With $n,D_*,\sigma$ as in (F3), each density in (L1) or (L2) gives
+\[
+ \limsup_{N\to\infty}\frac{\log(N/r_k(N))}{(\log N)^{1/n}}
+       \le c_n\left(\frac{\sigma\log(1/\gamma_k)}{\log2}\right)^{1/n}.
+                                                                        \tag{L3}
+\]
+Here $k$ is fixed when taking the limsup. At $k=2^n\ge8$ the choice
+$\sigma=1/2$ again gives error $O_k((\log N)^{1/(2n)})$ after
+multiplying the leading term by $(\log N)^{1/n}$.
+Indeed use the distinct odd primes $q_i\in[P,16P]$ from (T7), taking
+them coprime to the fixed multiplier of the chosen circle coordinate.
+For (L1), the coordinate is $y=x-\tfrac12{\bf1}_B(x)$ on two arcs.
+On the $q_i$-grid, $2q_i y+q_i$ is a nonnegative integer reducing to
+twice the original residue modulo $q_i$. For (L2), the coordinate is
+$y=\{Mx+b\}$, so $q_i y$ has the same fractional part at every site on
+the grid. Its integer part reduces to $M$ times the original residue
+plus $\lfloor q_i b\rfloor$. In either case rectification gives ordinary
+integer digit progressions; some coordinate varies since $\prod_iq_i\ge N$.
+The sets are finite unions of intervals for fixed $k$, so the grid mass
+per coordinate differs from the circle mass by $O_k(1/P)$. One may now
+select the degree-two-free radii directly as in (T7). Before the radius
+loss the log cost is at most $d\log(1/\gamma_k)+O_k(d/P+1)$, and
+$\log T=2(\log N)/d+O_k(\log\log N)$. The recurrence of (P2) and the
+error calculation for (P4) give (L3).
+
+\paragraph{Two arcs at the shorter lengths.}
+In coordinates of circumference $q$, take $A=[0,a)$,
+$B=[a+g,a+g+b)$ and fold $B$ down by $q/2$. The parameters and
+exact finite check are
+\[
+\begin{array}{c|rrrr|rr}
+k&q&a&g&b&\text{feasible nonempty prefixes}&\text{full words}\\\hline
+5&12&4&2&3&23&4\\
+6&15&5&2&4&29&4\\
+7&28&9&3&9&42&4\\
+8&48&16&5&15&49&4\\
+9&12&4&1&4&57&4
+\end{array}
+\]
+By reversal take $0\le h\le q/2$. For each row all feasible full words
+have constant or alternating arc labels, and their folded values are
+affine. Here is a rational interval calculation certifying the table.
+For a word of labels $e_j\in\{0,1\}$ and winding numbers
+$0\le w_j\le\lceil j/2\rceil$, translate the indicated arc by $q w_j$
+to get $[\ell_j,u_j)$. A common starting site $x$ must satisfy
+$\ell_j\le x+jh<u_j$ for all $j$. Thus for all $i<j$ one needs
+\[
+       \frac{\ell_j-u_i}{j-i}<h<\frac{u_j-\ell_i}{j-i}.
+\]
+Conversely these inequalities make the interval of possible $x$ nonempty.
+Start with slope bounds $0,q/2$. Append each candidate label and winding,
+updating the lower bound by a maximum of the left endpoints and the
+upper bound by a minimum of the right endpoints. Keep precisely those
+prefixes with lower bound strictly below upper bound. A word feasible
+at $0$ or $q/2$ is also feasible at neighboring interior slopes, since
+the pair inequalities are strict. Thus the count includes these boundary
+cases. In every surviving full word the integers $2w_j+e_j$ are affine
+in $j$ (constant windings on a single arc, or alternating labels and
+successive half-turn offsets). Subtracting $q(w_j+e_j/2)$ from $x+jh$
+gives the claimed ordinary progression.
+
+For the last row there is also a direct verification. For $h\le1$ no
+gap can be crossed. For $1<h\le3$, a transition from $B$ to $A$ cannot
+cross the gap of length three. Each individual arc can fit at most four
+successive sites, so two runs cannot accommodate nine. For $3<h\le4$
+the separation two steps apart is at least four. The two labels must
+differ at distance two, forcing a periodic four-label pattern with
+a $B$ to $A$ transition. Among the eight transitions of a nine-term
+progression this occurs twice at distance four. Its starting sites both
+lie in $[12-h,9)$, an interval of width $h-3$, whereas their circular
+separation is $4(h-3)$. This is impossible. For $4<h\le6$ the labels
+alternate, and the folded step is $h-6$. Any length beyond nine
+inherits the same property by overlapping nine-term windows.
+
+\paragraph{A family with mass tending to one.}
+Fix $2\le Q<k$, write $M=\operatorname{lcm}(1,\ldots,Q)$,
+$\delta=1/(Q+1)$, and put
+\[
+ w=\frac{M(1-\delta)}{\min_{1\le s\le Q}s\lfloor(k-1)/s\rfloor}
+       \le\frac M{k-Q}.
+\]
+When $w<1/2$, start with $I=[0,1-\delta)$ and retain those $x\in I$
+with $\{Mx+b\}\in[0,1-w)$. Some translation $b$ gives retained mass
+at least $(1-\delta)(1-w)$ by averaging. Among $0,h,\ldots,Qh$ two
+terms coincide or are separated by a circular gap at most $\delta$.
+Their index difference gives $1\le s\le Q$ with $\|sh\|_{\mathbb T}\le\delta$.
+For a retained $k$-term progression, the slots with indices
+$0,s,2s,\ldots,s\lfloor(k-1)/s\rfloor$ stay in $I$. A step of size
+at most $\delta$ in either direction cannot wrap across the omitted arc;
+at equality the half-open convention still excludes such a transition.
+Consequently $\lfloor(k-1)/s\rfloor\|sh\|_{\mathbb T}\le1-\delta$.
+Multiplication by $M/s$ gives $\|Mh\|_{\mathbb T}\le w$. The same
+no-wrap argument on $[0,1-w)$ proves that all $k$ folded coordinates
+$\{Mx_j+b\}$ form an ordinary progression.
+
+For completeness $M\le4^Q$. At an even argument $2m$, each prime
+contributing a new power to $\operatorname{lcm}(1,\ldots,2m)$ beyond
+the least common multiple up to $m$ divides $\binom{2m}{m}$: the
+factorial valuation at that new power contributes one. There is at most
+one new power per prime. At $2m+1$ the same reasoning starts at $m+1$
+and uses $\binom{2m+1}{m}$. The first binomial coefficient is at most
+$4^m$, and the second is also at most $4^m$ because the two central
+coefficients are equal. Induction gives the asserted bound. For large
+$k$ choose $Q=\lfloor(\log k-2\log\log k)/\log4\rfloor$.
+Then $w=O((\log k)^{-2})$, while
+$\delta=(\log4+o(1))/\log k$, proving (L2).

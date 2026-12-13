@@ -1,0 +1,166 @@
+\section{Testing one tripling per window}
+\label{sec:official142-triple-windows}
+
+The criterion (D135) also holds for $p=3$. Thus for every fixed
+$k\ge3$ the transfer of Section~\ref{sec:official142-transfer}
+is equivalent to
+\[
+           \lim_{s\to\infty}\max_{s\le n\le3s}
+                      \frac{r(3n)}{3r(n)}=1,                       \tag{D152}
+\]
+where $r=r_k$ and the lengths are integers. We give a small
+integer certificate for the weights used in the proof. The
+weights depend both on the relative location of a remainder and
+on the ratio between successive sampled lengths.
+
+\paragraph{An integer certificate.}
+Set $B=12$. Use rows $B\le h<3B$ and columns $1\le i\le B$.
+For each row define
+\[
+ \begin{aligned}
+   q_h&=\lfloor 3B/(h+1)\rfloor,\qquad
+   a_h=\lfloor 3B^2/(h+1)\rfloor,\\
+   d_h&=\begin{cases}
+       h/B & h\in\{18,24\},\\
+       199h/(200B)&\text{otherwise}.
+   \end{cases}
+ \end{aligned}
+\]
+Call rows $18,24$ critical. With $j\bmod B$ in $[0,B)$ use
+the column lists
+\[
+ \begin{aligned}
+   J_{h,i}&=\{1+(j\bmod B):\lfloor h(i-1)/B\rfloor\le j
+                         \le\lfloor(h+1)i/B\rfloor\},\\
+   V_h&=\{1+((-q_h\,h-j)\bmod B):1\le j\le q_h\}.
+ \end{aligned}
+\]
+There are integers $1\le G_{h,i}\le31$ such that, with
+$U_h(S)=\max_{a_h\le l<3B,\,j\in S} G_{l,j}$,
+\[
+       U_h(J_{h,i})+\frac{i}{Bq_h}U_h(V_h)
+                   \le d_h G_{h,i}.                                \tag{D153}
+\]
+Here is a reproducible finite verification. Initialize all 288
+entries to one. In each of 57 rounds simultaneously replace every
+entry by the maximum of its old value and
+\[
+       \left\lceil\frac{Bq_hU_h(J_{h,i})+iU_h(V_h)}
+                              {Bq_h d_h}\right\rceil .
+\]
+Using the entries at the start of each round for both maxima
+gives final sum $5327$ and maximum $31$. One more round makes no
+changes, which checks (D153). The accompanying script uses only
+integer operations and checks all $382340$ pairs of entries
+allowed for the two maxima, including pairs from different rows.
+
+\paragraph{One step.}
+Write $r(0)=0$, $\rho(n)=r(n)/n$, $e(n)=3r(n)-r(3n)$ and
+$F_n(z)=r(z)-z\rho(n)$. For each row set
+\[
+       A_h(n)=\max_{i,z}\frac{F_n(z)}{n G_{h,i}},\qquad
+                (i-1)n\le Bz\le i n,                              \tag{D154}
+\]
+where $z$ is an integer. At a shared boundary the maximum includes
+both cells. In particular $0\le A_h(n)\le\rho(n)$.
+
+Suppose $n>3B$, $n<m\le3(n+1)$, $x=m/n$ and
+$h=\min(3B-1,\lfloor Bx\rfloor)$. For every row $l\ge a_h$,
+\[
+       A_h(m)\le\frac{d_h}{x}A_l(n)+\frac{e(n)+3}{m}.              \tag{D155}
+\]
+To prove this let $q=q_h$ and $A=A_l(n)$. If $m\le3n$, split
+$3n$ into $q$ blocks of length $m$, whole blocks of length $n$,
+and remainder $u=n\{3-qx\}$. Here $q\in\{1,2\}$ and $qx\le3$.
+For $u>0$ the ratio $u/n$ lies in a cell of $V_h$. Indeed
+$B(3-qx)$ lies between $3B-q(h+1)$ and $3B-qh$, whose difference
+is $q$. Reducing these unit cells modulo $B$ gives the stated
+list. At $u=0$ we simply have $F_n(u)=0$. Thus splitting gives
+\[
+     m\rho(n)-r(m)\le \frac{nA}{q}U_h(V_h)+e(n)+3 .               \tag{D156}
+\]
+For $m>3n$ this follows directly from $r(m)\ge r(3n)$.
+
+For $t=z/m$ in the closed cell $[(i-1)/B,i/B]$, split $z$ into
+whole blocks of length $n$ and a remainder. Its relative length
+$\{xt\}$ lies in a cell of $J_{h,i}$, because
+\[
+    \lfloor h(i-1)/B\rfloor\le\lfloor Bxt\rfloor
+                              \le\lfloor(h+1)i/B\rfloor .
+\]
+For $x>3$ the upper endpoint in the last floor is $3i$, an
+integer, and $Bxt\le3i+3B/n<3i+1$, so the bound still holds.
+It follows that
+\[
+    F_m(z)=F_n(z)+t(m\rho(n)-r(m))
+      \le nA\big(U_h(J_{h,i})+i U_h(V_h)/(Bq)\big)+e(n)+3 .
+\]
+Divide by $m G_{h,i}$ and apply (D153), proving (D155).
+
+\paragraph{Contraction on a chain.}
+Assume (D152). Call $n$ sampled if $e(n)/r(n)$ is minimal
+in at least one window $[s,3s]$ containing it. Then
+$e(n)=o(r(n))$ on the sampled lengths. For fixed $J\ge1$
+start at $n_0=N$ and take $n_{j+1}$ to be the least sampled
+integer in $[s_j,3s_j]$ for $s_j=\lfloor(n_j-1)/3\rfloor$,
+through $n_{J+1}$. As in (D138), with $x_j=n_j/n_{j+1}$,
+\[
+         1<x_j\le3+3/n_{j+1},\qquad x_jx_{j+1}>3 .
+\]
+The latter holds by $n_{j+2}<s_j$ from minimality. Put
+$h_j=\min(3B-1,\lfloor Bx_j\rfloor)$. Then
+$h_{j+1}\ge a_{h_j}$, by $x_{j+1}>3/x_j$ when $x_j\le3$
+and by $a_{3B-1}=B$ otherwise. Thus (D155) applies with
+$m=n_j$, $n=n_{j+1}$ and $l=h_{j+1}$ at each of the first $J$
+steps. For fixed $J$ all lengths are $\gg_J N$ and their
+cardinalities are $\gg_J r(N)$ by splitting. In particular
+$(e(n)+3)/m=o_J(\rho(N))$ at every such step.
+
+Write $A_j=A_{h_j}(n_j)$ and $D_j=A_j/\rho(n_j)$.
+Suppose along a sequence $D_0\ge\delta$ for a fixed $\delta>0$.
+We first show for $0\le j\le J$ that
+\[
+      D_j\ge\delta_0-o_J(1),\qquad
+               \delta_0=\min\{\delta,1/12400\}.                   \tag{D157}
+\]
+Indeed at a critical row $h=h_j$ one has
+$r(m)\ge d_h r(n)-e(n)$.
+For $h=18$ use $2m\ge3n$ and splitting, and for $h=24$ use
+$m\ge2n$ and split $3n$ at $2n$. Dividing (D155) by $\rho(m)$
+therefore gives $D_j\le D_{j+1}+o_J(1)$.
+At every other row, if $D_{j+1}\le1/12400$, (D156) gives
+\[
+     \rho(m)\ge (1-31D_{j+1})\rho(n)-o_J(\rho(N))
+              \ge (399/400)\rho(n)-o_J(\rho(N)).
+\]
+Since $d_h/x_j\le199/200$ this again gives
+$D_j\le D_{j+1}+o_J(1)$. If $D_{j+1}>1/12400$ the desired
+lower bound already holds there. This proves (D157) by induction.
+
+Now set $\tau=\delta_0/10$. In a critical row with
+$x_j\ge d_h+\tau$ the factor in (D155) is at most
+$1-\tau/4$. In the remaining critical case,
+\[
+       m\rho(n)-r(m)\le\tau r(n)+e(n)\le n A_{j+1}/4+e(n)
+\]
+for large $N$ by (D157). Thus in (D156) we can replace
+$U_h(V_h)/q$ by $1/4$. In (D153) this saves at least $1/(4B)$
+on the left since $i\ge1$, $q\le2$ and $U_h(V_h)\ge1$.
+Hence the factor in (D155) decreases by at least
+$1/(16B\cdot31)$, using $x_j\le4$ and $G_{h,i}\le31$.
+We have obtained
+\[
+        A_j\le\gamma A_{j+1}+o_J(\rho(N)),\qquad
+        \gamma=1-\min\{1/200,\tau/4,1/(16B\cdot31)\}<1.           \tag{D158}
+\]
+
+Iteration gives $\delta\le\gamma^J\rho(n_J)/\rho(N)+o_J(1)$.
+Here $N/n_J\le 2\cdot3^J$ for large $N$ by the recursion.
+For $N/n_J\ge2$ the product in the proof of (D2) with
+$q=\lfloor N/(2n_J)\rfloor$ gives
+$\rho(n_J)/\rho(N)\le4q/r(q)\le\exp(O_k(\sqrt J))$ by (P2).
+For smaller ratios use monotonicity. Sending $N\to\infty$ and
+then $J\to\infty$ contradicts the assumed lower bound on $D_0$.
+Taking $n_0=2N$ in this conclusion and $z=N$ in (D154) proves
+$r(N)-r(2N)/2=o(r(2N))$, hence slow variation. The converse
+in (D152) follows immediately from slow variation.

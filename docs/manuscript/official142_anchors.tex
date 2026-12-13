@@ -1,0 +1,449 @@
+\section{Moment tests using points of the intersection}
+\label{sec:official142-anchors}
+
+This test measures how much one more row changes a conditional
+average. When the change is small enough, observing two points
+of the intersection suffices for a density increase. We then
+allow any integer number $m\ge2$ of observed points.
+We obtain a local alternative without proving that its favorable
+case must occur.
+
+Use the local setup before (U29), with $L=\log(4/a)$,
+$\varepsilon=10^{-9}$, $\lambda=\varepsilon/(100R)$ and parent
+width $v$. Fix integers $Q_0\ge1$ and $m_0\ge2$ bounded by fixed
+polynomials in $L$. Allow room in the rank cap $R$ for $C Q_0m_0 L$ more frequencies
+with $C$ sufficiently large. We specify an extra regularity condition
+when choosing $V$ below.
+Assume the direct tests have failed and take $\varphi,d$ as in (U13).
+With $Z=(\varphi\circ\varphi)/(d^2\beta)$, put
+\[
+   M_j=\int K Z^j,\qquad b_j=M_{j+1}/M_j,\qquad M_0=1 .
+\]
+The $b_j$ are nondecreasing by Cauchy--Schwarz.
+For any integer $1\le q\le Q_0$ we prove the following implication.
+\[
+ \begin{gathered}
+   b_q-q(b_q-b_{q-1})\ge 1.02+10^{-3}b_q\\
+   \Longrightarrow\qquad
+   a'\ge(1.01+0.0007b_q)a,\qquad
+   \text{at most }O(qL)\text{ new frequencies}.
+ \end{gathered}                                                     \tag{U52}
+\]
+Here $a'$ is the occupied density on a translate of a regular
+Bohr set with inverse relative width polynomial in $R,Q_0,m_0,L$.
+At $q=O(L)$ this costs $O(L^2)$ frequencies even at large $b_q$.
+
+\paragraph{Simultaneous regularity.}
+For a set $B$ define
+\[
+      I_j(B)=\sum_{y,y'\in B}Z(y-y')^j
+                 \quad(0\le j\le Q_0+1),
+\]
+using $Z^0=1$ everywhere. In particular $I_j(V)=|V|^2 M_j$.
+Each kernel $Z^j$ has nonnegative Fourier coefficients by convolution.
+Thus $I_j(B)^{1/2}$ is a translation-invariant seminorm of $1_B$,
+as is seen by writing the squared seminorm as a nonnegative
+weighted sum of squared Fourier coefficients. It is monotone on
+indicators ordered by inclusion since $Z^j\ge0$.
+
+For $2\le m\le m_0$ also put
+\[
+     I_{j,m}(B)=\mathbb E_{\boldsymbol t\in G^j}
+         \left(\sum_{y\in B}\prod_{i=1}^j\varphi(t_i+y)\right)^m .
+\]
+The empty product is one. Expanding the square gives
+$I_{j,2}(B)=(d^2\beta)^j I_j(B)$. More generally, $I_{j,m}^{1/m}$
+is the $L^m$ norm of a linear function of $1_B$ and is again
+translation invariant and monotone on indicators.
+
+Set $\zeta=10^{-12}$ and
+$\lambda_*=\zeta/(10^4 R(Q_0+2)m_0^2)$. In the choice
+$V=B(\Delta,w)$ of initial width $w_0=\lambda v_1/8$ require (U2)
+and also
+\[
+   V_-=B(\Delta,(1-\lambda_*)w),\qquad
+   I_{j,m}(V_-)\ge(1-\zeta)I_{j,m}(V)
+                      \quad (0\le j\le Q_0+1,\ 2\le m\le m_0).
+\]
+Require these extra conditions for \emph{both} possible indicators
+$f,g$ at the center where the test is made.
+To avoid having to choose $V$ before this center is known, we
+explain the order of the choices in the next paragraph.
+
+First choose $B_0,B_1$ as in (U11). Use the direct tests with
+threshold $(1+c)a$, $c=10^{-7}$. As well as testing
+$B_0,B_1$, test every width $w\in[w_0/2,w_0]$ satisfying (U2)
+on $V,V/2$. If one succeeds we take that increment at unchanged
+rank. To choose a common center
+for the remaining tests, one must still ensure $b_z$ from (U12)
+is large at the chosen width. We give a way to do this without
+requiring $b_z$ to be large simultaneously for every width.
+
+Take a center $z$ uniform in the parent translate, and independently
+take $\log w$ uniform on $[\log(w_0/2),\log w_0]$.
+The failure probability of (U2) for $V$ is at most $2/5$
+by the average log ratio bound $20|\Delta|\lambda$ before (U2),
+using threshold $\varepsilon/2$ for the log ratio.
+For each fixed $z$ consider the two functions $f,g$ of (U12).
+For the regularity test only, omit an identically zero function
+and use each nonzero one in place of $\varphi$ in $I_{j,m}$.
+For either function, the mean log ratio of $I_{j,m}(V)$ to
+$I_{j,m}(V_-)$ is at most $20m|\Delta|\lambda_*$. Indeed partition the largest
+Bohr set over the enlarged width range into at most $9^{|\Delta|}$
+pieces lying in translates of the smallest one, as before (U2).
+Its radius ratio is at most four, so the seminorm triangle
+inequality gives total log variation at most $m|\Delta|\log9$.
+Each jump contributes on a log interval of length at most
+$-\log(1-\lambda_*)\le 2\lambda_*$. Markov's inequality at
+threshold $\zeta$ and a union bound over the two functions, the
+$Q_0+2$ orders and all $m$ cost less than $1/100$ in probability,
+since $\sum_{m=2}^{m_0}m\le m_0^2$.
+
+For each width satisfying (U2), the proof of (U12) gives expected
+sum of the three nonnegative shortfalls from $(1+c)a$ at most
+$3(ca+(1+c)a\varepsilon)$ over $z$. Thus except with probability
+less than $1/100$ their sum is at most $10^{-4}a$.
+The common choice exists and gives $x,y,b\ge0.999a$ as required
+in (U12)--(U13). The indicator $\varphi$ subsequently selected
+therefore satisfies all the extra regularity tests.
+
+\paragraph{Predicting the average from two points.}
+Take a tuple $\boldsymbol t$ of $j$ independent uniform elements
+of $G$ and put
+\[
+    Y_{\boldsymbol t}=\{y\in V:\varphi(t_i+y)=1\text{ for all }i\},
+    \qquad D_{\boldsymbol t}=|Y_{\boldsymbol t}|/|V|,\qquad
+    P_{\boldsymbol t}=\varphi*\mu_{Y_{\boldsymbol t}} .
+\]
+Use $P_{\boldsymbol t}=0$ for empty sets and the whole of $V$ for
+the empty tuple. Weight the law of the rows by
+$D_{\boldsymbol t}^2/A_j$, with $A_j=\mathbb E D_{\boldsymbol t}^2$,
+then choose two independent uniform points $y,y'$ in the intersection.
+Write $\mathbb E_j$ for the resulting expectation.
+The use of $G$ in the original draws is immaterial to this weighted
+law, since a surviving point forces all rows into $B_1+V$.
+As in (U14), $A_j=(d^2\beta)^j M_j$, the difference has density
+$K Z^j/M_j$ and $\mathbb E_j\|P_{\boldsymbol t}\|_2^2=d^2\beta b_j$.
+In particular these laws exist. In fact $M_1\ge1/(1+\varepsilon)$
+by applying Cauchy--Schwarz to $\varphi*\mu_V$, supported on
+$B_1+V$, and $M_j\ge M_1^j$.
+
+For $j=q$ let $\Psi(y,y')=\mathbb E_q(P_{\boldsymbol t}\mid y,y')$,
+a function on $G$ for each pair. Then
+\[
+ \mathbb E_q\|P_{\boldsymbol t}-\Psi(y,y')\|_2^2
+            \le q d^2\beta (b_q-b_{q-1}).                         \tag{U53}
+\]
+Indeed, conditional on $y,y'$ the rows are independent uniform on
+the set of $t$ with $\varphi(t+y)\varphi(t+y')=1$, since weighting
+cancels the two point denominators. For independent rows the
+conditional variance is bounded by the sum over rows $i$ of the
+mean squared errors in predicting $P_{\boldsymbol t}$ by the
+average obtained on omitting row $i$. To see this, expose the
+rows in order and take the successive differences of conditional
+expectations. Their squared norms add in expectation by orthogonality.
+The $i$th difference is unchanged on subtracting the predictor
+omitting $i$, by independence, and its mean square is bounded by
+the mean square after this subtraction, again by orthogonality.
+
+It suffices by symmetry to average the error for the last row.
+Fix the preceding rows, with nonempty intersection $Y_-$,
+and write $P_-=\varphi*\mu_{Y_-}$,
+$B(y)=\mathbb E_{z\in Y_-}Z(y-z)$ and
+$b_-=\mathbb E_{y\in Y_-}B(y)=\|P_-\|_2^2/(d^2\beta)$.
+For a uniform last row $t$ put
+$r_t=\mathbb E_{y\in Y_-}\varphi(t+y)$.
+Then $\mathbb E_t r_t^2=d^2\beta b_-$ and
+\[
+  \mathbb E_t r_t^2\langle P_{\boldsymbol t},P_-\rangle
+     =(d^2\beta)^2\mathbb E_{y\in Y_-} B(y)^2
+     \ge (d^2\beta)^2 b_-^2 .
+\]
+For the identity expand one factor
+$r_t P_{\boldsymbol t}=\mathbb E_{y\in Y_-}\varphi(t+y)\varphi(\cdot-y)$.
+The other $r_t$ yields one factor $B(y)$ on averaging in $t$,
+and pairing with $P_-$ gives the second.
+Since $A_q/A_{q-1}=d^2\beta b_{q-1}$, the mean squared error
+divided by $d^2\beta$ is at most
+$b_q-\mathbb E_{q-1}b_-^2/b_{q-1}\le b_q-b_{q-1}$.
+This proves (U53).
+
+\paragraph{A random common shift.}
+Use the law at $q$ and draw $z$ independently and uniformly on a
+regular $W$ on $\Delta$ of initial width $\lambda_*w/4$.
+Observe $\mathcal O=(\boldsymbol s,y,y')$ with $s_i=t_i+z$.
+Given these data, $z$ is uniform on
+\[
+ U=\{z'\in W:\varphi(s_i-z'+y)\varphi(s_i-z'+y')=1
+                                     \text{ for every }i\}.
+\]
+The law of $\mathcal O$ relative to uniform on $G^q\times V^2$
+is $u_0/A_q$ with $u_0=|U|/|W|$. Define from the observed rows
+\[
+ C=\{c\in V_-:\varphi(s_i+c)=1\text{ for every }i\},\qquad
+ P_C=\varphi*\mu_C
+\]
+with the same empty-set convention. For each $z'\in U$ we have
+$C+z'\subseteq Y_{\boldsymbol s-z'}$, where subtraction from
+tuples is coordinatewise. Set
+\[
+ r(z')=|C|/|Y_{\boldsymbol s-z'}|,\quad
+ \bar r=\mathbb E_U r,\quad \tau=u_0\bar r .
+\]
+For $\tau>0$ let $H$ be the probability density
+$\mu_U r/\bar r$, bounded pointwise by $\mu_W/\tau$.
+When $\tau=0$ use $H=\mu_W$.
+
+The part $X=r(z)P_C(\cdot-z)$ of $P_{\boldsymbol t}$ has conditional
+expectation $\bar r(P_C*H)$ given $\mathcal O$. Its omitted part
+satisfies
+\[
+ \frac{\mathbb E\|P_{\boldsymbol t}-X\|_2^2}{d^2\beta}
+   =\mathbb E_{z\in W}
+     \frac{I_{q+1}(V\setminus(V_-+z))}{I_q(V)}
+   \le \zeta b_q .
+\]
+Indeed the omitted points are precisely the survivors outside
+$V_-+z$. On expanding the square their denominator cancels the
+weight, all $q$ rows give $q$ powers of $Z$, and the inner
+product gives one more. The numerator is at most
+$I_{q+1}(V)-I_{q+1}(V_-)$ by nonnegativity and translation invariance.
+This use of $r(z)$ avoids any assumption on the next ratio $b_{q+1}$.
+
+Write $\mathcal E(P)=\|P\|_2^2/(d^2\beta)$. Since the observation
+includes the two points, (U53) and orthogonal projection give
+\[
+ \begin{aligned}
+  \mathbb E\big[\bar r^2\mathcal E(P_C*H)\big]
+     &\ge b_q-q(b_q-b_{q-1})-2\sqrt{\zeta}\,b_q,\\
+  \mathbb E\big[\bar r^2\mathcal E(P_C)\big]&\le b_q .
+ \end{aligned}                                                      \tag{U54}
+\]
+For the first bound, replacing $P_{\boldsymbol t}$ by $X$ after
+projection changes the squared norm in expectation by at most
+$2\sqrt{\zeta}\,d^2\beta b_q$ by Cauchy--Schwarz and contraction.
+For the second use $\bar r^2\le\mathbb E_U r^2$ and
+$0\le X\le P_{\boldsymbol t}$.
+
+\paragraph{Taking one observation and one neighborhood.}
+If $C\ne\varnothing$ all $s_i$ belong to $B_1+V$ of mass at most
+$2\beta$. We have $\mathcal E(P_C)\le1/d$ and
+$u_0\bar r^2\le\tau$, so for $\tau_0=e^{-20qL}$,
+\[
+  \mathbb E\big[1_{\{\tau<\tau_0\}}\bar r^2\mathcal E(P_C)\big]
+     \le\frac{\tau_0(2\beta)^q}{d A_q}
+     \le\frac{\tau_0}{d}(4/d^2)^q <10^{-8}.
+\]
+The last bound uses $d\ge0.999a$ and $L\ge\log 4$.
+Subtract $10^{-4}$ times the second quantity in (U54) from the
+first and discard $\tau<\tau_0$, using contraction by $H$.
+Under the hypothesis of (U52), since $\bar r^2\le1$, some
+single observation with $\tau\ge\tau_0$ has
+\[
+  \mathcal E(P_C*H)-10^{-4}\mathcal E(P_C)
+                   \ge 1.02+0.0008 b_q .                         \tag{U55}
+\]
+Here the spare margin absorbs $10^{-8}$ since $b_q\ge M_1$.
+
+For completeness, apply the proof of (U18) to this $H$ with
+threshold $\theta=1/100$ and
+$s_0=\lceil10^6\log(4/\tau)\rceil$. Use the same auxiliary set
+on $\Delta$ of initial width $\lambda w_W/(4s_0)$, where $w_W$
+is the width of $W$. If $s_0$ frequencies with
+$|\widehat H|\ge\theta$ are selected, use a product with each
+factor $1+(\theta/2)\Re(\omega_\xi\chi_\xi)$, the phases chosen
+for $H$. Its $W$-mean is at most two as in (U18), and its
+$H$-mean is at least $\exp(s_0\theta^2/4)$ by Jensen's inequality
+and $\log(1+x)\ge x-x^2$ on $|x|\le1/4$. This contradicts
+$H\le\mu_W/\tau$. Thus the same final regular choice $J$ as in
+(U18) costs $O(qL)$ frequencies and gives
+$|\widehat{\mu_J}|^2\ge1-10\varepsilon$ on $|\widehat H|\ge\theta$.
+Its width is at least a constant times
+$v\lambda^4\lambda_* /(qL)$ by the successive choices.
+By Parseval the left side of (U55) is bounded above by
+the contribution of these frequencies to $\mathcal E(P_C)$.
+Since $|\widehat{P_C}|\le|\widehat\varphi|$, we obtain
+\[
+    \|\varphi*\mu_J\|_\infty
+       \ge \frac{\|\varphi*\mu_J\|_2^2}{d\beta}
+       \ge (1-10\varepsilon)(1.02+0.0008 b_q)d .
+\]
+The translate of $J$ or $J/2$ as in (U19) gives (U52).
+
+If the test fails for all $q_*<q\le Q_0$, then, writing
+$b_\circ=1.02/0.999$, we have
+\[
+ b_q-b_\circ\ge(1.06-b_\circ)
+                \left(\frac{q+1}{q_*+1}\right)^{0.999}.
+\]
+Indeed $b_{q_*}\ge M_{q_*}^{1/q_*}\ge1.06$ by (U13), and failure
+gives $b_{q-1}-b_\circ<(1-0.999/q)(b_q-b_\circ)$.
+Take products using $-\log(1-z)\ge z$ and sum the harmonic
+series by integral comparison. This restriction alone still
+allows growth of the ratios across the polynomial range.
+
+\paragraph{Any integer number of observed points.}
+Keep the common choice of $V$ and $\varphi$. For $2\le m\le m_0$
+define
+\[
+ \begin{gathered}
+   A_{j,m}=\mathbb E D_{\boldsymbol t}^{m}
+             = I_{j,m}(V)/|V|^m,\qquad
+   b_{j,m}=\frac{A_{j+1,m}}{d^m\beta A_{j,m}},\\
+   g_{j,m}=b_{j,m}^{1/(m-1)},\qquad \gamma=(m-2)/(m-1).
+ \end{gathered}
+\]
+The expectation here is for $j$ uniform rows. The $b_{j,m}$ are
+nondecreasing in $j$, since $A_{j,m}$ is the $j$th moment over
+uniform $\boldsymbol y\in V^m$ of
+$\int\prod_{i=1}^m\varphi(t+y_i)\,dt$.
+For $m=2$ we recover $b_{j,2}=b_j$. For each $1\le q\le Q_0$,
+writing $b=b_{q,m}$, we have
+\[
+ \begin{gathered}
+    b-q(b-b_{q-1,m})\ge 1.02 b^\gamma+10^{-3}b\\
+    \Longrightarrow\qquad
+    a'\ge(1.01+0.0007 g_{q,m})a,\qquad
+              \text{at most }O(mqL)\text{ new frequencies}.
+ \end{gathered}                                                     \tag{U56}
+\]
+The inverse relative width is again polynomial in $R,Q_0,m_0,L$.
+
+Use the plus sign in
+$P_Y^+(x)=\mathbb E_{y\in Y}\varphi(x+y)$, with value zero for
+empty $Y$. This is exactly the surviving fraction for another row
+at $x$, conditional on membership in $Y$. In particular
+$A_{1,m}=\int(P_V^+)^m\ge d^m\beta/(1+\varepsilon)^{m-1}$
+by H\"older and the support bound for $P_V^+$.
+Weight the rows by $D_{\boldsymbol t}^m/A_{j,m}$ and then take
+$m$ independent uniform points of $Y_{\boldsymbol t}$, writing
+$\mathbb E_{j,m}$ for this law. Given the points, the rows are
+independent as before. Predict
+$G_{\boldsymbol t}=(P_{Y_{\boldsymbol t}}^+)^{m/2}$.
+Its mean squared norm is $d^m\beta b_{j,m}$ under this law.
+
+We claim a bound valid also for odd $m$,
+\[
+ \mathbb E_{q,m}\big\|G_{\boldsymbol t}
+          -\mathbb E_{q,m}(G_{\boldsymbol t}\mid\boldsymbol y)\big\|_2^2
+        \le qd^m\beta (b-b_{q-1,m}).                              \tag{U57}
+\]
+Fix all rows except the last, with nonempty $Y_-$ as before.
+Put $r(t)=P_{Y_-}^+(t)$ and
+$K_-(t,x)=\mathbb E_{y\in Y_-}\varphi(t+y)\varphi(x+y)$.
+The kernel $K_-(t,x)-r(t)r(x)$ is positive semidefinite,
+since it is a covariance matrix under uniform $y\in Y_-$.
+For a uniform last row $t$ the weighted cross term is
+\[
+ \begin{aligned}
+   \mathbb E_t r(t)^m \langle G_{\boldsymbol t},r^{m/2}\rangle
+    &=\int\!\!\int
+          [r(t)r(x)]^{m/2} K_-(t,x)^{m/2}\,dt\,dx\\
+    &\ge \left(\int r^m\right)^2 .
+ \end{aligned}
+\]
+The equality uses $r(t)P_{Y_{\boldsymbol t}}^+(x)=K_-(t,x)$.
+For the inequality take the tangent to $z^{m/2}$ at $r(t)r(x)$.
+After multiplication by $[r(t)r(x)]^{m/2}$ the constant term
+integrates to the displayed square. The linear correction is
+$m/2$ times the quadratic form of the covariance kernel on
+$r^{m-1}$, hence nonnegative. The formula holds at zero too.
+The last-row mean of $r(t)^m\|r^{m/2}\|_2^2$ equals the same
+square. Consequently the normalized error upon omitting one row
+is at most
+\[
+    b-\frac{\mathbb E_{q-1,m}\!
+          \left[\left(\frac{\int r^m}{d^m\beta}\right)^2\right]}{b_{q-1,m}}
+      \le b-b_{q-1,m},
+\]
+by Jensen's inequality.
+The conditional variance argument of (U53) proves (U57).
+
+\paragraph{Projection of the power and return to the indicator.}
+Observe $\boldsymbol s=\boldsymbol t+z$ and the $m$ points, using
+the same $W$ as in (U54). Define $U$ by requiring
+$\varphi(s_i-z'+y_l)=1$ for every $i,l$, and use the same $C$
+and $r(z')=|C|/|Y_{\boldsymbol s-z'}|$ as in that argument.
+Here $r$ denotes the size ratio again. The conditional shift is
+uniform on $U$ and the observation has density $u_0/A_{q,m}$
+relative to uniform on $G^q\times V^m$. Put
+\[
+   \rho=\mathbb E_U r^{m/2},\qquad \tau=u_0\rho,\qquad
+   G_C=(P_C^+)^{m/2}.
+\]
+The part $X=r(z)^{m/2} G_C(\cdot+z)$ satisfies
+$0\le X\le G_{\boldsymbol t}$. Its conditional expectation equals
+$\rho(G_C*H)$ where $H$ is the reflection of the probability
+density $\mu_U r^{m/2}/\rho$, hence $H\le\mu_W/\tau$ by symmetry
+of $W$. Use $H=\mu_W$ when $\tau=0$.
+For fixed $z$ the weighted mean of $\|G_{\boldsymbol t}-X\|_2^2$
+is at most
+\[
+    \mathbb E_{q,m}(\|G_{\boldsymbol t}\|_2^2-\|X\|_2^2)
+     =\frac{I_{q+1,m}(V)-I_{q+1,m}(V_-)}{I_{q,m}(V)}
+     \le \zeta d^m\beta b .
+\]
+Indeed $C+z$ consists exactly of the survivors in $V_-+z$.
+The weight cancels the normalization of the $m$th powers, and
+the additional integral in $x$ supplies row $q+1$.
+
+Write $T=\|G_C\|_2^2/(d^m\beta)$ and
+$E=\|G_C*H\|_2^2/(d^m\beta)$. Exactly as in (U54),
+\[
+   \mathbb E[\rho^2 E]\ge b-q(b-b_{q-1,m})-2\sqrt\zeta\, b,
+          \qquad \mathbb E[\rho^2 T]\le b ,
+\]
+using $\rho^2\le\mathbb E_U r^m$.
+Now $T\le d^{1-m}$ since $P_C^+\le1$ with integral at most
+$d\beta$. Put $\tau_0=e^{-20mqL}$. The observations with
+$\tau<\tau_0$ contribute to $\mathbb E[\rho^2 T]$ at most
+\[
+     \frac{\tau_0(2\beta)^q d^{1-m}}{A_{q,m}}
+        \le \tau_0(2/d)^{mq}d^{1-m}
+        \le e^{-18mqL}<10^{-8}b .
+\]
+The first estimate uses $u_0\rho^2\le\tau$ and the support of
+the rows when $C$ is nonempty. The others use
+$A_{q,m}\ge A_{1,m}^q$, $d\ge0.999a$ and
+$b\ge(1+\varepsilon)^{1-m}$.
+
+By concavity $\mathbb E[\rho^2 T^\gamma]\le b^\gamma$, since
+$\rho\le1$, using $T^0=1$. Subtract $10^{-4}\rho^2 T$ from
+$\rho^2 E$ and discard $\tau<\tau_0$. Under the hypothesis of
+(U56) the remaining expectation exceeds
+$(1.02+0.0008 g_{q,m})b^\gamma$. Thus some observation with
+$\tau\ge\tau_0$ and $T>0$ satisfies
+\[
+          E-10^{-4}T\ge (1.02+0.0008g_{q,m}) T^\gamma .
+\]
+Apply the same spectral selection as after (U55), now at cost
+$O(mqL)$ and width at least a constant times
+$v\lambda^4\lambda_* /(mqL)$. Hence
+$\|G_C*\mu_J\|_2^2\ge(1-10\varepsilon)d^m\beta(E-10^{-4}T)$.
+For $P=P_C^+$, Cauchy--Schwarz inside each average gives
+\[
+    \|G_C*\mu_J\|_2^2\le\|P*\mu_J\|_\infty\int P^{m-1}
+         \le\|\varphi*\mu_J\|_\infty d^{m-1}\beta T^\gamma .
+\]
+The last step interpolates between $\int P=d\beta$ and
+$\int P^m=d^m\beta T$, and uses $P=\varphi*\mu_{-C}$.
+Cancel $T^\gamma$ and use $d\ge0.999a$ to obtain (U56).
+
+All these tests use the same moment information from (U13).
+In fact for $q\ge q_*$, H\"older on the support of the row draws
+with nonempty intersection gives
+\[
+  A_{q,m}\ge
+     A_{q,2}^{m/2}\big((1+\varepsilon)\beta\big)^{q(1-m/2)} .
+\]
+Since $b_{q,m}\ge A_{q,m}^{1/q}/(d^m\beta)$, this yields
+$g_{q,m}\ge\sqrt{1.06/(1+\varepsilon)}>b_\circ$.
+If the test fails throughout $q_*<q\le Q_0$ for a fixed $m$,
+the same product argument as for two points gives
+\[
+  g_{q,m}-b_\circ\ge(g_{q_*,m}-b_\circ)
+       \left(\frac{q+1}{q_*+1}\right)^{0.999/(m-1)} .
+\]
+Indeed $g_{q,m}-g_{q-1,m}\ge
+g_{q,m}(b-b_{q-1,m})/((m-1)b)$ by concavity of the root.
+The alternatives do not ensure that a test succeeds.

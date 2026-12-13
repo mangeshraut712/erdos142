@@ -1,120 +1,65 @@
-> **3 November 2026 correction — authoritative current status.** AP27 proves the all-host-pair residual identities and the bound ||L||^2<=288/p. P12, DIRECT-Q-GAIN and the target remain unproved. GU24's weighted U3 transfer, 5/2 low-mean coefficient and universal inverse-exponent barrier are unsupported and withdrawn. BP24's ceiling applies only to bounded inputs to its specified operator; it does not rule out every incidence-based approach. Earlier conflicting claims below are retained as superseded history.
-> Read the [current proof and exact next task](docs/audits/ALL_PAIR_OPERATOR_20261103.md) and [current checkpoint](checkpoints/AUTONOMOUS_CHECKPOINT_20261103.json).
-
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <!-- Copyright 2026 Mangesh Raut -->
 
-# Erdős 142 research notebook
+# Erdős 142 · How large can a progression-free set be?
 
-**Status: OPEN.** Research notes, proofs of auxiliary statements, finite
-verifiers, and a record of failed approaches toward the local target
+[![Verification](https://github.com/mangeshraut712/erdos142/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/mangeshraut712/erdos142/actions/workflows/verify.yml)
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 
-$$r_4(N)=o(N/\log N).$$
+**An open research notebook by Mangesh Raut · 13 December 2026**
 
-This repository does not prove that target or solve official Erdős #142.
-The [official problem](docs/literature/OFFICIAL_142.md) asks for asymptotic
-formulae for the progression-free extremal functions; the local target
-is a related, weaker question.
+[Study guide](docs/STUDY.md) · [21 working papers](output/erdos142_dec13/README.md) · [Reproduce the calculations](VERIFYING.md) · [Review a claim](docs/PEER_REVIEW_GUIDE.md)
 
-By [Mangesh Raut](https://github.com/mangeshraut712). Research through
-**24 October 2026**, including correction of the October 21 proof claims.
+Let $r_k(N)$ be the largest size of a subset of $\{1,\ldots,N\}$ containing no arithmetic progression of length $k$ with positive step. [Erdős problem 142](https://www.erdosproblems.com/142) asks for an asymptotic formula. For each fixed $k\ge 3$ we seek an independently specified $f_k$ such that
 
-[Current status](CURRENT_STATUS.md) · [Proof correction](docs/audits/OCT21_CLOSURE_CORRECTION_20261021.md) ·
-[LaTeX manuscript](docs/manuscript/README.md) · [Peer review guide](docs/PEER_REVIEW_GUIDE.md) ·
-[Proof dependencies](PROOF_DEPENDENCIES.md) · [Reproduce checks](VERIFYING.md) ·
-[Next steps](docs/ROADMAP.md)
+$$
+\lim_{N\to\infty}\frac{r_k(N)}{f_k(N)}=1.
+$$
 
-## Corrected research status — 24 October 2026
+**The problem remains open here.** This repository presents partial results, computational evidence and corrections. The December manuscripts are AI-assisted working papers awaiting independent mathematical review.
 
-The October 21 closure and explicit-rate claims are **withdrawn**. The proof
-reversed a variance inequality, dropped an uncontrolled cubic term, and
-assumed spectral concentration without proving it. The target, DIRECT-Q-GAIN,
-and conditional P12/W8 remain open because of these gaps.
+## A small example
 
-Read the [proof correction](docs/audits/OCT21_CLOSURE_CORRECTION_20261021.md),
-which includes exact rational counterchecks and a corrected tight-frame
-certificate. Finite diagnostics are not eligible asymptotic counterexamples.
+For $N=8$, the set $\{1,2,4,5\}$ avoids three-term progressions. Checking all subsets shows that five points always contain one. At $N=9$ the set $\{1,2,4,8,9\}$ works, so a single new site can change the optimum. How regular is this growth at much larger scales?
 
-The [October 23 continuation](docs/audits/LOW_MEAN_MOMENT_CONE_20261023.md) proves a sharp completion-mean interval and valid variance upper bound, and constructs an abstract zero-mean obstruction. The arithmetic low-mean branch remains open.
+Run this first experiment with Python 3.10 or newer from the repository root. It uses only the standard library.
 
-The overlap continuation improves the completion bound to q<=2aw and proves a consistent local-law obstruction through floor(1/a)+1 vertices. Neither supplies the missing uniform phase gain.
+```sh
+python3 verification/scripts/official142_cutoffs.py
+```
 
-The October 24 continuation proves a weighted incidence-operator bound and constructs actual zero-completion subsets in growing patterns. The missing transfer from arbitrary triples to weighted arithmetic triples remains open.
+The script checks witnesses in [320 interval records](verification/results/OFFICIAL142_CUTOFFS_20261212.json) and independently computes 48 optima for $k=3,4,5$ through $N=16$. The data use zero-based positions. Add one to compare with the example above.
 
-The [bilinear pair incidence audit](docs/audits/BILINEAR_PAIR_INCIDENCE_20261024.md) (BP24) proves the universal ceiling |E_Omega[psibar Kf]|<=6w a^(3/2) and exact spatial decoupling <u, Kf> = -a <g, f>, showing that pairing with K cannot provide the diverging factor F_epsilon(a)->infinity needed by DIRECT-Q-GAIN.
+Open [the interactive dashboard](docs/dashboard.html) locally in a browser to explore all 320 sets. Change the progression length and interval size to see which positions the recorded construction uses.
 
-The [multi-scale Bohr overlap continuation](docs/audits/MULTISCALE_BOHR_OVERLAPS_20261024.md) (MS24) proves universal density discrepancy invariance on overlaps and extends spatial decoupling <u_1, K_{1->2} f> = -a_1 <g_{1->2}, f> across arbitrary multi-scale hosts, proving that multi-scale host coupling cannot bypass the hole-support obstruction.
+## Research questions
 
-The [Gowers U^3 low-mean audit](docs/audits/GOWERS_U3_LOW_MEAN_20261024.md) (GU24) proves exact discrete derivative Fourier representation for ||u||_{U^3}, verifies Gowers-Cauchy-Schwarz control on the fourth residual R4, and identifies the inverse theorem exponent gap (delta ~ a^C with C >= 2.0 > 1.5).
+| Question | Working paper | What still needs review |
+| --- | --- | --- |
+| How large a set can we construct for three terms? | [Convex envelopes and ordered lifts](output/pdf/envelopes.pdf) | The passage from finite volume certificates to an integer construction |
+| How small must the density become? | [Short grids with restricted differences](output/pdf/powers.pdf) | The recursive grid argument and its [convolution input](output/pdf/concentration.pdf) |
+| What changes when the progression length increases? | [Polynomial encoding](output/pdf/encoding.pdf) and [successive lengths](output/pdf/ratios.pdf) | Dependence on $k$ and the distinction between recurring intervals and a full limit |
+| Can the density lose a fixed fraction on doubling? | [Density windows](output/pdf/window.pdf) | Whether such losses can recur on widely separated scales |
 
-| Retained result | Scope |
-|---|---|
-| Boolean expansion and quartic covariance identity | Exact identities; the W8 inequality is still missing |
-| Twelve-slot terminal theorem | 7/11 ceiling under the stated M13 regime |
-| Positive-density branch reduction | Uses classical qualitative Szemerédi; no quantitative rate |
-| October 19 covariance obstruction | Contains a 4-AP; does not refute P12 |
-| Tight-frame reconstruction and partial-spectrum certificate | No automatic concentration, coefficient bound, or phase selection |
-| Universal Boolean chirp fourth moment | Holds even for AP-rich sets; does not imply the missing cross-spectrum concentration |
-| Universal bilinear pair incidence ceiling (BP24) | Universal 6w a^(3/2) ceiling; spatial decoupling on hole support |
-| Multi-scale Bohr overlap decoupling (MS24) | Universal density discrepancy invariance and cross-host hole annihilation |
-| Gowers U^3 uniformity & low-mean bounds (GU24) | Exact derivative Fourier identity, R4 Gowers ceiling, and inverse exponent gap |
+The [study guide](docs/STUDY.md) puts the estimates on a common scale and explains the assumptions. The [December 12 manuscript](output/pdf/official142_offline.pdf) records the earlier investigation. [Dated audits](docs/audits/) retain the failed approaches, including the [counterexample to the November coefficient bound](docs/audits/CR26_CANONICAL_CEILING_20261211.md).
 
-The manuscript and disputed drafts are clearly marked withdrawn, with
-previous versions preserved. Lean formalization remains incomplete and
-contains an admitted lemma and additional axioms.
+The older four-term logarithmic target follows from [external work](docs/audits/LOCAL_TARGET_20261211.md). Our independent density-increment argument remains incomplete. The [Lean notes](formalization/lean/README.md) list the hypotheses and the [separate formal audit](output/erdos142_dec13/lean/README.md) identifies the external inputs.
 
-## Reproduce the checks
+## Reproduce the study
 
-Use **Python 3.10+**. The recent Fourier checkers require **NumPy**;
-the thirteen original September checkers use the standard library.
-
-```bash
+```sh
 python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -e ".[verification,test]"
+. .venv/bin/activate
+python -m pip install -e '.[verification]'
 python verification/check_repository.py
-python verification/generate_dashboard.py --check
 python -m unittest discover tests
 python verification/run_current.py --suite all --output .verification-runs/latest
 ```
 
-The runner executes in a temporary copy so saved JSON evidence is preserved.
-`current` selects twenty-six current suites and diagnostics, `legacy` selects the
-thirteen original suites, and `all` runs both (39 scripts). Earlier dated experiments
-remain available separately. A passing run checks finite identities and
-examples; it does not prove an asymptotic theorem. See [VERIFYING.md](VERIFYING.md)
-for exact versus floating checks, optional SciPy searches, and limitations.
+The runner executes 162 current and 13 legacy scripts in a temporary copy. The [December 13 replay](output/erdos142_dec13/README.md) is a separate Python, Z3 and C++17 suite. [Verification notes](VERIFYING.md) explain the evidence each command produces.
 
-## Reading and repository map
+## Contribute and cite
 
-- [Latest report](docs/audits/ALL_PAIR_OPERATOR_20261103.md): AP27 all-host-pair residual identities and ||L||^2<=288/p; the 3 November correction.
-- [Gowers U^3 audit](docs/audits/GOWERS_U3_LOW_MEAN_20261024.md): Gowers U^3 uniformity, quartic concentration, and arithmetic low-mean exponent barriers. Its analytic transfer claims were withdrawn on 3 November 2026; see the latest report.
-- [Multi-scale Bohr overlaps](docs/audits/MULTISCALE_BOHR_OVERLAPS_20261024.md): multi-scale Bohr host overlaps, cross-host hole decoupling, and phase transfer obstructions.
-- [Bilinear pair incidence audit](docs/audits/BILINEAR_PAIR_INCIDENCE_20261024.md): universal a^(3/2) ceiling and spatial decoupling.
-- [Current status](CURRENT_STATUS.md), [theorem ledger](VERIFIED_THEOREMS.md),
-  and [failed approaches](FAILED_APPROACHES.md): claims and their boundaries.
-- [Documentation index](docs/README.md), [progress](docs/PROGRESS.md),
-  and [roadmap](docs/ROADMAP.md): entry points for contributors.
-- [Status dashboard](docs/status.html): interactive research metrics and verifier matrix.
-- [Latest checkpoint](checkpoints/AUTONOMOUS_CHECKPOINT_20261103.json): current status and source hashes.
-- [checkpoints/](checkpoints/): current and historical autonomous research checkpoints.
-- [docs/audits/](docs/audits/): chronological research audits and continuation reports from September and October.
-- [verification/scripts/](verification/scripts/) and
-  [verification/results/](verification/results/): verifier suites, discovery checkers, and captured JSON evidence.
-- [history/](history/): previous checkpoints, navigation snapshots, and rerun evidence.
+A useful review identifies a specific statement, checks its hypotheses and supplies a counterexample or a reproducible calculation where possible. See [open questions](docs/ROADMAP.md), [contributor guidelines](CONTRIBUTING.md) and [issue templates](https://github.com/mangeshraut712/erdos142/issues/new/choose).
 
-The [interactive status dashboard](docs/status.html) displays live verifier suite passes and metrics across the research pack. Older card snapshots in [docs/screenshots/](docs/screenshots/) are preserved as historical references.
-
-## Contributing, attribution, and citation
-
-Contributions should state exact hypotheses, preserve failed attempts, and
-include a relevant verifier or explain why a claim is purely analytic.
-Follow [CONTRIBUTING.md](CONTRIBUTING.md), including signed-off commits.
-
-Cite: Mangesh Raut, *Erdős problem 142 research pack*, 2026,
-[GitHub repository](https://github.com/mangeshraut712/erdos142).
-Machine-readable metadata: [CITATION.cff](CITATION.cff).
-
-Copyright 2026 Mangesh Raut. [Apache-2.0](LICENSE), with [NOTICE](NOTICE)
-and [attribution guidance](docs/PRIORITY_AND_ATTRIBUTION.md).
-[Support the author](https://github.com/sponsors/mangeshraut712).
+Mangesh Raut directed the research. Codex and model-assisted reviews contributed to arguments, software and checks. Please cite the [repository](CITATION.cff) with the commit and paper you used. See [attribution](docs/PRIORITY_AND_ATTRIBUTION.md), [NOTICE](NOTICE) and the [Apache 2.0 license](LICENSE).

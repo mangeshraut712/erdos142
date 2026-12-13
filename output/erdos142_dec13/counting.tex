@@ -1,0 +1,245 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\CC}{\mathcal C}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Counting by matchings in residue classes\\and the loss at exceptional lengths}
+\author{Working paper on Erd\H{o}s problem 142}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A free set of integers contains no nonconstant arithmetic progression of a specified length. Write $a_k(N)$ for the number of such subsets of an interval of length $N$ and $r_k(N)$ for the maximum size. A comparison at two lengths bounds $\log_2 a_k(N)$ by $(1+o(1))N r_k(h)/h$ whenever $h$ is between $\sqrt N$ and $o(N/\log N)$. We obtain a quantitative bound for the mean logarithmic discrepancy on arbitrary intervals of lengths, and a transfer to random restrictions. The method also works for translation-invariant systems of integer linear equations with sufficiently large free sets. The estimates quantify the remaining dependence on variation of the extremal density.
+\end{abstract}
+
+\section{The interval case}
+Let $k\ge3$ be fixed. Use $[N]=\{0,\ldots,N-1\}$, write $\rho_k(N)=r_k(N)/N$, and let
+\[
+ E_k(N)=\log\frac{\log_2 a_k(N)}{r_k(N)}\ge0 .
+\]
+The inequality counts all subsets of a maximizing set. All unmarked logarithms are natural.
+
+\begin{theorem}\label{first}
+For integers $1\le X\le Y$ put $U=\log((Y+1)/X)$ and $\ell_Y=\log(2+\log(2Y))$. Then
+\begin{equation}\label{mass}
+             \sum_{N=X}^Y \frac{E_k(N)}N
+                  \ll_k \ell_Y (1+U)^{1/\lceil\log_2 k\rceil}.
+\end{equation}
+In particular on $[1,Y]$ the logarithmic mass of the lengths with $\log_2 a_k(N)>(1+\epsilon)r_k(N)$ is
+\[
+      O_k\left(\frac{\ell_Y(1+\log Y)^{1/\lceil\log_2 k\rceil}}
+                      {\log(1+\epsilon)}\right).
+\]
+\end{theorem}
+The power $1/2$ for all $k$ will follow from an elementary digit construction included below. We also give the short iteration proving the displayed power. The bound gives the constant-one counting formula in every sufficiently long multiplicative window up to a small exceptional mass, for instance if $U$ grows faster than $\ell_Y^2$.
+
+\paragraph{Public comparison.}
+P.~Morris, M.~Ortega and J.~Ru\'e, \emph{Counting subsets of integers free of arithmetic configurations}, arXiv:2607.17746, Theorems 1.3, 1.4 and 2.6 and Question 7.1, consider the constant-one counting question of Cameron and Erd\H{o}s. T.~Yang, \emph{Hypergraph containers with deferred constraints}, arXiv:2611.39808, Theorem 5.2, already states the constant-one result on a set of logarithmic density one common to all fixed $k\ge3$. Our focus here is an explicit comparison for every length, a bound on the exceptional mass inside a prescribed window and an application to random restrictions. We give a self-contained argument and make no priority claim.
+
+\section{A comparison valid at every large length}
+More generally, fix $b\ge1$ and an integer matrix $A$ on $k$ blocks of $b$ coordinates. Suppose the system $A(x_1,\ldots,x_k)^{\rm T}=0$ is invariant under simultaneous translation of the $x_i\in\Z^b$. Call a subset of $[N]^b$ free if it has no solution other than those with all $x_i$ equal. We allow repeated entries in a nonconstant solution. Write $\FF_N$ for all the free sets and
+\[
+             r(N)=\max_{I\in\FF_N}|I|,\quad
+             \rho(N)=r(N)/N^b,\quad L(N)=-\log\rho(N).
+\]
+Arithmetic progressions are the case $b=1$ with equations given by consecutive second differences. The order of the entries can be reversed. Assume
+\begin{equation}\label{hyp}
+                       L(N)=o(\log N).
+\end{equation}
+Constants may depend on the fixed system. A container is a set of sites in which some of the free sets lie. A covering family of containers must contain every free set in at least one member.
+
+\begin{theorem}\label{main}
+Let $1\le t\le\sqrt N$, $Q=t/\log(2N)$, $h=\lfloor N/t\rfloor$, and set
+\[
+    H=N^b\rho(h),\qquad \epsilon=Q^{-1/k}(\log Q)^{(k-1)/k}.
+\]
+For all sufficiently large $N$ and $Q$ there is a covering family $\CC$ with
+\begin{equation}\label{contain}
+  \max_{C\in\CC}|C|\le(1+\epsilon)H,\qquad
+                \log|\CC|\ll\epsilon H .
+\end{equation}
+In particular $r(N)\le\log_2|\FF_N|\le (1+O(\epsilon))H$.
+\end{theorem}
+Thus one may take $t=N/h$ in the comparison in the abstract. Allowing the integer endpoint $h=\lfloor\sqrt N\rfloor$ when necessary changes nothing in the stated range. A control on the variation of $\rho$ between $h$ and $N$ is still needed to deduce the count with relative error tending to zero at a specified length.
+
+\section{Shrinking a hypergraph by recording a few vertices}
+We give the elementary combinatorial fact used in the proof. A multihypergraph permits repeated edges, which count in all degrees. The pair degree counts edges containing two specified distinct vertices. A subset is independent if it contains no edge.
+
+\begin{lemma}\label{shrink}
+Fix $k\ge2$. There are constants $c_0,c_1>0$ depending only on $k$ with the following property. Suppose a $j$-uniform multihypergraph on $n$ vertices, $1\le j\le k$, has at least $\alpha Dn$ edges, maximum degree at most $D>0$, and maximum pair degree at most $\tau^{j-1}D$. Suppose $n\tau\ge1$ and $0<\tau\le c_0\alpha$. All independent sets are covered by sets of size at most $(1-c_1\alpha)n$ with log number
+\[
+                          O_k(\tau n\log(e/\tau)).
+\]
+\end{lemma}
+
+\begin{proof}
+Use $c_0=c_1=(16k)^{-k}/32$. The following procedure can descend in uniformity at most $k-1$ times, keeping the original ground set and $\tau$, changing $D$ to $2\tau D$ and $\alpha$ to $\alpha/(16k)$ on each descent. Thus $\tau$ is at most $1/32$ times the current $\alpha$ throughout. In this proof $D,\alpha,j$ denote current parameters. If $j=1$, at least $\alpha n$ vertices carry singletons. Omit all of them and stop.
+
+For $j\ge2$, fix an independent set $I$. Start with the given hypergraph, an empty $(j-1)$-uniform multihypergraph $J$, and empty lists $W,F,S$. In the current hypergraph always take a vertex of maximum degree with fixed tie-breaking. If it lies outside $I$, put it in $W$. If it lies in $I$, put it in $F$ and add to $J$ the incident edges with this vertex deleted, with multiplicity. In either case remove the processed vertex and all its incident edges from the current hypergraph. Also remove and place in $S$ any still present vertex whose degree in $J$ has reached $\tau D$. These removals do not change $J$. Stop the stage as soon as
+\[
+       |W|\ge\alpha n/8,\qquad |F|\ge\lceil\tau n\rceil,
+       \qquad\text{or}\qquad |S|\ge\alpha n/8 .
+\]
+Before stopping fewer than $\alpha n/2$ vertices have been removed, so at least $\alpha Dn/2$ edges remain and each processed vertex has degree at least $\alpha D/2$. Thus the stage stops. If $W$ reaches its threshold, use the original ground set minus $W$ as the container, including every removed vertex outside $W$.
+
+Otherwise $I$ is independent in $J$ because each edge added came from an edge with the recorded vertex in $I$. A single step increases any degree in $J$ by at most $\tau^{j-1}D\le\tau D$, and a saturated vertex receives no more edges. Thus $\Delta_1(J)\le2\tau D$. Every edge copy was used at most once, so $\Delta_2(J)\le\tau^{j-1}D$ when $j>2$, sufficient at the new parameters. For $j=2$ there are no pairs in the output. If $F$ reached its threshold, $J$ has at least $\tau n\alpha D/2$ edges. If $S$ did, it has at least $\alpha n\tau D/(8(j-1))$ by summing degrees. In both cases we may descend with the stated parameters.
+
+Only the unordered set $F$ of size at most $\lceil\tau n\rceil\le2\tau n$ is needed to reproduce a stage. Replay the deterministic choices, answering yes precisely on $F$. Stop as prescribed. This also identifies $W,S,J$ and whether a descent occurs. There are at most $(e/(2\tau))^{2\tau n}$ choices per stage, by the binomial sum bound $\sum_{i\le an}\binom ni\le(e/a)^{an}$ for $0<a\le1/2$. This last bound follows by weighting terms by $a^i$ and using $(1+a)^n\le e^{an}$. The terminal omission is at least $c_1$ times the original $\alpha n$. This proves the lemma.
+\end{proof}
+
+\section{Matchings from prime steps}
+Two estimates for the extremal function are needed. First, partitioning a box into smaller boxes gives
+\begin{equation}\label{split}
+                 r(M)\le \lceil M/u\rceil^b r(u)\qquad(u\le M).
+\end{equation}
+Second, for a fixed integer $c\ge2$ larger than the largest absolute row sum of $A$, in the sense of the sum of absolute entries, one has
+\begin{equation}\label{product}
+                 r(cuv)\ge r(u)r(v) \qquad(u,v\ge1).
+\end{equation}
+Indeed take $X+cuY$ with $X,Y$ extremal on the corresponding boxes. Every row of the system applied to the low digits is a multiple of $cu$ and smaller than $cu$ in modulus, so it vanishes. Both digit tuples are solutions and hence constant. The digit representation is unique. Consequently for every $\eta>0$,
+\begin{equation}\label{growth}
+       \rho(u)/\rho(M)\ll_\eta (M/u)^\eta\qquad(1\le u\le M).
+\end{equation}
+If $M\ge cu$ take $v=\lfloor M/(cu)\rfloor$, giving the upper bound $(2c)^b/\rho(v)$, and use \eqref{hyp}. For $M<cu$ use monotonicity of $r$.
+
+We use $\gg P/\log P$ primes in $[P,16P]$ for large real $P$. For a short proof put $\theta(x)=\sum_{q\le x,\ q\ {\rm prime}}\log q$. Every prime in $(m,2m]$ divides $\binom{2m}m\le4^m$. Summing at powers of two and rounding up gives $\theta(x)\le4x\log2$. Conversely $\binom{2m}m\ge4^m/(2m+1)$. In its prime factorization each prime power contributes at most one copy of its prime, since $\lfloor2y\rfloor-2\lfloor y\rfloor\le1$. Powers with exponent at least two contribute at most $\sqrt{2m}\log(2m)$ to the log by grouping by base. Taking $m=\lfloor8P\rfloor$ proves the assertion by subtraction.
+
+\begin{lemma}\label{matching}
+Use the notation of Theorem~\ref{main}. Let $V\subseteq [N]^b$ have $s=KH$ sites, $K>1+\epsilon$. Write $v=\min(K-1,1)$. There is a $j$-uniform multihypergraph on $V$ with $2\le j\le k$, every edge the support of a forbidden solution, and some $D>0$ such that
+\[
+   |E|\gg vsD,\qquad \Delta_1\le D,\qquad
+                \Delta_2/D\ll\frac{1}{Q v K^{4k}} .
+\]
+\end{lemma}
+\begin{proof}
+We choose a real number $P$, then take all primes $p$ in $[P,16P]$. Partition $V$ by residue vectors modulo $p$. After translation and division by $p$ each part lies in $[\lceil N/p\rceil]^b$. Both operations preserve the system. We will ensure
+\begin{equation}\label{avail}
+      p^b r(\lceil N/p\rceil)\le (1-v/4)s.
+\end{equation}
+
+Choose a sufficiently large constant $K_0$ depending only on the system. If $K\le K_0$, use $P=tv/(256b)$. Here $P\to\infty$ uniformly as $Q\to\infty$, since $Q\epsilon\to\infty$. We have $ph/N\le v/(16b)$ and $\lceil N/p\rceil\ge h$. By \eqref{split},
+\[
+     p^b r(\lceil N/p\rceil)
+     \le (1+ph/N)^b H\le(1+v/8)H\le(1-v/4)s .
+\]
+The first inequality uses $\lceil\lceil N/p\rceil/h\rceil=\lceil N/(ph)\rceil$.
+
+If $K>K_0$, take $P=t K^{4k}$. We have $K\le1/\rho(h)=N^{o(1)}$ uniformly since $h\ge\sqrt N-1$. Thus $16P\le N^{1/2+o(1)}<N$. Now $u=\lceil N/p\rceil\le h$ and $h/u\le16K^{4k}$. Apply \eqref{growth} with $\eta=1/(8k)$ to obtain
+\[
+      p^b r(u)\le(1+p/N)^b H\cdot\rho(u)/\rho(h)\ll K^{1/2}H.
+\]
+Taking $K_0$ large gives \eqref{avail}.
+
+For each prime choose a maximal matching of supports of forbidden solutions contained in single residue classes. Removing its vertices leaves a free set in each class. By \eqref{avail}, the matching has at least $vs/(4k)$ edges. Take their union with multiplicity over the $D$ primes and retain an edge size with the most copies. This gives at least $vsD/(4k^2)$ edges and maximum degree at most $D$. A fixed pair can occur at most once per prime, and only for primes dividing one fixed nonzero coordinate difference. There are at most $\log N/\log P$ such primes since their product is at most $N$. Since $D\gg P/\log P$ this proves the pair estimate, absorbing $K_0^{4k}$ into the constant in the first range.
+\end{proof}
+
+\section{Iteration and accounting}
+Begin with $[N]^b$. At a current set $V$ of size $s>(1+\epsilon)H$ apply Lemma~\ref{matching} with $K=s/H$ and $v=\min(K-1,1)$. Use Lemma~\ref{shrink} with $\alpha=v/(4k^2)$ and
+\[
+                  \tau=C(Qv)^{-1/(k-1)}K^{-3}.
+\]
+Choose $C$ large enough for the pair estimate, since $3(k-1)<4k$ and $j\le k$. The other hypotheses hold uniformly. In fact
+\[
+       \tau/v\le C(Q\epsilon^k)^{-1/(k-1)}=C/\log Q ,
+\]
+and $s\tau\gg N^{b-o(1)} N^{-1/(2(k-1))}\to\infty$, using $Q\le\sqrt N$, $\rho(h)=N^{-o(1)}$ and $K\le N^{o(1)}$. Replace $V$ by the resulting collection of subsets, each of size at most $(1-c'v)s$ for a constant $c'>0$. Free subsets are independent for this multihypergraph and are covered. Repeat until the size test fails.
+
+The log number of leaves is bounded by the maximum over paths of the sum of the log branching factors. This follows by bounding the number of leaves below a node by its number of children times the largest subtree leaf count. On each path with $K\ge2$, every dyadic interval of $K$ occurs $O_k(1)$ times. Its step cost at $K$ is at most
+\[
+       C' H Q^{-1/(k-1)}K^{-2}(\log Q+\log K) .
+\]
+The sum here is $O(HQ^{-1/(k-1)}\log Q)$. For $1+\epsilon<K<2$ the next excess $K'-1$ is at most $(1-c')(K-1)$. Thus each dyadic interval of $v$ also occurs $O_k(1)$ times. The cost in this range is bounded in sum by
+\[
+  O\left(H(Q\epsilon)^{-1/(k-1)}\log Q\right)=O(\epsilon H),
+\]
+by a geometric sum and the choice of $\epsilon$. This proves Theorem~\ref{main}.
+
+\paragraph{A check on the dependence on the scale.}
+Repeated prime factors of a single step can matter if $P$ is small. The pair estimate above is proportional to $\log N/P$. The proof still works for $t/\log N$ tending to infinity arbitrarily slowly. It does not allow $t$ fixed. One cannot discard the division by the possible multiplicity of a pair.
+
+\section{A local bound on the exceptional mass}
+Suppose in addition that $L(N)\ll (\log(2N))^\gamma$ for some $0<\gamma<1$. For any $X,Y$ as in Theorem~\ref{first} we claim
+\begin{equation}\label{local}
+     \sum_{N=X}^Y\frac1N\log\frac{\log_2|\FF_N|}{r(N)}
+                \ll \ell_Y (1+U)^\gamma .
+\end{equation}
+By the proof of \eqref{growth},
+\[
+       L(v)-L(u)\ll(1+\log(v/u))^\gamma\qquad(1\le u\le v).
+\]
+This is a one-sided bound. No monotonicity of $L$ is required.
+
+Take $t=\lceil(\log(2Y))^{5k}\rceil$, the same integer for the whole window, and first suppose $Y$ is sufficiently large and $X\ge t^2$. At each $N$ in this window Theorem~\ref{main} gives
+\[
+      0\le\log\frac{\log_2|\FF_N|}{r(N)}
+       \le L(N)-L(\lfloor N/t\rfloor)+O((\log(2Y))^{-2}).
+\]
+Indeed $Q\ge(\log(2Y))^{5k-1}$ and the specified $\epsilon$ has this upper bound. Multiply by $\log(1+1/N)\ge1/(2N)$ and sum. Put $F(x)=L(\lfloor e^x\rfloor)$, $a=\log X$, $b'=\log(Y+1)$ and $w=\log t$. Since $t$ is integral the difference on the right is $F(x)-F(x-w)$ for $\log N\le x<\log(N+1)$. Its integral is exactly
+\[
+    \int_0^w\big(F(b'-s)-F(a-s)\big)\,ds
+           \ll w(1+U)^\gamma .
+\]
+The ratio of the two rounded arguments inside $L$ is at most $2e^U$. The integrated error is bounded. Finally $w=O_k(\ell_Y)$.
+
+If $X<t^2$, the omitted small lengths have total contribution $O(\ell_Y^{1+\gamma})$ by the trivial bound $\log_2|\FF_N|\le N^b$. Here $U\ge(\log Y)/2$ for large $Y$, so this is absorbed. Bounded $Y$ only changes the constant, proving \eqref{local}.
+
+\section{Application to all progression lengths}
+Here is the degree-doubling lower estimate needed for (1). Let $R_{k,D}(M)$ be the maximum size of a subset of $[M]$ with no nonconstant word of $k$ terms given at $0,\ldots,k-1$ by a real polynomial of degree at most $D$. Repeated terms are allowed. When $2D<k$, choose an integer $a\ge1$, put $b_0=\lfloor M^{1/a}/2^D\rfloor$, and assume $M^{1/a}\ge2^{D+1}$. Read $a$ digits in $[b_0]$ in base $2^D b_0$. If the integers form a polynomial word, every difference of order $D+1$ is zero. Applied to one digit this difference has magnitude at most $2^D(b_0-1)$, by summing the positive and negative binomial coefficients separately. Reduction modulo the base and induction over the digits show that each digit has zero differences of order $D+1$ and hence is polynomial of degree at most $D$ by Newton interpolation.
+
+If a digit varies, the squared norm of the digit vector is nonconstant of degree at most $2D$, since its leading coefficient is a positive sum of squares. The $k>2D$ samples cannot all coincide. The squared norms belong to $[T]$ for $T=1+ab_0^2$. Translate an extremizer for $R_{k,2D}(T)$ by the $2T-1$ integers from $1-T$ to $T-1$. Every possible norm is covered exactly $R_{k,2D}(T)$ times, so the best translation yields
+\[
+ \log\frac{M}{R_{k,D}(M)}
+             \ll_k a+\log\frac{T}{R_{k,2D}(T)},\qquad
+                   \log(2T)\ll \log(2a)+\frac{\log M}{a}.
+\]
+Set $n=\lceil\log_2 k\rceil$. At degree $2^{n-1}$ use the singleton bound. At any earlier degree $D=2^j$, $j\le n-2$, one has $2D<k$. If the next logarithmic loss is $O_k((\log(2T))^{1/s})$, take $a=\lceil(\log M)^{1/(s+1)}\rceil$. The earlier loss is then $O_k((\log(2M))^{1/(s+1)})$ for large $M$, and bounded $M$ can be absorbed. Iterating yields $L_k(M)\ll_k(\log(2M))^{1/n}$ since $R_{k,1}=r_k$. Applying \eqref{local} proves (1).
+
+\paragraph{Simultaneous good lengths.}
+For completeness one set of logarithmic density one suffices for every fixed $k$. Let $C_k\ge1$ bound the constant in (1). In $e^{T/2}<N\le e^T$ with $T=2^j$ take the largest integer $J\le j$ such that $\sum_{k=3}^J C_k\le T^{1/8}$, with $J=2$ allowed for small $j$. This tends to infinity. Omit all lengths with some $E_k(N)>T^{-1/8}$ for $3\le k\le J$. The lost mass in this block is $O(T^{3/4}\log(2T))$ by (1). Summing the geometric blocks, even through the last partial block, gives $o(\log Y)$ through $Y$. This recovers the logarithmic-density-one conclusion stated in Yang's Theorem 5.2.
+
+\section{A random restriction}
+Let $W_p$ contain each site of $[N]^b$ independently with probability $p$. Write $r(W_p)$ for the largest size of a free subset. An immediate quantitative variant of the covering theorem is useful. For $\epsilon\le u\le1$ we may replace the stopping size by $(1+u)H$ and obtain
+\begin{equation}\label{variable}
+          \log|\CC|\ll H (Qu)^{-1/(k-1)}\log Q .
+\end{equation}
+This follows from the same geometric sum in Section 5, stopped earlier.
+
+\begin{corollary}\label{random}
+Assume \eqref{hyp}. On any sequence with $Q\to\infty$, $\rho(h)/\rho(N)\to1$ and
+\[
+            \frac{Qp^{k-1}}{(\log Q)^{k-1}}\longrightarrow\infty ,
+\]
+one has $r(W_p)/(p r(N))\to1$ in probability.
+If $L(N)\ll(\log(2N))^\gamma$ for some $0<\gamma<1$, then for any $p=p(N)$ satisfying
+\[
+                   \log(1/p)=o((\log N)^{1-\gamma})
+\]
+the convergence holds through a set of logarithmic density one. In particular for $k=3$ one can take $\log(1/p)=o(\sqrt{\log N})$ in this conclusion.
+\end{corollary}
+\begin{proof}
+For the first assertion let $J=Qp^{k-1}/(\log Q)^{k-1}$ and $u=\max(\epsilon,J^{-1/2})$. Equation \eqref{variable} gives $\log|\CC|=o(pH)$, while $u=o(1)$ and $pH\to\infty$ by $Q\le\sqrt N$ and \eqref{hyp}. Each fixed container has expected intersection at most $(1+u)pH$. For any fixed $0<\delta<1$, the chance its intersection exceeds $(1+\delta)pH$ is at most $\exp(-c_\delta pH)$ for large $N$. Indeed the exponential moment at $\theta>0$ is at most $\exp((1+u)pH(e^\theta-1))$. Apply Markov's inequality with sufficiently small fixed $\theta$. A union bound gives the upper estimate. For the lower one, the intersection with a fixed extremizer has mean $p r(N)\sim pH$ and variance at most this mean. Chebyshev's inequality suffices.
+
+For the second assertion take blocks $e^{T/2}<N\le e^T$, $T=2^j$, and put $v_T=\max\log(1/p(N))$ over a block. Use the common integer
+\[
+       t=\left\lceil T^{4k}\exp(2k v_T)\right\rceil .
+\]
+Then $\log t=o(T^{1-\gamma})$, $t\le\sqrt N$ eventually and $J\to\infty$ uniformly in the block. The integrated difference in Section 6 gives
+\[
+   \sum_{e^{T/2}<N\le e^T}
+       \log(1+1/N)\big(L(N)-L(\lfloor N/t\rfloor)\big)
+                      \ll (\log t)T^\gamma=o(T).
+\]
+The negative part of each difference has size at most $b\log(1+1/t)$ by \eqref{split}. Hence the mean absolute difference with reciprocal weights also tends to zero. Discarding differences larger in absolute value than the square root of this mean costs $o(T)$ in reciprocal weight, with nothing discarded for zero mean. The remaining ratios tend uniformly to one. Summing as in Section 7 gives the required density-one set.
+\end{proof}
+
+\paragraph{Limit of the comparison.}
+The extremal function occurs on the right side of the counting theorem. The result does not evaluate it. In particular, the exceptional lengths in (1) may be sparse and unbounded. Neither (1) nor the random restriction statement proves $\rho_k(2N)/\rho_k(N)\to1$ for all $N$. A proof of the full equivalent in problem 142 would require a separate way to determine the density.
+\end{document}

@@ -1,0 +1,164 @@
+\section{A variable parabola shape one slot below twice the degree}
+\label{sec:official142-near-double}
+
+Let $D\ge3$, $k=2D-1$, and write $[m]=\{0,\ldots,m-1\}$.
+Suppose $k$ is prime or $k\in\{15,63\}$. For the polynomial extremum
+in (P1) we have
+\[
+ R_{k,D}(N)\ge N^{(D-2)/(2D-2)}
+       \exp\{-O_D(\sqrt{\log(2N)})\}.                               \tag{P8}
+\]
+Here the exceptional shape of (P5) acquires a parameter. We control
+its repetitions uniformly in that parameter, then remove the
+exceptional tuples by sampling.
+
+\paragraph{The unrestricted consequence.}
+For $k=2^n-1$ as above with $n\ge5$, put $D=2^{n-1}$ and $L=\log N$.
+The first two circle densities $\gamma_{k,1},\gamma_{k,2}$ from (L8)
+give
+\[
+ \log(N/r_k(N))\le
+ c_n\left[
+   \frac{D}{2D-2}\,
+   \frac{\log(1/\gamma_{k,1})}{\log 2}\,
+   \frac{\log(1/\gamma_{k,2})}{2\log 2}
+ \right]^{1/n}L^{1/n}+O_k(L^{1/(2n)}).                               \tag{P9}
+\]
+In particular one can take $2/3$ and $5/18$ for the two densities.
+For lengths $31,63,127$ the terminal losses are respectively
+$8/15,16/31,32/63$, improving the $2/3$ obtained from (P6).
+Indeed (P8) starts the recurrence of (P2) with loss
+$\sigma L+O_k(\sqrt L)$, where $\sigma=D/(2D-2)$. At a lift with
+$s\ge1$ stages remaining choose $d$ nearest to the optimizing
+$t L^{1/(s+1)}$. As in (P4) and (L8), the cost before the radius
+selection is $a d+O_k(1)$ and $\log T=2L/d+O_k(\log L)$.
+Here $a=\log(1/\gamma_{k,j})$ at degree $j=1,2$ and
+$a=j\log2$ at higher degrees. The fixed circle sets are finite
+unions of intervals, so the aggregate grid error is
+$O_k(d\exp(-L/d))$. Substituting the preceding error
+$O_k((\log T)^{1/(2s)})$ gives $O_k(L^{1/(2(s+1))})$.
+Rounding $d$ and replacing $\log T$ in the leading term cost
+$O_k(1+\log L)$, absorbed by this error. The minimum of
+$a t+C(2/t)^{1/s}$ has $(s+1)$st power
+$(s+1)^{s+1}2aC^s/s^s$, which yields (P9) on multiplying the
+successive factors. This establishes the claimed gain at the indicated
+lengths without asserting improvement over every short alphabet when
+$n<5$.
+
+\paragraph{Classification over a field.}
+Write $W(t)=\prod_{i=0}^{k-1}(t-i)$. Let $H_r(t)$ be monic of degree
+$D$ with zero constant term in $t$ and
+\[
+                    \deg_t(H_r^2-(t-r)W)\le D.
+\]
+This specifies $H_r$ uniquely over $\mathbb Z[1/2][r]$ by matching
+coefficients from degree $2D-1$ down through $D+1$. Explicitly, if
+$w_m$ denotes the coefficient of $t^{k-m}$ in $W$ and $h_m$ the
+coefficient of $t^{D-m}$ in $H_r$, then $h_0=1$ and
+\[
+       2h_m=w_m-rw_{m-1}-\sum_{j=1}^{m-1}h_j h_{m-j},
+             \qquad 1\le m\le D-1.
+\]
+Thus $\deg_r h_m\le m$. The construction reduces to every odd
+characteristic.
+
+Let $p>k$ be prime. Suppose $P,Q\in\mathbb F_p[t]$ have degrees at
+most $D$ and $P(i)^2=Q(i)$ on $[k]$. Then $W$ divides $P^2-Q$.
+For $\deg P<D$ the difference has degree below $k$, so
+$\deg P\le\lfloor D/2\rfloor$ or $P=0$. For $\deg P=D$ let $a$
+be its leading coefficient. Then $P^2-Q=a^2(t-r)W$ for some
+$r\in\mathbb F_p$. The coefficient matching gives
+$P=aH_r+b$ for some $b\in\mathbb F_p$.
+
+\paragraph{No triple collision.}
+For any distinct slots $i,j$ write
+$U_{ij}(r)=H_r(i)-H_r(j)$. For all sufficiently large primes $p$,
+\[
+ \deg U_{ij}=D-1,\qquad
+ \gcd(U_{ij},U_{i\ell})=1\quad(i,j,\ell\text{ distinct})
+                       \quad\text{in }\mathbb F_p[r].                \tag{P10}
+\]
+It suffices to check these properties over one auxiliary odd prime $q$.
+In fact the leading coefficients are dyadic rationals. For each
+triple, the map $(A,B)\mapsto AU_{ij}+BU_{i\ell}$ from two copies of
+the polynomials of degree below $D-1$ to polynomials of degree below
+$2(D-1)$ is square in the monomial bases. Coprimality at full degree
+makes it injective modulo $q$ by divisibility. Its determinant is then
+a nonzero dyadic rational. Outside finitely many primes all the
+leading coefficients and determinants remain nonzero. Surjectivity
+there gives a combination equal to one.
+
+When $k$ is prime use $q=k$. Now $W=t^q-t$ and
+\[
+                      H_r(t)=(t-r)^D-(-r)^D
+                      \quad\text{in }\mathbb F_q[r,t].
+\]
+Indeed $(t-r)^{2D}=(t-r)(t^q-r^q)$ and lower terms introduced by
+subtracting the constant before squaring have degree at most $D$.
+The leading coefficient in $U_{ij}$ is
+$D(-1)^{D-1}(i-j)\ne0$. For any $r$ in an algebraic closure, a
+common value of $H_r$ at three distinct slots would give a common
+value of $(i-r)^{q+1}=(i-r)(i-r^q)$ on these slots. This is
+impossible for a monic quadratic in $i$.
+
+For $k=15,63$ the finite calculation uses $q=1000000007$, prime by
+trial division through $31622$. The table shows the number of pairs
+of full degree and the number of triples giving a constant gcd.
+\[
+ \begin{array}{c|r|r|r}
+ k&D&\text{pairs}&\text{triples}\\\hline
+ 15&8&105&455\\
+ 63&32&1953&39711
+ \end{array}
+\]
+To reproduce it, start with $w_0=1$ and other entries zero. For
+$i=0,\ldots,k-1$ update $w_m\gets w_m-iw_{m-1}$ for
+$m=i+1,\ldots,1$ in descending order. Compute the coefficient
+recurrence for $h_m$ modulo $q$, dividing by two with $(q+1)/2$.
+For each $i<j$ form
+$U_{ij}=\sum_{m=0}^{D-1}(i^{D-m}-j^{D-m})h_m$ and test the
+coefficient of $r^{D-1}$. For each $i<j<\ell$ begin with
+$(U,V)=(U_{ij},U_{i\ell})$ and replace it by $(V,U\bmod V)$
+until $V=0$. Count a success when $\deg U=0$.
+These counts exhaust the pairs and triples. One ordering suffices,
+since a shared root amounts to equality of three values.
+
+\paragraph{Building the alphabet.}
+Fix a sufficiently large prime $p$ and put $h=\lfloor D/2\rfloor$,
+$M=\lfloor p/2^{h+1}\rfloor$. Choose $A\subseteq[M]$ avoiding
+nonconstant degree-at-most-$h$ polynomial tuples of length $k$, with
+$|A|\ge p\exp(-C_D\sqrt{\log p})$. This follows from one use of
+(P1) with a singleton radius set, $\lfloor\sqrt{\log M}\rfloor$
+digits and radix $\lfloor M^{1/\lfloor\sqrt{\log M}\rfloor}\rfloor$,
+since $2h<k$. With $B=2^D p+1$ encode $x\in A$ by
+$x+B[x^2]_p\in[Bp]$, using the representative in $[p]$.
+
+For any degree-at-most-$D$ tuple of encoded integers, the $(D+1)$st
+differences of the low digits are multiples of $B$ bounded in
+absolute value by $2^D(M-1)<B$. Thus both digits separately have
+vanishing $(D+1)$st differences. Reducing modulo $p$ gives the
+polynomials $P,Q$ above by interpolation of the first $D+1$ slots
+and the difference recurrence. In the low-degree case the $(h+1)$st
+differences of the low digits vanish modulo $p$ and are bounded in
+absolute value by $2^h(M-1)<p$. The choice of $A$ forces constant
+low digits, and hence constant encoded integers.
+
+The remaining low words have the form $aH_r+b$, $a\ne0$. At most
+$p^3$ such words have all slots distinct. If any two slots agree
+then $r$ lies among the roots of one of the $\binom{k}{2}$ nonzero
+polynomials in (P10), giving at most $O_D(p^2)$ words. Each of these
+words has at least $D$ distinct values since every value occurs at
+most twice. Keep the low digits independently with probability
+\[
+          \delta=p^{-1/(D-1)}\exp(-C'\sqrt{\log p}),
+              \qquad C'>C_D .
+\]
+The expected number of surviving exceptional words is at most
+$p^3\delta^{2D-1}+O_D(p^2\delta^D)=o(\delta|A|)$, since
+$3-(2D-1)/(D-1)=2-D/(D-1)=1-1/(D-1)$.
+Deleting at most one digit per surviving word leaves, for some
+choice, at least $\delta|A|/2$ digits. Re-encoding them gives the
+required polynomial-free alphabet. For large $N$ take a prime in
+$[X,16X]$ with $X=\sqrt N/(64\cdot 2^D)$, as at (T7).
+Then $Bp\le N$ and $p\asymp_D\sqrt N$, proving (P8) after
+enlarging the constant for bounded $N$.

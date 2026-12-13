@@ -9,7 +9,8 @@ from pathlib import Path
 
 
 def main():
-    data = json.load(open(Path(__file__).resolve().parents[1] / "results" / "candidate_lemmas_verification_20261002.json"))
+    source = Path(__file__).resolve().parents[1] / "results" / "candidate_lemmas_verification_20261002.json"
+    data = json.loads(source.read_text(encoding="utf-8"))
     rows = []
     for row in data["alteration_balance"]:
         r, a, beta, w = row["r"], row["mean_density"], row["beta"], row["sigma_sd"]

@@ -1,0 +1,230 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+\title{Moment positivity and exceptional density drops}
+\author{Private research note on Erd\H{o}s problem 142}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For three terms, positivity of the degree-two moment matrix on arbitrarily many sites is compatible with persistent density drops in an ordered substitution model. The model has genuine local laws and matches the leading logarithmic loss of the integer problem. Allowing arbitrary conjunctions changes the conclusion. Then degree-one positivity already forces all finite laws. Neither result determines the true asymptotic density.
+\end{abstract}
+
+\section{Statement and conventions}
+Call a subset of $\mathbb Z$ free if it contains no triple $a<b<c$ with $a+c=2b$. Write $r(n)$ for the maximum free size in $[0,n)$ and $\rho(n)=r(n)/n$. All intervals of sites are integral. A moment array consists of $\nu(S)\in[0,1]$ on all finite sets, with $\nu(\varnothing)=1$. Its profile is $u(i)=\nu(\{i\})$. On each finite $H$ define
+\[
+ M_d(H)=\big(\nu(S\cup T)\big)_{S,T\subseteq H,\ |S|,|T|\le d}.
+\]
+Thus $M_d(H)\succeq0$ means positivity on squares of polynomials of degree at most $d$ under the linear functional $X_S\mapsto\nu(S)$, with $X_S=\prod_{i\in S}X_i$ and $X_i^2=X_i$.
+
+\paragraph{Theorem.}
+For every fixed integer $C\ge3$ there is a compact convex family of arrays closed under the ordered substitutions of Section 5. Each array vanishes on nonfree requests, has $M_2(H)\succeq0$ for every finite $H$, and on any $C$ sites gives the inclusion probabilities of a random free set. The family contains every free indicator with its moments. For $R(n)=\max_\nu\sum_{i=0}^{n-1}u(i)$ it satisfies
+\[
+ R(n)=r(n)\ (n\le C),\qquad
+ \log(n/R(n))\sim\log(n/r(n)),\qquad
+ \liminf_{n\to\infty}\frac{R(2n)}{2R(n)}\le0.91 .             \tag{1}
+\]
+The corresponding two-draw gap stays positive on some arbitrarily late windows of every fixed ratio, as quantified in Section 7.
+
+\paragraph{Starting obstruction.}
+The earlier density-drop note, Sections 10--15, uses blocks where distinct sites have joint moment zero and singleton moment $p$. On $m$ such sites the square of $\sum_i X_i-mp$ has value $mp-(mp)^2$, negative once $m>1/p$. For $p=\rho(n)^{1/q}$ with $q>1$ the block has $np\ge r(n)>1$ for $n\ge2$. We replace these moments while retaining the profile estimates. Section 8 identifies a degree-three obstruction for this replacement. Section 9 explains the role of the substitution rule.
+
+\section{A four-site correction on one block}
+Take a finite set $B\subset\mathbb Z$ and $0<p\le\min(1/512,1/(4C))$. Put $v=p(1-p)$ and $\lambda=p^6/v$. For independent uniform angles $\theta,\ell$ modulo $2\pi$ define real functions and a kernel on unordered pairs by
+\[
+ F_j=\sum_{u\in\{-2,-1,1,2\}}\exp(iu(\theta+j\ell)),\qquad
+ K_{ab,cd}=\mathbb E[F_a F_b F_c F_d].
+\]
+This is symmetric in all four indices, including repetitions. By orthogonality, $K$ counts the choices of four frequencies summing to zero whose scalar product with $(a,b,c,d)$ is zero. In particular $0\le K_{ab,cd}\le256$. For $S\subseteq B$ prescribe
+\[
+ \nu_B(S)=
+ \begin{cases}
+ 0 & S\text{ is nonfree},\\
+ p^4+\lambda K_{ab,cd} & S=\{a,b,c,d\}\text{ is free of size four},\\
+ p^{|S|} & \text{otherwise}.
+ \end{cases}                                                    \tag{2}
+\]
+Every free request has moment between $p^{|S|}$ and $2p^{|S|}$ since $256p/(1-p)<1$.
+
+\paragraph{Local laws.}
+For $H\subseteq B$ with $|H|\le C$ the mass at $S\subseteq H$ must be
+\[
+ \pi_H(S)=\sum_{T\subseteq H\setminus S}(-1)^{|T|}\nu_B(S\cup T).
+\]
+It vanishes for nonfree $S$. Otherwise the absolute sum after the first term is at most $2p^{|S|}\sum_{j\ge1}(Cp)^j\le(2/3)p^{|S|}$. These masses are nonnegative and satisfy $\sum_{S\supseteq A}\pi_H(S)=\nu_B(A)$ by cancellation of the alternating sum over each nonempty difference. Taking $A=\varnothing$ gives total mass one.
+
+\paragraph{Paying for triple exclusions.}
+Let $L_{k,ab}$ indicate that $k\in B$ completes $a,b$ to a nonconstant triple. We claim $K\succeq L^{\mathsf T}L$. For real pair coefficients $z_{ab}$ expand $\sum_{a<b}z_{ab}F_aF_b$ in the two angles. The coefficient at $(1,k)$ is the sum $e_k$ over pairs with $2a-b=k$ or $2b-a=k$, from frequencies $(2,-1)$ and $(-1,2)$. At $(2,2k)$ it is the sum $m_k$ over $a+b=2k$, from $(1,1)$. The negative modes contribute equally. Discarding all other modes gives
+\[
+ z^{\mathsf T}Kz\ge2\sum_{k\in B}(e_k^2+m_k^2)
+ \ge\sum_{k\in B}(e_k+m_k)^2=\|Lz\|^2.                          \tag{3}
+\]
+
+\section{Positivity independent of the block length}
+Write $\mathcal E$ for evaluation by (2), $Y_a=X_a-p$ and $Z_{ab}=Y_aY_b$ for $a<b$. Together with $1$ these span all polynomials of degree at most two. The constant is orthogonal to all other rows. The singleton matrix is $vI$, and $\mathcal E(Y_k Z_{ab})=-p^3 L_{k,ab}$ by expansion on distinct sites. For coincidences use $Y_a^2=v+(1-2p)Y_a$ and $\mathcal E(Y_aY_b)=0$. If $P_{ab,cd}=\mathcal E(Z_{ab} Z_{cd})$, completing the square reduces positivity to
+\[
+ P-\lambda L^{\mathsf T}L\succeq0,\qquad
+ P=v^2 I+\lambda K+H .                                         \tag{4}
+\]
+We bound the absolute row sums of $H$ uniformly.
+
+\paragraph{The uncorrected entries.}
+On equal pairs $P_{ab,ab}=v^2$. On pairs sharing exactly one site, the square identity gives zero unless their union is a triple, in which case the entry is $-(1-2p)p^3$. There are at most six such columns per row, from three completions and two shared sites.
+
+On four distinct sites let $t$ count the triples present. The centered product has value $\nu_B(\{a,b,c,d\})+(t-1)p^4$. Indeed, the four triple terms contribute $-(4-t)p^4$, and the terms of lower degree contribute $(6-4+1)p^4$. For $t=0$ this gives exactly $\lambda K$. For $t=1$ it gives zero. For $t\ge2$ its magnitude is at most $3p^4$.
+
+\paragraph{Counting exceptional columns.}
+Fix distinct $a,b$. There are twelve triple equations in four variables, the permutations of coefficients $(1,1,-2,0)$. Two different equations determine at most one $(c,d)$. The same is true of a triple equation and any one Fourier equation contributing to $K$. Indeed the two coefficient vectors have sum zero separately and are nonproportional, since the Fourier vector has no zero entry. Each restriction to $(c,d)$ is nonzero. If the restrictions are proportional, elimination leaves a nonzero multiple of $a-b=0$, which is impossible.
+
+Thus at most $\binom{12}{2}=66$ columns have $t\ge2$. To subtract $\lambda K$ on nonfree or overlapping entries count with multiplicity. For each of at most $256$ Fourier vectors there are at most twelve solutions from triple equations and at most four from $c$ or $d$ equaling $a$ or $b$, since the other coefficient is nonzero. Hence
+\[
+ \sum_{cd}|H_{ab,cd}|\le6p^3+198p^4+4096\lambda<v^2 .             \tag{5}
+\]
+The last inequality follows after division by $p^2$ and substitution of $p=1/512$ in the increasing left side and decreasing right side. Symmetry and $2|xy|\le x^2+y^2$ give $v^2 I+H\succ0$. Equations (3)--(4) prove the required positivity.
+
+\section{Separated blocks and the choice of scales}
+\paragraph{A short proof that the density vanishes.}
+For completeness let $\alpha=\limsup_n\rho(n)$ and suppose $\alpha>0$. Along lengths with $\rho(n)\to\alpha$ take extremizers $A$ in $I=[0,n)$ and put $f=\mathbf1_A-\rho(n)\mathbf1_I$. Extend by zero to the cyclic group of odd size $m=2n+1$. For the unnormalized Fourier transform we have
+\[
+                 \max_\xi|\widehat f(\xi)|=o(n).
+\]
+Indeed choose $1\le q\le\lfloor\sqrt n\rfloor$ with $\|q\xi/m\|_{\mathbb R/\mathbb Z}\le1/\lfloor\sqrt n\rfloor$ by pigeonholing consecutive multiples. Split each residue class modulo $q$ in $I$ into progressions of length $h=\lfloor n^{1/4}\rfloor$, leaving fewer than $qh=o(n)$ sites. On each full piece the sum of $f$ is at most $h(\rho(h)-\rho(n))$, whose positive part is $o(h)$ by the definition of limsup. All piece sums including the remainder sum to zero, so their absolute sum is $o(n)$. The phase varies by $O(h/\sqrt n)$ on each piece, proving the bound uniformly.
+
+The count with factors $g_1,g_2,g_3$ at $x,y,z$ satisfying $x+z=2y$ is
+\[
+ m^{-1}\sum_\xi\widehat g_1(\xi)\widehat g_2(-2\xi)\widehat g_3(\xi)
+\]
+by character orthogonality. Replacing $\mathbf1_A$ by $\rho(n)\mathbf1_I$ one factor at a time changes it by $o(n^2)$ by Cauchy--Schwarz and Parseval, since multiplication by $-2$ permutes frequencies. There is no wrap on $I$. At least $n^2/2$ ordered pairs of endpoints have the same parity, whereas $A$ contributes only $|A|$ diagonal triples. This contradicts $\alpha>0$.
+
+\paragraph{Block geometry.}
+Let $N_0=0$, $q_s=1+1/s$, $q'_s=1+2/s$ and $p_s=\rho(N_s)^{1/q_s}$ for $s\ge1$. Choose integers $N_s\ge33$ with $N_s>6N_{s-1}$ and
+\[
+ \begin{gathered}
+ p_1\le\min(1/512,1/(4C)),\qquad p_s^{q'_s}\le2^{-s-1}\rho(N_s),\\
+ p_s\le p_{s-1}/10\quad(s>1),\qquad
+ p_s\ge s(1+N_{s-1}^2)\rho(N_s).
+ \end{gathered}
+\]
+These follow for sufficiently large $N_s$ at each fixed stage since $q'_s>q_s>1$. Put $I_s=[N_s+3N_{s-1},2N_s+3N_{s-1})$. Every triple supported on $\{0\}\cup\bigcup_s I_s$ lies in one block. In fact, below $I_s$ all earlier values are at most $3N_{s-1}$. Two earlier values cannot reach $I_s$ by extrapolation. Two values $y<z$ there give $2y-z\ge3N_{s-1}+1$. This shift prevents the crossing triple $x,N_s,2N_s-x$ possible with unshifted blocks.
+
+\section{Ordered substitutions and the closed family}
+\paragraph{The generator.}
+Take site $0$ always present and sites outside $\{0\}\cup\bigcup_s I_s$ always absent. For requests inside this support take the product of (2) over the blocks met, using $p=p_s$ on $I_s$. Call this array $\nu_*$ and its profile $g$. Section 4 implies vanishing on nonfree requests. In particular $g(0)=1$ and $g(x)=p_s$ on $I_s$.
+
+\paragraph{The rule.}
+For a domain $E\subseteq\mathbb Z$, take finitely many sources $\nu_l$ and one map $f_l:E\to\mathbb Z$ per source. For every $a<b<c$ in $E$ with $a+c=2b$ require
+\[
+ f_l(a)+f_l(c)=2f_l(b)\quad\text{for all }l,\qquad
+ f_l(a)\ne f_l(c)\quad\text{for at least one }l .
+\]
+Define $\nu(S)=0$ for $S\not\subseteq E$, and otherwise put
+\[
+                  \nu(S)=\prod_l\nu_l(f_l(S)).
+\]
+An image is a set, with duplicates removed. One may use no sources on a free domain. Masks, nonconstant affine pullbacks, and the two digits of $a+2xb$ with $0\le a<x$ and $0\le b<y$ are allowed. In the last example a first-digit defect has magnitude below $2x$ and is divisible by $2x$, so both digits preserve midpoints.
+
+\paragraph{Positivity and laws.}
+On any finite output set, the matrix for source $l$ is obtained by pulling back the input Gram vectors indexed by $f_l(S)$, since $|f_l(S)|\le |S|$ and images commute with unions. Equal images use the same vector. Use the tensor product of the vectors over sources, and the zero vector whenever $S\not\subseteq E$. The resulting Gram matrix is precisely $M_2$. This also proves positivity for $\nu_*$ by taking the intersection $S\cap I_s$ at each block meeting the finite output set and masking impossible sites. On any $C$ sites each source sees at most $C$ sites. Independent samples of its local laws realize the product moments, using the same bit for repeated images. An occupied triple would violate freeness in a nonconstant coordinate. The same argument works for the generator by block separation.
+
+\paragraph{Closure.}
+Take the closed convex hull in the product topology of all outputs from copies of $\nu_*$. Compositions delete sites whose intermediate images lie outside the relevant domains, then compose maps. A nonconstant intermediate coordinate has a nonconstant successor on its image triple, and constant coordinates stay constant. The rule therefore composes. Each fixed substitution is continuous and separately affine in its sources, so closure under it persists. The family is compact as a closed subset of a countable product of compact intervals. Positivity and the local laws pass to this hull by closed convexity, the latter by the finite inversion formula. Free indicators occur using empty products. Boolean profiles must be free by the three-site laws. These observations give $R(n)\ge r(n)$ always and equality for $n\le C$.
+
+\section{The logarithmic comparison}
+All interval bounds below may first be proved for direct outputs from copies of $\nu_*$. Each positive site has profile value $u(i)=\prod_l g(f_l(i))$. Write $h=h(i)$ for the number of nonzero coordinates at that site. Then $u(i)\le p_1^h$.
+
+\paragraph{Covering the later blocks.}
+Choose a random index $j\ge1$ with probability $2^{-j}$. Translate a free extremizer of length $N_j$ by a uniform choice of the $2N_j-1$ shifts for which its ambient interval meets $I_j$, and intersect the result with $I_j$. Each site there is covered by $r(N_j)$ shifts. Thus this random free set covers every site of $I_j$ with unconditional probability at least $2^{-j-1}\rho(N_j)\ge p_j^{q'_j}$.
+
+Fix $Q>1$. Choose $J\ge1$ so that $Q'=q'_{J+1}<Q$, and let $T=3N_J$. Independently for each coordinate accept all its values below $T$, and above or at $T$ accept only members of a fresh sample of the random free set. Since $q'_j\le Q'$ for $j>J$, each positive site passes all tests with probability at least $u(i)^{Q'}$.
+
+\paragraph{Free groups.}
+Group positive sites by $h$ and the integer
+\[
+       \sum_l\big((T-f_l(i))_+^2-T^2\big)\in[-hT^2,0],
+                   \qquad y_+=\max(y,0).
+\]
+Within each group the accepted sites are free. A triple would give equality in every coordinate of the convex midpoint inequality for $(T-x)_+^2$, because their sum is constant. On any nontrivial interval meeting $(-\infty,T)$ this function is not affine, giving strict midpoint inequality. Thus each varying coordinate lies entirely in $[T,\infty)$ on the triple. At least one varies, contradicting the free sample there.
+
+On any $m$-interval each group has expected accepted count at most $r(m)$. Hence
+\[
+ \sum_i u(i)^Q\le r(m)\sum_{h\ge0}(1+hT^2)p_1^{h(Q-Q')}
+                      \le c_Q r(m).
+\]
+Convexity and continuity preserve this bound in the closed convex hull. H\"older's inequality gives $R(m)\le m(c_Q\rho(m))^{1/Q}$. Dividing the corresponding lower bound for $\log(m/R(m))$ by $\log(1/\rho(m))$ gives limit inferior at least $1/Q$ since the denominator diverges. The ratio is at most one by $R(m)\ge r(m)$. Only now let $Q$ decrease to one.
+
+\section{Drops on an interval and in the two-draw test}
+\paragraph{Rigidity.}
+Suppose $E\subset[0,L)$ misses $b<L/10$ sites, $L\ge33$, and $f:E\to\mathbb Z$ preserves midpoints. For $1\le d\le b+1$ call $i$ a start when $i,i+d\in E$. Two starts $i,i'$ of the same parity have equal differences. Choose a start $j$ of parity $i+d$ with $(i+j+d)/2,(i'+j+d)/2\in E$. Of at least $\lfloor(L-d)/2\rfloor>4b$ candidates in $[0,L-d)$ at most $2b$ fail to be starts and at most $2b$ fail the midpoint tests. The pairs $i,j+d$ and $i+d,j$ have the same midpoint, so differences at $i,j$ agree, even if a pair coincides. Repeat for $i'$.
+
+At $d=1$ the same $j$ comparison joins opposite parities, giving a common integer difference $c$. For $2\le d\le b+1$ and either parity there exists $i$ with $i,i+1,i+d\in E$ since at most $3b$ choices fail. Induction by splitting off the first step gives difference $dc$ throughout. Consecutive gaps in $E$ are at most $b+1$, proving affinity.
+
+\paragraph{Heavy sites.}
+Put $N=N_s$, $p=p_s$, $s>1$. At positive sites with coordinates all below $3N_{s-1}$ group by $h$ and the sum of squared coordinates. Each group is free by strict convexity. Their total weight in an $N$-interval is at most
+\[
+ r(N)\sum_{h\ge0}(1+9hN_{s-1}^2)p_1^h=O(Np/s).
+\]
+Every remaining positive site of weight greater than $p/10$ has exactly one nonzero coordinate, in $I_s$, by the choices of $p_j$. On these heavy sites the coordinate sum takes values in $I_s$ and preserves midpoints. On any triple some coordinate varies. By block separation its three values are all in $I_s$, so the sum varies too. If more than $90\%$ of a $2N$-interval were heavy, they would contain a triple by partition into disjoint consecutive triples. Rigidity would give an integer slope different from zero, putting more than $N$ distinct values into $I_s$. Hence
+\[
+ R(2N)\le2Np(0.9+0.1/10+O(1/s)),\qquad R(N)\ge Np.
+\]
+The upper bound passes to the hull and the lower follows by translation. This proves (1).
+
+\paragraph{Two independent draws.}
+For $t>0$ put $w_j=t/((t+j)(t+j+1))$ for $j\ge0$, $V=\max_u\sum_j w_ju(j)$ and $G=1-\max_u\sum_{i,j}w_iw_j u(i+j)/V$. The two maxima may differ in optimizer. The weights sum to one by telescoping, so compactness and uniform tails suffice. Each $b_i=1-\sum_jw_j u(i+j)/V$ is nonnegative by translation. Also $V\ge pN/(N+t)$ by the translated block. For $\delta=1/16$ and large $s$ we have $R(2N)\le2Np(1-\delta)$. If $0<t\le\delta N/4$,
+\[
+ G=\min_u\sum_iw_i b_i
+ \ge w_{2N}(2N-R(2N)/V)\ge \delta t/(8N).
+\]
+Indeed sum $b_i$ over $1\le i\le2N$ and use the interval bound for each $j$. The bracket is at least $\delta N$ and $(t+2N)(t+2N+1)\le8N^2$. For any fixed $K>1$ this gives $G\ge\delta^2/(32K)$ throughout $[\delta N/(4K),\delta N/4]$.
+
+\section{Where this generator fails at degree three}
+The higher moments in (2) give an explicit failure above degree two. Work in a translated block with indices $0,\ldots,N-1$, where $N=N_s$, $p=p_s$ and $\lambda=p^5/(1-p)$. The translation leaves $K$ unchanged since the Fourier coefficients sum to zero. Let
+\[
+ A=\{0,1,3,4\},\quad Q=X_0X_1,\quad P=X_3X_4,\quad
+ T=P\sum_{j\in J}(X_j-p)
+\]
+where $J\subseteq[9,N)$ has $m>0$ sites. The set $A$ is free and $k=K_{01,34}\ge1$ by the relation $0+4=1+3$. Every $A\cup\{j\}$ for $j\in J$ remains free because the greatest possible extrapolation from $A$ is $8$. With evaluation by (2) we have
+\[
+ \mathcal E(Q^2)=p^2,\qquad
+ \mathcal E(QT)=m\big(p^5-p(p^4+\lambda k)\big)=-mp\lambda k .
+\]
+In $\mathcal E(T^2)$ use $P^2=P$. Each diagonal summand is $p^3(1-p)$ by $\mathcal E(PX_j)=p^3$. For distinct $j,l\in J$ the summand is
+\[
+ \mathcal E(PX_jX_l)-p^4\le\lambda K_{34,jl}.
+\]
+For a fixed $j$ each Fourier vector permits at most one $l$. Hence $\mathcal E(T^2)\le m(p^3+256\lambda)$. If $M_3$ were positive semidefinite on these $m+4$ sites, Cauchy--Schwarz for $Q,T$ would force
+\[
+                   m\le\frac{p^3+256\lambda}{\lambda^2 k^2}
+                      \le 2p^{-7}.                              \tag{6}
+\]
+Here $\lambda\ge p^5$ and $256\lambda\le p^3$ since $p\le1/512$.
+
+\paragraph{Sufficiently many sites.}
+For large $N$ put $h=\lfloor N^{1/16}/2\rfloor$. Use sixteen base-$2h$ digits in $[0,h)$. Their integers lie below $(2h)^{16}\le N$. Group the $h^{16}$ vectors by their squared norm into at most $1+16h^2$ classes. Equal-norm classes are free since the midpoint equation holds digitwise without carries and the squared norm is strictly convex. Thus
+\[
+ p\ge\rho(N)\ge\frac{h^{16}}{N(1+16h^2)}\ge cN^{-1/8}
+\]
+for an absolute $c>0$, using $h\ge N^{1/16}/4$ eventually. It follows that $m=\lfloor2p^{-7}\rfloor+1$ is at most $N-9$ eventually, contradicting (6). This proves failure for the specific fifth moments in (2). Other extensions of the degree-four data may behave differently.
+
+\section{Arbitrary conjunctions force exact finite laws}
+Consider instead arrays with vanishing moments on nonfree requests, closed under the following unrestricted tests. At output site $i$ in a domain $E$ allow any finite set $A_i$ of sites of one input. Require that $\bigcup_{i\in T}A_i$ contain a triple for each triple $T\subseteq E$. Output moment $\nu(\bigcup_{i\in S}A_i)$ on $S\subseteq E$, and zero otherwise. This one-source rule suffices for the conclusion below.
+
+\paragraph{Encoding all monomials.}
+Suppose every array has $M_1(H)\succeq0$ on every finite set. For an input and a set $B$ of $m$ sites, assign a distinct output site $i_S$ to each $S\subseteq B$ and test $A_{i_S}=S$. Use as domain the first $2^m$ powers of three. It is free, since dividing a purported triple by its smallest power makes the midpoint equation impossible modulo three. Thus the triple condition is vacuous. The output singleton submatrix is
+\[
+                 \big(\nu(S\cup T)\big)_{S,T\subseteq B}\succeq0 .
+\]
+In particular positivity at degree one on $2^m$ output sites suffices for this argument on $m$ input sites. The constant row could replace the empty test.
+
+For $S\subseteq B$ the polynomial
+\[
+                 P_S=\prod_{i\in S}X_i\prod_{i\in B\setminus S}(1-X_i)
+\]
+is idempotent under the Boolean relations. Its evaluation is therefore the evaluation of its square and is nonnegative. Expanding gives precisely the inclusion--exclusion mass $\pi_B(S)$ of Section 2. The masses sum to one, recover all moments, and vanish for nonfree $S$. This proves the existence of exact laws on every finite set. In particular no interval maximum can exceed $r(n)$. If free indicators belong to the family there is equality. The same holds for nonnegative summable weighted tests by truncation and a uniform tail bound.
+
+\paragraph{Scope and checks.}
+The ordered construction extends the profile argument of Sections 14--15 of the local density-drop note. It has fixed $C$ and fixed degree two on unboundedly many sites. It does not give positivity at every degree, and it leaves the density-drop question for actual free sets open. The accompanying script checks the Fourier and triple equations, the centered entries, the row bound, finite Gram matrices and local masses with rational arithmetic. It includes repeated images and masked output sites. These finite tests complement the proof, which does not extrapolate from the tested sizes.
+\end{document}

@@ -23,41 +23,28 @@ def build_dashboard_html() -> str:
     if checkpoint_paths:
         cp_data = json.loads(checkpoint_paths[-1].read_text(encoding="utf-8"))
 
-    results_dir = ROOT / "verification/results"
-
-    # Load notable result digests
-    gu24 = {}
-    if (results_dir / "GOWERS_U3_LOW_MEAN_20261024.json").exists():
-        gu24 = json.loads((results_dir / "GOWERS_U3_LOW_MEAN_20261024.json").read_text(encoding="utf-8"))
-
-    ms24 = {}
-    if (results_dir / "MULTISCALE_BOHR_OVERLAP_20261024.json").exists():
-        ms24 = json.loads((results_dir / "MULTISCALE_BOHR_OVERLAP_20261024.json").read_text(encoding="utf-8"))
-
-    bp24 = {}
-    if (results_dir / "BILINEAR_PAIR_INCIDENCE_20261024.json").exists():
-        bp24 = json.loads((results_dir / "BILINEAR_PAIR_INCIDENCE_20261024.json").read_text(encoding="utf-8"))
-
-    go24 = {}
-    if (results_dir / "GROWING_OVERLAP_20261024.json").exists():
-        go24 = json.loads((results_dir / "GROWING_OVERLAP_20261024.json").read_text(encoding="utf-8"))
-
-    oc23 = {}
-    if (results_dir / "OVERLAP_CONSTRAINTS_20261023.json").exists():
-        oc23 = json.loads((results_dir / "OVERLAP_CONSTRAINTS_20261023.json").read_text(encoding="utf-8"))
-
+    from scripts.evidence import results
     from verification import run_current
 
     current_scripts = run_current.CURRENT
     legacy_scripts = run_current.LEGACY
+    records = {row["name"]: row for row in results(ROOT)}
 
-    gu24_checks = gu24.get("checks", 1578)
-    ms24_checks = ms24.get("checks", 28844)
-    bp24_checks = bp24.get("checks", 846305)
-    # Result artifacts store the count as "checks" (run_current summaries use "reported_checks").
-    go24_checks = go24.get("checks", go24.get("reported_checks", 43045))
-    oc23_checks = oc23.get("checks", oc23.get("reported_checks", 293771))
+    def count(name):
+        return records.get(name, {}).get("checks")
 
+    def display(name):
+        value = count(name)
+        return f"{value:,}" if value is not None else "—"
+
+    def badge(name):
+        status = records.get(name, {}).get("status", "Missing")
+        color = "green" if status == "passed" else "amber"
+        return f'<span class="badge b-{color}">{html.escape(status)}</span>'
+
+    selected = ["BILINEAR_PAIR_INCIDENCE_20261024", "MULTISCALE_BOHR_OVERLAP_20261024",
+                "GROWING_OVERLAP_20261024", "OVERLAP_CONSTRAINTS_20261023"]
+    recorded_checks = sum(count(name) or 0 for name in selected)
     tracked_hashes = len(cp_data.get("file_sha256", {}))
 
     return f"""<!DOCTYPE html>
@@ -183,7 +170,7 @@ def build_dashboard_html() -> str:
       margin-bottom: 28px;
     }}
     @media (max-width: 960px) {{
-      .grid-2 {{ grid-template-columns: 1fr; }}
+      .grid-2 {{ grid-template-columns: minmax(0, 1fr); }}
       header {{ flex-direction: column; }}
       .pills {{ justify-content: flex-start; }}
     }}
@@ -303,47 +290,47 @@ def build_dashboard_html() -> str:
         <p class="kicker">Erdős Problem 142 · Research Notebook & Verification Suite</p>
         <h1>Research Pack Status Dashboard</h1>
         <p class="lede">
-          Working notes toward a density increment for <em>r</em><sub>4</sub>(<em>N</em>) = <em>o</em>(<em>N</em>/log <em>N</em>).
-          Status is <strong>OPEN (Outcome D, Partial Results Only)</strong>. Auxiliary finite verifiers are passing proofs of identities on finite groups, not an asymptotic theorem.
+          The asymptotic formula remains open. Read the <a href="STUDY.md">study guide</a> or inspect the December working papers on <a href="../output/pdf/envelopes.pdf">three-term constructions</a>, <a href="../output/pdf/powers.pdf">restricted grids</a> and <a href="../output/pdf/window.pdf">density windows</a>. The figures below describe archived evidence and registered scripts.
         </p>
       </div>
       <div class="pills">
-        <span class="pill open"><span class="dot"></span> Status: OPEN</span>
-        <span class="pill pass"><span class="dot"></span> {len(current_scripts)} Current Verifiers PASS</span>
-        <span class="pill warn"><span class="dot"></span> Oct 21 Claims Withdrawn</span>
+        <span class="pill pass"><span class="dot"></span> Local bound proved externally</span>
+        <span class="pill open"><span class="dot"></span> Official #142 open</span>
+        <span class="pill open"><span class="dot"></span> Independent proof open</span>
       </div>
     </header>
 
     <div class="metrics-grid">
       <div class="metric-card">
         <div class="metric-num">{len(current_scripts) + len(legacy_scripts)}</div>
-        <div class="metric-label">Total Verifier Suites ({len(current_scripts)} current + {len(legacy_scripts)} legacy)</div>
+        <div class="metric-label">Registered scripts ({len(current_scripts)} current + {len(legacy_scripts)} legacy)</div>
       </div>
       <div class="metric-card">
-        <div class="metric-num">{bp24_checks + ms24_checks + go24_checks + oc23_checks:,}+</div>
-        <div class="metric-label">Finite Progression & Pair Checks (Recent)</div>
+        <div class="metric-num">{recorded_checks:,}</div>
+        <div class="metric-label">October progression and pair checks</div>
       </div>
       <div class="metric-card">
         <div class="metric-num">{tracked_hashes}</div>
         <div class="metric-label">SHA-256 Checkpoint Protected Files</div>
       </div>
-      <div class="metric-card">
-        <div class="metric-num">0</div>
-        <div class="metric-label">Asymptotic Target Overclaims</div>
-      </div>
+
     </div>
 
     <div class="grid-2">
       <article class="card">
-        <h2>October 2026 Advances & Rigorous Obstructions</h2>
+        <h2>Notebook results and corrections</h2>
         <ul>
           <li>
+            <span class="badge b-red">NOV 9</span>
+            The December audit supersedes the November chirp, slice and recurrence closure claims. The independent proof still requires a uniform phase-selection estimate. <a href="audits/LOCAL_TARGET_20261211.md">December audit</a>
+          </li>
+          <li>
             <span class="badge b-blue">GU24</span>
-            <strong>GU24 transfer withdrawn (3 November):</strong> The weighted U3 transfer, low-mean coefficient 5/2 and inverse-exponent barrier were not proved. AP27 establishes exact all-pair residual identities; P12 and the target remain open. See <a href="audits/ALL_PAIR_OPERATOR_20261103.md">the correction and new proof</a>.
+            <strong>GU24 transfer withdrawn (3 November):</strong> The weighted U3 transfer, low-mean coefficient 5/2 and inverse-exponent barrier were not proved. AP27 establishes exact all-pair residual identities. P12 remains open. See <a href="audits/ALL_PAIR_OPERATOR_20261103.md">the correction and new proof</a>.
           </li>
           <li>
             <span class="badge b-blue">MS24</span>
-            <strong>Multi-Scale Bohr Overlaps:</strong> Proved universal density discrepancy invariance on overlaps and universal cross-host spatial decoupling &lang;<em>u</em><sub>1</sub>, <em>K</em><sub>1&rarr;2</sub><em>f</em>&rang; = &minus;<em>a</em><sub>1</sub> &lang;<em>g</em><sub>1&rarr;2</sub>, <em>f</em>&rang;. Multi-scale coupling cannot break the hole-support ceiling.
+            <strong>Multi-Scale Bohr Overlaps:</strong> Proved universal density discrepancy invariance on overlaps and universal cross-host spatial decoupling &lang;<em>u</em><sub>1</sub>, <em>K</em><sub>1&rarr;2</sub><em>f</em>&rang; = &minus;<em>a</em><sub>1</sub> &lang;<em>g</em><sub>1&rarr;2</sub>, <em>f</em>&rang;. The decoupling identity applies to the stated cross-host operator.
           </li>
           <li>
             <span class="badge b-blue">BP24</span>
@@ -351,7 +338,7 @@ def build_dashboard_html() -> str:
           </li>
           <li>
             <span class="badge b-green">IE24</span>
-            <strong>Incidence Energy Bound:</strong> Proved ||<em>K</em>||<sup>2</sup> &le; 72&alpha;/<em>p</em> with counting Euclidean norms; PC24 establishes occupied pair triple bounds.
+            <strong>Incidence Energy Bound:</strong> Proved ||<em>K</em>||<sup>2</sup> &le; 72<em>aw</em>/<em>p</em> with counting Euclidean norms; PC24 establishes occupied pair triple bounds.
           </li>
           <li>
             <span class="badge b-amber">CL23</span>
@@ -365,11 +352,10 @@ def build_dashboard_html() -> str:
       </article>
 
       <article class="card">
-        <h2>Open Frontier & Verification Reproduction</h2>
-        <p>The single remaining arithmetic bottleneck requires either:</p>
+        <h2>Progress on the independent proof</h2>
         <ul>
-          <li>Proving adequate quadratic phase selection on Bohr hosts directly without factoring through <em>K</em>.</li>
-          <li>Resolving the arithmetic low-mean branch <em>m</em> &le; 2<em>a</em><sup>3</sup><em>T</em>/<em>w</em> under higher-degree Gowers uniformity bounds.</li>
+          <li>Low completion mean gives a fixed multiplicative density increase on linear hosts of any rank. <a href="audits/LOCAL_INVERSE_NESTED_20261211.md">Linear-host proof</a></li>
+          <li>On one finite mixed host, examples on both completion branches can have strong or weak quadratic bias. Uniform phase selection remains open. <a href="audits/COMPLETION_TIPS_20261211.md">Completion counts and phases</a></li>
         </ul>
         <div style="margin-top: 20px;">
           <a class="btn" href="https://github.com/mangeshraut712/erdos142" target="_blank" rel="noopener">View GitHub Repository &rarr;</a>
@@ -379,7 +365,7 @@ def build_dashboard_html() -> str:
     </div>
 
     <section class="card" style="margin-bottom: 28px;">
-      <h2>Active Verifiers Matrix (October 2026 Core Suite)</h2>
+      <h2>Recorded finite checks from October 2026</h2>
       <div style="overflow-x: auto;">
         <table class="matrix-table">
           <thead>
@@ -393,51 +379,51 @@ def build_dashboard_html() -> str:
           <tbody>
             <tr>
               <td><code>verify_gowers_u3_low_mean_20261024.py</code></td>
-              <td><span class="badge b-green">PASS</span></td>
+              <td>{badge('GOWERS_U3_LOW_MEAN_20261024')}</td>
               <td>Historical finite diagnostic only; claimed transfer withdrawn. Excluded from the current suite.</td>
-              <td><strong>{gu24_checks:,}</strong></td>
+              <td><strong>{display('GOWERS_U3_LOW_MEAN_20261024')}</strong></td>
             </tr>
             <tr>
               <td><code>verify_multiscale_bohr_overlap_20261024.py</code></td>
-              <td><span class="badge b-green">PASS</span></td>
+              <td>{badge('MULTISCALE_BOHR_OVERLAP_20261024')}</td>
               <td>Multi-scale Bohr overlap invariance, cross-host hole decoupling, phase orthogonality</td>
-              <td><strong>{ms24_checks:,}</strong></td>
+              <td><strong>{display('MULTISCALE_BOHR_OVERLAP_20261024')}</strong></td>
             </tr>
             <tr>
               <td><code>verify_bilinear_pair_incidence_20261024.py</code></td>
-              <td><span class="badge b-green">PASS</span></td>
+              <td>{badge('BILINEAR_PAIR_INCIDENCE_20261024')}</td>
               <td>Universal 6<em>w</em> <em>a</em><sup>3/2</sup> ceiling, spatial decoupling &lang;<em>u</em>, <em>Kf</em>&rang;=&minus;<em>a</em>&lang;<em>g</em>, <em>f</em>&rang;, quartic residual</td>
-              <td><strong>{bp24_checks:,}</strong></td>
+              <td><strong>{display('BILINEAR_PAIR_INCIDENCE_20261024')}</strong></td>
             </tr>
             <tr>
               <td><code>verify_growing_overlap_20261024.py</code></td>
-              <td><span class="badge b-green">PASS</span></td>
+              <td>{badge('GROWING_OVERLAP_20261024')}</td>
               <td>PC24 pair completion degrees, zero-completion constructions, incidence operator norm</td>
-              <td><strong>{go24_checks:,}</strong></td>
+              <td><strong>{display('GROWING_OVERLAP_20261024')}</strong></td>
             </tr>
             <tr>
               <td><code>verify_overlap_constraints_20261023.py</code></td>
-              <td><span class="badge b-green">PASS</span></td>
+              <td>{badge('OVERLAP_CONSTRAINTS_20261023')}</td>
               <td>OD23 completion bound <em>q</em>&le;2<em>aw</em>, CL23 local probability laws, joint occupancy polytopes</td>
-              <td><strong>{oc23_checks:,}</strong></td>
+              <td><strong>{display('OVERLAP_CONSTRAINTS_20261023')}</strong></td>
             </tr>
             <tr>
               <td><code>verify_low_mean_moments_20261023.py</code></td>
-              <td><span class="badge b-green">PASS</span></td>
+              <td>{badge('LOW_MEAN_MOMENTS_20261023')}</td>
               <td>LM23 exact moment interval, ZM23 zero-mean construction, variance upper bounds</td>
-              <td><strong>Exact Interval</strong></td>
+              <td><strong>{display('LOW_MEAN_MOMENTS_20261023')}</strong></td>
             </tr>
             <tr>
               <td><code>verify_oct21_closure_correction_20261021.py</code></td>
-              <td><span class="badge b-green">PASS</span></td>
+              <td>{badge('OCT21_CLOSURE_CORRECTION_VERIFICATION_20261021')}</td>
               <td>Proof correction audit, universal Boolean chirp 4th moment identity, rational counterchecks</td>
-              <td><strong>11,810</strong></td>
+              <td><strong>{display('OCT21_CLOSURE_CORRECTION_VERIFICATION_20261021')}</strong></td>
             </tr>
             <tr>
               <td><code>verify_boolean_typical_alteration_20261018.py</code></td>
-              <td><span class="badge b-green">PASS</span></td>
+              <td>{badge('BOOLEAN_TYPICAL_ALTERATION_VERIFICATION_20261018')}</td>
               <td>Actual Boolean AP-free <em>a</em>~<em>p</em><sup>&minus;&theta;</sup> and &delta;/<em>a</em><sup>1.5</sup>&rarr;0 for 1/3&lt;&theta;&lt;1/2</td>
-              <td><strong>525,186</strong></td>
+              <td><strong>{display('BOOLEAN_TYPICAL_ALTERATION_VERIFICATION_20261018')}</strong></td>
             </tr>
           </tbody>
         </table>
@@ -447,23 +433,10 @@ def build_dashboard_html() -> str:
     <div class="terminal">
       <div class="terminal-bar">
         <div class="traffic"><i class="r"></i><i class="y"></i><i class="g"></i></div>
-        <span>python verification/run_current.py --suite current</span>
+        <span>Run the current suite</span>
         <span style="color: #64d2ff;">Reproduce Locally</span>
       </div>
-      <pre><span class="ok">PASS</span> verification/scripts/verify_multiscale_bohr_overlap_20261024.py
-<span class="ok">PASS</span> verification/scripts/verify_bilinear_pair_incidence_20261024.py
-<span class="ok">PASS</span> verification/scripts/verify_growing_overlap_20261024.py
-<span class="ok">PASS</span> verification/scripts/verify_overlap_constraints_20261023.py
-<span class="ok">PASS</span> verification/scripts/verify_low_mean_moments_20261023.py
-<span class="ok">PASS</span> verification/scripts/verify_oct21_closure_correction_20261021.py
-<span class="ok">... [25 current verification scripts passed with exit code 0]</span>
-
-<span class="ok">{{</span>
-  <span class="key">"suite"</span>: <span class="str">"current"</span>,
-  <span class="key">"passed"</span>: <span class="num">true</span>,
-  <span class="key">"total_checks"</span>: <span class="num">&gt;1800000</span>,
-  <span class="key">"scope"</span>: <span class="str">"Exact finite checks of algebraic identities and obstructions; no asymptotic theorem proved."</span>
-<span class="ok">}}</span></pre>
+      <pre>python verification/run_current.py --suite current</pre>
     </div>
   </div>
 

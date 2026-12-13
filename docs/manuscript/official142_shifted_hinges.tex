@@ -1,0 +1,382 @@
+\section{Shifting the convex hinges}
+\label{sec:official142-shifted-hinges}
+
+An additional cut at the top of the base sheet permits a different
+height for each hinge in (T12). The increase in the third sheet exceeds
+the area of this cut. Let $t$ be the unique positive root of
+$4t^3+9t=7$, put $b=(1-t^3)/(3t)$ and define
+\[
+ g_\dagger=\frac14\left(\frac34+\frac{3b}{2}-b^2-\frac{b}{4t}
+                     +\frac t4\right).
+\]
+Then $g_\dagger>g_*$, and for $L=\log N$ we have
+\[
+  \log(N/r_3(N))\le 2\sqrt{\log(1/g_\dagger)L}+O(L^{1/4}).
+                                                               \tag{T22}
+\]
+Numerically $g_\dagger\simeq0.29726593$ and the coefficient is
+approximately $2.20284$. This is an unrestricted construction.
+The optimization below concerns its specified family of hinge functions.
+
+\paragraph{The shifted regions.}
+For now take any $1/3\le b\le2/5$, put $A=1-b$, $a=1-2b$ and write
+$S=x+y$, $J=2x+y$ on the projected square $[0,1)^2$.
+Let $p$ be a continuously differentiable concave function on $[0,C]$
+with $p(0)=0$, $0\le p'\le1/2$ and $p(C)+C/2=b$.
+Thus $0<C\le 2b$. For $0\le s\le C$ define
+\[
+ h_s(x,y)=[y-1+s(x-1/2)+p(s)]_+,\qquad
+ X(s)=\frac{A+p(s)}{1-s/2}.
+\]
+The map $X$ increases from $A$ to $1$, with derivative at least
+$A/2$. Denote its inverse by $c(x)$. In particular
+$p(c(x))+xc(x)/2=x-A$.
+
+Start with $a\le J\le 3-b$ and delete precisely those points with
+$x\le1/2$ at which some $h_s>0$. Denote the remaining support by $T$.
+For $0<\eta<1/100$ take the following three sheets in
+$z=((x,y)+\sigma)/2$:
+\[
+\begin{array}{c|l}
+\sigma&\text{projected support}\\ \hline
+(0,0)&T\\
+(1,1)&E=T\cap\{J>2+\eta\}\\
+(1,0)&R=T\cap\{x>A,\ y>Y(x)+\eta\},\quad
+      Y(x)=1+A-x+\tfrac12(1-x)c(x).
+\end{array}
+\]
+On $R$ one has $S>1+A$, $J>1+2A=3-2b$. For $A<x<1$,
+$Y(x)\ge A>0$ and $1-Y(x)=p(c(x))+(x-1/2)c(x)>0$.
+Also $3-b-2x-Y(x)=(1-x)(1-c(x)/2)>0$.
+The new deletion lies above $y=1-b$, since $p\le b$.
+There $a<J<2$ for $x\le1/2$, so it removes only base points.
+These observations verify the locations of all the cuts.
+
+\paragraph{The separating function.}
+For a retained torus progression use $D$ and $\delta=D(x,y)$ as in
+(T12). Equal endpoint labels imply $\delta=0$. Distinct endpoint
+labels allow exactly the odd coordinates where the labels differ.
+Between $E$ and the base, $\delta=(-1,-1)$ is impossible because
+$2J_m=J_e+J_v+3>2+a+3=2(3-b)$, where $e\in E$ and $v$ is the other
+endpoint. For $\delta=(-1,1)$, the inequalities
+$x_e>2+\eta-S_e$, $x_v>S_v-1$, $x_e+x_v<1$ give
+$S_e-S_v>\eta$. Between $R$ and $E$ the only negative possibility
+$(0,-1)$ would give $2J_m>(3-2b)+2+1=2(3-b)$.
+
+For $\delta$ with opposite signs, either $x_m<1/2$ or $y_m<1/2$.
+Every $h_s$ vanishes at such a retained midpoint, by the deletion in
+the first case and by $p(s)+s/2\le b<1/2$ in the second. When
+$DS>0$ the remaining possibilities $(1,1),(1,0),(0,1)$ all give
+$sDx+Dy\ge0$. Taking a positive part preserves the midpoint
+inequality, so $Dh_s\ge0$ in all these cases. Ordinary convexity
+gives the same conclusion when $\delta=0$.
+
+It remains to handle $\delta=(-1,0)$ between $e\in R$ and a base
+point $v$. Put $x=x_e$ and $c=c(x)$. Now
+\[
+ x_m=\tfrac12(1+x+x_v),\qquad y_m\le1+A-x-x_v.
+\]
+At $s=c$ the affine argument of $h_s(m)$ is at most
+$-(1-c/2)x_v\le0$. It is increasing in $s$, so $h_s(m)=0$ on
+$[0,c]$. In contrast $h_c(e)=y_e-Y(x)>\eta$.
+At both points the derivative of the affine argument with respect
+to $s$ is between zero and one. Hence $c>\eta$ as $h_0(e)=0$.
+
+Set $\lambda=16/\eta$ and
+$H=\int_0^C e^{\lambda(1-s)}h_s\,ds$.
+On $[c-\eta/2,c-\eta/4]$ the value at $e$ of $h_s$ is at least
+$\eta/2$, whereas at $m$ it is at most $(s-c)_+$ on $[0,C]$. Thus
+\[
+ H(e)\ge\frac{\eta^2}{8}e^{\lambda(1-c+\eta/4)},\qquad
+ H(m)\le\frac1{\lambda^2}e^{\lambda(1-c)}.
+\]
+Since $c\le 2b\le4/5$, the first bound exceeds two for small
+$\eta$ and is more than four times the second. Consequently $DH>1$
+for this carry. All bounds are uniform over the profiles.
+
+Put $B=32/\eta^2$, $K_0=24B+50$ and
+\[
+ F_0=(10B+20)S+BS^2+8x+x^2+y^2,\qquad F=F_0+(2K_0+2)H.
+\]
+Here $0\le F_0\le K_0$. For $DS>0$ the linear term contributes at
+least $10B+20$, the quadratic in $S$ loses at most $8B$, and the
+remaining terms lose at most four since $Dx\ge0$. For $(1,-1)$ the
+$8x$ term contributes eight and $D(S^2)\ge0$. For $(-1,1)$ the
+quadratic in $S$ contributes more than $B\eta^2/2=16$, exceeding the
+other losses by more than one. In the case $(-1,0)$ the bound on
+$DH$ dominates the possible loss $2K_0$. We conclude that $DF>1$
+for all distinct endpoint labels. The extension of $F-x^2-y^2$
+is convex on the entire square, being a sum of an affine function,
+a convex quadratic and a positive mixture of convex hinges. This
+gives $DF\ge\|e-v\|_2^2/2$ for equal labels, with $e,v$ now denoting
+any two projected endpoints. The range length $K_\eta$ of $F$
+satisfies $\log(2+K_\eta)=O(1/\eta)$ by $0\le h_s\le b$.
+
+\paragraph{The area functional.}
+Write $g(p,b)$ for the limiting Haar mass at zero guard.
+The guarded mass is $g(p,b)+O(\eta)$ since both varying boundaries
+move vertically by at most $\eta$. We claim
+\[
+ 4g(p,b)=1+b-\frac54 b^2-\mathcal E(p),\qquad
+ \mathcal E(p)=\frac12\int_0^C p'(s)^2\,ds
+                  +\frac14\int_0^C(1-X(s))^2\,ds.             \tag{T23}
+\]
+Indeed at $q=1/2-x\in[0,1/2]$ the deleted height is
+$\max_{0\le s\le C}(p(s)-qs)=\int_0^C(p'(s)-q)_+\,ds$
+by concavity and $p(0)=0$. Integrating in $q$ gives the first
+integral with its factor $1/2$. Before the deletion, the base and
+second sheet together have limiting area
+$5/4-a^2/4-b^2/2=1+b-3b^2/2$.
+The third sheet has limiting area
+\[
+ \int_A^1\left(x-A-\tfrac12(1-x)c(x)\right)dx-\frac{b^2}{4}
+ =\frac{b^2}{4}-\frac14\int_0^C(1-X(s))^2\,ds .
+\]
+The subtraction is the upper corner $J>3-b$, and the last equality
+integrates first in $x$ on $X(s)\le x\le1$. This proves (T23).
+
+\paragraph{A direct strict improvement.}
+For $p=0$ we have $c(x)=2(x-A)/x$, giving exactly the limiting
+boundary $2x+Y(x)=4-2b-A/x$ of (T13), hence $g(0,b)=g(b)$ of
+(T12). Take instead $p(s)=ds$ with $d=1/50$ and $C=b/(1/2+d)$.
+This shifts the common hinge vertex to $(1/2-d,1)$ and gives
+$c(x)=2(x-A)/(x+2d)$. The area gain before division by four is
+\[
+  4(g(p,b)-g(0,b))=
+  2d\int_A^1\frac{(1-x)(x-A)}{x(x+2d)}\,dx-\frac{Cd^2}{2}
+  \ \ge\ \frac{db^3}{3(1+2d)}-\frac25d^2>0 .
+\]
+The last inequality holds even at $b=1/3$. Thus already a linear
+profile improves the best unshifted mass.
+
+\paragraph{Optimizing this family.}
+For fixed $b$ choose $t\in(0,1)$ by $t^3+3bt=1$. Then
+$3/5<t<7/10$ by substitution. Set
+\[
+ C_*=2(1-t),\qquad w=1-s/2,\qquad
+ \phi(w)=\frac{w^2-t^3/w}{3t},\qquad
+ p_*(s)=w-A-\phi(w)\quad(0\le s\le C_*).
+\]
+We have $\phi(1)=b$, $\phi(t)=0$, $\phi'(t)=1$ and
+$\phi''=2\phi/w^2\ge0$ on $[t,1]$.
+Thus $p_*(0)=0$, $p_*(C_*)+C_*/2=b$,
+$p_*'=(\phi'(w)-1)/2$ decreases to zero and
+$p_*'(0)=(1/t-b-1)/2<1/2$. This profile is admissible.
+
+Extend each profile constantly from its endpoint $C$ to $2b$.
+In (T23) we may then integrate to $2b$, replacing $(1-X)^2$ by
+$(w-A-p)_+^2/w^2$. This makes the integrand convex in $(p,p')$.
+On the extended interval,
+\[
+   p_*''=-\frac{(w-A-p_*)_+}{2w^2},\qquad p_*'(2b)=0 .
+\]
+Consequently for $v=p-p_*$ the tangent inequality gives
+\[
+ \mathcal E(p)-\mathcal E(p_*)\ge
+ \int_0^{2b}\big(p_*'v'+p_*''v\big)\,ds=0
+\]
+by $v(0)=0$ and integration by parts. Constant extensions are
+absolutely continuous, which suffices for this comparison.
+The minimum is
+\[
+ \begin{aligned}
+ \mathcal E(p_*)&=\frac14\int_t^1
+       \left((\phi'-1)^2+2\phi^2/w^2\right)dw\\
+ &=\frac14\left[b(1/t-b)-2b+1-t\right],
+ \end{aligned}
+\]
+using $(\phi\phi')'=\phi'^2+2\phi^2/w^2$ and $\phi'(1)=1/t-b$.
+Inserting this value into (T23) gives the expression for $4g_\dagger$
+at the start of the section as a function of $b$. Its derivative is
+$3/2-2b-1/(2t)$ since $dt/db=-t/(t^2+b)$. The derivative decreases
+strictly and is positive at $1/3$ and negative at $2/5$ by the bounds
+on $t$. Setting it equal to zero gives $4t^3+9t=7$, as asserted.
+The linear example above supplies $g_\dagger>g_*$.
+
+\paragraph{From the area to integers.}
+Take the optimizing profile, $r$ nearest to
+$\sqrt{L/\log(1/g_\dagger)}$, and $\eta=r^{-1/2}$ for sufficiently
+large $N$. Write $g_\eta$ for the guarded mass.
+In $r$ independent blocks the sum of $F$ has conditional variance
+at most $rK_\eta^2$. A width-$W$ interval of that sum therefore retains
+mass $\gg g_\eta^r W/(K_\eta\sqrt r)$ by Chebyshev and subdivision,
+where $W=rN^{-1/r}/(8\pi e)$.
+As in (T9), some $\theta\in\mathbb T^{2r}$ satisfies
+$\|4h\theta\|_{\mathbb T,2}^2>4W$ for $1\le h\le N$ since
+$N(4\pi eW/r)^r=2^{-r}<1$.
+A progression retained by this interval has total defect at most
+$2W<1$. All endpoint labels must agree blockwise. The ordinary
+quadratic defects then give a sum of squared projected endpoint
+separations at most $4W$, contradicting the choice of $\theta$
+for any nonzero integer step in range. Averaging the initial
+translation gives
+\[
+  r_3(N)\gg N\sqrt r\,g_\eta^r N^{-1/r}/K_\eta .
+\]
+The additional logarithmic loss is $O(r\eta+1/\eta+\log r)$,
+proving (T22). In particular this proof does not assert a fixed
+power of $L$ as prefactor at the limiting mass.
+
+For the polynomial digit lift one may also replace $g_*$ by
+$g_\dagger$ in (T11) as improved in (T12), and in (T14). Indeed the
+new deletion boundary is the maximum of affine functions of slopes
+bounded by $2b$ in absolute value, with a possible vertical segment
+at $x=1/2$. The inverse $c(x)$ is Lipschitz since $X'\ge A/2$,
+so $Y$ is Lipschitz as well. Thus the grid boundary count used for
+(T11) is unchanged. A width-$1/4$ slab at fixed $\eta$ still forces
+all projected carries to vanish in each consecutive triple.
+The same coprime grid and radius argument applies, taking $\eta$
+to zero after the limit in $N$.
+
+Finally, for single slabs using this profile family, its stated
+functions and the same short-return requirement, (T15) holds with
+$g_\dagger$ in place of $g_*$. The proof uses only the upper mass
+per block, the convex extension after subtracting $x^2+y^2$, and
+the existence of the preceding slabs. This comparison of averaged
+populations does not give a matching upper bound for $r_3(N)$.
+
+\subsection{Enlarging both added sheets along the new cut}
+
+The cut on the left of $x=1/2$ also gives room for extra points on
+the right. By removing a second region near $J=3-b$ we can enlarge
+both $E$ and $R$. All terminating decimals below are exact. Put
+\[
+ \begin{gathered}
+ b=0.368,\quad A=1-b,\quad M=0.02,\quad I=2/1875,\\
+ E_0=\frac{396}{3125}+\frac{279}{3125}\log\frac{19}{25}
+                   +\frac{413}{625}\log\frac{413}{475},\\
+ 4g_\ddagger=1+b-\frac54 b^2-E_0+0.53I-\frac3{16}M^2 .
+ \end{gathered}
+\]
+We obtain $g_\ddagger>0.297354>g_\dagger$ and
+\[
+   \log(N/r_3(N))\le2\sqrt{\log(1/g_\ddagger)L}+O(L^{1/4}),
+   \qquad 2\sqrt{\log(1/g_\ddagger)}<2.202573 .                 \tag{T24}
+\]
+Here $g_\ddagger$ is a certified lower bound for the limiting mass.
+
+\paragraph{A quadratic profile.}
+In the construction for (T23) take $D=0.12$ and use
+$p(s)=Ds-s^2/8$ for $0\le s\le0.48$, followed by the constant
+$0.0288$ up to $C=0.6784$. The derivative reaches zero at $0.48$,
+and $p(C)+C/2=b$. The value of $\mathcal E(p)$ in (T23) is $E_0$.
+Indeed its first term equals $2D^3/3$. In its second term set
+$w=1-s/2$, obtaining
+\[
+ \frac12\int_{19/25}^1\left(\frac w2+0.24-\frac{0.372}{w}\right)^2dw
+ +\frac12\int_{413/625}^{19/25}
+             \left(1-\frac{413}{625w}\right)^2dw .
+\]
+Integration gives the displayed formula after adding $2D^3/3$.
+The height cut from the base at $x=1/2-d$, $0\le d\le1/2$, is
+$f(d)=\max_s(p(s)-sd)=2(D-d)_+^2$. Define on the entire real line
+\[
+   P(d)=\min\{M,2(D-d)_+^2\}.
+\]
+It is nonincreasing, $0.4$-Lipschitz and equal to $M$ for
+$d\le0.02$. Thus $\int_0^D P(d)\,dd=0.02M+2(0.10)^3/3=I$.
+
+\paragraph{Changes to the regions.}
+First, at $x=1/2+d$ with $0<d<D$, relax the second sheet condition
+to $J>2-P(d)+\eta$ inside $T$. The additional strip is inside
+$a<J<3-b$ and $0<y<1$ at zero guard. Its limiting area is $I$.
+
+Second, for $x=A+d$, $0<d<D$, replace $c(x)$ by $c_1(x)$ given by
+\[
+      p(c_1)+xc_1/2=d+P(d)/2 .
+\]
+There is a unique solution in $[c(x),C]$ since at $C$ the left
+side is at least $AC/2>0.13$. Replace the lower cut $y>Y(x)+\eta$
+of the third sheet by $y>Y_1(x)+\eta$, where
+\[
+  Y_1(x)=1-p(c_1)-(x-1/2)c_1
+        =1-d-P(d)/2+(1-x)c_1/2 .
+\]
+In particular $Y_1>0.87$ on the changed range, and $Y_1\le Y$.
+For the size of the enlargement, $c_1\le2(d+0.01)/A$. For any
+$s\in[c(x),c_1]$,
+\[
+ x+2p'(s)\ge0.872+d-(d+0.01)/0.632,\qquad
+              0.44(x+2p'(s))\ge1-x .
+\]
+For the second inequality multiply the first lower bound by $0.44$
+and compare its constant and linear terms with $0.368-d$.
+Integration over $s$ gives $(1-x)(c_1-c(x))\le0.44P(d)$.
+Consequently
+\[
+     Y(x)-Y_1(x)=\tfrac12\big(P(d)-(1-x)(c_1-c(x))\big)
+                   \ge0.28P(d).
+\]
+This adds at least $0.28 I$ in limiting area. Outside the changed
+range retain $Y$.
+
+Finally put $h=3-b-J$, $u=2x-1-A$, so $1-y=h+u$.
+Delete from all sheets the wedge $W_0$ with $0\le h<P(u)/2$.
+Within the square it requires $-M/2<u<D$, so $0.81<x<0.88$.
+It misses both new strips. In these coordinates $y<1$ requires
+$h>-u$, and $y>0$ holds automatically on this wedge.
+The Jacobian from $(h,u)$ to $(x,y)$ has absolute value $1/2$, giving
+\[
+   |W_0|=\frac12\int_{-M/2}^0(M/2+u)\,du+
+                 \frac14\int_0^D P(u)\,du=\frac{M^2}{16}+\frac I4 .
+\]
+The total cost is at most three times this area.
+The net increase before division by four is therefore at least
+$1.28I-3|W_0|=0.53I-3M^2/16$. The guard still costs $O(\eta)$.
+This proves the asserted mass bound.
+
+\paragraph{Carry check for the new points.}
+The modified projections remain inside the original $T$ for this
+profile. The separating function is independent of the label, so only
+new endpoint cases need attention. Write $e$ for an endpoint in
+the new part of $E$ at $x_e=1/2+d$, and $v$ for the other endpoint.
+We have $J_e>2-P(d)+\eta$ and $y_e>1-2d-P(d)+\eta$.
+For $\delta=(-1,-1)$ with the base, $J_v\ge a$ would imply
+$h_m<P(d)/2$. Also $y_v\ge0$ gives $1-y_m<d+P(d)/2$.
+If $u_m\le d$ then $h_m<P(u_m)/2$. Otherwise
+$h_m< P(d)/2-(u_m-d)\le P(u_m)/2$ by the Lipschitz bound.
+Both alternatives contradict the wedge deletion.
+For $\delta=(-1,1)$ with the base, $x_v<1/2-d$.
+All hinges vanish at $v$, so for any $s\in[0,C]$,
+\[
+ S_v\le 1+s/2-p(s)+(1-s)x_v<3/2-d-p(s)+sd .
+\]
+Taking a maximizing $s$ for $f(d)$ gives
+$S_v<3/2-d-P(d)<S_e-\eta$, as required by $F_0$.
+For $\delta=(0,-1)$ with the third sheet the necessary
+$y_e+y_v<1$ is impossible since $y_e>1-2D-M$ and $y_v>A$.
+
+Now let $e$ be in the new part of $R$ at $x_e=x=A+d$.
+If $v$ is in the original $E$ and $\delta=(0,-1)$, then
+$u_m=d+x_v-1\le d$ and
+\[
+  2h_m=1-y_e-2d-(J_v-2)<P(d)/2-d .
+\]
+This contradicts $h_m\ge P(u_m)/2\ge P(d)/2$.
+For $\delta=(-1,0)$ with the base we have
+$u_m=d+x_v$ and $1-y_m=d+x_v+h_m$. At $s=c_1$ the affine argument
+of $h_s(m)$ is
+\[
+  P(d)/2-h_m-(1-c_1/2)x_v\le0,
+\]
+since $h_m\ge P(d+x_v)/2$, $P$ is $0.4$-Lipschitz and $c_1<1$.
+It follows that $h_s(m)=0$ for $s\le c_1$, while
+$h_{c_1}(e)=y_e-Y_1(x)>\eta$. The same integral bounds as before
+apply with $c_1$ in place of $c$. All other cases use only the
+earlier convexity and sign checks. The proof of (T22) now gives
+(T24) with $g_\eta\ge g_\ddagger-O(\eta)$.
+
+For explicit numerical bounds use
+$\log(1-z)\le-\sum_{j=1}^9z^j/j$ at the two arguments in $E_0$
+to get $g_\ddagger>0.297354$. The inequality
+$0.297354\sum_{j=0}^{14}(2.202573^2/4)^j/j!>1$ gives the claimed
+coefficient. Direct substitution of $0.65365<t<0.65366$ from the
+cubic gives $g_\dagger<0.2973$.
+
+The polynomial lift also admits the substitution of $g_\ddagger$.
+All new boundaries are piecewise Lipschitz. For $c_1$ this follows
+from the Lipschitz right side and the lower bound $A/2$ on the slope
+in the defining equation, with bounded dependence on $x$.
+The grid boundary estimate and the vanishing of all projected carries
+are therefore unchanged. The optimization in (T23) concerns the
+original shifted family before these further changes to the supports.

@@ -1,0 +1,221 @@
+\section{Predicting the multiplicity of a sum}
+\label{sec:official142-prediction-cost}
+
+We give a different sufficient condition for the improvement (U84).
+It permits highly concentrated conditional densities. What matters
+is whether one can estimate their logarithms, even coarsely, on a
+fixed fraction of the mass. Two changes make this possible. We take
+a third point in (U35) to make the desired event nearly certain.
+We then subtract an entire upper tail before the Fourier estimate.
+The loss from this subtraction is already present as a gain in the
+test before smoothing.
+
+\paragraph{The alternative.}
+Use the hypotheses of (U29), including failure of the direct
+tests. Fix $0<\gamma<1/3$ and $0<\theta<1$. Put
+\[
+  u=L^{1-\gamma}\log L,\qquad w=L^{2\gamma}/\log L,\qquad
+  W_*=L^{3+\gamma}/\log L,\qquad
+  t=L^{\gamma/2},\qquad \tau=\sqrt t .                              \tag{U85}
+\]
+In particular $w=o(u)$, $uW_*=L^4$ and $L^2uw=W_*\log L$.
+Constants may depend on $\gamma,\theta$. Allow $O(L^4)$
+prospective frequencies. A successful increment means that
+\[
+  \Delta=\log(a'/a)\gg1,\qquad
+  \text{number of new frequencies}\ll W_*\Delta                 \tag{U86}
+\]
+with inverse relative width polynomial in $L$ and the rank cap.
+
+Take the original sign convention of (U35), $P=\varphi*\mu_Y$,
+$F=\varphi*\mu_J*\mu_J$ and $Q=F*\mu_Y$ as in (U34).
+Draw three independent uniform points $y_0,y_1,y_2$ of $Y$.
+For the pair $h=(y_0-y_1,y_0-y_2)$ use the notation
+\[
+ \begin{aligned}
+ T_h&=Y\cap(Y+h_1)\cap(Y+h_2), & p_h&=|T_h|/|Y|^3,\\
+ X_h(x)&=F(x)F(x+h_1)F(x+h_2), & \chi_h&=\int X_h,\\
+ R_h&=(X_h/\chi_h)*\mu_{T_h}, &
+ \pi(h)&=p_h\chi_h/\int Q^3 .
+ \end{aligned}                                                     \tag{U87}
+\]
+Use $R_h$ only for positive weights. For each such $h$ draw
+independent $A,B$ with respective densities $X_h/\chi_h$ and
+$\mu_{T_h}$. The sum $A+B$ has probability density $R_h$
+in normalized counting measure.
+
+For all sufficiently large $L$, either (U86) holds, or the
+following assertion holds on a set of $h$ of $\pi$-mass $1-o(1)$.
+For every finite observation $D$ for which $A,B$ are independent
+conditionally on $D$, and for every real function $g$,
+\[
+ \begin{gathered}
+ I(D;(A,B))\le w\quad\Longrightarrow\\
+ \Pr\big(\,|\log(\beta R_h(A+B))-g(D)|\le w\,\big)<\theta .
+ \end{gathered}                                                    \tag{U88}
+\]
+The logarithm is finite almost surely. The information is in nats,
+defined by the mean log ratio of the joint law to the product of
+the marginals. An observation may include one entire summand if
+the information budget allows it. We will also prove the same
+conclusion for an arbitrary function of one summand as predictor,
+without a budget on observing that summand.
+
+For instance, if $A,B$ are placed in the cells of a partition of
+their product space into at most $\exp(w)$ rectangles, its index
+has entropy at most $w$ and preserves conditional independence.
+The assertion is uniform over these partitions. A single interval
+of length $2w$ capturing a fixed fraction of the law for a positive
+fraction of the $h$ would already contradict (U88).
+
+\paragraph{Obtaining a nearly certain event.}
+If $\|\varphi*\mu_J\|_\infty>d e^u$, the first alternative in
+(U41) costs $O(L^4)$ for log gain at least $u/2$.
+We may assume $0\le F\le d e^u$. If the premise of (U31) holds
+at $t$ then $tL^3\ll W_*$, giving (U86). Otherwise the proof of
+(U34) gives
+\[
+ \int_{Q>td/2}Q^2>2\cdot10^{-4}\mathcal B,\qquad
+       \int Q^3\ge10^{-4}t d\mathcal B .
+\]
+By grouping triples by their two differences,
+$\sum p_h\chi_h R_h=Q^3$. Hence $\pi$ is a probability law,
+and with $E=\{Q>\tau d\}$ we have
+\[
+        \sum_h\pi(h)\int_{E^c} R_h\le
+        \frac{\tau d\int Q^2}{\int Q^3}\ll1/\tau .                 \tag{U89}
+\]
+Here $\int Q^2\le(1+12\eta)\mathcal B$.
+
+Set $Z_h=V^+\cap(V^++h_1)\cap(V^++h_2)$ as in (U35).
+Except for $o(1)$ of the $\pi$-mass, simultaneously
+\[
+   |T_h|/|Z_h|\ge\delta^3 e^{-4u},\qquad
+   \chi_h\ge d^3\beta e^{-u},\qquad
+   \int_{E^c}R_h\le\tau^{-1/2}.                                   \tag{U90}
+\]
+For the first test use $\sum_h |Z_h|=|V^+|^3$ and
+$\chi_h\le d^3\beta e^{2u}$, so the contribution to
+$\sum_h p_h\chi_h$ from failures is at most
+$(1+\varepsilon)^3d^3\beta e^{-2u}$. For the second test sum the
+$p_h$ directly. For the third use (U89) and Markov's inequality.
+Fix any $h$ passing (U90), drop the subscript on $R,T,Z$,
+and write $f=X_h/\chi_h$, $b=\mu_T$. Thus
+$\|f\|_\infty\le e^{4u}/\beta$.
+
+\paragraph{A product law with a predictable interval.}
+Suppose (U88) fails. There are probability densities $f',b'$
+supported where $f,b$ are positive, and a real $z$, such that
+with $r=f'*b'$ and $K_0=1000/\theta$,
+\[
+ \begin{gathered}
+   f'\le e^{K_0w}f,\qquad b'\le e^{K_0w} b,\\
+   \int_{|\log(\beta R)-z|\le w}r\ge\theta/3,\qquad
+   \int_{E^c}r\le\theta/12 .
+ \end{gathered}                                                    \tag{U91}
+\]
+In fact, denote the conditional densities by $f_D,b_D$.
+The mean, over $D$, of the sum of their relative entropies
+with respect to $f,b$ is $I(D;(A,B))$, by the two product laws.
+The negative part of either log ratio under the conditional law
+has expectation at most $1/e$ by $-x\log x\le1/e$. Delete, for
+each $D$, the points on each side whose density ratio exceeds
+$\exp(K_0w/2)$. The mean sum of deleted probabilities is at most
+$2(w+2/e)/(K_0w)<\theta/100$ for large $L$.
+By (U90) the mean conditional probability of $A+B\notin E$
+is at most $\tau^{-1/2}$. Discard the values of $D$ for which
+this conditional probability exceeds $\theta^2/100$. This costs
+only $o(1)$ of the observations. Since the original success
+probability was at least $\theta$, some remaining $D$ retains
+probability at least $\theta/2$ of successful prediction after
+the two deletions. For this value take $z=g(D)$ and normalize
+the retained parts separately. The product of the two retained
+masses is at least $\theta/2$. The failure probability for $E$
+after normalization is therefore at most $\theta/50$.
+These estimates give (U91).
+
+\paragraph{Sampling from a nonuniform law.}
+Set $m=\lceil40(K_0+2)w\rceil$, $\ell=\lceil C_\theta m u\rceil$.
+Use a regular $W$ on $\Gamma/2$ with initial width
+$\lambda\,\mathrm{width}(V)/(8m)$, and the experiment in
+(U37) with the $\ell$ independent
+points now of density $b'$. The conditional shift may be
+nonuniform. Denote its conditional probability density on $W$
+by $U_{\boldsymbol c}$ given the observed tuple $\boldsymbol c$,
+and let $H=\mathbb E(U_{\boldsymbol c}\circ U_{\boldsymbol c})$.
+The second statement of (U37) becomes
+\[
+  \mathbb E\int U_{\boldsymbol c}\log(U_{\boldsymbol c}/\mu_W)
+     \le\ell\big(\log(|Z|/|T|)+K_0w\big)\ll \ell L^2 .             \tag{U92}
+\]
+Indeed the left side is the information about the shift.
+Each observation is in $Z$ since $T+W\subset Z$, and given the
+shift each has entropy at least $\log |T|-K_0w$ by (U91).
+The tuple after resampling has the original independent product
+law. For the walk of (U38) started at $f'$, total entropy change
+is at most $4u+K_0w+\log(1+\varepsilon)$ by (U91) and the
+same support containment. The empirical estimate there, with
+$C_\theta$ large enough, therefore gives for every set $D_0$
+\[
+        \left|\int r(1_{D_0}*H^{*m})-\int_{D_0}r\right|
+                                                     \le\theta/32 .
+\]
+The argument only uses independent samples and their common law
+after resampling, so uniformity of $b'$ is unnecessary.
+
+The spectral covering proof of (U39) also applies. For each
+posterior choose phases with respect to $U_{\boldsymbol c}$
+and use
+\[
+  \int U_{\boldsymbol c}\log P_*
+       \le \log\mathbb E_W P_*+
+                    \int U_{\boldsymbol c}\log(U_{\boldsymbol c}/\mu_W)
+\]
+by Jensen on its support. This replaces the uniform-subset bound
+in that proof. Averaging and applying (U92) gives the neighborhood
+$J'$ of (U39) at cost $O_\theta(1+\ell L^2)$ frequencies and with
+the same polynomial width loss.
+
+\paragraph{Subtracting the upper tail.}
+Take $D_0=E\cap\{\beta R\ge e^{z-w}\}$ and
+$r_0=r1_{\{\beta R\le e^{z+w}\}}$. By the preceding estimate,
+\[
+ \int r_0(1_{D_0}*H^{*m})
+ \ge \int_{D_0}r-\int_{\beta R>e^{z+w}}r-\theta/32
+ \ge \theta/3-\theta/12-\theta/32>\theta/5 .
+\]
+The upper tail inside $E$ occurs in both integrals and cancels.
+The key estimate for inserting the signed kernel $K'$ of (U40) is
+\[
+ \|r_0\|_2\|1_{D_0}\|_2\le
+ \left(\frac{e^{z+(2K_0+1)w}}{\beta}\,
+                          \beta e^{w-z}\right)^{1/2}=e^{(K_0+1)w}.
+\]
+Indeed $r\le e^{2K_0w}R$ and $\int R=1$. The absolute location
+$z$ has disappeared. By (U40) the insertion error is at most
+$(40^{-m}+5\cdot2^{-m})e^{(K_0+1)w}=o(1)$. Since
+$1_{D_0}\le Q/(\tau d)$ and the sum of the absolute coefficients
+in (U40) is at most four, this implies
+$\|\varphi*\mu_{J'}\|_\infty\ge\theta\tau d/40$.
+We obtain $\Delta\gg_\gamma\log L$ for large $L$ at cost
+$O_{\gamma,\theta}(L^2uw)$, proving (U86).
+
+\paragraph{Information from one summand.}
+Under $R$, except on a set of probability $o(1)$, the logarithm
+in (U88) lies in $[-u,4u]$. Indeed $R\le e^{4u}/\beta$, and
+its support is in $B_1^+$ by the inherited widths, so the
+lower tail has probability at most $(1+\varepsilon)e^{-u}$.
+A predictor depending only on $A$ can be rounded to the nearest
+multiple of $w$, keeping one overflow symbol if it is outside
+$[-u-w,4u+w]$. The observation consisting of this index has
+entropy $O(\log L)=o(w)$ and leaves $A,B$ conditionally independent.
+The same holds with $B$ in place of $A$. Using tolerance $2w$
+and $\theta/2$ in the proof therefore excludes even these
+predictors in the absence of (U86), after changing its constants.
+
+If at every required stage on local maximizers some $h$ satisfying
+(U90) admits such a prediction with fixed positive success, then
+(U86) applies at every large $L$. The iteration after (U84) gives
+the bound there, in particular the power $4/21$ at $\gamma=1/4$.
+This route leaves open whether the required prediction can always
+be made. The stronger bound (U110) below bypasses the prediction.

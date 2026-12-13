@@ -1,0 +1,206 @@
+\section{Triple orientations and growth at every prescribed enlargement}
+\label{sec:official142-oriented}
+
+Take $k=3$, $r(n)=r_3(n)$, $r(0)=0$ and $m=r(N)$. Let
+$A,B\subset[0,N)$ be nonempty progression-free sets, with sizes
+$a,b$. Use $s\cdot C=\{sc:c\in C\}$ for dilation, and put
+\[
+     J=|2\cdot B-A|,\qquad H=|A+B|,\qquad
+     E(V)=2m-a-b+r(4T)+mV/T
+\]
+for an integer $T\ge1$. The orientation matters when using both
+$J$ and $H$. One may first reflect either set, but the same two
+sets must be used throughout.
+
+\paragraph{Just one direction.}
+For every integer $0\le y\le N$,
+\[
+ r(N+2y)\ge b+\frac{ay}{N}-r(3T)-\frac{2(2a+b)J}{T}.              \tag{D66}
+\]
+In particular if $a,b\sim m$ and $J=o(N)$ then
+$r(N+2y)\ge (1+y/N)m-o(m)$ uniformly. At doubling this gives
+the factor $3/2$. Thus any fixed shortfall from the linear lower
+bound forces $J\gg N$ for every pair of near-extremizers, and
+likewise after reversing their roles or reflecting either set.
+
+Take a cyclic interval of length $y$ on $[0,N)$ containing at
+least $ay/N$ sites of $A$, by averaging. Split at the wrap into
+ordinary intervals of lengths $l_1,l_2$ with $l_1+l_2=y$,
+allowing an empty interval. Put the two portions in the outer
+blocks of three successive blocks of lengths $l_1,N,l_2$ with
+gaps $l_1,l_2$, respectively. Place all of $B$ in the central
+block. To allow independent shifts, add $iT+t_i$ to the start of
+block $i=0,1,2$, using independent uniform integers $0\le t_i<T$.
+The gaps can only increase, and all blocks fit in length
+$N+2y+3T$.
+
+Write $p_i$ for each translation from the original sites.
+A crossing triple cannot have its middle site in an outer block.
+Its step would exceed that block's length, yet a second term
+would need to lie in the same block. For $i=0,2$ mark each
+potential site $z$ in any block satisfying
+\[
+                     z+p_i-2p_1\in 2\cdot B-A .
+\]
+If $b'+p_1$ is the middle of a crossing triple with an endpoint
+$a'+p_i$, the other endpoint is marked. For a specified original
+site, the left side varies injectively with $t_i$ even if $z$
+itself belongs to block $i$. Thus the expected cost is at most
+$2(2a+b)J/T$. Comparing the remaining size with
+$r(N+2y)+r(3T)$ proves (D66).
+
+\paragraph{Two incompatible small sets.}
+For any nonzero integer $s$, let $d=|s|$. We have
+\[
+  T\big(a+b/d-m-r(T)\big)
+       \le (a+b)\big(|2\cdot A-s\cdot B|+|(2s)\cdot B-A|\big).  \tag{D67}
+\]
+In particular the rightmost sum of cardinalities is $\gg_s N$
+for every fixed $s$ at near-extremizers. Taking $s=1$ excludes
+small $J$ in both directions at once. Taking $s=-2$ shows that
+small $H$ forces $|A+4\cdot B|\gg N$ and, by symmetry,
+$|B+4\cdot A|\gg N$.
+
+Split $[0,N)$ into $d$ possibly empty pieces of lengths at most $\lceil N/d\rceil$.
+Dilate a most populated portion of $B$ by $s$ and translate it
+into $[0,N)$, obtaining $C$ with $|C|\ge b/d$. This is possible
+since $d(\lceil N/d\rceil-1)<N$. Take the two overlapping copies
+$A$ and $C+t$, $0\le t<T$. Mark occurrences $z$ in either copy
+when
+\[
+         z+t\in 2\cdot A-C\quad\text{or}\quad
+         z-2t\in 2\cdot C-A .
+\]
+These tests remove the opposite endpoint whenever a middle
+site has a neighbor of different type. Every overlapping site
+$z=a'=c+t$ passes the first test, so the unmarked occurrences
+are distinct. For a specified original site each left side is
+injective in $t$. Averaging the deletion count and using
+$r(N+T)\le m+r(T)$ proves (D67). This argument works unchanged
+for $k\ge3$ with $r=r_k$ since a mixed progression has a mixed
+consecutive triple.
+
+\paragraph{Two replacements at different scales.}
+Now put $E=E(H+J)$. Let $q$ be a positive odd integer.
+For any progressions $P,Q,X\subset[0,N)$ with the same number
+of terms and respective steps $q,q,2q$, we have
+\[
+ \begin{aligned}
+     |B\cap Q|&\le |A\cap P|+O(E),\\
+     |A\cap X|&\le |B\cap Q|+O(E).
+ \end{aligned}                                                     \tag{D68}
+\]
+Each inequality requires only its own two progressions.
+
+For the first, remove $A\cap P$ and insert $B\cap Q$ into $P$.
+Send index $j$ to $j+t$, discarding overflow, with $t$ uniform
+in $[0,T)$. At most $r(T)$ sites overflow by pulling back to the
+last $T$ indices. The translation of the inserted piece is
+$v=\min P-\min Q+qt$ for nonempty progressions.
+Mark each site $z$ of either piece satisfying
+\[
+       2z-v\in A+B\quad\text{or}\quad z-2v\in 2\cdot B-A .
+\]
+The first test marks a midpoint between endpoints of different
+types. The second marks the other endpoint if an inserted site
+is the midpoint and an old site is an endpoint. The expected
+number of marks is at most $(a+b)(H+J)/T$, since for
+$z=a'$ or $z=b'+v$ both left sides are injective in $t$.
+Potential sites may be counted before clipping. The remaining
+mixed possibility would have both endpoints inserted and an
+old midpoint. But every integer midpoint from $P$ belongs to
+$P$, since $q$ is odd. Comparing with $m$ proves the first bound.
+
+For the second remove $B\cap Q$ and insert $A\cap X$ into $Q$
+in reverse order, again shifting the output indices forward
+by $t$ and discarding overflow. The map is now $a'\mapsto(w-a')/2$,
+where $w=\max X+2\min Q+2qt$. All images are integral.
+Mark each site $z$ satisfying
+\[
+           4z-w\in 2\cdot B-A\quad\text{or}\quad w-z\in A+B .
+\]
+The first test concerns midpoints of different-type endpoints,
+the second the other endpoint of a triple with an inserted
+midpoint and an old endpoint. For $z=b'$ or $z=(w-a')/2$
+the left sides are again injective in $t$. The same midpoint
+argument in $Q$ and the same costs prove the second bound.
+
+\paragraph{Uniform counts.}
+For every progression $R\subset[0,N)$ we have
+\[
+ \left|\,|C\cap R|-m|R|/N\,\right|\ll E
+ \quad\begin{cases}
+ C=A,B&\text{if the step is odd},\\
+ C=A&\text{if the step is twice an odd integer}.
+ \end{cases}                                                       \tag{D69}
+\]
+First, for intervals, (D44) and the end comparison following
+(D45) bound any count in $A$ by the count on either end interval
+of the same length in $B$, up to $O(E)$. The first part of (D68)
+bounds that end count by the count on any interval of the same
+length in $A$, up to $O(E)$. Thus all interval counts of equal
+length in $A$ differ by $O(E)$. Compare any interval to all its
+cyclic translates, comparing two corresponding pieces separately
+when a translate wraps. Averaging gives (D69) on intervals for
+$A$. The first bound in (D68) gives the upper estimate for $B$
+on intervals, and bounding the two parts of the complement
+gives the lower one.
+
+Let $q\le N$ be odd and $K=\lfloor N/q\rfloor$. Average the
+first inequality in (D68) over cyclic length-$L$ windows in the
+$q$ progressions of step $q$ partitioning $[0,qK)$, for
+$L\le K$. Either side may be averaged with the other fixed.
+If a window wraps, apply the comparison to its two parts against
+the same splitting of the fixed progression. Each average is
+\[
+               \frac{L}{qK}|C\cap[0,qK)|=mL/N+O(E)
+\]
+by the interval result. This gives the upper estimate for $B$
+and the lower estimate for $A$ on progressions of step $q$.
+An extra term costs at most $1\le E$ and covers length $K+1$.
+For $q>N$ single sites suffice.
+
+The second inequality of (D68) now gives the upper bound for
+$A$ at step $2q$. Splitting a progression of step $q$ into its
+even and odd indices gives the upper bound for $A$ at step $q$.
+Subtracting the upper bound for the intervening sites from the
+step-$q$ count gives the lower bound at step $2q$. Finally,
+to get the lower bound for $B$ at step $q$, split the progression
+into two consecutive parts of lengths differing by at most one.
+Each part admits a comparison in (D68) with a progression of
+step $2q$ starting at zero, since
+$2(\lceil L/2\rceil-1)\le L-1$. This completes (D69).
+
+\paragraph{Transfer through three times the length.}
+Uniformly for $1\le M\le 3N$,
+\[
+                         r(M)\ge Mm/N-O(E).                       \tag{D70}
+\]
+Use three full blocks $A,B,A$ with independent shifts as in
+(D66), now with no initial gaps. Apply the tests from (D66)
+and for $i=0,2$ also mark $z$ when $2z-p_i-p_1\in A+B$.
+For fixed original site the latter test varies injectively
+with the translation of at least one endpoint block. Thus
+$O(m(H+J)/T)$ marks suffice. A mixed triple with endpoints
+of different types or with middle site in $B$ is impossible.
+There is no triple of types $B,A,B$ since all the $B$ sites
+are in the central block. Crossing between the two $A$ blocks
+requires a step greater than $N$, so a triple confined to
+those blocks cannot cross either.
+
+Truncate at length $M$. At most $3T$ positions of the prefix
+are missed by the blocks. Apply (D69) on their sampled intervals
+and subtract the mark count. The gap cost is at most
+$m\min(3T,3N)/N\ll r(3T)$ by interval splitting. This proves
+(D70).
+
+For the limiting claim of (D66) use $T=\lceil\sqrt{NJ}\rceil$.
+For (D67), if both sets on the right had size $o(N)$, use the
+same choice with $J$ replaced by their sum. In each case
+$r(4T)=o(m)$ follows from the product in (D2) as in (D45).
+When $a,b\sim m$ and $H+J=o(N)$ the choice
+$T=\lceil\sqrt{N(H+J)}\rceil$ similarly gives $E=o(m)$.
+Then the infimum of $(r(M)/M)/(m/N)$ over $1\le M\le3N$
+is $1-o(1)$ by (D70) and splitting for small $M$ as after
+(D62). This uses two sets with two different small mixed sets.
+The existence of such a pair is not established.

@@ -1,0 +1,172 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.3pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{How weak an overlap can the two-function argument detect?}
+\author{Working paper on Erd\H{o}s problem 142}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A finite step in the upper-bound argument uses disjoint pairs of functions, stability of their average norms and overlap of those averages after changes of law. We show by construction why one cannot reduce the required overlap to an arbitrarily small power of the inverse density logarithm. The functions can even come from translates of the same indicator on a cyclic group, with edges determined by this indicator and the midpoint equation. The obstruction applies at a prescribed family of base points. It is not a progression-free example.
+\end{abstract}
+
+\section{A limit of the finite criterion}
+Let $L$ be large. For a finite set $V$ and a probability $P$ on it, measure a change from the uniform law by
+\[
+             D(P)=\log\left(|V|\max_y P(y)\right).
+\]
+For weighted averages of functions on a finite probability space use brackets for integration. In the note on the iterated logarithm bound, the finite obstruction in Section 2 uses an edge probability of at least $e^{-1.1L}$ and a lower overlap of at least $L^{-10^{-4}}$ under changes of cost at most $L^{17/10}$. Eighth norms are controlled even for some changes of order $L^2\log L$. Taking the overlap much smaller would allow a larger range of parameters later in that proof.
+
+\begin{theorem}\label{limit}
+For all large $L$ let $L\le H\le L^3$, $D\ge H$ and $s\ge8$ be given, with $s$ integral. There is an odd cyclic group $G$, a subgroup $V$, and one indicator $I$ on $G$ of mean $\alpha\in[e^{-L},3e^{-L}]$ with the following properties for every $t\in V$. Use $h$ uniform in $G$ and $y,z$ in $V$. Set
+\[
+ \begin{split}
+   f_y(h)&=I(t+2h+y)/\alpha,\qquad g_z(h)=I(t+h+z)/\alpha,\\
+   F_P&=\E_{y\sim P}f_y,\qquad G_C=\E_{z\sim C}g_z .
+ \end{split}
+\]
+Call $(y,z)$ an edge when $I(t+2z-y)=1$. Then
+\begin{enumerate}
+\item $[f_y]=[g_z]=1$ and $0\le f_y,g_z\le e^L$. The edge probability under independent uniform indices lies in $[e^{-L},2e^{-L}]$ and is unchanged on fixing either one of the indices.
+\item On each edge $[f_y g_z]\le e^{-10L}$. In fact the unnormalized product on each edge has expectation at most $e^{-20L}$.
+\item If $D(P),D(C)\le D$ then $\max(\|F_P\|_s,\|G_C\|_s)\le10$.
+\item If $D(P),D(C)\le H$ then $[F_P G_C]\ge c(L/H)^2$ for an absolute $c>0$.
+\end{enumerate}
+\end{theorem}
+
+In particular take $H=L^{17/10}$, $D=10^{30}L^2\log L$ and any $s\ge8$. A proposed version of the finite obstruction requiring only $b_0=L^{-b}$ for a fixed $b>7/5$ is false, even with both norm bounds replaced by the uniform bound ten. Indeed $(L/H)^2=L^{-7/5}$ and $10\le L^{10^{-4}}$ eventually. This leaves a gap between two powers. It does not settle the best threshold.
+
+\section{A set with small nonconstant Fourier coefficients}
+We give the auxiliary construction explicitly. Put $B=20sL$ and choose a power $M$ of three just above $\exp(10(D+B+L))$. In $K=\Z/M\Z$ take a subset $T$ with
+\[
+ \tau=|T|/M\in[7e^{-L},9e^{-L}],\qquad
+  \max_{\xi\ne0}|\widehat{1_T/\tau}(\xi)|\le e^{-D-B}.
+                                                               \tag{1}
+\]
+Fourier transforms of functions use normalized counting measure and characters $\exp(2\pi i\xi x/M)$. For existence, keep each element independently with probability $8e^{-L}$. At any frequency the real and imaginary parts of the centered coefficient are averages of independent mean-zero variables of absolute value at most one. For each part the probability of deviation above $v=e^{-D-B-L}$ in absolute value is at most $2e^{-Mv^2/2}$. Indeed convexity bounds the exponential moment of one centered variable by $\cosh u\le e^{u^2/2}$ at real $u$. Multiply and optimize at $u=\pm v$. A union bound over the $2M$ parts, including frequency zero, proves (1).
+
+For any subprobability $\nu$ on $K$ of mass $a$ with point masses at most $e^D/M$, write
+\[
+ R_\nu(x)=\sum_w\nu(w)\,1_T(x+w)/\tau .
+\]
+Parseval gives $\|R_\nu-a\|_2\le e^{-D-B}\sqrt{M\sum\nu(w)^2}\le e^{-B}$. Since the pointwise error is at most $e^L$, interpolation gives
+\[
+                   \|R_\nu-a\|_s\le e^{-20L}.                \tag{2}
+\]
+Replacing $x$ by $2x$ does not change the norms. Subprobabilities will allow us to keep the bound when a coordinate of a larger random variable is prescribed, without dividing by the probability of this prescription.
+
+
+\section{An incidence condition in base $u$}
+Choose the smallest $u\equiv1\bmod 30$ with $u\ge10^4 H/L$, put
+\[
+ n=\left\lfloor\frac{L}{-\log(1-3/u)}\right\rfloor,\qquad
+       W=\Z/u^n\Z .
+\]
+Then $n\asymp H$ and $n\ge 2000H$, since $-\log(1-3/u)\le4/u$. Write $v_i$ for the base-$u$ digit in position $i=0,\ldots,n-1$ of the least representative of $v$. Define
+\[
+                 E=\{v\in W:v_i\notin\{u-1,0,1\}\ \forall i\}.
+\]
+The uniform measure of $E$ is $(1-3/u)^n\in[e^{-L},2e^{-L}]$. The three excluded digits account for carries. If $a_i=b_i=0$, then the $i$th digit of $2a-b$ belongs to $\{u-1,0,1\}$. Indeed the lower $i$ positions contribute a carry equal to the floor of $(2a_{<i}-b_{<i})/u^i$, with $a_{<i},b_{<i}$ in $[0,u^i)$.
+
+Let $R$ be a power of five just above $e^B$. In $\Z/R\Z$ use least representatives. Choose $n$ disjoint equally sized sets $S_i$ in $[R/20,3R/50)$ each of size $\lfloor R/(200n)\rfloor$, and put $S=\bigcup_i S_i$, $J=[7R/25,12R/25)\cap\Z$. Thus $|S|/R\ge1/300$ for large $L$ and $|J|/R=1/5+o(1)$. Among the nonzero labels in
+\[
+                      S\ \cup\ 2S\ \cup\ J
+\]
+the only ones whose doubles are again in the union are $j\in S$, with $2j\in2S$. Indeed $4S$ is contained in $[R/5,6R/25)$ and $2J$ lies in $[14R/25,24R/25)$. All three original sets are disjoint.
+
+Take $G=\Z/R\Z\times W\times K$, cyclic by pairwise coprimality of the orders, and $V=\{0\}\times W\times K$. Define $I(j,v,x)$ to be one in exactly the cases of this table.
+\[
+\begin{array}{c|cc}
+  \text{first coordinate}&\text{condition on }v&\text{condition on }x\\ \hline
+   0 & v\in E & \text{none}\\
+   j\in S_i\cup 2S_i & v_i=0 & x\in T\\
+   j\in J & \text{none} & x\in T
+\end{array}
+\]
+The density equals
+\[
+  \alpha=\frac{|E|}{R|W|}
+                  +\tau\left(\frac{|J|}{R}+\frac{2|S|}{Ru}\right).
+\]
+Consequently $\alpha\in[e^{-L},3e^{-L}]$ and $1\le\tau/\alpha\le6$ for large $L$.
+
+\paragraph{Edges.}
+It suffices to take $t=0$. Simultaneously translating $y,z$ by $t\in V$ gives exactly the required formulas at $t$, and preserves the costs of the laws. The individual mean and cap assertions follow from translation and invertibility of doubling. The edge condition is $2z_W-y_W\in E$, where the subscript $W$ denotes projection. Hence the probability is the density of $E$ even on fixing one index. For a nonzero first coordinate of $h$, both function values could be positive only at a label in $S_i$ with $(h_W+z_W)_i=(2h_W+y_W)_i=0$. The carry observation contradicts the edge condition. Thus on an edge the product of the indicators is zero except possibly at label zero, of probability $1/R$. This proves the two small bounds.
+
+\paragraph{Norms.}
+When $D(P)\le D$ its $K$ projection has point masses at most $e^D/M$. Away from label zero, dropping any digit restriction bounds $F_P$ by $(\tau/\alpha)R_\nu(2h_K)$ with $\nu$ the projected law. At label zero use $e^L$. By (2) this gives
+\[
+              \|F_P\|_s\le 6(1+e^{-20L})+e^L R^{-1/s}\le10 .
+\]
+The same estimate holds for $G_C$.
+
+\section{Overlap after a change of law}
+Let $P,C$ have cost at most $H$. Denote their projections on $W$ by $p,c$. For a probability $a$ on $W$ write $a_i(\cdot\mid v_{<i})$ for the conditional distribution of digit $i$ given all the lower digits. The relative entropy of $p$ to the uniform law is at most $H$ by the pointwise bound $p(v)\le e^H/|W|$. Expanding the logarithm of the product of successive conditional probabilities gives
+\[
+       \sum_i \E_{v\sim p} D_{\rm KL}
+                  (p_i(\cdot\mid v_{<i})\Vert U)\le H,         \tag{3}
+\]
+where $U$ is uniform on the $u$ digits. Use arbitrary conditionals on prefixes of probability zero. The same holds for $c$.
+
+With $\mathrm{TV}$ equal to half the sum of absolute differences, put
+\[
+       d_i(p)=\E_{v\sim p}\mathrm{TV}(p_i(\cdot\mid v_{<i}),U).
+\]
+The inequality $D_{\rm KL}(a\Vert U)\ge2\mathrm{TV}(a,U)^2$ follows by grouping the digits where $a\ge U$ and their complement, using convexity of $x\log x$. The resulting binary divergence in its first probability has second derivative at least four and vanishes with its first derivative at the reference probability. The constant or empty cases follow directly or by continuity. By (3) and Cauchy--Schwarz,
+\[
+       n^{-1}\sum_i(d_i(p)+d_i(c))\le\sqrt{2H/n}<1/20 .
+                                                               \tag{4}
+\]
+
+Fix a label $j\in S_i$ and a value $w=h_W$. Restrict $P$ to $(2w+y_W)_i=0$ and $C$ to $(w+z_W)_i=0$, without renormalizing. Their $K$ projections satisfy (2). Denote their masses by $A_i(w),B_i(w)$. The conditional expectation of $F_PG_C$ in $h_K$ is at least
+\[
+       (\tau/\alpha)^2\big(A_i(w)B_i(w)-3e^{-20L}\big),      \tag{5}
+\]
+by expanding about the two masses and using Cauchy--Schwarz. This argument allows dependence of each digit string on its own $K$ coordinate.
+
+Now condition on the lower digits of $w$ and on independent lower prefixes of $y_W,z_W$ from $p,c$. The two carries are determined. As $w_i$ varies uniformly, the required digits of $y_W,z_W$ are two permutations of $w_i$ because $u$ is odd. The average product of the two conditional probabilities is therefore
+\[
+              \frac1u\sum_a p'(a)c'(a)
+ \ge\frac{(1-\mathrm{TV}(p',c'))^2}{u^2},
+\]
+where $p',c'$ are the permuted conditional digit laws. Indeed the sum of the minima equals $1-\mathrm{TV}(p',c')$, and their squared sum is at most $u\sum_a p'(a)c'(a)$. Using the triangle inequality through $U$, averaging the prefixes and using $(1-x)^2\ge1-2x$ for $x\in[0,1]$ gives
+\[
+          \E_w A_i(w)B_i(w)\ge
+                    u^{-2}\big(1-2d_i(p)-2d_i(c)\big) .
+\]
+The same prefix argument works at $i=0$ where both carries vanish.
+
+Average (5) over $w$ and over the equally sized label sets, ignoring all other labels by nonnegativity. By (4), their relative frequency and the size of $u$, this gives
+\[
+     [F_PG_C]\ge \frac{|S|}{R}(\tau/\alpha)^2
+                     (0.9u^{-2}-3e^{-20L})
+                   \gg (L/H)^2,
+\]
+as required.
+
+\paragraph{Scope.}
+The construction verifies the small-edge hypothesis at all base points in $V$, whose relative size is $1/R$. It does not give this hypothesis at arbitrary base points of $G$. In fact the first-coordinate-zero slice contains complete copies of $K$ above each point of $E$, and hence many progressions. Any extension of the two-function argument past this example must use another hypothesis, for example the interaction between many choices of base point, or a stronger restriction on which laws give the initial overlap.
+
+\end{document}

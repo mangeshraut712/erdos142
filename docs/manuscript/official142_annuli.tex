@@ -1,0 +1,89 @@
+\section{Removing centers of short progressions from a thick annulus}
+\label{sec:annuli}
+The sharp equivalent for a single separable shell gives a candidate size
+against which the unrestricted problem can be tested. A construction with
+several adjacent levels exceeds that size by a factor tending to infinity.
+We give the deletion argument and keep its leading constant. This is an
+elementary thick-annulus construction of Behrend--Elkin type. No claim of
+historical priority is needed for the comparison.
+
+For a fixed $k\ge3$ put $g_k=\lfloor(k-1)^2/4\rfloor$, and let
+$\kappa=2/25$. The following lower estimate holds for the unrestricted
+interval problem, with natural logarithms:
+\[
+ r_k(N)\ge (C_k-o(1))\,N(\log N)^{1/4}
+      \exp\{-2\sqrt{2(\log 2)\log N}\},
+ \quad C_k=8\kappa g_k\sqrt{180/(2\pi)}(2/\log2)^{1/4}.       \tag{A1}
+\]
+For $k\ge5$ the polynomial lift in (P2) has a better exponential rate.
+For each fixed $k$, (A1) exceeds (S1) by a factor at least
+$(\kappa g_k/2-o(1))\sqrt{2\log N/\log2}$.
+
+\paragraph{Short directions.}
+For integers $m,d\ge2$, work in $V=\{0,\ldots,m-1\}^d$ and choose an
+odd integer $b$ nearest to $m$. Write
+$Q(x)=\sum_i(x_i^2-bx_i)$, an even integer. A progression
+$x,x+v,\ldots,x+(k-1)v$ has $Q$-values on a quadratic
+with leading coefficient $s=\|v\|_2^2$. The range of these values
+is at least $g_k s$. Indeed the average of the two endpoint values
+minus the middle value (odd $k$), or minus the average of the two middle
+values (even $k$), equals exactly $g_k s$ by cancellation of the linear
+and constant terms.
+
+Put $W=g_k\lfloor\kappa d\rfloor$ and take $d$ large enough for $W>0$.
+Mark a point $x\in V$ if there is an integer $v\ne0$ with
+$\|v\|_2^2\le\kappa d$ and
+\[
+ \big|2\langle x,v\rangle-b\textstyle\sum_i v_i+\|v\|_2^2\big|<W .
+\]
+For each such direction, fixing all coordinates except one with
+$v_i\ne0$ leaves at most $W+1$ choices at the indicated point. The
+fraction marked is therefore at most
+\[
+ \frac{W+1}{m}\ 32^{\kappa d}
+        \left(\sum_{j\in\mathbb Z}32^{-j^2}\right)^d
+ \le \frac{W+1}{m}\left(32^{2/25}\frac{33}{31}\right)^d .       \tag{A2}
+\]
+This uses $1_{\{\|v\|^2\le\kappa d\}}\le32^{\kappa d-\|v\|^2}$.
+The base in parentheses is strictly less than $\sqrt2$ because
+$33^{10}<2\cdot31^{10}$. On the unmarked points in any interval
+$t\le Q(x)<t+W$, no nonconstant $k$-term progression survives.
+Its direction would obey $g_k\|v\|^2<W$, and its first two points
+would mark its first point. A progression in the radix-$2m-1$ encoding
+lifts coordinate by coordinate as in the shell theorem.
+
+\paragraph{Keeping a populous interval of levels.}
+Let $X$ be uniform on $V$. Suppose $m,d\to\infty$ and
+$(\log m)/d\to(\log2)/2$. Formula (A2) is then exponentially
+small in $d$. The variables $X_i^2-bX_i$, divided by $m^2$, are bounded
+and their variance tends to $1/180$: for uniform $t\in[0,1]$ the
+mean of $t^2-t$ is $-1/6$ and its second moment is $1/30$.
+Consequently, for each fixed $z>0$ the fraction of the cube with
+\[
+ |Q(x)-\mathbb E Q(X)|\le z m^2\sqrt d
+\]
+tends to $\int_{-z}^z \sqrt{180/(2\pi)}\exp(-90u^2)\,du$.
+For example, sum the scalar lattice estimate (S4) with $q'=j_0=1$
+on this compact range; consecutive attainable lattice levels have
+spacing two. Uniformity on compact ranges follows by the subsequence
+argument there. Alternatively the centered characteristic function of
+one scaled digit at frequency $t/\sqrt d$ is
+$1-t^2(1/180+o(1))/(2d)+O_t(d^{-3/2})$, giving the same normal limit.
+
+Cover this central range by at most $2zm^2\sqrt d/W+2$ half-open
+intervals of width $W$. The marked fraction tends to zero even before
+restriction. Taking a largest surviving interval, then letting $z$
+decrease to zero, yields an unmarked progression-free set of size at least
+\[
+ (\sqrt{180/(2\pi)}-o(1))\frac{Wm^{d-2}}{\sqrt d}.
+\]
+For an elementary bound with an unspecified positive constant one can
+use Chebyshev's inequality at fixed $z$ in place of the normal limit.
+
+Finally put $L=\log(2N-1)$, take $d$ nearest to $\sqrt{2L/\log2}$,
+and $m=\lfloor((2N-1)^{1/d}+1)/2\rfloor$. The box fits in $[0,N)$.
+Here $\log m/d\to(\log2)/2$ and
+$m^{d-2}=(4+o(1))(2N-1)\exp(-d\log2-2L/d)$.
+The displacement of $d$ from its real optimum changes the exponent by
+$o(1)$. Substitution gives (A1). The comparison establishes a strict
+failure of the single-shell equivalent as a proposed unrestricted answer.

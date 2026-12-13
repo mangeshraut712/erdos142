@@ -1,0 +1,168 @@
+\section{How much of an extremizer can lie in a Bohr set?}
+\label{sec:official142-bohr-packing}
+Let $G$ be a finite cyclic group. Write $R_k(U)$ for the largest
+cardinality of a subset of $U\subseteq G$ containing no cyclic
+progression of length $k$ with nonzero step. This convention includes
+progressions whose entries repeat. For characters
+$\chi_i:G\to\mathbb R/\mathbb Z$, and positive widths $w_i$, set
+\[
+ B(w)=\{x\in G:\|\chi_i(x)\|\le w_i,\ 1\le i\le r\},\qquad
+ \beta=|B(w)|/|G|.
+\]
+There is an absolute $C$ such that for $r\ge1$ and every cyclically
+progression-free $A\subseteq G$,
+\[
+ \max_z |A\cap(z+B(w))|
+          \le \frac{C^r R_k(G)}{r_k(\lceil1/\beta\rceil)}.        \tag{B1}
+\]
+This estimate involves the actual size of the simultaneous character
+neighborhood, even for dependent characters and different widths.
+
+\paragraph{Selecting integer labels.}
+Any set of $t\ge1$ distinct vectors in $\mathbb Z^r$ has a
+$k$-term-progression-free subset of size at least $3r_k(t)/16$.
+Indeed, independently choose uniform $u\in\mathbb R/\mathbb Z$ and
+$\theta\in(\mathbb R/\mathbb Z)^r$, and map a vector $v$ to
+$u+\theta\cdot v$ modulo one. The images of two distinct vectors
+are independent uniform points: their difference is uniform because
+multiplication by a nonzero integer preserves uniform measure on the
+circle, and the independent translation makes the first image uniform
+conditionally on $\theta$.
+For an extremizer $E\subseteq[0,t)$ use the bins
+$[e/(2t),e/(2t)+1/(4t))$, $e\in E$. For the number $Z$ of images
+in any given bin, $\mathbb EZ=1/4$ and
+$\mathbb E[Z(Z-1)]=t(t-1)/(4t)^2\le1/16$.
+The indicator of $Z=1$ is at least $Z-Z(Z-1)$. Keep the one vector
+in each bin hit exactly once. The expected size is at least
+$3|E|/16$. In a progression of retained vectors write each image
+as $(e_j+v_j)/(2t)$, $0\le v_j<1/2$. Its second differences
+vanish modulo one. Since $|\Delta^2 v_j|<1$, the integral
+$\Delta^2 e_j$ is zero modulo $2t$, and $|\Delta^2 e_j|<2t$.
+Thus the $e_j$ themselves form an integer progression in $E$.
+They must agree, and then the original vectors agree by the unique
+hit rule. This proves the selection assertion.
+
+\paragraph{Translating a single piece.}
+Write $B=B(w)$ and $B'=B(32w)$. One has $|B'|\le65^r|B|$:
+partition the possible values of each coordinate on $B'$ into at most
+65 intervals of length at most $w_i$ in a lift to $[-1/2,1/2)$.
+Differences of points in the same product cell belong to $B$.
+Choose a maximal family $X$ of centers with pairwise differences
+outside $B'$. Their $B'$-translates cover $G$. Their $B$-translates
+are disjoint since $B-B\subseteq B'$. Hence
+$1/(65^r\beta)\le |X|\le 1/\beta$.
+
+Put $q_i=\lfloor1/(16w_i)\rfloor$ and use the coordinates with
+$q_i\ge4$. In each such coordinate choose an independent uniform
+rotation $u_i$. Retain a center $x$ if, in every used coordinate,
+$\chi_i(x)-u_i$ lies within $1/(16q_i)$ of $e_i/q_i$ for some
+integer $0\le e_i\le\lfloor q_i/4\rfloor$. The probability is
+at least $32^{-r}$, by adding the disjoint arc lengths in each
+coordinate. Choose rotations retaining $t\ge32^{-r}|X|$ centers.
+Their label vectors are distinct. Indeed centers with the same label
+differ by at most $1/(8q_i)\le 32w_i$ in each used coordinate;
+an unused coordinate has $32w_i>1/2$ and gives no restriction.
+If no coordinate is used, there can be only one center, and its empty
+label can be assigned the single integer label zero.
+
+For a point $y\in x+B$ above a retained center one has
+$q_i(\chi_i(y)-u_i)=e_i(x)+v_i(y)$ modulo $q_i$ with
+$|v_i(y)|\le1/16+q_iw_i\le1/8$. In any cyclic progression of such
+points, therefore, $\Delta^2 e_i=0$ modulo $q_i$ because
+$|\Delta^2 v_i|\le1/2$. As $|\Delta^2 e_i|\le q_i/2$, each
+coordinate of the labels forms an ordinary integer progression.
+Use the integer selection assertion on the $t$ labels. Every cyclic
+$k$-term progression in the union of the chosen translates now stays
+in one translate. There are at least $3r_k(t)/16$ chosen centers.
+For $n=\lceil1/\beta\rceil$, splitting $[0,n)$ into pieces of at
+most $t$ gives $r_k(n)\le\lceil n/t\rceil r_k(t)$, with
+$\lceil n/t\rceil\le3(65\cdot32)^r$. Thus there are at least
+$C^{-r}r_k(n)$ suitable translates, for a single absolute $C$.
+For any $S=A\cap(z+B)$ place the identical piece $S-z$ at each center.
+Their disjoint union is cyclically progression-free, so its cardinality
+is at most $R_k(G)$. This proves (B1).
+
+\paragraph{Relative and interval versions.}
+Let $B_0$ be a parent Bohr set with $r_0$ coordinates, and suppose
+$B$ lies inside its half-width version $B_0^-$. For any progression-free
+$A$ and every $z$,
+\[
+ |A\cap(z+B)|\le
+ \frac{C^{r+r_0} R_k(B_0)}
+      {r_k(\lceil |B_0|/|B|\rceil)}.                               \tag{B2}
+\]
+Choose the maximal separated centers only in $B_0^-$. Then
+$|X|\ge |B_0^-|/|B'|$, while $x+B\subseteq B_0$ for each center.
+Partitioning parent coordinate ranges into intervals of length
+at most half the parent width gives $|B_0|\le5^{r_0}|B_0^-|$.
+The same rotation and label proof, and interval splitting at
+$n=\lceil |B_0|/|B|\rceil$, give (B2).
+
+If $A$ attains $r_k(N)$, embed $[0,N)$ in $G=\mathbb Z/(2N+1)\mathbb Z$.
+There are no additional nonconstant progressions: integer second
+differences of representatives have magnitude less than $2N+1$.
+A uniform translate of $[0,N)$ meets any cyclic extremizer in mean
+$NR_k(G)/(2N+1)$ sites, so $R_k(G)\le (2+1/N)r_k(N)$. Applying (P2)
+in (B1), with $s=\lceil\log_2 k\rceil$, yields
+\[
+ \frac{|A\cap(z+B)|}{\beta |A|}
+       \le C^{r}\exp\!\left(O_k(1+(\log(1/\beta))^{1/s})\right).  \tag{B3}
+\]
+In particular a fixed number of characters cannot produce a
+$\beta^{-\eta}$-fold increase over the global mean along
+$\beta\to0$ for fixed $\eta>0$. This holds on every interval length.
+The same bound holds for the average on a translate of $B$ of
+$1_A*\nu$, relative to $|A|/|G|$, for any nonnegative probability
+density $\nu$, by averaging the translate bound. Hence a subgroup
+of growing index $Q$ cannot give a $\sqrt Q$-fold increase for a true
+interval extremizer, as would be needed to realize the bounded-height
+coset example of (U23). The estimate still allows an unbounded
+subpower increase, and gives no absolute bound for the unsmoothed
+third moment in (U21)--(U23).
+
+For the iteration proving (U11), local extremality can be imposed
+at the beginning of every step. On the initial full-group host,
+replace the embedded set by an extremizer for $R_3(G)$, which has at
+least its original size. Whenever the increment gives a translate of
+a new host $J$ (or $J/2$), translate its intersection with the current
+set back to that host and replace it by a set attaining the host's
+maximum. This preserves progression-freeness and only increases the
+new relative density. The next step uses just the current host, a
+progression-free indicator on the group, and its density on that
+host, so the replacements preserve each hypothesis. The time,
+rank and width bounds use the original lower density floor, which is
+preserved as well. Consequently (B2) may be applied along such a
+choice of iterates with $R_3(B_0)=|A|$ for the current parent.
+Precisely, if some eligible child of relative volume $1/T$ in the
+parent has density at least $T^\eta$ times the parent density, then
+\[
+  \eta\log T
+   \le (r+r_0)\log C+O_k(1+(\log(2T))^{1/s}).
+\]
+This required rank follows by dividing (B2) by the parent size and
+using (P2). It does not determine the behavior of spikes whose
+support is dispersed across all low-rank neighborhoods.
+
+\paragraph{Fourier mass on a progression of frequencies.}
+Let $A$ be an interval extremizer with the preceding cyclic embedding.
+For frequencies $\xi_1,\ldots,\xi_r$ and integers $h_i\ge1$ put
+$\mathcal F=\{\sum_i n_i\xi_i:|n_i|\le h_i\}$, counting each
+frequency only once. Write $\mu_A=|G|1_A/|A|$. At every $N$,
+\[
+ \sum_{\xi\in\mathcal F}|\widehat{\mu_A}(\xi)|^2
+ \le C^r\exp\!\left(O_k\!\left(
+           1+\Big(\sum_i\log(16rh_i)\Big)^{1/s}\right)\right).    \tag{B4}
+\]
+Take $w_i=1/(16rh_i)$ in the characters $\xi_i$.
+Every frequency in $\mathcal F$ has real part of its character at
+least $1/2$ throughout $B(w)$. Thus $|\widehat{\mu_B}|\ge1/2$
+on $\mathcal F$. Partition the phase torus into
+$\prod_i(16rh_i)$ equal boxes of side lengths $w_i$. Two independent
+uniform group points have probability at least the reciprocal of
+this count of falling in the same box, by Cauchy--Schwarz. Their
+difference is uniform and then belongs to $B$. This bounds
+$\log(1/\beta)$ by the sum in (B4). By Parseval the left side is at
+most $4\int |\mu_A*\mu_B|^2\le4\|\mu_A*\mu_B\|_\infty$.
+Apply (B3) to finish. In particular for fixed rank the Fourier mass
+grows more slowly than every positive power of the product of the
+side lengths as this product tends to infinity.

@@ -28,6 +28,11 @@ class TestVerificationSuite(unittest.TestCase):
     def test_recent_results_json_schema(self) -> None:
         """Results files must include status=passed and target_proved=False."""
         results = [
+            "RECURRENCE_CLOSURE_LEAN_20261109.json",
+            "QUADRATIC_BOHR_REGULARITY_20261109.json",
+            "CR26_ITERATION_INTEGRATION_20261109.json",
+            "CHIRP_RESIDUAL_LOW_MEAN_20261109.json",
+            "ALL_PAIR_OPERATOR_20261103.json",
             "GOWERS_U3_LOW_MEAN_20261024.json",
             "MULTISCALE_BOHR_OVERLAP_20261024.json",
             "BILINEAR_PAIR_INCIDENCE_20261024.json",
@@ -37,8 +42,7 @@ class TestVerificationSuite(unittest.TestCase):
         ]
         for fname in results:
             path = ROOT / "verification/results" / fname
-            if not path.exists():
-                continue
+            self.assertTrue(path.is_file(), fname)
             with self.subTest(file=fname):
                 data = json.loads(path.read_text(encoding="utf-8"))
                 self.assertEqual(data.get("status"), "passed")

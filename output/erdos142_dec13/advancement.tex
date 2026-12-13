@@ -1,0 +1,266 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.3pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Increasing a prescribed moment\\on one side of a progression}
+\author{Working paper on Erd\H{o}s problem 142}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A large mixed correlation often gives an increase in one of two autocorrelations. The choice of side matters when we hope to multiply successive increases. We prescribe a side, a distribution of shifts already in use, and any real moment order $s\ge2$. We obtain either a further increase by reweighting just those shifts, or a certificate on the other side showing where this attempt fails. The increase in the logarithm of the normalized $s$-norm and the loss in the size of the set of shifts are uniform in $s$. We give an application to three-term progressions and quantify the concentration needed to obstruct repeated increases.
+\end{abstract}
+
+\section{A finite model}
+
+Use a finite set $\Omega$ with positive masses, of total mass at most two. Write $[h]$ for its integral, without dividing by its mass. Let $L\ge1$. For two families of functions on this set assume
+\[
+ 0\le f_y,g_z\le e^L,\qquad [f_y]=[g_z]=1 .
+\]
+Indices range over finite sets. Fix a probability law $Q$ for $z$. For each $y$ let $Q_y$ be a probability law with $Q_y\le e^L Q$ pointwise. Think of the pairs $y,z$ with $Q_y(z)>0$ as edges on which $f_y$ and $g_z$ have very little overlap.
+
+Take any law $P$ for $y$, and any finite real $s\ge2$. Put
+\[
+ F=\E_P f_y,\qquad G_C=\E_{z\sim C}g_z,\qquad
+ b=[F^s],\qquad V=F^s/b,\qquad W=F^{s-2}/b .
+\]
+Here $F^0=1$ even at zero, and $V=W F^2$. H\"older gives $b\ge2^{1-s}$ and $[W]\le 2^{2/s}b^{-2/s}\le4$. Use $\|F\|_s=b^{1/s}$. We require
+\begin{equation}\label{diag}
+        [W F f_y g_z]\le1/32\quad\text{when }Q_y(z)>0 .
+\end{equation}
+This holds for all $s$ if $f_y g_z=0$ on the edges. The application below includes a small diagonal error.
+
+\begin{theorem}\label{step}
+For any $J\ge1$ at least one of the following conclusions holds.
+\begin{enumerate}
+\item A law $P'$ satisfies
+\begin{equation}\label{increase}
+ P'\le \exp(10^5 J L^2)P,\qquad
+ \log\|\E_{P'}f_y\|_s\ge\log\|F\|_s+\frac{1}{2048 J}.
+\end{equation}
+\item There are a law $C_0\le e^L Q$, finitely many laws $C_i\le e^{64 L^2}Q$, $i\ge1$, and probabilities $\theta_i$ summing to one such that
+\begin{equation}\label{obstacle}
+ \left[V\left(G_{C_0}-\frac{1}{8J}\sum_{i\ge1}\theta_i G_{C_i}^2\right)_+\right]<\frac14 .
+\end{equation}
+Here $x_+=\max(x,0)$.
+\end{enumerate}
+\end{theorem}
+
+The second alternative concerns simultaneous values at a common position of $\Omega$. For example on a set of $V$-mass greater than $1/2$, either $G_{C_0}<3/4$ or $\sum_i\theta_i G_{C_i}^2>2J$. Indeed if neither inequality holds, the integrand after the weight in \eqref{obstacle} is at least $1/2$.
+
+\section{Selecting a test on the current high values}
+
+For $0\le U\le V$ define
+\[
+ A(U)=\min_{C\le e^L Q}[U G_C],\qquad
+ B(U)=\max_{C\le e^{64 L^2} Q}[U G_C^2] .
+\]
+Optimization over $C$ always requires a probability law. We first prove that \eqref{increase} follows if for some $U$
+\begin{equation}\label{test}
+                      A(U)-B(U)/(8J)\ge1/4 .
+\end{equation}
+The maximum of the left side over $U$ equals the minimum of the left side of \eqref{obstacle} over the allowed choices. To see this, take the convex hull $\mathcal K$ of the functions $G_C^2$ in the second test. This hull is compact. In dimension $r$ a convex combination of more than $r+1$ vectors can be reduced by an affine dependence, changing the weights until a weight vanishes. Iteration gives the compact parametrization by at most $r+1$ vectors and their weights.
+
+For completeness define $\mathcal Z$ to be the compact convex set of functions $Z=G_{C_0}-K/(8J)$ with $K\in\mathcal K$ and $C_0\le e^LQ$. Then
+\[
+ \max_{0\le U\le V}\min_{Z\in\mathcal Z}[UZ]
+       =\min_{Z\in\mathcal Z}\max_{0\le U\le V}[UZ]
+       =\min_{Z\in\mathcal Z}[V Z_+] .
+\]
+Only the first equality needs proof. Let $U_1,\ldots,U_r$ list the vertices of the box of tests. For $a$ below the right-hand minimum, the compact convex set of vectors $([U_i Z])_i$ is disjoint from $(-\infty,a]^r$. Take closest points of these sets. The vector from the second point to the first separates the sets strictly by the directional derivatives of squared distance along segments. Its entries are nonnegative since the second set is unbounded downwards in every coordinate. Normalize their sum to one. The resulting convex combination of the $U_i$ gives a minimum strictly greater than $a$. Let $a$ increase to the right-hand minimum and use the immediate opposite inequality. Thus absence of a test proves \eqref{obstacle}.
+
+\section{A sampling calculation}\label{sample}
+
+Let $h_i$ be functions in $[0,e^L]$ with a law $R$ on the indices. Use any nonnegative weight $D$ with $[D]>0$. Under independent $i,j\sim R$ define
+\[
+ Z(i,j)=[D h_i h_j],\quad M_n=(\E Z^n)^{1/n},\quad C_D=e^{2L}[D] .
+\]
+Assume $n\ge1$ integral and $M_n>0$. For $0<\tau\le C_D$ there is a law $R'$ with
+\begin{equation}\label{samplefact}
+ \begin{aligned}
+ [D(\E_{R'}h_i)^2]&\ge M_n-\tau,\\
+ R'&\le (C_D/M_n)^{n/2}(C_D/\tau)^{1/2}R .
+ \end{aligned}
+\end{equation}
+
+Draw $n$ independent positions $x_j$ with density $D/[D]$ and form
+$w_i=e^{-nL}\prod_j h_i(x_j)$, $a=\E_R w_i$. Bias the sampling by $a^2/\E a^2$. Then $\E a^2=(M_n/C_D)^n$ before bias. In the biased experiment use the law $R'=w_i R/a$. The mean of its weighted square integral equals $\E Z^{n+1}/\E Z^n$, at least $M_n$ by the power mean inequality. This follows by expanding the square, which cancels $a^2$. The event $a<(M_n/C_D)^{n/2}(\tau/C_D)^{1/2}$ has biased probability at most $\tau/C_D$. Since every square integral is at most $C_D$, discarding that event proves \eqref{samplefact}. For the endpoint $\tau=C_D$ take $R'=R$.
+
+\section{Centering only the prescribed side}
+
+Fix $U$ satisfying \eqref{test}, write $A=A(U)$, $B=B(U)$, and set $v=1/(64J)$. Then $A\ge1/4$ and $B\le8JA$. Take the least even $m\ge10L$, so $m\le12L$.
+
+On the other side put $Z_g(z,z')=[U g_z g_{z'}]$. Its $m$-norm under independent $Q$ draws is at most $B+1/8$. Indeed this is immediate for norm at most $1/8$. Otherwise use \eqref{samplefact} with $\tau=1/8$ and $C_U\le e^{2L}$. The logarithm of the domination factor is at most $(m+1)(2L+\log8)/2\le64L^2$. This gives the assertion by the definition of $B$.
+
+For the prescribed side put
+\[
+ d_y=[W F f_y],\qquad Z_f(y,y')=[W f_y f_{y'}].
+\]
+Write $C_W=e^{2L}[W]\le4e^{2L}$. We have $\E_P d_y=1$ and $0\le d_y\le C_W$. Condition $P$ on $d_y\ge1-v/128$ to give a law $P_1$. The event has probability at least $v/(128C_W)$ by the mean and upper bound. Define the centered kernel
+\[
+ K(y,y')=[W(f_y-F)(f_{y'}-F)] .
+\]
+The center is still $F$ from the original $P$. On $\supp P_1$ we have
+\begin{equation}\label{center}
+ Z_f=K+d_y+d_{y'}-1\ \ge\ K+1-v/64 .
+\end{equation}
+
+Define $H(y,z)=[\sqrt{WU}(F-f_y)g_z]$. Under the joint law $P_1(y) Q_y(z)$ its mean is at least $A-1/32$. Indeed $\sqrt{WU}F=\sqrt{UV}\ge U$, the $z$ marginal is dominated by $e^L Q$, and $\sqrt{WU}\le WF$ gives the diagonal error in \eqref{diag}. The joint law has density at most $e^L$ relative to $P_1\otimes Q$. By H\"older,
+\[
+ \|H\|_{L^m(P_1\otimes Q)}\ge e^{-L/m}(A-1/32).
+\]
+On the other hand Cauchy--Schwarz gives
+\begin{equation}\label{mixed}
+ \|H\|_{L^m(P_1\otimes Q)}^2
+      \le \|K\|_{L^m(P_1^{\otimes2})}
+                              \|Z_g\|_{L^m(Q^{\otimes2})}.
+\end{equation}
+Expand the even power using $m$ independent integration variables with the original masses on $\Omega$. The integrand is the product of
+$\E_{P_1}\prod_i\sqrt{W(x_i)}(F(x_i)-f_y(x_i))$
+and $\E_Q\prod_i\sqrt{U(x_i)}g_z(x_i)$, with each factor evaluated inside its product. Squaring either function and integrating gives exactly the corresponding kernel moment.
+
+Consequently
+\[
+ \|K\|_m\ge
+   \frac{e^{-1/5}(A-1/32)^2}{8JA+1/8}
+ \ge\frac{(4/5)(7/8)^2 A}{(17/2)J}\ge v .
+\]
+For every integer $r\ge1$ we also have $\E_{P_1^{\otimes2}}K^r\ge0$. The same expansion gives the integral of a square, even when $r$ is odd and the kernel has negative values.
+
+\paragraph{An odd power outside an even power.}
+Choose the least odd $n\ge4m/v$. Then $n\le5m/v$. Since raising to an odd power is increasing on the whole real line, \eqref{center} and the nonnegative moments give
+\[
+ \E Z_f^n\ge \E (K+1-v/64)^n
+      \ge {n\choose m}(1-v/64)^{n-m}v^m
+      \ge (1-v/64)^n4^m .
+\]
+Here $\binom nm\ge(n/m)^m$ follows by comparing the factors $(n-j)/(m-j)$. Thus
+\[
+      \|Z_f\|_n\ge (1-v/64)(1+v\log(4)/5)>1+v/4 .
+\]
+For the strict inequality one may use $v\le1$ and $\log4> 4/3$, the latter by integrating $1/x$ on $[1,2]$ against its tangent lower bound at $3/2$.
+
+Apply \eqref{samplefact} to $P_1,f,W$ with $\tau=v/16$. This gives $P'$ and $F'=\E_{P'} f_y$ such that $[W(F')^2]\ge1+3v/16$. Its logarithmic cost relative to $P$ is at most
+\[
+ \log(128C_W/v)+(n/2)\log C_W+\tfrac12\log(16 C_W/v)
+                      \le10^5 J L^2 .
+\]
+Indeed $n\le3840 JL$, $\log C_W\le4L$, and $\log J\le J$.
+Finally H\"older gives
+\[
+   [W(F')^2]=\frac{[F^{s-2}(F')^2]}{[F^s]}
+                    \le\left(\frac{\|F'\|_s}{\|F\|_s}\right)^2 .
+\]
+This is equality for $s=2$. The inequality $\log(1+x)\ge x/2$ on $[0,1]$ proves \eqref{increase}. This completes the proof of Theorem~\ref{step}.
+
+\section{A concentration test and a nested sequence}
+
+Suppose $R,T\ge1$ and
+\begin{equation}\label{twoscales}
+ \begin{aligned}
+  [1]&\le1+1/(256R^2),\\
+  [G_C^2]&\le1+1/(256R^2) &&(C\le e^L Q),\\
+  [G_C^4]^{1/2}&\le T &&(C\le e^{64L^2} Q).
+ \end{aligned}
+\end{equation}
+The first line refers to the total mass of $\Omega$. Set $J=RT$.
+
+\begin{corollary}\label{peak}
+Under \eqref{diag} and \eqref{twoscales} at least one of the following holds.
+\begin{enumerate}
+\item The prescribed moment increases as in \eqref{increase}.
+\item More than half its mass occurs at values with $V>R^2$. In particular
+\[
+    [1_{\{V>R^2\}}]\le1/R^2,\qquad
+    [F^{2s}]>(R^2/2)[F^s]^2.
+\]
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Take $U=V 1_{\{V\le R^2\}}$. If the second conclusion fails then $[U]\ge1/2$ and $[U^2]\le R^2$. At the first cost in \eqref{twoscales}, $[(G_C-1)^2]\le1/(128R^2)$ since $[G_C]=1$. By Cauchy--Schwarz, $A(U)\ge1/2-1/8$ and $B(U)\le RT$. Hence \eqref{test} holds. The two consequences of concentration follow by integrating $V$ and $V^2$ on the indicated set.
+\end{proof}
+
+For any prior law $P_0$ define the cost and gain of a new law $P$ supported there by
+\[
+ d(P)=\log\max_{P_0(y)>0}\frac{P(y)}{P_0(y)},\qquad
+ a(P)=\log\|\E_P f_y\|_s .
+\]
+If \eqref{diag} holds for every law used, start at $P_0$ and repeat the increases while the concentration conclusion fails. At every attained $P$,
+\begin{equation}\label{budget}
+             d(P)\le 3\cdot10^8 (RT)^2 L^2\big(a(P)-a(P_0)\big).
+\end{equation}
+Indeed after $j$ increases $d(P)\le10^5 RT L^2 j$ and $a(P)-a(P_0)\ge j/(2048 RT)$. Moreover $a(P_0)\ge-\log 2$ and $a(P)\le L$ by the mass and the pointwise bound. The sequence therefore reaches a concentrated moment in at most $\lfloor2048 RT(L+\log 2)\rfloor$ increases. Each reweighting is absolutely continuous with respect to the preceding law. This nested choice can preserve any restriction on the allowed indices.
+
+There is a useful statement for \emph{every} maximizing law. In the same setting, for
+\[
+        H=10^9 (RT)^2 L^2,\qquad
+        \mathcal E(P)=a(P)-d(P)/H ,
+\]
+every law within $1/(4096RT)$ of the maximum of $\mathcal E$ has the concentration property. Otherwise \eqref{increase} would improve its score by at least
+\[
+        \frac{1}{2048RT}-\frac{1}{10^4 RT}>\frac{1}{4096RT}.
+\]
+The maximum exists on the compact simplex over $\supp P_0$.
+
+\section{The three-term application}
+
+Here is one explicit instantiation. Let $I$ be the indicator of a set in an odd cyclic group with no nonconstant modular three-term progression. The inverse of two in this group is used for division by two. Embed an interval of length $N$ into a circle of order $2N+1$ to obtain this condition from ordinary progression avoidance. Choose finite nonempty sets $B,U_0,V_0$ and a set $\Omega$ with
+\[
+       (B-U_0)\cup(B-V_0)\subseteq\Omega .
+\]
+Sites in $\Omega$ have mass $1/|B|$. Fix a center $a_0$, and write
+\[
+ \alpha=\E_{x\in B}I(a_0+x),\qquad
+ \beta=\E_{x\in B}I(a_0+x/2) .
+\]
+Assume $\min(\alpha,\beta)\ge e^{-L}$. Use the families
+\[
+ f_y(x)=\frac{1_B(x+y) I(a_0+x+y)}{\alpha},\qquad
+ g_z(x)=\frac{1_B(x+z) I(a_0+(x+z)/2)}{\beta}
+ \qquad(y\in U_0,\ z\in V_0).
+\]
+Their integrals are one. Let $Q$ be uniform on $V_0$. Require a nonempty set $S$ of shifts with
+\[
+       U_0+S\subseteq V_0,\qquad
+       I(a_0+h)=1\ (h\in S),\qquad |S|\ge e^{-L}|V_0| .
+\]
+For $Q_y$ take the uniform law on $y+S$. Then $Q_y\le e^L Q$. If $z=y+h$ is in its support and $f_y(x)g_z(x)>0$, the sites
+\[
+              a_0+x+y,\quad a_0+(x+z)/2,\quad a_0+h
+\]
+form a progression in the occupied set. Thus $x=h-y$ is the only possible contribution. Since $WF\le e^{(s-1)L}2^{s-1}$, the hypothesis \eqref{diag} follows for every $P$ if
+\begin{equation}\label{size}
+              |B|\ge32\cdot 2^{s-1}e^{(s+1)L}.
+\end{equation}
+
+One can also put $g$ on the prescribed side with shifts in $U_0$. Use $f$ on the other side with shifts in $V_0$. The conditional shifts on that side must now be $y-S$, so one requires $U_0-S\subseteq V_0$. For $z=y-h$ the sites are $a_0+x+z,\ a_0+(x+y)/2,\ a_0+h$. The unique possible contribution has $x=h-z$. The same estimate applies.
+
+\paragraph{Relation to the local neighborhoods.}
+For example take the symmetric regular neighborhoods from the accompanying note on convolution bounds. Use $\Omega=B^+$, $V_0$ sufficiently narrow that $B+V_0\subset B^+$, and $U_0$ a still narrower regular set for which $U_0+V_0^-\subseteq V_0$. Take $S$ to consist of the occupied displacements in $V_0^-$. Only the relative size of $S$ is needed. The center selection in the length-three argument there works with the uniform law on $V_0^-$ in place of the difference law for the third average. Indeed the upper density test is now on translates of $V_0^-$ itself. For the lower mean the entire support still moves the old coordinates by less than the width of the inner strip, and the very same boundary count applies. If the upper tests fail to give an increase, this gives density at least $0.999$ times the parent density on $V_0^-$ as well as in the two averages on $B$. Regularity gives $|V_0^-|\ge(1-\varepsilon)|V_0|$. Thus one may use $L=\log(4/\text{parent density})$. The mass condition in \eqref{twoscales} requires regularity error at most $1/(256R^2)$.
+
+The two norm bounds in \eqref{twoscales} are additional hypotheses. A failure is itself a test for the companion note. For instance, fix $R,T\ge 2$. If $[G_C^2]>1+1/(256R^2)$ at the smaller cost, take $\delta$ less than half the logarithm of that lower bound and $\Lambda=C_R L$ with $C_R$ sufficiently large. The input is the normalized second family on $B$ and the shift law is reflected because of the sign of translation. The cost relative to $V_0^+$ differs from that relative to $Q$ by $\log(|V_0^+|/|V_0|)$. The local alternative gives a positive log gain and $O_R(L g\log(2L))$ additional frequencies for log gain $g$. For a failure of the fourth moment test, use order four and $\Lambda=C_T L^2$, with $\delta$ smaller than $\min(1,\log T)$. Both invocations use regularity and width conditions at the corresponding tolerance. One can arrange these simultaneously for fixed $R,T$ by making the regularity error and all width ratios small enough at the outset.
+
+\paragraph{What the argument does not supply.}
+The progress in \eqref{budget} concerns a norm of a convolution. It is not a sequence of increases of the density on nested arithmetic progressions. For $s=2$, if $a(P)$ grows, then the energy in the companion argument grows at twice that rate. But a large part of the energy can move into a very small part of the underlying set before many increases have occurred. The alternative \eqref{obstacle} identifies exactly the failure of the sufficient test \eqref{test}. It need not prevent other ways of increasing the norm. We have no uniform exclusion of this concentration, and no improved unconditional exponent for $r_3(N)$ from the present result.
+
+\paragraph{Context.}
+Power averages of intersections and the nonnegativity of moments of a Gram kernel are used in the accompanying note and in work on quantitative progression bounds. See also R.~Raghavan, \emph{Improved Bounds for 3-Progressions}, arXiv:2603.27045v3. Here we center at a prescribed distribution, use an odd moment to retain a signed comparison after conditioning, and match the two weights to a real moment order. The proof above is self-contained up to the stated connections with the companion note. No claim about priority is made.
+\end{document}

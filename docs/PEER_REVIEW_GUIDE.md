@@ -1,10 +1,12 @@
-<!-- SPDX-License-Identifier: Apache-2.0 -->
-<!-- Copyright 2026 Mangesh Raut -->
+# Reviewing a working paper
 
-# Review guide: incomplete proof
+Choose one [paper](../output/erdos142_dec13/README.md) and record its filename, section, equation and Git commit. Each paper starts its own numbering. The [study guide](STUDY.md) lists the important dependencies.
 
-Updated 22 October 2026. **Target OPEN; closure claims withdrawn.**
+- **Analytic claims.** Restate all hypotheses. Check which variables are fixed, whether constants are uniform, and where the proof takes a limit. For an estimate on the logarithm of the reciprocal density, check the direction after exponentiating.
+- **Computer-assisted steps.** Identify the exact finite statement used by the argument. Compare the recurrence, rounding directions, mesh endpoints and stopping condition with the code. Try perturbing the claimed margin in a disposable checkout.
+- **Finite examples.** Give the set, modulus or interval, forbidden steps, and a minimal script. A large collection of examples can expose an error without establishing a universal statement.
+- **Formal statements.** Inspect the hypotheses and imported theorems in the [Lean notes](../formalization/lean/README.md). Distinguish a source audit, a kernel replay and the translation from the intended mathematics.
 
-Reviewers should first inspect the [correction](audits/OCT21_CLOSURE_CORRECTION_20261021.md). The repository is not presenting a completed proof awaiting certification. Check the direction of the norm inequality, the uncontrolled cubic term, the concentration hypothesis, and all eligibility conditions. Finite verification and Lean groundwork certify no asymptotic conclusion.
+For the older independent argument, begin with the [October correction](audits/OCT21_CLOSURE_CORRECTION_20261021.md), [chirp counterexample](audits/CR26_CANONICAL_CEILING_20261211.md) and [quarter-cell correction](audits/GEOMETRY_20261211.md).
 
-The [latest checkpoint](../checkpoints/AUTONOMOUS_CHECKPOINT_20261103.json) records source hashes and verification scope. Original notes remain in [audits](audits/); superseded versions are preserved in [history](../history/proof_audit_20261021/).
+Report a concrete gap through the [mathematical audit template](https://github.com/mangeshraut712/erdos142/issues/new?template=mathematical_audit.md). Include the first unsupported implication, its consequences and a proposed correction if available.

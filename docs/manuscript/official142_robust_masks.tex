@@ -1,0 +1,624 @@
+\section{Rare exceptional triples and thin slabs in varying dimension}
+\label{sec:official142-robust-masks}
+
+A volume bound based on exact torsion triples leaves open the effect
+of exceptions of tiny Haar probability. We give two estimates that
+address this issue. The first allows the midpoint inequality to fail
+on a small set of triples. The second counts progressions directly in
+a thin slab, without imposing any sign on the defect. It gives an
+order restriction for a random rotation followed by a first-moment
+deletion estimate, including for supports that are not products.
+
+\paragraph{Coordinates and the finite bound.}
+Write $z=(j+y)/m\in\mathbb T^d$ with integer $m\ge1$,
+$j\in\{0,\ldots,m-1\}^d$ and $y\in[0,1)^d$.
+For a measurable support $H$ let $H_j$ be the corresponding set of
+$y$ in chart $j$, and $\alpha=\mu(H)$. Use the potential
+$F(z)=f(y)$ with
+\[
+   f(y)-\|y\|_2^2/d\ \text{convex},\qquad
+   |f(y)-f(y')|\le\Lambda\|y-y'\|_\infty,\qquad \Lambda\ge1.
+\]
+One may rescale a given potential and its slab width together to obtain
+this normalization. We use its continuous extension to the closed
+cube. Fix an odd prime $p$ not dividing $m$ and put
+\[
+   B_p=\inf_{0<x<1} x^{-(p-1)/3}\frac{1+x+\cdots+x^{p-1}}p .
+\]
+By the finite argument of (T16), a subset of $\mathbb F_p^r$ with a
+real potential of strictly positive defect on all nonconstant triples
+has size at most $p^rB_p^r$. This uses the word classes and the limit
+in the number of copies at fixed $p$, before the limit in primes.
+It applies in particular to a progression-free set. On any translate
+of an $r$-dimensional subspace of the $p$-grid, its nonconstant
+progressions have nonzero step in that subspace. Hence a measurable
+subset of the torus of mass greater than $B_p^r$ has a nonconstant
+progression with such step, by averaging grid translates. The same
+averaging rules out strict positivity at all those steps.
+Taking $x=\exp(-1/(p-1))$ and bounding $e^{-u}$ on $[0,1]$ by its
+endpoint chord gives $B_p\le e^{1/3}(1+e^{-1})/2<0.96$.
+
+\paragraph{Perturbing an exceptional torsion step.}
+Let $q_-$ be the probability for independent Haar $z,h$ that
+$z,z\pm h\in H$ and $F(z-h)+F(z+h)-2F(z)\le0$.
+For $0<\rho\le1/4$ use uniform noise $U\in[-\rho,\rho]^d$ and,
+when $\alpha>0$, put
+\[
+  \omega=\frac{1}{m^d\alpha}\sum_j
+      \mathbb E_U |H_j\mathbin{\triangle}(H_j+U)| .
+\]
+These translations are in $\mathbb R^d$ with zero extension of the
+sets. We claim
+\[
+  \alpha\le B_p^d+(32+256dp\Lambda)\omega\alpha
+                    +32\left(\frac{m}{2\rho}\right)^d q_- .
+                                                               \tag{T26}
+\]
+For instance, if the middle term is at most $\alpha/2$, the
+probability $q_-$ must be at least
+$(2\rho/m)^d(\alpha/2-B_p^d)/32$ whenever the numerator is positive.
+
+For each interior $y$ choose a supporting gradient $g_y$ with
+$\|g_y\|_1\le\Lambda$ and
+\[
+ f(w)\ge f(y)+g_y\cdot(w-y)+\|w-y\|_2^2/d
+                    \quad(w\in[0,1]^d).
+\]
+For completeness, convolve with a smooth probability kernel of
+shrinking support on the correspondingly shrunken cube.
+The same strong convexity holds there, since translating the
+quadratic adds just an affine function after subtracting the original
+quadratic. The gradients have $\ell^1$ norm at most $\Lambda$.
+A subsequential limit at $y$ gives the displayed inequality, first
+at every interior $w$, then at the boundary by continuity.
+The supremum of the ordinary affine supports
+$f(y)+g_y\cdot(w-y)$ over interior $y$ gives a convex
+$\Lambda$-Lipschitz extension $\widetilde f$ to all of $\mathbb R^d$.
+Strong convexity is used only inside the cube.
+
+For fixed $u$, let $a(y)=\widetilde f(y+u)-\widetilde f(y)$.
+The symmetric second difference $a(y)-a(y-u)$ is nonnegative.
+Integrating over $H_j$ gives
+\[
+ \int_{\mathbb R^d}
+   (\mathbf1_{H_j}(y)-\mathbf1_{H_j}(y+u))a(y)\,dy
+       \le \Lambda\|u\|_\infty |H_j\mathbin{\triangle}(H_j+u)| .
+\]
+Delete from $H$ the null chart boundaries and sites for which either
+$\Pr(y+U\notin H_j)>1/64$ or the mean symmetric second difference
+exceeds $\rho/(256dp)$. The first deletion costs at most
+$32\alpha\omega$ because the mean exit measure is half the symmetric
+difference. The second costs at most $256dp\Lambda\alpha\omega$.
+For any remaining site and its chosen gradient the nonnegative remainder
+$\widetilde f(y+U)-f(y)-g_y\cdot U$ has mean at most
+$\rho/(256dp)$ by noise symmetry. No measurability of a gradient
+selection is needed for the deletions.
+
+Suppose there is a retained triple of nonpositive defect with nonzero
+$p$-grid step $a$. Write $y_+,y_-$ for its projected endpoints.
+Their difference modulo one is $2ma$, so
+$\|y_+-y_-\|_2\ge1/p$. The two supporting inequalities yield
+$\|g_{y_+}-g_{y_-}\|_2\ge2/(dp)$. With $g$ this gradient difference
+put $X=g\cdot U$. Then $\mathbb E X^2=\rho^2\|g\|_2^2/3$ and
+$\mathbb E X^4\le3(\mathbb E X^2)^2$ by expansion using independence.
+Cauchy--Schwarz on $X^2$ above $3\mathbb E X^2/16$, followed by
+symmetry, gives
+\[
+  \Pr(X\le-\rho\|g\|_2/4)\ge(1-3/16)^2/6>1/10 .
+\]
+At the perturbed step $a+U/m$ the two projected endpoint shifts are
+$U,-U$. With probability at least $1-1/32$ both stay in their
+original support charts. Their two remainders sum to at most
+$\rho/(2dp)$ except with probability at most $1/64$, by Markov's
+inequality. Consequently with probability at least $1/32$ the
+perturbed triple is in $H$ and still has nonpositive defect.
+This estimate is at the fixed midpoint and needs no independence
+between the two remainder events.
+
+The step $a+U/m$ has density at most $(m/(2\rho))^d$ relative to Haar.
+Thus each midpoint of such an exceptional grid triple has conditional
+bad-step probability at least $(2\rho/m)^d/32$. Delete all midpoints
+meeting that threshold, at cost at most $32(m/(2\rho))^dq_-$.
+One offending step suffices per midpoint, so no factor counting all
+grid steps is needed. Strict positivity now holds on every remaining
+nonconstant $p$-grid triple, proving (T26). These arguments can be
+made with Borel representatives of the support, since the Haar
+probabilities and translation integrals are unchanged by null
+modifications. In particular the step sections used for the final
+deletion can be taken measurable at every midpoint.
+
+\paragraph{Counting actual progressions in a slab.}
+Let $S=H\cap\{F\in I\}$ for a closed interval $I$ of length $W>0$,
+and put
+\[
+       Q(S)=\Pr_{z,h}(z,z-h,z+h\in S)
+\]
+for independent Haar $z,h$. A point of $H$ is called deep for
+parameter $D\ge1$ if it has radii $0<r_i\le1$ with
+\[
+      y+\prod_{i=1}^d[-r_i,r_i]\subset H_j,\qquad
+                         \prod_i r_i\ge e^{-Dd}.
+\]
+The box need only lie in the support chart, not in the slab.
+Use any measurable collection of such points in $S$ with measurably
+assigned radii, and denote its mass by $\beta$. In particular one
+may take all points admitting rational radii with the box lying
+in the interior and choose the first qualifying box from a fixed
+enumeration. In this paragraph $D$ is a thickness parameter.
+
+Suppose $N\to\infty$, $L=\log N$, and the supports, potentials,
+dimension, prime, and all parameters may vary with $N$. Then
+\[
+ \begin{gathered}
+  d\big(D+\log(mp\Lambda)\big)=o(L),\qquad Q(S)\le N^{-1+o(1)}
+  \\
+  \Longrightarrow\qquad \log(1/\beta)\gg\sqrt L .
+ \end{gathered}                                                   \tag{T27}
+\]
+We use $\log(1/0)=+\infty$. Neither strict positivity nor a
+bound on $q_-$ is assumed here. We prove the assertion by ruling out
+any subsequence with $\log(1/\beta)=o(\sqrt L)$.
+
+\paragraph{A small box and the dimension.}
+On any line parallel to a coordinate axis the set where $f$ lies
+in an interval of length $b>0$ has length at most $2\sqrt{db}$.
+Indeed from a minimizer on that line, on each ray the function
+minus the squared distance from the minimizer divided by $d$ is
+convex and has nonnegative initial right slope. The difference of
+squared distances at two points on that ray is at least their
+squared separation. Integrate this one-dimensional bound over the
+other coordinates and sum the chart weights $m^{-d}$.
+
+The range of $f$ has length at most $\Lambda$, so we may first clip
+$I$ to this range and use the resulting length $W\le\Lambda$.
+For $\beta>0$ it is positive. Take $b=\beta^2/(100d)$.
+Removing the two end strips of width $b$ leaves at least
+$0.6\beta$ of the chosen points, in particular $W\ge2b$.
+At one such point perturb the center and the zero step independently
+in physical coordinate $i$ by amounts at most $br_i/(4m\Lambda)$.
+All three resulting points remain in $S$ by the box condition
+and the Lipschitz bound. Hence
+\[
+       Q(S)\ge e^{-2Dd}\left(\frac b{2m\Lambda}\right)^{2d}.
+\]
+If $d=O(\sqrt L)$ and $\log(1/\beta)=o(\sqrt L)$, this is
+$\exp(-o(L))$, a contradiction. Thus along the supposed subsequence
+$d/\sqrt L\to\infty$ after excluding any bounded-ratio subsequence.
+In particular $\log(1/\beta)=o(d)$ and
+$D+\log(mp\Lambda)=o(d)$.
+
+\paragraph{A separated triple with room to move.}
+Set
+\[
+ \begin{gathered}
+ s=e^{-65536D},\quad b_0=1/(192p^2),\quad
+ R=\min(s/16,b_0/(64\Lambda)),\quad
+ \sigma=b_0^2/(16\Lambda),\\
+ \tau=\sigma R/(128\Lambda),\qquad
+ W_0=\sigma R/64,\qquad M=\lceil\Lambda/W_0\rceil.
+ \end{gathered}
+\]
+Divide $I$ into $M$ equal subintervals of width $w=W/M\le W_0$.
+One contains a collection of chosen points of mass at least
+$\beta/M$. Endpoint conventions are immaterial since we may close
+the chosen interval. We have $\log M=O(D+\log(p\Lambda))=o(d)$.
+
+At every chosen point at most $d/65536$ coordinates have $r_i<s$.
+A uniform subset $J$ of $n=\lfloor d/2\rfloor$ coordinates avoids
+all such indices with probability at least
+$(1-1/32768)^n\ge e^{-d/32768}$, by drawing without replacement.
+Some fixed $J$ thus leaves mass at least
+$e^{-d/32768}\beta/M$ with all radii on $J$ at least $s$.
+
+There is a linear subspace of $\mathbb F_p^J$ of dimension
+$k=\lfloor n/8\rfloor$ whose nonzero elements have at least $n/8$
+nonzero entries. For a uniform random linear map from
+$\mathbb F_p^k$ to $\mathbb F_p^J$, each nonzero input has uniform
+image. The probability that some such image has fewer than $n/8$
+nonzero entries is at most
+$p^k2^np^{-7n/8}\le(2p^{-3/4})^n<1$, counting possible supports.
+Avoidance of this event also gives injectivity.
+Embed the subspace in the $p$-grid by zero extension outside $J$.
+For large $d$, $k\ge d/48$, so
+$B_p^k\le e^{-d/1200}<e^{-d/32768}\beta/M$.
+The finite bound supplies a nonconstant grid progression
+$z+ih$ for $i=-1,0,1$ in the chosen collection.
+
+Write $y_i$ for its three projected points. Each pair agrees outside
+$J$ and satisfies
+\[
+                    \|y_i-y_j\|_2^2/d\ge1/(24p^2)\quad(i\ne j).
+\]
+Indeed $m$ and $2m$ are invertible modulo $p$, so every changing
+coordinate in either step or double step contributes at least
+$1/p^2$ in squared distance. This also covers $p=3$.
+We use $n\ge d/3$. Let $A$ be the $d$ by $3$ matrix with one
+oriented difference $y_i-y_j$ for each unordered pair as its columns.
+Each entry has absolute value at most one. Linear dependence of
+these columns is allowed.
+
+\paragraph{Six parameters to correct the three levels.}
+Write $r_l$ for the minimum of the three radii in coordinate $l$.
+Then $\prod_l r_l\ge e^{-3Dd}$ and $r_l\ge s$ on $J$.
+Choose vectors $a,b'$ with $|a_l|,|b'_l|\le\tau r_l$.
+For $\theta=(u,v)\in[-R,R]^6$ with $u,v\in\mathbb R^3$ put
+\[
+       Y_i(\theta)=y_i+a+i b'+A(u+i v),\qquad i=-1,0,1 .
+\]
+The displacement is at most $2\tau+6R\le8R$ in sup norm.
+On $J$ this is at most $s/2$, and off $J$ it is at most
+$2\tau r_l$ in coordinate $l$. All points therefore stay in their
+support charts, a positive distance from the boundary of the cube.
+The minimum distance can depend on the three original points.
+
+Smooth $f$ by convolution on a sufficiently slightly shrunken cube
+containing all these points and the $y_i$. Use a smooth nonnegative
+kernel of integral one supported in a ball small enough that the
+resulting $f_1$ has $|f_1-f|\le w/32$ there. It has the same strong
+convexity and Lipschitz bounds as in the proof of (T26).
+For each $\theta$, put $g_i=\nabla f_1(Y_i(\theta))$.
+The three original values of $f$ belong to the same interval of
+width $w$. For $i\ne j$, strong convexity gives
+\[
+ \begin{aligned}
+  g_i\cdot(y_i-y_j)
+  &\ge \|Y_i(\theta)-y_j\|_2^2/d
+                        -w-2w/32-16\Lambda R \\
+  &\ge 1/(96p^2)-17w/16-16\Lambda R\ge b_0 .
+ \end{aligned}
+\]
+The first bound compares $f_1(Y_i)$ with $f_1(y_j)$ and moves the
+gradient pairing back from $Y_i$ to $y_i$. Each move costs at
+most $8\Lambda R$. For the second bound, $8R\le1/(2\sqrt{24}p)$
+preserves at least half the original distance. The final inequality
+uses $w\le\sigma R/64$ and $64\Lambda R\le b_0$.
+
+Set $v_i=A^{\mathsf T}g_i$. Their Euclidean norms are at most
+$\sqrt3\Lambda\le2\Lambda$. For each pair there is a common
+coordinate in which $v_i,v_j$ have opposite signs and absolute
+values at least $b_0$, by the two oriented inequalities on that
+chord. Let $G(\theta)$ be the three-vector of values $f_1(Y_i)$.
+For every unit three-vector $\lambda$,
+\[
+                   \|(DG(\theta))^{\mathsf T}\lambda\|_2\ge\sigma .
+                                                               \tag{T28}
+\]
+To prove this put $t_{-1}=\lambda_{-1}$, $t_0=-\lambda_0/2$,
+$t_1=\lambda_1$ and $a_i=t_i v_i$.
+The two halves of the vector on the left are
+$a_{-1}+a_1-2a_0$ and $a_1-a_{-1}$. If its norm is $U$, every
+pair of the $a_i$ is at distance at most $U$. Two of the $t_i$
+have the same weak sign. On their common chord coordinate the
+distance is at least $b_0$ times the sum of their absolute values.
+Thus both have magnitude at most $U/b_0$. By comparison with one
+of them the remaining magnitude is at most
+$(U+2\Lambda U/b_0)/b_0\le3\Lambda U/b_0^2$.
+Since $1\le\sqrt6\max_i|t_i|$, this proves (T28).
+
+Let $T$ be the three-vector whose entries all equal the center
+of the chosen subinterval. At zero correction,
+$\|G(0)-T\|_2\le\sqrt3(w/2+w/32+2\Lambda\tau)<\sigma R/4$.
+Minimize
+\[
+             \|G(\theta)-T\|_2+(\sigma/2)\|\theta\|_2
+\]
+on the closed Euclidean ball of radius $R$ in six dimensions.
+Any minimizer has norm less than $R/2$. If the first term is
+positive there, its gradient has norm at least $\sigma$ by (T28).
+Moving a small amount opposite this gradient decreases the first
+term faster than the penalty can increase, even at the origin.
+Thus some $\theta_*$ of norm less than $R/2$ has $G(\theta_*)=T$.
+For $\|\theta-\theta_*\|_\infty\le w/(32\Lambda)$ the unsmoothed
+values remain in the chosen subinterval, since the additional
+error is at most $6w/32$ besides the smoothing error $w/32$.
+This smaller box lies inside $[-R,R]^6$.
+
+\paragraph{Volume and conclusion.}
+Take $a,b'$ independently uniform in their boxes and $\theta$
+independently uniform in $[-R,R]^6$. The perturbed physical center
+and step are
+\[
+        z'=z+(a+Au)/m,\qquad h'=h+(b'+Av)/m
+                            \pmod{\mathbb Z^d}.
+\]
+Their projected points are exactly the $Y_i$ since no chart
+boundary is crossed. Conditioning on $a,b'$ gives probability at
+least $(w/(32\Lambda R))^6$ that all three points belong to $S$.
+In the reverse conditioning, for fixed $\theta$ the independent
+boxes in $a,b'$ give a joint density relative to Haar at most
+$(m/(2\tau))^{2d}(\prod_l r_l)^{-2}$.
+Each physical coordinate interval has length $2\tau r_l/m<1$,
+so reduction modulo one preserves this density bound. In particular
+no determinant of $A$ and no measurable choice of $\theta_*$ are
+needed. Comparing the two bounds gives
+\[
+     Q(S)\ge e^{-6Dd}\left(\frac{2\tau}{m}\right)^{2d}
+                      \left(\frac{w}{32\Lambda R}\right)^6 .
+                                                               \tag{T29}
+\]
+Here $\log(m/(2\tau))=O(D+\log(mp\Lambda))$.
+Also $w=W/M\ge2b/M$ with $b=\beta^2/(100d)$, so
+$\log(32\Lambda R/w)\le O(D+\log(dp\Lambda)+\log(1/\beta))$.
+Under the assumed bounds this again gives $Q(S)\ge\exp(-o(L))$,
+the contradiction proving (T27).
+
+\paragraph{Full charts and the scope of the restriction.}
+For $H=\mathbb T^d$ let $\alpha_S=\mu(S)>0$.
+The radii $r_l=\min(y_l,1-y_l)/2$ obey
+$\int_{[0,1)^d}(\prod_l r_l)^{-1/2}\,dy=4^d$.
+With $D=6+2\log(4/\alpha_S)/d$, Markov's inequality leaves
+at least $\alpha_S/2$ of deep mass. Thus
+$d(1+\log(mp\Lambda))=o(L)$ and $Q(S)\le N^{-1+o(1)}$
+imply $\log(1/\alpha_S)\gg\sqrt L$.
+Indeed on any contrary subsequence $\log(1/\alpha_S)=o(\sqrt L)$,
+this choice also gives $dD=o(L)$, as required in (T27).
+
+The same conclusion holds if each $H_j$ is a union of at most $J$
+axis-parallel boxes with $\log J=o(L)$. The boxes can overlap.
+For an interior point of a box $B$ take $r_l$ to be half the distance
+to the nearer of its two faces perpendicular to coordinate $l$.
+By rescaling the preceding integral in each coordinate,
+\[
+       \int_B (\textstyle\prod_l r_l)^{-1/2}\,dy
+                  =4^d\sqrt{|B|}\le4^d .
+\]
+Ignore the null boundaries and choose the first containing box on
+each chart. Summing these upper bounds with the chart weights
+$m^{-d}$ gives at most $J4^d$ on the support.
+Now $D=6+2\log(4J/\alpha_S)/d$ leaves at least $\alpha_S/2$ of
+deep mass and again satisfies $dD=o(L)$ on any contrary subsequence.
+
+For independent Haar $x,\theta$, keep integers $j$ with
+$x+j\theta\in S$. The expected population is $N\mu(S)$ and
+the expected number of positive-step progressions is
+$\lfloor(N-1)^2/4\rfloor Q(S)$, by independence of the midpoint
+and the step on the torus. To make the second expectation smaller
+than the first one needs $Q(S)=O(1/N)$.
+Thus (T27) limits this particular deletion estimate if a comparable
+fraction of the slab has the stated boxes. It permits a different
+behavior for carefully chosen rotations, more efficient deletion,
+supports with too little interior, or potentials outside the
+hypotheses. It does not bound the unrestricted $r_3(N)$ from above.
+
+\subsection{An explicit coefficient from tangential steps}
+
+Let $B$ be the infimum in (T16) and put $b_*=\log(1/B)>0$.
+Keep $D$ and the mass $\beta$ of the chosen deep points in $S$
+as in (T27). The prime used here will be chosen in the proof. Then
+\[
+ \begin{gathered}
+ d(D+\log(m\Lambda))=o(L),\qquad Q(S)\le N^{-1+o(1)}
+ \\
+ \Longrightarrow\qquad
+ \liminf_{N\to\infty}\frac{\log(1/\beta)}{\sqrt L}
+                    \ge 2\sqrt{2b_*}.
+ \end{gathered}                                                    \tag{T30}
+\]
+The coefficient is about $1.1752$. The hypotheses here concern
+the distribution of selected progressions before any deletion. In
+particular the coefficient applies to $\mu(S)$ for the full charts
+and the unions of boxes considered after (T29). Indeed on a subsequence
+where $\log(1/\mu(S))=O(\sqrt L)$, the choice of $D$ given there
+has $dD=o(L)$ and $\beta\ge\mu(S)/2$.
+
+\paragraph{Reduction to comparable scales.}
+Work on any subsequence where $\log(1/\beta)=O(\sqrt L)$.
+The small-box argument of (T27) excludes $d=o(\sqrt L)$ on any
+further subsequence. Indeed it would give
+$\log(1/Q(S))\le O(d(D+\log(dm\Lambda)+\log(1/\beta)))=o(L)$.
+Conversely if $d/\sqrt L\to\infty$, then $\log(1/\beta)=o(d)$.
+Choose an odd prime $p>m$ with $\log p=O(1+\log m)$ by the prime
+interval estimate following (E3), using a fixed prime for bounded
+$m$. The large-dimension argument of (T27) applies directly:
+the code selection needs $\log(M/\beta)=o(d)$ and the last
+factor in (T29) costs $O(D+\log(dp\Lambda)+\log(1/\beta))=o(L)$
+in the logarithm. Thus $Q(S)\ge\exp(-o(L))$ again.
+We conclude that $d\asymp\sqrt L$, so $D+\log(m\Lambda)=o(d)$.
+Hereafter take $p>\max(m,d)$ with $\log p=o(d)$, using the same
+prime interval. As in (T16), testing $x=e^{-u/p}$ and then taking
+the infimum over fixed $u>0$ gives $\limsup B_p\le B$.
+
+\paragraph{Mass near a prescribed level.}
+Clip $I$ to the range of $f$ as before. Define $H^+$ throughout $H$
+by allowing all points with positive rational radii whose closed box
+lies inside the interior of its support chart and whose product is
+at least $e^{-(D+2)d}$. For each fixed radius vector containment
+of the compact box in the open interior is an open condition on its
+center. Thus $H^+$ is a measurable union of open chart regions and
+we may assign radii by the first qualifying rational vector.
+Every chosen deep point of $S$ belongs to $H^+$, since its original
+radii can be decreased slightly to rational radii.
+
+Put $\delta=(D/d)^{1/4}$, $s=e^{-(D+2)/\delta}$,
+$n=\lfloor(1-\delta)d\rfloor$, $k=\lfloor(1-2\delta)d\rfloor$.
+We have $\delta=o(1)$ and $\log(1/s)=o(d)$.
+Each point of $H^+$ has at most $\delta d$ assigned radii less
+than $s$. There are $\binom dn=\exp(o(d))$ possible choices of
+$n$ coordinates on which all its radii are at least $s$, counting
+all index sets. This estimate follows from
+$\binom dn\le(ed/(d-n))^{d-n}$. Consequently on any measurable
+subset of $H^+$ one choice works on a fraction $\exp(-o(d))$.
+The random linear map used above
+can now give a code of dimension $k$ with every nonzero word
+of weight at least $\sqrt d$. Indeed the failure probability is at most
+\[
+     p^{k-n}\sum_{0\le l<\sqrt d}\binom nl p^l=o(1),
+\]
+since the logarithm of the sum is $O(\sqrt d\log(dp))$ and
+$(n-k)\log p\gg d^{3/4}\log p$.
+The new squared separation divided by $d$ is at least
+$1/(p^2\sqrt d)$. Use $b_0=1/(192p^2\sqrt d)$ and the same
+definitions of $R,\sigma,\tau,W_0$ with this $b_0,s$.
+The gradient calculation still holds because the new squared
+separation divided by $d$ exceeds $8b_0$, and $8R$ is less than
+half its square root. All four parameters have logarithmic
+reciprocals $o(d)$.
+
+Let $\epsilon_0=W_0/8$. Uniformly for $t\in I$ we have
+\[
+   \mu\big(H^+\cap\{|F-t|\le\epsilon_0\}\big)
+                                   \le e^{-b_*d+o(d)}.             \tag{T31}
+\]
+Indeed if the mass exceeds $e^{(-b_*+\epsilon)d}$ for some fixed
+$\epsilon>0$ along a subsequence, the deep points on one common
+$n$-set of coordinates have mass greater than $B_p^k$.
+Their separated progression has all original values within
+$\epsilon_0$ of $t$. Choose a closed subinterval of $I$ containing
+$t$ and of length $w=\min(W,W_0/4)$. The original values need
+not belong to this subinterval. They differ from its center by at
+most $W_0/4$, and from one another by at most $W_0/4$.
+In the gradient and initial residual bounds of (T28) replace the
+original value errors by these bounds, keeping the smoothing error
+at most $w/32$. The chord pairing is still at least
+$2b_0-W_0/4-2w/32-16\Lambda R\ge b_0$, and the initial residual
+is at most $\sqrt3(W_0/4+w/32+2\Lambda\tau)<\sigma R/4$.
+The six corrections therefore put the three values into the
+target interval. Since $W\ge\beta^2/(4d)$ by the one-coordinate
+bound, $\log(1/w)=O(d)$. Now (T29), with $D+2$ in place of $D$,
+gives $Q(S)\ge e^{-o(d^2)}$,
+contrary to the hypothesis. This proves (T31), also when $t$ varies
+with $N$. Covering $I$ with $\exp(o(d))$ such intervals gives
+$\beta\le e^{-b_*d+o(d)}$.
+
+\paragraph{A point separated from the ends of the interval.}
+Fix $\epsilon>0$ and put $\xi=\beta\exp((b_*-\epsilon)d)$,
+so $\xi\le e^{-\epsilon d/2}$ for large $d$ and
+$\log(1/\xi)=O(d)$. We claim that the chosen deep points within
+$\xi$ of either endpoint of $I$ have mass $o(\beta)$.
+
+For each of the $\binom dn$ possible index sets, consider the chosen
+points whose original radii are at least $s$ on that set. These
+collections cover the chosen points by the same radius count.
+In each chart fix the other coordinates. Partition the $n$-dimensional
+cube in the indicated coordinates into congruent tiles using
+$\lceil4/s\rceil$ parts on each axis. Any tile containing one
+of the points under consideration lies entirely in $H^+$ at these
+fixed coordinates. In fact the displacement in each indicated
+coordinate is at most $s/4$ and all others stay fixed.
+Halving the original radii therefore puts the closed box inside the
+interior of the support chart, and one can still shrink to rational
+radii with product at least $e^{-(D+2)d}$.
+
+Let $t$ be the endpoint under consideration. In each such tile use
+its closure for measuring volumes, ignoring null faces, and let
+$y_*$ be a minimizer of the restricted $f$ with value $a$.
+Strong convexity on the segment from $y_*$ to $y$ gives
+$f(y)\ge a+\|y-y_*\|_2^2/d$, by taking the one-sided slope at
+the minimizing end. If $t-a<s^2/d$, the portion with $|f-t|\le\xi$
+lies in a ball of radius $s\sqrt2$ since $d\xi<s^2$ eventually.
+Its $n$-dimensional volume is at most $(4\pi e s^2/n)^{n/2}$.
+Even after summing over all $(\lceil4/s\rceil)^n$ tiles the bound
+is at most $(100\pi e/n)^{n/2}$.
+
+Otherwise on a ray from $y_*$ let $r>0$ be the first distance
+with $|f-t|\le\xi$, omitting rays with no such point.
+Convexity implies that the last distance is at most
+$(1+4d\xi/s^2)r$, since $f-a\ge s^2/d-\xi$ at the first distance
+and the further increase is at most $2\xi$. On the same ray the
+interval $[(1-h)r,r]$, $h=\epsilon_0/(2\Lambda)$, stays in the
+tile and has $|f-t|\le\epsilon_0$. Indeed the change of each
+coordinate is at most $h$ and $\xi\le\epsilon_0/2$ eventually.
+The ratio of the two radial volumes is at most
+\[
+          \frac{(1+4d\xi/s^2)^n-1}{1-(1-h)^n}\le 8d^2\xi/(hs^2) .
+\]
+The enlarged regions in distinct tiles are disjoint up to null
+sets and lie in the section of $H^+\cap\{|F-t|\le\epsilon_0\}$.
+This bounds the original section by a measurable majorant even if
+the list of occupied tiles varies with the fixed coordinates.
+Integrate those coordinates, sum over charts with weights $m^{-d}$
+and then over the index sets. By (T31) the upper bound is
+\[
+   \binom dn\left((100\pi e/n)^{n/2}
+        +\frac{8d^2\xi}{hs^2}e^{-b_*d+o(d)}\right)=o(\beta),
+\]
+since $\log(1/(hs^2))=o(d)$. This proves the claim.
+
+Choose a remaining deep point $y$ and call a set of $n$ coordinates
+with $r_l\ge s$ active. We can require also that its level $a=f(y)$
+exceed the minimum with the inactive coordinates fixed by at least
+$1/d$. Indeed, for each fixed active set the failing sections lie in
+balls of radius one in dimension $n$ by strong convexity on the
+active cube. Summing their bounds $(2\pi e/n)^{n/2}$ over at most
+$2^d$ choices costs $o(\beta)$. Write $x$ for the active part of $y$
+and $g$ for $f$ with the other coordinates fixed.
+
+\paragraph{Contacts with inner balls.}
+The convex body $K=\{z\in[0,1]^n:g(z)\le a\}$ contains a ball
+of radius $\rho=1/(4d\Lambda)$ about some $o$. To find it, move
+each coordinate of a minimizer into $[\rho,1-\rho]$ by the smallest
+possible amount. Every point in the ball is within $2\rho$ of the
+minimizer in sup norm. The point $x$ is on the boundary of $K$,
+since it is interior to the cube and strict convexity excludes an
+interior local maximum. Put
+\[
+ e=(x-o)/\|x-o\|_2,\qquad r=s\rho/(64\sqrt d),\qquad
+ K_r=\{z:\overline B(z,r)\subset K\},
+\]
+where $\overline B$ denotes a closed Euclidean ball.
+For every $v\perp e$ with $\|v\|_2\le r$ the line $x+v+te$
+meets $K_r$. Indeed the convex combination of $x,o$ with weight
+$2r/\rho$ on $o$ is the center of a ball of radius $2r$ in $K$.
+Translate that center by $v$.
+
+Let $y_v$ be the last point in $K_r$ along this line in direction
+$e$. For any outward supporting unit normal $n_x$ at $x$,
+$n_x\cdot e\ge\rho/\sqrt d$ by the ball at $o$.
+Consequently the parameter of $y_v$ lies between
+$-2r\sqrt d/\rho$ and $r\sqrt d/\rho$.
+The closed ball about $y_v$ of radius $r$ touches $\partial K$
+at some $z_v$, since otherwise it could move farther.
+All these contacts are within $4r\sqrt d/\rho<s/8$ of $x$ and
+hence in the interior of the chart and box, with $g(z_v)=a$.
+A supporting unit normal at $z_v$ must also support the touching
+ball, so it equals $n_v=(z_v-y_v)/r$.
+For $u\in K_r$, the point $u+rn_v\in K$ gives
+$n_v\cdot(u-y_v)\le0$. Applying this inequality to two centers
+in both directions proves
+\[
+           \|z_v-z_{v'}\|_2\ge\|y_v-y_{v'}\|_2\ge\|v-v'\|_2 .
+\]
+
+\paragraph{Packing center and step pairs.}
+Take $\kappa=\xi/(100\Lambda)$, so $\kappa/r\to0$.
+A maximal $4\kappa$-separated set of $v$ in the radius-$r$ ball
+of $e^\perp$ has at least $(r/(4\kappa))^{n-1}$ elements by covering.
+Thus we have that many disjoint active center balls of radius
+$\kappa$ at the contacts. At each contact use active steps
+$u+\lambda n_v$ with $u\perp n_v$, $\|u\|_2\le\sqrt{r\kappa}$
+and $|\lambda|\le\kappa$. Indeed $z_v\pm u-\kappa n_v$
+lies in the touching ball by
+$r\kappa+(r-\kappa)^2\le r^2$. The points $z_v\pm u$ lie on
+the supporting plane and are interior to the cube, so their values
+are at least $a$ and at most $a+\Lambda\kappa$.
+For inactive coordinates $l$, allow both the center perturbation
+from $y_l$ and the step to range over $[-\kappa r_l,\kappa r_l]$.
+The center and endpoints stay within the original support box
+and their values differ from $a$ by at most $3\Lambda\kappa<\xi$.
+
+Scale centers in this chart and steps about zero by $1/m$.
+The step region is injective modulo one since it lies in a cube of
+side less than one. The center balls are disjoint, and the tangent
+and normal step components use orthogonal coordinates. Inscribing
+cubes in the Euclidean balls gives
+\[
+ \begin{aligned}
+ Q(S)\ \ge\ {}&m^{-2d}e^{-2Dd}
+       \left(\frac r{4\kappa}\right)^{n-1}
+       \left(\frac{2\kappa}{\sqrt n}\right)^n \\
+ &\quad\cdot
+       \left(\frac{2\sqrt{r\kappa}}{\sqrt n}\right)^{n-1}
+       (2\kappa)^{1+2(d-n)} .
+ \end{aligned}
+\]
+The net exponent of $\kappa$ is $(n+3)/2+2(d-n)=d/2+o(d)$.
+Since $\log(1/r)=o(d)$ and $\log(1/\xi)=O(d)$, we obtain
+\[
+  L\le\frac d2\big(\log(1/\beta)-(b_*-\epsilon)d\big)+o(d^2).
+\]
+For $0<\epsilon<b_*$ this yields
+$\log(1/\beta)\ge(b_*-\epsilon)d+2L/d-o(d)
+\ge2\sqrt{2(b_*-\epsilon)L}-o(\sqrt L)$.
+Letting $\epsilon$ decrease to zero proves (T30).
+The comparison is with the first-moment certificate, and leaves
+the asymptotic order of the unrestricted extremal function open.

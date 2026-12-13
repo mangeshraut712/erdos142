@@ -1,0 +1,411 @@
+\section{Preserving energy on the fibers of a sum}
+\label{sec:official142-fiber}
+
+For an absolute $c_1>0$ we obtain, for all sufficiently large $N$,
+\[
+    r_3(N)\le N\exp\left\{-c_1
+         \frac{(\log N)^{1/4}}{(\log\log N)^{1/2}}\right\}.
+                                                                    \tag{J1}
+\]
+We use the local framework and the two tests of (U117)--(U120) and (U124)--(U128).
+We select a set by maximizing the average correlation with a
+penalty for loss of size. This bounds the number of points having
+even a small chance to give a popular difference against that
+set. We can therefore sample at a much lower accuracy. To recover
+the precision needed for iteration, we thin a set of labelled
+sums and control the variance of its averages on individual
+fibers. Every smoothing step starts with a fresh frequency list.
+
+\paragraph{Local data and targets.}
+Use $L=\log(4/a)$, $\Delta=\Gamma/2$, $B_1,V,\beta,\lambda$,
+$\varphi,d$ from (U2)--(U13) with the direct tests unavailable
+and $|B_1|\ge100/a^3$. Take $L$ sufficiently large. Define
+\[
+ p=\log L,\qquad
+ R_0=L^2 p^2,\qquad H_0=10^9 L^2 .
+\]
+We seek a child with log gain $g=\log(a'/a)\gg1$,
+with the width and relation properties following (U128), and
+with numbers of new and marked frequencies satisfying
+\[
+           h\ll R_0g,\qquad h_0\ll R_0g/\log L .                    \tag{J2}
+\]
+Allow $O(L^3 p)$ prospective additions.
+A temporary list need only be included in the rank cap while
+being tested. All final children in this argument use just one
+new list and the inherited axes.
+
+For $0\le z\le1$ put
+$V_z=B(\Delta,(1+z\lambda)w_V)$, so $V_0=V$ and $V_1=V^+$.
+Use nonempty sets $A\subseteq V_{1/4}$ and write
+\[
+ D(A)=\log(|V^+|/|A|),\qquad
+ \Pi_j(x)=10^{-3}x/H_0+E_j(x),
+\]
+where for stage $j\ge0$ and $0\le x<H_0$ we set
+\[
+ E_j(x)=10^{-3}\exp\big(10p(x/H_0-0.45)-j\big).
+\]
+The linear term limits the number of candidate shifts.
+The exponential term limits the loss of size. Its decrease
+from one stage to the next pays for the larger approximation
+error allowed near the size constraint.
+Take $F=\varphi$ or $F=\varphi*\mu_J^{*2}$ where $J$ is
+symmetric with inherited widths at most $\lambda v_1/8$.
+In every case $\int F=d\beta$, $F\le1$. Write
+\[
+ Z_F(h)=\frac{(F\circ F)(h)}{d^2\beta},\qquad
+ B_q(F,A)=\left(\mathbb E_{y,y'\in A} Z_F(y-y')^q\right)^{1/q}
+                     \quad(q\ge1).
+\]
+Here $B_1(F,A)$ denotes an energy, distinguished by its arguments
+from the neighborhood $B_1$. In particular
+\[
+ B_1(F,A)=\frac{\int(F*\mu_A)^2}{d^2\beta}
+       \le B_1(\varphi,A),\qquad  B_q(F,A)\ge(1+\varepsilon)^{-1}.
+                                                                    \tag{J3}
+\]
+The last bound follows by Cauchy--Schwarz on $B_1^+$, which
+contains the support of $F*\mu_A$. Indeed two copies of $J$
+and a copy of $V^+$ use less than $\lambda v_1/2$ on the inherited
+axes. The first inequality follows by convolution contraction.
+
+\paragraph{Use of the two tests for arbitrary sets.}
+We record explicitly how the earlier proof applies for
+$A\subseteq V_{1/4}$ with $D(A)<H_0$.
+Put $P=\varphi*\mu_A$, $Q=F*\mu_A$, $\mathcal B=\int Q^2$,
+and assume $\mathcal B\ge d^2\beta$ and $F\le e^u d$ with
+$1\ll u\le L$, $u\to\infty$. For any $t\ge1$ we have
+the following alternatives, reserving space in the rank cap
+for the alternative used. The first will only be invoked at
+$t=10^9$.
+\begin{enumerate}
+\item If $\int_{\{Q>td\}}Q^2\le0.001\mathcal B$, (U127) gives
+a regular $J_t$ with $O(t^2uL^2)$ additions, all marked, and
+$\int |P*\mu_{J_t}^{*2}|^2\ge0.997\mathcal B$.
+\item Otherwise (U35)--(U40) give occupied density at least
+$\rho td/32$, $\rho=10^{-5}$, with $O(uL^2\log L)$ new and
+$O(uL^2)$ marked frequencies.
+\end{enumerate}
+In fact replace $Y$ by $A$ throughout and set
+$\delta=|A|/|V^+|$. In the first test $A+W\subseteq V^+$.
+The shifted first source still fits in $B_1^+$, and in
+discarding frequencies we use $\int Q^2=\mathcal B$.
+In the second test $\sum_h |V^+\cap(V^++h)|=|V^+|^2$ gives
+weight at most $1/s^2$ for the first failure in (U119), with
+$s=e^u$. The other two losses are at most $\rho d^2\beta$
+and $\rho\mathcal B$. For the pair intersection the $3m$
+differences used in the version of (U120) following (U127) occupy at most $3\lambda w_V/8$,
+so the second shifted support fits inside the same intersection
+of enlarged sets. The two deficits are still $O(u)$ and
+$O(L^2)$. None of these estimates needs the particular selection
+in (U14).
+
+Consequently we may assume uniformly that
+\[
+    \log B_1(F,A)\le L/(10^{50}p)\qquad (D(A)<H_0).                       \tag{J4}
+\]
+Otherwise use (J3) and the second test with $\varphi$ itself,
+$u=L$, $t=\exp(L/(2\cdot10^{50}p))$. The part at most $td$ contributes
+at most $td^2\beta$ to the second moment. This gives log gain
+$\gg L/p$ at cost $O(L^3\log L)$, with $O(L^3)$ marked,
+which satisfies (J2).
+
+\paragraph{Selecting a subset by independent thinning.}
+Suppose $F\le d e^u$, $p\le u\le L$. For each integer $q\ge1$
+write $b_q=B_q(F,A)$. In a single round take $s$ uniformly
+from $B_1^+$. Conditional on $s$, retain each $y\in A$
+independently with probability $F(s-y)/(d e^u)$.
+Let $Y$ consist of the points retained in every one of $q$
+independent rounds. Put $\beta_1=|B_1^+|/M$.
+Two distinct points survive with probability
+\[
+          ((\beta/\beta_1)e^{-2u} Z_F(y-y'))^q .                   \tag{J5}
+\]
+The formula is a lower bound on the diagonal since a single
+retention probability dominates its square. All additional
+weight is therefore at $Z_F(0)=\max Z_F$, by Cauchy--Schwarz.
+Weight the experiment by $|Y|^2/\mathbb E|Y|^2$, then take
+two independent uniform points in $Y$. The mean of $Z_F$
+at their difference is at least $b_q$. Indeed without the
+additional diagonal weight this is the ratio of the moments
+of orders $q+1$ and $q$, at least $b_q$ by the power mean
+inequality. Also the probability of $Z_F<b_q e^{-v/q}$ is at
+most $e^{-v}$ for $v>0$.
+
+Since $\mathbb E |Y|^2\ge |A|^2((\beta/\beta_1)e^{-2u}b_q)^q$,
+the weighted probability of $|Y|<e^{-3qu}|A|$ is at most
+$e^{-3qu}$ by (J3) for large $L$. As $Z_F\le e^u$, some subset
+with $D(Y)\le D(A)+3qu$ has
+\[
+     \log B_1(F,Y)\ge\log B_q(F,A)-e^{-u}.                         \tag{J6}
+\]
+Here the discarded contribution is at most $e^{-2u}$ and
+$b_q\ge(1+\varepsilon)^{-1}$. A second conclusion, possibly
+with a different subset of the same minimum size, is
+\[
+   \Pr_{y,y'\in Y}\big(Z_F(y-y')<b_q e^{-v/q}\big)\le2e^{-v}.
+                                                                    \tag{J7}
+\]
+This follows by averaging over the sets passing the size cutoff.
+All statements (J3), (J5)--(J7) concerning moments and relative
+sizes also hold for a finite set of labels with positions in
+$V_{1/4}$, allowing repeated positions. Average over labels uniformly,
+giving each position its full multiplicity. Use independent coins
+for distinct labels conditional on $s$, and replace the deficit
+condition in (J6) by $|Y|\ge e^{-3qu}|A|$. Only pairs with the
+same label receive the extra diagonal weight.
+
+\paragraph{An optimization on nested domains.}
+Define for $0\le z\le1/4$
+\[
+ \mathcal M_j(F,z)=
+ \max_{\substack{\varnothing\ne A\subseteq V_z\\ D(A)<H_0}}
+        \{\log B_1(F,A)-\Pi_j(D(A))\}.
+\]
+By (J6) with $F=\varphi$, $A=V$, $u=L$ and $q=q_*$ in (U13),
+\[
+                         \mathcal M_0(\varphi,0)>0.055 .              \tag{J8}
+\]
+Indeed $q_*\le33000L$ for large $L$, $d e^L\ge1$, and the
+resulting deficit is at most $10^5 L^2$, so the penalty is
+below $0.002$.
+
+Let $t_*=\lceil\log_2(L/p)\rceil$,
+$u_j=\max(p,L2^{-j})$ and $z_j=j/(4t_*)$ for $0\le j\le t_*$.
+We pass from stage $j$ to $j+1$ for $j<t_*$, starting with
+$F=\varphi$ at stage zero. Suppose $F\le d e^{u_j}$ and
+$\mathcal M_j(F,z_j)>0.05$. Write $u=u_j$.
+Divide $[z_j,z_{j+1}]$ into
+$\lceil L^4\rceil$ equal intervals. By monotonicity and (J4)
+one interval $[z,z']$ has score increase at most $L^{-2}$.
+Take a maximizer $A$ at its left endpoint. Write
+$D=D(A)$, $P=\Pi_j(D)$, $b=B_1(F,A)$ and $M_*=\log b-P$.
+Thus $E=E_j(D)\le P\le L/(10^{50}p)$ by (J4). Since
+$j<p/\log 2$, this implies $D<0.7H_0$ for large $L$.
+Use the variable error
+\[
+  \epsilon=10^{-8}\big(p^{-1}+\min(1,E)\big),
+\]
+separate from the fixed regularity parameter $\varepsilon$.
+
+Choose
+\[
+ \begin{gathered}
+ q=\left\lfloor \frac{10^{-13}H_0}
+                             {u(1+E)p}\right\rfloor,\qquad T_0=qu,\\
+ a_0=\epsilon q,\qquad v=\log(100/\epsilon^2).
+ \end{gathered}                                                     \tag{J9}
+\]
+Uniformly in the stage, $a_0>100(v+1)$ for large $L$.
+Indeed for $E<1$ we have $q\gg L/p$, $a_0\gg L/p^2$
+and $v=O(1+\log p)$. For $E\ge1$ the cap on $E$ gives
+$q\ge10^{45}$, $\epsilon\ge10^{-8}$ and $v<42$.
+Also $D+20T_0<H_0$ and $\Pi_j(D+20T_0)\le P+\epsilon/10$.
+The exponent grows by at most $2\cdot10^{-11}/(1+E)$,
+so the exponential term grows by at most
+$4\cdot10^{-11}\min(1,E)$. The linear term increases by
+at most $2\cdot10^{-15}/p$.
+
+For $C\subseteq V_{z'}$ nonempty with $D(C)+3T_0<H_0$,
+(J6) and the choice of interval give
+\[
+ \log B_q(F,C)\le M_*+\Pi_j(D(C)+3T_0)+2/L .                         \tag{J10}
+\]
+Here $e^{-u}\le1/L$. In particular, if $D(C)\le D+17T_0$,
+then $B_1(F,C)\le B_q(F,C)\le b e^\epsilon$.
+
+\paragraph{Popular differences and the number of trial sites.}
+Take a set $\widetilde Y$ from (J7) on $A$. The symmetric set
+$S=\{h:Z_F(h)\ge b e^{-v/q}\}$ captures all but a proportion
+$\epsilon^2/50$ of pairs in $\widetilde Y$, since $B_q(F,A)\ge b$.
+Remove the points missing more than an $\epsilon/2$ proportion
+of partners there. The remainder $Y$ has size at least
+$(1-\epsilon/25)|\widetilde Y|$ and $D(Y)\le D+4T_0$.
+In particular
+\[
+  f_*(s)=\mathbb E_{y\in Y}1_S(s-y)\ge1-\epsilon
+                                         \quad (s\in Y).           \tag{J11}
+\]
+For every $a_*\ge a_0$ we claim
+\[
+  |\{s\in V_{z'}: f_*(s)\ge e^{-a_*}\}|
+                   \le |Y|\exp(C_1 a_*up) .              \tag{J12}
+\]
+Call this set $C$ and assume it is nonempty. Put
+$x=D-D(C)-3T_0$. If $x<0$, then
+$\log(|C|/|Y|)\le7T_0$. Otherwise $0\le x\le D$.
+The kernel $Z_F^q$ has nonnegative Fourier coefficients, since
+$Z_F$ does and we take an integer power. Thus by Cauchy--Schwarz
+\[
+ b^q e^{-a_*-v}\le
+ \mathbb E_{s\in C,\,y\in Y} Z_F(s-y)^q
+               \le (B_q(F,C)B_q(F,Y))^{q/2}.
+\]
+By (J10) this yields
+$\Pi_j(D)-\Pi_j(D-x)\le 2(a_*+v)/q+\epsilon+2/L$.
+On the other hand, by concavity,
+$1-e^{-10p x/H_0}\ge(1-e^{-10p})x/H_0$. Including the linear
+term gives $\Pi_j(D)-\Pi_j(D-x)\gg(1+E)x/H_0$.
+Hence
+\[
+  \log(|C|/|Y|)\le 7T_0+x
+       \ll T_0+\frac{H_0 a_*}{(1+E)q}\ll a_*up .
+\]
+For the last bound use $H_0/((1+E)q)\ll up$ from (J9) and
+$T_0=qu\le 10^8 a_*up$ since $a_*\ge\epsilon q$,
+also handling the case $x<0$.
+
+\paragraph{Sampling and shifts.}
+For $\ell=\lceil C_2up\rceil$ and a tuple
+$\boldsymbol y$ of $\ell$ independent uniform samples from $Y$,
+write $f_{\boldsymbol y}(s)=\ell^{-1}\sum_i1_S(s-y_i)$.
+Call a tuple good if both of the following counts are at most
+$|Y|/8$.
+\begin{enumerate}
+\item points of $Y$ with $f_{\boldsymbol y}<1/2$,
+\item points of $V_{z'}$ with $f_{\boldsymbol y}\ge1/2$
+and $f_*<e^{-a_0}$.
+\end{enumerate}
+By (J11) the first expected count is at most $2\epsilon |Y|$.
+For the second, split into strata
+$e^{-(i+1)a_0}\le f_*<e^{-ia_0}$ for integers $i\ge1$.
+The event at each such site has probability at most
+$2^\ell e^{-ia_0\ell/2}\le e^{-ia_0\ell/4}$ by a union bound.
+It is impossible when $f_*=0$. By (J12), taking $C_2>16C_1$,
+the second expected count divided by $|Y|$ is at most
+$\sum_{i\ge1}e^{-ia_0\ell/8}=o(1)$. Hence at least half the
+tuples are good by Markov's inequality.
+
+Choose $W$ regular on $\Delta$ of initial widths
+$(z'-z)\lambda w_V/8$. Then $Y+W$ and $Y+W-W$ lie in $V_{z'}$.
+Counting pairs of a good tuple and a point of $W$ by their
+coordinatewise sum, of which there are at most $|V^+|^\ell$,
+we obtain a tuple $\boldsymbol c$ with
+\[
+  T=\{t\in W:\boldsymbol c-t\text{ is a good tuple in }Y^\ell\},
+     \qquad |T|/|W|\ge\tfrac12\exp(-\ell D(Y)).                    \tag{J13}
+\]
+For $t,t'\in T$,
+$f_{\boldsymbol c-t}(s)=f_{\boldsymbol c-t'}(s+t-t')$.
+Thus at least $3|Y|/4$ points $s\in Y$ have
+$f_*(s+t-t')\ge e^{-a_0}$. At most $|Y|/8$ are lost at the
+start and the same number at the end, by injectivity of translation.
+
+\paragraph{Recovering the energy from the fibers.}
+Use labels $(y,t)\in I=Y\times T$ at positions $y+t$.
+Averaging the preceding conclusion over $t,t'$ gives
+\[
+    B_q(F,I)^q\ge\tfrac34 b^q e^{-a_0-v}.
+\]
+Indeed for a qualifying $s$ the fraction of partners $y'$ with
+$(s+t)-(y'+t')\in S$ is at least $e^{-a_0}$.
+By (J6) there exists $I'\subseteq I$ with
+\[
+  |I'|\ge e^{-3T_0}|I|,\qquad B_1(F,I')\ge b e^{-3\epsilon},        \tag{J14}
+\]
+using $(v+\log(4/3))/q\le\epsilon/100$ and $e^{-u}=o(\epsilon)$.
+
+In normalized $L^2(G)$ put $\tau_t X(x)=X(x-t)$ and
+$X_y=\tau_y F/(d\sqrt\beta)$. Their inner products are
+$Z_F(y-y')$ and each norm is at most $e^{u/2}$. Write
+$Q=\mathbb E_{y\in Y}X_y$. Discard the fibers
+$Y_t=\{y:(y,t)\in I'\}$ with $|Y_t|<e^{-5T_0}|Y|$.
+This removes at most a fraction $e^{-2T_0}$ of $I'$ and
+changes the average vector by at most
+$2e^{-2T_0+u/2}=o(\epsilon)$.
+On the remaining fibers let $\sigma(t)$ be proportional to
+$|Y_t|$, normalized to sum to one. Put $Q_t=\mathbb E_{y\in Y_t}X_y$
+and $R'=\mathbb E_\sigma\tau_t Q_t$. Thus by (J14),
+\[
+ \max_t\sigma(t)\le 2e^{3T_0}/|T|,\qquad
+                 \|R'\|_2^2\ge(1-4\epsilon)b .
+\]
+Since $D(Y_t)\le D+9T_0$, (J10) bounds both $\|Q_t\|_2^2$
+and $\|Q\|_2^2$ by $be^\epsilon$. Also (J11) gives
+$\langle X_y,Q\rangle\ge (1-\epsilon)b e^{-v/q}
+\ge (1-2\epsilon)b$ for every $y\in Y$. Consequently
+$\|Q_t-Q\|_2^2\le8\epsilon b$ and $\|Q\|_2^2\ge(1-2\epsilon)b$.
+Using $R'$ as a trial center for the variance,
+\[
+ \begin{aligned}
+ \operatorname{Var}_\sigma(\tau_t Q)
+ &\le 2\mathbb E_\sigma\|Q_t-Q\|_2^2
+       +2(\mathbb E_\sigma\|Q_t\|_2^2-\|R'\|_2^2)
+       \le 28\epsilon b .
+ \end{aligned}                                                     \tag{J15}
+\]
+Here variance means mean squared distance from the mean.
+This is the point of retaining labels. Each fiber has almost the
+original direction, even though its size can be very small.
+
+\paragraph{Smoothing and iteration.}
+Let $U(t)=M\sigma(t)$ on $W$, zero elsewhere. By Parseval the
+left side of (J15) is
+$\sum_\xi (1-|\widehat U(\xi)|^2)|\widehat Q(\xi)|^2$.
+Discarding $|\widehat U|^2<1/2$ therefore loses at most
+$56\epsilon b$ of the energy. Apply (U124) to this deterministic
+law with $\theta=1/2$, degree parameter one and
+$m=\lceil100/\epsilon\rceil$, marking every addition. By (J13),
+\[
+ K(U)\le\log(|W|\max_t\sigma(t))
+   \le\ell D(Y)+3T_0+\log4\ll L^2up.
+\]
+Thus the new regular set $J'$ uses $O(L^2up)$ additions.
+Its widths have the required polynomial lower bounds relative
+to the parent on inherited axes and absolutely on new ones,
+since $1/(z'-z)=4t_*\lceil L^4\rceil$ and $m\ll p$.
+In particular the inherited widths are at most $\lambda v_1/8$.
+
+Set $F'=\varphi*\mu_{J'}^{*2}$. Since
+$|\widehat\varphi|\ge|\widehat F|$, (U124) gives
+\[
+ \begin{aligned}
+ B_1(F',Y)&\ge(1-20\varepsilon/m^3)
+                  \big(\|Q\|_2^2-56\epsilon b\big)\ge(1-60\epsilon)b,\\
+ \mathcal M_{j+1}(F',z_{j+1})&\ge\mathcal M_j(F,z_j)-10^{-6}/p .
+ \end{aligned}                                                     \tag{J16}
+\]
+For the second inequality, $Y\subseteq A$ gives $D(Y)\ge D$,
+so $E_j(D(Y))\ge E$. Consequently
+\[
+ \Pi_{j+1}(D(Y))=\Pi_j(D(Y))-(1-e^{-1})E_j(D(Y))
+        \le P+\epsilon/10-(1-e^{-1})E.
+\]
+The loss in the log energy plus $\epsilon/10$ is at most
+$100\epsilon=10^{-6}(p^{-1}+\min(1,E))$.
+The penalty decrease pays for the term involving $E$.
+If $\|\varphi*\mu_{J'}\|_\infty>d e^{u_{j+1}}$, the translate
+observation gives log gain at least $u/4$ at the stated cost,
+as $u_{j+1}\ge u/2$ and $d\ge0.999a$. This meets (J2).
+Otherwise $F'\le d e^{u_{j+1}}$ and we pass to the next stage,
+without including any earlier temporary list in the new one.
+
+By (J8) and $10^{-6}t_*/p\le 2\cdot10^{-6}$, every stage
+reached has score above $0.05$. At the last stage choose a
+maximizer and use the two tests with $u=p$, $t=10^9$.
+Here $\mathcal B\ge e^{0.05} d^2\beta$. The first alternative
+gives occupied density at least $0.997 e^{0.05}d$ by dividing
+the squared integral by $d\beta$. The second gives at least
+$10^{-5}td/32$. Both exceed $1.04a$ and cost $O(L^2p^2)$
+frequencies in total, with $O(L^2p)$ marked by the respective
+test bounds. This completes (J2). For bounded $L$
+and for direct tests use the earlier bounded cost cases of (U128).
+
+Put $X=\log(4M/r_3(N))$, $p_X=\log(2X)$. Since the sum of
+log gains is at most $X$, we can use rank cap
+$\lceil C X^3 p_X^2\rceil$, including prospective tests,
+and have $O(X^3 p_X)$ marked additions in $O(X)$ steps.
+The volume calculation following (U128) is unchanged. Indeed
+only the high event needs relations on unmarked axes, and
+all width ratios used there are still polynomial in $2X$.
+Thus at every candidate $B_1$,
+\[
+  \log(1/\beta)\ll X^3p_X^3+X^4p_X^2\ll X^4p_X^2 .                \tag{J17}
+\]
+If $\log M$ exceeded a large enough multiple of the last bound,
+all candidates would pass the size test and iteration would
+force density above one. Hence $\log M\ll X^4p_X^2$. When
+$X\le\log M$, use $p_X\le\log(2\log M)$ and take fourth roots.
+For larger $X$ the same lower bound for $X$ is immediate.
+Absorbing the fixed embedding factor proves (J1).

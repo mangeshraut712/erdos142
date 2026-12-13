@@ -1,0 +1,646 @@
+\section{Almost uniform progressions between moment classes}
+\label{sec:official142-uniform-marginals}
+
+The restriction $\epsilon\to0$ in the thick-annulus equivalent can
+be relaxed. Keep $U_\epsilon$, $H,\kappa,G_0$ and $F_\epsilon$ from
+(S11), (S17) and (S23). For fixed $0<a<b<\infty$, take
+$e^{ad}\le m\le e^{bd}$ as $d\to\infty$. Suppose
+$\limsup\epsilon<1/3$ and $\log(1/\epsilon)=o(d)$. Then
+\[
+ U_\epsilon(m,d)\sim G_0\kappa((\log m)/d)\sqrt d\,m^{d-2}.         \tag{S25}
+\]
+Consequently the $h=0$ equivalent in (S23) holds for every fixed
+$0<\epsilon<1/3$. More generally it holds for
+$\limsup\epsilon<1/3$ and $\log(1/\epsilon)=o(\sqrt{\log N})$.
+
+Here is a consequence for completely unrestricted subsets in this
+digit model. In a progression-free set write $a_{s,u}$ for the
+fraction of the class $\mathcal C(s,u)$ that is occupied. For any
+fixed $\gamma>0$, the number of occupied words in classes having
+$a_{s,u}\ge 2/3+\gamma$ is at most the right side of (S25)
+times $1+o(1)$, by keeping just those classes and applying (S25)
+with a suitable fixed positive allowance. The corresponding bound
+on the scale of (S23) is uniform over every digit map in (S12),
+even away from the optimizing dimension. Thus a construction
+exceeding this scale by an unbounded factor must place almost
+all its words in classes of smaller occupancy. The proof also gives
+a constraint relating different occupancies.
+
+\paragraph{Coupling theorem.}
+Let $\mathcal K$ be any fixed compact subset of the interior of
+the moment hull in (S13), and let $R,\delta>0$ be fixed.
+Suppose $\mathcal C(s,u)$ is nonempty,
+$z=(s/(dm),u/(dm^2))\in\mathcal K$, and $\Delta$ is even with
+\[
+   (1+\delta)d\kappa((\log m)/d)\le\Delta\le Rm^2\sqrt d .           \tag{S26}
+\]
+There is a law on progressions $X-V,X,X+V$ in the cube having
+middle class $\mathcal C(s,u)$ and both endpoint classes
+$\mathcal C(s,u+\Delta)$, with each marginal at total variation
+distance $o(1)$ from the uniform law on its own class.
+Here total variation is half the sum of absolute differences.
+The error is uniform over the indicated range. In particular
+every progression-free set satisfies
+\[
+                     a_{s,u}+2a_{s,u+\Delta}\le2+o(1).              \tag{S27}
+\]
+Indeed at most two of the three words can belong to the set.
+
+To see that this implies (S25), use the compact set and Gaussian
+tail summation in (S11). That compact set excludes a fraction
+$O(e^{-(2b+1)d})$ of the entire cube. For any fixed $R\ge1$
+apply (S27) with $2R$ in (S26). Occupied classes of fixed sum
+inside $|w_2|\le R$ in (S2) cannot have a gap as large as the
+lower endpoint of (S26), since their three densities sum to
+at least $3(1-\epsilon)>2$ with a fixed margin. The same is true
+in every unit bin of $w_2$. Thus the bound for $J_+$ in the
+proof of (S18) applies with $\rho=d\kappa((\log m)/d)$.
+Its Riemann sum and tail argument, followed by
+$R\to\infty$ and $\delta\downarrow0$, proves the upper estimate.
+The lower estimate follows from (S18) by reducing the allowance
+to $\min(\epsilon,1/d)$ and using continuity of $\kappa$ on
+compact subintervals of $(0,\infty)$. The optimization in (S23)
+for $h=0$ now applies verbatim with (S25) also supplying the
+coarse bound in its range $1/128\le(\log m)/d\le36$.
+
+\subsection*{Proof of the coupling theorem}
+
+We argue on arbitrary subsequences, passing further so that
+$(\log m)/d\to c\in[a,b]$ and $\Delta/d$ has a finite or infinite
+limit. We use the exponential digit law $p$ of (S13) with parameter
+$\lambda$ and normalized mean $z$. Write $Z(t)=(t,t^2)$ for
+$0\le t\le1$, so the digit statistic is $Z(y/m)$.
+Since $\lambda$ stays bounded we may assume
+$\lambda\to\lambda_\infty$. The corresponding continuous
+probability density is
+\[
+ P_\lambda(t)=\frac{\exp(\lambda\cdot Z(t))}
+                       {\int_0^1\exp(\lambda\cdot Z(v))\,dv}.
+\]
+All such densities and their reciprocals are uniformly bounded.
+
+\paragraph{Local estimates used below.}
+Consider any digit law $p'$ comparable to $1/m$ with
+$m p'(y)-P_{\lambda_\infty}(y/m)\to0$ uniformly. Its signed
+exponential sum for the two integer moments obeys the same
+sixth-moment estimate (S3), by comparison after expansion.
+The gap away from the two parity neighborhoods of (S2) follows
+from the lower bound on $m p'$ by comparing squared moduli
+as in (S13). Thus the proof of (S2) gives the local estimate
+with its own centering, limiting Gaussian covariance that of
+$Z(t)$ under $P_{\lambda_\infty}$, and lattice factor two.
+We need only the uniform local error and the global atom bound
+$O(1/(m^3d))$ for $D$ independent digits whenever $\xi d\le D\le d$
+with $\xi>0$ fixed, since $\log\log(3m)=o(D)$.
+In particular a parity-compatible target differing from the
+normalized mean sum by $o(\sqrt d)$ has probability
+$(2g(0)+o(1))/(m^3D)$, where $g$ denotes that Gaussian density.
+
+Conditional on such a target, the law of either half of the
+digits has density bounded by a constant relative to its original
+product law. This follows from the atom bound for the complementary
+half. The bound in the limit depends only on the limiting covariance,
+by the uniform local estimate. Consequently empirical means of
+bounded digit statistics concentrate about their original expectations.
+For any vector statistic $f$ the conditional expectation of
+\[
+          \left|d^{-1/2}\sum_i(f(Y_i)-\mathbb E_{p'} f)\right|^2
+\]
+is $O(\operatorname{Var}_{p'} f)$, by splitting into halves and
+using the unconditional second moments. Here variance is the sum
+of component variances. Also, if a fixed subset of digits has
+probability bounded below by a positive constant, its count exceeds
+some positive multiple of $d$ except with probability $O(e^{-c'd})$.
+This follows by the same split and the elementary bounded-variable
+exponential estimate in (S2). Constants in such exponential estimates
+may depend on the fixed subset bound.
+
+\paragraph{Bounded squared length per coordinate.}
+Suppose $\Delta/d\to t<\infty$. By (S26),
+$t\ge(1+\delta)\kappa(c)$ and $H(t)>c$.
+Use the truncated Gaussian rounding proof following (S22), now
+with $n=d$. This gives a symmetric multiset of $d$ integers in
+$[-M,M]$ of squared norm $\Delta$, having $T$ distinct permutations
+with $\liminf d^{-1}\log T>c$. We can assume its proportions tend
+to positive limits for every integer in $[-M,M]$ by taking $M$
+fixed sufficiently large and passing to a subsequence. Draw a
+uniform permutation $V$. Its coordinates sum to zero.
+
+For $j=-1,0,1$ and a uniform word $Y$ on the target class
+$\mathcal C(s,u+j^2\Delta)$ put
+\[
+                  D_j(Y)=\Pr_V(Y\cdot V=j\Delta).
+\]
+The target has normalized deviation $o(\sqrt d)$ under $p$,
+so it is nonempty for large $d$ by the local estimate. We claim
+that for a constant $b_0>0$,
+\[
+ \mathbb E D_j=\frac{b_0+o(1)}{m\sqrt d},\qquad
+ \mathbb E D_j^2=\frac{b_0^2+o(1)}{m^2d}.                           \tag{S28}
+\]
+To see this for the second moment take independent $V,V'$.
+Call the pair typical if the empirical proportions of all coefficient
+pairs differ from the products of their proportions by at most
+$d^{-1/4}$. The exceptional probability is $O(e^{-c'\sqrt d})$.
+Indeed generate the second permutation by independent draws with
+the multiset frequencies, conditional on the exact counts.
+The conditioning event has probability at least $d^{-O_M(1)}$
+by the same factorial estimate as after (S22). The exponential
+bound before conditioning follows from the bounded-variable
+estimate on the positions of each first coefficient and a union
+over the fixed list of pairs.
+
+For a typical pair use the product law $p^{\otimes d}$ and apply
+Fourier inversion to the sums of
+$(Y_i,Y_i^2,V_iY_i,V'_iY_i)$, scaled respectively by
+$m,m^2,m,m$ per digit. Their normalized covariance per digit
+after averaging tends to a block diagonal matrix. Its first
+block is the covariance for $g$, and the last two variances
+are each $t\operatorname{Var}_{P_{\lambda_\infty}}(y)$, with zero
+limiting covariance. This uses $\sum V_i=\sum V_i'=0$ and
+$\sum V_iV_i'=o(d)$, with $y$ the continuous digit in $[0,1]$.
+
+Here are the local inversion details. At torus variables
+$(\alpha,\beta,\omega,\omega')$ each factor is the two-moment
+digit sum at $(\alpha+V_i\omega+V_i'\omega',\beta)$.
+Each of $(0,0),(1,0),(0,1)$ occurs in positive proportion.
+Thus away from the two neighborhoods
+\[
+ m\|\alpha-h/2\|,\ m^2\|\beta-h/2\|,
+       \ m\|\omega\|,\ m\|\omega'\|\le v,\qquad h=0,1 ,
+\]
+for any fixed small $v>0$, a positive proportion of the factors
+have modulus at most $1-c_v$. Otherwise the three indicated
+frequency pairs would all be within the two-moment neighborhoods
+of radius $v/3$ with the same parity choice. The integral of
+the absolute product of six factors from the first type and two
+each from the other two types is $O(\log(2m)/m^5)$ by integrating
+$\omega,\omega'$ first using orthogonality, then (S3). Hence
+the complementary contribution is $o(1/(m^5d^2))$.
+On the neighborhoods the bounded third moments and positive
+limiting covariance give the same Gaussian expansion and domination
+as in (S2), and parity doubles the first neighborhood contribution.
+The two dot product targets $j\Delta$ are $o(m\sqrt d)$.
+Dividing by the probability of the two-moment target proves the
+typical estimate $(b_0^2+o(1))/(m^2d)$ with
+$b_0=(2\pi t\operatorname{Var}_{P_{\lambda_\infty}}(y))^{-1/2}$.
+The one-permutation proof deletes the fourth variable and uses
+the types $0,1$, giving the first estimate in (S28).
+
+For any nonparallel pair the conditional probability of the two
+dot products is $O(1/m^2)$. In fact some coefficient pair occurs
+on a group of at least $d/(2M+1)^2$ indices. Subtract its two
+coefficients times the prescribed sum from the dot product targets.
+The differences of coefficient pairs span $\mathbb R^2$, since
+the original vectors have sum zero and are nonparallel. Fix all
+digits outside the group except two with independent differences.
+The linear equations determine these two digits at cost $O(1/m^2)$,
+and the group supplies the remaining moments at cost $O(1/(m^3d))$
+by the local estimate. Divide by the class probability.
+Parallel pairs have probability $2/T$, and the one-equation cost
+is $O(1/m)$ by the same argument. Both exceptional contributions
+are negligible in (S28).
+
+Start with independent $X\sim p^{\otimes d}$ and $V$, conditioning
+on the middle class, $X\cdot V=0$ and all entries of $X$ lying
+in $[M,m-1-M]$. For each output $Y=X+jV$, the two target moments
+and $Y\cdot V=j\Delta$ are equivalent to the two middle moments
+and $X\cdot V=0$. Moreover $p^{\otimes d}(Y-jV)/p^{\otimes d}(Y)$
+is constant on the allowed pairs because both sets of moments
+are fixed. Thus the output density relative to its uniform class
+is proportional to $D_j$ with permutations violating the interior
+condition removed. The removal is supported on words having some
+digit outside $[2M,m-1-2M]$, of probability $O_M(d/m)$ by the
+half-word bound. By (S28) and Cauchy--Schwarz, the removed mass
+is negligible relative to $\mathbb E D_j$, and
+$D_j/\mathbb E D_j\to1$ in $L^2$. This proves the required
+total variation conclusion in the bounded case.
+
+\subsection*{Steps with growing squared length per coordinate}
+
+Suppose now
+\[
+       A=\sqrt{\Delta/d}\to\infty,\qquad r=A/m,\qquad
+                   r^2\le R/\sqrt d .
+\]
+We first choose independent pairs $(X_i,V_i)$ of digits and steps.
+A constant step variance would cause boundary losses on translating
+the digits. Instead a variance depending on the digit will make the
+translated law agree to first order with the exponential law of the
+endpoint class. A separate choice of fourth moment will control
+the effect of conditioning on the exact step norm.
+
+\paragraph{A variance function.}
+Write $P=P_\lambda$, $\mu=\int ZP$, $C=\operatorname{Cov}_P Z$
+and $e_2=(0,1)^{\mathsf T}$. Define
+\[
+  L(t)=(Z(t)-\mu)^{\mathsf T}C^{-1}e_2,\qquad
+  a(t)=2\int_0^t(t-v)P(v)L(v)\,dv,\qquad
+  Q(t)=\sqrt{a(t)/P(t)} .                                         \tag{S29}
+\]
+Then $\int P L=\int tP L=0$ and $\int t^2P L=1$. The quadratic
+$L$ has positive leading coefficient and two distinct interior
+roots. Indeed fewer than two sign changes would give a constant
+or linear function whose product with $L$ is nonnegative and
+positive on an interval, contradicting the two zero integrals.
+Thus $a$ and $a'$ vanish at both endpoints, $a''=2PL$ is positive
+on the two outer intervals and negative between the roots, and
+$a>0$ inside by convexity on the outer intervals and concavity
+between them. Also $\int a=1$ by two integrations by parts.
+Consequently $Q$ is smooth on the closed interval and comparable
+to $t(1-t)$, with all fixed derivative bounds uniform on compact
+sets of parameters. Indeed $a/(t^2(1-t)^2)$ has a smooth positive
+extension at both endpoints by the double zeros and the positive
+second derivatives there. All these functions depend continuously
+on $\lambda$ including their fixed derivatives.
+
+Choose an even smooth probability density $\psi$ of bounded support,
+positive near zero, with variance one and fourth moment $M_4$
+as large as desired, fixed for the moment. Such densities result
+from mixing a smooth even density of bounded support and positive
+variance with a copy dilated by $B$, of weight $1/B$, then rescaling
+to variance one as $B\to\infty$. For one coordinate draw $X$
+with law $p$ and $W$ independently with density $\psi$. Use
+\[
+         V=\text{nearest integer to }A b_d Q(X/m) W ,
+             \qquad \mathbb E V^2=A^2 .                           \tag{S30}
+\]
+There is a choice $b_d\to1$ in $[1/2,2]$ satisfying this equation.
+The expectation divided by $A^2$ is continuous in $b_d$ and
+equals $b_d^2+o(1)$ uniformly, by the rounding error and
+$\int PQ^2=1$. The zero scale at digit zero gives step zero.
+For every digit $x$ and every possible step from it,
+$|V|\le C' r\min(x,m-x)$ since rounding to the nearest integer
+increases absolute value by at most a factor of two.
+For large $d$ this ensures that both $X\pm V$ are in the cube.
+
+\paragraph{Endpoint digit laws.}
+For $j=-1,0,1$ write $p_j$ for the law of $Y=X+jV$ and
+$p_j^*$ for the exponential digit law with the same normalized
+mean $z+j^2r^2 e_2$. This is indeed the mean of $Z(Y/m)$ by
+symmetry and (S30). The targets remain inside a fixed compact
+subset of the moment hull. We prove
+\[
+   \max_y |p_j(y)/p_j^*(y)-1|=O(r^2),\qquad
+   \sum_y\frac{(p_j(y)-p_j^*(y))^2}{p_j^*(y)}=o(r^4).              \tag{S31}
+\]
+For the exponential law,
+\[
+        p_j^*(y)/p(y)=1+j^2r^2(L(y/m)+o(1))
+\]
+uniformly. In fact the derivative of the discrete mean with
+respect to the parameter is its covariance, positive definite
+and uniformly invertible on a fixed compact parameter ball by
+Riemann sums. The parameters for the shifted means are also
+bounded by (S13). Integrating the covariance on the line segment
+between parameters first gives a parameter change $O(r^2)$ and
+then gives the expansion by Taylor's formula, since the discrete
+covariance differs from $C$ by $o(1)$.
+
+Here are the corresponding details for translation with rounding.
+Extend $p(x)$ to a smooth function $p_{\rm c}(t)$ at $t=x/m$
+by the same exponential formula with the discrete denominator.
+It and any fixed number of derivatives are $O(1/m)$.
+Let $k_t(v)$ be the probability of the rounded value $v$
+in (S30) at fraction $t$. On $0<t<1$,
+\[
+ k_t(v)=\int_{v-1/2}^{v+1/2}
+          \frac{1}{A b_d Q(t)}\,
+          \psi\left(\frac{w}{A b_d Q(t)}\right)dw .
+\]
+For $h(t)=\min(t,1-t)$ and each $0\le l\le4$,
+$|\partial_t^l k_t(v)|\ll 1/(A h(t)^{l+1})$ by differentiation
+and compact support. These derivatives for $v\ne0$ vanish unless
+$|v|\le C' A h(t)$. At an output $y$ put $t=y/m$.
+Every nonzero contributing $v$ has $|v|\le C'' A h(t)$, since
+$|v|\le C'A h(t-jv/m)$ and $r=o(1)$. We can sum over a
+symmetric range $|v|\le C'' A h(t)$ containing both the input
+and output supports relevant to the translation, enlarging $C''$
+if needed. For $j=\pm1$ all $y-jv$ in this range are valid
+digits and the fractions along each Taylor segment have $h$
+comparable to $h(t)$. At $t=0$ only $v=0$ contributes.
+
+Expand $p_{\rm c}(t-jv/m)k_{t-jv/m}(v)$ at $t$ for $j=\pm1$.
+The odd terms sum to zero by symmetry. With
+$M_2(t)=\sum_v v^2 k_t(v)$ we get
+\[
+      p_j(y)=p(y)+\frac{(p_{\rm c} M_2)''(t)}{2m^2}
+                        +O(r^4/m) .
+\]
+For the remainder the nonzero indices contribute at most
+$O((A h)^5/(m^5 A h^5))$, using the derivative bounds and summing
+fourth powers. Similarly $|(p_{\rm c} M_2)''|\ll A^2/m$
+uniformly. For $t$ in any compact interior interval,
+$M_2/A^2-Q^2\to0$ with two derivatives. Indeed replace the
+squared rounded variable divided by $A^2$ by $w^2$ in the integral
+against the density of $b_dQ(t)W$ at $w$. The error is $O(1/A)$
+on a bounded support even after two derivatives of the density,
+and $b_d\to1$. Since $m p_{\rm c}$ approaches $P$ with two
+derivatives and $(P Q^2)''=2PL$, the translated ratio
+$p_j/p$ equals $1+r^2(L+o(1))$ on each such interior interval.
+The uniform $O(r^2)$ bound on the change controls the complementary
+intervals, whose total length can be arbitrarily small. This proves
+(S31) for both signs, and $j=0$ is immediate.
+
+Let $\nu_j$ be the conditional law of independent digits of law
+$p_j$ on the class $\mathcal C(s,u+j^2\Delta)$. It has total
+variation distance $o(1)$ from the uniform class law. To verify
+this, put $D=\sum p_j^2/p_j^*$ and $q=p_j^2/(D p_j^*)$.
+By (S31), $D=1+o(1/d)$, and the mean of $Z$ under $q$ differs
+from its target by $o(1/\sqrt d)$ by Cauchy--Schwarz.
+All three laws $p_j,p_j^*,q$ have the same uniform limiting
+profile $P_{\lambda_\infty}$ in the local estimates above.
+Writing $\mathcal C_j$ for the target, the squared norm of the
+density of $\nu_j$ relative to its uniform class law is
+\[
+      D^d\,
+      \frac{q^{\otimes d}(\mathcal C_j)
+             (p_j^*)^{\otimes d}(\mathcal C_j)}
+           {p_j^{\otimes d}(\mathcal C_j)^2}=1+o(1)
+\]
+by those estimates. This implies the total variation assertion.
+
+\paragraph{The remaining three constraints.}
+Take independent copies of (S30). Condition the whole model on
+the middle moments, $\sum_i V_i=0$, $\sum_i V_i^2=\Delta$
+and $\sum_i X_iV_i=0$. For output $Y=X+jV$ the same event
+is its class condition $\mathcal C_j$ together with
+\[
+             \sum_i (V_i,V_i^2,Y_i V_i)=(0,\Delta,j\Delta).
+                                                                    \tag{S32}
+\]
+Given $Y$ before conditioning, the steps are independent with
+one-digit probabilities
+\[
+        k_{j,y}'(v)=p(y-jv) k_{(y-jv)/m}(v)/p_j(y)
+\]
+when the input digit is allowed and zero otherwise. Let $S_j(Y)$
+be the conditional probability of (S32) given $Y$. The final
+output law is obtained by weighting $\nu_j$ by $S_j$ and normalizing.
+We will show that the weight can be made close to constant.
+
+At digit $y$ let $a_j(y)$ and $B_j(y)$ be the mean and covariance,
+under $k_{j,y}'$, of
+\[
+                     (V/A, V^2/A^2, (y/m)V/A) .
+\]
+The entries are bounded, with bounds allowed to depend on $\psi$.
+On compact interior intervals the conditional distribution of
+$V/A$ tends in moments, uniformly in $y$, to that of
+$Q_\infty(y/m)W$, where $Q_\infty$ is (S29) for
+$\lambda_\infty$. Indeed $k_{j,y}'$ differs from $k_{y/m}$ by
+$O(r/A)$ at each of $O(A)$ possible entries there by the first
+derivative bound and (S31). Rounding changes $V/A$ by $O(1/A)$.
+Thus these limits hold also for integrated moments under $p_j$
+by bounding the end intervals and then decreasing their length.
+Write $P_\infty=P_{\lambda_\infty}$. The average
+$d^{-1}\sum_i B_j(Y_i)$ converges in $\nu_j$-probability to the
+positive definite matrix $B_0$ with block on positions $1,3$
+and remaining entry given by
+\[
+ \begin{aligned}
+ (B_0)_{\{1,3\},\{1,3\}}
+     &=\int_0^1 P_\infty(t) Q_\infty(t)^2
+                       \begin{pmatrix}1&t\\ t&t^2\end{pmatrix}dt,\\
+ (B_0)_{22}&=(M_4-1)\int_0^1 P_\infty(t)Q_\infty(t)^4\,dt .
+ \end{aligned}
+\]
+The cross terms with the second position vanish by symmetry.
+These statements use the conditional empirical mean estimate.
+Moreover $\mathbb E_{p_j}a_j=(0,1,jr)$ exactly by (S30).
+Put
+\[
+      Z_Y=d^{-1/2}\sum_i\big(a_j(Y_i)-(0,1,jr)\big).
+\]
+The first and third entries tend to zero in $L^2(\nu_j)$ because
+the corresponding limiting conditional means are zero. The
+upper limit of $\mathbb E_{\nu_j}(Z_Y)_2^2$ is bounded independently
+of $M_4$, by the half-word variance estimate and convergence of
+the second entry of $a_j$ to $Q_\infty^2$ in the integrated
+squared norm. In particular
+\[
+ \limsup \mathbb E_{\nu_j}\big(1-\exp(-Z_Y^{\mathsf T}B_0^{-1}Z_Y/2)\big)
+                \ll_{\mathcal K} (M_4-1)^{-1}.                    \tag{S33}
+\]
+Here $\int P_\infty Q_\infty^4\ge1$ by Cauchy--Schwarz.
+
+\subsection*{A conditional local estimate for the three constraints}
+
+Let $g_0$ be the Gaussian density with covariance $B_0$.
+For each fixed choice of $\psi$ we claim
+\[
+       \frac{m A^4 d^{3/2}}{2} S_j(Y)
+                  = g_0(Z_Y)+o_{L^1(\nu_j)}(1).                   \tag{S34}
+\]
+Since $m$ can be exponentially large, a bound by an unspecified
+exponential error alone in the inversion would not suffice.
+We give the details of the frequency estimates.
+
+Use $e(x)=\exp(2\pi i x)$ and write
+\[
+    \phi_y(\alpha,\beta)=\sum_v k_{j,y}'(v)e(\alpha v+\beta v^2).
+\]
+In the three-torus inversion for (S32) the factors are
+$\phi_{Y_i}(\alpha+\omega Y_i,\beta)$.
+For any fixed $0<\eta<1/4$ call a digit central if its fraction
+lies in $I=[\eta,1-\eta]$. Uniformly on these digits the probabilities
+$k_{j,y}'$ have support in $[-C'A,C'A]$, are bounded by $C'/A$
+and are at least $c'/A$ on $[-c'A,c'A]\cap\mathbb Z$, with
+positive constants depending on the fixed data including $\eta$
+and $\psi$. Their total variation as a sequence, meaning the
+sum of the absolute successive differences, is $O(1/A)$.
+These facts follow from the formula for $k_t$ on the slightly
+larger interior interval, since $r\to0$ and $\psi$ is smooth
+and positive near zero. More explicitly, changing the integration
+limits in $k_t(v)$ by one changes its value by $O(A^{-2})$
+by the derivative of the integrand. The simultaneous change of
+$t$ by $1/m$ costs $O(1/(m A))$ by the previously established
+bound, and the digit likelihood ratio has the same order of
+contribution after multiplication by $k_t$.
+
+Two consequences for central digits are
+\[
+ \sup_{\beta}\int_{\mathbb T}|\phi_y(\alpha,\beta)|^2d\alpha
+          \ll 1/A,\qquad
+ \int_{\mathbb T^2}|\phi_y|^6\ll \log(2A)/A^3.                     \tag{S35}
+\]
+The first is orthogonality and the second follows by comparison
+after expansion as in (S3), translating the integer interval.
+Also for every fixed $v_0>0$, $|\phi_y|\le1-c_{v_0}$ away from
+the two neighborhoods
+\[
+           A\|\alpha-h/2\|\le v_0,\qquad
+           A^2\|\beta-h/2\|\le v_0,\qquad h=0,1.
+\]
+Indeed compare $1-|\phi_y|^2$ with that for a uniform digit on
+the nonnegative subinterval $[0,c'A]$ by its lower probability
+bound and use the gap from (S2). We use $\|\cdot\|$ for distance
+to the nearest integer.
+
+\paragraph{Frequencies outside finitely many intervals.}
+Choose $0<\tau<1$ so small that
+$\tau^d m^8 d^{5/2}\to0$, for example $\tau=e^{-10b-10}$.
+Choose $\eta$ small enough that under the unconditioned digit law
+$p_j$ the probability outside $I$ is at most $\tau/8$.
+The constants below are fixed after this choice.
+There is a fixed integer $K$ such that, outside the intervals
+\[
+    \|\omega-p_0/q\|\le K/m,
+          \qquad 1\le q\le K,\quad (p_0,q)=1                       \tag{S36}
+\]
+on the circle (including $0/1$), for every $\alpha,\beta$ and
+all sufficiently large $d$ one has
+\[
+       \mathbb E_{y\sim p_j}|\phi_y(\alpha+\omega y,\beta)|\le\tau .
+\]
+To prove this, summation by parts bounds the expression inside
+the expectation for a central digit by
+\[
+  \frac{C''}{A}\max_{l}
+     \left|\sum_{v=-\lceil C'A\rceil}^{l}
+           e((\alpha+\omega y)v+\beta v^2)\right| ,
+ \qquad -\lceil C'A\rceil\le l\le\lceil C'A\rceil .
+\]
+It suffices to use a fixed finite mesh of upper indices with
+gaps at most $\xi A$ for small fixed $\xi>0$, at additive
+cost $C''\xi$. For each mesh index, averaging the squared
+sum divided by $A^2$ over the $m$ uniform digits gives by
+the geometric sum bound at most
+\[
+    O\left(\frac1A+\frac1A\sum_{h=1}^{2\lceil C'A\rceil}
+                     \min(1,1/(m\|h\omega\|))\right).
+\]
+Outside (S36), $\|q\omega\|>K/m$ for $1\le q\le K$.
+Thus among any $K$ consecutive $h$ at most one has
+$\|h\omega\|\le K/(2m)$. The displayed bound is
+$O(1/A+1/K)$, also for the average under $p_j\ll1/m$.
+Taking $\xi$ small, then $K$ large for this fixed mesh, then
+$d$ large proves the desired estimate by Cauchy--Schwarz.
+
+Independence before class conditioning now bounds the expectation
+under $\nu_j$ of the absolute product outside (S36) by
+$O(m^3d\tau^d)$, since the conditioning event has probability
+$\gg1/(m^3d)$. This is $o(1/(m A^4 d^{3/2}))$ even after
+integrating, since $A\le m$ for all sufficiently large $d$.
+
+\paragraph{An integral bound inside (S36).}
+Except for a set of words of $\nu_j$-probability
+$O(m^3d\tau^d)$ we can find two groups of respectively six
+and two central indices, with all the digit fractions in different
+groups separated by at least a fixed $\theta>0$. Indeed partition
+$I$ into finitely many equal intervals of sufficiently small
+length $\theta$. Remove intervals containing fewer than six
+digits, thereby removing at most a fixed number of digits.
+If no two remaining intervals have an interval between them,
+all but a fixed number of the digits lie outside $I$ or in
+two adjacent intervals. Each such union has probability at most
+$\tau/2$ under $p_j$ for $\theta$ small, by the uniform digit
+bound. A union over the finite intervals and the polynomial
+number of exceptional index choices gives $O(\tau^d)$ before
+conditioning. The case of no remaining intervals is included.
+
+For each word admitting these groups the integral of the
+absolute product on (S36) is at most
+\[
+                          O\big(\log(2A)/(m A^4)\big).              \tag{S37}
+\]
+In fact use the geometric-arithmetic mean inequality separately
+on the two groups. It suffices to bound the product of the
+sixth power at one digit $y_1$ and the second power at one
+digit $y_2$ of the other group, ignoring other factors.
+On one interval of (S36) change from $\alpha,\omega$ to
+$\alpha+\omega y_1,\alpha+\omega y_2$ modulo one. The absolute
+Jacobian is $|y_1-y_2|\ge\theta m$ and the multiplicity on
+the interval is at most $2K+2$, since the difference determines
+$\omega(y_2-y_1)$ modulo one. Integrate the second power in
+its linear variable for each $\beta$ and use the sixth moment
+for the other factor, as in (S35). The number of intervals is
+fixed. The same bound applies using just the eight selected
+factors.
+
+\paragraph{Isolating the two main neighborhoods.}
+Choose two disjoint fixed subintervals of $I$ with a positive
+gap, so close that their combined span has length less than
+$1/(10K^2)$. With $\nu_j$-probability $1-O(e^{-c'd})$, each
+of the two contains at least a fixed positive fraction of the
+digits in each residue class modulo every $1\le q\le K$.
+This follows from the half-word bound since each individual
+requirement has positive limiting digit probability.
+Call such words regular. They admit the separated groups of
+(S37), with the separation constant decreased if needed.
+For nonregular words with the groups, (S37) gives an expected
+contribution $o(1/(m A^4d^{3/2}))$ since $\log A=O(d)$.
+Words without the groups are negligible by their probability
+bound even using the trivial integral bound one.
+
+For regular words, if $q\ge2$ in (S36), compare the two
+residues $0,1$ modulo $q$ in the first subinterval.
+Their linear phases $\alpha+\omega y$ differ modulo one
+by distance at least $1/q-1/(10K)$. Consequently for one
+of the two residues every factor is away from the linear
+neighborhood of the parity choice dictated by $\beta$,
+or $\beta$ already fails its required bound.
+For $q=1$ write $\omega$ as a real of magnitude at most $K/m$.
+For any digit in each of the two subintervals the linear phases
+are separated by at least $c''m|\omega|$ modulo one, using the
+fixed gap and short span. In particular, outside
+\[
+   A\|\alpha-h/2\|\le v,\qquad A^2\|\beta-h/2\|\le v,\qquad
+   m A\|\omega\|\le v,\qquad h=0,1,                               \tag{S38}
+\]
+for fixed small $v>0$, a positive proportion of factors have
+modulus at most $1-c_v'$.
+Indeed when $m A|\omega|\ge v/3$ the separation of the two
+subintervals suffices by using a small enough radius $v_0$
+in the gap after (S35). Otherwise the linear shift has magnitude
+at most $v/(3A)$ and failure of either of the first two bounds
+in (S38) gives the gap directly. This argument uses the single
+parity choice, if any, consistent with the quadratic frequency.
+Removing the eight selected factors still leaves a positive
+proportion exhibiting this gap. Using (S37) for those eight,
+the integral on the complement of (S38) within (S36) is at
+most $O(e^{-c'''d}\log(2A)/(m A^4))$ for regular words.
+
+\paragraph{Inversion at the main frequencies.}
+On the first neighborhood rescale
+$(\alpha,\beta,\omega)$ by $(A,A^2,m A)$ and then by $\sqrt d$.
+For regular words the average covariance of the normalized
+three-coordinate vectors is bounded below by a fixed positive
+multiple of the identity. In fact on either central subinterval
+the conditional covariance of $(V/A,V^2/A^2)$ is uniformly
+positive definite, by comparison with the uniform integer
+interval around zero used in (S35). For a vector $(x,y,z')$
+the resulting quadratic form dominates a constant times
+$(x+z'Y_i/m)^2+y^2$. Averaging over the two separated
+subintervals proves the stated lower bound. The normalized
+coordinates are bounded, so Taylor expansion and the positive
+covariance give Gaussian domination $e^{-c|\xi|^2}$ in the
+rescaled frequencies $\xi$ when $v$ in (S38) is sufficiently
+small. After centering, the product on each bounded rescaled
+set differs from $\exp(-2\pi^2\xi^{\mathsf T} B_0\xi)$ by
+$o(1)$ in $\nu_j$-probability, by the empirical covariance
+convergence and the uniform cubic remainder. Gaussian domination
+therefore gives convergence in mean of the integrated absolute
+error on regular words, by first restricting to a bounded set.
+The remaining phase from (S32) is $e(\xi\cdot Z_Y)$.
+The second neighborhood contributes identically since
+$v+v^2$ is even for integer $v$ and $\Delta$ is even.
+The inverse scaling has Jacobian $1/(m A^4d^{3/2})$.
+Combining these estimates with the negligible complementary
+contributions proves (S34).
+
+Finally $g_0(Z_Y)/g_0(0)=\exp(-Z_Y^{\mathsf T}B_0^{-1}Z_Y/2)$.
+By (S33)--(S34) the upper limit of the mean absolute difference
+between $S_j(Y)m A^4 d^{3/2}/(2g_0(0))$ and one under $\nu_j$
+is $O_{\mathcal K}(1/(M_4-1))$. For sufficiently large fixed
+$M_4$ this guarantees positive normalizing mass. Weighting and
+normalizing changes total variation by at most a constant times
+this error, since the mean of the weight differs from one by
+at most its mean absolute difference from one. The distance
+from $\nu_j$ to the uniform class law tends to zero by (S31).
+All three positions use the same conditioning event and the
+same choice of $\psi$. Taking the upper limit for each fixed
+choice and then making $M_4$ arbitrarily large shows that the
+infimum of the maximum of the three distances tends to zero.
+The bounded case and the subsequence argument now prove (S26)
+and all its stated consequences.

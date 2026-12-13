@@ -1,0 +1,275 @@
+\section{Complex spheres for algebraic exceptional words}
+\label{sec:official142-algebraic-shells}
+
+For $D\ge 5$, $e\in\{1,2\}$ and $k=2D-e$, assume that no
+nonconstant binary word of length $k$ is a polynomial tuple of
+degree at most $D$. For $e=2$ assume also that no three of the graph
+points $(i,G(i))$, $i\in[k]$, are collinear. Here $W(t)=\prod_{i=0}^{k-1}(t-i)$
+and, for $e=2$, $G$ is the monic degree-$(D-1)$ polynomial with zero constant
+term for which $\deg(G^2-W)\le D-1$, as in (P5).
+Then
+\[
+ R_{k,D}(N)\ge N^{(D-2e)/(2D-2e)}
+               \exp\{-O_D(\sqrt{\log(2N)})\}.                         \tag{P11}
+\]
+This includes one slot below twice the degree without a primality
+condition, and also treats a two-parameter family of shapes two
+slots below twice the degree.
+
+\paragraph{An algebraic exclusion lemma.}
+Fix a finite list of words $z=(z_i)_{i\in[k]}$ in complex number
+fields. Assume each word is nonconstant and its values do not all
+lie on any one circle in $\mathbb C$. For all sufficiently large
+primes $p$ there is a set $S\subseteq\mathbb F_p$ with
+\[
+                    |S|\ge p\exp(-O(\sqrt{\log p}))                 \tag{P12}
+\]
+containing no word $a\phi(z)+b$ with $a\ne0$, where $\phi(z)$ denotes
+a simultaneous reduction of $z$ into $\mathbb F_p$. Constants may
+depend on the fixed list. Here a reduction is evaluation under a
+unital ring map to $\mathbb F_p$ on a fixed basis lattice after
+inverting the finitely many denominators of multiplication and
+of the coefficients in use.
+
+For one word take its number field $K\subset\mathbb C$ with a
+rational basis $u_1=1,u_2,\ldots,u_m$ and multiplication table
+$u_i u_j=\sum_l c_{ijl}u_l$. Invert a common positive denominator
+of the rational $c_{ijl}$ and the word coordinates. In this ring
+every reduction $\phi$ has the following property. A nonzero
+element with coordinates of absolute value at most $H$ and any
+fixed bounded denominators has multiplication determinant a nonzero
+rational of numerator $O(H^m)$ for $H\ge1$. If the element reduces
+to zero this numerator is divisible by $p$, since the nonzero row
+$(\phi(u_j))_j$ annihilates the reduced multiplication matrix.
+Thus for a sufficiently small constant $c>0$, reduction is injective
+on integer coordinate boxes of side $c p^{1/m}$ and also detects
+vanishing of any fixed linear forms over $K$ in such inputs. For
+the latter assertion choose $c$ small enough for the finite forms
+under consideration. The number of reductions is bounded in terms
+of the basis, since each $\phi(u_j)$ solves a fixed nonzero polynomial
+for large $p$.
+
+Fix one such $\phi$. Put $s=\lfloor\sqrt{\log p}\rfloor$ and
+$B=\lfloor(c p^{1/m})^{1/s}\rfloor$. Use elements
+$x=\sum_{v=0}^{s-1} B^v x_v$, each $x_v$ having integer coordinates
+in $[\lfloor B/C\rfloor]$ for a sufficiently large fixed $C$.
+There are at least $p\exp(-O(\sqrt{\log p}))$ choices, since
+$B\to\infty$ exponentially in $\sqrt{\log p}$, and their
+reductions are distinct. The number of values of
+$\sum_v |x_v|^2$ in the chosen complex embedding is at most
+$(1+sB^2)^{m^2}$. Indeed this sum is an integer linear combination
+of the fixed $u_i\overline{u_j}$ with coefficients in $[0,sB^2]$.
+Keep a largest level set of that sum.
+
+Choose two distinct entries $z_i,z_j$. If the retained reductions
+contain an affine copy with representatives $x^{(l)}$, then
+\[
+   (z_j-z_i)(x^{(l)}-x^{(i)})-(z_l-z_i)(x^{(j)}-x^{(i)})=0
+                         \qquad(l\in[k]).
+\]
+These identities first hold upon reduction and then in $K$ by the
+determinant bound. They hold separately in every digit. Indeed,
+clearing fixed denominators in the basis yields integer coordinate
+forms whose digit evaluations have absolute value below $B$ for $C$
+sufficiently large. Successive reduction modulo $B$ proves the
+claim. Hence $x_v^{(l)}=A_v+z_l D_v$ for all $l,v$ with complex
+$A_v,D_v$. The common level makes
+$\sum_v |A_v+z_l D_v|^2$ constant in $l$. If $\sum_v|D_v|^2>0$,
+completing the square puts the $z_l$ on one circle, contrary to
+hypothesis. Thus all the representatives are equal, impossible
+since two different entries stay distinct for every sufficiently
+large $p$ by the determinant bound.
+Intersect translates of the resulting sets over the bounded list
+of words and reductions. A uniform translate preserves avoidance
+of affine copies and multiplies the expected density by the
+translated set's density. This proves (P12).
+
+\paragraph{Parameter classification.}
+Let $H$ be the monic degree-$D$ polynomial with zero constant term
+obtained by matching
+\[
+            \deg(H^2-RW)\le D,\qquad
+ R(t)=t-r\ (e=1),\qquad R(t)=(t+a)^2+b\ (e=2).
+\]
+Its coefficients are polynomials in the parameters over
+$\mathbb Z[1/2]$. Over $\mathbb F_p$, $p>k$, if $P,Q$ of degrees
+at most $D$ satisfy $P(i)^2=Q(i)$ on the slots then
+$W\mid P^2-Q$. If $\deg P=D$, the quotient divided by the square
+of the leading coefficient is a monic polynomial $R$ as above.
+Thus $P$ is an affine image of $H$. For $e=2$ and $\deg P=D-1$,
+the quotient is constant and $P$ is an affine image of $G+ct$
+with a parameter $c$, because only powers above $D$ are matched.
+In every remaining case $P^2=Q$, giving $\deg P\le\lfloor D/2\rfloor$
+or $P=0$.
+
+For $e=1$, each pair equality $H(i)=H(j)$ for $i\ne j$ restricts
+$r$ to a fixed finite set over $\mathbb C$. Indeed the coefficient
+of $t^{D-m}$ in $H$ is the coefficient of $z^m$ in the formal
+square root of $(1-rz)\prod_{i\in[k]}(1-iz)$ with constant one,
+for $m<D$. Thus $H(i)-H(j)$ has degree $D-1$ in $r$ with leading
+coefficient $(i-j)(-1)^{D-1}\binom{1/2}{D-1}\ne0$.
+
+\paragraph{Two parameters and three equal values.}
+For $e=2$ the coefficient $h_m$ of $t^{D-m}$ in $H$ is given, for
+$m<D$, by
+\[
+ h_m=\sum_{j=0}^m g_{m-j}c_j,\qquad
+ \sum_{l\ge0}g_l z^l=\sqrt{\prod_{i\in[k]}(1-iz)},\qquad
+ \sum_{j\ge0}c_j z^j=\sqrt{(1+az)^2+bz^2}.
+\]
+Both square roots have constant term one. Each $c_j$ has weighted
+degree $j$ for weights $1,2$ on $a,b$. We have $c_1=a$, $c_2=b/2$
+and by differentiation
+\[
+      j c_j=(3-2j)a c_{j-1}+(3-j)(a^2+b)c_{j-2}\qquad(j\ge2).
+\]
+Fix distinct slots $i,j,l$. A triple equality forces both the
+first divided difference on $i,j$ and the second on $i,j,l$ to
+vanish. These two parameter polynomials have highest weighted
+parts $c_{D-1},c_{D-2}$ respectively, since the divided
+differences of $t$ and $t^2$ of the corresponding orders are one.
+In particular each pair equality is a nonzero polynomial condition.
+
+Their common complex zero set is bounded. Otherwise take solutions
+with $T=\max(|a|,\sqrt{|b|})\to\infty$ and pass to a subsequence
+on which $(a/T,b/T^2)$ converges to $(A,B)$.
+Both $c_{D-1}$ and $c_{D-2}$ vanish at $(A,B)$. If $A^2+B\ne0$,
+the recurrence run backwards to $c_2$ implies $B=0$. If
+$A^2+B=0$ then $A\ne0$ and every positive-order coefficient of
+$\sqrt{1+2Az}$ is nonzero, impossible. Thus $|a|\to\infty$ and
+$b=o(|a|^2)$. For each fixed $j\ge2$ the expansion in $b$ gives
+\[
+         c_j=\tfrac12 b(-a)^{j-2}
+                         +O_D(|b|^2 |a|^{j-4})\qquad(j<D).
+\]
+The first divided difference is consequently
+$O_D(|a|)+\tfrac12 b(-a)^{D-3}(1+o(1))$,
+forcing $b=O_D(|a|^{4-D})$. In every coefficient of $t^u$ for
+$u\ge2$ the terms involving $c_j$, $j\ge2$, now contribute
+$O_D(1)$. Dividing these coefficients by $a$ gives in the limit
+the corresponding coefficients of $G$, from the $c_1$ term.
+The second divided difference of $G$ must vanish, contradicting
+noncollinearity.
+
+\paragraph{Finite exceptional sets and reduction.}
+The two divided differences have no common nonconstant polynomial
+factor over $\mathbb C$. Such a factor would have an unbounded zero
+set, by fixing arbitrarily large values of one variable where the
+degree in the other stays positive, or by using a root of a
+univariate factor. By the polynomial Euclidean algorithm over
+$\mathbb Q(a)$ and clearing denominators, their ideal over
+$\mathbb Q[a,b]$ contains a nonzero polynomial of $a$ alone.
+Here coprimality over $\mathbb Q(a)$ follows by clearing primitive
+factors, since a product of primitive polynomials in $b$ over
+$\mathbb Q[a]$ is primitive by reduction modulo each irreducible
+factor in $a$. Interchanging $a,b$ gives a nonzero polynomial of
+$b$ alone. In particular the common complex zero set is finite
+with algebraic coordinates.
+
+For clarity, all the exceptional solutions over sufficiently large
+prime fields are reductions of this finite list. Factor the
+univariate polynomial of $a$ over $\mathbb Q$. A field root lies
+on a reduced irreducible factor, and evaluation at the root gives
+a reduction on the power basis of $\mathbb Q(\alpha)$ for a fixed
+complex root $\alpha$ of that factor. Factor the polynomial of $b$
+over $\mathbb Q(\alpha)$ and proceed in the same way to obtain a
+reduction on a tower basis of $\mathbb Q(\alpha,\beta)$. These maps
+respect multiplication by polynomial division in each power basis.
+All denominator exclusions involve only finitely many primes. A
+nonzero divided difference at any such pair of complex roots
+stays nonzero under every reduction for large $p$ by the determinant
+argument of (P12). Hence the pair must be a true common zero.
+The same univariate argument covers pair equalities when $e=1$.
+
+\paragraph{Why the exceptional words avoid circles.}
+For $e=1$ use all shapes $H$ with any pair equality and for
+$e=2$ use those with any triple equality. Write $H^*$ for the
+polynomial with conjugated coefficients. Were the values of $H$
+on one circle, the equation for its squared distance to the center
+would express $HH^*$ on the slots as a polynomial of degree at
+most $D$. Consequently the real polynomial
+$J=(H-H^*)/(2\mathrm i)$ satisfies $W\mid J^2-Q_0$ for some
+polynomial $Q_0$ of degree at most $D$, by combining the expressions
+for $H^2,(H^*)^2,HH^*$.
+For $e=1$, $\deg J\le D-1$ gives $2\deg J<k$ when $J\ne0$.
+For $e=2$, $\deg J=D-1$ would force $J$ to be an affine image
+of $G+ct$, by the same coefficient matching, impossible because
+$J$ has a triple equality. Again $2\deg J<k$ if $J\ne0$.
+Thus $\deg J\le\lfloor D/2\rfloor$ whenever nonzero.
+The coefficients of $t^{D-1}$ and $t^{D-2}$ of $H$ are therefore
+real, since $D\ge5$. These real coefficients force all parameters
+real by the first one or two matching equations, so $H$ is real.
+A real word on one circle takes at most two values. It is
+nonconstant since $k>D$, so affine rescaling contradicts the
+binary hypothesis. This proves the noncircularity required in (P12).
+
+\paragraph{Sampling the remaining shapes.}
+As in (P8), take $h=\lfloor D/2\rfloor$, $M=\lfloor p/2^{h+1}\rfloor$
+and a set $A\subseteq[M]$ of size $p\exp(-O_D(\sqrt{\log p}))$
+avoiding degree-at-most-$h$ nonconstant words, by one lift (P1).
+Intersect it with a translate modulo $p$ of the set from (P12)
+for the exceptional shapes. By averaging, the surviving $A'$ has
+size at least $p\exp(-C_D\sqrt{\log p})$.
+Use the encoding $x+(2^D p+1)[x^2]_p$ for $x\in A'$.
+The difference bounds in (P8) still apply, giving a constant word
+in the low-degree case. The remaining prohibited words have
+at most $p^{2+e}$ possibilities with all entries distinct from
+the degree-$D$ shapes. When $e=1$ there are no other possibilities.
+For $e=2$ a repetition imposes a nonzero polynomial condition in
+$a,b$, giving $O_D(p)$ parameter pairs. Indeed outside the
+$O_D(1)$ zeros of its leading coefficient in $b$ there are $O_D(1)$
+roots in $b$ per $a$, and at most $p$ choices at each exceptional $a$.
+These words have at least $D-1$ distinct entries by the exclusion
+of triple equalities. The degree-$(D-1)$ shapes $G+ct$ and their
+affine images contribute at most $p^3$ more possibilities, also
+with at least $D-1$ distinct entries by noncollinearity, which
+persists modulo sufficiently large primes.
+
+Keep each low digit independently with probability
+$\delta=p^{-\alpha}\exp(-C'\sqrt{\log p})$ where
+$\alpha=e/(D-e)$ and $C'>C_D$. The expected number of surviving
+prohibited words is at most
+\[
+ p^{2+e}\delta^k+{\bf1}_{e=2}O_D(p^3\delta^{D-1})
+                         =o(\delta |A'|),
+\]
+since $2+e-k\alpha\le1-\alpha$ and $3-(D-1)\alpha=1-\alpha$
+when $e=2$. Delete at most one low digit per such word. For some
+choice at least $\delta|A'|/2$ digits remain. Choosing
+$p\asymp_D\sqrt N$ as in (P8) proves (P11).
+
+\paragraph{An exact finite range and unrestricted bounds.}
+Here are explicit tests for both lengths $2D-1$ and $2D-2$.
+The second row gives a prime between $D+2$ and $2D-2$ inclusive,
+which rules out binary tuples by (T14). The third row counts
+triples giving nonzero determinants at length $2D-2$.
+\[
+ \begin{array}{c|rrrrr}
+ D&8&16&32&64&128\\\hline
+ \text{prime}&11&19&37&67&131\\
+ \text{triples}&364&4060&37820&325500&2699004
+ \end{array}
+\]
+For reproduction take $q=1000000007$ as in (P10).
+Multiply out $\prod_{i=0}^{2D-3}(1-iz)$ modulo $q$, writing its
+coefficients as $w_m$. Start with $g_0=1$ and for
+$m=1,\ldots,D-2$ take
+$g_m=(w_m-\sum_{j=1}^{m-1}g_jg_{m-j})(q+1)/2\pmod q$.
+Compute $Y_i=\sum_{m=0}^{D-2}g_m i^{D-1-m}$ modulo $q$.
+For every $i<j<l$ test
+$(Y_i-Y_j)(i-l)-(Y_i-Y_l)(i-j)\ne0\pmod q$.
+Each count equals $\binom{2D-2}{3}$, proving noncollinearity
+over the rationals by reduction.
+
+Whenever $D=2^{n-1}$, $n\ge5$, and the hypotheses of (P11) hold,
+the recurrence in (P9) gives, with $L=\log N$,
+\[
+ \log(N/r_{2D-e}(N))\le
+ c_n\left[
+   \frac{D}{2D-2e}\,
+   \frac{\log(1/\gamma_{k,1})}{\log 2}\,
+   \frac{\log(1/\gamma_{k,2})}{2\log 2}
+ \right]^{1/n}L^{1/n}+O_k(L^{1/(2n)}).                                \tag{P13}
+\]
+In particular the terminal losses at lengths $30,62,126,254$ are
+$4/7,8/15,16/31,32/63$. At length $255$ the loss is $64/127$.

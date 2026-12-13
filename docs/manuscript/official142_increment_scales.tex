@@ -1,0 +1,304 @@
+\section{Full reciprocal gains from localized midpoint counts}
+\label{sec:official142-increment-scales}
+Write $\alpha=\delta_3(D)$ and $\rho(E)=r_3(E)/E$. Along any sequence
+of positive integers $D,E$ for which $D\to\infty$ and
+$E\alpha^2/D^2\to\infty$,
+\[
+ \liminf\left(\frac1{\rho(E)}-\frac1\alpha\right)\ge1.             \tag{D27}
+\]
+For each fixed integer $j\ge1$ and real $\gamma>0$, one also has
+\[
+ E\ge D^{j+1+\gamma},\quad D\to\infty\quad\Longrightarrow\quad
+ \liminf\left(\frac1{\rho(E)}-\frac1\alpha\right)\ge j.            \tag{D28}
+\]
+Both estimates also apply with $1/\delta_3(E)$ in place of $1/\rho(E)$
+by (D1). Statement (D28) keeps $j$ fixed, while (D25) gives a
+different size condition uniform in $j$.
+
+\paragraph{A local deficit in an unrestricted interval.}
+For (D27) take an extremizer $A\subset[0,N)$ with $N=E$, and put
+$a=|A|/N$. All averages and Fourier transforms on $\mathbb Z/N$
+use normalized counting measure. Write $I$ for the indicator of $A$
+on that group. It suffices to work along any subsequence on which
+$1/a-1/\alpha$ is bounded above. By (D1), $a\le\alpha(1+D/N)$,
+whence $a\sim\alpha$ and $\alpha-a=O(\alpha^2)$ on such a subsequence.
+Here $\alpha\to0$ by (D1) and (R1). Choose integer widths with
+\[
+ D^2/\alpha^2\ll m\ll L\ll L_0\ll N ,
+\]
+where in this display each ratio of successive quantities tends to infinity.
+Such choices follow by taking successive geometric means. Let
+$V=[-L,L]$, $B=[-L_0,L_0]$, $\beta=|B|/N$ and
+$K=\mu_V*\mu_V$, where $\mu_S=1_S/(|S|/N)$. The distribution
+associated to $K$ is the sum of two independent samples from $V$.
+For $\chi(h)=e^{-2\pi ith/N}$ its mean $m_\chi=\mathbb E_K\chi$
+satisfies
+\[
+ |m_\chi|\le\min\{1,[2(2L+1)\|t/N\|]^{-2}\}\qquad(t\ne0)           \tag{D26}
+\]
+by the geometric sum.
+For $z$ uniform modulo $N$, set
+\[
+ x_z=\mathbb E_{s\in B}I(z+2s),\quad y_z=\mathbb E_{s\in B}I(z+s),
+ \quad b_z=\mathbb E_K I(z+2h).
+\]
+All three means over $z$ equal $a$. Each quantity is at most
+$\alpha+o(\alpha^2)$ uniformly in $z$. Indeed each ordinary
+step-one or step-two window of these lengths splits into at most two
+ordinary progressions upon reducing modulo $N$. Apply (D16) to each
+piece, first fixing one summand of $K$ for $b_z$. The same cap holds for
+every translate with window $V$ at either step.
+
+Discard all $z$ within $4L_0$ of an endpoint, and those with either
+$x_z$ or $y_z$ below $a-a^{3/2}$. The discarded fraction is $o(1)$,
+using Markov's inequality on the shortfalls from the upper cap and
+$\alpha-a=O(a^2)$. On the discarded centers the excess $b_z-a$ is at
+most $O(a^2)$. Since the mean of $b_z$ equals $a$, some remaining
+$z$ has $b=b_z\ge a-o(a^2)$. At this $z$ put
+\[
+ f(s)=1_B(s)I(z+2s),\quad g(s)=1_B(s)I(z+s),\quad
+ T(h)=\mathbb E_s f(s)g(s+h),\quad I_0(h)=I(z+2h).
+\]
+Both $f*\mu_V$ and $g*\mu_V$ are bounded by
+$U=\alpha+o(\alpha^2)=a+O(a^2)$, are supported in $B+V$, of mass
+$(1+o(1))\beta$, and have integrals $x_z\beta,y_z\beta$.
+Symmetry and $FG\ge U(F+G)-U^2$ on this support yield
+\[
+ \mathbb E_K T=\int(f*\mu_V)(g*\mu_V)
+         \ge\beta U[x_z+y_z-(1+o(1))U]\ge(1-o(1))a^2\beta .
+\]
+If $I_0(h)f(s)g(s+h)$ is nonzero for $h$ in the support of $K$,
+then $z+2s,z+s+h,z+2h$ form an ordinary occupied triple.
+The choice of $z$ prevents wrapping, so $s=h$. Thus
+$\mathbb E_K I_0T\le1/N$. For $u=K(I_0-b)$,
+$|\int uT|\ge(1-o(1))a^3\beta$, since $|B|a^3\to\infty$
+by the width choices and $D\alpha\to\infty$ from (D1), (P2).
+Fourier inversion bounds this pairing by
+$\max_t|\widehat u(t)|\,\|f\|_2\|g\|_2$
+with $\|f\|_2\|g\|_2=\beta\sqrt{x_zy_z}\le(1+o(1))a\beta$.
+Consequently at some nonzero frequency $t$,
+\[
+                           |\widehat u(t)|\ge(1-o(1))a^2 .         \tag{D30}
+\]
+
+\paragraph{Testing the deficit against nonnegative weights.}
+Choose $\chi(h)=e^{-2\pi ith/N}$, $m_\chi=\mathbb E_K\chi$ and
+$C_t=\max_{h\in V+V}|\chi(h)-m_\chi|$. There is a phase $|\nu|=1$
+for which $F(h)=C_t+\Re(\nu(\chi(h)-m_\chi))$ obeys
+\[
+ F\ge0\text{ on }V+V,\qquad \mathbb E_K F=C_t,\qquad
+ \mathbb E_K I_0F=C_t b+|\widehat u(t)|.
+\]
+On the integers write $p_h=K(h)/N$ on its support $V+V$ and zero
+elsewhere. Its mass is one, and
+$\sum_h|p_h-p_{h-d}|\le2d/(2L+1)$ for $d\ge1$, by first translating
+one uniform interval and then convolving with the other.
+The compactly supported weight $p_hF(h)$ is nonnegative. On residue
+classes modulo $d$, the total number of components of its superlevel
+sets integrated over positive levels is half its total $d$-shift
+variation, by the upward-crossing calculation in (D23) with empty
+endpoints. Since $|F|\le4$ everywhere and
+$|F(h+d)-F(h)|\le2\pi\|dt/N\|$, this integrated cost is
+$O(d/L+\|dt/N\|)$. The $h$-index word of $I_0$ in $V+V$ is
+unrestrictedly progression-free. Choose $1\le d\le\lfloor\sqrt L\rfloor$
+with $\|dt/N\|\le1/\lfloor\sqrt L\rfloor$ by pigeonholing. Apply
+(D16) to each component and integrate to get
+\[
+ C_t b+|\widehat u(t)|\le\alpha(C_t+O(D/\sqrt L)).               \tag{D31}
+\]
+The last additive error is $o(\alpha^2)$. Along a further subsequence
+either $L\|t/N\|\to\infty$ or $L\|t/N\|$ is bounded. In the first
+case $|m_\chi|=o(1)$ by (D26). Thus $C_t\le1+o(1)$ and (D30),
+(D31) give $\alpha-b\ge(1-o(1))\alpha^2$.
+
+In the bounded case use (D20) at the intermediate length $m$ chosen
+above. For any fixed $0<\eta<1/2$, eventually
+$\rho(m)\le\beta_*=\alpha-(1/2-\eta)\alpha^2$, since
+$m\alpha^2/D^2\to\infty$. Every interval of $s$ index sites then
+has occupied count at most
+\[
+        \beta_*s+(\alpha-\beta_*)m+\alpha D .                       \tag{D29}
+\]
+In fact, use the new cap on its full blocks of $m$ sites and (D16)
+on its one remaining partial block. This also applies when $s<m$.
+Now use (D29) on the superlevel components with step $d=1$. Their
+integrated number is $O(1/L+\|t/N\|)=O(1/L)$, so their total
+boundary error is $O((\alpha^2m+\alpha D)/L)=o(\alpha^2)$.
+It follows that $|\widehat u(t)|\le C_t(\beta_*-b)+o(\alpha^2)$.
+By (D30) and $C_t\le2$ the difference $\beta_*-b$ is at least
+$(1/2-o(1))\alpha^2$. Hence
+$\alpha-b\ge(1-\eta-o(1))\alpha^2$. Let $\eta\downarrow0$.
+As $b\ge a-o(a^2)$ and $a\sim\alpha$, both cases give (D27).
+The use of (D20) here depends only on its independent full-interval
+Fourier proof in Section~\ref{sec:official142-parity-smoothing}.
+
+\paragraph{A local increment that costs at most one new frequency.}
+We prove (D28) on a subsequence where the reciprocal difference is
+bounded above, so initial densities are asymptotic to $\alpha$.
+Use the Bohr notation and normalized measures from (U2). The ambient
+group for this argument has odd order $M=8n+1$, with $n=E$ or $E+1$
+chosen odd. Embed the extremizer in the centered interval of $n$ sites,
+padding at most one site. The resulting set has no nonconstant modular
+triple because its diameter is less than $M/2$. Its density $a_0$ on
+the interval is asymptotic to $\alpha$, and
+$1/a_0-1/\rho(E)=o(1)$. The interval is exactly the rank-one Bohr set
+on frequency $1$ of width $v=(n-1)/(2M)$. Set $R=j+2$,
+$\varepsilon=a_0^3$, $\lambda=\varepsilon/(100R)$. The initial host
+satisfies (U2), since its shell has relative size at most
+$2\lambda+2/n\le\varepsilon$ eventually.
+
+At any current regular host of width $v$ and rank $r$, let $a$ be
+its density and $I$ the indicator restricted to its translate.
+Construct $B_0$ on $\Gamma$ of initial width $\lambda v/8$ as in
+(U2), put $B_1=2B_0$, write $v_1$ for its width and
+$\beta=|B_1|/M$. Thus $B_1$ has the same width and rank as $B_0$
+on the list $\Gamma/2$ of frequency halves modulo $M$. Choose
+regular $V$ on $\Gamma/2$ of initial width $\lambda v_1/8$,
+and put $K=\mu_V*\mu_V$. Fix $0<\eta<1/4$ and write
+$U=a+(1-2\eta)a^2$. If any translate of
+$B_0,B_1,V,V/2$ has $I$-density above $U$, that translate is
+already a child. Otherwise, for centers $z$ uniform on the parent,
+write
+\[
+ x_z=\mathbb E_{s\in B_1}I(z+s),\quad
+ y_z=\mathbb E_{s\in B_1}I(z+s/2),\quad b_z=\mathbb E_K I(z+h).
+\]
+All three are at most $U$, and their means are at least
+$a-\varepsilon$ by (U2). In fact the displacements in
+$B_1,B_1/2,V+V$ have original $\Gamma$-coordinates at most
+$\lambda v$. Every occupied point in the inner parent remains
+counted when a displacement is subtracted, and at most an
+$\varepsilon$ fraction of parent sites is outside that inner set.
+With $a\ge a_0$ and $a=o(1)$, discard centers where either $x_z$
+or $y_z$ lies below $a-a^{3/2}$. The same shortfall calculation
+as above gives a discarded fraction $O(\sqrt a)$ and a remaining
+center where $b=b_z\ge a-O(\varepsilon+a^{5/2})=a-o(a^2)$.
+
+Define $f=1_{B_1}(s)I(z+s)$, $g=1_{B_1}(s)I(z+s/2)$,
+$I_0(h)=I(z+h)$ and $u=K(I_0-b)$. Now $\|f*\mu_V\|_\infty$ and
+$\|g*\mu_V\|_\infty$ are at most $U$ by the direct tests on $V,V/2$, and their
+supports lie in $B_1+V$, of mass at most $(1+\varepsilon)\beta$.
+Apply the product and Fourier argument above to the modular triple
+$z+s,z+(s+h)/2,z+h$. Invertibility of two gives $s=h$ on the diagonal. If $M\beta a^3\to\infty$ then
+$|\widehat u(\xi)|\ge(1-o(1))a^2$ for some $\xi\ne0$.
+
+When $|\widehat K(\xi)|\le\eta$, choose a regular $J$ on
+$(\Gamma/2)\cup\{\xi\}$ of initial width $\lambda v_V/8$.
+Otherwise choose $J$ on $\Gamma/2$ with the same initial width.
+Translation by $t\in J$ changes $K$ in normalized $L^1$ by at most
+$2\varepsilon$ by (U2) for $V$ and convolution. Write
+$\chi(h)=e^{-2\pi i\xi h/M}$. In the first case $|\chi(t)-1|\le
+2\pi\lambda v_V/8\le\varepsilon$. In the second case
+$|\widehat{\mu_V}(\xi)|\ge\eta$ and comparison of the Fourier
+coefficient before and after translation gives
+$|\chi(t)-1|\le2\varepsilon/\eta$.
+
+Set $P(h)=\mathbb E_{t\in J} I(z+h+t)$. Replacing $I_0$ by $P$ in
+its integrals against $K$ or $K\chi$ costs $O_\eta(\varepsilon)$
+by the two translation bounds. For $m_\chi=\mathbb E_K\chi$, the
+nonnegative deficit $\max P-P$ therefore gives
+\[
+ |\widehat u(\xi)|\le
+ (\max P-b+O_\eta(\varepsilon))(1+|m_\chi|)+O_\eta(\varepsilon).
+\]
+Indeed $\mathbb E_K(\max P-P)=\max P-b+O_\eta(\varepsilon)$,
+and centering $\chi$ cancels the constant $\max P$ in the pairing.
+In the first case $|m_\chi|\le\eta$, so some translate of $J$ has
+density above $a+(1-2\eta)a^2$, since $1/(1+\eta)>1-2\eta$.
+Count this as a step costing one frequency, even if the frequency
+was already present. In the other case $1+|m_\chi|\le2$ and some
+translate has density above $a+(1/2-\eta)a^2$, with no new frequency.
+Direct children also use no new frequency and have the stronger gain.
+
+\paragraph{Volume and conversion of the final host into integer progressions.}
+Stop after $j$ steps costing a frequency or $2j$ steps in total,
+whichever happens first. Through that point the rank is at most
+$j+1$ and the host contains the inherited frequency $2^{-s}\bmod M$
+for some $0\le s\le2j$. Indeed a direct child lies on $\Gamma$ or
+$\Gamma/2$ and the other children lie on $\Gamma/2$ with at most one
+extra frequency. Every child width is at least $(\lambda/16)^3$
+times its parent width, including the intermediate candidates.
+For fixed $j$ all inverse widths are $D^{o(1)}$, since (D1), (P2) give
+$1/\alpha\le\exp(O(\sqrt{\log D}))$ and $a_0\sim\alpha$.
+The Bohr volume bound $(v/2)^r$ in (U2)'s setting and
+$M\ge8D^{j+1+\gamma}$ give $M\beta a_0^3\to\infty$ at every
+candidate $B_1$.
+
+Every regular host that can be chosen before or at the stopping point has density
+at most $\alpha+o(\alpha^2)$. To see this, set
+$m=\lceil D^{1+\gamma/(4(j+1))}\rceil$ and, for a given host of
+width $v$ and rank $r\le j+1$, put $Q=\lceil2m/(\lambda v)\rceil$.
+Pigeonhole the first $Q^{r-1}+1$ multiples of $2^s$ in the other
+$r-1$ character coordinates, partitioning each circle into $Q$
+equal arcs. This gives an integer $1\le b\le Q^{r-1}$ for which
+the physical step $h=2^s b$ changes those coordinates by at most
+$1/Q$ each. For $r=1$ use $b=1$. Here $Q^r=o(M)$ by the size
+condition. The distinguished coordinate at $h$ is $b/M\le1/Q$.
+Consequently every shift $0,h,\ldots,(m-1)h$ lies in the
+$\lambda v$ neighborhood on the host list. Also $(m-1)h<M$
+since $2^s m/Q\le 2^{2j}\lambda v/2=o(1)$. Every translate of this
+cyclic progression splits into at most two ordinary progressions.
+Its occupied density is at most $\alpha(1+2D/m)$ by (D16).
+Writing $B^+$ for the $(1+\lambda)$ enlargement of the host shape
+and $P_h$ for the uniform law on the $m$ shifts, (U2) gives the
+pointwise inequality $\mu_B\le(1+\varepsilon)\mu_{B^+}*P_h$ because
+subtracting any of the shifts from a point of $B$ stays in $B^+$.
+It follows that the density on any translate of $B$ is at most
+$(1+\varepsilon)\alpha(1+2D/m)=\alpha+o(\alpha^2)$. This
+justifies $a=o(1)$ throughout the construction, independently of
+which child is chosen.
+
+A step with coefficient $c$ decreases the reciprocal of the
+occupied density by at least $c/(1+ca)=c-o(1)$. If the process
+stops with $j$ steps costing a frequency, they contribute at least
+$j(1-2\eta)-o(1)$. If it stops at $2j$ total steps, every one
+contributes at least $1/2-\eta-o(1)$. At the final host the
+reciprocal is at least $1/\alpha-o(1)$. In either case letting
+$\eta\downarrow0$ gives (D28).
+
+\paragraph{A uniform comparison when the number of gains grows.}
+There is an absolute $C$ with the following property. Write
+$u=1/\alpha$ and $K_0=2+j+u$. Along any sequence of positive integers
+$D,E,j$ with $D\to\infty$,
+\[
+ E\ge D^{j+1}(C K_0)^{200(j+1)^2}
+ \quad\Longrightarrow\quad
+ \liminf\frac{1/\rho(E)-u}{j}\ge1 .                               \tag{D32}
+\]
+To prove this, on a contrary subsequence we may assume
+$1/\rho(E)\le u+(1-\delta)j$ for some fixed $\delta>0$. For the padded density of the preceding
+construction this gives $1/a_0\le2K_0$ and
+$1/a_0-1/\rho(E)\le (u+j)/E=o(1)$. The elementary cap in (D1)
+gives $a_0\le2\alpha\to0$. In particular $K_0\to\infty$.
+
+Keep $\varepsilon=a_0^3$, $R=j+2$ and $\lambda=\varepsilon/(100R)$.
+Then $\lambda^{-1}\le800K_0^4$, and the initial centered interval
+still satisfies (U2), since $n\varepsilon\to\infty$. Up to the same
+stopping point, including an intermediate candidate, each inverse
+width is at most $32(16/\lambda)^{6j+3}\le(CK_0)^{24j+13}$ after
+an absolute enlargement of $C$. The rank is at most $j+1$. Thus the
+volume bound gives $M\beta a_0^3\to\infty$ uniformly at every
+candidate $B_1$, by the slack in the exponent in (D32).
+
+For conversion to ordinary progressions use $m=\lceil D K_0^2\rceil$.
+The parameter $Q=\lceil2m/(\lambda v)\rceil$ at width $v$ satisfies
+$Q\le D(CK_0)^{24j+20}$. In particular both $Q^r$ and
+$2^{2j}mQ^{r-1}$ are $o(M)$ uniformly for $r\le j+1$ by (D32).
+These two estimates respectively align the distinguished frequency
+and bound the physical span of the progression. The direct terminal
+comparison gives a host density at most
+$(1+\varepsilon)\alpha(1+2D/m)=\alpha+o(\alpha^2)$, uniformly
+over all hosts reached. Here $uD/m\le u/K_0^2\to0$ and
+$\varepsilon/\alpha\to0$.
+
+Consequently all local densities satisfy
+$a_0\le a\le\alpha+o(\alpha^2)$. For each fixed $\eta$, the errors
+in the local increment are uniform. The discarded fraction is
+$O(\sqrt a)$, $\varepsilon/a^2\le a_0\to0$, and the relative
+diagonal error is at most $(M\beta a_0^3)^{-1}=o(1)$.
+Thus a step of coefficient $c$ gains $c-o(1)$ in reciprocal density
+uniformly. There are at most $2j$ such steps, so the total error is
+$o(j)$. The stopping rule gives a gain of at least
+$j(1-2\eta)-o(j)$ relative to the terminal reciprocal
+$u-o(1)$. Dividing by $j$ and taking $\eta\downarrow0$ rules out
+the contrary subsequence and proves (D32).

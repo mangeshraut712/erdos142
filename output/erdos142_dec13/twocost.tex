@@ -1,0 +1,344 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.3pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\suppof}[1]{\operatorname{supp}(#1)}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\mproj}{\mathcal P}
+\title{Selecting shifts with two separate costs}
+\author{Working paper on Erd\H{o}s problem 142}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a collection of earlier averaging laws we seek a new increase which persists after smoothing but which is suppressed by every one of the earlier averages. We allow one cost for concentrating on a smaller set of shifts and a different cost for the distribution after one more addition. This replaces a quadratic loss in the ratio of the two prices by a linear one. It also gives an alternative involving any small power of the logarithmic density as a moment order. A simultaneous comparison of means follows even for weights chosen after the new neighborhood is known.
+\end{abstract}
+
+\section{Two prices}
+
+Use the conventions of \emph{Convolution bounds from predicting several translates at once}, denoted by CB. We give the notation needed for the statement. On $G=\Z/M\Z$ with $M$ odd, $\int$ is uniform averaging, $*$ applied to probability laws forms the distribution of an independent sum and $f*P(x)=\E_{y\sim P} f(x-y)$. Write $\tilde P$ for the law of $-y$ and $\mu_Y$ for the uniform law on a finite nonempty $Y$.
+
+A neighborhood $B(\Gamma,v)$ has the constraints $\|\xi x/M\|_{\R/\Z}\le v_\xi$ for $\xi$ on a list $\Gamma$, with $0<v_\xi\le1/8$. Use $\delta=10^{-3}$, $\varepsilon=10^{-9}\delta$, $\lambda=\varepsilon/(100R_*)$ and a rank cap $R_*$ allowing $L^6$ additions to the initial list. Here and below $L$ is sufficiently large. The neighborhoods denoted by $+$ and $-$ superscripts multiply widths by $1\pm\lambda$, respectively. Regularity means $|B^+\setminus B^-|\le \varepsilon |B|$.
+
+Use regular $B=B(\Gamma,v)$, $V=B(\Gamma,w)$ with $w\le\lambda v/8$ entrywise. Write $\beta=|B|/M$, $[f]=\beta^{-1}\int f$, $\|f\|_r=[|f|^r]^{1/r}$. Assume
+\[
+  0\le\varphi\le e^L,\qquad [\varphi]=1,\qquad
+           \supp\varphi\subseteq B .
+\]
+For laws on $V^+$ put $D(P)=\log(|V^+|\max_y P(y))$ using point probabilities. Let $R$ be a continuous nonnegative function on the probability simplex on $G$ satisfying
+\begin{align}
+ R(P*\nu)&\le R(P),\nonumber\\
+ R(P')&\le R(P)+a\qquad\text{if }P'\le e^a P.           \tag{1}\label{rules}
+\end{align}
+The first bound holds for every probability law $\nu$. Put
+\[
+      L^{11/10}\le J\le H\le L^{21/10},\qquad
+                \cost(P)=D(P)/H+R(P)/J .
+\]
+In this note $J$ is a number and the new neighborhood is called $U$.
+
+\begin{theorem}\label{twoprice}
+Suppose some law $P_0$ on $V$ satisfies
+\[
+ S=\log[(\varphi*P_0)^2]-\cost(P_0)\ge \delta .
+\]
+There is a regular neighborhood $U$ and a probability law $C$ on $V^+$ with
+\begin{align}
+  \log[(\varphi*\mu_U*C)^2]&\ge S-L^{-1/1000}+\cost(C), \tag{2}\label{still}\\
+  g=\log\|\varphi*\mu_U\|_\infty&\ge S/4,\quad
+          h\ll \frac{H^2}{J}g\log L,\quad
+          h_0\ll\frac{H^2}{J}g .                        \tag{3}\label{rbound}
+\end{align}
+Here $h$ is the number of additional frequencies and $h_0$ the number marked as distinguished. Inherited widths are between $w/(R_*L)^{O(1)}$ and $\lambda w/8$. New widths and integer relations satisfy the conclusion of CB Theorem 1 with a polynomial in $R_* L$ in place of $A_*$. In particular every new width is at least $(R_*L)^{-O(1)}$. All implicit constants are absolute.
+\end{theorem}
+
+The first cost decreases when shifts are spread over a larger region. The second need only stay under control. This distinction matters, for instance, when a new shift looks well distributed only after adding an independent earlier shift.
+
+\section{The independent probability estimate}
+
+We adapt CB Sections 3--6, specifying the changes and the estimates which determine the rank. Use $u=L2^{-j}$, starting at $j=0$, and stop at the first index $j_*$ with $u\le\delta/8$. At each preceding stage put
+\[
+ p=(J/u)^{1/60},\qquad e=p^{-8},\quad q=\lfloor p^{44}\rfloor,\quad
+ l=100\log p,\quad T_0=qu,\quad x_0=H/p^{13}.
+\]
+Here $e$ denotes a tolerance, with exponential functions written as $\exp$. We have $p\ge L^{1/600}$ and
+\begin{equation}
+ T_0/J\le p^{-16},\qquad x_0J/(Hu)=p^{47},\qquad
+                   x_0^2J/(H^2u)=p^{34}.                  \tag{4}\label{scales}
+\end{equation}
+Use $V_z=B(\Gamma,(1+z\lambda)w)$ and $z_j=j/(4j_*)$. The input $F$ is $\varphi$ initially, and $\varphi*\mu_{U'}^{*2}$ subsequently with $U'$ the most recent provisional neighborhood. We have $F\le\exp(u)$ at the start of each reached stage and $\supp F+V^+\subseteq B^+$. Optimize
+\[
+ \mathcal S(F,z)=\max_{P\text{ on }V_z}
+       \big(\log[(F*P)^2]-\cost(P)\big).
+\]
+This maximum exists by compactness. Inductively suppose the score at $z_j$ is at least $S-\sum_{i<j}p_i^{-4}$, with $p_i$ the corresponding parameter. The sum over all stages is $O(L^{-1/150})$ by a geometric series, so the score is at least $S/2$.
+
+On some subinterval $[z,z']$ of $[z_j,z_{j+1}]$ of length at least $1/(8j_* L^{10})$ the score rises by at most $p^{-50}$. Indeed it is nondecreasing, bounded above by $u$ and $p^{60}\le 8L^{21/10}/\delta$, so one may subdivide into $\lceil L^{10}\rceil$ equal intervals. For a maximizing law $P$ at $z$ write $D=D(P)$ and $b=[(F*P)^2]$. We obtain
+\begin{equation}
+ D\le Hu,\qquad
+ \log[(F*A)^2]\le\log b+\cost(A)-\cost(P)+p^{-50}
+                            \quad(A\text{ on }V_{z'}).             \tag{5}\label{pricehere}
+\end{equation}
+
+Put $Z(y,y')=[F(\cdot-y)F(\cdot-y')]$ and
+$b_m(A)=(\E_{A^{\otimes2}} Z^m)^{1/m}$. By the biased sampling and deletion of CB Sections 3--4, there is a law $P_Y$ with
+\[
+ P_Y\le\exp(4T_0)P,\qquad
+   \Pr_{y'\sim P_Y}\{Z(y,y')\ge b\exp(-l/q)\}\ge1-e
+                       \quad(y\in\suppof{P_Y}).
+\]
+Indeed the sampler uses $q$ independent uniform points in $B^+$ with product weights $\prod_{i\le q} F(x_i-y)\exp(-qu)$. It biases by the squared mean weight. The induced pair law has density $Z^q/b_q(P)^q$, so the mean failure probability is at most $\exp(-l)$. The mean weight is at least $\exp(-3T_0)$ off an event of biased probability at most $\exp(-2T_0)$. Choose a sample with this weight bound and failure probability at most $4\exp(-l)$, delete points with conditional failure probability above $e/2$ and renormalize. The error in the score from the two costs is at most $8T_0/J$.
+
+\paragraph{Adding a shared shift.}
+Write $P_Y$ as the positional law of a uniform point on a labelled set $Y$ over $V_z$, using counting measure times Lebesgue measure on $[0,1]$. The fiber length at $y$ is $|Y|P_Y(y)$, where $|Y|=1/\max_y P_Y(y)$. Only positions are translated. Partitioning the unit interval at all endpoints reduces all entropy computations to finite ones.
+
+Take $W$ regular with initial widths $(z'-z)\lambda w/8$ as in CB. We have $V_z+W\subseteq V_{z'}$. Fix any nonempty $T\subseteq W$. Let $\nu$ be the distribution after adding a uniform shift in $T$ to a uniform point of $Y$. Let $\pi$ be the joint law of two observations from independent points with the same shift. Define
+\[
+ X(a)=\log\frac1{|Y|\nu(a)},\qquad e_T=\E_\nu X,\qquad
+ I_T=\KL(\pi\Vert\nu^{\otimes2}).
+\]
+Here $\nu(a)$ denotes density in the indicated measure. The inequality $X\ge0$ follows by averaging. Write $\mathcal E$ for the event that the two observed positions give $Z\ge b\exp(-l/q)$. Under $\pi$ this holds with probability at least $1-e$ conditional on either input point and the shift.
+
+Bin each observation by $Y_0=\lfloor\min(X,4Hu)\rfloor$, with probabilities $p_a$ and conditional positional laws $C_a$. Only bins of positive probability are used. We have
+\begin{align}
+ D(C_a)&\le D+4T_0-a+\log(1/p_a),\nonumber\\
+ R(C_a)&\le R(P)+4T_0+\log(1/p_a).                        \tag{6}\label{twobins}
+\end{align}
+For the first inequality integrate the density bound $\exp(-a)/|Y|$ over labels of length at most one. For the second, $C_a\le(P_Y*\mu_T)/p_a$, so both rules in \eqref{rules} apply. There is no $-a$ in this second line.
+
+Let $\overline Y$ be the average of the two bins. For $x_0\le x\le4Hu$, set
+\[
+                  m=\left\lfloor\frac{xJ}{10^5Hu}\right\rfloor .
+\]
+In particular $mu\ge xJ/(2\cdot10^5H)$ by \eqref{scales}. If $b_m(C_a)>1$, CB Section 3 gives a law dominated by $\exp(3mu)C_a$ with log second moment at least $\log b_m(C_a)-2\exp(-mu)$. Thus \eqref{pricehere} and \eqref{twobins} imply
+\[
+ \log b_m(C_a)\le\log b-\frac aH+
+     \frac{8T_0+6mu+2\log(1/p_a)}J+p^{-50}+2\exp(-mu).
+\]
+This upper bound is positive even if $b_m(C_a)\le1$. Indeed
+$a\le D+4T_0+\log(1/p_a)$ by nonnegativity of $D(C_a)$ and
+$\log b-D/H\ge S/2$. Interpret a zero moment using log value $-\infty$.
+
+Under the independent law, condition on bins $a,a'$ of mean at least $x$. The mixed moment is at most $(b_m(C_a)b_m(C_{a'}))^{m/2}$ by Cauchy--Schwarz on $m$ copies of the integration variable. Since
+\[
+ (8T_0+6mu)/J+p^{-50}+2\exp(-mu)+l/q\le x/(10H),
+\]
+Markov's inequality bounds the conditional probability of $\mathcal E$ by
+\[
+    \exp(-9mx/(10H))(p_a p_{a'})^{-m/J} .
+\]
+Here $m/J\le4/10^5$. Summing with the bin probabilities costs at most
+$(1+4Hu)^{2m/J}\le\exp(mx/(10H))$, by concavity and $x_0J/H=u p^{47}$. Consequently
+\begin{equation}
+ \nu^{\otimes2}\{\mathcal E,\ \overline Y\ge x\}
+            \le\exp\left(-\frac{x^2 J}{10^8H^2u}\right).       \tag{7}\label{prob}
+\end{equation}
+One factor $H$ comes from the first line of \eqref{twobins}. The other, divided by $J$, comes from the order $m$ for which further selection is affordable.
+
+\section{Recovering the neighborhood}
+
+The support of $\nu$ has measure at most $|V^+|$, so
+\[
+ \Pr_\nu(X>t)\le\exp(D(P_Y)-t),\qquad
+        \E_\nu Y_0\ge e_T-1-\exp(-2Hu),
+\]
+using $D(P_Y)\le2Hu$. Put $Y_1=\overline Y$ above or at $x_0$ and zero below it. By \eqref{prob} the independent expectation of
+$\exp(Y_1^2 1_{\mathcal E}J/(2\cdot10^8H^2u))$ is at most two, integrating the tail. Jensen's inequality applied to the likelihood ratio gives
+\[
+ I_T\ge\frac{J\big((1-e)\E_\nu Y_0-x_0\big)_+^2}{2\cdot10^8 H^2u}-\log 2
+       \ \ge\ \frac{J(e_T-3x_0)_+^2}{10^9H^2u}.
+\]
+For the first inequality we used the conditional guarantee on each observation. In the second use nonnegativity of relative entropy when $e_T<3x_0$. Otherwise the expression before squaring is at least $e_T/2$, and \eqref{scales} absorbs $\log 2$.
+
+Start with a uniform shift in $W$ and observe independent points of $Y$ shifted by it, including their labels. After $i$ observations the shift is uniform on the set $T_i$ of consistent values. All consistent shifts have equal likelihood. Write $K_i=\E\log(|W|/|T_i|)$ and $e_i=\E e_{T_i}$. By the log likelihood identities of CB Section 5,
+\[
+  K_{i+1}-K_i=e_i,\qquad e_i-e_{i+1}=\E I_{T_i}
+       \ge\frac{J(e_i-3x_0)_+^2}{10^9H^2u}.
+\]
+Indeed the first identity measures the information of the next observation about the unknown shift. In two observations the sum of the separate informations minus their joint information is their mutual information since they are conditionally independent given the shift and history. Taking reciprocals of positive excesses and using $e_0\le2Hu$ proves
+\[
+        e_i\le3x_0+\min(2Hu,10^9H^2u/(Ji))\qquad(i\ge1).
+\]
+With $n=\lceil10^{15} u(H/J)p^{13}\rceil$ this gives
+\[
+   e_n\le4x_0,\qquad K_{2n}\ll (H^2/J)u\log L,\qquad
+          e_n/n\le e q/100 .
+\]
+In fact $nx_0=O(H^2u/J)$ and $x_0/n\le10^{-15}p^{34}$, while $e q\ge p^{36}/2$. Averaging over $n\le i<2n$ and applying Markov twice gives a realization $T$ with
+\[
+     I_T\le e q/10,\qquad \log(|W|/|T|)\le4(1+K_{2n}).
+\]
+
+\paragraph{Smoothing.}
+For clarity, here are the details connecting this posterior to the two prices. Grouping the relative entropy according to $\mathcal E$ gives
+\[
+ \nu^{\otimes2}(\mathcal E)\ge
+       \exp\big(-(I_T+\log 2)/(1-e)\big)\ge \exp(-e q/4).
+\]
+Consequently $\log b_q(\nu)\ge\log b-l/q-e/4\ge\log b-e/2$, using the positional law. CB Section 3 on $Y\times T$ gives weights in $[0,1]$ of mean at least $\exp(-3T_0)$ with log second moment at least $\log b-e$ after normalization. Discard fibers at $t$ where the mean is below $\exp(-5T_0)$, losing at most $\exp(-2T_0)$ in relative mass. Normalize the remaining law and denote the shift marginal by $\sigma$, and the conditional law of the unshifted positions by $P_t$. We have
+\[
+ \begin{split}
+   K(\sigma)=\log |W|-\HH(\sigma)
+       &\le \log(|W|/|T|)+3T_0+\log 2
+                           \ll (H^2/J)u\log L,\\
+       P_t&\le\exp(5T_0)P_Y\le\exp(9T_0)P.
+ \end{split}
+\]
+Here $\HH$ denotes Shannon entropy. In particular by \eqref{rules} the cost difference from $P$ is at most $18T_0/J$, which together with $p^{-50}$ is less than $e$.
+
+Write $Q=F*P_Y$, $Q_t=F*P_t$ and $Q'=\E_\sigma Q_t(\cdot-t)$. By \eqref{pricehere}, the deletion estimate, and the conditional guarantee for $P_Y$, respectively,
+\[
+ [Q^2],\ [Q_t^2]\le b\exp(e),\quad
+ [(Q')^2]\ge b\exp(-2e),\quad
+ [Q^2],\ [Q Q_t]\ge b(1-2e).
+\]
+For the deletion estimate the norm change is at most $2\exp(u-2T_0)$ as $\|F\|_2\le\exp(u)$. It follows by expanding squared differences that $[(Q-Q_t)^2]\le 8eb$ and the variance of $Q_t(\cdot-t)$ is at most $4eb$. Thus
+\[
+       \frac1\beta\sum_\xi (1-|\widehat\sigma(\xi)|^2)
+                                  |\widehat Q(\xi)|^2\le 24eb
+\]
+by bounding the variance of $Q(\cdot-t)$ about $Q'$ and using Parseval.
+
+Apply the frequency estimate in CB Section 2 at parameter $p$. It gives a regular $U$ with $|\widehat{\mu_U}|^2\ge1-p^{-8}$ on the set $|\widehat\sigma|^2\ge1-p^{-2}$, and with $O(1+K(\sigma))$ additions, $O((1+K(\sigma))/\log p)$ distinguished. All width ratios and coefficient bounds are polynomial since $p$, $1/(z'-z)$ and $H$ are. The provisional ranks are covered by the cap since $(H^2/J)L\log L\le L^{41/10}\log L$. The contribution outside this frequency set to $[Q^2]$ is at most $24p^2eb$. Inside, two convolutions with $\mu_U$ lose at most $2p^{-8}[Q^2]$. Therefore with $F'=\varphi*\mu_U^{*2}$ we have
+\[
+        \log[(F'*P_Y)^2]\ge\log b-100p^{-6}.
+\]
+Indeed $Q*\mu_U^{*2}$ is $F'*P_Y$ convolved with the preceding smoothing law, if present. Jensen removes that previous law. Testing the next score on $P_Y$ loses at most another $8T_0/J$, so the total score loss is at most $p^{-4}$.
+
+If $g\le u/2$ we can continue with $F'$. The last cap cannot be reached, since its score is at most $u\le\delta/8$. Thus at some stage $g>u/2$ and $u\ge\log b\ge S/2$. The cost and width estimates give \eqref{rbound} since $\log p\ge(\log L)/600$. Set $C=P_Y$ from that stage and discard one of the two copies of $\mu_U$ by contraction. The total loss is at most $L^{-1/1000}$ for sufficiently large $L$, proving \eqref{still} and Theorem~\ref{twoprice}.
+
+\section{Comparing a family of previous averages}
+
+We now use an outer regular neighborhood $V_o=B(\Gamma,w_o)$ with
+$w_o\le\lambda v/8$. Choose an inner $V$ with the same $\Gamma$ by taking a common multiple of $w_o$ in $[1-\lambda/2,1-\lambda/4]$, using a smaller regularity parameter if necessary. To avoid a further width convention we give the precise requirements here. In this section require
+\begin{equation}
+  V^++\supp\rho\subseteq V_o,\qquad
+                |V_o^+|/|V|\le2                                  \tag{8}\label{nest}
+\end{equation}
+for each of the finitely many prescribed laws $\rho$ in a nonempty set $\mproj$. Use regularity of $V$ with the smaller parameter $\lambda_i=\lambda/1000$ for the superscript on $V$ and for all inner uses of the theorem, retaining the error tolerance $\varepsilon$. Such a $V$ exists by the same averaging as in CB Section 2. In detail, the log size variation within the old shell is at most $2\varepsilon$. Each jump enters the regularity ratio for a log length at most $3\lambda_i$, in an averaging interval of log length at least $\lambda/4$. Thus a log ratio at most $\varepsilon/2$ is available. Condition \eqref{nest} holds, for example, when $\supp\rho\subseteq B(\Gamma,\lambda w_o/10)$. Taking $\lambda_i$ only reduces the width choices in Theorem~\ref{twoprice} by polynomial factors. Equivalently use the cap $1000R_*$ in its application.
+
+Choose an integer $s$ and a price $J$ with
+\[
+   2\le s\le L^{1/1000},\qquad
+   L^{3/2}\le J\le H=10^8 L^2,\qquad \Lambda=1000J/s .
+\]
+Write $D_o(A)=\log(|V_o^+|\max_y A(y))$. Assume
+\begin{equation}
+  \log[(\varphi*A)^s]\le 10^{-3}s+ D_o(A)/\Lambda
+                              \quad(A\text{ on }V_o).              \tag{9}\label{sflat}
+\end{equation}
+If this fails, CB Theorem 1 gives a neighborhood with log gain $g\ge10^{-3}/4$ and $h\ll sJg\log L$, $h_0\ll sJg$. Indeed $\Lambda\ge(10^6 s/\delta)^{180}L$ for large $L$.
+
+\begin{theorem}\label{simul}
+Assume \eqref{nest}, \eqref{sflat}, and let $L\le q\le10^5 L$ be integral. For the input $\varphi$ suppose
+\begin{equation}
+ \begin{split}
+     b_q(\mu_V)&\ge1.06,\qquad \log|\mproj|\le10^{-4}J,\\
+     q\log b_q(\rho)&\le10^{-4}J \qquad(\rho\in\mproj).
+ \end{split}\tag{10}\label{initial}
+\end{equation}
+There is a law $C$ on $V^+$ and a regular $U$ as in Theorem~\ref{twoprice}, with $g\ge0.01$ and costs \eqref{rbound}. Put
+\[
+       Z_0=\varphi*C*\tilde C*\mu_U^{*2},\qquad b_*=[\varphi Z_0].
+\]
+Then simultaneously
+\begin{equation}
+ \begin{aligned}
+     \log b_* &\ge 0.04+D(C)/H,\\
+     \log\|\varphi*C*\rho\|_s,\ \log\|Z_0*\rho\|_s
+                   &\le 0.002+0.005\log b_* \qquad(\rho\in\mproj).
+ \end{aligned}                                                     \tag{11}\label{comparison}
+\end{equation}
+In particular this holds without the last line of \eqref{initial} when $J\ge L^{8/5}$ and $D_o(\rho)\le L^{-1/100}J^2/L$ for all $\rho\in\mproj$.
+\end{theorem}
+
+\begin{proof}
+Charge for the probability that two independent sums coincide, by setting
+\[
+ R(P)=\frac12\max\left(0,\ \max_{\rho\in\mproj}
+                \log\left(|V_o^+|\sum_y (P*\rho)(y)^2\right)\right).
+\]
+Here $P*\rho$ denotes a probability mass function. Translation preserves its sum of squares. Convexity gives the first inequality of \eqref{rules}, and domination before summing gives the second.
+
+Run the biased sampling experiment at order $q$ from $\mu_V$ with input $\varphi$, writing $P$ for its random output. Under the biased law,
+\begin{equation}
+   \E |V_o^+|\sum_y(P*\rho)(y)^2
+   \le \frac{|V_o^+|}{|V|}
+         \left(\frac{b_q(\rho)}{b_q(\mu_V)}\right)^q.              \tag{12}\label{start}
+\end{equation}
+Indeed the unshifted pair of samples has density $Z_\varphi^q/b_q(\mu_V)^q$ relative to $\mu_V^{\otimes 2}$. For fixed $t,t'$ from $\rho$ the equality $y+t=y'+t'$ permits at most $|V|$ pairs. On every such pair $Z_\varphi(y,y')=Z_\varphi(t,t')$ by translation invariance and symmetry. This proves \eqref{start} on averaging over $t,t'$.
+
+By Markov, a union bound and \eqref{initial}, the probability of $R(P)>0.001J$ tends to zero. Also $D(P)\le3qL+\log 2$ with probability tending to one. The expected fraction of pairs giving $Z_\varphi<1.055$ under $P$ is at most $(1.055/1.06)^q$, so we can also arrange $[(\varphi*P)^2]\ge1.05$. The score at $P$ is at least
+\[
+       \log(1.05)- (3qL+\log 2)/H-0.001>0.044
+\]
+for large $L$. Applying Theorem~\ref{twoprice} gives $g\ge0.01$ and, by symmetry of $\mu_U$,
+\[
+ \log b_*=\log[(\varphi*C*\mu_U)^2]
+                  \ge0.04+D(C)/H+R(C)/J .                         \tag{13}\label{surplus}
+\]
+Thus \eqref{comparison} holds on the first line. For the second put $A=C*\rho$, supported in $V_o$. Discard its atoms where $|V_o^+| A(y)>\exp(2R(C)+3L)$. Their total mass is at most $\exp(-3L)$ by the definition of $R$. The normalized remainder has $D_o$ at most $2R(C)+3L+1$. By \eqref{sflat}, the triangle inequality and $\|\varphi\|_s\le \exp(L)$,
+\[
+ \|\varphi*A\|_s
+    \le \exp\left(0.001+\frac{2R(C)+3L+1}{1000J}\right)+\exp(-2L).
+\]
+This implies the second line by \eqref{surplus}, $J\ge L^{3/2}$ and convolution contraction.
+
+Finally, when $b_q(\rho)>1$ the sampler gives $A\le\exp(3qL)\rho$ satisfying
+\[
+ \begin{aligned}
+ \log b_q(\rho)&\le\log[(\varphi*A)^2]+2\exp(-qL)\\
+       &\le\frac{10^{-3}s+(D_o(\rho)+3qL)/\Lambda}{s-1}
+                                              +2\exp(-qL).
+ \end{aligned}
+\]
+For the second line interpolate between first and $s$-th moments using $[\varphi*A]=1$. Multiplication by $q$ gives $O(L+LD_o(\rho)/J+L^3/J)=o(J)$ in the stated range. When $b_q(\rho)\le1$ there is nothing to check.
+\end{proof}
+
+\paragraph{Testing a weight selected afterwards.}
+Let $W$ be any nonnegative function, $[W]=1$, $\|W\|_\infty\le\exp(s/200)$, and fix $\rho\in\mproj$. By H\"older,
+\begin{equation}
+ [(W*\tilde\rho)Z_0]=[W(Z_0*\rho)]\le
+                   \exp(0.007)b_*^{0.005}.                        \tag{14}\label{dual}
+\end{equation}
+Indeed $\|W\|_{s/(s-1)}\le\exp(1/200)$. Thus
+\[
+        \log\frac{[\varphi Z_0]}{[(W*\tilde\rho)Z_0]}
+                                  \ge 0.995\log b_*-0.007>0.032
+\]
+if the denominator is positive. If $W\le\exp(0.001)(W*\tilde\rho)$ pointwise the same conclusion with $W$ in the denominator holds with $0.031$ in place of $0.032$. All these statements are uniform in the weight. No list or covering of the weights is required.
+
+\paragraph{Interpretation for a weighted input.}
+For an indicator $I$ with $IW$ supported on $B$, let $a=[IW]>0$ and $\varphi=IW/a$. If the hypotheses above and the pointwise comparison on $W$ hold, and $[W Z_0]>0$, the new weight $W'=WZ_0/[W Z_0]$ gives
+\[
+         \log\frac{[IW']}{[IW]}\ge 0.995\log b_*-0.008>0.031 .
+\]
+The denominator is positive here, since $[\varphi Z_0]=b_*>0$. This is one step with a relative increase. Repeating it needs the hypotheses for the changed input and a bound on its new weight.
+
+\section{What the prices accomplish}
+
+For $s=2$ and $J=L^{2-\omega}$, $0<\omega\le2/5$, condition \eqref{sflat} fails only if CB supplies a gain at rank $O(L^{2-\omega}g\log L)$. Otherwise the comparison \eqref{comparison} has rank at most $O(L^{2+\omega}g\log L)$. This improves the power $2+2\omega$ in the constrained calculation in CB for obtaining a strict separation, with the margin here expressed relative to the achieved second moment. The marked count saves the factor $\log L$. For a growing $s$, taking $J=H/\sqrt{s}$ instead balances the ranks in the two alternatives at $O(\sqrt{s}\,L^2g\log L)$.
+
+For length three the starting moment in \eqref{initial} occurs on one side in CB Section 7 when its translate tests fail. The extra small reduction from $V_o$ to $V$ is harmless if those translate tests are made on the inner set and its half and the pair of uniform samples is taken in the inner set from the outset. This usage by itself gives an increase on an unweighted indicator.
+
+There are two limitations. First, the rank is charged to $g=\log\|\varphi*\mu_U\|_\infty$, which may exceed $\log b_*$ by a large amount. Second, an increase for a tilted input from failure of \eqref{sflat} might be explained by the earlier weight alone. Nor does the starting moment on an unweighted indicator automatically give \eqref{initial} for a specified sequence of weighted inputs. These issues prevent an iteration of \eqref{dual} here. No improved exponent for the interval or conclusion about all exceptional lengths follows from this comparison alone.
+\end{document}

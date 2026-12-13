@@ -1,0 +1,287 @@
+\section{An explicit density threshold for every length}
+\label{sec:official142-quantitative-removal}
+
+Here we give a finite proof with a rate in (R1).
+The main device is to allow small changes in the individual color
+indicators. Keeping only the mass common to the changed and original
+indicators lets us estimate the cost of each change on a single
+face, even when the full tuple of faces is highly dependent.
+
+\paragraph{The bound.}
+Fix $k\ge3$, write $h=2^k$ and set
+\[
+ \eta=(1024h^3)^{-1},\qquad
+ \theta(C)=(32h^2 C^2)^{-1},\qquad
+ \delta(C)=\theta(C)^{2h}.
+\]
+For integers $B\ge2$ let $K_1(B)=B$. For $2\le d\le k-1$
+define $K_d(B)$ by the following finite recursion.
+\[
+ \begin{gathered}
+   T(B)=4h\eta^{-2}\lceil\log_2 B\rceil,\qquad B_0=B,\\
+   C_i=K_{d-1}(B_i),\qquad
+   B_{i+1}=C_i\,2^{16 B/\delta(C_i)^2}\quad(0\le i<T(B)),\\
+   K_d(B)=K_{d-1}(B_{T(B)}).
+ \end{gathered}                                                     \tag{R7}
+\]
+These are nondecreasing integer functions and $K_d(B)\ge B$,
+by induction. Put
+\[
+                    N_k(B)=2\,\theta(K_{k-1}(B))^{-h}.
+\]
+For $M\ge2$ relatively prime to $(k-1)!$ and any $A\subseteq
+G=\mathbb Z/M\mathbb Z$ of density $a\ge 1/B$, we prove
+\[
+   \mathbb E_{b,t\in G}\prod_{j=0}^{k-1}1_A(b-jt)
+                                 \ge 1/N_k(B).                     \tag{R8}
+\]
+In particular
+\[
+       N\ge\max((k-1)!,N_k(B))\quad\Longrightarrow\quad
+                           r_k(N)<3N/B .                           \tag{R9}
+\]
+In fact choose $2N<M\le3N$ with $M\equiv1\bmod (k-1)!$.
+For an admissible subset of $[0,N)$ the lifting argument in (R1)
+bounds the left side of (R8) by $1/M$.
+Thus $|A|<M/B$. The threshold (R7) is very large even for small
+inputs. Its purpose is an explicit uniform estimate with no limiting
+partitions, and (U33) is much stronger at length three.
+
+\paragraph{Faces and the law used for selecting colors.}
+Use $k$ independent uniform variables $x_i\in G$, indexed by
+$J=\{0,\ldots,k-1\}$. Call the resulting law $\mathbb P_0$ and
+write $\int$ for expectation under this law or its marginals.
+For each nonempty proper subset $f\subset J$ write $x_f$ for the
+corresponding tuple. A face of size $k-1$ is called maximal.
+Use the forms $b=\sum_i i x_i$, $t=\sum_i x_i$ and
+$L_j=b-jt$ from (R1). On the face $f=J\setminus\{j\}$ use the single
+indicator $a_{f,1}=1_A(L_j)$. On every smaller nonempty face use
+an initially constant color. For a coloring on $f$, write
+$a_{f,c}=1_{\{\mathrm{color}(x_f)=c\}}$.
+
+Let $\mathbb P_*$ be the law conditioned on $t=0$ and $b\in A$.
+Every maximal indicator is one under $\mathbb P_*$. Given the
+coordinates on a maximal face $f$, setting $t=0$ forces the final
+coordinate and gives $b=L_j$. Thus the density of the $f$-marginal
+relative to its uniform law is $a_{f,1}/a$. On a smaller face
+the marginal remains uniform. Indeed two omitted indices $i\ne j$
+give a matrix for $(b,t)$ with determinant $i-j$, a unit by the
+hypothesis on $M$. Write
+\[
+  s_f=\sum_c\int a_{f,c}
+       =\begin{cases}a& f\text{ maximal},\\1&\text{otherwise}.\end{cases}
+\]
+The marginal on each $f$ is bounded by $1/s_f$ times uniform, and
+$s_f\ge1/B$. This is the only dependence estimate for $\mathbb P_*$
+that we need.
+
+\paragraph{Approximation by changing a small amount of mass.}
+For a function $u$ on $x_f$ use the cut norm
+\[
+  \|u\|_{\square,f}
+    =\max_{D_i}\left|\int u(x_f)
+           \prod_{i\in f}1_{D_i}(x_{f\setminus\{i\}})\right|.
+\]
+In particular the test functions may be products of any number
+of $[0,1]$ functions of proper subsets of $f$. Group them by a
+missing index and integrate their threshold indicators. For
+singletons the norm is the absolute mean.
+
+We can refine the colors on smaller faces, keeping the maximal
+indicators unchanged, and choose an integer $B\le C\le K_{k-1}(B)$
+bounding every alphabet. Let $p_{f,c}$ be the uniform conditional
+mean of $a_{f,c}$ given all colors on nonempty strict subfaces of
+$f$, or its mean for singletons. For every $f$ we can arrange
+functions $0\le g_{f,c}\le1$ satisfying
+\[
+       \sum_c\int |g_{f,c}-a_{f,c}|\le\eta s_f,\qquad
+       \|g_{f,c}-p_{f,c}\|_{\square,f}\le\delta(C)
+                              \quad\text{for each }c .             \tag{R10}
+\]
+The functions $g_{f,c}$ need not be a partition.
+We prove the more general recursive statement for all faces of size
+at most $d$ with at most $B$ initial colors on each, allowing a
+single indicator of mass at least $1/B$ on a face of size $d$.
+Only faces of size less than $d$ are refined. We always retain the
+old colors as part of a refinement. At $d=1$ take the original
+indicators, which have zero cut error about their means.
+
+\paragraph{An alternative on a face of size $d\ge2$.}
+Fix the current lower colors and suppress the face index.
+Let $p_c$ be the corresponding conditional means. For a prescribed
+$\delta>0$, either (R10) holds with this tolerance, or we can
+adjoin at most $\lceil16B/\delta^2\rceil$ bits on each immediate
+subface of this face so the new conditional means $q_c$ satisfy
+\[
+                   \sum_c\int |q_c-p_c|>\eta s_f .                \tag{R11}
+\]
+To see this, consider the compact convex set of arrays $g$ taking
+values in $[0,1]$ and satisfying the first bound in (R10).
+For each color and each signed cut test, record the value of that
+test on $g_c-p_c$. If no $g$ succeeds, the image of this convex
+set is disjoint from the set of vectors with every coordinate
+at most $\delta$. Their closest points give a separating linear
+functional with nonnegative coefficients. Indeed for closest
+points $v,w$ in the image and the lower orthant, respectively,
+$w_i=\min(v_i,\delta)$ and
+$(v-w)\cdot(v'-v)\ge0$ for every point $v'$ of the image by
+differentiating along the segment. Normalizing $v-w$ to have
+coordinate sum one gives a mixture of the signed cut tests.
+If $W_c$ denotes its function on coordinate $c$, then
+\[
+               \sum_c\int W_c(g_c-p_c)>\delta
+                          \quad\text{for every allowed }g .
+\]
+Average $\lceil16B/\delta^2\rceil$ independent samples from this
+mixture. Each sample is supported on one color and has squared
+norm at most one with counting measure on colors and uniform
+measure on the face. By independence some empirical vector $W'$
+has $\sum_c\int|W_c-W'_c|^2\le\delta^2/(16B)$.
+Adjoin the bits defining its tests on the immediate subfaces.
+If (R11) fails, choose $g_c$ with new conditional mean $p_c$ as
+follows, separately on each new atom. For $q_c>p_c$ use
+$g_c=a_c p_c/q_c$. For $q_c<p_c$ add
+$(1-a_c)(p_c-q_c)/(1-q_c)$ to $a_c$. In case of equality keep
+$a_c$. The total change is exactly $\sum_c\int|q_c-p_c|$,
+so the choice is allowed. Its pairing with $W'$ after subtracting
+$p$ is zero by conditioning, and Cauchy--Schwarz bounds the
+remaining pairing by $\delta/4$. This proves (R11).
+
+\paragraph{Why the number of refinements is finite.}
+For a fixed face of size $d$ use the potential
+\[
+       \Phi_f=\frac1{s_f}\sum_c\int p_{f,c}
+                     \log\frac{p_{f,c}}{\int a_{f,c}} .
+\]
+Omit identically zero colors and take $0\log 0=0$ throughout.
+The potential starts nonnegative by convexity. On a full coloring
+it is at most $\log B$, by the entropy bound on the original color
+distribution and $p_{f,c}\le1$. For a single indicator it is at
+most $\log(1/s_f)\le\log B$ when $s_f\ge1/B$, as assumed for
+such faces. For a refinement, the increase is
+\[
+ \frac1{s_f}\sum_c\int\left(q_c\log(q_c/p_c)-q_c+p_c\right)
+       \ge\frac{1}{2s_f}\sum_c\int\frac{(q_c-p_c)^2}{q_c+p_c}.
+\]
+This follows by conditioning for the identity and integrating the
+second derivative $1/x$ of $x\log x$ between $p_c$ and $q_c$ for
+the inequality. Where $p_c=0$ both means vanish almost surely.
+Since $\sum_c\int(q_c+p_c)=2s_f$, (R11) gives an increase greater
+than $\eta^2/4$ by Cauchy--Schwarz.
+
+At attempt $i$ apply the recursive statement in dimension $d-1$
+to the current lower colorings, with input bound $B_i$.
+This returns refined lower colors and a bound $C\le C_i$, $C\ge B_i$,
+such that (R10) holds below level $d$ with tolerance $\delta(C)$.
+With these colors fixed, test the faces of size $d$ at tolerance
+$\delta(C_i)\le\delta(C)$. If they all succeed we are done.
+Otherwise refine the lower colors by the bits in (R11) for one
+failing face and repeat. The enlarged alphabets have size at most
+$B_{i+1}$ as in (R7). The sum of the potentials at level $d$ is at
+most $h\log B$ and never decreases, including during recursive
+refinements. Since $h\log B\le T(B)\eta^2/4$, strictly fewer
+than $T(B)$ attempts fail.
+At the successful attempt the latest lower approximations are
+still valid. This proves (R10), including the bound on $C$.
+
+\paragraph{Counting a prescribed pattern.}
+Write $\delta=\delta(C)$ and $\theta=\theta(C)$ at the final
+choice. Select a pattern of colors realized on some tuple,
+using the unique successful label on every maximal face.
+For each $f$ suppress its prescribed color index. Write $p_f$
+for the numerical value of $p_{f,c}$ at the prescribed lower
+colors and put
+\[
+     b_f=\min(a_f,g_f),\qquad r_f=g_f-b_f .
+\]
+Thus $b_f$ vanishes off the prescribed color.
+For a family $\mathcal F$ of faces closed under taking nonempty
+subsets put $P_{\mathcal F}=\prod_{f\in\mathcal F}p_f$.
+Write $P$ for this product on the full family,
+$P_{\le f}$ for the product on the nonempty subsets of $f$, and
+\[
+                  D_f=\int r_f\prod_{\varnothing\ne g\subsetneq f}b_g .
+\]
+For any such family,
+\[
+              \int\prod_{f\in\mathcal F} b_f
+                          \le P_{\mathcal F}+h\delta .             \tag{R12}
+\]
+Process the faces in decreasing order of size. Increase the
+current $b_f$ to $g_f$, then replace $g_f$ by its conditional
+mean at a cost of at most $\delta$. Indeed, for fixed coordinates
+outside $f$, every remaining factor depends on a proper subset
+of $f$ because none of the other remaining faces contains $f$.
+The conditional mean equals the constant $p_f$ on the support of
+the remaining product, which still includes all strict subfaces
+of $f$. This proves (R12).
+
+On the full family, if all the $p_f$ are positive, we also have
+\[
+     \int\prod_f b_f\ \ge\
+       P\left(1-\sum_f D_f/P_{\le f}\right)-h(h+1)\delta .        \tag{R13}
+\]
+In the same computation write $b_f=g_f-r_f$ at the current step.
+Continue with the term containing $g_f$, paying the cut error as
+before. For the subtracted term keep $r_f$ and every strict subface
+of $f$ unchanged, and bound all other remaining factors by the
+procedure for (R12). Each face being processed there has a vertex
+outside $f$, so the factors being kept are valid tests on a proper
+subset of it. All its own strict subfaces are still present when
+its conditional mean is evaluated. Including the constants from the
+steps preceding $f$, the subtracted term is bounded above by
+$(P/P_{\le f})D_f+h\delta$. Summing the costs gives (R13).
+This argument uses only the original colors on the subfaces.
+It does not require joint independence of the modified indicators.
+
+\paragraph{Choosing a pattern with small losses.}
+Take a tuple of law $\mathbb P_*$ and its actual labels. Put
+$\zeta=1/(8h)$. We show there is a choice for which every face has
+\[
+                 p_f\ge\theta,\qquad D_f\le\zeta P_{\le f}.       \tag{R14}
+\]
+For a fixed $f$, work only with local patterns on its nonempty
+subsets. The expected loss from weighting the chosen tuple by the
+product of its local $b_g$ is at most $h\eta$. Indeed for each $e$
+the expected value of $1-b_e$ at its actual label is at most
+$s_e^{-1}\sum_c\int |g_{e,c}-a_{e,c}|\le\eta$ by the marginal
+bound. Hence the probability of any collection of failing local
+patterns is at most
+\[
+       h\eta+s_f^{-1}
+         \sum_{\text{failing patterns}}\big(P_{\le f}+h\delta\big)
+\]
+by (R12) and the same marginal bound on $x_f$.
+
+The sum of $P_{\le f}$ over patterns with $p_f<\theta$ is at most
+$C\theta$. In fact for fixed lower colors there are at most $C$
+choices for the last color. The products on the strict subfaces
+sum to at most one by summing in decreasing order of size, since
+each local conditional law sums to one. Only realized patterns
+are required, so missing choices only reduce the sum.
+The sum of $P_{\le f}$ over patterns with $D_f>\zeta P_{\le f}$
+is at most $\eta s_f/\zeta$. To see this, sum $D_f$ over all
+local patterns. The strict subfaces contribute at most one at each
+point, by the disjoint supports of their $b$ factors across colors.
+The sum over last colors of the integrals of the added masses
+$r_{f,c}$ is at most $\eta s_f$ by (R10).
+There are at most $C^h$ local patterns, and $s_f^{-1}\le B\le C$.
+Consequently the probability of any failure over all faces is at most
+\[
+             h\left(h\eta+C^2\theta+\eta/\zeta+
+                                    h C^{h+1}\delta\right)<1.
+\]
+The inequality follows by the specified choices, using
+$C^{h+1}\theta^{2h}\le\theta$ for $C\ge2$.
+This proves (R14).
+
+For the resulting pattern $P\ge\theta^h$, and (R13) gives
+$\int\prod_f b_f\ge(7/8)P-h(h+1)\delta\ge\theta^h/2$.
+Each maximal factor is bounded by the original indicator.
+Since $(b,t)$ is uniform in $G^2$ under $\mathbb P_0$ and
+$C\le K_{k-1}(B)$, this proves (R8) and hence (R9).
+
+The proof also applies when $k$ depends on $N$, with exactly the
+threshold in (R9). At fixed $k$, taking $B$ arbitrarily large
+recovers (R1) with a fully specified rate. This rate is far from
+matching the digit constructions.

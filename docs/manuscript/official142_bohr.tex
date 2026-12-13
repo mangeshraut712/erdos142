@@ -1,0 +1,140 @@
+\section{An unrestricted three-term upper bound}
+\label{sec:bohr}
+Here is a first-principles local Fourier argument for a classical type
+of bound. It uses no assumed density theorem:
+\[
+                    r_3(N)\ll N\sqrt{\frac{\log\log N}{\log N}}
+                    \qquad (N\ge 3).                              \tag{U1}
+\]
+All unspecified constants in this section are absolute. The substantial
+distance between this elementary bound and (A1) motivates the
+stronger estimates in the following sections.
+
+\paragraph{Intervals in several characters.}
+Use normalized counting measure on $G=\mathbb Z/M\mathbb Z$, with $M$
+odd, and write $\|t\|$ for distance to the nearest integer. For a list
+$\Gamma$ of $r\ge1$ frequencies let
+\[
+ B(\Gamma,v)=\{x:\|\xi x/M\|\le v\text{ for all }\xi\in\Gamma\}.
+\]
+Write $\mu_S=1_S/(|S|/M)$ for nonempty $S$, and use normalized
+convolution. For $0<v\le1/8$ the mass of $B(\Gamma,v)$ is at least
+$(v/2)^r$: partition all the character circles into $\lceil1/v\rceil$
+equal intervals and take differences within a largest joint cell.
+Also $|B(\Gamma,2v)|\le 9^r |B(\Gamma,v/2)|$ by subdividing the $r$
+coordinate intervals of the larger set into pieces of length at most
+$v/2$ and applying the same difference argument within each cell.
+
+Given $0<\varepsilon<1/100$, a rank cap $R\ge r$ and any $0<v_0\le1/8$,
+one can choose $v\in[v_0/2,v_0]$ such that, for
+$\lambda=\varepsilon/(100R)$,
+\[
+ |B(\Gamma,(1+\lambda)v)\setminus B(\Gamma,(1-\lambda)v)|
+                        \le \varepsilon |B(\Gamma,v)|.              \tag{U2}
+\]
+For the proof average the logarithm of the outer/inner size ratio over
+$\log v\in[\log(v_0/2),\log v_0]$. Equivalently integrate the increments
+of the nondecreasing function $t\mapsto\log |B(\Gamma,e^t)|$. Each
+positive jump contributes on a set of length at most
+$\log((1+\lambda)/(1-\lambda))\le3\lambda$. The total variation on
+this enlarged range is at most $2r\log9$, by the factor-four comparison
+twice (or the same subdivision at the two endpoints). Division by
+$\log 2$ bounds the average by $20r\lambda$. At a point attaining
+this bound, exponentiating gives (U2). In particular a displacement
+with all coordinates at most $\lambda v$ changes $\mu_B$ by at most
+$2\varepsilon$ in normalized $L^1$. We need this one prescribed
+relative displacement scale only.
+
+\paragraph{Local three-term alternative.}
+Let $A\subseteq G$ have no nonconstant three-term progression. Suppose it
+has density $a\ge a_0>0$ on a translate of a set $B(\Gamma,v)$ satisfying
+(U2), and write $I$ for the indicator of the occupied points on that
+translate, extended by zero. In the following take
+$\varepsilon=10^{-7}a_0^2$; $R$ will be fixed for the run. Choose $B_0$
+on $\Gamma$ using (U2) with $v_0=\lambda v/8$. Set $B_1=2B_0$, let
+$v_1$ be its width, and let $\beta=|B_1|/M$. This is the same-width
+Bohr set on $\Gamma/2$ because two is invertible in $G$, and it inherits
+(U2). Choose $V$ on $\Gamma/2$ using (U2) with $v_0=\lambda v_1/8$,
+and put $K=\mu_V*\mu_V$. All these sets are symmetric. The following
+step is valid whenever $M\beta\ge100/a_0^3$ and an additional frequency
+is allowed by $R$.
+
+If a translate of $B_0,B_1,V$ or $V/2$ has $I$-density greater than
+$U=a+10^{-4}a^2$, take that translate. Otherwise for $z$ uniform on
+the parent translate define
+\[
+ x_z=\mathbb E_{s\in B_1} I(z+s),\qquad
+ y_z=\mathbb E_{s\in B_1} I(z+s/2),\qquad
+ b_z=\mathbb E_h K(h)I(z+h).
+\]
+Each number is at most $U$; for $b_z$ average the translates of $V$
+in the convolution. Each has mean at least $a-\varepsilon$. Indeed the
+displacements in $B_1,B_1/2,V+V$ have original character coordinates
+at most $\lambda v$. All occupied points in the inner parent shrink
+survive after subtracting each such displacement, and its omitted
+fraction is at most $\varepsilon$. Thus the mean of the sum of the
+three nonnegative shortfalls from $U$ is at most
+$3(U-a+\varepsilon)<0.01a^2$. Choose one $z$ where each of the three
+shortfalls is at most $0.01a^2$. Put $b=b_z$,
+\[
+ f(s)=1_{B_1}(s) I(z+s),\qquad
+ g(s)=1_{B_1}(s) I(z+s/2),\qquad
+ T(h)=\mathbb E_s f(s)g(s+h).
+\]
+The functions $f*\mu_V,g*\mu_V$ are at most $U$ by the tests on $V$
+and $V/2$. Their integrals are $x_z\beta,y_z\beta$, and both supports
+lie in $B_1+V$ of mass at most $(1+\varepsilon)\beta$ by (U2).
+Using $xy\ge U(x+y)-U^2$ there for $0\le x,y\le U$ gives
+\[
+ \mathbb E_h K(h)T(h)=\mathbb E_s(f*\mu_V)(s)(g*\mu_V)(s)
+ \ge \beta U\big[x_z+y_z-(1+\varepsilon)U\big]\ge0.97a^2\beta .
+\]
+If $I(z+h)f(s)g(s+h)$ is nonzero, then $z+s,z+(s+h)/2,z+h$ are
+occupied. Hence $s=h$. The corresponding weighted average is at most
+$1/M$. Consequently, for $u(h)=K(h)(I(z+h)-b)$,
+\[
+ \left|\mathbb E_h u(h)T(h)\right|\ge0.9a^3\beta .
+\]
+Use $\widehat f(t)=\mathbb E_s f(s)e^{-2\pi its/M}$. Expanding $T$
+and using Cauchy--Schwarz bounds the left side by
+$\max_t|\widehat u(t)|\,\|f\|_2\|g\|_2\le
+ \max_t|\widehat u(t)|U\beta$. Since $\mathbb E u=0$, some
+$\xi\ne0$ has $|\widehat u(\xi)|\ge0.8a^2$.
+
+Choose $J$ on $(\Gamma/2)\cup\{\xi\}$ using (U2) with
+$v_0=\lambda v_V/8$, where $v_V$ is the width of $V$. For $t\in J$,
+$\|K(\cdot+t)-K\|_1\le2\varepsilon$ by (U2) for $V$ and convolution.
+Also $|e^{2\pi i\xi t/M}-1|\le2\pi v_0\le\varepsilon$.
+Write $P(h)=\mathbb E_{t\in J}I(z+h+t)$. Replacing $I(z+h)$ by $P(h)$
+in an average against $K$, or against $K(h)e^{-2\pi i\xi h/M}$, costs
+at most $2\varepsilon$ or $3\varepsilon$, respectively, by translation
+and the triangle inequality. If $P\le U$ everywhere, then
+\[
+ \mathbb E K|P-b|\le 2(U-b)+|\mathbb E KP-b|\le0.02a^2+2\varepsilon,
+\]
+contradicting $|\widehat u(\xi)|\ge0.8a^2$. Some translate of $J$
+has density greater than $U$. In every alternative the next host is
+a translate of a Bohr set satisfying (U2), of rank at most $r+1$ and
+width at least $(\lambda/16)^3v$. The fixed global set restricted to
+this host contains all points that produced the gain.
+
+\paragraph{Iteration.}
+Embed an extremizer of $[0,N)$ in the cyclic group with $M=2N+1$.
+Any modular midpoint relation within the interval lifts to an integer
+one since its second difference has magnitude at most $2(N-1)<M$.
+Start with the zero frequency, $v=1/8$, and $a_0=r_3(N)/M$ on the full
+group. Choose $R=\lceil 30000/a_0\rceil+4$. Each step drops the reciprocal
+of the density by at least $10^{-4}/(1+10^{-4})$ as long as density
+is at most one. Thus fewer than $20000/a_0$ gains can occur, and the
+rank cap suffices throughout. Up to that many steps, including each
+candidate $B_1$, the lower bound for the width and the volume estimate
+above give
+\[
+ \log(1/\beta)\le C a_0^{-2}\log(2/a_0)
+\]
+with an absolute $C$. If $\log M$ were larger than a sufficiently large
+absolute multiple of the right side, all diagonal conditions
+$M\beta\ge100/a_0^3$ would hold until the density exceeds one.
+Therefore $\log M\ll a_0^{-2}\log(2/a_0)$. If
+$a_0\le(\log M)^{-1/2}$ the claimed bound follows immediately; otherwise
+$\log(2/a_0)\ll\log\log M$ for large $M$. This proves (U1).

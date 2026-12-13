@@ -30,27 +30,19 @@ Erdős remarked that the problem is “probably unattackable at present.”
 The site commentary also records that an asymptotic formula is still far
 out of reach, even for \(k=3\).
 
-## Prize notes (from site commentary; not a live bounty)
+## The published offer and award conditions
 
-The official page comments on **historical offers by Erdős**, not on a
-collectable UI attached to this pack:
+Erdős offered $10,000 in Section II.1 of his 1981 paper for an asymptotic formula, discussing first the case of three terms and then the general case. His notation counts the smallest set size forcing a progression, one more than the extremal size used in this notebook. The problem register also records a later $1,000 offer. [Original paper, Section II.1, page 4 of the archived PDF](https://www.renyi.hu/~p_erdos/1981-16.pdf#page=4) · [Problem register](https://www.erdosproblems.com/latex/142)
 
-- In `[Er97c]` Erdős offered \$1000. The site notes that this **seems
-  odd**, because he elsewhere offered \$5000 just for (essentially)
-  showing \(r_k(N)=o_k(N/\log N)\); see
-  [problem 3](https://www.erdosproblems.com/3).
-- In `[Er81]` he offered \$10000, stating it is “probably enormously
-  difficult.”
+As checked on 11 December 2026, the Combinatorics Foundation asks for a published offer by Erdős and a first solution accepted by the mathematical community. Its minimum standard includes publication in a reputable peer-reviewed mathematics journal and priority over earlier solutions in comparable venues. The Foundation directs eligible claimants to Steve Butler with documentation of the offer and publication. It retains discretion over payment and allocation. Its policy on AI assistance ties the human share to the human contribution and says that minimal human involvement earns only a small portion if an award is made. [Foundation policy and claim contact](https://www.combinatoricsfoundation.org/erd%C5%91s-problems)
 
-This repository does **not** claim a live bounty button, a currently
-payable prize, or that anyone can collect those amounts today. If a
-bounty is listed anywhere, **verify it** on erdosproblems.com, OEIS, or
-the published literature.
+The December 11–12 offline investigation produced partial results. Mangesh Raut directed the investigation. Codex and its model workers developed and locally checked the arguments in the new manuscript. The historical offers above were taken from the prior local archive. The new checkpoint records the mathematical scope, exact interval data, manuscript and verifier hashes. Priority and peer-reviewed publication remain separate requirements for a prize. [Official-problem checkpoint](../../checkpoints/AUTONOMOUS_CHECKPOINT_20261212.json) · [Earlier interval-bound checkpoint](../../checkpoints/AUTONOMOUS_CHECKPOINT_20261211.json)
 
-## Best known upper bounds (as cited on the page)
+The supplied screenshot also mentions $5,000 in connection with problem 3 and the logarithmic bound for each fixed length. The archive gives no evidence of a partial payment for problem 142. [Evidence, distinction and proof status](../audits/RECIPROCAL_REWARD_20261212.md)
 
-The official commentary attributes the best known upper bounds for
-\(r_k(N)\) to:
+## Earlier bounds cited in the archived problem commentary
+
+The earlier commentary credited the following authors for upper bounds on \(r_k(N)\).
 
 - Kelley–Meka `[KeMe23]` for \(k=3\);
 - Green–Tao `[GrTa17]` for \(k=4\);
@@ -73,9 +65,7 @@ That is a weaker / related \(k=4\) little-o goal, closer in shape to the
 \(r_k(N)\). Even if the local target were proved, it would **not**
 settle official #142.
 
-See [docs/PROGRESS.md](../PROGRESS.md) and
-[docs/audits/MIXED_INCREMENT.md](../audits/MIXED_INCREMENT.md) §10.
-Both official #142 and the local target remain open in this pack.
+As checked on 11 December 2026, Theorem 1.1 of OpenAI's *Quasipolynomial Bounds for Arithmetic Progressions* implies the local target. Its reciprocal-sum theorem also suffices via separated intervals. The independent mixed-host iteration remains incomplete. [Proof and pinned sources](../audits/LOCAL_TARGET_20261211.md)
 
 ## Other public work
 

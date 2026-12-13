@@ -1,0 +1,200 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt}
+\setlength{\emergencystretch}{2.5em}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\supp}{\mathop{\rm supp}}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\ind}{\mathrm{1}}
+\newcommand{\ee}{\mathrm e}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{A converse estimate for positive moments\\with no three-term progression}
+\author{Working paper on Erd\H{o}s problem 142}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A normalized positive moment matrix at order $d$ with all nonconstant three-term progressions forbidden has mean singleton density at most $C/d+C\sqrt{\log\log N/\log N}$ on a long interval. On $\mathbb F_3^n$ the corresponding estimate is $C/d+C/n$. The key point in the interval estimate is how to use a different conditional measure at each frequency while controlling the sum of all errors. This is a partial converse to the exponential lower bound in the accompanying note. In particular the proven upper bound for actual sets does not automatically transfer to the same number of levels of the relaxation.
+\end{abstract}
+
+\section{Positive moments}
+
+Let $G$ be a finite abelian group of odd order. Work with complex polynomials in real variables $X_x$ with $X_x^2=X_x$. An order-$d$ functional $\cL$ is specified on monomials up to degree $2d$, is real on real polynomials and has
+\[
+ \cL(1)=1,\qquad\cL(|h|^2)\ge0\quad(\deg h\le d).
+\]
+Require also $\cL(X_S)=0$ if $S$ contains a three-term progression of distinct elements, where $X_S=\prod_{x\in S}X_x$. We can put some variables identically zero. This is precisely the positive matrix condition of the accompanying exponential lower bound note with the specified vanishing entries.
+
+For $d\ge2$ condition on a polynomial $h$ of degree at most one with $\cL(|h|^2)>0$ by using
+\[
+            \cL_h(P)=\frac{\cL(|h|^2 P)}{\cL(|h|^2)} .
+\]
+This is an order-$(d-1)$ functional with the same zero conditions. Its singleton values are in $[0,1]$ by positivity on the squares of $X_x$ and $1-X_x$. This holds also for the original functional. For every linear combination $Y$ averaging singletons with nonnegative real weights of sum one we have
+\begin{equation}\label{mod}
+ 0\le\cL(|h|^2Y)\le\cL(|h|^2).
+\end{equation}
+The inequalities include null $h$, by using the squares of $X_x h$ and $(1-X_x)h$.
+
+\begin{theorem}\label{upper}
+Use an order-$d$ functional as above for $d\ge1$.
+\begin{enumerate}
+\item On $\mathbb F_3^n$ the mean of the singleton values is at most $C(1/d+1/n)$ for $n\ge1$.
+\item For the variables indexed by $[0,N)\cap\Z$, testing ordinary progressions, the mean is at most
+\[
+       C\left(\frac1d+\sqrt{\frac{\log\log(10N)}{\log(10N)}}\right).
+\]
+\end{enumerate}
+The constant $C$ is absolute. Both conclusions permit them to be intersected with the trivial upper bound one.
+\end{theorem}
+
+\paragraph{A consequence of the conditional bound.}
+If $\cL_h(Y)\le U$ for all allowed $h$, then $\cL(Y^2)\le U\cL(Y)$ and
+\begin{equation}\label{var}
+                \cL((U-Y)^2)\le U(U-\cL(Y)).
+\end{equation}
+Indeed apply Cauchy--Schwarz for the positive form with weight $Y$ from \eqref{mod} to $1,Y$. This yields $\cL(Y^2)^2\le\cL(Y)\cL(Y^3)$. The last factor is at most $U\cL(Y^2)$ by the hypothesis and \eqref{mod}. This suffices also when $\cL(Y^2)=0$.
+
+\section{The vector space}
+
+For $G=\mathbb F_3^n$ use the normalized Fourier coefficients
+$F_\xi=|G|^{-1}\sum_x X_x\overline{\chi_\xi(x)}$,
+$\chi_\xi(x)=e(\xi\cdot x/3)$, $e(t)=\exp(2\pi i t)$. Write $Y=F_0$, $\alpha=\cL(Y)>0$. Character orthogonality and the forbidden triples give
+\[
+          \sum_\xi\cL(F_\xi^3)=\alpha/|G|,\qquad
+          \sum_\xi\cL(|F_\xi|^2)=\alpha .
+\]
+The zero frequency has $\cL(Y^3)\ge\alpha^3$ by \eqref{mod}, Cauchy--Schwarz and $\cL(Y^2)\ge\alpha^2$.
+
+Suppose $d\ge2$ and $|G|\ge 10/\alpha^2$. Put $U=\alpha+\alpha^2/20$. If every affine hyperplane has mean at most $U$ under every allowed condition, then for each $\xi\ne0$
+\[
+           |\cL(|h|^2 F_\xi)|\le \cL(|h|^2(U-Y)).
+\]
+Indeed subtract $U$ from the conditional averages on the three fibers of $\xi$, use the triangle inequality and their common sign, and handle null $h$ by \eqref{mod}. Using the polarization identity with the four polynomials $h=f+i^j g$ gives, for $f,g$ of degree at most one,
+\[
+ |\cL(f\overline g F_\xi)|
+       \le\cL((|f|^2+|g|^2)(U-Y)).
+\]
+To see this, average the four quadratic expressions with weights $i^j$ for $j=0,1,2,3$ before taking absolute values. Apply this with $f=F_\xi$, $g=\overline{F_\xi}$. On summing over $\xi\ne0$ we may include the omitted nonnegative bound at zero. Thus
+\[
+       \sum_{\xi\ne0}|\cL(F_\xi^3)|
+         \le 2\cL(Y(U-Y))\le2\alpha(U-\alpha).
+\]
+This contradicts the two Fourier identities. Hence some condition and hyperplane give mean above $U$. Restrict to it and identify it with $\mathbb F_3^{n-1}$.
+
+Each step consumes one order and reduces the reciprocal of the current mean by at least $1/21$. Starting at $\alpha$ the process fails in at most $\lceil21/\alpha\rceil+1$ tests, when the order or size hypothesis fails. This proves part 1 since $\log(10/\alpha^2)=O(1/\alpha)$.
+
+\section{A Fourier comparison on intervals of phases}
+
+In the interval case embed the variables by zero extension in $G=\Z/M\Z$, $M=2N+1$. No new nonconstant progression inside the interval is created since the second difference has absolute value below $M$. Use the characters $\chi_\xi(x)=e(\xi x/M)$.
+
+For a list of $r$ frequencies and widths $0<v_\xi\le1/8$, put
+\[
+        B(\Gamma,v)=\{x:\ \|\xi x/M\|_{\T}\le v_\xi
+                                           \text{ for every }\xi\in\Gamma\}.
+\]
+For $0<\epsilon\le1/10$ and a rank allowance $R\ge r,1$, put $\lambda=\epsilon/(100R)$. A set is regular if the difference between the sets at $(1+\lambda)v,(1-\lambda)v$ has size at most $\epsilon |B|$. Any initial widths can be multiplied by a common number in $[1/2,1]$ to make the set regular. Here is the proof. The ratio of sizes at $2v$ and $v/2$ is at most $9^r$, by dividing every coordinate into at most nine cells of length at most $v_\xi/2$ and taking differences inside a largest joint cell. Average the log size increase from $(1-\lambda)e^t v$ to $(1+\lambda)e^t v$ over $-\log 2\le t\le0$. Each jump in log size contributes over a length at most $3\lambda$, giving an average at most $3\lambda r\log(9)/\log 2\le\epsilon/2$. This suffices.
+
+Let $V=B(\Gamma,v)$ be regular. Suppose that no translate of $V$ has mean exceeding $U\le2$ under any allowed condition. For every $\xi$, add this frequency, with width $\epsilon/100$, taking initial inherited widths $\lambda v/4$, then regularize. Suppose no translate of any resulting $J_\xi$ has mean exceeding $U$ under any such condition. At a fixed $z\in G$ put
+\[
+       A=\E_{h\in V}X_{z+h},\quad
+       P_\xi=\E_{h\in V}\chi_\xi(h)(X_{z+h}-U).
+\]
+Then, for all degree-at-most-one $f,g$,
+\begin{equation}\label{local}
+       |\cL(f\overline g P_\xi)|
+           \le\cL((|f|^2+|g|^2)(U-A+4\epsilon)).
+\end{equation}
+To prove this, first take a single condition and write $a(h)=\cL_f(X_{z+h})$. Let $b(h)$ be its average on $h+J_\xi$. By assumption $0\le b(h)\le U$. Replacing $a$ by $b$ inside the phase average over $V$ changes it by at most $2\epsilon$. Indeed for each translation the symmetric difference of $V$ has size at most $\epsilon |V|$ by regularity, and the phase changes by at most $2\pi\epsilon/100$. Without a phase the error is at most $\epsilon$. Thus the absolute value of the conditional phase average of $a-U$ is at most $U-\cL_f(A)+4\epsilon$ by the sign of $b-U$. Multiply by $\cL(|f|^2)$, include null conditions by \eqref{mod}, and polarize exactly as before.
+
+\section{One interval step}\label{intervalstep}
+
+Write $a_0$ for a lower bound on the current mean, take $c=10^{-8}$, $\epsilon=c a_0^2/100$ and keep $R$ fixed for the iteration. Suppose the current functional has order at least two and on a translate of a regular $B_{\rm old}=B(\Gamma,v)$ its mean is $\alpha\ge a_0>0$. Use $U=\alpha+c\alpha^2$.
+
+Form $B_0$ on $\Gamma$ at initial widths $\lambda v/8$ and regularize, then put $B=2B_0$. This is regular with the same widths on $\Gamma/2$, where division is multiplication by the inverse of two in $G$. Take $V$ regular on that list at initial widths $\lambda/8$ times those of $B$. Use the extra sets $J_\xi$ for $V$ from Section 3. We claim that if $|B|\ge 10/\alpha^3$, then some translate of one of
+\[
+                  B_0,\quad B,\quad V,\quad V/2,\quad J_\xi
+\]
+has mean at least $U$ under one of the allowed conditions.
+
+Suppose otherwise. Choose $z$ in the current translate, and define
+\[
+ Y=\E_{x\in B} X_{z+x},\qquad
+ Z=\E_{x\in B} X_{z+x/2},\qquad A=\E_{h\in V} X_{z+h}.
+\]
+Under the original functional each of the three means is at most $U$. Its average over $z$ is at least $\alpha-\epsilon$, since each displacement lies within the regularity tolerance on the original coordinates and the singletons lie in $[0,1]$ under $\cL$. Thus we can choose one $z$ for which
+\begin{equation}\label{def}
+     0\le U-\cL(Y),\quad 0\le U-\cL(Z),\quad 0\le U-\cL(A),
+    \qquad 3U-\cL(Y+Z+A)\le4c\alpha^2 .
+\end{equation}
+Fix it. All three quantities satisfy \eqref{var}.
+
+Put $f(x)=\ind_B(x)X_{z+x}$ and $g(x)=\ind_B(x)X_{z+x/2}$. We first show
+\begin{equation}\label{mainterm}
+          \cL\left(\E_{x\in B,h\in V} f(x)g(x+h)\right)
+                                                    \ge0.99\alpha^2 .
+\end{equation}
+Indeed define $G(x)=\E_{h\in V} X_{z+(x+h)/2}$, omitting the restriction $x+h\in B$. By regularity of $B$, the expected value of $\E_{x\in B}G(x)$ differs from $\cL(Z)$ by at most $\epsilon$. Each $G(x)$ is covered by the tests on $V/2$. By \eqref{var},
+\[
+         \E_{x\in B}\cL((G(x)-U)^2)\le 5c\alpha^2 U .
+\]
+Cauchy--Schwarz, including the average over $x$, gives
+\[
+   \cL\left(\E_{x\in B} f(x)G(x)\right)
+       \ge U\cL(Y)-\sqrt{5c\alpha^2 U\cL(Y)} .
+\]
+Restoring $x+h\in B$ costs at most $\epsilon$ since every pair has value in $[0,1]$ by \eqref{mod}. This proves \eqref{mainterm} by \eqref{def} and the choices of constants.
+
+In contrast, for these positions the progression condition gives
+\[
+ \cL\left(\E_{x\in B,h\in V} f(x)g(x+h)X_{z+h}\right)
+                    \le 1/|B| \le \alpha^3/10 .
+\]
+The three sites are $z+x,z+(x+h)/2,z+h$, and only $x=h$ can contribute. Subtraction therefore gives
+\begin{equation}\label{discrep}
+    \left|\cL\left(\E_{x\in B,h\in V}
+                     f(x)g(x+h)(X_{z+h}-U)\right)\right|
+                                    \ge0.89\alpha^3 .
+\end{equation}
+
+\paragraph{Summing the conditional errors.}
+For the unnormalized transform $\widehat f(\xi)=\sum_x f(x)\overline{\chi_\xi(x)}$ and similarly for $g$, the left side of \eqref{discrep} equals
+\[
+           \frac1{M |B|}\left|\sum_\xi
+             \cL(\overline{\widehat f(\xi)}\widehat g(\xi)P_\xi)\right|.
+\]
+This follows by expanding $g(x+h)$ and using that $f$ has real coefficients. The two Fourier polynomials at each frequency have degree one. By \eqref{local}, Parseval and the Boolean relations the expression is bounded above by
+\[
+                         \cL((Y+Z)(U-A+4\epsilon)).
+\]
+For example $\sum_\xi|\widehat f(\xi)|^2=M|B|Y$. Although the conditions used vary with the frequency, the deficit is now at the same center for all of them. By \eqref{def}, \eqref{var} and Cauchy--Schwarz,
+\[
+ \cL(Y(U-A))\le U(U-\cL(A))
+       +\sqrt{\cL((U-Y)^2)\cL((U-A)^2)}\le 8c\alpha^2 U .
+\]
+The same holds for $Z$. Thus the bound is at most $16c\alpha^2 U+8\epsilon U<0.89\alpha^3$, contrary to \eqref{discrep}. This proves the claim.
+
+\section{Iteration}
+
+Start with $B_{\rm old}=G$ on the zero frequency of width $1/8$, and let $a_0>0$ be the initial mean in $G$. It is at least one third of the mean in the original interval. Take $R=\lceil 5/(c a_0)\rceil$. At each successful step condition as in Section 1, replace the host by the chosen translate and decrease the order by one. Each new host is regular, the rank increases by at most one, and every inherited width loses at most a factor $2^{16}\lambda^{-3}$. Indeed the two successive choices for $B_0,V$ retain at least $\lambda/16$ each, and $J_\xi$ retains at least $\lambda/8$ of the widths of $V$. Dilation only changes the frequency list. New widths are at least $\epsilon/200$.
+
+The reciprocal of the mean decreases by at least $c/(1+c)$ at each successful step. There are fewer than $R-2$ such steps, so even the last tests fit the rank allowance. For any set with widths $v_i$ its size is at least $M\prod_i(v_i/2)$ by partitioning each character circle into at most $2/v_i$ cells and taking differences in a largest joint cell. Thus at each test, including the last,
+\[
+             |B|\ge M\exp\left(-C_0 a_0^{-2}\log(2/a_0)\right)
+\]
+for an absolute constant $C_0$. This follows by using at most $R$ factors, with each log reciprocal at most $O(R\log(2/a_0))$.
+
+At termination either $d\le R$, or $|B|<10/a_0^3$ in a size test, implying $\log(10N)\ll a_0^{-2}\log(2/a_0)$. In the latter case if $a_0\le1/\sqrt{\log(10N)}$ we already have the required estimate. Otherwise substitute $\log(2/a_0)\ll\log\log(10N)$. This proves part 2 of Theorem~\ref{upper}.
+
+\paragraph{Comparison.}
+For $d$ fixed and $N$ large, the density admitted by this relaxation on intervals lies between $10^{-120d}/2$ and $O(1/d)$ by the two notes. These estimates leave a wide interval as $d$ grows. In the vector space, certifying an upper bound $C_1/n$ with a sufficiently large constant needs at least order $\gg\log n$ by the lower bound, and order $n$ suffices. The upper estimates here use only elementary Fourier and positivity arguments. For actual integer sets the other accompanying upper bound notes yield a much faster decay.
+\end{document}

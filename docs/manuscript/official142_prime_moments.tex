@@ -1,0 +1,164 @@
+\section{Ordering the prime factors in the collision count}
+\label{sec:official142-prime-moments}
+
+With the assumptions of (D101)--(D103), put $K=2\lfloor1/\rho\rfloor$,
+$H=\log(1/\rho)$ and $a=|A|\ge\eta m$. The exceptional set in
+(D102) and (D108) can be reduced to
+\[
+                              O_\eta(m H^2).                         \tag{D110}
+\]
+Consequently (D103) holds for almost every $q\le N/L$ whenever
+$L\ge L_0$ and $L\rho H^2=o(1)$. The exceptional set is still
+independent of $L$ and of the surviving subset of $A$.
+
+\paragraph{Residue counts.}
+For $1\le j\le K$ let $n_j(x)$ count members of $A$ congruent
+to $x$ modulo $j$. Define
+\[
+           G_j(x)=j n_j(x)/a,\qquad
+           R_j=\frac1a\sum_{x\in A}G_j(x)
+               =\frac{j}{a^2}\sum_{b=0}^{j-1} n_j(b)^2 .
+\]
+In particular $R_1=1$. We will show
+\[
+                          \sum_{j\le K}R_j/j\ll_\eta H^2.            \tag{D111}
+\]
+This suffices since for $U$ from (D107),
+\[
+            \sum_{q\ge1} U(q)
+               =\frac12\sum_{j\le K}(a^2R_j/j-a).
+\]
+Indeed each positive difference divisible by $j$ contributes
+once for that $j$. The threshold $\eta m/4$ gives (D110).
+
+For some constant $C\ge1$ depending only on $\eta$ we have
+\[
+             0\le G_j(x)\le C\exp(C\sqrt{1+\log j}).                \tag{D112}
+\]
+In fact $n_j(x)\le r(\lceil N/j\rceil)$ by restriction to one
+progression. For $j\ge4$ use the product estimate of (D108)
+and $r(t)\ge r_3(t)\ge t\exp(-O(\sqrt{1+\log t}))$ from (P2).
+The three smaller $j$ are immediate. We work at large $N$ so
+$K\le N$ and $H\to\infty$. We also have $H\ll\sqrt{\log N}$
+by the same estimate.
+
+\paragraph{Adding primes to a fixed modulus.}
+For $up\le K$ with $p$ prime, write
+\[
+   f_p=G_{up}-G_u,\qquad
+   \Delta(u,p)=R_{up}-R_u=\frac1a\sum_{x\in A} f_p(x)\ge0 .
+\]
+The last inequality follows from Cauchy--Schwarz on the $p$
+subclasses of each class modulo $u$. For integer $v\ge0$ take
+$\mathcal P=\{p:e^v\le p<e^{v+1},\ up\le K,\ p\text{ prime}\}$
+of size $J$. We claim
+\[
+     \sum_{p\in\mathcal P}\frac{\Delta(u,p)}p
+       \ll_\eta H e^{-v/2}\exp(C\sqrt{\log u+v+2}).                 \tag{D113}
+\]
+The assertion is immediate for $J=0$. Otherwise put
+$M=C\exp(C\sqrt{\log u+v+2})$, which bounds $|f_p|$ by (D112),
+and set
+\[
+         t=\left\lfloor\min\left(H,\frac{\log N}{12H}\right)
+                    \right\rfloor .
+\]
+Then $t\asymp H$, and $K^{2t+1}\le N^{1/2}$ for large $N$
+since $\log K=H+O(1)$.
+
+Expand the $2t$-th moment of $S=\sum_{p\in\mathcal P} f_p$
+over uniform integers $x\in[0,N)$. Each product in the expansion
+has period $u$ times the product of the distinct primes used,
+at most $K^{2t+1}$. On a complete period, conditional on
+$x=b\bmod u$, the variables $f_p$ for those distinct primes
+are independent and have mean zero. Indeed write $x=b+uy$.
+The residues of $y$ are independent uniform modulo the distinct
+primes by the Chinese remainder theorem, and the $p$ subclass
+counts add to $n_u(b)$. This works also when $p$ divides $u$.
+Thus the complete-period mean vanishes whenever a prime occurs
+just once. The error on replacing each interval average by the
+complete-period average is at most $2M^{2t}/\sqrt N$ by bounding
+the incomplete final period.
+
+Tuples with no singleton have at most $t$ distinct entries.
+There are at most $J^t t^{2t}$ such tuples, by specifying a
+list of $t$ primes allowing repetitions, then a list of indices.
+It follows that
+\[
+         \mathbb E_{[0,N)} S^{2t}
+          \le M^{2t}\left(J^t t^{2t}+2J^{2t}/\sqrt N\right).
+\]
+By H\"older,
+\[
+   \sum_{p\in\mathcal P}\Delta(u,p)
+      \le (N/a)^{1/(2t)} M
+              \big(t\sqrt J+2^{1/(2t)}J N^{-1/(4t)}\big)
+      \ll_\eta MH\sqrt J .
+\]
+Here $N/a\le e^H/\eta$, $N^{-1/(4t)}\le e^{-3H}$ and $J\le K$.
+Use nonnegativity and $J\le e^{v+1}$ to obtain (D113).
+
+\paragraph{Summing along increasing prime factors.}
+Factor $j$ in nondecreasing prime order, retaining repetitions.
+Then $R_j-1$ is a sum of increments $\Delta(u,p)$, where $u$ is
+the product of the preceding factors. Each pair $(u,p)$ occurs
+at most once for that $j$, requires $up\mid j$, and has every
+prime factor of $u$ at most $p$. Let $P^+(u)$ be the greatest
+prime factor, with $P^+(1)=1$. Summation over multiples gives
+\[
+  \sum_{j\le K}\frac{R_j}{j}
+   \le (1+\log K)\left(1+
+       \sum_{\substack{up\le K\\ P^+(u)\le p}}
+                      \frac{\Delta(u,p)}{up}\right),               \tag{D114}
+\]
+where $p$ runs over primes. Applying (D113) in each range of
+primes bounds the inner sum by a constant times
+\[
+   H\sum_{v\ge0} e^{-v/2+C\sqrt{v+2}}
+       \sum_{P^+(u)\le e^{v+1}} \frac{\exp(C\sqrt{\log u})}{u}.
+\]
+The series multiplying $H$ converges. To see this fix
+$B\ge 2C^2$ and use $\sigma=B/(v+1)$ when $v+1\ge2B$.
+The inequality $C\sqrt y\le\sigma y+C^2/(4\sigma)$ bounds
+the sum over $u$ by
+\[
+      \exp((v+1)/8)
+         \prod_{p\le e^{v+1}}(1-p^{-1+\sigma})^{-1}.
+\]
+The product is at most a fixed power of $v+2$. Indeed its
+logarithm is $O(e^B\sum_{p\le e^{v+1}}1/p)$ because
+$\sigma\le1/2$. With $z=1+1/(v+1)$,
+\[
+   \sum_{p\le e^{v+1}}\frac1p
+     \le \mathrm e\log\prod_{p\le e^{v+1}}(1-p^{-z})^{-1}
+     \le \mathrm e\log\sum_{n\ge1}n^{-z}
+     \le \mathrm e\log(v+2).
+\]
+For the finitely many earlier $v$ use $\sigma=1/2$ and the finite
+product directly. This proves convergence and hence (D111) by
+(D114), establishing (D110).
+
+\paragraph{The exponent in the harmonic average.}
+In fact for each fixed $\epsilon>0$ the exceptional set has size
+\[
+                            O_{\eta,\epsilon}(m H^{1+\epsilon}).
+                                                                    \tag{D115}
+\]
+Indeed the bound $\Delta(u,p)\le M$ also gives
+$\sum_{p\in\mathcal P}\Delta(u,p)/p\le \mathrm e M$.
+Thus the factor $H e^{-v/2}$ from (D113) can be replaced by
+$\min(1,H e^{-v/2})$ up to constants. Given any fixed
+$0<\theta<1/4$, increase $B$ in the smooth-number estimate
+until $C^2/(4B)<\theta/2$. Absorbing the fixed power of $v+2$
+and $\exp(C\sqrt{v+2})$ into the remaining exponential allowance,
+the inner sum of (D114) is now bounded by a constant times
+\[
+            \sum_{v\ge0}e^{\theta v}\min(1,H e^{-v/2})
+                    \ll_\theta H^{2\theta}.
+\]
+Split at $2\log H$ and sum the two geometric series.
+Taking $2\theta\le\epsilon$ and using $\log K=H+O(1)$ gives
+(D115). The harmonic average itself is at least
+$\sum_{j\le K}1/j\ge\log K$ since $R_j\ge1$.
+This lower bound applies to the average, leaving open further
+improvements to the exceptional set.

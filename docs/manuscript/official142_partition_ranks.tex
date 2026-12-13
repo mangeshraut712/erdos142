@@ -1,0 +1,342 @@
+\section{Exact minimum rank ratios for polynomial words}
+\label{sec:official142-partition-ranks}
+
+The loss in (P6) comes from estimating a rank by the average
+size of a collection of classes. For a partition $\mathcal P$
+of the slots $[k]=\{0,\ldots,k-1\}$ into $s\ge2$ nonempty classes,
+let $M_{\mathcal P}$ apply the consecutive differences of order
+$D+1$ to the word with one variable per class. Define
+\[
+ a_{k,D}=\min_{\mathcal P}\frac{\operatorname{rank}_{\mathbb Q}
+                M_{\mathcal P}}{s-1}.
+ \qquad R_{k,D}(N)\gg_{k,D}N^{a_{k,D}} .                           \tag{N1}
+\]
+The inequality follows by the sampling proof of (P6), now with
+probability $cN^{a_{k,D}-1}$ and including $s=2$. In counting
+surviving tuples use their exact equality partitions, so each
+requires $s$ independent selections. A partition with no such
+tuple contributes zero. The minimum makes sense even for these
+partitions. We determine it in the following ranges.
+\[
+ \begin{gathered}
+  D\in\{4,8,16\},\qquad D+3\le k\le 2D,\\
+  a_{k,D}=1-\frac{D}{2\lfloor(k-1)/2\rfloor}.
+ \end{gathered}                                                    \tag{N2}
+\]
+We also prove the formula for every even $D\ge4$ at $k=2D-1,2D$.
+This computes a parameter of the deletion argument. An upper
+estimate on $R_{k,D}$ does not follow from the rank calculation.
+
+\paragraph{Sharp examples and the even lengths.}
+At odd $k$ the partition into singletons has rank $k-D-1$,
+by interpolation at $D+1$ slots. At even $k$ pair the slots
+$i,k-1-i$. There are $k/2$ classes. The kernel consists of the
+polynomials of degree at most $D$ even about $(k-1)/2$, since
+the difference from the reflection has more than $D$ zeros.
+It has dimension $1+D/2$, giving the asserted ratio.
+
+For the lower bound at even $k$ omit the final slot. If its
+class remains, the old rank is at least the restricted one.
+If it disappears, its column is supported in the last row with
+entry one. Thus both the rank and $s-1$ decrease by one, so the
+original ratio is at least the restricted ratio. When only one
+class remains the original ratio is one. It suffices to treat
+odd $k$.
+
+\paragraph{Two necessary conditions for a small rank.}
+Write $a=(k-D-1)/(k-1)$ at odd $k$. For a violating partition
+with $s$ classes the rank is at most
+$r=\lceil a(s-1)\rceil-1<s-1$. Put $h=r+1$. Any $h$ columns
+are dependent. A nonzero kernel vector supported on these
+classes is a nonzero rational polynomial of degree at most $D$
+on the slots, by Newton interpolation. In particular any $h$
+classes cover at least $k-D$ slots.
+
+Suppose a prime $p$ satisfies $D+1<p\le k<2p$. Tie together the
+classes containing $i$ and $i+p$ whenever both are slots. Let
+$t$ be the number of connected components of classes under
+these ties. Then
+\[
+                       s-t\le r-1 .                               \tag{N3}
+\]
+Indeed reduction modulo $p$ cannot increase rank, by minors.
+Every kernel word over the prime field is the evaluation of a
+polynomial of degree at most $D$. Interpolate the first $D+1$
+slots and use the recurrence with final coefficient one.
+Such words agree on tied classes, giving rank at least $s-t$,
+so $t\ge s-r\ge2$. Also the first $p$ entries sum to zero.
+For the constant monomial this uses characteristic $p$. For
+$1\le j\le D$ multiply the summation variable by a nonzero
+field element whose $j$th power differs from one, which exists
+by the root bound. Every component meets the first $p$ slots,
+so each meets them between one and $p-1$ times. The summation
+condition therefore adds a further independent equation on
+the component values. This proves (N3) and excludes $r=0$.
+
+\paragraph{Finite reduction for (N2).}
+Use $p=D+3$, prime for each of the three degrees. Enumerate
+nondecreasing positive class sizes $b_1,\ldots,b_s$ of sum $k$
+for $2\le s\le k$, keeping only $r\ge1$ and
+$b_1+\cdots+b_h\ge k-D$. One can skip a given $s$ if
+$h\lfloor k/s\rfloor+\max(0,h+(k\bmod s)-s)<k-D$.
+In fact transferring a unit from a largest to a smallest part
+when they differ by at least two cannot decrease the sum of
+the $h$ smallest, and leads to the balanced profile.
+
+Group the indexed classes in every way costing at most $r-1$,
+charging $g-1$ for a group of $g$ classes. This includes the
+components in (N3). Recursively group the first remaining index
+with every affordable subset of the others and recurse on the
+unused indices with the remaining budget. Choose a union of
+whole groups containing exactly $h$ classes and minimizing the
+number of covered slots. Such a union always exists in the
+enumeration below. To check this, start with $c(0)=0$ and all
+other costs infinite. For each group of $g$ classes of total size
+$b$ replace $c(j)$ by $\min(c(j),c(j-g)+b)$ simultaneously for
+$g\le j\le h$. Check $c(h)<\infty$ and set $e=c(h)-(k-D)$.
+
+For each pair $(k,e)$ the table gives the largest $h$, denoted
+$H$, and smallest $b_1$, denoted $b$, across all remaining cases.
+The final column counts the supports tested below. All unlisted
+cases were excluded by the preceding tests.
+\[
+\begin{array}{r|r|r|r|r}
+ k&e&H&b&\text{supports}\\\hline
+ 15&0&2&3&204\\
+ 21&0&2&2&4309\\
+ 21&1&2&3&9992\\
+ 23&0&2&2&12037\\
+ 23&1&2&3&20138\\
+ 25&0&3&3&21133\\
+ 25&1&2&5&29693\\
+ 27&0&4&2&29239\\
+ 27&1&4&2&35794\\
+ 27&2&2&6&40198\\
+ 29&0&3&3&34201\\
+ 29&1&3&3&37885\\
+ 31&0&5&3&35932
+\end{array}
+\]
+Let $X$ be the slots covered by the chosen union. The supported
+polynomial has the form
+\[
+      G(t)U(t),\qquad G(t)=\prod_{j\in[k]\setminus X}(t-j),
+                  \qquad 0\ne U,\quad \deg U\le e .
+\]
+It is nonzero at every slot of $X$, since vanishing on one class
+there would require at least $b>e$ roots of $U$. On $X$ it takes
+at most $H$ values, each with multiplicity at least $b$.
+
+For reproducibility, the following exhaustive procedure involves
+only integers. For $m=k-p$ take every subset of $[m]$ together with
+its translate by $p$, and adjoin each subset of $[m,p)$ giving
+total size $k-D+e$. These are all possible unions of residues
+modulo $p$. Skip $X$ if $\min X>k-1-\max X$ by reflection.
+For each other $X$ write $G_i=G(i)$ and do the following.
+\begin{itemize}
+\item At $e=0$ test $U=1$.
+\item At $e=1$ two of the first $H+1$ values must coincide.
+For every such pair $i,j$ test
+$U(t)=jG_j-iG_i+(G_i-G_j)t$.
+This spans all solutions of the one nonzero linear equation.
+\item At $e=2$ we have $H=2$. Three of the first five values
+must coincide. For each such triple $i,j,l$ take the coefficient
+vector of $U$ to be the cross product of $v_i-v_j$ and $v_i-v_l$,
+where $v_i=G_i(1,i,i^2)$. The two differences are independent by
+the three-point Vandermonde determinant.
+\end{itemize}
+Discard a candidate for any zero on $X$, more than $H$ values or
+a multiplicity below $b$. No candidate remains in any of the
+$310755$ support tests. This proves (N2). The verification program
+for this section is $\mathtt{official142\_partition\_ranks.py}$.
+
+\subsection{One slot below twice the degree}
+
+At $k=2D-1$ the partitions have enough structure for a uniform
+argument. We first establish, for even $D\ge4$,
+\[
+   a_{2D-1,D}=a_{2D,D}=\frac{D-2}{2D-2},\qquad
+   R_{2D-1,D}(N)\gg_D N^{(D-2)/(2D-2)} .                           \tag{N4}
+\]
+All the steps up to the last four-class case apply to odd degrees
+$D\ge3$ at $k=2D-1$ as well. The constant factor in (N4) sharpens
+the error term in (P16).
+
+\paragraph{Sizes in a hypothetical violation.}
+Here $a=(D-2)/(2D-2)$. Let $r$ now be the actual rank of a violating
+partition and $h=r+1$. The binary exclusion in the proof of (P16)
+ensures $r\ge1$, since a zero matrix would put a class indicator
+in the kernel. From $r<a(s-1)$ we get $s\ge2h$ and $h\le D-2$.
+Any $h$ classes cover at least $D-1$ slots. Averaging yields
+$s\le h(2D-1)/(D-1)<2h+1$, so $s=2h$. Substitution in the strict
+rank inequality gives $2h<D$.
+
+The smaller half of the class sizes sums to $D-1$ and the larger
+half to $D$. Pair the ordered sizes from the two halves in reverse
+order. The sums differ by one, so all sizes equal some $u$ except
+a single size $u-1$ or $u+1$. Call these $2h-1$ classes regular and
+the remaining class exceptional. In the first case $hu=D$ and
+$u\ge3$. In the second $hu=D-1$ and $u\ge2$. Write $A_i(t)$ for
+the monic polynomial whose roots are the slots of regular class
+$i$, and $E(t)$ for the analogous exceptional polynomial.
+All factors are squarefree and pairwise coprime.
+
+Whenever $h$ classes cover exactly $D-1$ slots, a supported
+kernel word is a scalar multiple of the product of the factors
+of the other $h$ classes. Indeed those factors already supply
+$D$ distinct roots. Thus this product takes a nonzero constant
+value on each selected class. Those constants may differ between
+classes.
+
+\paragraph{A common family of polynomials.}
+Suppose $h\ge3$. Fix a regular class $i$. In the smaller exceptional
+case every product of $h$ other regular factors is constant on
+class $i$. In the larger exceptional case the same holds for $E$
+times any $h-1$ other regular factors. In both cases we can compare
+two products differing by any prescribed exchange of a factor $A_j$
+for $A_l$ with $j,l\ne i$. It follows that $A_j$ and $A_l$ are
+proportional on the roots of $A_i$. Subtracting the appropriate
+multiple gives a polynomial of degree at most $u$ divisible by $A_i$.
+All the regular factors therefore lie in a space of dimension two.
+Since they are monic we can write
+\[
+            A_i=L+c_i M,\qquad \deg L=u,\quad m=\deg M<u,
+                \qquad \gcd(L,M)=1
+\]
+with distinct constants $c_i$. Here $L$ is one regular factor and
+$M$ the difference of two. Coprimality follows from disjoint roots.
+
+\paragraph{The smaller exceptional class when $h\ge3$.}
+On the roots of $A_i$, every other regular factor equals a nonzero
+constant times $M$. Hence $M^h$ is a nonzero constant on each
+regular class. As $M$ is real, $M^2$ is constant there as well.
+If $m>0$, write $M^2-\lambda_i=A_i B_i$ for these nonzero
+constants $\lambda_i$. The case $2m<u$ is already impossible by divisibility. Otherwise
+each $B_i$ is nonzero of degree $2m-u<m$. Modulo $M$ all $B_i/\lambda_i$ are congruent to
+$-L^{-1}$ and hence equal to the same polynomial $B$.
+Subtracting two identities gives
+\[
+  (\lambda_i^{-1}-\lambda_j^{-1})M^2=(c_i-c_j)MB ,
+\]
+impossible by degrees or by nonvanishing. Thus $M$ is constant.
+
+It follows that $L$ takes one value on each regular class.
+On the exceptional class every product of $h$ regular factors
+is constant and nonzero. Comparing two products differing in one
+factor makes $(L+c_iM)/(L+c_jM)$ constant there. Since $M$ is
+a nonzero constant and $c_i\ne c_j$, $L$ is constant there too.
+
+Here is the contradiction for any such polynomial $L$. Its image
+on the slots has $2h$ values, since no two classes can fit in
+one fiber of a degree-$u$ polynomial. Choose two adjacent image
+values with full fibers of $u$ slots each, possible since only one
+fiber is short. Write their respective roots in increasing order
+as $x_i,y_i$ for $1\le i\le u$. Rolle's theorem on either fiber
+places the same $u-1$ distinct critical points between successive
+roots. Thus each monotone branch contains a pair $x_i,y_i$.
+There is no integer strictly between them by adjacency, so
+$y_i-x_i$ alternates between $1$ and $-1$ in branch order.
+The sums of roots and of squared roots agree between the two
+fibers by the leading coefficients, since $u\ge3$. For odd
+$u$ the first equality is impossible. For even $u$ the second
+would require an alternating sum of the strictly increasing
+numbers $x_i+y_i$ to vanish, also impossible.
+
+\paragraph{The larger exceptional class when $h\ge3$.}
+Here $F=E M^{h-1}$ is a nonzero constant $\lambda_i$ modulo
+each $A_i$. Write $B_i=(F-\lambda_i)/A_i$, of degree $(h-1)m+1$.
+Choose weights $w_i$ satisfying
+\[
+             \sum_i w_i\lambda_i c_i^j=0
+                       \qquad (0\le j<h-1).
+\]
+Then $\sum_i w_i B_i$ is divisible by $M^{h-1}$. If $m>0$,
+reduce modulo this power. There $B_i$ equals
+$-\lambda_i/(L+c_i M)$, and the inverse expands as the finite
+geometric series $L^{-1}\sum_{j=0}^{h-2}(-c_i M/L)^j$.
+For constant $M$ divisibility is automatic.
+The quotient has degree at most one. The weights already form
+a space of dimension at least $h\ge3$, so we can make both
+coefficients of the quotient zero with weights not all zero.
+
+Put $R=L/M$. Multiplication of $\sum_i w_iB_i=0$ by $M$ gives
+\[
+       F\sum_i\frac{w_i}{R+c_i}
+                       =\sum_i\frac{w_i\lambda_i}{R+c_i}.
+\]
+The multiplier of $F$ is nonzero, by the distinct simple poles
+as a function of $R$. Thus the polynomial $F$ is a rational
+function of $R$. As $t$ tends to infinity both $R$ and $F$
+tend to infinity in modulus, so this rational function has
+a pole at infinity. For nonconstant $M$ any complex zero of
+$M$ would then be a finite pole of $F$, a contradiction.
+For constant $M$ the degree of $F$ must be a multiple of $u$
+by the order at infinity, whereas $\deg F=u+1$.
+
+\paragraph{Four classes with the smaller exceptional class.}
+Now $h=2$, $D=2u$ and $u\ge3$. Write $A,B,C$ for the three
+regular factors. Each of $BC,CA,AB$ is constant and nonzero
+both on the omitted regular class and on the exceptional class.
+Consequently, for nonzero real coefficients $a,b,c$,
+\[
+                    1=aBC+bCA+cAB .
+\]
+Choose each coefficient as the reciprocal of the corresponding
+product on the omitted regular class. The identity then holds on
+$3u$ slots and both sides have degree at most $2u$.
+
+For $u=3,4,5,6$ the support test above suffices directly.
+Use respectively $p=11,11,13,17$ with $k=4u-1$. By (N3) there
+are no mergers, since $r=1$. The exceptional class and one
+regular class give a union of residues of size $2u-1$.
+The test with $e=0$, $H=2$ and $b=u-1$ leaves no candidate
+among respectively $296,204,724,11012$ supports.
+
+For $u\ge7$ let $Q$ be the real quadratic form
+$Q(x,y,z)=ayz+bzx+cxy$ and $V=(A,B,C)$. It is nondegenerate
+since $abc\ne0$. At roots of $E$, $V$ equals a fixed vector
+$v$ up to sign, because its three pairwise products are fixed
+and nonzero there. We have $Q(v)=1$. Project $V$ onto $v$
+using the symmetric bilinear form associated with $Q$. Then
+\[
+ V=P v+E W,\qquad W\perp v,\qquad
+             P^2+E^2 Q(W)=1 ,
+\]
+where $W$ is a vector polynomial of degree at most one, since
+the perpendicular component vanishes on all $u-1$ roots of $E$.
+If $P$ is constant it is $\pm1$. In this case the coefficients
+of $W$ span a totally isotropic subspace of the nondegenerate
+plane perpendicular to $v$, hence have span of dimension at most
+one. The leading coefficient of $V$ forces this direction to be
+$(1,1,1)$. Thus $A,B,C$ differ by constants and are constant on
+the exceptional class too. The preceding adjacent-fiber argument
+applies.
+
+Otherwise $E$ divides $P'$ by differentiating the identity at
+its roots. Hence $\deg P=u$ and $P'$ is a nonzero multiple of $E$.
+The $u-1$ simple extrema of $P$ alternate between $1$ and $-1$,
+by strict monotonicity between consecutive critical points.
+On the two outer branches $P$ reaches the opposite signs at
+two further points $a_0,b_0$ with $a_0<b_0$. Comparing the roots
+with multiplicities and the leading terms gives
+\[
+       u^2(P^2-1)=(t-a_0)(t-b_0)(P')^2 .
+\]
+Use an affine change taking $[-1,1]$ onto $[a_0,b_0]$ and
+write the resulting polynomial as $Y(x)$. Differentiating and
+cancelling $Y'$ gives
+$(1-x^2)Y''-xY'+u^2Y=0$. Thus $Y(\cos\theta)$ satisfies
+$y''+u^2y=0$ with $y(0)=\pm1$ and $y'(0)=0$, so equals
+$\pm\cos(u\theta)$. The roots of $E$ are consequently
+\[
+   \frac{a_0+b_0}{2}+\frac{b_0-a_0}{2}\cos(j\pi/u)
+                           \qquad (1\le j<u).
+\]
+Their mean is rational since all are integer slots.
+Taking the ratio of centered roots for $j=3$ and $1$ shows
+$2\cos(2\pi/u)-1$ rational. But $z=2\cos(2\pi/u)$ lies strictly
+between one and two and is a root of a monic integer polynomial.
+Indeed the recurrence $S_0=2$, $S_1=x$, $S_{j+1}=xS_j-S_{j-1}$
+gives $S_u(z)=2$. A rational root of a monic integer polynomial
+is integral, a contradiction. This completes (N4), since a larger
+exceptional class with $h=2$ would give odd $D=2u+1$.

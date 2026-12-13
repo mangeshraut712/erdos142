@@ -1,0 +1,199 @@
+\section{A full-interval Fourier comparison by smoothing across boundaries}
+\label{sec:official142-parity-smoothing}
+Write $\alpha=\delta_3(D)$ and $\rho(E)=r_3(E)/E$. For $E\ge1$ and
+$D\ge1$ put $c_E=2+22E^{-1/4}$ and $U=\alpha(1+c_ED/\sqrt E)$. Then
+\[
+ \rho(E)\le\frac{U+1/E}{1+U/2},\qquad
+ \frac1{\rho(E)}-\frac1\alpha\ge
+ \frac12-\frac{c_ED}{\alpha\sqrt E}-\frac{1+\alpha/2}{E\alpha^2}.
+                                                                    \tag{D20}
+\]
+In particular, along every sequence with
+$D\to\infty$ and $E\alpha^2/(D+1)^2\to\infty$,
+\[
+ \liminf\big(1/\delta_3(E)-1/\alpha\big)
+ \ \ge\ \liminf\big(1/\rho(E)-1/\alpha\big)\ \ge\ \tfrac12 .      \tag{D21}
+\]
+This relaxes the scale requirement in (D15) by a factor $\alpha^{-2}$.
+
+\paragraph{An exact Fourier smoothing inequality for interval sets.}
+Let $B\subset[0,H)$ be three-term-progression-free in the integers,
+let $b=|B|/H$, and use normalized Fourier coefficients on
+$\mathbb Z/H\mathbb Z$. For integers $m\ge1$ and $1\le h\le H$
+write $S_m(\omega)=|m^{-1}\sum_{j=0}^{m-1}e^{2\pi ij\omega}|$.
+For every nonzero frequency $t\bmod H$,
+\[
+ b+S_m(th/H)|\widehat{1_B}(t)|
+ \ \le\ \alpha\left(1+\frac{D}{m}
+             \left(1+\left\lceil\frac{(m-1)h}{H}\right\rceil\right)\right).
+                                                                    \tag{D22}
+\]
+Indeed, let $g(x)=m^{-1}\sum_{j=0}^{m-1}1_B(x+jh\bmod H)$. It has
+mean $b$, and $\max g-b\ge|\widehat g(t)|$ by taking a nonzero
+Fourier coefficient of the nonnegative function $\max g-g$.
+Its coefficient has magnitude $S_m(th/H)|\widehat{1_B}(t)|$.
+For $0\le x<H$ the representatives of the sampled sites split at each
+wrap. Their integer lifts $x+jh$ cross at most
+$\lceil(m-1)h/H\rceil$ multiples of $H$ after the starting point.
+Each resulting piece is an ordinary integer progression in $[0,H)$,
+including a possible singleton. Its occupied index word of length
+$s$ has population at most $\alpha(s+D)$ by (D16). Summing over the
+pieces, even if some sites recur on different pieces, proves (D22).
+
+\paragraph{A nonnegative test with full retention of the coefficient.}
+For $t\ne0$ and $1\le h\le H$ one has the inequality
+\[
+ b+|\widehat{1_B}(t)|\le\alpha\big(1+D(2h/H+\sin(\pi\|th/H\|))\big).
+                                                                    \tag{D23}
+\]
+Choose $w(x)=1+\cos(2\pi tx/H+\phi)$ with phase giving normalized
+sum $H^{-1}\sum_x1_B(x)w(x)=b+|\widehat{1_B}(t)|$. The sum of
+$w$ is $H$. On the ordinary residue class $r,r+h,\ldots$ in
+$[0,H)$, write $w_j=w(r+jh)$. For each level $z\ge0$ the indices
+with $w_j>z$ split into disjoint intervals. If there are $c(z)$ such
+intervals containing $s(z)$ sites in total, their occupied population
+is at most $\alpha(s(z)+Dc(z))$ by (D16). The integral of $c(z)$ is
+$w_0+\sum_{j\ge1}(w_j-w_{j-1})_+$, since each component starts at
+the first index or at an upward crossing of $z$. Integrating the
+population bound over $z$, and summing over residues, charges at
+most $2h$ for the initial values. The other charges sum to at most
+\[
+ \sum_{x\bmod H}(w(x+h)-w(x))_+
+     =\tfrac12\sum_{x\bmod H}|w(x+h)-w(x)|
+     \le H\sin(\pi\|th/H\|).
+\]
+The equality uses the zero sum of the cyclic differences. This gives
+(D23). In particular with $\kappa_H(t)=\min_h(h/H+\|th/H\|)$,
+over $1\le h\le H$, the last relative error is at most
+$\pi D\kappa_H(t)$. If the additive order of $t$ modulo $H$ is $q$,
+use $h=q$ and $m\to\infty$ in (D22) to obtain the exact bound
+$b+|\widehat{1_B}(t)|\le\alpha(1+Dq/H)$.
+
+\paragraph{Physical steps with a uniform constant.}
+Put $s=\min(t,H-t)$ with $1\le t<H$, and $\omega=\|th/H\|$.
+The initial weight sum in the proof of (D23) is bounded by
+\[
+ \sum_{r=0}^{h-1}w(r)\le h+\frac{\sin(\pi\omega)}{\sin(\pi s/H)}
+                          \le h+\frac{\pi H\omega}{2s}
+\]
+by the geometric sum. The sum of absolute differences divided by
+$2H$ is exactly $\sin(\pi\omega)$ times the mean of $|\sin y|$
+over $q$ equally spaced angles with a common shift. It differs
+from $2/\pi$ by at most $2\pi/q$, since the function is
+$1$-Lipschitz and each of the $q$ arcs has length $2\pi/q$. Hence when
+$s,q\ge H^{1/4}$ the cost $2h/H+\sin(\pi\omega)$ in (D23)
+can be replaced by $h/H+(2+22H^{-1/4})\omega$, since
+$\pi/2+2\pi^2<22$.
+
+There exists a positive $h$ with $h/H+2\|th/H\|\le2/\sqrt H$
+for $H>4$. Indeed the lattice
+$\{(h,k)\in\mathbb Z^2:k\equiv th\pmod H\}$ has fundamental
+area $H$. If $L>2\sqrt H$ then the diamond
+$|x|+2|y|<L/2$ has area $L^2/4>H$. Reducing this diamond modulo
+a fundamental parallelogram gives two distinct points with the same
+image, by integrating the number of preimages. Their difference is
+a nonzero lattice point with $|h|+2|k|<L$. As $L\downarrow2\sqrt H$,
+discreteness gives the bound with a weak inequality. Here $h\ne0$
+since a nonzero point with $h=0$ would have $2|k|\ge2H$.
+Negating the lattice point permits $h>0$.
+
+For $s,q\ge H^{1/4}$ we have $\omega\le1/\sqrt H$ for this step,
+so the relative error in the smoothing comparison is at most
+$(2+22H^{-1/4})D/\sqrt H$. For $q<H^{1/4}$ the exact order bound
+gives $Dq/H\le D/H^{3/4}$. For $s<H^{1/4}$ take $h=1$ in (D23),
+giving cost at most $D(2/H+\pi H^{-3/4})$. All three cases give
+$b+|\widehat{1_B}(t)|\le\alpha(1+c_HD/\sqrt H)$ for $H\ge5$.
+
+\paragraph{A midpoint certificate on the full interval.}
+For $E\ge2$ take an unrestricted extremizer $A\subset[0,E)$ and put $a=|A|/E$.
+Let $e,o$ be the numbers of its even and odd sites, $n=e+o$, and
+$P=e^2+o^2$. On $\mathbb Z/(2E)\mathbb Z$ define the signed weight
+$F=1_A-a1_{[0,E)}$. The sum of $1_A(x)1_A(z)F(y)$ over
+$x+z=2y\bmod 2E$ equals $n-aP$. In fact, with $x,z,y$ all in
+$[0,E)$ no wrapping can occur. The first term counts the constant
+triples, and an ordered pair of equal-parity endpoints has exactly
+one midpoint in $[0,E)$. Opposite-parity endpoints have none.
+
+Use unnormalized transforms $\widetilde f(t)=\sum_x f(x)e^{-2\pi itx/(2E)}$
+on the group of order $2E$. Fourier inversion expresses the sum as
+$(2E)^{-1}\sum_t\widetilde{1_A}(t)^2\widetilde F(-2t)$.
+The last factor vanishes at $t=0,E$. For all other $t$ it is $E$
+times a normalized Fourier coefficient of $1_A$ at a nonzero
+frequency modulo $E$, since the full interval has zero coefficient
+there. The Parseval mass $(2E)^{-1}\sum_t|\widetilde{1_A}(t)|^2$ equals
+$n$. Its two removed terms contribute
+$(n^2+(e-o)^2)/(2E)=P/E$. Hence
+\[
+ \max_{t\ne0\bmod E}|\widehat{1_A}(t)|
+ \ \ge\ \frac{|aP-n|}{En-P}
+ \ \ge\ \frac{a^2/2-1/E}{1-a/2}.                                  \tag{D24}
+\]
+The denominator $En-P$ is positive for $E\ge2$ and $n>0$, since
+$P\le n\lceil E/2\rceil$. The ratio with signed numerator $aP-n$
+is nondecreasing in $P$ because $aE=n\ge1$. Substituting $P\ge n^2/2$
+in the signed ratio proves the second inequality, including when
+$aP<n$.
+
+For $E\ge5$ apply the smoothing comparison with $B=A$ and $H=E$ at the maximizing
+frequency. It gives
+$(a-1/E)/(1-a/2)\le U$ after adding $a$ to the last member of (D24).
+Solving for $a$ gives the first bound in (D20). For $1\le E\le4$,
+we have $c_E/\sqrt E\ge4$ and $\alpha\ge1/(D+1)$ from the single
+occupied class modulo $D+1$. Thus $U\ge(1+4D)/(D+1)\ge2$ and the
+first right hand side in (D20) is at least one.
+Since
+\[
+ \frac{1+U/2}{U+1/E}
+   =\frac1U+\frac12-\frac{1/U+1/2}{EU+1},\qquad
+ \frac1U\ge\frac1\alpha-\frac{c_ED}{\alpha\sqrt E},
+\]
+and $U\ge\alpha$, the stated reciprocal bound follows.
+Using $\delta_3(E)\le\rho(E)$ now proves (D21).
+
+\paragraph{Accumulating the reciprocal gain uniformly over many scales.}
+Let $u=1/\delta_3(D)$, $D\ge1$, $0<\varepsilon\le1/4$, and $j\ge1$.
+For every integer $E$ satisfying the displayed size condition one has
+\[
+ E\ge D^{2^j}(1024u/\varepsilon)^{\,2^{j+1}-2}
+      \quad\Longrightarrow\quad
+ \frac1{\delta_3(E)}\ge\frac1{\rho(E)}\ge u+j/2-\varepsilon .       \tag{D25}
+\]
+The estimate holds also when $j$ varies. Set $n_0=D$ and
+\[
+ n_i=\left\lceil\big(32n_{i-1}(u+i)2^i/\varepsilon\big)^2\right\rceil,
+ \qquad v_i=u+i/2-\sum_{r=1}^i\varepsilon/2^r .
+\]
+We show by induction that $1/\rho(E)\ge v_i$ for every $E\ge n_i$
+at each $i\ge1$. At the base take $1/\delta_3(n_0)=v_0=u$.
+Subsequently the preceding step gives
+$1/\delta_3(n_{i-1})\ge1/\rho(n_{i-1})\ge v_{i-1}$. The first
+rational upper bound in (D20) is increasing in $U$ since $E\ge1$.
+Thus in both cases we may substitute $1/v_{i-1}$ as the density
+upper bound for the earlier cutoff before deriving the reciprocal
+inequality. Here $1\le v_{i-1}\le u+i$ and $c_E\le24$. Write
+$z=\varepsilon/(32\,2^i)$. For $E\ge n_i$ one has
+$n_{i-1}v_{i-1}/\sqrt E\le z$ and $v_{i-1}^2/E\le z^2$.
+The reciprocal error in (D20) is at most
+$24z+3z^2/2\le32z=\varepsilon/2^i$, proving the inductive claim.
+
+Since $u\ge1$ and $u+i\le 2^i u$, the ceiling gives
+$n_i\le n_{i-1}^2(64u\,4^i/\varepsilon)^2$.
+Writing $S_j=\sum_{i=1}^j i2^{j-i}=2^{j+1}-j-2\le2(2^j-1)$,
+iteration bounds $n_j$ by
+$D^{2^j}(64u/\varepsilon)^{2(2^j-1)}4^{2S_j}$, which is at most
+the threshold in (D25). Finally $v_j\ge u+j/2-\varepsilon$.
+
+\paragraph{Sharpness of the weighted arithmetic minimum.}
+For even integers $j\to\infty$ put $H=j(4j+1)$ and $t=H-2j$.
+The lattice above has basis $(2j,j),(2j+1,-j)$, since both satisfy
+the congruence and their determinant has magnitude $H$. Its
+nonzero points obey $|h|+2|k|\ge4j$. Indeed, for a combination
+with coefficients $v,w$ we have $k=j(v-w)$. If $|v-w|\ge2$ then
+$2|k|\ge4j$. If $v=w$, the nonzero horizontal coordinate has
+magnitude at least $4j+1$. For $|v-w|=1$ that coordinate is
+$(4j+1)w\pm2j$ and has magnitude at least $2j$, while $|k|=j$.
+Equality is attained by $(2j,j)$. Thus the uniform upper constant
+$2$ in $\min_{h\ge1}(h/H+2\|th/H\|)\le2/\sqrt H$ is sharp in the
+limit, including even $H$. Whether
+the midpoint certificate must yield a better frequency for the actual
+extremizers requires further information about progression-free sets.

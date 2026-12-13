@@ -1,0 +1,277 @@
+\section{Fractional powers in the prediction from observed points}
+\label{sec:official142-fractional}
+
+We give a test that can retain a fixed fraction of the squared norm
+even when the variance bound in (U57) exceeds that entire norm.
+Failure through a polynomial range of orders then requires faster
+growth of the ratios or large changes in the probability of one
+row after adding another. The test gives no unconditional improvement
+to (U33).
+
+\paragraph{An interpolation of the prediction bounds.}
+Use the choices and notation of (U56)--(U57). Fix $m\ge2$ and
+$q\ge1$, and abbreviate $A_j=A_{j,m}$, $b_j=b_{j,m}$,
+$b=b_q$ and $g=g_{q,m}$. Under $\mathbb E_{q-1,m}$ use the
+intersection $Y_-$ of the first $q-1$ rows to define
+\[
+  r(t)=\mathbb E_{y\in Y_-}\varphi(t+y),\qquad
+  K_-(t,x)=\mathbb E_{y\in Y_-}\varphi(t+y)\varphi(x+y),\qquad
+  \mathcal T(t,x)=\frac{K_-(t,x)}{r(t)r(x)} .
+\]
+Use $\mathcal T=0$ at a zero denominator, where $K_-=0$ too.
+Thus $\mathcal T$ is the factor by which accepting row $t$
+changes the probability of accepting row $x$. Integrals in $t,x$
+use uniform measure unless specified otherwise. Introduce the
+positive linear functional
+\[
+  [W]=\frac{A_{q-1}}{A_{q+1}}\,
+     \mathbb E_{q-1,m}\int\!\!\int (r(t)r(x))^m W\,dt\,dx .
+\]
+Since the surviving fraction after the two extra rows is the
+previous fraction times $K_-(t,x)$, we have
+$[\mathcal T^m W]=\mathbb E_{q+1,m}W$, with $t,x$ the last
+two rows on the right and $W$ depending only on rows.
+In particular $[\mathcal T^m]=1$. The covariance argument in (U57)
+gives $[\mathcal T-1]\ge0$. Also
+\[
+   [1]=\frac{A_{q-1}}{A_{q+1}}\,
+       \mathbb E_{q-1,m}\left(\int r^m\right)^2
+      \ge\frac{A_q^2}{A_{q-1}A_{q+1}}=\frac{b_{q-1}}b .
+\]
+The tangent inequality for $z^m$ gives $[1]\le1$.
+Put $u_+=\max(u,0)$. For $1/2\le p<1$ define
+\[
+ \begin{aligned}
+     B_m(z)&=z^m-1-m(z-1),\\
+     C_p(z)&=z^m-p^{-1}z^{mp}+p^{-1}-1,\\
+     D_p&=q[C_p(\mathcal T)],\qquad
+     \pi_p=(1-D_p)_+^{p/(1-p)} .
+ \end{aligned}                                                     \tag{U66}
+\]
+Both functions are nonnegative on $[0,\infty)$ by convexity.
+With $G_{\boldsymbol t}=(P_{Y_{\boldsymbol t}}^+)^{m/2}$ as
+in (U57), we claim
+\[
+ \frac{\mathbb E_{q,m}
+    \|\mathbb E_{q,m}(G_{\boldsymbol t}\mid\boldsymbol y)\|_2^2}
+        {d^m\beta b}
+       \ge\pi_p .                                                   \tag{U67}
+\]
+For $p=1/2$ the function $C_p(z)=(z^{m/2}-1)^2$ is at most
+$B_m(z)$ by the tangent inequality for $z^{m/2}$. Thus
+$D_{1/2}\le q[B_m(\mathcal T)]\le q(b-b_{q-1})/b$,
+recovering the bound in (U57).
+
+\paragraph{Proof on a product space.}
+Let $f$ be a nonnegative function of independent finite variables.
+Write $\mathbb E_i$ for averaging just variable $i$. For any
+nonnegative functions $c_i$ independent of variable $i$ in the
+sense of omitting it as an argument, we have
+\[
+ \mathbb E f-(\mathbb E f^p)^{1/p}
+  \le\sum_i\mathbb E\left[
+      f-p^{-1} c_i^{1-p}f^p+(p^{-1}-1)c_i\right] .                \tag{U68}
+\]
+To see this, put $v=1/p\in(1,2]$ and $h=f^p$. The functional
+$\mathbb E h^v-(\mathbb E h)^v$ is convex in $h\ge0$ on any
+finite probability space. For $h>0$ its second derivative along
+$k$, divided by $v(v-1)$, is
+$\mathbb E h^{v-2}k^2-(\mathbb E h)^{v-2}(\mathbb E k)^2\ge0$,
+since Cauchy--Schwarz and concavity give
+$(\mathbb E k)^2\le(\mathbb E h^{v-2}k^2)(\mathbb E h)^{2-v}$.
+Use continuity at the boundary. Now splitting off the last variable
+writes the full functional as the mean of the last-variable
+functional plus the functional of the average over that variable.
+Induction and convexity bound this by the sum of the mean
+single-variable functionals, using independence to commute averages.
+In each summand use the tangent to $u^v$ at $c_i^p$ to bound
+$(\mathbb E_i h)^v$ below. This proves (U68).
+
+Condition on the $m$ observed points $\boldsymbol y$.
+The rows are then independent. At a fixed $x$ take
+$f=(P_{Y_{\boldsymbol t}}^+(x))^m$ and take $c_i$ to be the
+analogous $m$th power on omitting row $i$. Average (U68) over
+the points and $x$, and divide by $d^m\beta b=A_{q+1}/A_q$.
+Each term on the right becomes $[C_p(\mathcal T)]$.
+Indeed for the last row $t$ the law of the preceding rows is
+reweighted from $\mathbb E_{q-1,m}$ by $(A_{q-1}/A_q)r(t)^m$
+against uniform $t$, and $c_q=r(x)^m$, $f=r(x)^m\mathcal T^m$
+on this support. The other terms follow by symmetry.
+
+For each fixed $\boldsymbol y,x$, let $\mathbb E'$ denote the
+conditional expectation in the rows. By H\"older,
+\[
+  (\mathbb E' f^p)^{1/p}
+   \le \big((\mathbb E'\sqrt f)^2\big)^{(1-p)/p}
+                    (\mathbb E'f)^{(2p-1)/p}.
+\]
+At $p=1/2$ this is equality, omitting the last factor.
+Applying H\"older again over $\boldsymbol y,x$ bounds the
+normalized mean of the left side by the left side of (U67)
+raised to $(1-p)/p$. By (U68) the same normalized mean is at
+least $1-D_p$, proving (U67).
+
+\paragraph{A uniform density test.}
+Fix $0<\alpha_0\le1$ with $1/\alpha_0$ bounded by a fixed
+polynomial in $L$. Use the simultaneous choices for (U56) with
+$\zeta=10^{-12}\alpha_0^2$ in both the regularity test and
+$\lambda_*$. Allow room for $C Q_0m_0L/\alpha_0$ extra frequencies
+in the rank cap, with $C$ sufficiently large.
+For any $p$ as above and $\alpha_0\le\alpha\le1$ we have
+\[
+ \begin{gathered}
+   \pi_p\ge\alpha,\qquad \alpha g\ge1.02\\
+   \Longrightarrow\qquad
+   a'\ge0.995\,\alpha g a,\qquad
+   \text{at most }O(mqL/\alpha)\text{ new frequencies}.
+ \end{gathered}                                                     \tag{U69}
+\]
+The inverse relative width remains polynomial in the old parameters
+and $1/\alpha_0$. Here and below the cost constants may depend on
+the fixed polynomial bounds.
+
+Indeed use the common random shift in (U56) and its notation
+$\rho,\tau,T,E,\gamma$. The only change in the projection argument
+is to use (U67), giving
+\[
+     \mathbb E[\rho^2 E]\ge(\alpha-2\sqrt{\zeta})b,\qquad
+     \mathbb E[\rho^2 T]\le b .
+\]
+With cutoff $\tau_0=\alpha_0 e^{-20mqL}$ the discarded part of
+the second expectation is at most $10^{-8}\alpha_0 b$ by the
+same calculation as for (U56). This also bounds the discarded
+part of the first since $E\le T$. Subtract $10^{-4}\alpha$
+times the second expectation from the first and use
+$\mathbb E[\rho^2 T^\gamma]\le b^\gamma$. Since
+$g b^\gamma=b$, some observation with $\tau\ge\tau_0$ and $T>0$
+has $E-10^{-4}\alpha T\ge0.999\alpha g T^\gamma$.
+
+Use the spectral selection following (U55) at threshold
+$\theta=10^{-2}\sqrt\alpha$, with list bound
+$\lceil 100\theta^{-2}\log(4/\tau)\rceil$. Indeed the product
+with factors $1+(\theta/2)\Re(\omega_\xi\chi_\xi)$ has
+posterior mean at least the exponential of $\theta^2/4$ times
+the list length, while its $W$-mean is at most two.
+As before this gives the stated rank cost, and retention
+$|\widehat{\mu_J}|^2\ge1-10\varepsilon$ on the chosen spectrum
+at inverse polynomial relative width. The frequencies below
+threshold cost at most $\theta^2 T$ in $E$.
+The last Cauchy--Schwarz and H\"older estimates of (U56) now give
+$\|\varphi*\mu_J\|_\infty\ge(1-10\varepsilon)0.999\alpha g d$.
+Use $d\ge0.999a$ and pass to the appropriate translate as in
+(U19). This proves (U69).
+
+\paragraph{A bound using only the probability of a large change.}
+For $h\ge0$ write $k_h=m/(m-1)+mh$ and
+$e_q=q(b-b_{q-1})/b$. We have
+\[
+      D_p\le (1-p)k_h e_q
+                 +q\Pr_{q+1,m}(\mathcal T>e^h).                   \tag{U70}
+\]
+For $z>0$, $z\ne1$, the derivative ratio
+$C_p'(z)/B_m'(z)$ equals
+$(1-z^{-m(1-p)})/(1-z^{-(m-1)})$.
+For $0<z<1$ it is at most $m(1-p)/(m-1)$ by convexity of
+the exponential, since $m(1-p)\le m-1$.
+For $1<z\le e^h$ use $1-e^{-u}\le u$ and
+$1/(1-e^{-u})\le 1+1/u$ for $u>0$ to bound the ratio by
+$(1-p)k_h$. Integrating from $1$ and using continuity at
+zero gives $C_p(z)\le (1-p)k_h B_m(z)$ for $0\le z\le e^h$.
+Above the cutoff use $C_p(z)\le z^m$. This proves (U70)
+by $q[B_m(\mathcal T)]\le e_q$.
+
+In particular, choosing $1-p=1/(4(1+k_h e_q))$ gives
+\[
+ q\Pr_{q+1,m}(\mathcal T>e^h)\le1/2
+ \quad\Longrightarrow\quad
+     \pi_p\ge \exp\{-6(1+k_h e_q)\}.                               \tag{U71}
+\]
+In fact $D_p\le3/4$ and $4\log4<6$. Thus at fixed $m,h$,
+bounded $e_q$ and the stated tail probability suffice for
+a gain proportional to $g$ at cost $O(mqL)$ when $g\to\infty$.
+There is no restriction $e_q<1$ in this conclusion.
+
+An endpoint form uses the mean logarithmic change. Since the
+spaces are finite, differentiation in (U66) gives
+\[
+ \lim_{p\uparrow1}\pi_p
+    =\exp\{-q(m\mathbb E_{q+1,m}\log\mathcal T-1+[1])\}.          \tag{U72}
+\]
+Indeed $C_p(z)/(1-p)$ tends to $z^m\log(z^m)-z^m+1$ with
+$0\log0=0$, and the law of the extra rows gives no weight
+to $\mathcal T=0$. The bound (U67) passes to this limit directly,
+so the limit can also be used in (U69).
+
+\paragraph{Failure through a range of orders.}
+Fix $m\ge2$, $\delta,\theta>0$, $h\ge0$ and use
+$\alpha_0=L^{-\delta}$, $Q_0=\lceil L^{1+\theta}\rceil$
+for large $L$. Set
+$\mathcal I=\{q:\lceil L^{1+\theta/2}\rceil\le q\le Q_0\}$.
+If (U56) and (U69) both fail for this $m$ at all
+$q_*<q\le Q_0$, then at least one of the following holds,
+with constants depending only on the fixed parameters.
+\[
+ \begin{gathered}
+    \log g_{Q_0,m}\gg(\log L)^2,\qquad\text{or}\\
+    \sum_{\substack{q\in\mathcal I\\
+        q\Pr_{q+1,m}(\mathcal T>e^h)>1/2}}\frac1q
+                                \gg\log L .
+ \end{gathered}                                                     \tag{U73}
+\]
+Indeed the lower bound following (U57) gives
+$\log g_{q,m}\gg\log L$ throughout $\mathcal I$.
+For an order outside the exceptional sum in (U73), (U71) and
+failure of (U69) force
+\[
+     6(1+k_h e_q)>
+       \min\{\delta\log L,\ \log(g_{q,m}/1.02)\},
+\]
+so $e_q\gg\log L$. Sum
+$\log g_{q,m}-\log g_{q-1,m}\ge e_q/((m-1)q)$ over those orders.
+They account for at least half the harmonic sum on $\mathcal I$
+unless the other half is accounted for by the exceptional sum.
+This proves (U73). Neither alternative has been excluded.
+
+\paragraph{A strict example at one order.}
+Here is a family for which (U67) retains a fixed positive fraction
+using $p=3/4$ while both the moment difference in (U57) and the
+exact single-row error at $p=1/2$ give a vanishing lower bound
+on that fraction. Take odd $n\to\infty$ and
+$G=\mathbb Z/n\mathbb Z\times\mathbb Z/(n+2)\mathbb Z$, a cyclic
+group by coprimality. Use $V=B_1=G$ and let $\varphi$ indicate
+the union of the two coordinate axes, of size $2n+1$. At $m=q=2$
+we claim
+\[
+       b_1\sim n/8,\qquad b_2\sim n/4,\qquad
+       \pi_{1/2}=o(1),\qquad
+       \pi_{3/4}\longrightarrow
+              \left(\frac{4(\sqrt2-1)}3\right)^3>0.16 .           \tag{U74}
+\]
+These are calculations about the prediction test. The examples
+contain progressions, and their axes already allow simple direct
+increments on other neighborhoods.
+
+For a nonzero axial difference the intersection of two translates
+of the union is a line of size $n$ or $n+2$. For a difference off
+both axes the intersection has two elements. Thus $Z$ is
+$(1+o(1))n/4$ on the $2n$ nonzero axial differences, bounded
+off the axes, and $O(n)$ at zero. Since $M_1=1$, the estimates
+$M_2\sim n/8$, $M_3\sim n^2/32$ give the claimed ratios.
+Under $\mathbb E_{3,2}$ the two observed points have a nonzero
+axial difference with probability $1-o(1)$, by their weight
+$Z^3$. Conditional on them the three rows are independent
+uniform on a common line, hence pairwise distinct with probability
+$1-o(1)$. On this event $r(t)=r(x)=K_-(t,x)$ is the line size
+divided by $2n+1$. Thus $\mathcal T\to2$ in probability.
+Here $[1]=b_1/b_2\to1/2$ exactly in the first equality because
+$\int r^2$ is independent of the first row by translation.
+Also $\mathbb E_{3,2}\mathcal T^{-2}\le[1]$.
+By Cauchy--Schwarz the expectations of $\mathcal T^{-1}$
+and $\mathcal T^{-1/2}$ therefore converge to $1/2$ and
+$1/\sqrt2$ respectively. Substitution in
+\[
+     D_p=2\left(1-p^{-1}\mathbb E_{3,2}\mathcal T^{-2(1-p)}
+                                      +(p^{-1}-1)[1]\right)
+\]
+proves (U74). In particular the test at $p=3/4$ gives a
+comparable gain to the entire ratio $b_2$ at this order.

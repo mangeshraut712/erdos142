@@ -1,0 +1,312 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.3pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Prescribing nonzero errors in one large set\\without three-term progressions}
+\author{Working paper on Erd\H{o}s problem 142}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose a fixed loss of density occurs on doubling an interval. A necessary condition is that every nearly optimal progression-free set at the shorter length admit many disjoint triples with each small prescribed absolute error in the midpoint equation. We investigate how much this condition alone can tell us. We construct a progression-free set with many disjoint triples for every signed nonzero error, up to an arbitrary fixed margin from the ends of the possible range. For each error we attain the maximum possible matching size up to one absolute factor, uniformly down to a fixed distance from the boundary. A single set works at every distance. The construction uses a largest free set modulo an odd integer, two explicit sets of residues modulo 19 and independent random affine images in a sequence of intervals.
+\end{abstract}
+
+\section{The statement and the size loss}
+Work on $[N]=\{0,\ldots,N-1\}$. Write $\Delta(x,y,z)=x+z-2y$. A set is free if $\Delta=0$ implies $x=y=z$. Put $r(n)=r_3(n)$ and $r(0)=0$. A matching in a set $A$ at a signed error $q$ consists of triples in $A^3$ with $\Delta=q$ and all sites distinct, both within a triple and between triples. Write $\nu_A(q)$ for its maximum size.
+
+\begin{theorem}\label{main}
+There are absolute constants $c>0$ and $T$ such that for each sufficiently large $N$ there exists one free $A\subset[N]$ with
+\[
+ |A|\ge r(N)/21,\qquad
+ \nu_A(q)\ge c\,r\big(\min(N,2N-|q|)\big)
+          \quad (1\le |q|\le 2N-T).                         \tag{1}
+\]
+The same set works for all the indicated signed integers. In the smaller range $1\le|q|\le N/100$ there is also a construction giving $|A|\ge r(N)/12$ and $\nu_A(q)\ge |A|/3456$.
+\end{theorem}
+
+For $T\le t\le N$, take lists of errors from $1\le |q|\le 2N-t$, allowing repetitions. On the same set in (1) we can realize any such list of length at most $c\,r(t)/3$ by triples with all sites distinct. Indeed the $3(j-1)$ sites used before step $j$ meet at most that many members of a matching at $q_j$. Conversely on any free set, the repeated error $2N-t$ requires every center $y$ to satisfy $2y\le t-2$, giving at most $r(\lfloor t/2\rfloor)$ disjoint triples. Thus (1) gives the correct order uniformly in $t$.
+
+We use the following elementary comparisons repeatedly. Partition into short intervals for the first. Use the two digits $a+2s b$ for the second, with free choices $a\in[s]$ and $b\in[t]$. Reducing a midpoint equation modulo $2s$ shows that the first digits must all agree, and then so must the second digits. Thus
+\[
+ r(n)\le\lceil n/s\rceil r(s),\qquad
+ r(2st)\ge r(s)r(t).                                      \tag{2}
+\]
+
+\paragraph{Relevance to an exceptional drop.}
+If $r(2n)\le 2(1-\delta)r(n)$ and a free $E\subset[n]$ has $|E|\ge(1-\delta/4)r(n)$, take any $q\ge1$ with $r(q-1)\le\delta r(n)/2$, using $r(0)=0$. Give each $a=qu+v$ with $v\in[q]$ the images $2qu+v$ and $2qu+q+v$. All images are distinct and fit in $[2n+q-1]$. They agree with $a$ modulo $q$ and differ from $2a$ by quantities in $(-q,q]$. Any nonconstant three-term progression of images gives a source error divisible by $q$ of magnitude strictly less than $2q$. It cannot be zero, by freeness and the two-image limit. Successively take a progression and erase all images of its sources. At most $r(2n)+r(q-1)$ images remain by splitting. Each step costs at most six images, so at least $\delta r(n)/6$ triples with $|\Delta|=q$ are obtained, disjoint between triples. The same argument applies to each $q$ with a new selection. By (2), the condition includes every $1\le q\le c_\delta n$ for some $c_\delta>0$.
+
+Theorem~\ref{main} strengthens the arithmetic demands in this test while weakening the size requirement. It does not reach the relative size $1-\delta/4$ required by this particular implication.
+
+\section{What maximality alone gives}
+In a cyclic group of odd order $p$ all errors are taken modulo $p$. Let $R(p)$ be the largest size of a free subset of that group. In particular
+\[
+                 r(\lfloor p/2\rfloor)\le R(p)\le r(p) .
+\]
+The lower bound holds because integer errors on the shorter interval have magnitude less than $p$.
+
+\begin{lemma}\label{twocopies}
+Let $F$ be free of size $m$ in the group of odd order $p$, written additively as $\Z/p\Z$. For each $s\ne0$ there are at least $(2m-R(p))/6$ triples in $F$, disjoint in their source sites between triples, with errors in
+\[
+                       \{s,-s,2s,-2s\}.                   \tag{3}
+\]
+Repetitions within a triple are allowed. For a free $F\subset[n]$ and any integer $s>0$ the same conclusion holds over the integers with $R(p)$ replaced by $r(n+s)$.
+\end{lemma}
+\begin{proof}
+Start with labelled copies at $a,a+s$ for each $a\in F$. For any collision $a=b+s$, record $(a,b,b)$ of error $s$. If no collision is present, take any nonconstant progression of images. Write its sources as $x,y,z$ and its binary labels as $e_x,e_y,e_z$. The labels cannot be constant by freeness. Their second difference is one of $1,-1,2,-2$, so $\Delta(x,y,z)=-s\Delta(e_x,e_y,e_z)$ belongs to (3) and is nonzero. After recording either type of triple erase all images of the sources used, costing at most six images per step. At termination all images are distinct and free, whence the bounds by the ambient maximum.
+\end{proof}
+
+Thus even without assuming a drop, every integer extremizer must have at least $r(n)/12$ such triples at each $1\le s\le n/4$. Indeed $r(n+s)\le r(n)+r(s)$ and $2r(s)\le r(4s)$ by (2). The factor two allowed in (3) matters here. The next construction turns this four-way alternative into a single prescribed signed error.
+
+\section{One set for every small signed error}
+Let $p$ be the largest odd integer at most $N/90$. Take a free $F\subset\Z/p\Z$ of size $m=R(p)$. Then $p>N/100$ and $\lfloor p/2\rfloor\ge N/192$ for large $N$, so
+\[
+                         m\ge r(N)/192.                    \tag{4}
+\]
+Also $m\ge p^{9/10}$ eventually. To see the latter elementary estimate, for large $n$ put $d=\lceil\sqrt{\log n}\rceil$ and $h=\lfloor n^{1/d}/2\rfloor$. Encode vectors from $[h]^d$ in base $2h$. Sums have no carries. A most populated level of the squared norm is free by strict convexity and contains at least $h^d/(1+dh^2)$ vectors. This gives $r(n)\ge n\exp(-C\sqrt{\log n})$.
+
+For each nonzero $s$ choose in advance a subfamily of Lemma~\ref{twocopies} of size at least $m/24$ with a single error $\lambda_s s$, $\lambda_s\in\{1,-1,2,-2\}$. We want three separate classes $X,Y,Z$ in which no cross triple has error zero. Independently for each residue in $F$ omit it from one uniformly chosen class, retaining it in the other two. A cross triple of error zero would have to be constant by freeness of $F$, and no site belongs to all three classes. Each chosen ordered triple at $s$ survives in the assigned classes with probability at least $2/9$. If its three sites are distinct the probability is $8/27$. With two sites it is $(1/3)(2/3)$, and a nonzero error excludes any other case. For a fixed $s$ these events are independent by source disjointness.
+
+For a family of size $h'$ let $T$ be the number surviving. Then
+\[
+ \Pr(T\le h'/9)\le e^{h'/9}\E e^{-T}
+             \le \exp\big(-h'(1-2/e)/9\big).
+\]
+Since $m\ge p^{9/10}$, the sum over the fewer than $p$ possible $s$ is below one for large $N$. Fix one assignment with at least $m/216$ surviving triples at every $s$. The families for different $s$ need not be independent.
+
+For each $\lambda\in\{1,-1,2,-2\}$ multiply all three classes by $\lambda^{-1}$ modulo $p$ and take both representatives in $[2p]$ of each resulting residue. Each class remains free. Its image modulo $p$ is free and two representatives over a single residue do not support a nonconstant three-term progression. A cross-class zero is impossible by reduction modulo $p$.
+
+For a signed integer $0<|q|\le N/100$ use $s=q\bmod p$ and the system $\lambda=\lambda_s$. The surviving triples now have error $q$ modulo $p$. With least representatives $x,y,z$ we have $q-\Delta(x,y,z)=jp$ with $|j|\le2$. All five values of $j$ occur as $e_x+e_z-2e_y$ with $e_x,e_y,e_z\in\{0,1\}$. Lifting each entry by its assigned multiple of $p$ gives exact error $q$ over the integers. The matching remains disjoint within each class.
+
+\paragraph{Separation.}
+Write $h=2p$. In each of the three classes combine the four systems in the same order at offsets $0,2h,6h,8h$. The indices $0,1,3,4$ form a free set. An equation of error zero forces an exact progression of indices since the residual error has magnitude below $2h$. Hence any such equation stays in one system, where within a class it is constant and across classes it is impossible.
+
+We now have three classes supported in $[H]$, $H=9h$. Place them at offsets $0,2H,4H$. The gaps force each nonconstant progression meeting more than one class to use one site from each, in order. That would give a forbidden cross-class zero. The resulting free set $A$ fits in $[5H]\subset[N]$. Each of the four systems contributed exactly $4m$ sites since each source was retained twice and lifted twice. We obtain
+\[
+   |A|=16m\ge r(N)/12,\qquad
+   \frac{m}{216}=\frac{|A|}{3456}.                          \tag{5}
+\]
+All the required disjoint triples persist since the two stages of translation preserve their errors. Their sites are now distinct even within triples. This proves the restricted assertion. In particular the entire restricted assertion is independent of the remaining sections.
+
+
+
+\section{Random subsets of a short interval}
+
+We need dense free subsets of several independent short intervals. Here are the details ensuring sufficiently uniform pair counts. All estimates in this section are uniform as the interval length tends to infinity.
+
+\paragraph{A suitable modulus.}
+For each sufficiently large integer $d$, choose an integer
+\[
+      2d\le Q\le 2d+d/\log d
+\]
+with no prime divisor at most $z=\exp((\log d)^{2/3})$. To see existence, write $S=\sum_{p\le z}1/p$ over primes. For $u=1+1/\log z$, we have
+\[
+ S\le e\sum_{p\le z} p^{-u}
+ \le e\log\prod_{p\le z}(1-p^{-u})^{-1}
+ \le e\log(1+\log z).
+\]
+Expand the finite product into reciprocals of $u$th powers and bound by the full series using an integral. In particular $\prod_{p\le z}(1-1/p)\ge e^{-2S}$. Use inclusion-exclusion through an odd order $k\sim(\log d)^{1/4}$. This gives a lower bound, since at an integer with $r\ge1$ small prime divisors the truncated alternating sum equals $-\binom{r-1}{k}$. With $H=d/\log d$ the count is at least
+\[
+ H\left(e^{-2S}-\sum_{j>k}\frac{S^j}{j!}\right)
+                          -2(k+1)z^k .
+\]
+The tail is smaller than any fixed negative power of $\log d$ by the ratio of consecutive terms and $k!\ge(k/e)^k$ from integration of $\log x$. Also $z^k=d^{o(1)}$. This proves the assertion. Consequently
+\[
+   \sum_{p\mid Q,\ p\ {\rm prime}} 1/p
+       \le (\log_2 Q)/z,                                    \tag{6}
+\]
+where $\log_2$ here means logarithm to base two.
+
+\paragraph{Selection.}
+Use a free $F\subset[d]$ of size $r(d)$ viewed modulo $Q$. In an interval $I$ of $d$ integer sites select those with residues in $a F+b$ modulo $Q$, for an independent uniform unit $a$ and uniform residue $b$. The resulting set is free, since the original errors have magnitude less than $Q$ and reduction on $I$ is injective. Each site has probability
+\[
+                       \lambda=r(d)/Q
+\]
+of selection. For two sites whose difference is a unit modulo $Q$ the joint probability is at most
+\[
+ \frac{|F|^2}{Q\,\varphi(Q)}
+ \le \lambda^2\big(1+O((\log Q)/z)\big).
+\]
+Indeed the inverse affine map sends them to a uniform ordered pair with unit difference. The last inequality follows by excluding the nonunits by (6). In any fixed row, the number of sites at a nonzero nonunit difference from a given site is $O(d(\log Q)/z)$ by counting nonzero multiples of the prime factors on both sides.
+
+We give a consequence for three separate intervals with independent choices. Their lengths are between $bL$ and $L$, where $b>0$ is fixed and $L$ can be real. Write $I_i$ for their integer sites, $V_i$ for the selected sites, and $\lambda_i$ for their probabilities. The intervals may overlap numerically since we regard them as separate rows. In estimates at this scale use
+\[
+                 \omega(L)=\exp\big(-(\log L)^{2/3}/4\big).
+\]
+The variance of the number of selected sites in any fixed subinterval is $O_b(L^2\omega(L))$. The diagonal terms cost at most $L$, the nonunits use the preceding count and for the other pairs use the upper bound on joint probability. For $i\ne j$ and fixed $a_i,a_j\in\{1,-1,2,-2\}$, put
+\[
+ \begin{aligned}
+ d_{ij}(h)&=\#\{(x,y)\in V_i\times V_j:a_i x+a_j y=h\},\\
+ D_{ij}(h)&=\#\{(x,y)\in I_i\times I_j:a_i x+a_j y=h\}.
+ \end{aligned}
+\]
+Then
+\[
+ \E\sum_h\big(d_{ij}(h)-\lambda_i\lambda_j D_{ij}(h)\big)^2
+                           \ll_b L^3\omega(L).               \tag{7}
+\]
+For each $h$ the possible pairs use distinct sites in each row. For any one pair there are only $O_b(L\omega(L))$ others with a nonunit difference in at least one row. For the rest the two joint probability bounds multiply by independence, giving covariance at most $O_b(\omega(L))$. Thus the variance is $O_b(L^2\omega(L))$ at each of $O(L)$ arguments, proving (7).
+
+\begin{lemma}\label{row}
+Fix $b,\eta>0$. With probability at least $1-O_{b,\eta}(\omega(L)^{1/2})$, the three rows have the following property for all integer right sides $s$ and all coefficients $a_i\in\{1,-1,2,-2\}$. Suppose there is a real solution to
+\[
+                       a_1x_1+a_2 x_2+a_3 x_3=s            \tag{8}
+\]
+whose entries have distance at least $\eta L$ from the ends of their respective intervals, and at least one coefficient has magnitude one. Then there is a matching of at least $c_{b,\eta}\,r(\lceil L\rceil)$ solutions in the three selected rows. Here the sites are labelled by row. The same good event can require
+\[
+             \big||V_i|-\lambda_i |I_i|\big|
+                           \le L\omega(L)^{1/4}
+\]
+for all three rows.
+\end{lemma}
+\begin{proof}
+Set $R=r(\lceil L\rceil)$. By (2), all $\lambda_i\asymp_b R/L$. For any fixed $B>0$,
+\[
+                \omega(L)=o((R/L)^B)
+\]
+by the squared norm estimate in Section 3. By Markov's inequality we can require the sum in (7) to be at most $L^3\omega(L)^{1/2}$ for each pair and each sign and coefficient choice, at the asserted probability cost. Chebyshev's inequality gives the size estimates. It also lets us require that every subinterval of length at least $\eta L/20$ has at least $c_{b,\eta}R$ selected sites. Indeed use full cells on a grid of width $\eta L/100$ in each interval. There are boundedly many cells and every tested subinterval contains a full one for large $L$.
+
+Order the rows so that $|a_3|=1$. Restrict $x_1$ to the selected sites within $\eta L/20$ of the first coordinate of the real solution. For each such site, every integer $x_2$ within $\eta L/20$ of the second coordinate determines an integer $x_3$ inside its interval. Thus $D_{23}(s-a_1 x_1)\gg_\eta L$. The arguments $s-a_1 x_1$ are distinct. Summing the actual pair counts and using Cauchy--Schwarz in (7) on the good event gives at least
+\[
+            c_{b,\eta} R^3/L-O(L^2\omega(L)^{1/4})
+\]
+solutions. Conversely, the vertices of any maximal matching of size $h$ meet all solutions. Sum the corresponding pair counts over those vertices in each row. Since every $D_{ij}$ is at most $L$, the total number of solutions is at most
+\[
+            C_b hR^2/L+O(L^2\omega(L)^{1/4}).
+\]
+The errors are $o(R^3/L)$. This proves the lemma uniformly, with no probability union bound over right sides.
+\end{proof}
+
+
+\section{Two residue sets and the choice of intervals}
+Take $n=\lfloor N/57\rfloor$. In the left part of the interval use sites $u+19a$ and in the right part use $N-1-u-19a$, with $a\in[n]$. Use the following residues $u$ on their respective sides:
+\[
+ \begin{aligned}
+ U&=\{2,8,9,12,13\} &&\text{on the left, plus a separate residue }0,\\
+ V&=\{1,9,11,14,15,18\} &&\text{on the right.}
+ \end{aligned}
+\]
+The two parts have length $19n$ each and the intervening gap has at least $19n$ sites. No nonconstant progression crosses the gap. Both $U\cup\{0\}$ and $V$ are free modulo 19. It therefore suffices for freeness to make every individual row of $a$ values free.
+
+Here is the entire residue check, with all expressions taken modulo 19. For $(D,E)=(U,V)$ and $(V,U)$, the first two expressions in the table take every residue. In the last column keep $D=V$ and use three distinct entries of $V$. The table gives the minimum count over the target residues, excluding zero only in the last column.
+\[
+\begin{array}{c|ccc}
+ (D,E)& i+j+2k&-i+2j+k&i+j-2l\\
+ & i\ne j\in D,\ k\in E&i\ne j\in D,\ k\in E&i,j,l\in V\\ \hline
+ (U,V)&4&4&\text{--}\\
+ (V,U)&4&4&4
+\end{array}                                                   \tag{9}
+\]
+For verification initialize 19 counters for each column. For each ordered pair $i,j\in D$ with $i\ne j$, increment the counters at the first two expressions once for each $k\in E$. For the final column do so at $i+j-2l$ for $l\in V\setminus\{i,j\}$ when $D=V$. Its zero counter stays zero. Checking $i+j-2l$ for $i\ne j$ and all $l$ in either full side including the special residue on the left also gives no zero. Equal endpoints force equal centers since 19 is odd.
+
+Use the restricted construction (5) at length $n$ for the special row. For each of the other eleven rows use the integer sites in the intervals
+\[
+ I_j=[2L_j/3,L_j),\qquad L_j=n\,3^{-j},\qquad
+           j\ge0,\quad L_j\ge L_0',
+                                                               \tag{10}
+\]
+where $L_0'$ is a sufficiently large absolute cutoff. Apply the random selection of Section 4 independently to each interval in each row. The union in each row is free. In a proposed progression meeting more than one interval let $I_j$ be the highest interval met. All lower sites are below $L_j/3$. A step between the two parts would exceed $L_j/3$, greater than the span within either part.
+
+For each $j$ in (10) consider all triples of distinct rows, taking in each one any interval among $I_j,\ldots,I_{j+6}$ present in (10). Use Lemma~\ref{row} at $L=L_j$, with $b=1/3000$ and $\eta=10^{-5}$. The integer lengths are between $bL$ and $L$ after increasing the cutoff. We can require every one of these events and all the row size estimates at once. There are boundedly many choices per $j$. The sum of the probability bounds is at most a constant times
+\[
+             \sum_{k\ge0}\omega(3^k L_0')^{1/2},
+\]
+which tends to zero as the cutoff increases. Fix such an outcome.
+
+Writing $d_j=|I_j\cap\Z|$, each selected piece has size $(1/2+o(1))r(d_j)$ as $L_j\to\infty$, uniformly, by the choice of modulus, (2) and the size estimate. The sum of the $d_j$ is $n/2+O(\log n+L_0')$ by (10). Consequently $r(n)\le 2\sum_j r(d_j)+O(\log n+L_0')$ by partition into intervals. In each row the bounded scales below any further fixed cutoff cost only a bounded number of sites. First using the uniform estimate above that cutoff and then letting it increase shows that each of the eleven rows has at least $(1/4-o(1))r(n)$ sites. Including the special row gives
+\[
+              |A|\ge(11/4+1/12-o(1))r(n)
+                    \ge r(N)/21                              \tag{11}
+\]
+for large $N$, since $r(N)\le57 r(n)+56$.
+
+\section{Checking all the distances}
+For a row write $b_i=u_i+19a_i$ for the distance of its site from the nearer endpoint $0$ or $N-1$. Its actual position is $b_i$ on the left and $N-1-b_i$ on the right. All choices below keep the set in (11) fixed. When applying Lemma~\ref{row}, letters $x,y,z$ in subscripts denote the endpoint, center, endpoint roles in that order.
+
+\paragraph{Small errors.}
+Let $0<|q|\le19n/100$. For $19\mid q$ use the special row at error $q/19$. Equation (5) gives $\gg r(n)$ disjoint triples. Otherwise choose three distinct right-hand residues by the last column of (9), so that $b_x+b_z-2b_y\equiv-q\pmod{19}$. The required value of $a_x+a_z-2a_y$ has magnitude at most $n/100+2$. With all intervals $I_0$ the attainable real range has interior $(-2n/3,2n/3)$. We can keep every coordinate at distance at least $\eta n$ from the ends. Thus Lemma~\ref{row} gives $\gg r(n)$ disjoint solutions.
+
+\paragraph{Intermediate errors.}
+Suppose $19n/100<|q|\le (5/2)19n$. For $q>0$ use $x$ on the right and $y,z$ on the left. For $q<0$ interchange the two sides. We need
+\[
+        b_x+2b_y-b_z=N-1-|q|.
+\]
+Choose residues by the middle column of (9) with $i=u_z$, $j=u_y$, $k=u_x$. The two sites on the same side have different rows. After subtracting the residue contribution and dividing by 19, the target for $a_x+2a_y-a_z$, in units of $n$, lies in $[0.45,2.995]$ for large $n$. The following choices of interval scales in units of $n$ give the indicated open ranges over the reals:
+\[
+\begin{array}{c|c}
+       (L_x,L_y,L_z)/n& (a_x+2a_y-a_z)/n\\ \hline
+       (1/9,1,1)&(11/27,13/9)\\
+       (1,1,1)&(1,7/3)\\
+       (1,1,1/729)&(2-1/729,3-2/2187)
+\end{array}
+\]
+Here $L_x,L_y,L_z$ denote the chosen right endpoints in (10). The ranges still cover the indicated closed interval after trimming $4\eta$ from each end. Indeed this is the cost of requiring that each input position stay $\eta n$ from its own endpoints. Lemma~\ref{row} again supplies $\gg r(n)$ disjoint solutions.
+
+\paragraph{Near the largest error.}
+Finally let $(5/2)19n<|q|\le 2N-T$. For $q>0$ take the two endpoints on the right and the center on the left. For $q<0$ interchange the sides. We need
+\[
+                  b_x+b_z+2b_y=2(N-1)-|q|.
+\]
+Choose residues by the first column of (9), keeping the two endpoints in distinct rows. Write
+\[
+ t=2N-|q|,\qquad
+ w=(t-2-u_x-u_z-2u_y)/19 .
+\]
+Then $(t-74)/19\le w\le (18/5)n$ for large $n$. Choose $L=L_j$ so that
+\[
+                 6/5\le w/L\le18/5 .
+\]
+These ranges fit together because the ratio is three. Take $T$ fixed sufficiently large that $L/9\ge L_0'$ is guaranteed. Thus we can use any of $L,L/3,L/9$ in each of the three rows. In units of $L$ the open real ranges for $a_x+a_z+2a_y$ are $(2B/3,B)$ where $B$ is the same sum of the three normalized scales. The choices
+\[
+\begin{array}{c|ccccc}
+ (L_x,L_z,L_y)/L
+ &(1,1/3,1/9)&(1,1/3,1/3)&(1,1,1/3)&(1,1/3,1)&(1,1,1)\\
+ B&14/9&2&8/3&10/3&4
+\end{array}
+\]
+cover $[6/5,18/5]$ with the required margin, again even after trimming $4\eta$ at both ends of each range. The lemma yields $\gg r(\lceil L\rceil)$ disjoint triples. Since $t\le 19w+74\ll L$, (2) gives $r(\lceil L\rceil)\gg r(t)$. In the other two regimes $r(n)\gg r(N)$. This proves (1).
+
+\paragraph{What remains.}
+The maximum size under these simultaneous matching requirements is comparable with the unrestricted maximum. We do not get a ratio tending to one. In particular (11) does not show what happens in every set of size $(1-\delta/4)r(N)$ when a density drop of size $\delta$ is suspected. The construction rules out any proposed contradiction using only freeness and size thresholds at most $r(N)/21$ to force some error of magnitude at most $2N-T$ to have $o(r(\min(N,2N-|q|)))$ disjoint representations.
+
+
+\section{A finite test at the actual maximum}
+The asymptotic construction does not use the following computation. At $N=63$ take
+\[
+       C=\{0,1,4,6,10,15,17,18,23,25\},\qquad
+       A=C\cup(37+C).
+\]
+This set is free and $|A|=r(63)=20$. Every list of five signed nonzero errors with magnitudes at most 36 can be realized on 15 distinct sites. Neither parameter can be increased separately for this $A$. Six copies of error one cannot be realized. Error 37 cannot be realized even once with three distinct sites, since $C$ is free modulo 37 and there are only two lifts of any residue. This example illustrates the distinction between repeated sources and distinct sites.
+
+\paragraph{Finite verification.}
+The accompanying files \texttt{lists.cpp} and \texttt{check\_prescribe.py} give the following checks. The numerical results are confined to this example.
+
+\begin{enumerate}
+\item An increasing search computes $r(n)$ through $63$. At step $n$ it tests for $r(n-1)+1$ sites. Any further increase is impossible by deletion of the last site. After selecting $x<y$, ban $2y-x$ if in range. If the next candidate is $i>0$ and more than $r(n-i)$ sites remain to be selected, the branch fails. This explores $1\,025\,734$ calls over all lengths.
+\item Independently, a set of size at least 21 must have at least 11 sites of one parity. Enumerate all free choices of at least 11 in that parity, giving $5\,273$ even choices and $1\,751$ odd choices. In the opposite parity exclude all their midpoints. Among the remaining candidates, each pair having its midpoint in the chosen parity set or still among the candidates forces a deletion. In the first case branch on deleting either endpoint. In the second case include the option of deleting the midpoint. This suffices since any subset retaining the obstructing sites is invalid. No choice reaches 21.
+\item Record all unordered triples of distinct sites with each permitted error, allowing the center to be any of the three. Sort each list of five errors into nondecreasing order, giving $\binom{76}{5}=18\,474\,840$ lists. Extend a partial choice by any disjoint triple with the next error. For consecutive equal errors impose increasing triple indices, since those triples can be reordered without effect. All lists succeed.
+\item A second check starts from all $2^{20}$ subsets of the labelled sites. Record the possible errors on each subset of size three. On a larger subset take the union obtained by individually removing each of any four sites, since every triple misses one of them. For every multiset of four permitted errors, enumerate choices of four disjoint triples until the union of the error sets on the unused sites is complete. This works for all $\binom{75}{4}=1\,215\,450$ multisets. Finally the 23 triples at error one give $\binom{23}{6}=100\,947$ choices of six. None has union size 18.
+\end{enumerate}
+
+
+\end{document}

@@ -1,0 +1,176 @@
+\section{Small sumsets forced by failure of the increment}
+\label{sec:official142-joint-concentration}
+
+The concentration in (H8) has a geometric consequence. A set of
+points with large average density after a random shift need not
+contain all the translates of any one point. We allow the shift
+to depend on the point, and obtain bounds for entire sumsets.
+
+\paragraph{Conclusion.}
+Use the hypotheses of (H8), with any $h\in\mathcal G$ and any
+matching $J$. Write $\mathcal X=\{x:X_h(x)=1\}$, $T=T_h$,
+$Z=Z_h$ and $D=J_-$. There are subsets $A\subseteq\mathcal X$,
+$B\subseteq T$, each of at least a fixed positive fraction of
+its respective set, with
+\[
+ \begin{gathered}
+    a_1=\log\frac{|B_1|}{|A+D|}\gg L^{1-\eta},\qquad
+    a_2=\log\frac{|Z|}{|B+D|}\gg L^{2-\eta},\\
+                       a_1 a_2\gg L^{3-\eta}.
+ \end{gathered}                                                \tag{H9}
+\]
+Moreover a fixed positive fraction of $A\times B$ satisfies
+\[
+             (1_E*K_J)(x+y)\ge\rho/4,\qquad
+                          P(x+y)\le e^v d .                       \tag{H10}
+\]
+The thresholds can trade off. The product bound is stronger
+than multiplying the separate bounds. All constants are
+independent of the group size, the difference and the match.
+
+\paragraph{Spreading a finite law.}
+Take an input point with law $p_0$ and allow each possible
+point $x$ to distribute its mass arbitrarily among $x+D$.
+Among the resulting output probability masses $u(z)$ minimize
+$\sum_z u(z)^2$. A minimum exists by compactness of the finite
+product of simplexes. Set $c(x)=\min_{z\in x+D}u(z)$.
+Each point sends mass only to sites with load exactly $c(x)$.
+Indeed moving a sufficiently small positive amount from a
+higher load to a lower one would decrease the sum of squares.
+Thus for the random input and output $(X,X')$,
+\[
+        u(X')=c(X)\ \text{almost surely},\qquad
+   |\{x:c(x)\ge t_0\}+D|\le 1/t_0\quad(t_0>0).                    \tag{H11}
+\]
+The set in the second formula is restricted to possible inputs.
+Also $\max u\le\max p_0$. For the set of sites at the maximum
+load, every contributing point has all its neighbors in that
+set and belongs to it since $0\in D$. The total input mass
+there bounds the total output mass there. All laws in this
+paragraph are point probabilities.
+
+Apply this procedure independently to the uniform laws on
+$\mathcal X,T$, writing $(X,X')$, $(Y_0,Y_0')$ for the two
+pairs and $c_1,c_2$ for their respective functions. Define
+\[
+ U(x)=1+\log^+(|B_1|c_1(x)),\qquad
+ V_0(y)=1+\log^+(|Z|c_2(y)),
+\]
+where $\log^+ t=\max(0,\log t)$ for $t>0$. The load bounds and
+(U119) give $1\le U\ll L$ and $1\le V_0\ll L^2$.
+
+\paragraph{Excluding a rectangle of low loads.}
+Use the nonnegative function
+\[
+          G_*(z)=\tfrac14\sum_{j=1}^m |b_j|
+                         (1_E*\mu_J^{*2j^4})(z)
+\]
+with the coefficients of (U40). It takes values in $[0,1]$,
+dominates $|1_E*K_J|/4$ and satisfies $\|G_*\|_2\le\sqrt\beta$.
+It changes by at most $4\varepsilon$ under any shift in $D+D$,
+using one copy of $\mu_J$ and (U2) as in (H8).
+Write $\mathcal E$ for the event (H10) on $(X,Y_0)$. By
+(H5) and the last test for $\mathcal G$ its probability is
+at least $\rho/20$.
+
+Fix a small constant $\tau>0$, to be specified below. Suppose
+for some $u_1,u_2\ge1$ with $u_1u_2\le L^{3-\eta}$ we have
+\[
+       \Pr(\mathcal E,\ U(X)\le u_1,\ V_0(Y_0)\le u_2)\ge\tau .   \tag{H12}
+\]
+Condition only on the two load inequalities. The input pairs
+remain independent of each other, and each conditioning
+probability is at least $\tau$. On $\mathcal E$ every allowed
+shift gives $G_*(X'+Y_0')\ge\rho/16-4\varepsilon\ge\rho/32$.
+Hence under this conditioning
+$\mathbb E G_*(X'+Y_0')\ge\tau\rho/32$.
+
+Apply (U113) to the two conditional output densities with
+$\delta_0=\tau\rho/64$. The shifted supports fit inside
+$B_1^+$ and $Z$ exactly as in (H8). By (H11) the conditional
+point probabilities are bounded by $e^{u_1}/(\tau |B_1|)$
+and $e^{u_2}/(\tau |Z|)$, respectively. Thus the entropy
+deficits are $O_\tau(u_1)$ and $O_\tau(u_2)$, since the
+entropy of a law is at least minus the log of its maximum
+atom. Also the first output density is at most
+$1/(\tau\rho d^2\beta)$ by the unconditional maximum bound.
+
+The final sum law gives $G_*$ expectation at least
+$\tau\rho/64$ by (U113). Insert the kernel (U40) of the new
+neighborhood $J'$ obtained by (U124) as in (H5). Its error is
+bounded by
+\[
+       \frac{40^{-m}+5e^{-L^2}}{d\sqrt{\tau\rho}}=o(1)
+\]
+by the first density bound and $\|G_*\|_2\le\sqrt\beta$.
+Each term of $G_*$ is an average of translates of $1_E$ times
+a nonnegative coefficient, with total coefficient at most one.
+Using $1_E\le P/(td)$ gives an upper bound
+$4\|\varphi*\mu_{J'}\|_\infty/(td)$ for the absolute integral
+after insertion. Therefore the gain is $\gg\log L$ and
+(U113), (U124), (U126) cost $O_\tau(L^{3-\eta}\log L)$ additions,
+of which $O_\tau(L^{3-\eta})$ are marked. This is (H1).
+In particular (H12) cannot hold. The construction uses only
+the new list in the increment.
+
+\paragraph{Choosing both thresholds without a logarithmic loss.}
+Put $\alpha_0=\rho/20$, $K_0=\lceil 8/\alpha_0\rceil$ and
+$\tau=\alpha_0/(8K_0)$. These are fixed constants, so the implied
+constants allowed in (H1) can be chosen before any application.
+For a finite real random variable $W$ take its lower quantiles
+at $i/K_0$, $1\le i\le K_0$, using the least value at which the
+cumulative probability reaches that fraction. For every
+prefix $\{W\le t_0\}$, the largest such quantile at most $t_0$
+defines a subprefix missing at most $1/K_0$ of the total
+probability. If no quantile qualifies use the empty subprefix.
+This follows by rounding the cumulative probability down to
+a multiple of $1/K_0$ and works with atoms.
+
+For fixed $Y_0$, the condition $U V_0\le L^{3-\eta}$ is a
+prefix condition on $U$. Applying the observation to $U$
+and averaging over $Y_0$ by independence, this region is covered
+except for probability at most $1/K_0$ by the $K_0$ rectangles
+\[
+            U\le q_i,\qquad V_0\le L^{3-\eta}/q_i
+\]
+for the quantiles $q_i$ of $U$. Each rectangle has intersection
+with $\mathcal E$ of probability less than $\tau$ by the
+exclusion of (H12), or is empty. Thus at least $3\alpha_0/4$ of
+the full probability satisfies $\mathcal E$ and
+$U V_0>L^{3-\eta}$.
+
+For this last region use lower quantiles $q'_i$ of $-U$.
+Its sections are strict prefixes of $-U$, which can be treated
+as closed prefixes since the support is finite. Up to probability
+$1/K_0$ the region is covered by
+\[
+       U\ge -q'_i,\qquad V_0>L^{3-\eta}/(-q'_i).
+\]
+Some rectangle carries at least $\alpha_0/(2K_0)$ probability of
+$\mathcal E$. Take $A,B$ to be its two input sets.
+Both threshold values tend to infinity, since their product
+is $L^{3-\eta}$ and their upper bounds are $O(L)$ and
+$O(L^2)$. By (H11) the two logarithms in (H9) exceed or equal
+the respective thresholds minus one. This proves (H9)--(H10).
+
+\paragraph{The sums along the selected pairs.}
+Let $C$ consist of the sums $x+y$ for the pairs in $A\times B$
+satisfying (H10). The same set of shifts controls a third sumset,
+\[
+                  |C+D+D|\le |B_1|
+                       \left(\frac{32}{\rho L^{1/16}}\right)^k .    \tag{H13}
+\]
+Indeed $G_*\ge\rho/32$ on the whole of $C+D+D$. By (H2), using
+$1_E\le P/(td)$, retaining one copy of $\mu_J$ and applying
+convolution contraction to the remaining copies as in (H6),
+we get $\int G_*^k\le\beta L^{-k/16}$. This proves (H13).
+
+The proof also works with $D$ enlarged to all shifts $z$ having
+inherited coordinates bounded by $\lambda w_V/32$ and satisfying
+$\sup_x |G_*(x+z)-G_*(x)|\le\rho/64$. The support estimates
+are unchanged, and two such shifts still leave $G_*\ge\rho/32$
+on sums coming from (H10).
+
+For example, ruling out the two small sumsets in (H9) for even one
+of the necessary differences and matches would suffice at that
+step. The argument does not rule them out in general.

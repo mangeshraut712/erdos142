@@ -1,0 +1,352 @@
+\section{A finer boundary grid and nonuniform slope weights}
+\label{sec:official142-weighted-hinges}
+
+The integer data below refine the limiting mass in (T41).
+Independently, one can vary the exponential rate in the integral
+separating the carries. A larger rate decreases the guard cost locally
+but increases the range of the separator. We use eight rates, with
+the highest ones near the two ends of the slope interval. For
+$L=\log N$ we obtain
+\[
+ \begin{gathered}
+  \log(N/r_3(N))\le 2\sqrt{A_* L}+0.4956 L^{1/4}+O(\log L),\\
+  A_*=\log(1/g),\qquad
+  g>0.297471903,\qquad 2\sqrt{A_*}<2.202213 .
+ \end{gathered}                                                     \tag{T53}
+\]
+Here $g$ is the exact area from (T41) for the new profiles. It
+can also replace $g_*$ in the polynomial lift of (T12) and (T14).
+The two improvements in (T53) use a single construction. We give
+the arithmetic certificate and the changes to the proof of (T44).
+
+\paragraph{The rational profile.}
+Use $n=2400$, $P=30000000000$, $v_i=i/n$ for $0\le i\le n/2$,
+and put
+\[
+   a=7745501009/P,\qquad b=(1-a)/2,\qquad A=1-b,\qquad
+   z_i=v_i-a/2,\qquad d_0=z_{265}.
+\]
+The three lists of integers in
+\texttt{official142\_weighted\_hinges.py} are part of the
+certificate. Start with $B_i=P(2z_i)_+$ and $V_i=P(-2z_i)_+$.
+Replace $B_{141},\ldots,B_{327}$ by the 187 entries of
+\texttt{Bvals}, and $V_{266},\ldots,V_{739}$ by the 474 entries
+of \texttt{Vvals}. Define
+\[
+ e_i=
+ \begin{cases}
+ \min_{0\le j\le n/2-i}(B_j+V_{i+j}),&i<n/4,\\
+ 0,&i\ge n/4.
+ \end{cases}
+\]
+Use $f_i=e_i$ except at $i=0,\ldots,44$, where the 45 entries
+of \texttt{firstF} give $f_i$. Divide the entries by $P$ and
+interpolate linearly, on $z_i$ for $B,V$ and $v_i$ for $e,f$.
+Extend $V(t)=-2t$ to the left of $z_0$. Put $T(t)=t+V(t)/2$.
+These integers can be found by linear optimization of the sampled
+area in (T41), treating the minima and maxima as inequalities,
+then rounding the two corner cuts and recomputing $e_i$. Only the
+displayed definitions and the integer lists are needed to check
+the result.
+
+The node checks are as follows. Both $B_i,V_i$ are at least their
+default values, $B_0=0$, $V_{n/2}=0$ and $V_i$ equals its default
+through $i=265$. The successive rises of $B_i$ lie in $[0,2P/n]$,
+and the successive drops of $V_i$ after index 265 lie in $[0,P/n]$.
+We have $0\le e_i\le f_i<P/20$ and successive drops of $f_i$
+in $[0,0.63P/n]$. In particular $T$ is zero up to $d_0$ and
+has slopes in $[1/2,1]$ above it, with $T(t)=t$ for $t\ge0.18$
+in its domain. The grid-triangle argument at (T39) gives
+$e(d)\le B(z)+V(d+z)$ throughout the same triangle for this $a,b$.
+
+Use the base, $E,R$ and $J,S$ from (T38)--(T41) with this data.
+Use the same formulas for $p,h_s,c,H$, taking the minimum or
+maximum over $0\le i\le n/4$, and put $H=0$ below $d_0$.
+The lower base cut $B(z)-2z$ at $x\le1/2$ decreases from $a$
+to zero, and the upper base cut at $x>1/2$ starts only above
+$x=(1+A+d_0)/2>0.8$. The bottom of $E$ at zero guard is
+nonnegative and there lies below $0.4<A$ wherever the upper
+cut is active. As before $p(0)=0$, $p<0.05$, $p$ is concave,
+nondecreasing and $1/4$-Lipschitz. At $x=A+d$, $d_0\le d\le b$,
+\[
+ p(c)+xc/2=T(d),\qquad
+ c(d)=\max_i\frac{2(T(d)-f_i/P)}{x+2v_i},
+ \qquad H(d)=T(d)-(1-x)c(d)/2 .
+\]
+We have $x\ge0.61$ and $0\le c\le 2T(d)/x<0.75$, using
+$T(d)\le0.18$ below $0.18$ and $2b<0.75$ for larger $d$.
+The active derivative $(2T'-c)/(x+2v_i)$ is at least $1/6$,
+so $c$ increases from zero to
+\[
+          C=2(b-f_0/P)=0.6487385939,                                 \tag{T54}
+\]
+since $C>0.63$ gives $p(C)=f_0/P$. Also $H=p(c)+(x-1/2)c$
+is increasing. When $t=2d-b\ge d_0$,
+$H(d)-T(t)\ge(1-x)(1-c)/2$. Thus the area formula (T41)
+applies without a negative third-sheet length. The hypotheses
+of (T42) hold by taking $l(z)=B(z-a/2)-2(z-a/2)$ and
+$U(w)=T(w-a/2)$, so $g<0.297475$.
+
+\paragraph{Checking the area.}
+Take $m=32$ and index $x_j=1/2+j/(mn)$,
+$d_j=x_j-A$ by $265m\le j\le mn/2$.
+Let $H_j=\lfloor 2mP H(d_j)\rfloor$. For integer or rational
+lists write $\mathcal T$ for twice their sum less the two end
+entries. The three subtracted terms of (T41), with their factors
+included, and the sum for the remaining integral are
+\[
+ \begin{gathered}
+  \frac{2448737671193}{144000000000000},\qquad
+  \frac{20112567210043}{192000000000000},\qquad
+  \frac{2210753483}{144000000000000},\\
+                \mathcal T(H_j)=18184581759683566.
+ \end{gathered}
+\]
+The first three use the trapezoidal rule on the original grid,
+which is exact for those functions. For the fourth, write
+$T_i=2P z_i+V_i$, let $j=mu+t$ with $0\le t<m$, and set
+\[
+   D_j=mT_u+t(T_{u+1}-T_u),\qquad
+   R_j=\max_i\frac{D_j-2m f_i}{mn+2j+4mi}.
+\]
+At the last node omit the zero-weight term. Then
+$c(d_j)=2n R_j/P$ and
+$H_j=D_j-\lceil(mn-2j)R_j\rceil$.
+On each original cell $H-3d^2$ is concave by the computation
+after (T41), since $x\ge0.61$, $c_i\ge-0.1/0.61$ for each
+individual quotient, and $T'\le1$. In particular interpolation
+of $H$ on an interval of length $h$ within a cell can exceed
+$H$ by at most $3h^2/4$, and its excess integral is at most
+$h^3/2$. Thus
+\[
+ \int_{d_0}^b H(d)\,dd
+ \ge\frac{\mathcal T(H_j)}{4m^2nP}-\frac1{4m^2n^2},\qquad
+ g\ge\frac{11697071204627369}{39321600000000000}.                     \tag{T55}
+\]
+Here $b-d_0<1/2$. For the leading coefficient in (T53) use
+$0.297471903\sum_{i=0}^{18}(2.202213^2/4)^i/i!>1$.
+
+\paragraph{Changing the exponential weight.}
+Let $w$ be constant on the eight consecutive equal half-open
+subintervals of $[0,C)$ with respective values
+\[
+             (109,102,97,93,90,95,102,110)/100 .
+\]
+Extend the last value to $[C,0.8]$. Set
+\[
+       J_w(s)=\int_s^C w(v)\,dv,\qquad
+       C_w=J_w(0)=0.64711674741525 .
+\]
+For a large parameter $\lambda$, let $F_0$ be the function in
+(T38) with its quadratic coefficient $B_0=32\lambda^4$.
+Use the separator
+\[
+    F=F_0+10^6\lambda^6\int_0^{0.8}
+                \exp(\lambda J_w(s))(h_s+h_s^2)\,ds .                \tag{T56}
+\]
+At each $d$, let $i$ be the largest index attaining $c(d)$,
+and put
+\[
+  z=x-1/2+v_i,\qquad Y=x+2v_i,\qquad
+  \tau(d)=z\log(Y/z)+10^{-7}.
+\]
+Here $z\ge0.11$, $Y\le1.5$ and $0<\tau<1$ since
+$z\log(Y/z)\le Y-z\le0.75$. On $E$ use the bottom guard
+$\lambda^{-2}$. On $R$ use $\tau(d)/(\lambda w(c(d)))$,
+except when $c(d)$ lies within $50(\log\lambda)/\lambda$ of
+zero, $C$, a corner of $p$ or a breakpoint of $w$. Use $6/\lambda$
+in that exceptional region. There are finitely many corners,
+so the lower derivative bound for $c$ shows that the exceptional
+values of $d$ have total length $O((\log\lambda)/\lambda)$.
+Consequently the guarded mass satisfies
+\[
+ \log(1/g_\lambda)\le A_*+Q/\lambda+
+      O((\log\lambda)/\lambda^2),\qquad
+ Q=\frac{1}{4g}\int_{d_0}^b\frac{\tau(d)}{w(c(d))}\,dd .
+\]
+
+\paragraph{Carry inequalities for the weighted integral.}
+The parity rule and equal-label convexity in (T38) are unchanged.
+For $E$ against the base, (T39) excludes $(-1,-1)$ and the
+monotonicity of $v+f(v)$ gives the required gap in $S$ of at
+least $\lambda^{-2}$ for $(-1,1)$. For $R$ against $E$, the
+exclusion of $(0,-1)$ uses $A>0.62$, $y_R>A$ and $y_E>0.45$
+when $x_E\le3/4$, and $J_E>2$ above $3/4$. For the latter
+range the inequality $V(d)/2-d<V(d)$ still holds since
+$T(d)>0$ on $R$. The opposite-sign carries have zero midpoint
+hinges because $x_m<1/2$ or $y_m<1/2$. For carries with both
+components nonnegative the hinge argument has nonnegative defect.
+The positive part and its square preserve this inequality.
+Thus, as for (T44), only the carry $(-1,0)$ for $R$ against the
+base requires an integral comparison.
+
+For that carry let $u$ be the endpoint on $R$ and $m'$ the
+projected midpoint. The first estimate for this carry in (T38)
+uses just the $1$-Lipschitz property of $V$ above $d_0$ and
+$s\le0.8$. With the supporting line to $p$ of slope $v_i$ it gives
+\[
+              h_s(m')\le[Y(s-c)/2]_+ .
+\]
+At a nonexceptional $d$ set $r_0=w(c)$. For
+$|s-c|\le50(\log\lambda)/\lambda$ the rate is constant and
+$p$ is affine. With $t=\lambda r_0(s-c)$ the exponential factor
+is $\exp(\lambda J_w(c)-t)$. Dividing the integral by
+$\exp(\lambda J_w(c))/(\lambda r_0)^2$, twice its value at
+$m'$ is at most $Y+O(1/\lambda)$. Indeed the linear bound
+integrates against $t e^{-t}$ and the square costs $O(1/\lambda)$
+in these units. Beyond the indicated window the integral on the
+right is negligible since $w\ge0.90$ gives decay at least
+$\lambda^{-45}$ and the midpoint hinge vanishes on the left.
+For $-\tau/z\le t\le40\log\lambda$ the unsquared hinge at $u$
+is at least $(\tau+zt)/(\lambda r_0)$ by the guard. This entire
+range lies inside the window for large $\lambda$. Extending
+the integration to infinity costs $o(1)$ in the same units, so
+the contribution at $u$ is at least
+\[
+     \int_{-\tau/z}^{\infty}e^{-t}(\tau+zt)\,dt-o(1)
+           =Y\exp(10^{-7}/z)-o(1).
+\]
+This exceeds the midpoint bound by a fixed positive amount,
+uniformly for large $\lambda$. Moreover
+$\exp(\lambda J_w(c))\ge\lambda^{45}$ in the nonexceptional case.
+
+At exceptional $d$ the hinge at $u$ exceeds $6/\lambda$ at $s=c$.
+It vanishes at zero and is $3/4$-Lipschitz in the slope. Hence
+$[c-1/\lambda,c]$ is available, and integration there gives at
+least $5\exp(\lambda J_w(c))/\lambda^2$. In those units twice
+the midpoint cost is at most $Y/0.90^2+O(1/\lambda)<2$ for large
+$\lambda$, by the same hinge bound and the minimum rate.
+Since $J_w(c)\ge0$, the multiplier in (T56) makes the defect
+exceed one in both cases, absorbing the possible $1600\lambda^4$
+loss from $F_0$. The remaining estimates for $F_0$ are those
+of (T44), with the identical guard on $E$. This proves all carry
+tests. For fixed $\lambda$ the finitely many affine pieces,
+rational quotients and logarithms on compact ranges give piecewise
+Lipschitz boundaries, so the polynomial lift after (T38) applies
+by taking the fixed-guard limit first.
+
+\paragraph{A finite guard sum.}
+We verify
+\[
+           Q<Q_0=0.112797,\qquad
+           \liminf_{\lambda\to\infty}\mathbb E w_\lambda
+                     >\mu_0=0.047705 ,                              \tag{T57}
+\]
+where the midpoint weight $w_\lambda$ is defined below.
+For the first bound use the fine grid of (T55). On $[d_j,d_{j+1}]$
+use $x_{j+1}$ and the largest active $i$ at $d_j$ in the formulas
+for $Y,z$. This gives an upper bound for $\tau$ by the monotonicities
+proved at (T44). For $t=(Y-z)/(Y+z)$ start with $a_0=\lceil M t\rceil$
+and compute $a_{j+1}=\lceil a_j t^2\rceil$ through $a_{16}$,
+locally reusing $j$, with $M=10^{20}$. Replace the logarithm by
+\[
+  \frac2M\left(\sum_{j=0}^{15}\left\lceil\frac{a_j}{2j+1}\right\rceil+
+        \left\lceil\frac{a_{16}}{33(1-t^2)}\right\rceil\right).
+\]
+This bounds the logarithm from above by the same series as in (T44).
+Round the resulting $\tau$ up to a multiple of $10^{-9}$, divide
+by the smallest weight in the eight-bin index range from $c(d_j)$
+through $c(d_{j+1})$, including both bins, and round up again
+to a multiple of $10^{-9}$. The sum in those units is
+$10307693948415$. Division by $mn\cdot10^9\cdot4\cdot0.297471903$
+proves the first comparison in (T57).
+
+\paragraph{A lower sum for the curvature gain.}
+Let $q=128$ and $s_l=lC/q$, $0\le l\le q$.
+For a retained midpoint with $x>1/2$ define
+\[
+          w_\lambda=\int_0^C w(s)\mathbf 1_{\{h_s>2/\lambda\}}\,ds
+\]
+and use zero for $x\le1/2$. By monotonicity in $s$, a positive
+weight equals $J_w(s_*)$ for the infimum $s_*$ of the qualifying
+slopes, with $h_{s_*}=2/\lambda$ by continuity.
+Expectations use normalized area on the guarded block.
+By bounded convergence the limiting tests are $h_s>0$ on the
+unguarded block. We lower-bound this integral by a finite sum.
+
+For this sum use $X_j=1/2+j/(2n)$, $0\le j\le n$, set
+$U_j=T(2X_j-1-A)$ and put
+\[
+ \begin{aligned}
+ a_{jl}&=p(s_l)+(X_j-1/2)s_l,\\
+ t_{j,0}&=1,\qquad t_{j,1}=j/n+e(j/(2n)),\\
+ t_{j,2}&=H(X_j-A).
+ \end{aligned}
+\]
+The three active lengths at $X_j$ are
+$[\min(a_{jl},t_{j,i})-U_j]_+$, using the right limit at
+$X_0$. Here $U_j,t_{j,0},t_{j,1}$ extend affinely on each cell.
+For fixed $l$, $a_{jl}$ does as well. The chord error bound
+in (T55) gives a lower affine interpolant for $t_{j,2}$ on each
+cell after decreasing its two end heights by $3/(16n^2)$.
+This also works below $d_0$, where $H$ is extended by zero.
+
+Use integer units of $1/(4P)$. Round $a_{jl}$ down and use the
+exact $t_{j,0},t_{j,1},U_j$ in those units. For $t_{j,2}$ take
+\[
+     \left\lfloor 2H_{jm/2}/m\right\rfloor
+                         -\left\lceil3P/(4n^2)\right\rceil ,
+\]
+extending the list $H_i$ by zeros for indices below its first.
+At each node take the minimum of the rounded $a_{jl}$ and the
+indicated height, then subtract the exact top cut. For the rectangle
+$[X_j,X_{j+1}]\times[s_l,s_{l+1}]$ and fixed $i$ add the four
+resulting corner integers and take the positive part of the sum.
+This bounds four times the average active length from below in
+the specified units. Indeed for fixed $x$ the hinge argument is
+concave in $s$ because $p$ is concave. At each end slope use
+the stated affine lower interpolants in $x$. Taking the minimum
+preserves concavity in each interpolation, and the average of a
+positive part is at least the positive part of the average.
+
+Multiply by $100w(s_l)$ and sum over the three sheets, all
+$j<n$ and all $l<q$. The sum is $2580479747763458808$.
+Thus a lower bound for the limiting expectation is
+\[
+  \frac{2580479747763458808\,C}
+     {100\cdot 2n\cdot q\cdot16P\cdot4\cdot0.297475}>\mu_0 .
+\]
+Here $16P$ incorporates the four-corner average and the integer
+units. The other factors use the two mesh widths, the projection
+from each sheet, and the upper bound on $g$. This proves (T57).
+
+\paragraph{Choice of dimension and rate.}
+In a short ordinary triple as after (T37), with total defect at
+most $2W<1$ and $\lambda\sqrt W\to0$, use the interval
+$[s_*,s_*+1/\lambda]$ for each positive midpoint weight.
+It lies below $0.8$ for large $\lambda$ since $s_*<C<0.66$.
+The endpoint hinge arguments there are positive because the
+midpoint hinge is at least $2/\lambda$ and their deviations are
+$O(\sqrt W)$. The exponential factor throughout is at least
+$\exp(\lambda w_\lambda-1.10)$.
+The squared-hinge integral over this interval therefore gives
+the same lower bound as after (T37),
+$D_2F\gg \exp(\lambda w_\lambda)\|u-v\|^2$ for projected endpoints
+$u,v$. At weight zero ordinary quadratic curvature suffices.
+
+Take $r$ nearest to $\sqrt{L/A_*}$ and put
+\[
+       \lambda=\sqrt{r Q_0/(C_w-\mu_0)},\qquad
+       W=c_0r N^{-1/r}\exp(\lambda\mu_0)
+\]
+for sufficiently small fixed $c_0>0$. Then
+$\lambda\sqrt W\to0$. By (T57), independence and bounded
+variance, the total weight is at least $r\mu_0$ on at least
+three quarters of the product mass for large $r$. The range
+of $F$ is $O(\lambda^6\exp(\lambda C_w))$.
+The width-$W$ slab selection, conditional ellipsoid volume
+and deletion argument after (T37) now give
+\[
+ \log(N/r_3(N))\le
+    r A_*+L/r+r Q_0/\lambda+\lambda(C_w-\mu_0)
+                +O(\log r+r(\log\lambda)/\lambda^2).
+\]
+The two terms involving $\lambda$ outside the error have
+coefficient $2\sqrt{(C_w-\mu_0)Q_0}/A_*^{1/4}$ at order $L^{1/4}$.
+With $v=(1-0.297475)/(1+0.297475)$ the rational comparison
+\[
+ 16((C_w-\mu_0)Q_0)^2
+    < 0.4956^4\cdot 2\sum_{j=0}^{19}\frac{v^{2j+1}}{2j+1}
+    < 0.4956^4 A_*
+\]
+gives (T53).

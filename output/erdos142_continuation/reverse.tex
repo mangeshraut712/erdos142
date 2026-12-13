@@ -1,0 +1,235 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\title{Finite digit tests and two regimes for torus constructions}
+\author{Private research note on Erd\H{o}s problem 142}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The best exponential volume rate for midpoint potentials equals the limit of a specified finite problem with carries. We prove a sharp leading constant in terms of that rate for products of fixed measurable blocks in dimension at least a positive multiple of $\sqrt{\log N}$. One fixed circle block can encode the unrestricted interval maxima to within a factor of order $(\log N)^2$ at every length. The encoding uses extremizers as inputs. It explains an obstacle to a converse and supplies no independent equivalent.
+\end{abstract}
+
+\section{The model and the conclusions}
+For fixed $k\ge3$ let $r_k(N)$ be the largest cardinality of a subset of $[0,N)\cap\mathbb Z$ with no arithmetic progression of length $k$ and positive step. Write $\rho_k(N)=r_k(N)/N$ and use natural logarithms. Start with $k=3$. On $\mathbb T^d=(\mathbb R/\mathbb Z)^d$ use Haar probability and representatives in $[0,1)^d$. A block is a Borel set $H$ with a bounded nonnegative Borel function $f$ satisfying
+\[
+ f(x_0)+f(x_2)-2f(x_1)\ge\|x_0-x_2\|_2^2
+ \quad\text{when }x_0,x_1,x_2\in H,\quad x_0+x_2=2x_1\text{ in }\mathbb T^d.       \tag{1}
+\]
+The distance on the right uses real representatives. Equal endpoints are allowed. For $k>3$ require (1) only on the first three terms of every modular $k$-term progression entirely in $H$, including steps of small order. Define
+\[
+ \Lambda_k=\sup_{d,H,f}|H|^{1/d},\qquad b_k=\log(1/\Lambda_k).
+\]
+Products of blocks with sums of their functions are blocks. Thus $\Lambda_k$ is also the limit of the optimal $d$th roots as $d\to\infty$, by repetition of a fixed block and padding with copies of $[0,1/2)$ equipped with $2x^2$.
+
+\paragraph{Three results.}
+Equation (4) below gives $\Lambda_k$ by finite digit tests, including an optional interval freeness condition. Equation (7) gives the sharp infimum $\sqrt{8b_k}$ for the leading coefficient of the logarithmic loss in one class of slab certificates. The proof allows arbitrary measurable shapes and imposes no chart or smoothness condition on the functions. Equation (13) shows why dropping the dimension hypothesis changes the question. A single one-dimensional block can realize both the limit inferior and the limit superior of the unrestricted loss on the square-root scale.
+
+\paragraph{Nontriviality.}
+We have $1/2\le\Lambda_k<1$. On a translate of the $3$-grid, any complete affine line has a periodic traversal of length $k$ from each of its three points. The three defects in (1) would sum to zero despite having positive right sides. Thus each intersection is a cap in $\mathbb F_3^d$. Here is the short polynomial estimate for clarity. On the cube of a cap $C$, the polynomial
+$\prod_i(1-(x_i+y_i+z_i)^2)$ over $\mathbb F_3$ is the diagonal indicator. In each monomial one group has degree at most $2d/3$. Grouping by the monomial in one such group gives at most $3(t^{-2/3}(1+t+t^2))^d$ terms for $0<t<1$, each factoring into a function of one group and a function of the other two. The diagonal needs at least $|C|$ terms. Indeed if $j<|C|$ terms single out $z$, contract against a vector orthogonal to their $z$ factors and nonzero on at least $|C|-j$ sites. Such a vector exists by specifying ones on pivot positions in a basis of the orthogonal space. The resulting diagonal matrix has rank at least $|C|-j$, and every other term contributes rank at most one. For $j\ge|C|$ the bound is immediate. Apply this argument to every Cartesian power of $C$ to remove the factor three. Average over translates and take $t=1/2$ to get $\Lambda_k\le 2^{2/3}(7/4)/3<1$.
+
+\section{From local progressions to a potential}
+Write $\|\cdot\|_{\mathbb T,\infty}$ for the maximum circular coordinate distance from zero. Suppose every modular $k$-term progression in a Borel set $E$ has
+$\|x_0-x_2\|_{\mathbb T,\infty}\le r$, where $0<r<1/2$. Translate $E$ and keep points with each coordinate in
+\[
+ [0,1/2-r)\ \cup\ [1/2,1-r).
+\]
+Some translation retains measure at least $(1-2r)^d|E|$. The two endpoints in (1) now use the same half of each circle, since the gaps have length $r$ and the point at the start of each gap is excluded. With $v(x)=x\bmod(1/2)$ coordinatewise, the center satisfies $2v(x_1)=v(x_0)+v(x_2)$ over the reals. Hence $2\|v(x)\|_2^2$ gives (1). In particular
+\[
+ (1-2r)|E|^{1/d}\le\Lambda_k.                                            \tag{2}
+\]
+
+Conversely, take a block of dimension $d$ with $0\le f\le B$ and take $q$ copies. Partition the sum of the functions into intervals of width at most $r^2/2$. One inverse image has measure at least
+$|H|^q/(1+2qB/r^2)$. Every retained progression has endpoint distance at most $r$ by (1). For fixed $r$, taking $q$ large and then applying the preceding cuts costs at most a factor tending to $1-2r$ in the root of the volume. By inner regularity choose a compact subset at arbitrarily small further cost. It follows, by taking $r$ small, that for every $0<\gamma<\Lambda_k$ there exist $n$, $r>0$ and a compact $K\subset[0,1)^n$ with $|K|^{1/n}>\gamma$ having the following properties.
+\begin{itemize}
+\item $K$ lies in the two retained half intervals in each coordinate.
+\item In every modular $k$-term progression in $K$, $x_0,x_2$ lie in the same half in each coordinate.
+\end{itemize}
+The two halves on $K$ are separated. By compactness the second assertion holds whenever all the second differences of a tuple in $K$ have circular sup norm below some fixed $\epsilon_K>0$. Otherwise a convergent sequence of counterexamples, with a fixed offending coordinate, would give an exact counterexample.
+
+\section{An exact limit of finite problems}
+For integers $m\ge3$ put
+\[
+ D=\lceil(\log m)^2\rceil,\qquad l=\lceil5\sqrt{mD}\rceil.
+\]
+For a set $S\subset\{0,\ldots,m-1\}^D$, require that every tuple $a_0,\ldots,a_{k-1}\in S$ satisfying
+\[
+ a_i+a_{i+2}-2a_{i+1}\in\{-1,0,1\}^D\pmod m
+ \qquad(0\le i\le k-3)                                             \tag{3}
+\]
+have circular endpoint distance $\|(a_0-a_2)/m\|_{\mathbb T,\infty}<l/m$. Allow repeated letters. Let $P_m$ be the largest density $|S|/m^D$ under this rule. Let $P_m^*$ also require that the base-$m$ integers with these digit vectors contain no nonconstant integer $k$-term progression. Then
+\[
+ \lim_{m\to\infty} P_m^{1/D}
+ =\lim_{m\to\infty}(P_m^*)^{1/D}=\Lambda_k,
+ \qquad
+ \lim_{m\to\infty}\rho_k(m^D)^{1/D}=1.                              \tag{4}
+\]
+
+\paragraph{Upper bound.}
+Replace each digit vector $a$ by the cell $(a+[0,1)^D)/m$. A modular progression in the union satisfies (3) because the fractional second differences lie strictly between $-2$ and $2$. The endpoint distance for cell indices is at most $(l-1)/m$, hence the distance of actual endpoints is at most $l/m$. For large $m$, (2) gives
+$(1-2l/m)P_m^{1/D}\le\Lambda_k$.
+
+\paragraph{Lower bound.}
+Fix $K,n,r$ from Section 2. A translate of the $m$-grid in $\mathbb T^n$ meets $K$ in at least $m^n|K|$ points. Record their indices. Complete $D$ coordinates by using $\lfloor D/n\rfloor$ independent blocks of these indices and zero digits on the remaining $<n$ coordinates. At the corresponding points $x$ use the actual translated coordinates in $K$ and zeros on the padding. Take only indices with $2\|v(x)\|_2^2$ in one interval of width $1/m$, retaining at least the fraction $1/(1+mD)$.
+
+If a tuple of retained indices satisfies (3), then the actual second differences have circular sup norm at most $1/m$. For all large $m$, compactness gives the common half condition for the first and third points on every block. Write $u=v(x_0)$, $w=v(x_2)$, $y=v(x_1)$. We have
+\[
+ \|u+w-2y\|_\infty\le 1/m.
+\]
+Indeed $u+w-2y$ agrees with $x_0+x_2-2x_1$ modulo one because the endpoints use the same half, and its coordinates have magnitude at most $1-2r$. Thus for $1/m<2r$ no nonzero integer can be the nearest integer. Now
+\[
+ 2\|u\|^2+2\|w\|^2-4\|y\|^2
+ =\|u-w\|^2+(u+w-2y)\cdot(u+w+2y).
+\]
+The left side is at most $2/m$ and the dot product has magnitude at most $2D/m$. This gives the required distance since $\|x_0-x_2\|_2^2\le(2+2D)/m$. The common grid translation cancels in circular distances. Consequently
+\[
+ P_m\ge\frac{|K|^{\lfloor D/n\rfloor} m^{-(D\bmod n)}}{1+mD}.
+\]
+Here $n,K$ stay fixed while $m\to\infty$. Both the padding loss and the interval count cost $o(D)$ in the logarithm. Send $\gamma$ up to $\Lambda_k$.
+
+\paragraph{The optional integer condition.}
+For $X=m^D$, an integer $k$-term-free set of density $\exp(-O(\sqrt{\log X}))$ exists. For example take $s=\lceil\sqrt{\log X}\rceil$ digits in base $Q=\lfloor X^{1/s}\rfloor$, all digits below $\lceil Q/2\rceil$, and retain a most frequent sum of their squares. A midpoint equation has no carries and equal squared norms force equal endpoints. There are at most $1+sQ^2$ levels, giving the stated bound since $Q\ge X^{1/s}/2$ for large $X$. Intersect an encoding of a maximizing $S$ with a translate of such a free set, averaging over $2X-1$ shifts. The retained fraction is at least $\rho_k(X)/2$ if an extremizer is used. Since $\sqrt{\log X}=o(D)$ this proves both remaining limits in (4). In particular any attempt to impose (3) and its endpoint conclusion on an unrestricted extremizer at these parameters must lose at least the fraction $1-\exp(-(b_k+o(1))D)$ of the points.
+
+\section{Products with a specified dimension range}
+For a block $(H,f)$ in dimension $D$, a certified slab at length $N$ is the part where $f$ lies in an interval of width $W>0$, provided some $\theta\in\mathbb T^D$ has
+\[
+ \|2h\theta\|_{\mathbb T,2}^2>2W \qquad(1\le h<N).                        \tag{5}
+\]
+The norm takes shortest coordinate representatives. Sampling $j\theta+\beta$ at $0\le j<N$ produces a free hit set for every translation $\beta$ by (1), because an integer progression of step $h$ gives the endpoint difference $2h\theta$. Its expected density is the Haar mass of the slab. Thus every such mass is at most $\rho_k(N)$.
+
+For any fixed block in dimension $d$ with $0<|H|=e^{-ad}$ and $0\le f\le B$, take $q$ copies and put $D=qd$. With $L=\log N$, a uniform $\theta$ has probability at most
+$(N-1)(2\sqrt{2W})^D<1$ of violating (5) for $W=e^{-2L/D}/32$. Some slab has mass at least $e^{-aD}/(1+qB/W)$. Take $D$ to be the nearest positive multiple of $d$ to $\sqrt{2L/a}$, giving an upper bound on the logarithmic loss of
+\[
+ aD+2L/D+O_{H,f}(\log L)=\sqrt{8aL}+O_{H,f}(\log L).             \tag{6}
+\]
+In particular $\limsup_N \log(1/\rho_k(N))/\sqrt L\le\sqrt{8b_k}$, by optimizing over fixed blocks.
+
+Fix $0<c<\sqrt{2/b_k}$. For a nonempty finite list $\mathcal B$ of positive-measure blocks let $M_{\mathcal B,c}(N)$ be the supremum of certified slab masses in arbitrary products from this list with summed functions and $D\ge c\sqrt L$. Then
+\[
+ \inf_{\mathcal B}\liminf_{N\to\infty}
+ \frac{\log(1/M_{\mathcal B,c}(N))}{\sqrt L}
+ =
+ \inf_{\mathcal B}\limsup_{N\to\infty}
+ \frac{\log(1/M_{\mathcal B,c}(N))}{\sqrt L}
+ =\sqrt{8b_k}.                                                      \tag{7}
+\]
+Both infima are over lists fixed before $N$ varies. The upper bounds follow from (6) since $a$ can approach $b_k$ from above.
+
+\paragraph{Converse assuming the lemma of Section 5.}
+The law of $f$ conditional on a point lying in a fixed block has a Lebesgue density. Indeed, apply the next lemma on lines parallel to one coordinate and use Fubini. Fix $A>0$. For each block of dimension $d$ keep the part of its probability density bounded by a large common $C_A$, so the discarded mass is at most $e^{-Ad}$. This is possible for the finite list. In a product, decompose according to the first kept factor, or no such factor. If any factor is kept, convolution against the remaining measures bounds the mass of a width-$W$ interval by $C_A W$ per possible first factor. For no kept factor the bound is $e^{-AD}$. Multiplying by the product volume bounds any slab by
+\[
+ e^{-b_k D}(D C_A W+e^{-AD}).                                      \tag{8}
+\]
+Partition each circle into $Q=\lfloor (N-1)^{1/D}\rfloor$ equal arcs. Two of the $N$ multiples $2j\theta$ fall in one cell, giving $2W<D/Q^2$ by (5). Hence $W\le 8D e^{-2L/D}$ for $N\ge2$. For $D\ge \sqrt{8L/b_k}$ the volume alone suffices. For smaller $D\ge c\sqrt L$, choose $A$ with $Ac>\sqrt{8b_k}$. Now (8) and $b_kD+2L/D\ge\sqrt{8b_k L}$ prove the lower bound in (7). This proof permits even a varying list if the truncation bound used in (8) holds uniformly at the chosen $A$.
+
+\section{A regularity lemma on a measurable domain}
+\paragraph{Lemma.}
+Let $E\subset[0,1]$ be Borel and let $g:E\to\mathbb R$ be Borel. Suppose
+\[
+ 2g(y_1)<g(y_0)+g(y_2)                                             \tag{9}
+\]
+for every nonconstant real arithmetic progression $y_0,\ldots,y_{k-1}$ in $E$, in either direction. Then $g$ sends Lebesgue measure on $E$ to an absolutely continuous measure. In fact at almost every $x\in E$ there exist $a_x,h_x>0$ such that
+\[
+ |g(y)-g(x)|\ge a_x|y-x|
+ \quad\text{for all }y\in E,\quad |y-x|<h_x.                       \tag{10}
+\]
+This one-dimensional assertion uses the extension to $k$ terms in every application of (9). We prove the averaging fact needed first.
+
+\paragraph{Densities of sums.}
+For every $0<c_0<1$ there exist $p_0$ and $b>0$ as follows. Let $X$ be uniform on any Borel $F\subset[0,1]$ of length at least $c_0$ with mean $\mu$. For $p\ge p_0$ the density of a sum of $p$ independent copies, taken as the convolution, is at least $b/\sqrt p$ on $[p\mu-1,p\mu+1]$.
+
+To check uniformity write $\phi(t)=\mathbb E e^{it(X-\mu)}$, $\sigma^2=\operatorname{Var} X$. We have $c_0^2/32\le\sigma^2\le1$ since $|X-\mu|<c_0/4$ has probability at most $1/2$. Taylor expansion with bounded third moment gives $\phi(t)=1-\sigma^2t^2/2+O(|t|^3)$, hence $|\phi(t)|\le e^{-u t^2}$ for $|t|\le t_0$, with $u,t_0>0$ depending only on $c_0$. For $|t|\ge t_0$ and any phase, the portion of $[0,1]$ mapped by $t(x-\mu)$ within an angle $\delta$ of the phase has length at most $\delta/\pi+4\delta/t_0$. Choose $\delta>0$ small enough to make this below $c_0/2$. Taking the phase of $\phi(t)$ gives $|\phi(t)|\le(1+\cos\delta)/2<1$. By Plancherel, $\int|\phi|^2\le 2\pi/c_0$. Thus Fourier inversion outside $[-t_0,t_0]$ contributes exponentially little. Inside, set $t=s/\sqrt p$. Uniformly on bounded $s$ and $|z|\le1$,
+\[
+ e^{-itz}\phi(t)^p=e^{-\sigma^2s^2/2}+o(1).
+\]
+The integrable majorant $e^{-u s^2}$ and the uniform Gaussian tail bounds show the density at $p\mu+z$, multiplied by $\sqrt p$, is $1/(\sqrt{2\pi}\sigma)+o(1)$ uniformly. For $p\ge2$ convolution is continuous, so these are pointwise inequalities.
+
+\paragraph{Lower values at a small scale.}
+No level set of $g$ has positive measure. At a density point of such a set, a sufficiently small interval of steps has a positive fraction with all $k$ terms starting there in the same set, by a union bound, contradicting (9). For almost every $x\in E$ there are $c_0>0$ and arbitrarily small dyadic $R>0$ for which, with some sign $\sigma\in\{-1,1\}$ and number $\eta>0$,
+\[
+ F=\{s\in[0,1]:x+\sigma Rs\in E,\ g(x+\sigma Rs)\le g(x)-\eta\},
+ \qquad |F|\ge c_0.                                                \tag{11}
+\]
+Indeed at each dyadic scale the points having less than $\delta R$ of strictly lower values in their own dyadic interval have total measure at most $\delta$, by ranking within each interval using the atomless value distribution. Points eventually always in that exceptional set have measure at most $\delta$. Let $\delta$ decrease to zero along a sequence. At each good scale choose the better side and use continuity of measure as $\eta\downarrow0$ to take $c_0=\delta/4$.
+
+Take such an $x$ which is a density point. Choose a power of two $q\ge16$ with $q/16\ge p_0(c_0)$ and choose
+\[
+ 0<\epsilon<\min\left\{\frac{1}{100k^2},
+ \frac{bc_0^2}{4k^2 q^{5/2}}\right\}.
+\]
+Take $R$ in (11) small enough that in normalized coordinates $s\mapsto x+\sigma Rs$, writing $E'$ for the preimage of $E$, we have
+$|[-v,v]\setminus E'|\le\epsilon v$ for $0<v\le2k$. Denote the normalized function by $G(s)=g(x+\sigma Rs)$. Both $0$ and $F$ lie in $E'$.
+
+\paragraph{A complete binary tree.}
+For $\mu=\mathbb E X$ with $X$ uniform on the $F$ of (11), we claim
+\[
+ G(s)\le G(0)-\eta/16
+ \quad(s\in E'\cap[\mu/8,5\mu/8]).                                 \tag{12}
+\]
+Fix $s$ in this range and let $p$ be the nearest integer to $qs/\mu$. Then $q/16\le p\le q$ and $|qs-p\mu|\le1$. In a complete binary tree with $q$ leaves put $p$ independent copies of $X$ on leaves with at least one in each half. Fill all remaining leaves with zeros. Each parent is the average of its two children. Require the sum of the random leaves to be exactly $qs$. The root then equals $s$. The sum density there is at least $b/\sqrt q$.
+
+At each internal node with children $u,v$, require $u+j(v-u)/2\in E'$ for $j=0,\ldots,k-1$. Each tested affine form takes values in $[-2k,2k]$ and its leaf coefficients are integer multiples of $1/q$. For a proper subtree, at least one random leaf is outside it. Hence either the form is identically zero or two random coefficients differ by at least $1/q$. At the root the same conclusion holds except for $j=1$, where the value is the prescribed $s$. This uses the split of the random leaves across the two halves.
+
+Here and below, a density contribution at the fixed sum means integration over $p-1$ variables with the last set equal to $qs$ minus their sum, using the product of all $p$ densities. Any variable can be eliminated by a change of coordinates of absolute determinant one. For a form with two differing coefficients, eliminate one of the two variables. Holding the other $p-2$ fixed, the remaining variable among this pair sees a slope of magnitude at least $1/q$. Within the support of the product density, the length on which the form misses $E'$ is therefore at most $2kq\epsilon$. The two selected densities are each at most $1/c_0$, and the remaining densities integrate to one. The total excluded density over at most $kq$ tests is at most $2k^2q^2\epsilon/c_0^2<b/\sqrt q$. There is a realization with every test met. Apply (9) at every node, using equality for equal children. This proves (12) because at least $q/16$ leaves have function value at most $G(0)-\eta$.
+
+\paragraph{Propagation to the point.}
+Put $a=\mu/8$, $B=5a$, $C=\eta/(16B)$. We have $G(t)\le G(0)-Ct$ on $E'\cap[a,B]$. If this holds with lower endpoint $a'\le a$, extend to $t\in E'\cap[3a'/4,a')$. Choose $h\in(0,a'/8]$ so that $E'$ contains the three progressions with terms given for $0\le j<k$ by
+\[
+ t+(j-1)h,\qquad j(t+h),\qquad j(t-h).
+\]
+Fixed entries are $0$ or $t$. Every other entry has slope of magnitude at least one in $h$, and all entries lie in $[-2ka',2ka']$. The excluded length is at most $6k^2\epsilon a'<a'/8$. Since $2(t\pm h)\in[a',B]$, apply (9) first to the last two progressions and then to the first. This gives $G(t\pm h)\le G(0)-C(t\pm h)$ and hence $G(t)\le G(0)-Ct$. Iteration gives it down to zero.
+
+For $0<t<B/2$ with $-t\in E'$, take $h\in(0,t/4]$ so that the progressions
+\[
+ (j-1)h,\qquad -t+j(t+h),\qquad -t+j(t-h)
+\]
+lie in $E'$. The same exclusion bound works with $t$ replacing $a'$. The points $t\pm2h$ are in $(0,B]$. Applying (9) gives
+$2G(0)\le G(h)+G(-h)\le G(-t)+G(0)-Ct$.
+This proves (10) with $a_x=C/R$, $h_x=RB/2$.
+
+Finally group the good points by $a_x,h_x\ge1/n$ and subdivide the domain into intervals of length less than $1/n$. The inverse of $g$ on each resulting piece is $n$-Lipschitz, so the preimage there of any null set has outer measure zero. Countably many pieces suffice. This proves the lemma and (7).
+
+\section{A reverse construction in one dimension}
+There is one fixed circle block $(H,f)$, depending on $k$, such that for every $N\ge2$ its largest certified slab mass, interpreted as a supremum $M(N)$, satisfies
+\[
+ \frac{c_*\rho_k(N)}{(\lceil\log_2N\rceil)^2}
+ \le M(N)\le \rho_k(N)                                             \tag{13}
+\]
+for an absolute $c_*>0$. In particular, the two logarithmic losses differ by $O(\log\log N)$ for large $N$. This is compatible with absolute continuity, which supplies no uniform power bound on the mass of a short interval.
+
+\paragraph{Separate all dyadic scales.}
+For each integer $j\ge1$, choose an extremizer $A_j\subset[0,2^j)\cap\mathbb Z$. Group indices by $16^b\le j<16^{b+1}$, $b\ge0$. Put
+\[
+ u_b=3^{-b}/8,\quad n_b=4b+4,\quad h_b=u_b/(8\cdot3^{n_b}).
+\]
+In group $b$ assign distinct integers $t_j$ with $n_b$ ternary digits all zero or one. There are $2^{n_b}=16^{b+1}$ choices. Reserve
+\[
+ I_j=u_b+h_b(t_j+[0,1/4))\subset [u_b,9u_b/8].
+\]
+All intervals are in $[0,1/4)$, so every modular midpoint among their points is an ordinary one. The endpoints of such a midpoint must belong to the same group. Indeed if the larger endpoint belongs to group $b$ and the smaller to a later group, the average lies between $u_b/2$ and $3u_b/4$, outside all groups. When the endpoints are in one group their average is in that group. At the next level the fractional parts in $[0,1/4)$ force an exact midpoint of the $t_j$. It is constant, by reading the ternary digits without carries. Thus each midpoint lies within a single interval $I_j$.
+
+\paragraph{Encode the input sets.}
+With $L_j$ the left endpoint of $I_j$, keep for each $a\in A_j$ the cell
+\[
+ L_j+\frac{h_b}{4\cdot2^j}(a+[0,1/4)).
+\]
+Let $H$ be the union of all such cells and set $f(x)=2(x-\ell)^2$ on each, where $\ell$ is its own left endpoint. In a retained modular $k$-term progression all terms belong to one $I_j$ by consecutive midpoints. The cell indices form an integer progression by the same fractional-part argument, and hence are all equal by freeness of $A_j$. The quadratic on that cell gives (1).
+
+Take $j=\lceil\log_2 N\rceil$. The slab $0\le f\le 1/(16N^2)$ contains all cells for this $j$ because each has length $h_b/(16\cdot2^j)$. It is certified by $\theta=1/(2N)$, for which $\|2h\theta\|_{\mathbb T}\ge1/N$ for $1\le h<N$. Its mass is at least
+\[
+ (h_b/16)\rho_k(2^j)\ge (h_b/32)\rho_k(N).
+\]
+Here $r_k(2^j)\ge r_k(N)$ and $2^j<2N$. Finally
+$h_b=3^{-5b}/(64\cdot3^4)\ge j^{-2}/(64\cdot3^4)$ since $3^5<16^2$. This proves (13) with $c_*=1/(2048\cdot3^4)$, using the general translation bound for the upper inequality.
+
+\section{Scope and checks}
+The finite criterion (4) determines the optimal rate of the block volumes in a model. The converse (7) concerns a Haar average over translations and a uniform separation test. It gives no bound on an exceptional translation. Equation (13) shows that a sharp converse for completely arbitrary measurable blocks including one-dimensional ones would itself constrain the true interval loss. Its use of a sequence of interval extremizers prevents treating that equation as a solution.
+
+For $k\ge5$ the elementary higher-degree construction (P2) of the local digit manuscript already gives $\log(1/\rho_k(N))=o(\sqrt{\log N})$. Thus (7) and (13) give genuinely different coefficients in that range. No such separation is proved here for $k=3,4$. For all $k$ the limit $\rho_k(2N)/\rho_k(N)\to1$, an independently evaluated matching upper estimate and an equivalent remain outside the conclusions.
+
+The comparison is with the local torus converse (T15)--(T17), the digit construction (P2), and Section 7 of the local tower note. The arguments above use the Lebesgue density theorem, regularity of Lebesgue measure, Fubini, Plancherel and Fourier inversion. All finite-grid and tree arguments are given directly. The accompanying exact checks test the finite identities and obstructions at sample parameters. They supply no numerical estimate for $\Lambda_k$ and no extrapolation to the true extremal sizes.
+\end{document}

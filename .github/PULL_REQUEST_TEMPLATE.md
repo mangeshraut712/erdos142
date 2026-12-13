@@ -7,7 +7,7 @@ Briefly describe the contribution: audit, new finite verifier, identity proof, o
 
 ## Mathematical Claims and Boundaries
 
-- [ ] Does **not** claim an asymptotic theorem for $r_4(N)$ or close official Erdős #142 unless formally peer-reviewed.
+- [ ] Distinguishes partial results, external theorems, and unresolved steps toward the equivalent.
 - [ ] Explicitly states all hypotheses (cyclic group $\mathbb{F}_p$, interval/Bohr host, relative density $a$, weight $w$).
 - [ ] Any failed approaches or obstructions are documented in `FAILED_APPROACHES.md`.
 
@@ -18,7 +18,7 @@ Briefly describe the contribution: audit, new finite verifier, identity proof, o
 - [ ] `python verification/check_repository.py` passes with zero errors.
 - [ ] `python verification/generate_dashboard.py --check` passes.
 - [ ] `python -m unittest discover tests` passes.
-- [ ] Latest checkpoint hashes updated via `python verification/update_checkpoint_hashes.py`.
+- [ ] Latest checkpoint hashes updated via `python verification/update_checkpoint_hashes.py --tracked`.
 
 ## Commits & Attribution
 

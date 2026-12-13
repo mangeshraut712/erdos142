@@ -1,0 +1,199 @@
+\section{How much density can a torus slab certify?}
+\label{sec:official142-torus-converse}
+
+Let $L=\log N$. For the curved three-sheet blocks of (T12), let
+$M(N)$ be the supremum of the Haar measures of single slabs of width
+$W$ in any product of $r\ge1$ such blocks. Use the sum of their stated
+functions $F$, and require a rotation satisfying
+$\|4h\theta\|_{\mathbb T,2}^2>4W$ for $1\le h\le N$, as in that proof.
+The block parameters may differ across the product within the ranges of
+(T12). Then, with $A=\log(1/g_*)$,
+\[
+ 2\sqrt{AL}-O(\log(2+L))\ \le\ \log(1/M(N))
+       \ \le\ 2\sqrt{AL}+O(L^{1/4}).                              \tag{T15}
+\]
+Thus the leading constant computed there is sharp for the density
+obtained by averaging the translation of this construction.
+
+\paragraph{Area of a thin interval of function values.}
+On a compact convex planar chart, let $f$ be continuous and suppose
+$f(u)-c\|u\|_2^2$ is convex with $c>0$. The area where $f$ lies in an
+interval of length $W$ is at most $\pi W/c$, independently of the
+interval and the chart. Indeed choose a minimizer $u_0$ on the chart.
+Along each ray from $u_0$, the convex function
+$f(u_0+t v)-ct^2$ for $\|v\|_2=1$ has nonnegative initial right slope.
+This follows from the minimum of $f$ at $u_0$, since subtracting $ct^2$
+preserves that slope. The function is therefore nondecreasing. If
+two radii $t_1\le t_2$ on the ray have values in the interval, then
+$c(t_2^2-t_1^2)\le W$. Integrating the polar area element $t\,dt$
+over this part of the ray and over all directions gives the assertion.
+
+On the unit square in (T12), $F(u)-\|u\|_2^2$ is convex. Its terms
+are affine functions, a positive multiple of $S^2$, and a positive
+mixture of positive parts of affine functions. The same extension
+works on every sheet. Normalized area scales by $1/4$ per sheet.
+Even if all four sheets were used, their combined mass in one such
+interval would be at most $\pi W$. Condition on the coordinates of
+all blocks except the first. Each remaining block has mass at most
+$g_*$ since the guard only removes points from its limiting template.
+The full slab therefore has mass at most $\pi W g_*^{r-1}$.
+
+In any dimension $d$, put $Q=\lfloor N^{1/d}\rfloor$ and divide each
+coordinate circle into $Q$ equal intervals. Two of $0,v,\ldots,Nv$
+lie in the same product box. For some $1\le h\le N$ this gives
+$\|hv\|_{\mathbb T,2}^2\le d/Q^2\le4dN^{-2/d}$. Applying this in
+$d=2r$ with $v=4\theta$ gives $W\le 2r N^{-1/r}$. Thus the mass is
+at most $2\pi r\exp(-A(r-1)-L/r)$. If $r\le4\sqrt{L/A}$ use
+$Ar+L/r\ge2\sqrt{AL}$. For larger $r$, use $Ar/2>2\sqrt{AL}$
+and the boundedness of $r\exp(-Ar/2)$. These bounds prove the left
+side of (T15). The slabs and rotations already exhibited in (T12)
+prove its right side. Averaging over a uniform initial translation
+gives precisely $N$ times the slab mass as the expected population.
+An individual translation can have a different population.
+
+\paragraph{An exponential volume restriction in arbitrary dimension.}
+There is a separate restriction on designing higher-dimensional
+blocks. Let $H\subseteq\mathbb T^d$ be measurable and suppose there
+is a real function on it with strictly positive midpoint defect on
+every retained triple $z-h,z,z+h$ with nonzero $h$ of prime order
+$p$, for infinitely many primes $p$. The function can depend on $p$.
+Then
+\[
+ \mu(H)\le B^d,\qquad
+ B=\inf_{u>0} e^{u/3}\frac{1-e^{-u}}{u}<1 .                       \tag{T16}
+\]
+For instance a quadratic defect bound that detects every shift except
+those killed by a fixed nonzero integer satisfies the prime-order
+hypothesis. The positivity here is required on the specified torsion
+triples. An assertion restricted to almost every shift in Haar measure
+would need a separate argument.
+
+To prove (T16), consider a translate of the subgroup
+$(\tfrac1p\mathbb Z/\mathbb Z)^d$. Write $S\subseteq\mathbb F_p^d$
+for the points on this translate belonging to $H$ in grid coordinates.
+In $S^t$, partition the words by their multiplicities of the individual
+letters of $S$. Within one class the sum of the function values is
+constant. A nonconstant three-term progression there has nonnegative
+defect in every coordinate and positive defect in a changing
+coordinate. The resulting contradiction shows each class is
+three-term-progression-free. Some class has size at least
+$|S|^t/(t+1)^{|S|}$ when $S$ is nonempty.
+
+For completeness take an odd prime $p$ and a three-term-progression-free
+set $C\subseteq\mathbb F_p^n$. On $C^3$ the polynomial
+\[
+    \prod_{i=1}^n(1-(x_i-2y_i+z_i)^{p-1})
+\]
+is one on $x=y=z$ and zero elsewhere. Its terms have total degree
+at most $(p-1)n$. Each variable has exponent at most $p-1$. For at
+least one of $x,y,z$ the total exponent is at most $(p-1)n/3$.
+Assign each term to one such group, then collect like monomials
+in that group. This represents the diagonal indicator as at most
+$3m_n$ terms, each a function of one group times a function of the
+other two, where $m_n$ counts exponent vectors in
+$\{0,\ldots,p-1\}^n$ of sum at most $(p-1)n/3$.
+
+Such a representation of the diagonal needs at least $|C|$ terms.
+Indeed, if there are $j$ terms with a single $z$ factor, choose
+a vector on $C$ orthogonal over $\mathbb F_p$ to those $j$ factors
+and supported on at least $|C|-j$ sites. If $j\ge |C|$ the claim is
+immediate. Otherwise the orthogonal space has dimension at least
+$|C|-j$, and one can prescribe ones on a full set of pivot coordinates.
+Contraction with this vector gives a diagonal matrix of rank at least
+$|C|-j$. Each remaining term contributes rank at most one.
+For $0<x<1$ we consequently have
+\[
+ |C|\le 3m_n\le 3\left(x^{-(p-1)/3}
+                         \sum_{j=0}^{p-1}x^j\right)^n .
+\]
+Use $n=dt$ in the preceding word class and take $t$th roots, then
+$t\to\infty$ at fixed $p,d,S$. The polynomial count of classes and
+the factor three disappear. Averaging the size of $S$ over grid
+translations gives $p^d\mu(H)$, so
+\[
+ \mu(H)^{1/d}\le x^{-(p-1)/3}\frac{1+x+\cdots+x^{p-1}}p .
+\]
+Take $x=e^{-u/p}$ for any fixed $u>0$ and let the allowable primes
+tend to infinity. The geometric average tends to
+$(1-e^{-u})/u$, proving (T16). Its bound is strictly below one,
+as can be seen at $u=2$.
+
+\paragraph{What a cover by rectifiable pieces can prove.}
+The same argument identifies a limitation of partitioning the interval's
+digit vectors into pieces and applying a finite-field bound on each piece.
+For a fixed odd prime $p$ let $a_n$ be the largest progression-free
+cardinality in $\mathbb F_p^n$ and $K_p=\sup_{n\ge1}a_n^{1/n}$.
+Products give $a_{n+m}\ge a_na_m$, and $a_n^{1/n}\to K_p$.
+Indeed $a_{jn+r}\ge a_n^j$ for $0\le r<n$, and one may then take
+the supremum over $n$. Define $s_n$ as the largest size of a subset
+supporting a real function of strictly positive defect on every
+nonconstant progression in the subset. The word-class proof gives
+\[
+                 a_n\le s_n\le K_p^n,\qquad
+                 \lim_{n\to\infty}s_n^{1/n}=K_p.                  \tag{T17}
+\]
+For the first inequality a progression-free set satisfies the
+condition vacuously. For the second use a class of size at least
+$s_n^t/(t+1)^{s_n}$ in dimension $nt$ and the definition of $K_p$.
+
+If a piece $S\subseteq\mathbb F_p^n$ admits an injection into the
+integers taking each midpoint relation in $S$ to an integer midpoint
+relation in the same order, its size is at most $s_n$. Squaring the
+values of the injection supplies the required strict defect. Thus even
+a fractional cover of $\mathbb F_p^n$ by such pieces has total weight
+at least $p^n/K_p^n$, by counting all covered points with multiplicity.
+In particular, for any bijection between the $p^n$ digit vectors and
+an integer interval, a cover on which that bijection preserves the
+required midpoint relations has the same cost. Bounding the occupied
+part of each piece just by $a_n$, then summing its weight, gives a
+numerical upper certificate of at least $p^n a_n/K_p^n=p^n\exp(-o(n))$.
+For fixed $p$ this procedure alone cannot give a saving $\exp(-c n)$
+with fixed $c>0$. It can still leave subexponential savings, of the
+kind involved in the interval problem. For $p=3$ one has $s_n=a_n$
+exactly, since the three cyclic choices of midpoint on a line have
+defects summing to zero. Every such rectifiable piece in base three
+is already progression-free in its grid coordinates. Summing the cap
+bound on the pieces then gives a certificate at least $3^n$ at
+every finite dimension.
+
+\paragraph{Implication for a family of slab constructions.}
+Suppose a dimension-$d$ template satisfies (T16). Suppose also that
+on fixing all but two coordinates the retained set is covered by at
+most $J$ convex planar charts in ordinary unit-square coordinates,
+each admitting an extension of the slab function satisfying the
+planar curvature condition with the same $c>0$. Assume
+$J/c\le C(1+d)^K$ with $C,K$ independent of $d,N$. For a width-$W$
+slab $H_W$, require a rotation with
+$\|s h\theta\|_{\mathbb T,2}^2>c_0W$ for $1\le h\le N$, where $s$
+is a nonzero integer and $c_0>0$ is fixed. The preceding bounds give
+\[
+ \mu(H_W)\le\min\{B^d,\ C'(1+d)^{K+1}N^{-2/d}\}.
+\]
+Writing $b=\log(1/B)$ and splitting at $d=\sqrt{2L/b}$ gives
+$\log(1/\mu(H_W))\ge\sqrt{2bL}-O(\log(2+L))$. If the template
+is a product of blocks of bounded dimension, each satisfying (T16),
+and the function is their sum, it suffices that one block of
+dimension $d_0$ has the chart condition. Conditioning on the other
+blocks supplies an additional factor $B^{d-d_0}$ in the second bound.
+In this case $bd+2L/d\ge2\sqrt{2bL}$ gives the stronger lower
+coefficient $2\sqrt{2b}$, with the same logarithmic error, by the
+large-dimension split used for (T15). These restrictions concern
+the Haar density of a single slab with a uniform short-return
+certificate. They leave the unrestricted extremal function open.
+
+For two-dimensional blocks with strictly positive defect also at
+nonzero three-torsion steps, the finite grid gives a stronger numerical
+restriction. Five points in $\mathbb F_3^2$ determine ten unordered
+pairs. If no three were on a line, each of the four directions could
+account for at most two disjoint pairs. Hence every five points
+contain a line. The defects at the three possible midpoints of such
+a line sum to zero. Thus each grid slice of the block has at most four
+points and its Haar mass is at most $4/9$. For products of these
+two-dimensional blocks, under the chart and short-return conditions
+above, the proof of (T15) now gives
+\[
+ \log(1/\mu(H_W))\ge 2\sqrt{\log(9/4)\log N}-O(\log(2+\log N)).
+\]
+This applies even if the shapes of the individual blocks vary with
+$N$. The coefficient $2\sqrt{\log(9/4)}$ is a lower bound on the
+loss for that method. Its attainability is a separate question.

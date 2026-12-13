@@ -1,0 +1,206 @@
+\section{An additive energy bound at every interval length}
+\label{sec:official142-extremizer-energy}
+
+Fix $k\ge3$. For a finite nonempty $k$-term-progression-free set
+$A\subset\mathbb Z$ write $m=|A|$ and define its additive energy by
+\[
+ E(A)=\#\{(y,x,c,u)\in A^4:y+x=c+u\}=\alpha m^3 .
+\]
+Thus $0<\alpha\le1$. We prove the finite comparison
+\[
+             r_k\big(\lceil17280m/\alpha^4\rceil\big)
+                    \ \ge\ \alpha m/16.                            \tag{E6}
+\]
+In particular fix $0<\eta\le1$ and suppose $A\subset[0,N)$ with
+$m\ge\eta r_k(N)$. Put $\rho=m/N$ and $s=\lceil\log_2 k\rceil$.
+At every sufficiently large $N$ we have
+\[
+ \frac{E(A)}{m^3}\le
+   \rho^{1/5}\exp\!\left(O_{k,\eta}
+       \big((\log(1/\rho))^{1/s}\big)\right).                       \tag{E7}
+\]
+The exponent $1/5$ comes from converting frequent additive relations
+to subsets with small sumsets and projecting these subsets by (G10).
+We give the counting argument in full.
+
+\paragraph{Choosing subsets by the number of available partners.}
+Let $S$ consist of sums having at least $\alpha m/6$ ordered
+representations in $A+A$, and $D$ of differences with at least
+$\alpha m/6$ ordered representations in $A-A$. Thus $D=-D$ and
+$|S|,|D|\le6m/\alpha$. Retain the quadruples in the energy count
+satisfying
+\[
+                 y+x\in S,\qquad y-c\in D,\qquad x-c\in D.
+\]
+Each test discards at most $\alpha m^3/6$ quadruples. For instance
+when $y-c$ fails, each of the $m^2$ choices of $(y,c)$ has fewer
+than $\alpha m/6$ choices of $(u,x)$ with $u-x=y-c$. The other
+tests follow by fixing $(x,c)$ or $(y,x)$. At least $\alpha m^3/2$
+quadruples remain.
+
+For $c\in A$ put $V_c=\{x\in A:x-c\in D\}$. For $y\in V_c$ let
+$X_c(y)$ consist of the $x\in V_c$ giving a retained quadruple,
+and put $q_c(y)=|X_c(y)|$. The fourth entry $u=y+x-c$ is determined.
+Thus $\sum_c\sum_{y\in V_c}q_c(y)\ge\alpha m^3/2$.
+Call an ordered pair $(x,y)$ bad if
+\[
+       \#\{z\in A:x-z\in D,\ z-y\in D\}<\alpha m/8 .
+\]
+The count on the left is precisely the number of $c$ with $x,y\in V_c$
+by symmetry of $D$. Hence the total number of incidences of bad pairs
+in $V_c^2$, summed over $c$, is at most $\alpha m^3/8$.
+
+For each $c$ discard a row $y\in V_c$ if more than $q_c(y)/2$
+elements $x\in V_c$ give a bad pair $(x,y)$. This costs at most
+twice the total number of bad incidences in lost row weights.
+We keep the original partner sets $X_c(y)$ of the surviving rows,
+even when the row of a partner is discarded. Thus some $c$ has
+surviving rows $B$ of total weight at least $\alpha m^2/4$.
+Fix this $c$ and define
+\[
+       B_j=\{y\in B:q_c(y)\ge j\},\qquad 1\le j\le m .
+\]
+These sets satisfy
+\[
+ \sum_{j=1}^m |B_j|\ge\alpha m^2/4,\qquad
+ \sum_{j=1}^m |B_j+B_j|\le3456 m^2/\alpha^4.                       \tag{E8}
+\]
+
+For the second inequality, assign to each sum $w$ occurring in the
+nested sumsets the largest index $j$ for which $w\in B_j+B_j$.
+Fix one representation $w=y+y'$ at that index, ordering its terms
+so that $q_c(y)\ge q_c(y')$. At least $j/2$ members $x$ of $X_c(y)$
+have $(x,y')$ good, since $q_c(y)-q_c(y')/2\ge j/2$.
+For each such $x$ there are at least $\alpha m/8$ choices of $z$ giving
+\[
+        w=(y+x)-(x-z)-(z-y'),\qquad
+        (y+x,x-z,z-y')\in S\times D\times D .
+\]
+With $y$ fixed the first two labels recover $x,z$, so these triples
+are distinct. Different $w$ also have disjoint triples. The sum of
+the assigned indices equals $\sum_j|B_j+B_j|$ by nesting. Multiplying
+by $\alpha m/16$ gives at most $|S||D|^2\le216m^3/\alpha^3$,
+proving (E8).
+
+\paragraph{Projection and the change of scale.}
+Set $r_k(0)=0$. For any finite $k$-term-progression-free $B'$,
+(G10) gives $|B'|\le2r_k(5|B'+B'|)$ by using the sum test and
+$|B'|\le|B'+B'|$ for nonempty $B'$. This holds directly for
+cardinalities zero and one. Put $M=\lceil17280m/\alpha^4\rceil$.
+Splitting an interval gives $r_k(t)\le(1+t/M)r_k(M)$ for every
+integer $t\ge0$. By (E8),
+\[
+ \alpha m^2/4\le\sum_j|B_j|
+    \le2\left(m+\frac5M\sum_j|B_j+B_j|\right)r_k(M)
+    \le4m r_k(M),
+\]
+which proves (E6).
+
+Now assume the hypotheses of (E7). If $M>N/4$, then
+$\alpha^4\le4\cdot17281\rho$, which suffices. Otherwise put
+$q=\lfloor N/(2M)\rfloor\ge N/(4M)$. The product construction in
+(D2) and (E6) give
+\[
+       r_k(q)\le\frac{r_k(N)}{r_k(M)}\le\frac{16}{\eta\alpha},
+       \qquad q\ge\frac{\alpha^4}{4\cdot17281\rho}.
+\]
+Use (P2) in the form $r_k(q)\ge q\exp(-C_k(\log(2q))^{1/s})$.
+Since $q\le 1/\rho$ and $\rho\to0$ by (R1), the last display
+gives (E7) after taking fifth roots.
+
+\paragraph{Two consequences for representation counts.}
+For any $W\subset\mathbb Z$ with $|W|\le m$, the proportion of
+ordered pairs in $A^2$ whose sum lies in $W$ is at most
+$\sqrt{|W|E(A)}/m^2\le\sqrt\alpha$, by Cauchy--Schwarz.
+The same holds for differences, whose squared multiplicities sum
+to the same energy. In particular every fixed offset $h$ has
+at most $m^2\rho^{1/10-o(1)}$ ordered triples $a,b,c\in A$ with
+$a+c-2b=h$, uniformly in $h$, by taking $W=2\cdot A+h$.
+
+In the cyclic embedding of (G6) let $M'=2N+1$ and
+$\sigma=\max_{\xi\ne0}|\widehat{\mu_A}(\xi)|$.
+The fourth moment $\sum_\xi|\widehat{\mu_A}(\xi)|^4$ is
+$M'E(A)/m^4$ by orthogonality, since equality of two sums modulo
+$M'$ is ordinary equality. Fourier inversion thus gives
+\[
+     \|\mu_A^{*t}-1\|_\infty
+       \le \sigma^{t-4}(M'E(A)/m^4-1)
+       \le \sigma^{t-4}\rho^{-4/5-o(1)}
+       \qquad(t\ge4).                                             \tag{E9}
+\]
+For extremizers (G4) bounds $\sigma$ away from one. This reduces
+the logarithmic cost of the mixing estimate in (G6). The argument
+still allows $E(A)$ to exceed the Cauchy--Schwarz lower bound
+$m^4/(2N-1)$ by an unbounded factor and does not establish dyadic
+slow variation.
+
+\paragraph{Arbitrary finite sets and cyclic hosts.}
+There is also a bound in terms of cardinality alone. For every
+nonempty finite $k$-term-progression-free set $A\subset\mathbb Z$
+of size $m$,
+\[
+        \frac{E(A)}{m^3}
+        \le\left(16\cdot17282\,\frac{r_k(m)}m\right)^{1/5}.
+                                                                    \tag{E10}
+\]
+Indeed $r_k(M)\le(1+M/m)r_k(m)\le17282\,\alpha^{-4}r_k(m)$
+in (E6). Thus the normalized energy tends to zero by (R1),
+independently of the diameter of $A$. For $k=3$ it is at most
+$\exp(-c(\log m)^{1/6})$ for sufficiently large $m$, by (U24).
+
+Let $X$ be any nonempty subset of a finite cyclic group, $n=|X|$.
+Let $A\subseteq X$ be free of cyclic $k$-term progressions with
+nonzero step and satisfy $m=|A|\ge\eta R_k(X)$, using the maximum
+from (B1). Let $E_{\rm cyc}(A)$ count equality of ordered sums
+in the group. With $a=m/n$ we have
+\[
+ \frac{E_{\rm cyc}(A)}{m^3}
+      \le a^{1/5}\exp\!\left(O_{k,\eta}
+                      \big((\log(2/a))^{1/s}\big)\right).
+\]
+To see this, in a cyclic group of order $P$ choose by averaging
+a translate of $[0,\lceil P/2\rceil)$ meeting $X$ in $t\ge n/2$
+points. On translating back all second differences have magnitude
+at most $2(\lceil P/2\rceil-1)<P$, so an ordinary progression-free
+subset of these points is cyclically progression-free. The integer
+selection argument of (B1) gives such a subset of size at least
+$3r_k(t)/16\ge3r_k(n)/32$. Hence $m\ge(3\eta/32)r_k(n)$.
+Independently lift all of $A$ to $[0,P)$, obtaining an ordinary
+progression-free set $A_0$. Each cyclic sum has at most two possible
+integer lifts, so $E_{\rm cyc}(A)\le2E(A_0)$ by Cauchy--Schwarz.
+Apply the proof of (E7) with $N=n$ and $3\eta/32$ in place of
+$\eta$. The scale comparison there needs only the cardinality lower
+bound and (E6). Using $\log(2q)\le\log(2/a)$ also covers densities
+bounded away from zero.
+
+This bound holds for extremizers on every Bohr set regardless of
+rank. A restriction of an extremizer to a smaller host need not be
+near-extremal there. The replacement by a maximizer on each new
+host described after (B3) ensures the hypothesis at successive steps.
+
+\paragraph{Why the energy estimate alone does not bound the third moment.}
+Take $q=n\to\infty$. Some squared-norm level in
+$\{0,\ldots,q-1\}^n$ has cardinality $m\ge q^n/(nq^2)$ by counting
+the possible squared norms. Encode the level as integers $B$ in
+base $2q$. The digits of a three-term progression would themselves
+form progressions, since their second differences have magnitude
+less than $2q$. Strict convexity of the squared norm then forces
+equal endpoints. The ordinary energy is bounded by that of the box,
+\[
+ E(B)\le\left(\frac{2q^3+q}{3}\right)^n ,
+\]
+because sums have no carries and the one-digit sum multiplicities
+are $1,2,\ldots,q-1,q,q-1,\ldots,1$.
+Let $Q=\lceil(3/2)^n\rceil$, $M=Q(2(2q)^n+1)$, and place $A=Q\cdot B$ in
+$\mathbb Z/M\mathbb Z$. Equality of two sums and three-term
+progressions both lift from $A$ to $B$. With $d=m/M$ we obtain
+$d=3^{-n+o(n)}$ and
+\[
+  E_{\rm cyc}(A)/m^3\le (2/3)^{n+o(n)}<d^{1/3}.
+\]
+Nevertheless all popular differences in (U21) lie in $QG$ and
+the density on that coset is $Qd$. Thus (U22) gives
+$\int(1_A*\mu_Y)^3/d^3\ge0.999^3Q^2$ for every $Y$ satisfying
+(U21). Here $Md^C\to\infty$ for each fixed $C$. This example meets
+even the numerical saving in (E18) below and has a one-character density increment.
+It leaves open what the additional hypothesis of host maximality forces.

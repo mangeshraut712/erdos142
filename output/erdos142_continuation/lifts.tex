@@ -1,0 +1,236 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+\title{Short recurrences for long progression-free sets}
+\author{Private research note on Erd\H{o}s problem 142}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A short integral recurrence lets a quadratic restriction on a product of circles control many more slots than were prescribed. We project each continued sequence onto its polynomial part. This gives a family of lower bounds for the integer problem. For long progressions the dependence of the coefficient on the progression length is reduced, with the usual power of the logarithm unchanged. We also bound how far this particular recurrence method can go.
+\end{abstract}
+
+\section{Statement and order of limits}
+Let $r_k(N)$ be the maximum size of a subset of $[0,N)\cap\mathbb Z$ containing no $k$-term arithmetic progression with positive step. Use natural logarithms except where a base is indicated. Put
+\[
+ n=\lceil\log_2 k\rceil,\qquad
+ B_k=\limsup_{N\to\infty}
+    \frac{\log(N/r_k(N))}{(\log N)^{1/n}} .
+\]
+
+\paragraph{Theorem.}
+There are explicit choices of numbers $A_k$ with $B_k\le A_k$ for every fixed $k\ge3$ and
+\[
+                         A_k\le k^{3/8+o(1)}
+                         \quad(k\to\infty).                        \tag{1}
+\]
+Here $N$ tends to infinity first. A term that is negligible for fixed $k$ need not be uniform in $k$. We do not evaluate $B_k$ or claim it is positive.
+
+For comparison, the elementary iteration with restricted digit ranges in the earlier manuscript gives $n\,2^{(n-1)/2}(\log2)^{(n-1)/n}=k^{1/2+o(1)}$. This concerns a coefficient in a one-sided inequality. It is distinct from the exponent $1/n$ on $\log N$.
+
+\paragraph{Intermediate problem.}
+Let $R_{k,D}(N)$ exclude all nonconstant $k$-tuples of integer values of a real polynomial of degree at most $D$ on $0,\ldots,k-1$, allowing repetitions. Thus $R_{k,1}=r_k$. We take $D=1,2,4,\ldots$. A lift replaces $D$ by $2D$ and applies when $2D<k$. Write $E$ for the forward shift on sequences and $\Delta=E-1$. Vanishing of the $(D+1)$st differences is equivalent to polynomiality of degree at most $D$, by Newton interpolation.
+
+\section{An interval that forces an exact recurrence}
+Fix $k,D$ with $2D<k$. Let $H(z)$ be monic with integer coefficients, of degree $r\le k$, and divisible by $(z-1)^{D+1}$. Define
+\[
+ C=\frac12\sum_j |[z^j]H|.
+\]
+The positive and negative coefficient masses both equal $C$. Since $1$ is a repeated root, $C\ge2$. Assume that there is a common monic recurrence polynomial $G$ of degree at most $k$, with $G(1)=0$, for the squares of all real sequences satisfying $H(E)x=0$. Section 4 gives concrete choices.
+
+\paragraph{Forcing the recurrence.}
+Suppose $x_0,\ldots,x_{k-1}$ are in $[0,1/C)$ with $\Delta^{D+1}x$ integral wherever defined. Every available entry of $H(E)x$ is an integer of magnitude strictly less than one, hence zero. There is a unique real continuation to all nonnegative slots satisfying $H(E)x=0$, obtained by forward substitution. It still satisfies $\Delta^{D+1}x\in\mathbb Z$.
+
+For the last assertion, put $J(z)=H(z)/(z-1)^{D+1}$. The sequence $\Delta^{D+1}x$ satisfies the monic integer recurrence $J$. Its first $\deg J=r-D-1$ entries are already integral in the original word. If $J=1$ the sequence vanishes. This shorter recurrence is important when the original word has only $k=r$ slots.
+
+\paragraph{Recovering a real polynomial modulo one.}
+Write $H=(z-1)^m B$ with $B(1)\ne0$. The Euclidean algorithm over the rationals, followed by clearing denominators, gives integral polynomials $U,V$ and an integer $M>0$ with
+\[
+      U(z)(z-1)^{D+1}+V(z)B(z)=M.
+\]
+Hence on the entire continuation
+\[
+                Mx_j\equiv P(j)\pmod1,\qquad P=V(E)B(E)x.          \tag{2}
+\]
+Since $\Delta^m P=0$, this is a real polynomial of degree below $m$. Its degree might exceed $D$. We will use only its slow variation, then recover degree at most $D$ from the original congruences.
+
+\section{A thin interval for the sum of squares}
+Use $d$ such coordinates. Keep only points $x$ for which $\sum_i x_i^2$ belongs to one fixed interval of width $\exp(-d^{3/4})$. Also remove, in each coordinate, the points within $d^{-1/8}$ of a multiple of $1/M$. All constants in this section may depend on $H,G,D,k$.
+
+Take a retained $k$-tuple with integral $(D+1)$st differences in every coordinate. Continue each sequence by Section 2, and put
+\[
+             S_j=\sum_{i=1}^d x_{ij}^2,\qquad b_j=S_j-S_0.
+\]
+These are ordinary squares of real numbers. The sequence $b$ satisfies $G(E)b=0$ by linearity and $G(1)=0$. It has magnitude at most $\exp(-d^{3/4})$ on its first $k$ slots. With $L=2+\sum_j|[z^j]G|$, forward substitution gives $|b_j|\le L^j\exp(-d^{3/4})$. For
+\[
+ T=\left\lfloor\frac{d^{3/4}}{2\log L}\right\rfloor
+\]
+we have $S_j\le2d$ for $0\le j\le T$. In particular every continued coordinate there has magnitude at most $\sqrt{2d}$.
+
+\paragraph{Small real increments.}
+For each polynomial $P_i$ from (2), its fixed linear combination of continued values gives $|P_i(j)|=O(\sqrt d)$ up to $\lfloor T/2\rfloor$. Consequently
+\[
+               |P_i(j+1)-P_i(j)|=O(d^{-1/4})\quad(0\le j<k-1).   \tag{3}
+\]
+Indeed interpolate $P_i(Tu)$ at the $m$ points $u=\lfloor lT/(2m)\rfloor/T$, $0\le l<m$. For large $T$ the points are separated by $1/(4m)$ or more. The derivatives of their Lagrange basis polynomials on $[0,1/2]$ are bounded solely in terms of $m$. Dividing the resulting derivative bound by $T$ proves (3).
+
+Let $y_{ij}=\{Mx_{ij}\}$ denote fractional part. Each retained $y_{ij}$ stays at distance at least $M d^{-1/8}$ from the boundary of $[0,1)$. Thus the increments in (3) cannot pass across the boundary. They equal the real increments of $y$ on the original $k$ slots. Its $(D+1)$st differences are integers with magnitude bounded by $2^D$ times the largest increment, hence eventually vanish. This establishes ordinary polynomiality for every retained tuple.
+
+\section{Producing a short recurrence for squares}
+A monic recurrence with nonzero constant term and distinct complex roots $\alpha_i$ of multiplicities $m_i$ has solutions spanned by $j^l\alpha_i^j$ for $0\le l<m_i$. Indeed $E-\alpha_i$ lowers the polynomial degree in that component, while $E-\alpha_j$ for a different root acts invertibly there. Applying all other root factors isolates any one component and proves independence. The dimension is the order of the recurrence by forward substitution.
+
+\paragraph{Taking powers.}
+Let $P$ be a monic integer polynomial with nonzero constant term, degree $r_0$ and multiplicity at least $h\ge1$ at one. Put
+\[
+ b=\lceil(D+1)/h\rceil,\qquad H=P^b.
+\]
+Use $m_i$ now for the multiplicities of $P$. Products of two solutions for $H$ are sums of terms $(\alpha_i\alpha_j)^l$ times polynomials in $l$ of degree at most $b(m_i+m_j)-2$. Therefore the following recurrence for squares suffices, even if some products coincide.
+\[
+ G(z)=\prod_{i\le j}(z-\alpha_i\alpha_j)^{b(m_i+m_j)-1},
+ \qquad \deg G\le 2b r_0^2.                                      \tag{4}
+\]
+Indeed for $v$ distinct roots the degree is $b(v+1)r_0-v(v+1)/2$. The coefficients are real by conjugation, and one is a root. Thus $2b r_0^2\le k$ suffices. The coefficients of $G$ need no uniform bound as $k$ grows.
+
+\paragraph{Two roots for smaller lengths.}
+For $H=(z-1)^{D+1}(z+1)^s$, $1\le s\le D+1$, the only possible terms in a square are a polynomial of degree at most $2D$ and $(-1)^j$ times a polynomial of degree at most $D+s-1$. Thus the sharper condition
+\[
+                        k\ge 3D+s+1                              \tag{5}
+\]
+suffices. When $s=1$, successive differences of the binomial coefficients give $C=\binom{D+1}{\lfloor(D+1)/2\rfloor}$, since they rise to their maximum and then fall back to zero. When $H=(z-1)^{D+1}$ alone, $G=(z-1)^{2D+1}$ suffices, with $C=2^D$.
+
+\section{Transferring to the integers}
+Put $L=\log N$ and take $d$ nearest to $tL^{1/(s+1)}$ with $s\ge1$ and $t>0$ fixed. Let $P=N^{1/d}$. We need $d$ distinct primes $q_i$ in $[P,16P]$ exceeding $M$. This follows, for example, from the prime number theorem since $P/\log P$ dominates $d$. We give an elementary verification below.
+
+Map $a\in[0,N)$ to
+\[
+                    x_i(a)=\frac{(a+b_i)\bmod q_i}{q_i}
+\]
+with independent uniform residues $b_i$. For each $a$ the probability of meeting the coordinate restrictions is at least
+\[
+                (1/C-O_k(d^{-1/8}+1/P))^d .
+\]
+Here and below the fixed choices of the recurrence are allowed in the constants. This follows by counting grid points in the retained intervals. Some choice of shifts therefore retains at least the corresponding fraction of the integers. Partition $[0,d]$ for the sum of squares into at most $1+d\exp(d^{3/4})$ intervals as in Section 3. Keeping the fullest one costs $o(d)$ in logarithmic units. The size left is at least $N\exp(-d\log C-o(d))$.
+
+\paragraph{The last selection in this lift.}
+Set $z_i(a)=q_i\{Mx_i(a)\}$. These integers in $[0,q_i)$ are congruent to $M(a+b_i)$ modulo $q_i$. For a degree-$D$ tuple of retained integers the inputs $x_i$ have integral $(D+1)$st differences. Thus $z_i$ is a real polynomial sequence of degree at most $D$. If they were all constant, every difference of the input integers would be divisible by $\prod_i q_i\ge N$, making the tuple constant.
+
+For a nonconstant tuple the radii $\sum_i z_i^2$ therefore form a nonconstant polynomial sequence of degree at most $2D$. The highest-degree coefficient is a positive sum of squares and $2D<k$. All radii belong to $[0,T)$ for $T=1+d\lceil16P\rceil^2$. Keep values in a translate of a set attaining $R_{k,2D}(T)$. Each radius lies in exactly $R_{k,2D}(T)$ of the $2T-1$ translates with shifts from $1-T$ to $T-1$. Averaging yields
+\[
+ \log\frac{N}{R_{k,D}(N)}
+ \le d\log C+o(d)+\log\frac{T}{R_{k,2D}(T)},\qquad
+ \log T=\frac{2L}{d}+O_k(\log L).                                  \tag{6}
+\]
+
+\section{Choosing the coefficients}
+For $j=0,\ldots,n-2$ put $D=2^j$ and let $a_j$ be any admissible cost $\log C$ in (6). We may always use $a_j=D\log 2$. The accompanying first-degree filter note allows $a_0=\log((Q+1)/Q)$ when its length condition holds. Its folded coordinate is scaled by $M$ before forming $z_i$, and it already has cost $d a_0+o(d)$ before the radius selection.
+
+At degree $2^{n-1}$ the trivial singleton gives terminal logarithmic loss at most $L$. If instead an independent argument supplies $(\sigma+o(1))L$ for some $0<\sigma\le1$, use it here. For the unconditional estimate (1) take $\sigma=1$. If $s=n-1-j$ lifts remain, and the coefficient at the next level is $B$, (6) gives coefficient
+\[
+        \min_{t>0}\left(a_jt+B(2/t)^{1/s}\right).
+\]
+Raising the minimum to power $s+1$ gives $(s+1)^{s+1}2a_j B^s/s^s$ by differentiation. Multiplying down to the terminal level now proves
+\[
+           B_k\le A_k=n\left(2^{n-1}\sigma
+                          \prod_{j=0}^{n-2}a_j\right)^{1/n}.         \tag{7}
+\]
+At every step $t$ is fixed before $N$ grows and rounding $d$ does not affect the leading coefficient.
+
+\paragraph{Prime supply without asymptotic distribution.}
+For integer $m$ the binomial coefficient $\binom{2m}{m}$ lies between $4^m/(2m+1)$ and $4^m$. Every prime in $(m,2m]$ divides it. Summing the resulting upper bounds over dyadic intervals gives $\sum_{p\le x}\log p\le4x\log2$ for $x\ge2$. In the binomial coefficient each prime power contributes at most one copy of the prime to its valuation sum, by the factorial floor formula. Powers of exponent at least two contribute at most $O(\sqrt m\log m)$ in log mass. Taking $m=\lfloor8P\rfloor$, the lower bound then gives $\sum_{P<p\le16P}\log p\gg P$. This proves the supply used in Section 5.
+
+\section{A power-sum construction for the large-$k$ estimate}
+Fix $h\ge2$ and let $u=\lceil\log_2(h+1)\rceil$, $R=16h^2u$. For each subset of $\{0,\ldots,R\}$ record its size and the sums of powers from one through $h-1$. There are at most
+\[
+                 (R+2)^{h(h+1)/2}<2^{R+1}
+\]
+records. Indeed for power $l$ there are at most $(R+2)^{l+1}$ possibilities including zero, and $\log_2(R+2)\le8u$ since $R+2\le18h^3$. Take two distinct subsets with the same record, subtract their indicator polynomials, divide out any initial power of $z$, and change sign if necessary to make the result monic. The resulting $P$ has nonzero constant term, degree at most $R$, and coefficient sum in absolute values at most $R+1$. It vanishes to order at least $h$ at one, since every falling factorial of degree below $h$ is a linear combination of the matching powers.
+
+Put $b=\lceil(D+1)/h\rceil$. By (4), whenever $2bR^2\le k$, $H=P^b$ is admissible and the cost in (6) may be bounded by $b\log(R+1)$. The multiplicities of coincident root products need only be bounded by sums as in (4). Treating the $b$ copies as unrelated recurrences would lose a factor of order $b$ in the length requirement.
+
+\paragraph{An explicit schedule.}
+At each $D=2^j$ take
+\[
+ F_j=\min(D,(k/D)^{1/3}),\qquad h=\lfloor F_j/(n+1)^2\rfloor .
+\]
+Use the smaller of $D\log2$ and $b\log(R+1)$ if $h\ge2$ and $2bR^2\le k$. Otherwise use $D\log2$. These numbers and $\sigma=1$ specify one $A_k$ in (7). For all sufficiently large $n$ the length test passes whenever $h\ge2$, uniformly in $j$. Indeed $b\le3D/h$, $u\le n+1$, and
+\[
+           2bR^2\le1536 D h^3(n+1)^2\le1536 k/(n+1)^4 .
+\]
+Thus $a_j\ll (D/F_j)(n+1)^3$ for large $n$, also when $h<2$ since then $F_j<2(n+1)^2$.
+
+\section{Summation and finite-length examples}
+Since $\log_2 k=n+O(1)$,
+\[
+ \begin{aligned}
+ \sum_{j=0}^{n-2}\log_2 F_j
+ &=\sum_{j=0}^{n-2}\min(j,(n-j)/3)+O(n)\\
+ &=n^2/8+O(n).
+ \end{aligned}
+\]
+The last sum differs by $O(n)$ from the area of a triangle of base $n$ and height $n/4$. Hence $\sum_j\log_2 a_j\le3n^2/8+O(n\log n)$. Equation (7) gives $\log_2 A_k\le3n/8+O(\log n)$, proving (1).
+
+\paragraph{Smaller lengths.}
+In (7) one may instead take the best available cost separately at each degree. For example the first-degree filters with $Q=2,3,4$ allow $a_0=\log(3/2),\log(4/3),\log(5/4)$ from lengths $5,9,13$ respectively. Equation (5) allows $a_1=\log3$ from length eight and $a_2=\log10$ from length fourteen. Thus, using only the singleton terminal bound here,
+\[
+ \begin{aligned}
+ B_8&\le 3(4\log(3/2)\log3)^{1/3},\\
+ B_{14}&\le4(8\log(5/4)\log3\log10)^{1/4}.
+ \end{aligned}
+\]
+The optional terminal input (P3) from the earlier parabola construction allows a further factor $2^{-1/n}$ for $k=2^n\ge8$. No such input is used for the large-$k$ result.
+
+\paragraph{Dependencies and limits.}
+The polynomial lifting and quadratic-radius iteration follow the local arguments (P1)--(P2) and (T7). The two-root case extends the alternating decomposition in (L5) and (L7). The joint restriction on squares here uses the common recurrence of all squared sequences to control a growing interval of slots. It is a condition on the product of coordinates. There is no claim that one arc alone forces every word to be an ordinary polynomial.
+
+Neither the coefficient estimate nor the altered finite-degree costs give a matching upper bound for the extremal size. All limiting estimates on the size of sets are for each fixed length separately.
+
+\section{An obstruction within the recurrence method}
+For this section restrict (7) to $\sigma=1$ and costs
+$a_j=\log(\|H\|_1/2)$ with $H,G$ satisfying Section 2 at each degree.
+Here $\|H\|_1$ is the sum of the absolute values of the coefficients.
+In this class every choice gives
+\[
+                   A_k\ge k^{3/8-o(1)}.                             \tag{8}
+\]
+Together with the construction this determines the exponent of the best coefficient from this rule. Inequality (8) puts no lower bound on $B_k$.
+
+\paragraph{Roots forced by small coefficients.}
+At degree $D$ put $L=\log\|H\|_1$ and $h=D/L$. Suppose $h$ exceeds a sufficiently large absolute constant. For primes $h/16<p\le h$, all primitive $p$th roots have the same multiplicity $a_p\ge0$ in $H$. Indeed $\Phi_p(z)=1+\cdots+z^{p-1}$ is irreducible over the rationals. Under $z\mapsto 1+z$ it is monic, with reduction $z^{p-1}$ modulo $p$ and constant term $p$. Two nonconstant monic integer factors would therefore both have constant terms divisible by $p$, which is impossible. Monic rational factors of a monic integer polynomial have integer coefficients by Gauss's lemma.
+
+Let $W=H^{(a_p)}/a_p!$, which is integral and nonzero at the primitive roots. If $a_p\le D+1$, $W$ is divisible by $(z-1)^{D+1-a_p}$. For any integral polynomial $V$ nonzero at these roots the product of $V$ over them is a nonzero integer. It is the determinant of multiplication by $V$ in $\mathbb Z[z]/(\Phi_p)$, as seen by diagonalizing via evaluation over $\mathbb C$. Since $\Phi_p(1)=p$, taking the product for $W$ gives
+\[
+   p^{D+1-a_p}\le\prod_{\zeta}|W(\zeta)|
+                  \le (k^{a_p}\|H\|_1)^{p-1}.
+\]
+Here $\zeta$ ranges over all primitive $p$th roots, and the binomial factors in $W$ are at most $k^{a_p}$. As $(p-1)L\le D$ and $\log p\ge2$, it follows that
+\[
+ a_p\ge \frac{(D+1)\log p-(p-1)L}{\log p+(p-1)\log k}
+       \ge\frac{D}{h\log k}.
+\]
+The last bound also holds if $a_p>D+1$.
+
+\section{Counting the forced products}
+Polarization shows that $G(E)$ annihilates products of any two real $H$-solutions, since $2xy=(x+y)^2-x^2-y^2$ pointwise. Expanding real and imaginary parts extends this to complex solutions. For distinct primes $p,q$ as in Section 9 choose primitive roots $\zeta,\xi$ of the respective orders. Solutions include
+\[
+               j^{a_p-1}\zeta^j,\qquad j^{a_q-1}\xi^j.
+\]
+Thus $\zeta\xi$ occurs in $G$ with multiplicity at least $a_p+a_q-1$ by the degree-lowering property from Section 4. This argument works even if zero is another root of $H$. There are $(p-1)(q-1)$ distinct products since a root of unity of both orders dividing $p$ and $q$ must be one. They have order $pq$, so different unordered prime pairs give disjoint lists.
+
+The binomial estimate from Section 6 at $P=h/16$ gives $\gg h/\log h$ such primes. Since $a_q\ge1$, summation over pairs yields
+\[
+ k\ge\deg G\gg
+   \left(\frac{h}{\log h}\right)^2 h^2\frac{D}{h\log k}
+    \gg \frac{D h^3}{(\log k)^3}.
+\]
+For bounded $h$ the conclusion $h\ll(k/D)^{1/3}\log k$ holds as well. Also $L\ge\log4$, so $h\le D$. At $D=2^j$ we have $L/2\le a_j\le L$, hence
+\[
+ \log_2 a_j\ge j-\min(j,(n-j)/3)-O(\log n).
+\]
+Summing as in Section 8 and applying (7) proves (8).
+
+\paragraph{Scope of the obstruction.}
+This lower estimate on the expression (7) depends on requiring one recurrence for the squares of \emph{all} solutions and charging the full interval cost $\log(\|H\|_1/2)$. An argument controlling only the sequences realized in the retained sets, replacing the square statistic, or using a different selection rule may evade it. Even at the first stage the separate folding construction does not pay this interval cost.
+\end{document}

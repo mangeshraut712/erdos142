@@ -1,0 +1,25 @@
+def OAI.Erdos3.QuantitativeDensityTheorem : Prop :=
+∀ (k : ℕ), 3 ≤ k → OAI.Erdos3.QuantitativeDensityBound k
+def OAI.Erdos3.QuantitativeDensityBound : ℕ → Prop :=
+fun k =>
+  ∃ C c η,
+    0 < C ∧
+      0 < c ∧
+        0 < η ∧
+          ∀ (N : ℕ),
+            3 ≤ N → ↑(OAI.Erdos3.extremalNumber k N) ≤ C * ↑N * Real.exp (-c * Real.log (Real.log ↑N) ^ (1 + η))
+def OAI.Erdos3.ReciprocalProgressionTheorem : Prop :=
+∀ (A : Set ℕ), ¬Summable (OAI.Erdos3.reciprocalTerm A) → ∀ (k : ℕ), OAI.Erdos3.HasAP A k
+def Set.IsAPOfLengthFree.maxCard : ℕ → ℕ → ℕ :=
+fun k N => sSup {x | ∃ S, ∃ (_ : S ⊆ Finset.Icc 1 N) (_ : (↑S).IsAPOfLengthFree ↑k), S.card = x}
+PrivateAudit.reciprocal_in_subtype_form (h : OAI.Erdos3.ReciprocalProgressionTheorem) (A : Set ℕ) :
+  (¬Summable fun a => 1 / ↑↑a) → ∃ᶠ (k : ℕ) in Filter.atTop, ∃ S ⊆ A, S.IsAPOfLength ↑k
+PrivateAudit.logarithmic_variant (quant : OAI.Erdos3.QuantitativeDensityTheorem) (k : ℕ) (hk : 1 < k) :
+  (fun N => ↑(Set.IsAPOfLengthFree.maxCard k N)) =o[Filter.atTop] fun N => ↑N / Real.log ↑N
+PrivateAudit.power_log_bound (quant : OAI.Erdos3.QuantitativeDensityTheorem) (k : ℕ) (hk : 1 < k) (B : ℝ) :
+  (fun N => ↑(Set.IsAPOfLengthFree.maxCard k N)) =o[Filter.atTop] fun N => ↑N / Real.log ↑N ^ B
+'PrivateAudit.word_to_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateAudit.maxCard_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateAudit.reciprocal_in_subtype_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateAudit.power_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateAudit.logarithmic_variant' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,186 @@
+\section{A bounded number of sums fills an interval}
+\label{sec:official142-additive-basis}
+
+Fix $k\ge3$ and $0<\varepsilon<1/7$. Suppose
+$A\subset[0,N)$ avoids nonconstant $k$-term progressions and
+$|A|\ge(6/7+\varepsilon)r_k(N)$. For an integer $h$ let $hA$
+denote the set of sums of $h$ elements of $A$, allowing repetitions.
+There exist integers $t=t(k,\varepsilon)$ and $h=h(k,\varepsilon)$
+such that for every sufficiently large $N$ the following assertions
+hold. Write $a=\min A$ and $d=\max A-a$. Then
+\[
+  [td,(u-t)d]\cap\mathbb Z\ \subseteq\ u(A-a)
+                   \qquad\text{for every integer }u\ge2t .          \tag{G8}
+\]
+In particular a bounded number of sums of every such set contains
+a full interval of length at least $N/2-1$. There is also a uniform
+representation statement robust to deletions. For every integer
+$|z|\le N$, there are at least $\lfloor\varepsilon r_k(N)/(4h)\rfloor$
+representations
+\[
+           z=x_1+\cdots+x_h-y_1-\cdots-y_h,\qquad x_i,y_i\in A,      \tag{G9}
+\]
+whose sets of used sites are disjoint across representations. The
+same site may be used more than once within a single representation.
+
+\paragraph{Density and period.}
+For any subset $A'$ of $A$ remaining after deleting at most
+$\varepsilon r_k(N)/2$ sites, write $a'=\min A'$, $d'=\max A'-a'$.
+Then $|A'|\ge(6/7+\varepsilon/2)r_k(N)$. By (D3) and interval
+monotonicity $r_k(\lfloor N/2\rfloor)\le(6/7)r_k(N)$.
+Since also $r_k(n+1)\le r_k(n)+1$, these sets cannot fit into
+an interval of $\lfloor N/2\rfloor$ sites, or into one residue
+class modulo any integer $g\ge2$. The latter class has at most
+$\lceil N/2\rceil$ sites forming a progression, whose occupied
+index set has size at most $r_k(\lceil N/2\rceil)$.
+Here $r_k(N)\to\infty$ by (P2). Thus $d'\ge\lfloor N/2\rfloor$
+and the differences of $A'$ have greatest common divisor one.
+
+For completeness the offset count supplies an explicit lower bound
+on $|A'+A'|$ adequate here. Write $m'=|A'|$ and
+$e'=m'-r_k(\lfloor N/2\rfloor)\ge\varepsilon r_k(N)/2$.
+At each $q\in I_N$ of (G2), the $m'-c_q$ occupied residues
+contain at least $(e'-c_q)/k$ disjoint nonconstant $k$-term
+progressions by maximal matching. A lifted progression contains a
+consecutive triple with nonzero second difference, since otherwise
+the entire lifted progression would be ordinary. For a fixed
+nonzero absolute defect $s$, at most two choices of $q$ give it.
+Consequently the sum, over all $s>0$, of the maximum matching sizes
+for such triples in $A'$ is at least
+$(|I_N|e'-m'(m'-1))/(2k)$, by the collision count in (G2).
+For fixed $s$ each matched middle site $b$ accounts for a member
+of $A'+A'$ equal to $2b+s$ or $2b-s$. Over all positive $s$ each
+ordered pair of a sum and a middle site is charged at most once.
+The sum of matching sizes is therefore at most $m'|A'+A'|$.
+As $|I_N|=N/6+O(1)$ and $m'/N\to0$ by (R1),
+\[
+                  |A'+A'|\ge \varepsilon N/(30k)
+\]
+for all sufficiently large $N$, uniformly over the deletions.
+
+\paragraph{Filling the residues.}
+Normalize $B=A'-a'$, which contains $0$ and $d'$. In
+$G=\mathbb Z/d'\mathbb Z$ let $S$ be the image of $2B$.
+Each residue has at most three representatives in $[0,2d']$, so
+$|S|\ge\beta |G|$ for $\beta=\varepsilon/(90k)$.
+The differences of $B$ have greatest common divisor one, so $S$
+generates $G$; it contains zero.
+
+If $V\subset G$ contains zero, generates $G$, and
+$|2V|<3|V|/2$, then $2V=G$. Indeed for every $z\in V-V$, two
+translates of $V$ in $2V$ differing by $z$ overlap in more than
+$|V|/2$ sites. Thus $|V\cap(V-z)|>|V|/2$. For $z,w\in V-V$
+the sets $V\cap(V-z)$ and $V\cap(V+w)$ intersect, giving
+$z+w\in V-V$. Hence $V-V$ is a subgroup containing $V$, and
+equals $G$. Summing the strict overlap bound gives
+$|V|^2>|G||V|/2$. Any two sets $V$ and $x-V$ must now meet,
+giving $2V=G$.
+
+Starting with $S$, double it repeatedly. It either fills $G$ or
+its size grows by a factor at least $3/2$ at each step. It follows
+that the image of $t B$ is all of $G$ for
+$t=2^{2+\lceil\log(1/\beta)/\log(3/2)\rceil}$. In each residue
+therefore choose a lift $v\in tB$ with $0\le v\le td'$.
+To represent $z\in[td',(u-t)d']$ in $uB$, choose the lift of its
+residue, add $(z-v)/d'$ copies of $d'$, and pad with zeros.
+The required number of copies lies in $[0,u-t]$. This proves
+(G8), also for every $A'$ above with its own $a',d'$.
+
+For $u=2t+3$ the representable interval has length $3d'\ge N$.
+Its difference with itself contains every integer of $[-N,N]$,
+giving (G9) once with $h=2t+3$ and the elements of $A'$.
+Normalize back to $A'$ by cancellation of the two equal numbers
+of summands. Delete all used sites and repeat for the same $z$.
+Each step uses at most $2h$ distinct sites. The deletion budget
+is sufficient for the claimed number of disjoint representations.
+
+\paragraph{Projection to a short interval controlled by a sumset.}
+There is a comparison valid even for sets much smaller than a fixed
+fraction of the maximum. For distinct-summand sums and differences put
+\[
+ S=\{a+c:a,c\in A,\ a\ne c\},\qquad
+ T=\{2b-c:b,c\in A,\ b\ne c\}.
+\]
+For any finite $k$-term-progression-free $A\subset\mathbb Z$ with
+$m=|A|\ge2$ and every integer $s\ge1$,
+\[
+ r_k(s)\ge m-\frac{\binom m2+m\min(2|S|,3|T|)}s.                    \tag{G10}
+\]
+The two sources of loss are collisions between occupied bins and
+potential midpoints of new progressions. Counting distinct sums
+controls the second loss independently of how large the original
+integers are.
+
+Take independent uniform $\theta,\xi$ on the circle and send $a$ to
+the bin $b_a=\lfloor s\{a\theta+\xi\}\rfloor\in[0,s)$; let
+$t_a=\{s(a\theta+\xi)\}$. The two circle values for distinct
+$a,c$ are independent uniform points: their difference is uniform,
+and adding $\xi$ makes the first uniform conditionally on the
+difference. So at most $\binom m2/s$ bin collisions are lost in
+expectation upon retaining one representative per occupied bin.
+
+If bins $b_a,b_b,b_c$ form an ordinary progression and
+$d=a+c-2b\ne0$, then, in the circle of circumference $s$,
+\[
+         s\theta d\equiv t_a+t_c-2t_b\pmod{s}.
+\]
+Given $u=a+c$ and $b$ with $u\ne2b$, the variable $s\theta(u-2b)$
+is uniform modulo $s$ and independent of $t_b$, because $\xi$ is
+uniform even conditionally on $\theta$. The required value must lie
+in the interval $[-2t_b,2-2t_b)$ modulo $s$, an event of probability
+at most $2/s$. Mark $b$ whenever this event occurs for any such
+$u\in S$. The expected number of marked sites is at most $2m|S|/s$.
+Alternatively fix $a$ and $v=2b-c\in T$, $a\ne v$. Conditional
+on $t_a$, the same uniform variable $s\theta(a-v)$ would have to
+lie between $t_a-2$ and $t_a+1$. Marking the first site instead
+costs at most $3m|T|/s$ in expectation.
+
+Use the cheaper rule and delete marked representatives. A nonconstant
+progression of the remaining $k$ bins would lift to $k$ distinct
+sites of $A$. At least one consecutive triple has $a+c-2b\ne0$,
+for otherwise all $k$ sites form an ordinary nonconstant progression.
+That triple required a marked site. The resulting bin set is therefore
+admissible in $[0,s)$, and taking expectations proves (G10).
+The identical proof applies to finite subsets of $\mathbb Z^d$,
+using the dot product with a uniform torus point for $a\theta$.
+
+Both $S$ and $T$ contain at least $m-1$ sites by keeping one site
+fixed and varying the other. For $V=\min(|S|,|T|)$, (G10) at
+$s=7V$ gives $m\le2r_k(7V)$. Consequently if
+$A\subset[0,N)$ and $m\ge c r_k(N)$ for any fixed $c>0$, then
+\[
+          V> N/(14q)\quad\text{whenever }r_k(q)>2/c.                \tag{G11}
+\]
+Indeed $14Vq\le N$ would give $r_k(N)\ge r_k(7V)r_k(q)$ by the
+carry-free product of (D2), contradicting $m\ge c r_k(N)$.
+For example as $N/V\to\infty$ this argument and (P2) give
+\[
+   \frac m{r_k(N)}\le \frac{C V}{N}
+    \exp\!\left[O_k\left((\log(N/V))^{1/\lceil\log_2 k\rceil}\right)\right].
+\]
+Use $q=\lfloor N/(14V)\rfloor$ and $m\le2r_k(7V)$ directly.
+These estimates apply throughout the range of positive densities
+relative to $r_k(N)$. In particular, neither sumset can occupy
+$o(N)$ sites at any fixed positive fraction of the extremal size.
+
+\paragraph{Common representable differences after arbitrary deletions.}
+For fixed $0<c\le1$, the same reasoning supplies integers
+$H,M_0$ depending only on $c,k$ such that every $A\subset[0,N)$
+as in (G11) has at least $\lfloor c r_k(N)/(4H)\rfloor$
+site-disjoint representations of each $z\in M_0\mathbb Z\cap[-N,N]$
+in $HA-HA$, in the sense of (G9). Indeed for every set $A'$
+remaining after at most $c r_k(N)/2$ deletions, (G11) gives
+$|A'+A'|>\eta N$ with a common $\eta>0$, for sufficiently large $N$.
+Normalize $A'$ by subtracting its minimum and dividing by the
+greatest common divisor $g$ of its differences, obtaining
+$B\subset[0,d]$ of span $d$ and greatest common divisor one.
+Since $2d+1\ge|2B|>\eta N$ and $gd\le N$, we have $d\ge\eta N/3$
+and $g\le3/\eta$. Choose $M_0$ to be the least common multiple
+of the integers up to $\lceil3/\eta\rceil$. The image of $2B$
+in $\mathbb Z/d\mathbb Z$ has density at least $\eta/3$ and
+generates the group. The previous doubling and lifting argument
+gives an interval of length at least $N$ in $HB$ for
+$H=2t+\lceil3/\eta\rceil$, with $t$ here chosen for density
+$\eta/3$. Every $z/g$ under consideration belongs to its
+difference set. Undoing the normalization and repeating the
+deletion argument proves the assertion.

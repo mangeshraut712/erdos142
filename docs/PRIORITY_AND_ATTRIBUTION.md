@@ -3,12 +3,7 @@
 
 # Priority and attribution
 
-This pack is **public**. A public GitHub repository can always be cloned,
-forked, or copied. There is no cryptographic way to stop that, and this
-project does not pretend otherwise.
-
-What this repository **does** protect is credit, citation, and
-contribution integrity.
+Use the paper filename, section and Git revision to identify a result. Each paper has its own equation numbers. The [study guide](STUDY.md) identifies later revisions and withdrawn claims.
 
 ## Author of record
 
@@ -17,26 +12,20 @@ contribution integrity.
 - Commit email: mbr63@drexel.edu
 - Repository: https://github.com/mangeshraut712/erdos142
 
-Work on this pack began with the offline notes dated **2026-09-06** and
-has continued through **2026-10-21** in the dated audit files.
-Those dates and the git history are the public timestamp.
+The earliest notes are dated 6 September 2026. The [timeline](PROGRESS.md) describes subsequent changes. Mangesh Raut directed the work. Codex and model-assisted reviews developed arguments, implemented checks and prepared drafts. Independent mathematical review remains outstanding.
 
-## Dated commits are prior art
+## Dating the work
 
-Git commits on this repository, with author `Mangesh Raut
-<mbr63@drexel.edu>`, are a public, dated record of the arguments,
-counterexamples, and finite checks as they stood at that commit. Cite
-this URL and the commit SHA (or a tagged release, if one exists later)
-when you rely on those arguments.
+A document date records the period of the investigation. A public commit identifies a particular version readers can inspect. Neither establishes mathematical priority by itself.
 
 Do not strip authorship, copyright headers, `NOTICE`, `AUTHORS`,
 `CITATION.cff`, or SPDX identifiers from copies.
 
 ## How to cite
 
-Use [CITATION.cff](../CITATION.cff). In prose:
+The [citation file](../CITATION.cff) supplies the repository metadata. Include the commit and the specific paper when citing an argument.
 
-> Mangesh Raut, *Erdős problem 142 research pack*, GitHub,
+> Mangesh Raut, *Erdős 142: A study of progression-free sets*, GitHub,
 > https://github.com/mangeshraut712/erdos142, 2026.
 
 ## Independent write-ups

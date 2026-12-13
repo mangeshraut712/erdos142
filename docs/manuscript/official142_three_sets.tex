@@ -1,0 +1,429 @@
+\section{Mixed representations on an interval of exceptional lengths}
+\label{sec:official142-three-sets}
+
+Fix $k\ge3$ and $0<\epsilon\le1/2$, and write $r=r_k$.
+Suppose at a sufficiently large $N$ one has
+$\rho(2N)\le(1-\epsilon)\rho(N)$, where $\rho(n)=r(n)/n$.
+There are positive constants $c,\eta,\zeta$ depending only on
+$k,\epsilon$, and an integer $s$ with
+\[
+     cN\le s\le 2N/3,\qquad
+     r(3n)\le(3-\eta)r(n)\quad
+                 \text{for every integer }n\in[s,3s].              \tag{D159}
+\]
+For each such $n$ put $m=r(n)$, $\rho=m/n$, $T=\lfloor\zeta n\rfloor$.
+Choose \emph{any} three $k$-term-progression-free sets
+$A_0,A_1,A_2\subset[0,n)$ of size at least $(1-\eta/12)m$ each.
+They may coincide and may be reflected independently.
+For distinct $i,j,l$ from $\{0,1,2\}$ and an integer $u$ consider
+the solutions
+\[
+             x+y-2z=u,\qquad x\in A_j,\quad y\in A_l,\quad z\in A_i
+                                                                    \tag{D160}
+\]
+with three distinct sites. We call $i$ the middle index. A matching
+is a family whose sets of sites are pairwise disjoint, even across
+different roles. Separate matchings below use disjoint lists of
+solutions, but may use the same sites.
+
+\paragraph{Consequences.}
+All implied constants below may depend on $k,\epsilon$.
+Call an offset rich for a middle index if (D160) has a matching
+of size at least $\eta m/(24k)$.
+\begin{itemize}
+\item For $k=3$, over the three middle indices the numbers of rich
+offsets in $[-T,T]$ sum to at least $(2-o(1))T$.
+\item For $k=4$, either two of the middle indices are rich at every
+offset in $[-T,T]$ apart from $o(T)$ exceptions each, or all three
+are rich at every offset there outside one common residue class
+modulo three, again up to $o(T)$ exceptions. In particular for
+three identical sets at least one of $u,-u$ is rich at all but
+$o(T)$ positive $u\le T$ not divisible by three.
+\item For $k\ge5$, every middle index is rich at every $|u|\le T$,
+including zero. More precisely, for each given index and offset
+one obtains $\gg m$ solutions in each of $J$ matchings with
+no solution reused across matchings, where
+\[
+         J\gg
+    \begin{cases}
+       1/\rho & k=5,6,\\
+       \sqrt n & k\ge7 .
+    \end{cases}                                                      \tag{D161}
+\]
+Thus every indicated offset has $\gg n$ distinct solutions for $k=5,6$ and
+$\gg m\sqrt n$ for $k\ge7$. In particular $\gg m$
+different middle sites each have $\gg J$ distinct solutions. Indeed the matchings
+use at most $m$ different middle sites and use any one of them
+at most once per matching.
+\item For $k\ge7$ every one of these near-extremizers separately
+contains $\gg n^2/m$ distinct ordinary progressions of length
+$\lceil k/3\rceil$ with step coprime to three. They include
+$\gg\rho^{-2}$ disjoint lists, each consisting of $\gg m$
+site-disjoint progressions.
+\end{itemize}
+All estimates hold throughout the interval of (D159).
+In particular the multiplicity assertions for the longer lengths
+persist after arbitrary $o(m)$ deletions, since these destroy at
+most $o(m)$ members of each matching.
+
+\paragraph{Localizing the tripling test.}
+We justify (D159) using (D154)--(D158).
+The dyadic deficit gives $A_h(2N)/\rho(2N)\ge\epsilon/62$
+for every row $h$ by taking $z=N$ in (D154).
+Use $\delta=\epsilon/62$ in (D157)--(D158) and choose a fixed
+$J\ge2$ so large that
+\[
+            \gamma^J\max_{1\le q\le3^J}4q/r(q)<\delta/2 .
+\]
+This is possible by (P2). Put $c=3^{-J-2}$. If (D159) fails
+for this $c$ and every fixed $\eta>0$ along arbitrarily large
+dyadic deficits, we may take a sequence of such $N$ where each
+window $[s,3s]$ in the stated range has a sample with
+$3r(n)-r(3n)=o(r(n))$, uniformly over windows. For example,
+take minimizers of the relative loss in each window along a
+sequence where every minimum is below $1/j$ at stage $j$.
+Mark the union of these samples and use the least marked choice
+in the recursion of (D158), starting at $n_0=2N$. All starting
+points $s_i$ through the choice of $n_{J+1}$ are at least
+$2N/3^{i+1}-2\ge cN$ and at most $2N/3$.
+Thus the same minimality and error bounds apply. Iterating
+(D158) would give $\delta\le\gamma^J\rho(n_J)/\rho(2N)+o(1)$,
+contradicting the choice of $J$ by the product bound used there.
+This proves (D159), and we may take $\eta\le1$.
+
+\paragraph{Three independent inputs.}
+Choose an integer $C$ with $r(C)\ge16/\eta$, and take
+$\zeta=1/(24C)$, so $r(4T)\le\eta m/16$ by the product in the
+proof of (D2).
+Put $b=\eta/(24k)$.
+Take any three integer shifts with
+\[
+         u_0+u_1+u_2=0,\qquad |u_i|\le2T,\qquad
+         u_0,u_1,u_2\text{ distinct modulo three}.                 \tag{D162}
+\]
+Use the disjoint sets $3\cdot A_i+u_i$, inside an interval of
+length at most $3n+4T$. They contain at least $4bm$ increasing
+$k$-term progressions with disjoint sets of original sites
+across progressions. Indeed select one whenever possible and
+remove all copies of all its original sites. Each selection
+costs at most $3k$ points and the remaining size is at most
+$r(3n)+r(4T)$, whereas the initial size is at least
+$(3-\eta/4)m$.
+
+The common difference $D$ of each selection is not divisible by
+three, since a progression inside one input is impossible.
+The order of the three labels thus repeats every three terms.
+Any consecutive triple with middle index $i$ gives (D160) at
+$u=u_i$ by (D162), allowing repetitions for now. Each selection
+uses $\min(k-2,3)$ different middle indices.
+
+\paragraph{Exceptional differences.}
+For sets $A,B$ let $R_{A,B}(t)$ count pairs of difference $t$
+and write $E(A)=\sum_t R_{A,A}(t)^2$. By counting equal
+differences in two ways and applying Cauchy--Schwarz,
+\[
+     \sum_t R_{A,B}(t)^2\le\sqrt{E(A)E(B)} .
+\]
+The same holds for pair sums by reflection. In particular the
+energies of the three inputs are at most $m^3\rho^{1/3-o(1)}$
+by (E18). For the following two exceptional sets the common
+size bound is
+\[
+        O_{k,\epsilon}\left(1+\sum_i E(A_i)/m^2\right)
+                   \le m\rho^{1/3-o(1)}=o(T).                       \tag{D163}
+\]
+
+For $k\ge4$ put in $\mathcal B$ all positive integers of the
+form $hD$ with $1\le h<k$, $D\ge1$ and
+$R_{A_i,A_i}(D)>bm/(9k)$ for some $i$. This gives (D163)
+by summing squares. Unless $|u_i-u_j|\in\mathcal B$ for some
+pair of indices, at least $3bm$ selections have all original
+sites distinct within each selection as well. To see this, any
+repetition uses different labels and forces
+$|u_i-u_j|=hD$ for some $1\le h<k$. The first and fourth
+terms have the same label, and their original sites form a
+pair of difference $D$. The selections are disjoint, so charging
+to the three possible first labels, three pairs of shifts and
+$k-1$ possible separations excludes at most $bm$ selections.
+
+For $k=3$ put in $\mathcal B'$ zero and every integer $q$ with
+$|q|\in\{|t|,2|t|\}$ for some $t$ satisfying
+$R_{A_i,A_j}(t)>bm/100$ for any indices $i,j$. Again (D163)
+holds. When every $u_i$ avoids $\mathcal B'$, at most $bm$
+selections have a repeated site. Indeed a repetition in (D160)
+at nonzero $u_i$ gives a difference equal to one of
+$\pm u_i,\pm u_i/2$ between two original sites. Use the three
+possible middle indices and the three unordered pairs of labels
+in a fixed order for each pair, ignoring noninteger differences.
+
+\paragraph{The two shorter lengths.}
+When $k=3$, fix a permutation of the residues modulo three and
+for each $i$ take $S_i$ to be the nonrich offsets in $[-T,T]$
+of its assigned residue outside $\mathcal B'$. Then
+$0\notin S_0+S_1+S_2$. Otherwise (D162) gives $3bm$ disjoint
+selections of distinct sites and some middle index accounts for
+at least $bm$ of them. Thus
+\[
+                    \sum_i |S_i|\le 4T/3+2 .                       \tag{D164}
+\]
+If all are nonempty, the sets $S_0+S_1$ and $-S_2$ are disjoint
+within one residue class in $[-2T,2T]$. Use
+$|S_0+S_1|\ge|S_0|+|S_1|-1$ by ordering the summands.
+If one is empty use the size bound on the other two directly.
+Summing over the six permutations counts each allowed offset
+twice for each middle index. Therefore the number of nonrich
+choices over all three indices is at most $4T+6+3|\mathcal B'|$,
+as required.
+
+For $k=4$ fix one nonrich offset $u_i$ for index $i$.
+At a different index $j$ take any $u_j\in[-T,T]$ of a different
+residue and complete (D162) with $u_l=-u_i-u_j$. Unless the
+exception in (D163) for $\mathcal B$ occurs, every one of the
+$3bm$ disjoint selections with distinct sites uses at least one
+of $i,j$ as a middle index. Thus $u_j$ must be rich. With $u_i$
+fixed there are at most $6|\mathcal B|$ exceptions for $u_j$,
+since the three shift differences are affine in $u_j$ with
+nonzero slopes. It follows that if some index has more than
+$6|\mathcal B|$ nonrich offsets in a single residue class, the
+other indices can have nonrich offsets only in this same residue.
+If two indices have such a class, it is common and all three
+indices are rich off that class. Otherwise at least two indices
+have at most $18|\mathcal B|$ nonrich offsets each. This proves
+the dichotomy and its stated consequence for identical inputs.
+
+\paragraph{Keeping one prescribed defect.}
+Let $k\ge5$. Fix $i$ and $u_i=u\in[-T,T]$.
+Vary $u_j$ over $[-T,T]$ outside the residue of $u$, with
+$u_l=-u-u_j$. As in the four-term argument only
+$6|\mathcal B|$ such choices need be excluded. There remain
+$U\gg n$ choices, each with at least $3bm$ disjoint selections
+of distinct sites. Each has a consecutive triple with middle
+index $i$. Select one such triple per progression. When $k\ge7$
+select it with the middle term at least two positions from
+each end, possible since at least three consecutive positions
+are available. These projections give a matching at each shift choice,
+proving richness at the prescribed offset.
+
+We prove the multiplicities in a more general construction.
+
+\paragraph{Extracting many matchings.}
+We use a counting observation. Suppose we have a multiset of
+lists of $l$ distinct sites, with at least $c_1mU$ entries,
+counted with multiplicity. Suppose each site occurs at most $U$
+times, each distinct list occurs at most $P$ times,
+the entire site set has size at most $3m$, and $U/P\ge1$.
+Here $l,c_1$ are fixed. There are $\gg U/P$ matchings each of
+$\gg m$ lists, with no list reused across matchings.
+
+Indeed give each distinct list weight equal to its multiplicity
+divided by $P$. The weights are at most one and each site's
+total weight is at most $U/P$. Greedily select a maximal family
+of distinct lists with at most $D=\lceil U/P\rceil$ uses of any
+site. If $F$ lists are selected then at most $l F/D$ sites have
+degree $D$, and every unselected list contains one such site.
+Thus $c_1mU/P\le(1+l)F$. Greedily color the selected lists
+using at most $lD$ colors so that intersecting lists have
+different colors, since each list meets at most $l(D-1)$
+others. Each color is a matching of size at most $3m$.
+The colors of size less than $c_1m/(4l(1+l))$ account for at
+most half the lower bound for $F$. This proves the observation.
+
+\subsection*{Independent shifts in opposite residue classes}
+
+Let $p$ be any fixed odd prime with $k\ge2p-1$. Define
+\[
+       h=(p-1)/2,\qquad
+       (L,M)=\begin{cases}
+         (h,m) & k=2p-1,2p,\\
+         (h+1,1)& k\ge2p+1.
+       \end{cases}                                                   \tag{D165}
+\]
+We first give an unconditional comparison for $m=r(n)$, any
+$k$-term-progression-free $A,B,C'\subset[0,n)$, any integer $T\ge1$
+and any integer $|u|\le T$. Put
+$W(t)=|\{(x,y)\in B\times C':x+y=t\}|$. Then
+\[
+ \begin{aligned}
+  r(pn)+r(4pT)\ \ge\ &|A|+h|B|+h|C'|\\
+         &-pk\sum_{z\in A}\min\left(1,
+               \frac{2(p-1)M W(2z+u)^L}{T^h}\right).
+ \end{aligned}                                                     \tag{D166}
+\]
+In particular even many representations at a small set of middle
+sites contribute little to the loss in this comparison.
+
+For a vector $(a_1,\ldots,a_h)\in[0,T)^h$ of integers use
+shifts
+\[
+    w_0=0,\qquad w_i=pa_i+i,\qquad w_{-i}=-pu-w_i
+                      \qquad(1\le i\le h).
+\]
+Place $p\cdot A$ in residue zero and $p\cdot B+w_i$,
+$p\cdot C'+w_{-i}$ in opposite residues. All copies are disjoint
+and lie in an interval of length at most $pn+4pT$. Select
+increasing $k$-term progressions, deleting all copies of their
+sources after each selection until no progression remains.
+Let $F$ count the selections over the $U=T^h$ shift choices.
+Each costs at most $pk$ sites, so
+\[
+     pkF\ge U\big(|A|+h|B|+h|C'|-r(pn)-r(4pT)\big).               \tag{D167}
+\]
+The step $D$ of every selection is a unit modulo $p$, since
+a progression in one copy is impossible. The positions at least
+$L$ terms from both ends number $k-2L\ge p$. Take the first such
+position having residue zero and let $z\in A$ be its source.
+At distances $j=1,\ldots,L$ on either side we find opposite
+residues, giving a pair of sources $(x_j,y_j)\in B\times C'$
+with $x_j+y_j=2z+u$. The first $h$ pairs use every nonzero
+residue once.
+
+For fixed $z$ and fixed ordered list of these $L$ pairs, at most
+$2(p-1)M$ selections over all vectors can give this list.
+Indeed specify $D$ modulo $p$, so the labels of both positions
+in each pair are known. If $L=h+1$, the two pairs at distances
+$h$ and $h+1$ have the same labels in opposite order. The two
+positions of any repeated label differ by $p$ positions, so
+their original sites have absolute difference $D$. If $L=h$,
+there is at least one further term at distance $h+1$ on one
+side, since $k>2h+1$. Specify the side and that original site
+in at most $2m$ ways. This again determines $D$ by a repeated
+label. Knowing $D$ recovers every shift from the first $h$ pairs
+and the lifted middle $pz$. At a fixed vector there is at most
+one selection using $z$. Consequently
+\[
+                F\le\sum_{z\in A}
+                    \min\{U,2(p-1)M W(2z+u)^L\}.                 \tag{D168}
+\]
+Combining (D167) and (D168) proves (D166).
+
+\paragraph{Many disjoint lists at every short offset.}
+Under the initial dyadic deficit and with constants now allowed
+to depend on $p$, there is a window $[s,ps]$ with $cN\le s\le2N/p$
+on which
+\[
+                    r(pn)\le(p-\eta)r(n)
+                    \qquad (s\le n\le ps).                         \tag{D169}
+\]
+For $p=3$ this is (D159), using exactly the same window and constants.
+For $p\ge5$ use (D138). In detail choose a fixed $J$ with
+$4^J/r(\lfloor p^J/2\rfloor)<\epsilon/2$ by (P2) and set
+$c=p^{-2J-2}$. If no such uniform loss exists, take a sequence
+with a sample of relative error $o(1)$ in each required window
+as in (D159). Apply the recursion for (D138) from $n_0=2N$
+for $2J$ steps, using the least marked sample each time.
+All starting points are in the required range by
+$s_i\ge2N/p^{i+1}-2$. Then
+\[
+ H(2N)\le4^Jr(n_{2J})+o(r(2N)),\qquad n_{2J}\le2N/p^J .
+\]
+The product in the proof of (D2) gives
+$r(2N)\ge r(n_{2J})r(\lfloor p^J/2\rfloor)$.
+This contradicts $H(2N)\ge r(N)-r(2N)/2\ge\epsilon r(2N)/2$.
+
+Take $C$ with $r(C)\ge16/\eta$, $T=\lfloor n/(8pC)\rfloor$
+and $|A|,|B|,|C'|\ge(1-\eta/(4p))m$. Then $r(4pT)\le\eta m/16$
+by the product in the proof of (D2), and (D167) gives $F\gg mU$.
+For each $|u|\le T$ we obtain $J$ matchings of $\gg m$
+distinct-site solutions of $x+y-2z=u$ in $B\times C'\times A$,
+with disjoint lists of solutions, where
+\[
+          J\gg (U/M)^{1/L}\gg
+          \begin{cases}
+               n/m^{2/(p-1)} & k=2p-1,2p,\\
+               n^{(p-1)/(p+1)} & k\ge2p+1 .
+          \end{cases}                                               \tag{D170}
+\]
+This gives (D161) by setting $p=3$.
+
+To prove it, assign to each selection one of its $L$ solutions,
+keeping the number of times any one solution is assigned at most
+\[
+                      P=L(2(p-1)M)^{1/L}U^{1-1/L}.
+\]
+Work separately at each $z$. If the remaining selections use
+$v>0$ different possible pairs, their number is at most
+$\min(U,2(p-1)M v^L)$ by the list bound in the proof of (D168).
+Since each selection uses at most $L$ pairs, some pair occurs
+in at most $L\min(U/v,2(p-1)M v^{L-1})\le P$ selections.
+Assign that pair to every selection using it, remove those
+selections and repeat. At most $3m$ distinct solutions have a
+repetition since at fixed $z$ each possible equality between
+two sites specifies the third. Discarding all occurrences of
+these solutions costs at most $3mP=o(mU)$, since $U/M\to\infty$
+by $\rho\to0$. A site occurs at most $U$ times by the original
+disjointness within each vector. The counting observation now
+proves (D170).
+
+\paragraph{Ordinary progressions inside one input.}
+Let $p$ be a fixed odd prime with $k\ge2p+1$. First take any
+$A\subset[0,n)$ avoiding $k$ terms and any integer $T\ge1$.
+For $0\le j<p$ put $\ell_j=\lceil(k-j)/p\rceil$. For each
+positive integer $D$ coprime to $p$ set
+\[
+ S_j(D)=\{x:x,x+D,\ldots,x+(\ell_j-1)D\in A\},\qquad
+ P(A)=\sum_{D\ge1,\ p\nmid D}|S_0(D)|.
+\]
+Thus $P(A)$ counts the increasing progressions in $A$ of length
+$\lceil k/p\rceil$ with step coprime to $p$.
+Use all $p$ copies $p\cdot A+w_i$, with $w_0=0$ and
+$w_i=pa_i+i$ for $1\le i<p$, where the $a_i$ range independently
+over the integers in $[0,T)$. The copies are disjoint and lie
+in $[0,p(n+T-1))$. The total number $Q_T(A)$ of increasing
+$k$-term progressions over the $U'=T^{p-1}$ choices is exactly
+\[
+ Q_T(A)=\sum_{D\ge1,\ p\nmid D}
+ \left|\left\{(x_j)_{j=0}^{p-1}\in\prod_{j=0}^{p-1} S_j(D):
+            \max_j b_j-\min_j b_j<pT\right\}\right|,
+       \qquad b_j=jD-px_j .
+\]
+Indeed an increasing progression with first term $y$ has step
+$D$ coprime to $p$, since none lies in one copy. Its first $p$
+terms $y+jD=px_j+w_{i_j}$ use all labels once. Each subsequent
+visit to a label increases the original site by $D$, so
+$x_j\in S_j(D)$. As $\min_i w_i=0$, necessarily
+$y=-\min_j b_j$ and $w_{i_j}=b_j-\min_l b_l$. Conversely these
+formulas recover a unique progression and shift vector from
+each tuple in the sum. The recovered shifts are in $[0,pT)$,
+their residues give all labels exactly once, and the least
+shift is zero. Membership in the $S_j(D)$ supplies every term.
+
+In particular the following finite bounds hold.
+\[
+ \begin{aligned}
+  p|A|-r(p(n+T-1)) &\le Q_T(A)/T^{p-1},\\
+  Q_T(A)&\le P(A)\prod_{j=1}^{p-1}
+       \min\left\{r(2T),\frac{k-\ell_j}{k-1}|A|\right\}.
+ \end{aligned}                                                       \tag{D171}
+\]
+For the first bound delete the first physical site of every
+progression in each shifted union and average. For the second,
+fix $D,x_0$. Every possible $x_j$ for $1\le j<p$ satisfies
+$|x_j-x_0-jD/p|<T$, so lies in an interval of at most $2T$
+consecutive sites. Also each maximal chain in $A$ of step $D$
+has length $a\le k-1$ and contributes at most
+$\max(0,a-\ell_j+1)\le a(k-\ell_j)/(k-1)$ starts to $S_j(D)$.
+This proves both bounds on the number of choices, even for a
+single fixed projected progression. In particular each projected
+progression occurs at most $m^{p-1}$ times for $m=r(n)$.
+
+Return to (D169) and the choices of $C,T$ there, with
+$|A|\ge(1-\eta/(4p))m$. By interval splitting,
+$r(p(n+T-1))\le r(pn)+r(4pT)\le(p-15\eta/16)m$.
+Selecting progressions and deleting all copies of their sources
+as in (D167) therefore gives $\gg mU'$ selections. Project each
+onto the original sites in positions $0,p,2p,\ldots$.
+Each site occurs at most $U'$ times. Apply the counting observation
+with $P=m^{p-1}$, since $U'/P\gg\rho^{-(p-1)}\to\infty$.
+We obtain $\gg\rho^{-(p-1)}$ matchings of $\gg m$ increasing
+progressions of length $\lceil k/p\rceil$ with step coprime to
+$p$, with no progression reused. This includes the stated result
+for $p=3$.
+
+Consequently for any one fixed odd prime $p$ with $k\ge2p+1$
+it suffices for slow variation to find in every sufficiently
+large $[s,ps]$ a length $n$ and a set $A\subset[0,n)$ of size
+$(1-o(1))r(n)$ avoiding $k$ terms with $P(A)=o(m\rho^{-(p-1)})$,
+where $m=r(n)$ and $\rho=m/n$. The errors must tend to zero
+as $s\to\infty$. This would contradict the preceding conclusion
+on the windows of (D169) at any persistent dyadic deficit.
+The existence of such samples remains open.

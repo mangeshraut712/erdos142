@@ -1,0 +1,122 @@
+\section{Removing the iterated logarithm from the three-term bound}
+\label{sec:official142-spectral-split}
+For an absolute $c_1>0$ and all sufficiently large $N$,
+\[
+ r_3(N)\le N\exp\!\left(-c_1(\log N)^{1/6}\right).                \tag{U24}
+\]
+We use the positive Fourier sum in (U19). If it places enough weight
+on large coefficients of the selected set $Y$, fewer frequencies
+suffice for the increment. Otherwise the small coefficients of $Y$
+can be removed from the sum to obtain a larger density increase.
+
+\paragraph{Capturing the spectrum of a local set at a variable threshold.}
+Use the notation and regularity convention of (U2). Let
+$V=B(\Delta,w)$ be regular, $\varnothing\ne Y\subseteq V$,
+$\delta=|Y|/|V|$, and $0<\theta\le1/2$. Put
+$s=\lceil8\theta^{-2}\log(4/\delta)\rceil$. Choose a regular
+$Q$ on $\Delta$ with initial width $\lambda w/(4s)$, and write
+$w_Q$ for its width. Put $D=\{\xi:|\widehat{\mu_Q}(\xi)|\ge1/2\}$.
+There is a list $\Lambda$ of at most $s$ frequencies with
+\[
+ \{\xi:|\widehat{\mu_Y}(\xi)|\ge\theta\}
+             \subseteq D+\operatorname{Span}_\pm(\Lambda),
+ \qquad \operatorname{Span}_\pm(\Lambda)
+   =\left\{\sum_{\xi\in\Lambda}n_\xi\xi:n_\xi\in\{-1,0,1\}\right\}.
+                                                                    \tag{U25}
+\]
+Choose such frequencies successively outside the span so far plus
+$D$. Every nonempty signed sum of chosen frequencies is outside
+$D$, by considering its last nonzero term and using $D=-D$.
+If $s$ frequencies are chosen, take unit complex phases $\omega_\xi$
+with $\mathbb E_Y\Re(\omega_\xi\chi_\xi)\ge\theta$.
+Set $P_*=\prod_{\xi}(1+(\theta/2)\Re(\omega_\xi\chi_\xi))$.
+The bound $\log(1+t)\ge t-t^2$ for $|t|\le1/4$ and Jensen give
+$\mathbb E_Y P_*\ge\exp(s\theta^2/4)$. Its Fourier expansion has
+constant term one and all other terms outside $D$, with sum of
+absolute coefficients at most $2^s$. Write $V^+=B(\Delta,(1+\lambda)w)$.
+Since every sum of $2s$ points of $Q$ shifts $V$ into $V^+$,
+$\mu_V\le(1+\varepsilon)\mu_{V^+}*\mu_Q^{*2s}$ pointwise by (U2).
+Off $D$ the Fourier coefficients of the convolution on the right
+have magnitude at most $2^{-2s}$. Hence $\mathbb E_V P_*\le2$.
+Positivity gives $\mathbb E_Y P_*\le2/\delta$, contradicting the
+choice of $s$. This proves (U25).
+
+Choose a regular $J$ on $\Delta\cup\Lambda$ with initial width
+$\lambda w_Q/8$. For $j\in J$ the $L^1$ translation estimate in
+(U2) implies $|\chi_\gamma(j)-1|\le4\varepsilon$ on $D$.
+Signed sums of the new characters contribute at most
+$2\pi s\lambda w_Q/8\le\varepsilon$ to the distance from one.
+Thus $|\widehat{\mu_J}|^2\ge0.99$ throughout the spectrum in (U25)
+for the small absolute $\varepsilon$ used in (U11).
+
+\paragraph{Two possible costs of an increment.}
+As in (U11), start from $a_0=r_3(N)/(2N+1)$ in the odd cyclic group
+of order $M=2N+1$. Write $L_0=\log(4/a_0)$. Fix
+$\theta^2=1/(1000L_0)$ for the entire iteration.
+Consider any current regular parent of occupied density $a\ge a_0$.
+The direct alternatives of (U11) on $B_0,B_1,V,V/2$ give gain
+$a'>(1+c)a$ with unchanged rank. Otherwise use (U12)--(U20),
+provided $M\beta\ge100/a_0^3$. Here $\varphi$ is a local indicator,
+$\int\varphi=d\beta$ with $d\ge0.999a$, and $b_*\ge1.06$.
+For $m=20$, the nonnegative weights
+\[
+ v_\xi=|\widehat\varphi(\xi)|^2|\widehat{\mu_Y}(\xi)|^2
+                            |\widehat{\mu_T}(\xi)|^{2m}
+\]
+have sum at least $(0.998/1.005)b_*d^2\beta$ by (U19).
+Their sum off $E_T=\{\xi:|\widehat{\mu_T}(\xi)|\ge1/2\}$
+is at most $4^{-m}4e b_*d^2\beta$ by (U14). Consequently
+$\sum_{E_T}v_\xi\ge0.992 b_*d^2\beta$.
+Let $E_Y=\{\xi:|\widehat{\mu_Y}(\xi)|\ge\theta\}$.
+
+If $\sum_{E_T\cap E_Y}v_\xi\ge0.97 b_*d^2\beta$, use the
+$J$ from (U25). Since $v_\xi\le|\widehat\varphi(\xi)|^2$,
+Parseval gives
+\[
+ \int |\varphi*\mu_J|^2\ge0.99\cdot0.97 b_*d^2\beta .
+\]
+The integral of $\varphi*\mu_J$ is $d\beta$, so its maximum is at
+least $0.99\cdot0.97 b_*d\ge1.01a$. A translate of $J$ or $J/2$
+therefore gives that density in the original indicator, according
+as $\varphi=f$ or $g$. By (U14) and (U25) this costs at most
+$O(\theta^{-2}L_0^2)=O(L_0^3)$ new frequencies.
+
+In the other case $\sum_{E_T\setminus E_Y}v_\xi\ge0.022 b_*d^2\beta$.
+There $v_\xi\le\theta^2|\widehat\varphi(\xi)|^2$.
+Use the original $J$ from (U18)--(U19), which satisfies
+$|\widehat{\mu_J}|^2\ge0.99$ on $E_T$. Thus
+\[
+ \int |\varphi*\mu_J|^2\ge0.99\cdot0.022\theta^{-2}b_*d^2\beta .
+\]
+Dividing by $d\beta$ gives a translate with density at least $2L_0 a$.
+This step uses $O(L_0^4)$ new frequencies by (U14)--(U18).
+The half-dilated hosts in either alternative inherit the same rank,
+width and regularity, since multiplication by two is invertible.
+
+\paragraph{Total rank and volume.}
+There can be $O(L_0)$ steps altogether, by the fixed relative gains.
+Only $O(L_0/\log(2L_0))$ steps can use the second, more expensive
+alternative, since each multiplies the density by at least $2L_0$.
+Thus the cumulative number of frequencies, including one prospective
+child before checking the volume condition, is at most
+\[
+ O\!\left(1+L_0^4+\frac{L_0^5}{\log(2L_0)}\right)
+                    =O\!\left(\frac{L_0^5}{\log(2L_0)}\right).
+\]
+Set the rank cap $R$ to a sufficiently large absolute multiple of
+this last quantity, rounded up, and $\lambda=\varepsilon/(100R)$.
+For a direct or expensive step the radius accounting of (U11)
+applies. A step using (U25) goes from the parent through $B_0,V,Q,J$,
+with $B_1=2B_0$ carrying the same width as $B_0$. It loses a factor
+at most $C(1+s)\lambda^{-4}$ in width, including the regular
+scale choices in (U2). In all cases the logarithm of the width loss
+per step is $O(\log(2L_0))$, including the candidate $B_1$.
+Starting with the full-group host (the zero character with width
+$1/8$), the candidate inverse width has logarithm at most
+$O(L_0\log(2L_0))$. The elementary Bohr volume estimate of
+Section~\ref{sec:bohr} now gives $\log(1/\beta)\le C'L_0^6$.
+If $\log M>C''L_0^6$ for a sufficiently large absolute $C''$,
+every such candidate satisfies $M\beta\ge100/a_0^3$. The iteration
+would continue until the occupied density exceeded one, a contradiction.
+Thus $\log(2N+1)\le C''L_0^6$; absorbing the initial embedding
+factor proves (U24).

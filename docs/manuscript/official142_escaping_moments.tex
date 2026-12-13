@@ -1,0 +1,277 @@
+\section{Escaping moments and the number of frequency lists}
+\label{sec:escaping-moments}
+
+We give a necessary condition for failure of a power improvement
+in the first high case of the preceding proof. It concerns how much the frequency list
+must depend on the output of the pair experiment. We allow different
+posteriors for every difference, even when testing a common list.
+
+\paragraph{Parameters.}
+Fix $0<\eta<1/4$ and take $L$ sufficiently large depending on $\eta$.
+Use the high case (U119)--(U120) with the changes in the
+proof of (U128), including $m=\lceil L^4\rceil$ and the
+spectral selection (U124)--(U126). We use this version
+whenever referring to (U120) below.
+Use the local hypotheses of (U117), including the failure of the direct
+tests, and put
+\[
+ t=L^{1/8},\qquad v=L^\eta\log L,\qquad
+ k=\left\lfloor L^{1/2-\eta}/\sqrt{\log L}\right\rfloor,
+ \qquad m=\lceil L^4\rceil,\qquad \rho=10^{-5}.
+\]
+Here $k$ is an auxiliary moment order. The progression length
+remains three. The scalar $v$ is separate from the vector of parent widths.
+In particular $k\to\infty$, $k^2v\le L^{1-\eta}$ and
+$v=o(k\log L)$. A desired gain means a child with log density gain
+$g\gg 1$, satisfying the two width and relation conditions after
+(U128), whose new frequency count and marked count are respectively
+\[
+              O(L^{3-\eta}g),\qquad O(L^{3-\eta}g/\log L).
+                                                               \tag{H1}
+\]
+Constants are uniform over the local applications. Allow
+$O(L^{13/4})$ prospective additions. Assume throughout that
+$\int_E P^2>0.001\mathcal B$ with $E=\{P>td\}$.
+The alternative where this fails already satisfies (H1) by the
+remaining cases in the proof of (U128).
+
+Consider any regular $J$ on the inherited list $\Gamma/2$ with at
+most $C L^3\log L$ additional frequencies, of which at most
+$C L^3$ are marked. Require the width and relation conditions
+after (U128) with fixed polynomial bounds, and inherited widths
+at most $\lambda v_1/8$. Here $C$ is fixed, large enough to
+include the candidates from (U120). Call such $J$ admissible.
+For any admissible $J$, in the absence of (H1) we have
+\[
+ \|\varphi*\mu_J\|_\infty\le e^v d,
+ \qquad
+ \int(P*\mu_J)^k < (dL^{1/16})^k\beta .                          \tag{H2}
+\]
+The first claim follows by taking the gain on $J$ or $J/2$ if
+it fails. The resulting log gain is at least $v/2$, so both counts
+meet (H1). We prove the second claim next.
+
+\paragraph{A many-point selection.}
+Put $F=\varphi*\mu_J$, $Q=F*\mu_Y$, $s=e^v$ and $t_1=L^{1/16}/2$.
+Suppose $\int Q^k\ge (2t_1d)^k\beta$. On $Q\le t_1d$ the integral
+of $Q^k$ is at most $(t_1d)^{k-1}d\beta$, since $\int Q=d\beta$.
+Thus $E'=\{Q>t_1d\}$ carries at least half of the $k$th moment.
+For $h=(0,h_1,\ldots,h_{k-1})$ use
+\[
+ \begin{gathered}
+ T_h=\bigcap_i(Y+h_i),\qquad Z_h=\bigcap_i(V^++h_i),\\
+ p_h=|T_h|/|Y|^k,\qquad X_h(x)=\prod_i F(x+h_i),\qquad\chi_h=\int X_h.
+ \end{gathered}
+\]
+As in (U35), grouping the ordered $k$-tuples by
+$h_i=y_0-y_i$ gives
+$Q^k=\sum_{p_h>0}p_h X_h*\mu_{T_h}$,
+$\sum p_h=1$ and $\sum |Z_h|=|V^+|^k$.
+There is a positive-weight choice with
+\[
+ |T_h|/|Z_h|\ge \delta^k e^{-3kv},\qquad
+ \chi_h\ge d^k\beta/8,\qquad
+ \int_{E'} X_h*\mu_{T_h}\ge\chi_h/8 .                           \tag{H3}
+\]
+Indeed $\chi_h\le d^k\beta e^{(k-1)v}$ and the weight failing
+the first test is at most $(1+\varepsilon)^k e^{-3kv}$.
+This costs $o(d^k\beta)$, the second failure costs at most
+$d^k\beta/8$, and the third at most $(\int Q^k)/8$.
+
+Apply (U113) with the choices in the proof of (U120), replacing the
+two inputs by $X_h/\chi_h,\mu_{T_h}$ and taking error $1/16$.
+The support calculation is unchanged since the products and
+intersections only shrink the respective supports. We have
+\[
+ D_A\ll kv,\qquad D_B\ll kL^2,
+ \qquad \mathbb E K(U)\ll k^2v L^2\log L .
+\]
+Use (U124) with $\theta=1-L^{-2}$ and $D=\lfloor\sqrt L\rfloor$.
+The marked count is $O(k^2 v L^2)$ by (U126).
+The final sum law gives $E'$ mass at least $1/16$. Insert the
+signed kernel from (U40) into this test as in (U120), now with the
+two final densities of (U113) normalized to total mass one.
+Their convolution has maximum at most $8e^{kv}/\beta$ and
+$\|1_{E'}\|_2\le\sqrt\beta$ by the first moment. The insertion
+error is therefore at most
+$(40^{-m}+5e^{-L^2})\sqrt{8e^{kv}}=o(1)$.
+Since $1_{E'}\le Q/(t_1d)$ and the coefficients in (U40) have
+absolute sum at most four, the final neighborhood gives a
+density of at least $t_1d/128$ on an appropriate translate.
+The log gain is $\gg\log L$, so the costs satisfy (H1).
+This proves (H2). The list from $J$ itself is unnecessary in
+this last increment.
+
+\paragraph{Retaining the event with any matching list.}
+Return to the pairs of (U35) with $F=\varphi$ and $Q=P$.
+For $p_h\chi_h>0$ write $r_h=(X_h/\chi_h)*\mu_{T_h}$ and
+$\pi(h)=p_h\chi_h/\int P^2$, so that $\sum_h\pi(h)r_h=P^2/\int P^2$.
+Under failure of (H1) we may assume
+\[
+            \int_{\{P>e^v d\}}P^2\le\rho^4\mathcal B .            \tag{H4}
+\]
+Otherwise run the high case of (U119)--(U120) with (U40) at threshold $e^v$,
+replacing $0.001$ by $\rho^4$ and using $\rho^4/100$ for its
+selection constant. The three failure costs still leave a
+positive margin for large $L$. The counts are $O(L^3\log L)$
+and $O(L^3)$, and the log gain is at least $v/2$.
+
+Let $\mathcal G$ be the differences passing all three tests of
+(U119) for $E$, $s=e^L$, and also
+$\int_{P>e^v d} r_h\le\rho/100$.
+Then $\pi(\mathcal G)\ge10^{-5}$ for large $L$.
+Indeed the three costs in (U119) leave more than
+$0.0008\mathcal B$ of the integral on $E$.
+The last failure costs at most $100\rho^3\mathcal B$ by
+(H4), and $\int P^2\le4e\mathcal B$.
+
+For each such $h$ choose the posterior experiment of (U113) in
+the proof of (U120) with error $\rho/100$. Write $H_h$ for its
+last kernel and $\kappa_h$ for the convolution of $H_h^{*m}$
+with all the preparatory kernels, counting each preparatory
+kernel twice. Set
+$\mathcal D_h=\{\xi:\widehat H_h(\xi)\ge1-L^{-2}\}$.
+Thus
+\[
+ \|r_h-r_h*\kappa_h\|_{\rm TV}\le\rho/100,\qquad
+ |\widehat\kappa_h|\le e^{-L^2}\text{ off }\mathcal D_h .
+\]
+Say $J$ matches $h$ if it is admissible and satisfies (U124) on
+$\mathcal D_h$. Such a $J$ exists by (U113), (U124) and (U126),
+increasing the fixed constant $C$ if needed.
+Let $K_J=\sum_{j=1}^m b_j\mu_J^{*2j^4}$ with $b_j$ as in (U40).
+For every match one has
+\[
+                 \int r_h (1_E*K_J)\ge\rho/2 .                  \tag{H5}
+\]
+Indeed $r_h*\kappa_h$ gives $E$ mass at least $0.99\rho$.
+The error in inserting $K_J$ is $o(1)$ since
+$\|r_h\|_2\|1_E\|_2\le1/(d\sqrt\rho)$ by (U119) and
+$\int P=d\beta$, and the multiplier error after $\kappa_h$
+is at most $40^{-m}+5e^{-L^2}$. Finally remove $\kappa_h$.
+The total variation estimate costs at most $8\rho/100$ for
+the signed test, whose absolute value is at most four. This
+last removal permits the same test for different $h$ even when
+their preliminary walks are completely different.
+
+\paragraph{A bound on information required for matching.}
+For each admissible $J$ let
+$S_J=\{1_E*K_J\ge\rho/4\}\cap\{P\le e^v d\}$.
+By (H5) any matching $h$ has $\int_{S_J}r_h\ge\rho/20$.
+On the other hand (U40), convolution contraction in $L^k$,
+$1_E\le P/(td)$ and (H2) give
+\[
+ \int |1_E*K_J|^k
+    \le 4^k \int (P*\mu_J/(td))^k
+    \le \beta (4L^{-1/16})^k.
+\]
+Consequently the sum law for $h$ drawn from $\pi$ conditioned
+on $\mathcal G$ gives $S_J$ probability at most
+\[
+    \frac{e^{2v}d^2\beta}{\pi(\mathcal G)\int P^2}
+       \left(\frac{16}{\rho L^{1/16}}\right)^k
+    \le e^{-c k\log L}                                         \tag{H6}
+\]
+for an absolute $c>0$ and sufficiently large $L$ depending on
+$\eta$. In particular the conditional mass of all $h$ matched by
+one $J$ is at most $(20/\rho)e^{-c k\log L}$.
+
+Take $h$ from this conditional law and, given $h$, draw a sum
+$Z$ of density $r_h$ and a matching list $J$ independently.
+Randomized choices between finitely many lists are allowed.
+The event $Z\in S_J$ has joint probability at least $\rho/20$
+and product probability at most $e^{-c k\log L}$ by (H6).
+Grouping relative entropy by this event and its complement via
+Jensen gives
+\[
+ I(Z;J)\ge (\rho/20)c k\log L-\log 2
+       \gg L^{1/2-\eta}\sqrt{\log L}.                            \tag{H7}
+\]
+This is a necessary condition for failure of (H1), uniform over
+the posterior choices. The list may include its widths.
+No bound ruling out (H7) is proved here.
+
+For example, if at every necessary large-$L$ high step a family
+of $\exp(o(L^{1/2-\eta}\sqrt{\log L}))$ admissible lists could
+cover a fixed positive proportion of $\mathcal G$ in this sense,
+then (H1) would hold throughout. The proof of (U128) would give
+$\log M\ll L_0^{5-\eta}$, since the cumulative counts would be
+$O(L_0^{4-\eta})$ and $O(L_0^{4-\eta}/\log(2L_0))$, and the
+prospective $O(L_0^{13/4})$ fits the cap. The resulting power
+$1/(5-\eta)$ is conditional on that extra hypothesis.
+
+\paragraph{Pointwise constraints on both sources of each sum.}
+There is a further condition on each $h\in\mathcal G$, even
+if a different matching list is chosen for every $h$.
+Write $w_J$ for all widths of a match $J$ and take a regular
+$J_-$ on this same list by (U2) with initial widths
+$\lambda w_J/64$. Put
+\[
+       p=(X_h/\chi_h)*\mu_{J_-},\qquad
+       b=\mu_{T_h}*\mu_{J_-},\qquad
+       \zeta_h=|Z_h|/M .
+\]
+If $S,T$ are independent with densities $p,b$, then under
+failure of (H1) we have
+\[
+ \Pr\left(S+T\in E,\quad
+       \beta p(S)>\exp(L^{1-\eta}),\quad
+       \zeta_h b(T)>\exp(L^{2-\eta})\right)\ge\rho/2 .           \tag{H8}
+\]
+
+First, repeat the insertion and removal in (H5) with
+$D=1_E-1_E*\mu_{J_-}^{*2}$. Here
+$\|D\|_2\le2\sqrt\beta$ and $|D|\le1$. We obtain
+\[
+  \left|\int r_h D\right|
+      \le 10\rho/100+o(1)+\|D*K_J\|_\infty
+      \le 10\rho/100+o(1)+16\varepsilon<\rho/8 .
+\]
+The first bound costs $2\rho/100$ on $D$ and $8\rho/100$
+on $D*K_J$ in total variation. In the second bound every
+power in $K_J$ has a copy of $\mu_J$, whose normalized
+$L^1$ change under each of two shifts by $J_-$ is at most
+$2\varepsilon$ by (U2). Consequently $\Pr(S+T\in E)\ge7\rho/8$.
+
+Suppose that $S+T\in E$ together with
+$\beta p(S)\le\exp(L^{1-\eta})$ has probability at least
+$\rho/8$. Condition just $S$ on that density restriction.
+This costs a factor of at most $8/\rho$ in the maximum density,
+measured against the restriction, and the new sum still gives
+$E$ probability at least $\rho/8$. Apply (U113) with error
+$\rho/16$, as in (U120). The shifted support conditions hold.
+In fact the extra shifts in the inherited coordinates have
+width at most $\lambda w_V/32$, since $w_V\ge\lambda v_1/16$
+and $w_J\le\lambda v_1/8$ on these coordinates. Thus
+$\mathcal A=B_1^+$ and $\mathcal C=Z_h$ still suffice after
+the further $3m$ shifts in (U113). We have
+$D_A\ll L^{1-\eta}$ and $D_B\ll L^2$, by (U119) and the
+pointwise bounds. If instead $S+T\in E$ together with
+$\zeta_h b(T)\le\exp(L^{2-\eta})$ has probability at least
+$\rho/8$, condition just $T$ on this restriction, giving
+$D_A\ll L$ and $D_B\ll L^{2-\eta}$.
+
+In either case the new sum before the last $m$ shifts has
+maximum density at most $8/(\rho^2d^2\beta)$ by (U119)
+and contraction. Thus insertion of (U40) into the $1_E$ test
+after the last shifts again costs $o(1)$ by Parseval as in
+(H5). Since $1_E\le P/(td)$, the resulting neighborhood
+has an occupied translate, possibly after division by two,
+of density $\gg td$. Equations (U113), (U124) and (U126) give
+$O(L^{3-\eta}\log L)$ additions with $O(L^{3-\eta})$
+marked. This is (H1), since the log gain is $\gg\log L$.
+Both low-density events therefore have probability below
+$\rho/8$. Subtraction proves (H8).
+
+For example (H8) forces a large local ratio for the two
+indicator factors. The same count argument as for the first
+bound of (H2) applies to $J_-$, whose widths have decreased
+by only a polynomial factor. On the event in (H8),
+\[
+ \frac{(X_h*\mu_{J_-})(S)}
+      {(\varphi*\mu_{J_-})(S)\,(\varphi*\mu_{J_-})(S+h)}
+       >\rho\exp(L^{1-\eta}-2v).
+\]
+Both denominators are positive there. This conclusion uses
+the matching condition at the selected $h$, while (H7)
+also controls the dependence of that choice on the output.

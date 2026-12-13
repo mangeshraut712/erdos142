@@ -1,0 +1,108 @@
+\section{A doubling bound from three translated slices}
+\label{sec:official142-translated-slices}
+
+For all integers $N\ge1$ and $k\ge3$ we have
+\[
+                     r_k(2N)\ge \frac{13}{11}r_k(N).              \tag{D79}
+\]
+In particular the three-term factor exceeds the two-interval
+bound in (D46) by $21/1507$. The construction allows a crossing
+triple in the host intervals. Its three points would give a
+nonconstant triple in a single source set.
+
+\paragraph{The placement.}
+Write $r=r_k$, $m=r(N)$ and $M=r(2N)$. Use integer sites in
+half-open intervals. Fix $d=\lfloor N/2\rfloor$ and take positive
+integers $X,Y,U<N$ such that
+\[
+ \begin{aligned}
+    X&\le U,\\
+    X+\max(X,Y)&\le d+1,\\
+    Y+\max(Y,N-U)&\le d+U+1 .
+ \end{aligned}                                                     \tag{D80}
+\]
+For a maximizing set $A\subset[0,N)$ take the union
+\[
+   (A\cap[0,X))\ \cup\ \big(d+(A\cap[0,Y))\big)
+      \ \cup\ \big(2d+(A\cap[U,N))\big).
+\]
+The intervals are disjoint in $[0,2N)$. The distance between
+successive intervals, measured from the last integer in one to
+the first in the next, is at least the larger of their lengths.
+This also gives the corresponding distance bound for the two
+outer intervals. A progression meeting two or more intervals
+must have at most one point in each. Indeed a step crossing
+between intervals exceeds the span of each of them, which
+precludes consecutive terms in either. Thus only $k=3$ needs
+another check. Subtracting $0,d,2d$ from the triple gives a
+progression in $A$. Its first term is strictly less than its
+last by $X\le U$, so the progression is nonconstant. This
+contradiction proves that the union is admissible. Bounding the
+omitted part of $A$ separately for each slice gives
+\[
+               M\ge3m-r(N-X)-r(N-Y)-r(U).                          \tag{D81}
+\]
+
+\paragraph{Two uses of the placement.}
+For positive integers $i,j$ we also have
+\[
+       r(i+j)\le r(i)+r(j)\le r(i+j+\max(i,j)-1).
+\]
+For the right inequality leave $\max(i,j)-1$ unoccupied sites
+between two intervals, as in the distance argument above.
+For $N\ge4$ put
+\[
+ \begin{aligned}
+    e&=N-d,& x&=\lfloor d/2\rfloor,& y&=\lfloor e/2\rfloor,\\
+    u&=\lfloor(e+y)/2\rfloor,&
+    a&=\max(1,\lfloor u/2\rfloor),& v&=d+1-a,\\
+    t&=\lfloor(e+v)/2\rfloor,&
+    b&=\lfloor t/2\rfloor,& h&=2b+a-1 .
+ \end{aligned}
+\]
+We apply (D81) at $(x,y,u)$ and $(a,v,t)$. The other packings
+used in the proof are
+\[
+ \begin{aligned}
+  r(N-x)+r(d)&\le M,& r(N-y)+r(e)&\le M,\\
+  r(N-a)+r(u)&\le M,& r(N-b)+r(t)&\le M,\\
+  r(N-v)+r(h)&\le M,& r(a)+r(b)&\le r(h).
+ \end{aligned}                                                     \tag{D82}
+\]
+We check the lengths below. First (D81) gives
+\[
+  4M\ge 3m+r(d)+r(e)+r(N-a)\ge4m+r(N-a).
+\]
+Its second application gives
+\[
+ \begin{aligned}
+  3M&\ge 3m-r(N-a)+r(h)+r(N-b)\\
+     &\ge 4m-r(N-a)+r(a)\ge5m-2r(N-a).
+ \end{aligned}
+\]
+Combining these inequalities yields $11M\ge13m$.
+
+\paragraph{Rounding.}
+We have $1\le x\le y\le u\le d$ since $y<e\le d+1$.
+Thus $1\le a\le x$ and $y\le v\le d$, with $v\ge2$.
+In particular $u\le t\le e$, $v\le t$ and $a\le b$.
+For the first gap in (D80) use $x+y\le d$ and $a+v=d+1$.
+For the second gap, both $(Y,U)=(y,u)$ and $(v,t)$ have
+$Y\le d$, $U\le e$ and $2U\ge e+Y-1$, so $N-U\ge Y$
+and $Y+N-U\le d+U+1$.
+
+In the first four packings of (D82) the first length is the
+larger or equal one, since $x\le e$, $y\le d$, $a\le e$
+and $b\le d$ with $u\le d$ and $t\le e$. Use
+$2x\ge d-1$, $2y\ge e-1$, $2a\ge u-1$ and $2b\ge t-1$.
+The last packing follows from $a\le b$. For the one involving
+$N-v$ we have $h\le e+a-1=N-v$. Also $a\le\max(1,3e/8)$
+and $e\ge2$ give $5a\le2e+4\le3d+7-e$. Hence
+$e+2a\le3v+4$, and
+\[
+           2b+a\le (e+v)/2+a\le2v+2.
+\]
+Thus $h\le2v+1$ and $2(N-v)+h-1\le2N$ as required.
+For $N\le3$ the respective lower bounds $2,3,4$ on $r_k(2N)$
+follow from the sets $\{0,1\}$, $\{0,1,3\}$ and $\{0,1,3,4\}$,
+which suffice since $r_k(N)\le N$.

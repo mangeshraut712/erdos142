@@ -1,0 +1,164 @@
+\section{Scale and divisor comparisons from the pair estimate}
+\label{sec:official142-pair-consequences}
+
+\paragraph{A smaller separation between the two lengths.}
+Let $\alpha=\delta_3(D)$, $L=\log(4/\alpha)$,
+$\rho(E)=r_3(E)/E$ and put
+\[
+     W=\frac{L^{10/3}}{(\log L)^{1/3}},\qquad
+     u=L^{2/3}(\log L)^{1/3}.
+\]
+There is an absolute $C$ such that for all sufficiently large integers
+$D$, all integers $E\ge1$ and all real $0\le T\le L$,
+\[
+ \log E\ge C W(\log D+T^2\log L)
+ \quad\Longrightarrow\quad
+        \delta_3(E)\le\rho(E)\le\alpha e^{-T}.                     \tag{U42}
+\]
+In particular, for a sufficiently large absolute $C'$,
+\[
+ E\ge D^{C'W}
+ \quad\Longrightarrow\quad
+ \rho(E)\le\alpha\exp\left(-\min\{L,\sqrt{\log D/\log L}\}\right).
+                                                                    \tag{U43}
+\]
+Indeed the chosen target has $T^2\log L\le\log D$.
+
+To prove (U42), use $L\to\infty$ and $L^2\ll\log D$ as in (U26).
+Replace the target by $U=\max(T,u)$.
+This changes the required size bound by at most a constant factor
+since $u^2\log L=o(L^2)$. Suppose $\rho(E)>\alpha e^{-U}$.
+As in (U26) embed the extremizer in the odd cyclic group of order
+$M=2E+1$ with initial density $a_0$. Then
+$\alpha e^{-U}/3<a_0\le\alpha$ and $L_0=\log(4/a_0)\le3L$.
+
+Stop the iteration of (U33) as soon as the density $a$ satisfies
+$\log(a/a_0)\ge4U$. The cost per unit of log gain before the last
+step is $O(W)$ by (U41), with local parameter
+$\log(4/a)\le L_0$. The first and third rows there use respectively
+$L^4/u=W$ and $L^2u^2/\log L=W$ up to absolute factors.
+The second uses $L^{13/4}=o(W)$. Bounded local parameters and the
+direct tests have bounded cost per unit gain.
+The step that first reaches the target could have a large excess
+gain. Budget $O(L^4)$ frequencies for the whole prospective step.
+Since $Wu=L^4$, a rank cap of $\lceil C_1 W U\rceil$ for large
+absolute $C_1$ suffices throughout.
+
+The number of steps including that prospective step is $O(U)$.
+The regularity parameters in the proof of (U33) use the new rank
+cap, still polynomially bounded in $L$. Thus the logarithm of the
+inverse width is $O(U\log L)$ at every host and intermediate
+candidate. For the candidate $B_1$ the volume bound gives
+\[
+        \log(M/|B_1|)\ll W U^2\log L\le(\log E)/2
+\]
+after increasing $C$ in (U42). Hence $|B_1|\ge100/a_0^3$ since
+$L_0\le3L$ and $\log E\gg W\log D$. This allows the iteration to
+reach the target unless the density bound of one is already violated.
+
+At the stopping host of rank $r$ and width $v$ take
+$t=\lceil U\rceil$, $m=\lceil D^{1/t}\rceil$ in (U28).
+The regularity parameter $\lambda$ has $\log(1/\lambda)=O(\log L)$.
+We have
+\[
+ r\log\frac{2tm}{\lambda v}
+ \ll W U\left(\frac{\log D}{U}+U\log L\right)
+ \ll W(\log D+T^2\log L).
+\]
+This is at most $(\log E)/2$ for large enough $C$.
+Also $\log(m(2m-1)^t)\ll\log D+t=o(\log E)$. Thus (U28) gives
+$\alpha e^{3U}/3<a_0e^{4U}\le a\le(1+\varepsilon)(2^t+1)\alpha$,
+impossible since $U\to\infty$. This proves (U42) by (D1).
+For comparison, if $\log D\asymp L^2$, at $\log E\asymp W\log D$
+the lower bound on $\log(1/\rho(E))$ in (U33) alone has order
+$L/(\log L)^{3/16}$, below the initial loss $L-\log4$.
+The current bounds allow this relation of $D$ and $L$.
+
+\paragraph{Frequencies with a large common divisor.}
+For sufficiently large $x$ put
+\[
+  Y(x)=\log\log x,\qquad
+  J(x)=\frac{Y(x)^{3/16}}{(\log Y(x))^{1/8}},\qquad
+  V(x)=J(x)^{16/13}=
+             \frac{Y(x)^{3/13}}{(\log Y(x))^{2/13}} .
+\]
+Use the cyclic setting and spectral law $\nu$ of (B9), allowing
+even periods. There are absolute $b_0,c_0>0$ such that for all
+sufficiently large $P$, whenever $0<\kappa<1$ and
+$\lambda=\log(2/\kappa)\le b_0 J(P)$, one has
+\[
+       \nu\{s:\gcd(s,P)\ge P^\kappa\}
+           \le \exp\big(-c_0 V(P)\lambda^{-3/13}\big).             \tag{B18}
+\]
+In particular the exponent at fixed $\kappa$ grows faster than
+$(\log\log P)^{1/5}$.
+
+Use the prime power sampling of (B9) with
+$\ell=Y(P)/2$ and $t=\lfloor b V(P)\lambda^{-16/13}\rfloor$.
+Here $0<b<1$ is fixed sufficiently small, then $b_0$ is chosen
+so the unrounded quantity is at least two. Until reaching
+$\log d\ge t\ell$ the chance of an increase less than $\ell$ is
+at most $(t\ell+\ell e^\ell)/\log P=o(\kappa)$, uniformly since
+$\lambda=O(J(P))=o(Y(P))$ and $t\ll V(P)$.
+Thus for each $g\mid P$ with $g\ge P^\kappa$ the probability
+of ending with $d\mid g$ and $\log d\ge t\ell$ is at least
+$(\kappa/2)^t$. The same averaging as in (B9), now with (U33),
+gives
+\[
+  e^{-t\lambda}\nu\{s:\gcd(s,P)\ge P^\kappa\}
+       \le\exp\left(-c\,\frac{(t\ell)^{3/16}}{(\log(t\ell))^{1/8}}\right)
+       \le\exp\big(-c'J(P)t^{3/16}\big)
+\]
+with absolute constants. Here $z^{3/16}/(\log z)^{1/8}$ increases
+for large $z$ and $\log(t\ell)\le2\log Y(P)$ for large $P$.
+Since $t\lambda\le bV(P)\lambda^{-3/13}$ and
+$J(P)t^{3/16}\ge(b/2)^{3/16}V(P)\lambda^{-3/13}$,
+choosing $b$ so $c'(b/2)^{3/16}>2b$ proves (B18).
+
+\paragraph{An order restriction with a shrinking separation.}
+The conclusions (B10)--(B12) hold with the following choices,
+uniformly for sufficiently large $D$:
+\[
+ \begin{gathered}
+      0<\gamma\le1,\qquad \lambda_\gamma=\log(16/\gamma)
+                       \le b_0J(D),\qquad P\ge D^{1+\gamma},\\
+      H=\exp\big(c_1V(D)\lambda_\gamma^{-3/13}\big),
+                      \qquad 0<c_1\le c_0/5 .
+ \end{gathered}                                                     \tag{B19}
+\]
+For fixed $\gamma>1$ one can use $\gamma=1$. At the lower end
+$\gamma=16\exp(-b_0J(D))$ the allowed power $1+\gamma$ tends to
+one. In particular under (B19) a nonempty cyclically admissible
+set of density $a$ with $1/a-1/\alpha\le1-1/H$ forces a divisor
+$q$ of $P$ with
+\[
+                   \frac P D\le q<\frac D{\alpha H}.
+\]
+The corresponding coefficient must have magnitude at least $a^2H^2$,
+and $g=P/q$ must satisfy (B11).
+
+To verify uniformity, set $\kappa=\gamma/(2(1+\gamma))$.
+In (B18) with parameter $\kappa/2$ we have
+$\log(4/\kappa)\le\lambda_\gamma\le b_0J(P)$, since $J$ is
+eventually increasing. Also $P^{\kappa/2}\to\infty$ uniformly.
+The exceptional set $\mathcal X$ of (B10) therefore has
+$\nu(\mathcal X)\le H^{-5}$, by $g(-2s)\le2g(s)$ for
+$g(s)=\gcd(s,P)$. Uniformly, $H\to\infty$ because
+$V(D)\lambda_\gamma^{-3/13}\gg J(D)$.
+For each fixed $j>0$ we have
+\[
+      \alpha H^j=o(1),\qquad
+      D^{-\gamma/2}H^j/\alpha^j=o(1).
+\]
+Indeed the first follows from (D1) and (U33), and the second from
+$\log(1/\alpha)\ll\sqrt{\log D}$ and
+$\gamma\log D\ge16e^{-b_0J(D)}\log D=(\log D)^{1-o(1)}$.
+
+Thus in the large-order case of (B10), where
+$q>D^{1+\gamma/2}$, we still have $2DH/q=o(\alpha/H^2)$.
+The remaining estimates there use only $1/P=o(a^2/H)$,
+$a\sim\alpha$, the exceptional mass bound and the displayed limits.
+All hold uniformly under the reciprocal hypothesis. In particular
+$P\alpha H/D\to\infty$ as required in (B11). This proves the
+claimed extension, including (B12) for short maximizing periods.
+The divisor condition still leaves other periods possible.

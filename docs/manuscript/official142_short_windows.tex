@@ -1,0 +1,90 @@
+\section{Testing one doubling in each shorter window}
+\label{sec:official142-short-windows}
+
+Let $r=r_k$, $\rho(n)=r(n)/n$ for $k\ge3$, and put
+$\varphi=(1+\sqrt5)/2$. A shorter window allows an endpoint test
+with only one doubling. For any fixed $1<L<\sqrt5-1$, the
+all-scale transfer of Section~\ref{sec:official142-transfer}
+is equivalent to
+\[
+            \lim_{s\to\infty}\max_{s\le n\le Ls}
+                      \frac{r(2n)}{2r(n)}=1,                       \tag{D148}
+\]
+where $s,n$ are integers. The proof weights the excess in (D136)
+according to the relative size of the remainder. It uses only
+splitting and the bound on relative growth from the proof of (D2) and from (P2).
+
+\paragraph{The weight.}
+Set $w=\varphi-1$, $v=1-w=w^2$ and write $\{y\}=y-\lfloor y\rfloor$.
+Use the function on $[0,1]$ given by
+\[
+ g(t)=\begin{cases}
+        1&0\le t\le v,\\
+        w+t&v\le t\le w,\\
+        1+vt&w\le t\le1.
+      \end{cases}
+\]
+The pieces agree at the joins. For $\varphi\le x\le2$ we have
+\[
+      xg(t)-g(\{xt\})-t g(2-x)\ge v(x-\varphi)
+                       \qquad(0\le t\le1).                         \tag{D149}
+\]
+Indeed $g(2-x)=1$. As a function of $x$ the left side has
+upward jumps when $xt$ reaches a positive integer, and between
+jumps its slopes are at least $g(t)-t\ge v$. It suffices to
+check $x=\varphi$. For $t\le v$ we have
+$g(\varphi t)=\max(1,w+\varphi t)$ and
+$g(\varphi t)+t\le\varphi$ since $(1+\varphi)v=1$.
+For $v\le t<w$ one has
+$g(\varphi t)+t=1+\varphi t=\varphi g(t)$.
+For $w\le t\le1$ the left side at $x=\varphi$ is
+\[
+       \varphi+wt-t-\max\{1,w+\varphi t-1\}
+                =\min\{w-vt,2-2t\}\ge0 .
+\]
+This proves (D149).
+
+\paragraph{A contracting comparison.}
+Put $r(0)=0$, $e(n)=2r(n)-r(2n)$, and
+\[
+     A(n)=\max_{0\le z\le n}
+          \frac{r(z)-z\rho(n)}{n g(z/n)}
+\]
+for integer $z$. In particular $0\le A(n)\le\rho(n)$.
+For $\varphi\le x=m/n\le2$, splitting at $m$ gives
+\[
+     m\rho(n)-r(m)\le nA(n)g(2-x)+e(n).
+\]
+For $0\le z\le m$ put $t=z/m$ and split off whole blocks of
+length $n$ from $z$. The remaining length is $n\{xt\}$, so
+\[
+     r(z)-z\rho(m)
+       \le nA(n)\big(g(\{xt\})+t g(2-x)\big)+t e(n).
+\]
+Divide by $m g(t)$ and use (D149) with $x g(t)\le4$ to obtain
+\[
+         A(m)\le\big(1-v(x-\varphi)/4\big) A(n)+e(n)/m .          \tag{D150}
+\]
+
+Necessity of (D148) follows from slow variation. Conversely suppose
+(D148), let $m_0=N$, and choose $m_{i+1}$ to maximize the ratio
+there with $s=\lceil m_i/2\rceil$. For any fixed $J$ and through
+$J$ steps, the ratios $x=m_i/m_{i+1}$ are at most two and at
+least $2/L-o(1)$. Since $2/L>\varphi$, (D150) applies with a
+fixed contraction factor $\gamma<1$ depending only on $L$.
+Also $e(m_{i+1})=o(r(m_{i+1}))$, and $m_i\ge2^{-J}N$.
+Consequently
+\[
+         \frac{A(N)}{\rho(N)}\le
+          \gamma^J\frac{\rho(m_J)}{\rho(N)}+o_{J,L}(1).            \tag{D151}
+\]
+For $N/m_J\ge2$ put $q=\lfloor N/(2m_J)\rfloor$.
+Then $r(N)\ge r(m_J)r(q)$ by the product in the proof of (D2), whence
+$\rho(m_J)/\rho(N)\le4q/r(q)\le\exp(O_k(\sqrt J))$
+by (P2) and $q\le2^J$. For smaller ratios monotonicity gives
+the upper bound two. Letting $N\to\infty$ and then $J\to\infty$
+in (D151) proves $A(N)=o(\rho(N))$. Finally
+$r(N)-r(2N)/2\le 2N g(1/2) A(2N)$ proves the dyadic ratio
+and hence the asserted transfer. The numerical example (D140)
+rules out this deduction from those inequalities when $L>\sqrt2$.
+The argument does not decide the intervening range.

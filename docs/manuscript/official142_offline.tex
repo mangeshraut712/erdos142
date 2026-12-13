@@ -1,0 +1,373 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\title{Progression-free sets on an interval}
+\author{Offline research on Erd\H{o}s problem 142}
+\date{11--12 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the maximum size $r_k(N)$ of a subset of the first $N$
+integers with no arithmetic progression of $k$ terms. For three
+terms we prove
+$r_3(N)\le N\exp(-c(\log N/\log\log N)^{1/4})$.
+Two observations with a common shift differ by a popular
+difference with high probability. We use their mutual information
+to control the cost of predicting the shift from past observations.
+A variance estimate on fibers preserves energy when the frequency
+list is replaced.
+Short integer relations allow us to track only a subset of
+the frequencies at the finest resolution.
+In the other direction, a construction on a torus
+gives a logarithmic density loss at most
+$2.2022129624\sqrt{\log N}$ for sufficiently large $N$.
+We characterize the unique optimizing profiles up to null sets
+in a restricted class of such constructions.
+We also bound the performance of a class of convex slabs under
+random rotation and deletion. For every finite progression-free
+set of integers of size $n$, normalized additive energy is at
+most a constant times $(r_k(n)/n)^{1/3}$. The proof finds a
+large subset with controlled sums and differences.
+
+For four terms we construct sets using two arcs of a circle.
+For longer progressions we compute the minimum rank ratio of
+the polynomial digit construction at one slot below twice the
+degree. This gives quantitative lower bounds at every length
+$2^n-1$ with $n\ge5$. A finite
+recursion gives a density threshold for every length. We also
+prove uniform growth when the interval length increases by a
+factor strictly below the golden ratio. On doubling the length,
+three translated pieces of one set give at least $123/104$ times
+the original maximum for every length of progression.
+Short differences recover the logarithmic density loss up to
+relative error at every scale. For cardinality we identify an
+additional slow variation condition needed by this method.
+The unrestricted asymptotic equivalent remains open.
+\end{abstract}
+
+\section{The extremal question}
+\label{sec:question}
+For $N\ge1$ and $k\ge3$, let $r_k(N)$ be the largest cardinality of a
+set $A\subseteq\{1,\ldots,N\}$ for which no $x,x+d,\ldots,x+(k-1)d$
+all belong to $A$ with $d\ge1$. Translating the interval gives the same
+maximum on $\{0,\ldots,N-1\}$. The problem asks for an independently
+described function $f_k$ such that $r_k(N)/f_k(N)\longrightarrow1$ as
+$N\to\infty$ for each fixed $k$.
+
+Write $L=\log N$ with the natural logarithm. For three terms the bounds
+proved below give
+\[
+ c(L/\log L)^{1/4}
+ \ \le\ \log\!\big(N/r_3(N)\big)
+ \ \le\ 2.2022129624\sqrt L+O\big(L^{1/6}(\log L)^{2/3}\big).
+\]
+The left inequality is (K1) in Section~\ref{sec:official142-forecast}.
+The right is (T71) in Section~\ref{sec:official142-contact-transport}.
+It uses a polygonal approximation to the optimizer of the
+restricted problem in (T42), with moving cuts as in (T64).
+By moving the boundary near a finite set of contacts and
+varying the weights in (T70), we also reduce the remainder
+on the earlier support of (T53). For a different class of
+fixed positive step functions (T58) uses 32 exponential rates
+and (T60) gives their limiting optimization.
+The earlier estimate (T36) uses the curvature at a selected midpoint
+to give an explicit second coefficient with a different leading term.
+Equation (T15) gives the leading constant for the earlier three-sheet slabs with their original boundary and separating function. The right-hand side comes from mapping integers to a high-dimensional
+torus and keeping a thin interval of values of a convexity certificate.
+The left-hand side uses the absence of three-term progressions to increase
+the density on successively smaller sets defined by additive characters.
+High moments expose a set of differences occurring more often than the
+local average. Almost-invariance under several shifts then gives a
+smaller domain on which the density increases. The proof of (U123) in
+Sections~\ref{sec:official142-posterior-sampling},
+\ref{sec:official142-two-thresholds}
+and~\ref{sec:official142-frequency-relations} uses sampling at a fixed
+difference. The sampling sizes double at successive stages.
+Only the last posterior needs to be approximated by a frequency list.
+Interpolation keeps the signed Fourier sum accurate without requiring
+an exponentially narrow neighborhood. For (J1) we also need
+to control the cost when we reduce the peak height many times.
+The variance estimate (J15) lets us keep the energy while
+replacing the previous frequency list at each reduction.
+In (K10)--(K14) we bound the information needed to do this by
+estimating how the entropy of the next observation decreases.
+A separate argument in (E11)--(E20) uses weighted paths and
+a constrained energy minimum to control the number of triples
+with any specified value of the second difference.
+The two sides still differ in their order of growth. Even identifying
+the leading order of this logarithm would leave the additive $o(1)$
+precision needed for a relative equivalent.
+
+For four terms the two-arc construction of (F2) gives
+\[
+ r_4(N)\gg N L^{1/4}\exp(-2\sqrt{2\log(9/5)L}).
+\]
+Its logarithmic coefficient is approximately $2.16848$. A nine-site
+cancellation gives a sharp circle measure of $5/9$, and (F6)
+determines the average slab population up to constant factors.
+
+For $k\ge5$ the digit lift gives a smaller upper estimate for the loss
+$\log(N/r_k(N))$, of order $L^{1/\lceil\log_2 k\rceil}$. The finite removal proof (R7)--(R9) gives an explicit threshold
+for $r_k(N)/N$ to fall below any fixed positive density. A
+construction that avoids three terms supplies a lower bound for every
+$k\ge3$. For $k=2^n$ with $n\ge3$, (P4) improves the leading coefficient
+at the $L^{1/n}$ scale. Equations (L3) and (L8) sharpen the first two digit stages at their stated lengths. The last digit stage permits a set of size
+$T^{1/2-o(1)}$ on $T$ sites at powers of two. At $k=2D-1$ the
+exact minimum in (N5) permits a terminal alphabet of size at least
+$c_D T^{(D-2)/(2D-2)}$. Equation (N6) gives the resulting bound
+for ordinary progressions at $23\le k\le31$ and $k=2^n-1$ for
+$n\ge5$.
+
+\paragraph{Scope of the arguments.}
+The digit and torus constructions, the Fourier upper bound, and the
+covering inequalities are derived here. The sharp one-shell equivalent
+uses the local limit estimate proved in the same section. The same local limit estimate gives the sharp asymptotic for unions
+of complete classes defined by the first two digit moments in (S7).
+For partial classes, (S18)--(S24) use random permutations
+of integer steps with a prescribed second moment. Equations
+(S25)--(S38) couple the middle and endpoint classes by laws
+with almost uniform marginals. Nested sets of sign positions
+then give a sequence of compatible midpoint constraints.
+Iterating a majority of three indicators extends the logarithmic
+estimate to fixed deletion allowances below two thirds in (S56).
+The joint action of two reversals extends the range beyond
+two thirds by an absolute positive amount in (S61).
+The typical-scale comparison
+uses the digit lower bound. Finite interval searches give exact small values
+and witnesses. No extrapolation from them enters an asymptotic proof.
+The archived four-term bound $r_4(N)=o(N/\log N)$ is a separate corollary
+of an external theorem.
+
+\paragraph{Research record.}
+Mangesh Raut directed this investigation. Codex and its model workers
+developed the arguments and local verification programs. The arguments
+are presented for review. Historical priority has not been examined.
+The locally archived problem statement records a historical offer of
+10,000 US dollars and a later offer of 1,000 US dollars.
+
+\tableofcontents
+
+\input{official142_products}
+\input{official142_torus}
+\input{official142_mask}
+\input{official142_threesheets}
+\input{official142_shifted_hinges}
+\input{official142_slab_refinement}
+\input{official142_polygonal_hinges}
+\input{official142_guard_converse}
+\input{official142_weighted_hinges}
+\input{official142_rate_limit}
+
+\input{official142_moving_hinges}
+\input{official142_contact_transport}
+\input{official142_three_dimensional}
+\input{official142_torus_converse}
+\input{official142_robust_masks}
+\input{official142_midpoint_grid}
+\input{official142_hinge_limits}
+\input{official142_parabola_digits}
+\input{official142_four_term_block}
+\input{official142_two_arc_limit}
+\input{official142_long_blocks}
+\input{official142_polynomial_blocks}
+\input{official142_quadratic_blocks}
+\input{official142_near_double}
+\input{official142_algebraic_shells}
+\input{official142_cubic_shapes}
+\input{official142_partition_ranks}
+\input{official142_odd_pencil}
+\input{official142_bohr}
+\input{official142_batch}
+\input{official142_moments}
+\input{official142_sift_obstruction}
+\input{official142_spectral_split}
+\input{official142_bohr_packing}
+\input{official142_removal}
+\input{official142_quantitative_removal}
+\input{official142_shells}
+\input{official142_moment_unions}
+
+\input{official142_partial_moments}
+\input{official142_uniform_marginals}
+\input{official142_nested_steps}
+\input{official142_annuli}
+\input{official142_ellipses}
+\input{official142_cutoffs}
+\input{official142_dyadic_refinement}
+\input{official142_enlargements}
+\input{official142_translated_slices}
+\input{official142_interior_slices}
+\input{official142_prime_gluing}
+\input{official142_radix_defects}
+\input{official142_thickening}
+\input{official142_prime_moments}
+\input{official142_transfer}
+\input{official142_interleaving}
+\input{official142_gluing}
+\input{official142_folded_offsets}
+\input{official142_additive_basis}
+\input{official142_extremizer_energy}
+\input{official142_weighted_energy}
+\input{official142_weighted_collisions}
+
+\input{official142_overlap_windows}
+
+\input{official142_fractional_dilation}
+\input{official142_endpoint_counterexample}
+\input{official142_short_windows}
+\input{official142_triple_windows}
+\input{official142_three_sets}
+
+\input{official142_punctures}
+\input{official142_signed_defects}
+\input{official142_mixed_gluing}
+\input{official142_transplant}
+\input{official142_dilation}
+\input{official142_oriented}
+\input{official142_plateau}
+\input{official142_scales}
+\input{official142_upper}
+\input{official142_cutoff_decrement}
+\input{official142_parity_smoothing}
+\input{official142_increment_scales}
+\input{official142_period_spectrum}
+\input{official142_spectral_dispersion}
+\input{official142_divisor_mass}
+\input{official142_positive_spectra}
+\input{official142_multiplicative_scales}
+\input{official142_truncated_sampling}
+\input{official142_smoothed_pairs}
+\input{official142_pair_consequences}
+\input{official142_pair_obstruction}
+\input{official142_resampling}
+\input{official142_anchors}
+\input{official142_moment_profile}
+\input{official142_fractional}
+\input{official142_row_information}
+\input{official142_prediction_cost}
+\input{official142_opaque_sums}
+\input{official142_shift_information}
+\input{official142_level_transport}
+\input{official142_posterior_sampling}
+
+\input{official142_frequency_relations}
+\input{official142_escaping_moments}
+\input{official142_joint_concentration}
+\input{official142_shared_rows}
+\input{official142_row_erasure}
+
+\input{official142_sequence_test}
+
+\input{official142_large_relations}
+\input{official142_fiber}
+\input{official142_forecast}
+\input{official142_certificates}
+
+\section{What remains to be proved}
+\label{sec:remaining}
+An all-scale asymptotic for the unrestricted maximum would require an
+explicit $b_k(N)$ with
+\[
+                    \log (N/r_k(N))=b_k(N)+o(1).
+\]
+Equivalently $f_k(N)=N\exp(-b_k(N))$ would answer the problem.
+The two sides of the three-term estimate on the first page differ
+even in the exponent of $\log N$. The digit constructions and (R9)
+leave a still larger gap for longer progressions.
+
+\paragraph{Cardinality across scales.}
+Equation (D10) recovers the logarithmic loss to relative precision,
+but its additive error can grow. By Section~\ref{sec:official142-transfer}
+a sublinear step cutoff recovers cardinality to relative precision
+exactly when $r_k(2N)/r_k(N)\to2$. This limit for fixed $k$ remains
+open, as does an independent evaluation of the periodic density.
+By (D152) it suffices to find one $n\in[s,3s]$ with
+$\rho(3n)/\rho(n)=1-o(1)$ for every large $s$. A doubling in
+a sufficiently short window also suffices by (D148). The
+numerical obstruction (D140) limits this argument.
+A failure of the limit forces the simultaneous conditions
+(D132)--(D134) on an interval of lengths. The mixed tests
+(D159)--(D170) use any three near-extremizers. For an odd prime
+$p$ and $k\ge2p+1$, the exact count preceding (D171) reduces
+one sufficient condition to a count of shorter progressions of
+step coprime to $p$. Replacing a residue class instead at the
+larger scale gives the missing-site criterion (D177) and the
+simultaneous restriction (D178) for growing primes.
+We lack the required sparse examples. Equations (D179)--(D180)
+give conditions involving a prescribed sign of the defect.
+Equations (D50) and (D83) give uniform growth, while (D74) and (D90)
+determine the first correction to the worst doubling ratio as $k$ grows.
+A fixed fractional density drop must satisfy (D11)--(D13), (D53)--(D55)
+and the disjoint representation bounds (D95)--(D100).
+Even without a drop, (D116)--(D120) bound the exceptional set in
+the modular count (D103) using (E18). In fact (D121)--(D124)
+force short signed representations throughout fixed intervals
+at near-extremizers, independently of the doubling ratio.
+The stronger comparisons
+(D58)--(D70) depend on the existence of pairs with small mixed
+sumsets at the required scales. For three terms these involve
+$2\cdot B-A$ and, for the stronger conclusion, $A+B$.
+Under near equality in cardinality at an enlargement, (D71) forces
+representations of almost all nearby exterior sites.
+
+\paragraph{Constructions.}
+Even arbitrary unions of whole classes with both digit moments fixed
+give only the equivalent in (S1) under the assumptions of (S7).
+A small fixed allowance for deletions in each occupied class
+increases the optimum by a factor of order $d$ in (S11).
+The equivalents (S18)--(S24) describe several regimes of
+vanishing allowances. The equivalent (S25) also holds for
+every fixed allowance strictly between zero and one third.
+Equation (S56) gives the leading logarithmic term up to every
+fixed allowance below two thirds. Repeated majorities use the
+same random blocks at all the chosen levels. For the actual nested faces, (S62)--(S68) lower the occupancy
+threshold to $1/3-\delta$ for some $\delta>0$. The mass at
+arbitrarily small occupancies remains uncontrolled.
+The comparison of (E2) and (T12) excludes a single positive-definite
+quadratic level as the correct scale for three terms. Equations
+(T27) and (T30) bound the mass obtainable by the stated thin-slab
+method under its progression-count and interior hypotheses. The grid in (T38) improves the leading term of (T36).
+The refinement in (T53) improves both displayed coefficients
+of (T44). The coefficient in (T58) is within $0.000076$ of
+the infimum in (T60) for the specified class of certificates.
+The moving boundaries in (T64) give a smaller leading coefficient
+and an error of lower order outside that class.
+The optimality proof (T71)--(T76) closes the optimization problem
+for (T42). It does not constrain other constructions.
+The converse (T47) forces a cost of order at least $L^{1/4}$
+beyond the leading term under the support and curvature assumptions
+of (T46). Its hypotheses concern the two earlier profiles.
+At length four the sharp circle and mean estimates
+(F5)--(F6) are also restricted to the specified model.
+
+\paragraph{Upper estimates.}
+The shorter separation in (U129) and the Fourier bound (B21)
+restrict possible density profiles and periods.
+The unconditional estimate (U123) strengthens (U33) and
+implies the numerical bounds in (U48) and (U84) for each fixed
+admissible parameter. Their proposed intermediate hypotheses,
+including the prediction condition, have not been established.
+The obstructions (U93)--(U96) and (U105)--(U109) concern
+different relaxations. Neither prevents the reuse of a posterior
+in (U115). In (U128) the first high event costs
+$O(L^3/\log L)$ marked frequencies per unit of log gain.
+The final volume estimate charges these at every later step.
+The proof of (J1) replaces the two stages by successive reductions
+in the allowed peak height. In particular (J2) implies the
+desired child in (H1) for every fixed $0<\eta<1/4$. The tests
+(H7)--(H61) for failure of such an increment and the separate
+sufficient condition (I3) record earlier approaches. No claim
+about the validity of (I3) itself is needed.
+In (K2) the marked cost per unit of log gain falls from
+$O(L^2\log L)$ to $O(L^2)$, where $L$ is the local logarithmic
+density parameter. Equation (K17) still charges each marked axis
+through the remaining steps. This leaves a gap between the quarter
+power with a logarithmic loss in (K1) and the square root in (T71).
+Matching those powers would still leave the additive precision
+in the display at the start of this section to be proved.
+\end{document}

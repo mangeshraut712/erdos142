@@ -1,0 +1,145 @@
+\section{A parity certificate for three terms}
+\label{sec:parity-upper}
+Write $r_3(N)$ for the largest size of a three-term-progression-free set in
+$[0,N)$. Parity gives an exact Fourier certificate on each half. Its use on
+long subprogressions also gives the elementary one-sided estimate
+\begin{equation}\label{eq:parity-loglog}
+ \limsup_{N\to\infty}\frac{r_3(N)}{N}\,\log_2\log_2 N\le 2.
+\end{equation}
+The argument below derives this bound directly.
+
+\paragraph{Certificate on both fibers.}
+First take $N=4M$, $H=2M$, $G=\mathbb Z/H\mathbb Z$, and a
+three-term-progression-free $A\subset[0,N)$ of density $a>0$. Define
+$E=\{x:2x\in A\}$, $O=\{x:2x+1\in A\}$ using representatives in
+$[0,H)$. Write $E_i=\{u:2u+i\in E\}$ and
+$O_i=\{u:2u+i\in O\}$ for $i=0,1$ in $[0,M)$. Use
+$\widehat P(t)=H^{-1}\sum_{x\in P} e^{-2\pi i tx/H}$ for all six
+sets, extending the quarter indicators by zero, and let $e,o,e_i,o_i$
+be their masses divided by $H$. In particular the density of a quarter
+in its own interval is $2e_i$ or $2o_i$. Then
+\[
+ O\cap(E_0+E_1)=\varnothing,\qquad
+ E\cap(O_0+O_1+1)=\varnothing .
+\]
+Indeed $4u,4v+2$ have midpoint $2(u+v)+1$, and $4u+1,4v+3$ have
+midpoint $2(u+v+1)$. These are distinct-endpoint pairs; both sums belong
+to $[0,H)$, including the offset in the second identity.
+Fourier inversion for the first exclusion gives
+\[
+ \sum_{t\ne0}\widehat E_0(t)\widehat E_1(t)
+                \overline{\widehat O(t)}=-e_0e_1o .
+\]
+The second gives the corresponding formula with $O_i,E$ and a factor of
+modulus one at each frequency. Parseval gives
+$\sum_{t\ne0}|\widehat E_i(t)|^2=e_i(1-e_i)$, and likewise for the
+odd quarters. Cauchy--Schwarz therefore yields
+\begin{align*}
+ \max_{t\ne0}|\widehat O(t)|
+ &\ge o\sqrt{\frac{e_0e_1}{(1-e_0)(1-e_1)}},\\
+ \max_{t\ne0}|\widehat E(t)|
+ &\ge e\sqrt{\frac{o_0o_1}{(1-o_0)(1-o_1)}} .
+\end{align*}
+If either source quarter has zero mass, its displayed lower bound is zero.
+
+\paragraph{A finite obstruction to keeping an extremal parity fiber.}
+For an interval of even length $2n$, fix its even fiber $E\subset[0,n)$.
+The possible odd indices belong to
+\[
+ V_E=[0,n)\setminus\{(x+y-1)/2:x,y\in E,\ x+y\text{ odd}\}.
+\]
+Join $v,v'\in V_E$ by an edge if $v+v'$ is odd and
+$(v+v'+1)/2\in E$. Every odd fiber must be an independent set in
+this graph. A matching of size $j$ bounds its cardinality by $|V_E|-j$.
+Indeed, the first exclusion forbids an odd midpoint between two even
+endpoints. Each edge forbids an even midpoint between two odd endpoints.
+If $E$ and the chosen independent odd fiber are individually progression-free,
+these two exclusions suffice, since every three-term progression has either
+constant parity or endpoints of the parity opposite its midpoint.
+
+At $n=11$, enumeration of the $2^{11}$ masks gives $r_3(11)=6$ with
+seven extremizers. For each such $E$, the set $V_E$ has exactly three
+members and contains one edge. Thus retaining all six points in the even
+fiber gives at most eight points in $[0,22)$. The same conclusion for
+the odd fiber follows by reflection. Enumerating compatible pairs of
+progression-free fibers gives $r_3(22)=9$, attained by 62 sets. Every
+one has parity sizes four and five. The enumeration is reproducible by
+checking $x,x+d,x+2d$ for every starting point and positive step on
+eleven positions, then applying the two exclusions above to the surviving
+pairs.
+
+\paragraph{One coefficient on a full interval.}
+Suppose $B\subset[0,H)$ has density $b$, and $|\widehat B(t)|\ge b\tau$
+at some $t\ne0$ in $G$. Set $Q=\lfloor\sqrt H\rfloor$. Pigeonhole among
+$0,t/H,\ldots,Qt/H$ modulo one gives $1\le d\le Q$ with
+$\|td/H\|\le1/Q$, by using $Q$ equal half-open arcs. For any integer
+$1\le s\le Q$, partition each residue class modulo $d$ in $[0,H)$ into
+progressions of lengths in $[s,2s)$. Each residue class has at least $Q$
+points and its remainder of length less than $s$ can be included in the
+last block. The character varies from its initial value on any block by at
+most $4\pi s/Q$. Let $g$ be the function equal to the occupied density
+on each block and $b_*=\max g$. The mean of $1_B-g$ vanishes on each
+block and its mean absolute value is at most $2b$. Thus
+$|\widehat B(t)-\widehat g(t)|\le8\pi b s/Q$. Also
+$|\widehat g(t)|=|\widehat{g-b_*}(t)|\le b_*-b$.
+There is consequently an integer subprogression of length at least $s$
+and density
+\begin{equation}\label{eq:parity-cell}
+ b_*\ge b+b(\tau-8\pi s/Q).
+\end{equation}
+Its occupied index set remains progression-free.
+
+\paragraph{Iteration at a fixed tolerance.}
+Fix $0<\varepsilon<1/8$. Suppose initially that $0<a\le\varepsilon/8$.
+If a quarter has density at least $a+(1/2-\varepsilon)a^2$, use that
+quarter. Otherwise each has density at least $a-3a^2/2$, by averaging
+the other three. The denser parity fiber has density $b\ge a$ and, by
+the certificate for that particular fiber, has a coefficient of size at
+least $b(a-3a^2/2)/2$. In \eqref{eq:parity-cell} use
+$s=\lfloor\varepsilon a Q/(32\pi)\rfloor$. For all
+$N\ge C_\varepsilon a^{-6}$, with a sufficiently large fixed
+$C_\varepsilon$, this gives an index set of length at least
+$c_\varepsilon a\sqrt N$ and density at least
+$a+(1/2-\varepsilon)a^2$.
+After either choice, pad the new interval upward to a multiple of four
+with at most three empty positions. Its density drops by at most three
+divided by its unpadded length, hence by at most $\varepsilon a^2$
+after increasing $C_\varepsilon$. We obtain
+\[
+ N'\ge c_\varepsilon a\sqrt N,\qquad
+ a'\ge a+(1/2-2\varepsilon)a^2.
+\]
+
+For $a>\varepsilon/8$ a coarse step suffices. If a quarter density is
+below $a/2$, some other quarter has density at least $7a/6$. Otherwise
+the denser parity supplies $\tau\ge a/4$ and the preceding choice of
+$s$ in \eqref{eq:parity-cell} gives an unpadded density at least
+$a+(1/4-\varepsilon/4)a^2$. Padding costs at most $a^2/32$ after
+another fixed enlargement of $C_\varepsilon$. This gives a gain of at
+least $a^2/16$ and the same lower length bound throughout the coarse
+regime. These steps only use integer progressions that lift inside the
+preceding construction; newly padded positions remain unoccupied.
+
+For arbitrary initial $N$, first pad to $N_0=4\lceil N/4\rceil$ and let
+$a_0=|A|/N_0$. Set $c=1/2-2\varepsilon>0$. Each fine step decreases
+$1/a$ by at least $d_\varepsilon=c/(1+c\varepsilon/8)$, since
+$a'\ge a(1+ca)$ there. Coarse steps decrease the reciprocal by at least
+$1/17$. Thus within
+$J=\lceil1/(a_0d_\varepsilon)\rceil+\lceil136/\varepsilon\rceil+2$
+steps the density would exceed one if all steps were available.
+Put $t_i=\log_2 N_i$ and $D=\log_2(1/(c_\varepsilon a_0))$, decreasing
+$c_\varepsilon$ to at most one. Then
+$t_{i+1}\ge t_i/2-D$, hence $t_i\ge 2^{-i}t_0-2D$.
+Availability of all these steps would follow from
+\[
+ 2^{-J}t_0\ge 2D+\log_2(C_\varepsilon a_0^{-6}).
+\]
+This inequality must therefore fail. Taking logarithms gives
+\[
+ \log_2\log_2 N_0
+ \le \frac{1}{a_0d_\varepsilon}
+       +O_\varepsilon\!\left(1+\log(2+\log(1/a_0))\right).
+\]
+In particular $a_0\to0$ for extremizers with $N\to\infty$. Multiplying
+by $a_0$, observing $N_0/N\to1$, and finally letting
+$\varepsilon\downarrow0$ proves \eqref{eq:parity-loglog}.

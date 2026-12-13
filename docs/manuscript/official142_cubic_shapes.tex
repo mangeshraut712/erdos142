@@ -1,0 +1,287 @@
+\section{Three missing slots and a cubic quotient}
+\label{sec:official142-cubic-shapes}
+
+Fix $D\ge7$ and put $k=2D-3$, $W(t)=\prod_{i\in[k]}(t-i)$,
+$\alpha=2/\lfloor(k-1)/3\rfloor$. Assume there are no nonconstant
+binary polynomial words of degree at most $D$ on the $k$ slots.
+Let $G_r$ be monic of degree $D-1$ with zero constant term, obtained
+by matching $\deg(G_r^2-(t-r)W)\le D-1$. Assume that for every
+complex $r$ no four points of the graph $(i,G_r(i))$, $i\in[k]$,
+are collinear over $\mathbb C$. Then
+\[
+ R_{k,D}(N)\ge N^{(1-\alpha)/2}
+   \exp\{-O_D(\sqrt{\log(2N)})\}.                                     \tag{P14}
+\]
+At $k=61$ this gives terminal exponent $9/20$ and, by (P9)'s
+recurrence with $n=6$ and $L=\log N$,
+\[
+ \log(N/r_{61}(N))\le
+ c_6\left[
+   \frac{11}{20}\,
+   \frac{\log(1/\gamma_{61,1})}{\log 2}\,
+   \frac{\log(1/\gamma_{61,2})}{2\log 2}
+ \right]^{1/6}L^{1/6}+O(L^{1/12}).                                    \tag{P15}
+\]
+
+\paragraph{Shapes and divided differences.}
+Write $R=t^3+A t^2+B t+C$ and take $H$ monic of degree $D$ with
+zero constant term and $\deg(H^2-RW)\le D$. Over a prime field
+of sufficiently large characteristic, $P^2=Q$ on the slots with
+$\deg P,\deg Q\le D$ implies $W\mid P^2-Q$. The degree-$D$
+possibilities for $P$ are affine images of $H$. In degree $D-1$
+the quotient after normalizing is linear, so $P$ is an affine
+image of $G_r+ct$ with free parameters $r,c$. The linear term
+remains free because matching is required only above degree $D$.
+Every other possibility has $P^2=Q$ identically.
+
+Use divided differences on fixed distinct slots in a fixed order,
+with the first taken on the first two slots, the second on the
+first three and the third on all four. Denote these for $H$ by
+$F_1,F_2,F_3$. A divided difference of order $j$ kills powers
+below $j$ and gives one on $t^j$. Write $h_m$ for the coefficient
+of $t^{D-m}$ in $H$. For $m<D$ this is the coefficient of $z^m$ in
+\[
+        \sqrt{\prod_{i\in[k]}(1-iz)}\sqrt{1+A z+B z^2+C z^3},
+\]
+using formal square roots with constant one.
+With weights $1,2,3$ on $A,B,C$, the highest weighted part of
+$F_j$ is $u_{D-j}$, where $u_m$ is the coefficient of $z^m$ in
+the second square root. In particular $F_j$ has degree $D-j$
+in $A$ with nonzero constant leading coefficient
+$\binom{1/2}{D-j}$. The second divided difference of $G_r$
+has degree $D-3$ in $r$ with nonzero constant leading coefficient
+$(-1)^{D-3}\binom{1/2}{D-3}$ by the same argument. Choose a fixed
+integer $v$ such that $G_{-v}$ has no collinear triple on the slots,
+avoiding the finitely many roots. Introduce $w=C-vB$.
+
+\paragraph{Boundedness of the exceptional parameter sets.}
+Over $\mathbb C$ both of the following sets are bounded:
+the solutions to $F_1=F_2=0$ on each fixed slice $w=w_0$,
+and the solutions to $F_1=F_2=F_3=0$ in the full parameter space.
+The bound on the first set may depend on $w_0$.
+
+Otherwise along a sequence of solutions let
+$T=\max(|A|,|B|^{1/2},|C|^{1/3})\to\infty$. Pass to a subsequence
+where $(A/T,B/T^2,C/T^3)$ converges to $(A_0,B_0,C_0)$.
+We have $u_{D-1}=u_{D-2}=0$ at the limit. On a fixed slice
+$C_0=0$. For the full three equations also $u_{D-3}=0$, and if
+$C_0\ne0$ the recurrence
+\[
+    2j u_j=(3-2j)A_0 u_{j-1}+(6-2j)B_0 u_{j-2}
+                         +(9-2j)C_0 u_{j-3}\qquad(j\ge3)
+\]
+obtained by differentiation runs backwards to $u_0=0$, a contradiction.
+Thus in either case $C_0=0$. For $B_0\ne0$ the remaining recurrence
+runs back to $u_2=0$, forcing $B_0=A_0^2/4$. For $B_0=0$ the
+square root of $1+A_0 z$ has no vanishing coefficient since the
+limit vector is nonzero. We conclude $A_0\ne0$ and $B_0=A_0^2/4$.
+
+Write
+\[
+    1+A z+B z^2+C z^3=(1+a z)^2(1+d z)+b z^2,
+    \qquad a/T\to A_0/2,\quad d=o(T),\quad b=o(T^2).
+\]
+Indeed take $a$ a root of $2a^3-Aa^2+C=0$ with this normalized
+limit, then $d=C/a^2$ and $b=B-a^2-2ad$.
+Such a choice exists after passing to a subsequence. The roots
+divided by $T$ are bounded by the normalized cubic equation and
+their limiting multiset is that of $2x^3-A_0x^2$ by factorization.
+
+Set $g_m(d)=[z^m]\sqrt{(1+dz)\prod_{i\in[k]}(1-iz)}$,
+so $g_m$ is the corresponding coefficient for $G_{-d}$ when
+$m<D-1$. For $2\le m<D$, expansion in $b$ gives
+\[
+ h_m=g_m(d)+a g_{m-1}(d)
+              +\tfrac12 b(-a)^{m-2}(1+o(1)).
+\]
+Indeed the term linear in $b$ comes from
+$z^2\sqrt{\prod_i(1-iz)}/(2(1+az)\sqrt{1+dz})$.
+Its normalized leading factor follows from $d/a\to0$.
+All terms of order $l\ge2$ in $b$ are
+$O_D(|b|^l |a|^{m-2l})$, negligible since $b/a^2\to0$.
+For $m=0,1$ just the terms independent of $b$ occur.
+
+In $F_1=0$ the leading $b$ contribution is therefore
+$\tfrac12 b(-a)^{D-3}(1+o(1))$, so
+$|b|\,|a|^{D-3}=O_D(|a|(1+|d|)^{D-2})$.
+All coefficients of powers $t^j$ with $j\ge2$ are consequently
+those of $aG_{-d}$ up to $O_D((1+|d|)^{D-2})$. Thus $F_2=0$
+implies that $a$ times the second divided difference of $G_{-d}$
+is $O_D((1+|d|)^{D-2})$. Since that difference has degree $D-3$
+in $d$ and $d=o(|a|)$, unbounded $d$ is impossible. Pass to a
+limit $d\to d_0$. Dividing the equations of orders at least two
+by $a$ gives the vanishing corresponding divided differences for
+$G_{-d_0}$. On a fixed slice, $d=C/a^2=(vB+w_0)/a^2\to v$,
+contradicting the choice of $v$. For the three full equations we
+obtain four collinear graph points, also impossible.
+
+\paragraph{Elimination and transfer to prime fields.}
+View $F_1,F_2,F_3$ as polynomials in $A$ with coefficients in
+$\mathbb Q[B,w]$, substituting $C=vB+w$. For the triple equality
+take $L_0(B,w)$ to be the resultant in $A$ of $F_1,F_2$.
+Here and below the resultant is the determinant of the coefficient
+map $(U,V)\mapsto U F+V G$ with $\deg U<\deg G$, $\deg V<\deg F$,
+target degree below $\deg F+\deg G$, as in (P10). As both leading
+coefficients are nonzero constants, it vanishes exactly when the
+two polynomials have a common root over the algebraic closure.
+For each complex $w_0$, $L_0(B,w_0)$ is nonzero as a polynomial of
+$B$, since otherwise the solution set on that slice would project
+onto all $B$. The coefficients in powers of $B$ therefore have gcd
+one in $\mathbb Q[w]$. A polynomial combination equal to one
+persists modulo every sufficiently large prime. There are thus
+$O_D(1)$ pairs $(A,B)$ per $w$ in $\mathbb F_p$ with $F_1=F_2=0$,
+by the root bound first for $L_0$, then for $F_1$.
+
+For the full set of equations use
+$L_l=\operatorname{Res}_A(F_1,F_2+lF_3)$ for $0\le l\le D-1$.
+These have a common zero $(B,w)$ exactly when some $A$ solves the
+three equations. Indeed $F_1$ has at most $D-1$ roots and there
+are $D$ tests, so one root must serve twice. This holds over
+$\mathbb C$ and over algebraic closures of sufficiently large prime
+fields. The complex common zero set is bounded by the preceding
+paragraph. Hence the $L_l$ have no common nonconstant factor, since
+such a factor would have unbounded zero set. The two-variable
+Euclidean elimination used for (P11), applied to this list,
+gives nonzero univariate polynomials in $B$ and $w$ separately
+in their ideal. Consequently there are finitely many complex
+exceptional triples $(A,B,w)$, all algebraic. Every solution over
+a sufficiently large prime field is a reduction of one of them.
+Indeed use the two univariate polynomials as in (P11), then
+factor $F_1$ in $A$ over the resulting number field and append
+the selected root to the tower. Nonzero values of any of the
+equations remain nonzero outside finitely many primes by (P12)'s
+determinant argument.
+
+\paragraph{Excluding the finite list and sampling.}
+If one of these exceptional shapes $H$ were on a circle on the
+slots, $J=(H-H^*)/(2\mathrm i)$ would have $J^2$ agreeing with
+a polynomial of degree at most $D$ there, just as in (P11).
+If $\deg J=D-1$ then $J$ is an affine image of $G_r+ct$.
+The four equal values of $H$ give four equal values of $J$,
+contradicting the graph hypothesis. Thus $\deg J\le D-2$ when
+nonzero, implying $2\deg J<k$ and then $2\deg J\le D$.
+Since $D-3>\lfloor D/2\rfloor$, the first three matched
+coefficients are real. Hence $A,B,C$ are real, making $H$ real.
+Its values on one circle would contradict the binary assumption.
+
+Apply the algebraic exclusion lemma (P12) with all exceptional
+shapes over all quadruples. Intersect a translate with the same
+low-degree-free set of low digits as in (P11) and use its encoding.
+This leaves at least $p\exp(-C_D\sqrt{\log p})$ available digits.
+Among the remaining degree-$D$ words there are at most $p^5$
+with all entries distinct. Those with a repetition number $O_D(p^4)$
+by $F_1=0$ and the root bound in $A$. Those with a triple repetition
+number $O_D(p^3)$ by the slice count. None have a quadruple
+repetition. For degree $D-1$ the $G_r+ct$ and their affine images
+give at most $p^4$ words in total. Any pair equality determines
+$c$ once $r$ is fixed, leaving $O_D(p^3)$ such words. The graph
+hypothesis also holds modulo sufficiently large primes, by applying
+(P10)'s determinant argument to the second divided differences
+of $G_r$ on two triples with a common pair.
+
+Choose each digit independently with probability
+$\delta=p^{-\alpha}\exp(-C'\sqrt{\log p})$ with $C'>C_D$.
+The expected number of surviving nonconstant prohibited words is
+\[
+ O_D\big(p^5\delta^k+p^4\delta^{\lceil k/2\rceil}
+                   +p^3\delta^{\lceil k/3\rceil}\big)
+       =o(\delta p\exp(-C_D\sqrt{\log p})).
+\]
+Indeed $\alpha(k-1)\ge4$,
+$\alpha(\lceil k/2\rceil-1)\ge3$ and
+$\alpha(\lceil k/3\rceil-1)=2$.
+The same deletion and choice of prime as for (P11) prove (P14).
+
+\paragraph{Exact tests.}
+At lengths $29$ and $61$ the binary test (T14) uses primes $19$
+and $37$. For the graph test take $q=1000000007$ as in (P10).
+Compute the coefficient polynomials of $G_r$ by (P10)'s matching
+recurrence with $D-1$ in place of $D$. For $i<j<l$ take
+\[
+ V_{ijl}=(G_r(i)-G_r(j))(i-l)-(G_r(i)-G_r(l))(i-j).
+\]
+Each has degree $D-3$ modulo $q$. For each $i<j<l<m$ with
+$(i+m,j+l)\le(k-1,k-1)$ in lexicographic order test by the
+Euclidean algorithm that $V_{ijl},V_{ijm}$ have constant gcd.
+This implies coprimality over $\mathbb Q$ by the determinant
+argument. The omitted quadruples follow by reflection.
+In fact $(-1)^{D-1}G_r(k-1-t)$ after subtracting its constant term
+is $G_{k-1-r}(t)$, by uniqueness of coefficient matching and
+$W(k-1-t)=-W(t)$. Thus collinearity is preserved under reflection
+with the indicated parameter change. The full counts are
+\[
+ \begin{array}{c|r|r|r}
+ k&\text{full-degree triples}&\text{coprime tests}&\text{reflections}\\\hline
+ 29&3654&11921&11830\\
+ 61&35990&261145&260710
+ \end{array}
+\]
+The last two columns sum to $\binom{k}{4}$ in each row.
+
+\paragraph{Removing the binary hypothesis for one missing slot.}
+The following elementary argument closes the one-parameter case
+for every degree. For all $D\ge3$,
+\[
+ R_{2D-1,D}(N)\ge N^{(D-2)/(2D-2)}
+              \exp\{-O_D(\sqrt{\log(2N)})\}.                          \tag{P16}
+\]
+Hence (P9) holds at every $k=2^n-1$ with $n\ge5$.
+For $D=3,4$ we already have (P8). For all larger $D$ it suffices by
+(P11) to rule out nonconstant binary polynomial words. We do this
+for all $D\ge3$.
+
+Suppose a polynomial of degree at most $D$ takes precisely two values
+on the integers from $0$ through $2D-2$. Each fiber has size at most
+$D$, so their sizes are $D$ and $D-1$, say on $X$ and $Y$ respectively.
+By an affine change of values the polynomial becomes
+$A(t)=\prod_{x\in X}(t-x)$, with $A(y)=c\ne0$ on $Y$. Thus
+\[
+                   A(t)-c=(t-r)\prod_{y\in Y}(t-y).
+\]
+The two monic polynomials have equal coefficients except for their
+constant terms, so the multisets $X$ and $Y\cup\{r\}$ have the
+same power sums up to degree $D-1$ by Newton's identities.
+In particular $r=\sum_X x-\sum_Y y$ is an integer. If $r\ge2D-1$,
+testing the polynomial $\binom{t}{D-1}$ gives
+\[
+ \binom{r}{D-1}
+   =\sum_{x\in X}\binom{x}{D-1}-\sum_{y\in Y}\binom{y}{D-1}
+   \le \sum_{i=0}^{2D-2}\binom{i}{D-1}
+   =\binom{2D-1}{D}=\binom{2D-1}{D-1}.
+\]
+Equality is necessary, so $r=2D-1$ and $Y=\{0,\ldots,D-2\}$.
+But then $r=D^2-1>2D-1$ by the first moment. Reflecting the slots
+by $t\mapsto2D-2-t$ also excludes $r\le-1$. Since $A(r)=c$,
+$r$ must be a slot in $Y$, giving one double root of $A-c$.
+
+The $D-1$ roots of $A'$ are one in each open gap between consecutive
+points of $X$ by Rolle's theorem. They are also one in each gap
+between consecutive distinct points of $Y$, together with $r$.
+Between two consecutive $X$ slots the number of roots of $A-c$,
+counting multiplicity, is even because $A-c$ has equal nonzero
+endpoint values. It is at most two, since three roots counted with
+multiplicity would require two derivative roots there. Outside the
+extreme $X$ slots there can be at most one $Y$ slot per side, simple,
+as $A'$ has no root there. Likewise in a gap between consecutive
+distinct $Y$ slots the number of $X$ slots is even and at most two,
+and at most one $X$ slot lies beyond each extreme $Y$ slot.
+
+Consequently every interior run of identical labels has length two
+except the singleton $Y$ run at $r$. Each end run has length one.
+Going outwards from $r$ in either direction the $X$ distances are
+therefore an initial segment of $1,2,5,6,9,10,\ldots$.
+Since $A'(r)/A(r)=\sum_{x\in X}1/(r-x)=0$, the two initial
+segments have the same length by strict increase of their reciprocal
+partial sums. Hence $D$ is even and at least four. On each side the
+$X$ slots at distances one and two must be followed by a $Y$ slot
+at distance three, because the end runs are singletons.
+If $S$ denotes the common set of positive $X$ distances, then
+\[
+  1=\frac{A(r+3)}{A(r)}
+   =\prod_{s\in S}(1-9/s^2)
+   \ge 10\prod_{s=5}^{\infty}(1-9/s^2)
+   =10\frac{(4!)^2}{7!}=\frac87.
+\]
+The infinite product follows by telescoping
+$(s-3)(s+3)/s^2$. This contradiction proves the binary exclusion
+and hence (P16).

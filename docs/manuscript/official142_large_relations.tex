@@ -1,0 +1,319 @@
+\section{Long integer relations in the first high case}
+\label{sec:official142-large-relations}
+
+Fix $0<\eta<1/4$. In the iteration of (U128) put
+\[
+        X=L_0,\qquad R=\lceil C X^4\rceil,\qquad
+        D=\left\lceil\exp(X^{1-\eta})\right\rceil .                \tag{I1}
+\]
+Take $C$ sufficiently large. We give a sufficient condition for
+the same power saving as in (H1), allowing the full number of
+frequencies in (U128) and much larger integer coefficients.
+We also give a necessary condition for failure along a sequence
+of lengths. The power saving itself remains conditional.
+
+\paragraph{Selection and widths.}
+Change only the first high case, where $F=\varphi$,
+$u=L$, $t=L^{1/8}$. Use (U119), (U113), (U124) with
+$m=\lceil L^4\rceil$, $\theta=1-L^{-2}$, and the new $D$ in
+$b=\lceil2n\log_2(D+2)\rceil$ and the choice of $B'$.
+Although $D$ can be large, $b$ is polynomial in $2X$.
+Take the first maximal list $\Lambda$ from (U124), and then
+take a maximal sublist $\Lambda_0$ with no nonzero integer
+combination of coefficients in $[-D,D]$ belonging to
+$D'=\{|\widehat{\mu_{B'}}|\ge1/2\}$. Mark this sublist.
+The remaining additions have relations (U125). On inherited
+axes keep the initial widths $\lambda' w_{B'}/8$. On the new
+axes use initial widths
+\[
+ \frac{\varepsilon'}{100R D}\quad(\xi\in\Lambda_0),\qquad
+ \frac{\varepsilon'}{100R k_\xi}\quad(\xi\in\Lambda\setminus\Lambda_0).
+                                                                    \tag{I2}
+\]
+Regularize by (U2), using a common factor in $[1/2,1]$.
+The proof of (U124) still applies since the signed sums use
+fewer than $n\le R$ additions, each of width at most
+$\varepsilon'/(100R)$. The proof of (U126) also applies,
+using Fejer factors of degree parameter $\lfloor\sqrt L\rfloor$
+on the new sublist. Indeed these products still avoid $D'$
+in every nonconstant term. Thus $|\Lambda_0|\ll L^3$ and
+the original bounds (U128) still hold for the counts and gain.
+
+Here is the sufficient condition. At every necessary large-$L$
+first high step suppose the selections above can be made with
+\[
+                       |\Lambda_0|\ll_\eta L^{3-\eta}.             \tag{I3}
+\]
+One may also take any available step satisfying (H1) instead.
+Under this hypothesis $r_3(N)\le N\exp(-c_\eta
+(\log N)^{1/(5-\eta)})$ for all sufficiently large $N$.
+The bound (I3) only concerns arithmetic independence to the
+larger cutoff. It imposes no improvement on $|\Lambda|$.
+
+\paragraph{Counting the roots once.}
+Consider a chain through stage $T$, allowing a final step to
+a candidate $B_1$ as in (U128). Put $D_i=D$ for changed steps
+and $D_i=1$ otherwise. Denote the number of additions and the
+number marked at step $i$ by $h_i,h_{0,i}$. Use a parameter
+$A\ge100$ bounded by a fixed polynomial in $2X$. Inherited
+widths are between the preceding widths divided by $A$ and
+the preceding widths, after the invertible frequency dilation
+$c_i$. For a new width $w$ the requirements are
+\[
+ \begin{array}{ll}
+ w\ge1/(A D_i) & \text{if marked},\\
+ 1/A\le k_\xi w\le1/8,\quad k_\xi\le A D_i,\quad
+       \sum |b_\zeta|\le A D_i & \text{if unmarked}.
+ \end{array}
+\]
+The correction $\gamma$ in (U125) has phase in turns at most
+$1/10$ whenever the inherited phases are at most the preceding
+widths divided by $A$. These properties follow from (I2) and
+the ratio checks after (U128), since the new $b$ is still
+polynomially bounded. The inherited widths never enlarge in
+the prescribed tests. As in (U128), for $J'/2$ double the
+entire relation. If using other steps satisfying (H1), require
+the same nonenlargement of inherited widths.
+
+For $Q=100A^3$ and $0<\tau\le1$, the terminal host satisfies
+\[
+ \log\frac{M}{|B(\Gamma_T,\tau w_T)|}\le
+    \sum_{i=1}^T h_i\log(2A^2 D_i)+
+    \sum_{i=1}^T h_{0,i}
+      \big((T-i+1)\log Q+\log(1/\tau)\big).                       \tag{I4}
+\]
+Indeed carry each new axis forward by $c_{i+1}\cdots c_T$.
+Partition its circle into $\lceil1/w\rceil$ arcs for an
+unmarked addition of original width $w$, and into
+$\lceil D_i Q^{T-i+1}/\tau\rceil$ arcs for a marked one.
+Take a difference $x$ within a joint cell. At stage $i$ set
+$q=\tau Q^{-(T-i+1)}$ and $y=c_{i+1}\cdots c_T x$. We prove
+that every phase in that stage at $y$ is at most $Qq$ times
+its current width. Initially the zero frequency is harmless.
+By induction the inherited phases are at most $q$ times the
+preceding widths. The new marked phases are at most $q/D_i$.
+Both estimates suffice for their respective axes.
+
+For each remaining axis, use multiples up to
+$\lfloor1/(Aq)\rfloor$ as in (U128) to bound the correction
+phase by $2Aq$. The coefficient sum costs at most
+$A D_i(q/D_i)=Aq$. Therefore
+\[
+     k_\xi\|\xi y/M\|=\|k_\xi\xi y/M\|
+                 \le3Aq\le k_\xi w Q q .
+\]
+The equality follows from the original coarse arc and
+$k_\xi w\le1/8$, even for noninvertible $k_\xi$.
+This proves the induction. Counting cells and taking differences
+from a fixed point of a largest cell gives (I4).
+
+By (U128) the total number of additions is $O(X^4)$.
+Under (I3) the total marked count is $O_\eta(X^{4-\eta}/\log(2X))$.
+Indeed the first high case earns log gain $\gg\log L$.
+All remaining prescribed cases of (U128) have even the full
+count $O(L^{11/4}g)$ for log gain $g$, by their individual
+bounds, and $\eta<1/4$. The sum of the gains is at most $X$.
+Thus (I4) with $\tau=1$, $T=O(X)$, costs $O_\eta(X^{5-\eta})$
+at each candidate. The contradiction at the end of (U128)
+proves the assertion following (I3).
+
+\paragraph{A joint restriction on failure.}
+Suppose instead that $\log M/X^{5-\eta}\to\infty$ along a
+sequence of embedded extremizers. Run the prescribed iteration
+with (I2), without assuming (I3), up to the first candidate
+with $|B_1|<100/a_0^3$. Such a candidate must occur since the
+log gains are bounded below and the density cannot exceed one.
+Here $X\to\infty$ by (U123). There is a collection of
+\[
+                      \gg\frac{\log M}{X\log(2X)}                \tag{I5}
+\]
+marked frequencies from first high steps with
+$|\Lambda_0|>L^{3-\eta}$ and $L\ge X^{1-\eta/4}$.
+Indeed (I4) has left side $\ge\log M-O(X)$ at this candidate.
+Its first sum is $O(X^{5-\eta})$. The contribution to the
+second sum of all steps meeting (I3) with constant one and
+all other branches is $O_\eta(X^{5-\eta})$ as above. Steps
+with $L<X^{1-\eta/4}$ also cost this much, since (U128) gives
+$O_\eta(X^{4-\eta}/\log(2X))$ marks there by summing gains from
+the first such step onwards. Each remaining mark costs at most
+$O(X\log(2X))$ in the second sum.
+
+Two further properties hold simultaneously. First, after
+carrying the marks forward to the final coordinates they
+admit no nonzero relation modulo $M$ with coefficients in
+$[-D,D]\cap\mathbb Z$. To see this even for the full set of
+changed-step marks, take the last stage $j$ involved in such
+a relation. Undo later dilations and return to the coordinates
+of $J'$ at $j$, undoing the common doubling if used. The
+earlier marks now lie on inherited axes of $\Delta$.
+Every point of $B'$ at $j$ sees the earlier part of the
+relation with phase in turns at most
+$RD\cdot\varepsilon/(100RD)=\varepsilon/100$, by (I2) and
+nonenlargement. Thus the sum of the new terms belongs to $D'$,
+contradicting selection. In particular if there are $r$ retained
+marks, the $(D+1)^r$ sums with coefficients in $[0,D]$ are
+distinct in the same cyclic group.
+
+Second, one may retain at least half the marks at each of the
+steps counted in (I5) with
+\[
+      \exp(-C_1 L^\eta\log L)\le1-\widehat H(\xi)\le L^{-2}      \tag{I6}
+\]
+in their original posterior coordinates, for an absolute $C_1$.
+For the lower cutoff put $s=C_1 L^\eta\log L$ and take only
+marks with defect below $e^{-s}$. Use the Fejer product in
+(U126) with degree parameter $\lfloor e^{s/4}\rfloor\le D$
+for sufficiently large $X$, since $\eta<1/4$.
+The exceptional probability per factor is at most
+$32e^{-s/2}$, and its expected log is at least $s/10$.
+The entropy bound in (U124) shows that the number of such
+marks is $O(L^3\log L/s)$, at most $L^{3-\eta}/2$ on choosing
+$C_1$ sufficiently large. The upper cutoff is the definition
+of the selected spectrum. This proves (I5)--(I6), including
+joint independence of the retained lists. Their count and
+independence alone are consistent with $(D+1)^r\le M$.
+
+\paragraph{Many differences and one larger span.}
+There is a second sufficient condition which tests many of
+the differences together. Use the notation of (H2)--(H7),
+including $v=L^\eta\log L$, $\rho=10^{-5}$, $\mathcal G$,
+$\pi$, $r_h$, $\mathcal D_h$, $\kappa_h$ and $E$. Take
+\[
+ N_*=\left\lfloor L^{4-4\eta}/\log L\right\rfloor,\qquad
+ D_*=\left\lceil\exp(X\log(2X))\right\rceil,\qquad
+ k_*=\lceil256 L^\eta\rceil,\qquad w_*=2^{-20}L^{1-3\eta}.
+                                                                    \tag{I7}
+\]
+For this test let $B=\lfloor L^{1-4\eta}\rfloor$ and $C_*=B!$.
+Allow, in addition to (H1), a step with $g\ge w_*/2$, all new
+axes marked, count $h\ll_\eta L^{3-\eta}g/\log L$, new widths
+at least $1/(A D_* C_*)$ and inherited widths between
+$1/(A C_*)$ and $1$ times the preceding widths. Require the
+frequency dilation on the inherited axes to be invertible.
+
+To check the budget, on such steps take $D_i=D_* C_*$ and
+$Q_i=Q C_*$, and otherwise take $Q_i=Q$. In (I4) replace
+$(T-i+1)\log Q$ by $\sum_{j=i}^T\log Q_j$. Indeed use
+$q=\tau/\prod_{j=i}^T Q_j$ and $\lceil D_i/q\rceil$ fine arcs
+in the same induction, with target $Q_iq$ times the current
+width. The enlarged $Q_i$ suffices for the inherited axes,
+and there are no unmarked additions on these exceptional steps.
+Their own first sum in (I4) is $O_\eta(X^{5-\eta})$ since
+$\log D_i\ll X\log(2X)$ and they introduce at most
+$O_\eta(X^{4-\eta}/\log(2X))$ axes. Also
+\[
+ \sum_{i=1}^T\log(Q_i/Q)
+  \ll \log(2X)\sum_{i\ {\rm exceptional}} g_i L_i^{-\eta}
+  \ll_\eta X^{1-\eta}\log(2X).
+\]
+Here $L_i$ is the loss before the step. Indeed
+$\log C_*\le L_i^{1-4\eta}\log L_i\ll g_i L_i^{-\eta}\log L_i$,
+and $g_i L_i^{-\eta}\le\int_{L_i-g_i}^{L_i}t^{-\eta}\,dt$.
+Even on the full $O(X^4/\log(2X))$ marked list of (U128) this
+extra log cost is $O_\eta(X^{5-\eta})$. Prospective lists of
+size $N_*+1$ fit $R$. Thus these alternatives can also be
+used in the sufficient condition and the restriction on failure.
+
+Suppose these alternatives and (H1) are unavailable at
+a necessary first high step. In particular (H4) holds and
+$\pi(\mathcal G)\ge10^{-5}$. Fix the same $W$ for all $h$
+as in (U120), and take a common auxiliary $B'$ on $\Delta$
+of initial widths $\lambda w_W/2$ regularized with error
+$\varepsilon'$ and displacement parameter $\lambda'$ as in (U124). Write $D'=\{|\widehat{\mu_{B'}}|\ge1/2\}$
+for this paragraph. For any list $\mathcal L$ of at most
+$N_*$ arbitrary frequencies put
+\[
+  S(\mathcal L)=\left\{\xi:\ k\xi\in D'+
+       \sum_{\zeta\in\mathcal L}[-D_*,D_*]_{\mathbb Z}\zeta
+               \text{ for some positive divisor } k\mid C_* \right\}.
+\]
+For any choice of the posterior experiments in (H5),
+\[
+ \Pr_{h\sim\pi(\cdot\mid\mathcal G)}
+ \left\{\sum_{\xi\in\mathcal D_h\setminus S(\mathcal L)}
+      |\widehat r_h(\xi)\widehat\kappa_h(\xi)\widehat{1_E}(\xi)|
+                           \le\rho/20\right\}
+                              \le e^{-v}.                           \tag{I8}
+\]
+In particular if one such span contains the spectra for
+a fixed positive conditional fraction, one of the cheaper
+steps must be possible.
+
+To prove this, take a regular $J$ on $\Delta$ and the
+additional marked axes $\mathcal L\cup\{1\}$, using the
+initial widths
+\[
+       \frac{\lambda' w_{B'}}{8 C_*}\quad\text{on }\Delta,
+       \qquad
+       \frac{\varepsilon'}{100 R D_* C_*}\quad\text{on additions}.
+\]
+Put $J_*=C_* J$. The extra frequency $1$ ensures that
+$C_*$ is injective on $J$ even if it is not invertible on the
+group. Indeed a difference of two points has phase at most
+$1/(50 C_*)$ in that coordinate, so if its multiple is zero
+it is zero. The pushforward of $\mu_J$ is thus $\mu_{J_*}$.
+For $\xi\in S(\mathcal L)$ evaluate $\chi_\xi(C_* x)$
+at $x\in J$ by using the relation for $k\xi$ at $(C_*/k)x$.
+The correction term costs at most $4\varepsilon'$ by the
+translation estimate in (U124), and all the remaining terms
+together at most $2\pi\varepsilon'/100$. This gives (U124)
+on $S(\mathcal L)$ for $\mu_{J_*}$.
+
+We have
+\[
+   \|\varphi*\mu_{J_*}\|_\infty\le e^{w_*}d,\qquad
+         \int(P*\mu_{J_*})^{k_*}<(d L^{1/16})^{k_*}\beta.          \tag{I9}
+\]
+Indeed failure of the first bound gives $g\ge w_*/2$
+since $d\ge0.999a$. Pull the occupied points back to the
+regular host $J$ under the relevant affine map with linear
+part $C_*$ or $C_*/2$, according as $\varphi=f$ or $g$ in
+the notation of (U13). Injectivity on $J$ ensures that any
+nonconstant progression in the pullback would map to a
+nonconstant progression. The inherited list on $J$ is
+$\Gamma/2$, the stated width ratios hold for a sufficiently
+large polynomial $A$, and $N_*+1\ll L^{3-\eta}w_*/\log L$.
+This is the exceptional step just allowed.
+
+For the second bound repeat the many-point selection (H3)
+with $w_*$ and $k_*$ in place of $v$ and $k$, using the
+smoothing set $J_*$. The three failures cost at most
+$(1+\varepsilon)^{k_*}\exp(-(2k_*+1)w_*)d^{k_*}\beta$,
+$d^{k_*}\beta/8$ and an eighth of the moment, respectively.
+The entropy deficits are $O(k_*w_*)$ and $O(k_*L^2)$.
+Since $k_*^2 w_*\le L^{1-\eta}$ for large $L$, the resulting
+step satisfies (H1), with insertion error
+$O((40^{-m}+5e^{-L^2})e^{k_*w_*/2})=o(1)$.
+Only the inherited phase bounds on $J_*$ matter to that
+support calculation, and they hold by the factor $1/C_*$
+in the initial widths. All temporary additions are discarded.
+
+For any $h$ in the event on the left of (I8), (H5) still holds.
+In the insertion of $K_{J_*}$, frequencies in $S(\mathcal L)$ and
+those outside $\mathcal D_h$ cost $o(1)$ as before. The remaining
+frequencies cost at most $5\rho/20$ since
+$|1-\widehat K_{J_*}|\le5$. The other losses are at most
+$\rho/100+8\rho/100$. Therefore the integral in (H5) is at
+least $\rho/2$. Now use the same set $S_{J_*}$ as in (H6).
+Its $r_h$-probability is at least $\rho/20$ for each such $h$,
+whereas its probability averaged over $\pi(\cdot\mid\mathcal G)$
+is, by (I9) and (H6), at most
+\[
+      O\left(e^{2v}
+       \left(\frac{16}{\rho L^{1/16}}\right)^{k_*}\right)
+                    \le e^{-3v}
+\]
+for large $L$. This proves (I8). The distinct scales $v,w_*$
+are important here. The cutoff on the unsmoothed $P$ still
+uses (H4) at $v$.
+
+For example, applying (I8) successively with the previously
+chosen frequencies as $\mathcal L$ gives $N_*+1$ frequencies,
+each outside the indicated span of its predecessors. In particular
+no nonzero integer combination of these $N_*+1$ frequencies
+with coefficients in $[-B,B]$ belongs to $D'$. Otherwise
+use the last nonzero coefficient in absolute value as $k$,
+since every integer in $[1,B]$ divides $C_*$ and $D'=-D'$.
+Consequently the $(B+1)^{N_*+1}$ sums with coefficients in
+$[0,B]$ are distinct. These frequencies may come from different
+posterior experiments at the same step.

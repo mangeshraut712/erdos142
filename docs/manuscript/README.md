@@ -1,15 +1,45 @@
-# Withdrawn manuscript draft
+> **13 December 2026** · [Study guide](../../docs/STUDY.md) · [Working papers and checks](../../output/erdos142_dec13/README.md) · [Current checkpoint](../../checkpoints/AUTONOMOUS_CHECKPOINT_20261213_release.json)
+>
+> The material below preserves the earlier research record. Later estimates and their dependencies are described in the study guide.
 
-The October 21 manuscript is **withdrawn as a proof** as of 22 October 2026.
-The claimed asymptotic rate and unconditional selection argument are not
-established. See the [proof correction](../audits/OCT21_CLOSURE_CORRECTION_20261021.md).
+# Manuscripts on progression-free sets
 
-`erdos142_density_increment.tex` now carries a withdrawal title, abstract,
-and notice; the disputed body is retained for audit history. The original
-source is preserved under [history](../../history/proof_audit_20261021/disputed_sources/docs/manuscript/).
-The bibliography is retained as part of that draft, not a newly validated
-literature review. This manuscript is not ready for submission as a proof.
+The December 11–12 manuscript addresses the official asymptotic question. It gives full proofs of the partial results, with their hypotheses and the remaining gap. The PDF renders the manuscript locally with KaTeX and Chromium. The native TeX engine lacked its cached format during the offline run. The standard article source and all its input sections are in this directory. From this directory a complete LaTeX installation can typeset the main source twice to resolve references. [Local PDF](../../output/pdf/official142_offline.pdf) · [Single-file LaTeX source](../../output/tex/official142_offline.tex) · [Modular source](official142_offline.tex) · [Scope and finite checks](../../VERIFYING.md)
 
-No PDF or successful TeX compilation is claimed by this correction. The
-Python suites do not compile TeX. If a local TeX toolchain is available,
-compile the source only as a clearly labeled withdrawn draft.
+**The separate $5,000 question.** The screenshot links this offer to problem 3. The December archive credits an earlier result covering the logarithmic bound for every fixed length. Lean now checks the deduction from reciprocal convergence. The new note constructs one progression-free set for each length whose reciprocal tail, at every cutoff, is within a factor $1-O(1/k)$ of the supremum as $k$ grows. No payment, priority or independent solution of the general convergence theorem is claimed. [Evidence and scope](../../docs/audits/RECIPROCAL_REWARD_20261212.md) · [Four-page note](../../output/pdf/reciprocal_tails.pdf) · [LaTeX](../../output/tex/reciprocal_tails.tex) · [Lean proof](../../formalization/lean/Erdos142/ReciprocalBridge.lean)
+
+**Three-term upper bound.** Write $L=\log N$. Equation (K1) improves the lower estimate for $\log(N/r_3(N))$ from $cL^{1/4}/(\log L)^{1/2}$ in (J1) to $c(L/\log L)^{1/4}$. We observe a hidden shift through successive samples. When the next sample is hard to predict, two future samples share enough information to reduce the prediction error. Equations (K10)–(K15) bound the information needed to retain a large correlation moment. This reduces the number of marked frequencies per unit of log gain. [Standalone paper](../../output/pdf/forecast.pdf) · [LaTeX](../../output/tex/forecast.tex) · [Information checks](../../verification/scripts/official142_predictive.py) · [Parameter checks](../../verification/scripts/official142_forecast_cost.py)
+
+**Signed defects at every length.** For $q=vp$ with $v$ a power of two and $p$ odd, (D179) counts disjoint triples of each prescribed defect $+q$ or $-q$. When $k\ge2v+2$, (D180) gives a stronger result with both signs in each selected tuple. These are necessary conditions for certain density drops upon doubling. [Proof](official142_signed_defects.tex) · [Lift checks](../../verification/scripts/official142_signed_defects.py)
+
+**Three-term construction.** In (T71)–(T76) we optimize the entire class in (T42) and prove uniqueness up to sets of measure zero. Its optimal mass lies strictly between $0.29747190873$ and $0.29747190883$. A polygonal approximation gives a coefficient below $2.2022129624$ with error $O(L^{1/6}(\log L)^{2/3})$. The construction gives an unrestricted lower bound on cardinality. The optimality statement only applies to these profiles. [Construction and dual bound](official142_contact_transport.tex) · [Directed arithmetic](../../verification/scripts/official142_contact_transport.py)
+
+**Replacing a residue class.** At every persistent fractional loss on doubling, (D178) forces a positive fraction of the missing sites in larger near-extremizers to complete a progression. This also holds for growing primes in the indicated range. Finding the examples required by (D177) remains open. [Proof](official142_punctures.tex) · [Finite checks](../../verification/scripts/official142_punctures.py)
+
+**Earlier concentration tests.** Equation (J2) now implies the desired child in (H1) for all fixed $0<\eta<1/4$. Equations (H7)–(H61) record consequences of hypothetical failure. The separate sufficient condition (I3) remains unproved.
+
+**Earlier upper bound.** The [standalone proof](../../output/pdf/frequency_relations.pdf) gives $r_3(N)\le N\exp[-c(\log N)^{1/5}]$. A posterior law from one set of observations becomes the prior for the next set. At a higher threshold the selected frequencies satisfy short integer relations. Coarse intervals distinguish the possible modular roots. Only a smaller set of frequencies requires fine resolution in the final volume bound. [Self-contained LaTeX](../../output/tex/frequency_relations.tex) · [General argument and consequences (U123)–(U129)](official142_frequency_relations.tex) · [Previous estimate](../../output/tex/posterior_sampling.tex)
+
+**Digit moment classes.** Use radix $2m-1$, digits $0,\ldots,m-1$, and group words by their digit sum and sum of squares. Under the span and dimension restrictions in (S12), if each occupied class allows at most a fixed fraction $0<\epsilon<2/3+\delta$ of deletions for some absolute $\delta>0$, (S61) gives $\log(N/F_\epsilon(N))=2\sqrt{2(\log2)\log N}+O_\epsilon(\log\log N)$. The proof gives no numerical value for $\delta$. For $0<\epsilon<1/3$, (S25) gives the sharper equivalent. The unrestricted problem allows sparse classes. [Proof for the digit model](../../output/pdf/digit_majorities.pdf) · [LaTeX](../../output/tex/digit_majorities.tex) · [Nested faces](official142_nested_steps.tex)
+
+**Sampling interval lengths.** Write $\rho(n)=r_k(n)/n$. For each fixed integer $p\ge3$, the limit $\rho(2N)/\rho(N)\to1$ is equivalent to finding one $n\in[s,ps]$ with $\rho(pn)/\rho(n)=1-o(1)$ for every sufficiently large $s$. For an odd prime $p$ and $k\ge2p+1$, (D170) shows that a persistent loss forces many representations of each short offset by any three near-extremizers on a whole interval of lengths. Equation (D171) gives a finite counting test. Existence of the required samples remains open. [Mixed representations](official142_three_sets.tex) · [Tripling](official142_triple_windows.tex) · [Short windows](official142_short_windows.tex) · [Numerical counterexample](official142_endpoint_counterexample.tex)
+
+**Overlapping copies.** For every fixed $k\ge3$, if $A\subseteq[1,N]$ avoids $k$-term progressions and $|A|\sim r_k(N)$, then $4A-4A$ contains all integers in $[-N,N]$ for large $N$. Also $3A-3A$ contains $[-N/2,N/2]\cap\mathbb Z$ and all even integers of absolute value at most $2N/3$. Each target has $\gg |A|$ representations with disjoint sets of sites. [Proof (D121)–(D128)](official142_overlap_windows.tex)
+
+**Shifting individual terms.** Write $m=r_k(N)$ and $\rho=m/N$. For any fixed $k\ge3$, every progression-free set of at least $\eta m$ sites has many tuples that become progressions after shifting the individual terms by multiples of $q$. For the count in (D103) with $C>2c_*$, the exceptional set has size at most $m\rho^{1/3-o(1)}$. One exceptional set works simultaneously for all the allowed shift ranges and all subsets retaining at least $\eta m/2$ sites. The shifts can differ from term to term. [Prescribed defects](official142_radix_defects.tex) · [Tuple counts](official142_thickening.tex) · [Exceptional steps](official142_weighted_collisions.tex)
+
+**Growth on doubling.** Translating three portions of a single extremizer gives $r_k(2N)\ge (123/104)r_k(N)$ for every $k\ge3$ and $N\ge1$. A crossing triple lifts back to the original set. The stronger of the two proofs uses six placements and a certificate covering every residue of $N$ modulo 128. For fixed $j\ge1$ the worst ratio $r_k(\lceil(1+1/j)N\rceil)/((1+1/j)r_k(N))$ over all $N$ is $1-1/k+O_j(1/k^2)$ as $k$ grows. Its limit as $N$ grows with $k$ fixed is unresolved. [Short proof](../../output/pdf/translated_slices.pdf) · [LaTeX](../../output/tex/translated_slices.tex) · [Prime comparison](official142_prime_gluing.tex)
+
+**Energy and doubling.** For any finite set of $n$ elements of an abelian group with $\alpha=E(A)/n^3$, there is a subset $C$ of size at least $\sqrt\alpha\,n/64$ with $|C+C|+|C-C|\le 2^{28}\alpha^{-3}|C|$. The size exponent is sharp for polynomial bounds on doubling. If $A$ is a $k$-term-progression-free set of integers, projection gives $\alpha^3\le20\cdot2^{28} r_k(n)/n$, independently of the diameter. [Standalone proof](../../output/pdf/energy_and_doubling.pdf) · [LaTeX](../../output/tex/energy_and_doubling.tex)
+
+## The logarithmic bound for progression-free sets
+
+The current manuscript derives the notebook's interval target both from Theorem 1.1 of OpenAI's September 2026 preprint and from its reciprocal-sum Corollary 1.2 alone. It credits the external result and gives the separated-block argument in full. [One-page PDF](../../output/pdf/erdos142_density_increment.pdf) · [LaTeX source](erdos142_density_increment.tex) · [Proof notes and scope](../audits/LOCAL_TARGET_20261211.md)
+
+Build from the repository root with the following command after creating `output/pdf`.
+
+```sh
+tectonic --untrusted -o output/pdf docs/manuscript/erdos142_density_increment.tex
+```
+
+The October and November density-increment manuscripts are withdrawn as proofs. Their source texts remain available for comparison. [October source](../../history/proof_audit_20261021/disputed_sources/docs/manuscript/) · [November source](../../history/november_manuscript_20261109/erdos142_density_increment.tex) · [Counterexample to the November coefficient bound](../audits/CR26_CANONICAL_CEILING_20261211.md)

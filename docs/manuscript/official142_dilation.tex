@@ -1,0 +1,122 @@
+\section{Replacing a residue class by a dilated copy}
+\label{sec:official142-dilation}
+
+Use $A,B,m,H,E,T$ from Section~\ref{sec:official142-transplant},
+with $k\ge4$, $N\ge2$ and the reflection chosen so $|A+B|=H$.
+Write $C_j(d)=C\cap(j+d\mathbb Z)$ for $C=A,B$.
+There is no restriction on the positive integer modulus $d$ in
+the following two estimates. Put $F=mH/N$, $u_C=m-|C|$ and
+$L=1+\max(0,\log(m/E))$.
+\[
+ \begin{aligned}
+    |C_j(d)|&=m/d+O_k(E+u_C\min\{v_2(d),L\}),\\
+    |C_j(2d)|&\ge m/(2d)-u_C-O_k(E/d+F).
+ \end{aligned}                                                    \tag{D63}
+\]
+For any interval $I\subset[0,N)$ containing $\lfloor N/2\rfloor$
+or $\lceil N/2\rceil$ integers, put
+$X=|C_j(d)\cap I|-m/(2d)$. If $v_2(d)$ is the exponent of two in
+$d$, then
+\[
+    -O_k\big(\min\{(1+v_2(d))E,m/d\}\big)\le X\le O_k(E).
+                                                                     \tag{D64}
+\]
+For either end interval of these lengths one has $|X|\ll_k E$
+as well.
+In particular, if the deficits are $o(m)$ and $H=o(N)$, taking
+$T=\lceil\sqrt{NH}\rceil$ gives error $o(m)$ uniformly in (D63)
+and (D64). Indeed the lower error in (D64) is at most
+$O_k(E(1+\log(m/E)))$ when $E\le m$, by splitting at $d=m/E$.
+
+\paragraph{The replacement.}
+Fix a class $M=e+2d\mathbb Z$. Remove $B\cap M$ from $B$ and
+insert
+\[
+            Y_t=\{t-2a:a\in A\}\cap M\cap[0,N).
+\]
+For any nonempty finite set $W$ of distinct integer offsets,
+\[
+      |B_e(2d)|\ge \frac1{|W|}\sum_{t\in W}|Y_t|
+                         -(m-|B|)-\frac{2mH}{|W|}.                  \tag{D65}
+\]
+To see this, mark every site $z$ of the new set satisfying
+$z+t\in 2\cdot(A+B)$, where $2\cdot S=\{2s:s\in S\}$.
+Each potential old site $z=b'$ gives at most $H$ choices of $t$.
+Each potential new site $z=t-2a'$ also gives at most $H$, since
+$z+t=2t-2a'$. Thus the total mark count over all offsets is at most
+$2mH$.
+
+A triple with old middle site $b$ and an adjacent new site
+$t-2a$ would require its other endpoint $z=2(a+b)-t$ to be
+marked. After deleting marks, any mixed progression must
+therefore have all internal sites new. Indeed any old internal
+site would force both neighbors to be old, and this propagates
+through the progression. There are at least two consecutive
+internal sites for $k\ge4$, so the step is a multiple of $2d$
+and every site belongs to $M$. No old site remains there.
+A progression entirely in one type is impossible by the original
+hypotheses. Comparing the retained size with $m$ and averaging
+proves (D65).
+
+\paragraph{Global classes.}
+Take $W=[N-1,2N-1)\cap(e+2\mathbb Z)$, so $|W|\ge N/3$.
+For each $a\in A$ the offsets in $W$ with $0\le t-2a<N$
+form a consecutive run in that progression. If the run has
+length $h$, at least $h/d-1$ offsets also obey $t-2a\in M$. Consequently
+\[
+    \frac1{|W|}\sum_{t\in W}|Y_t|\ge
+    \frac1{d|W|}\sum_{t\in W}|A\cap[(t-N+1)/2,t/2]|-\frac m{|W|}.
+\]
+Every interval here lies in $[0,N)$ and contains one of the two
+rounded half-lengths. The interval estimate (D59) bounds its
+population below by $m/2-O_k(E)$. Since $H\ge1$, (D65) gives
+\[
+        |B_e(2d)|\ge m/(2d)-O_k(E/d+F)-(m-|B|).
+\]
+This proves the second bound of (D63) by symmetry.
+For the first we can assume $E<m$. In particular $T<N$ and
+$F\le E$, because $r(k^2T)\ge m$ would hold for $T\ge N$.
+For odd $q$, (D59) gives $|C_j(q)|=m/q+O_k(E)$, including
+empty classes. A class modulo $2d$ is one of two classes inside
+a class modulo $d$. Subtract the one-sided bound for its sibling
+from the parent count. Iterating from $q$ to $d=2^a q$ and
+summing the geometric series gives
+\[
+         |C_j(d)|\le m/d+a u_C+O_k(E+aF).
+\]
+The lower bound follows directly from the one-sided estimate
+when $a\ge1$.
+Interval splitting gives $E\ge r(T)\ge mT/(2N)$, while
+$E\ge mH/T$, so $F\le 2E^2/m$. Thus $FL\ll E$.
+Stop the iteration at
+$a'=\min\{a,\lceil\log_2(m/E)\rceil\}$. If $a'<a$, use
+containment in the corresponding class modulo $2^{a'}q$,
+whose main term is already at most $E$. This proves (D63).
+
+\paragraph{Half-intervals.}
+Let $I$ start at $x$ and fix the desired class $j$ modulo $d$
+in $A$. Choose a least populated class $e$ of $B$ modulo $2d$.
+Let $t_0=2x+N-1$ and
+\[
+   W=\{t_0+\lambda+2dw:0\le w<T\},\qquad
+   0\le\lambda<2d,\qquad t_0+\lambda\equiv e+2j\pmod{2d}.
+\]
+For every $a\in A_j(d)\cap I$ one has $0\le t_0-2a<N$.
+All $t\in W$ send this site into the correct class, and overflow
+can only remove sites in $[x,x+dT)$. In the class $j$ these
+form a subset of a progression of length $T$, so at most
+$r(T)$ sites are lost. By (D65),
+\[
+       |A_j(d)\cap I|\le m/(2d)+r(T)+u_B+2mH/T.
+\]
+This gives the upper bound of (D64) for both sets. The lower
+bound for odd $d$ follows from (D59). At each doubling subtract
+the upper bound for the sibling from the lower bound for the
+parent, losing $O(E)$ per step. Nonnegativity supplies the
+alternative error $m/(2d)$. For an end interval its complement
+is another half-interval, so subtract the upper bound there from
+the lower bound on the full class in (D63) or (D59).
+
+For general intervals (D59) still requires the restriction on
+the power of two dividing the step. Half-interval counts alone
+do not determine counts on shorter intervals.

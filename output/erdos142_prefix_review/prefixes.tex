@@ -1,0 +1,389 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\title{One progression-free set for every prefix}
+\author{Private research note on Erd\H{o}s problem 142}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+One infinite set captures a quarter of the finite optimum on every initial interval. We prove sharpness for its support, bound the error of an estimate based on shorter intervals and compute the exact three-term guarantee through length 58. The fixed-length asymptotic formula remains open.
+\end{abstract}
+
+\section{A set built from independent finite choices}
+Fix $k\ge3$. A set is free if it contains no $k$ terms in arithmetic progression with positive integer step. Write $r(n)=r_k(n)$ for the maximum size of a free subset of $[1,n]$, with $r(0)=0$. All intervals are restricted to integers. Put $A(n)=|A\cap[1,n]|$.
+
+For each $j\ge0$, put $m=3^j$ and choose any free set of maximum size on the block $[2m,3m)$. Let $A$ be the union of these sets and the point $1$. Denote the union of the whole blocks and the point $1$ by $S$. The choices can be made by separate finite searches, breaking ties lexicographically.
+
+\paragraph{Theorem 1.}
+The set $A$ is free. For every $N\ge1$ one has
+\[
+ 4A(N)\ge r(N)+3,\qquad
+ \liminf_{N\to\infty}\frac{A(N)}{r(N)}=\frac14.                 \tag{1}
+\]
+Every free subset of $S$ has lower limit at most $1/4$. Sections 6--8 study other supports.
+
+\paragraph{Separation.}
+A progression crossing into its last block $[2m,3m)$ from earlier blocks has step at least $m+1$ because all earlier points are less than $m$. For $m=1$ the only available points are $1,2$. For $m>1$ neither $[1,m)$ nor $[2m,3m)$ can contain two terms of the crossing progression. This excludes every length $k\ge3$.
+
+\paragraph{What a completed prefix records.}
+Let $R_j=r(3^j)$ and $\alpha_j=R_j/3^j$. At $m=3^j$ the earlier choices give
+\[
+ P_j=A(m)=1+\sum_{i<j}R_i,\qquad Y_j=2P_j-1,\qquad D_j=Y_j-R_j.  \tag{2}
+\]
+Splitting intervals gives $r(a+b)\le r(a)+r(b)$. Two copies of an extremizer separated by $m$ empty sites give $2R_j\le R_{j+1}\le3R_j$. Hence
+\[
+ D_0=0,\qquad D_{j+1}=D_j+3R_j-R_{j+1}\ge D_j.                 \tag{3}
+\]
+Since $P_j\le R_j$, we also have $0\le D_j\le R_j-1$.
+
+\section{Controlling the gaps between blocks}
+The same integer $D_j$ measures the effect of splitting an interval at an arbitrary position. For $m=3^j$ and $0\le x\le m$ we have
+\[
+ r(x)+r(m-1-x)\le Y_j-1\quad(x<m),\qquad r(x)\le x\alpha_j+D_j. \tag{4}
+\]
+
+\paragraph{Proof of the two inequalities.}
+For $x<m$ add the base-three expansions of $x$ and $m-1-x$. Each pair of digits adds to two, since $m-1$ consists entirely of twos. Partition both intervals according to their digits and use subadditivity. This gives the first bound because $2\sum_{i<j}R_i=Y_j-1$. The second bound is immediate at $x=m$.
+If $x=\sum_{i<j}b_i3^i$, the nonincreasing sequence $\alpha_i$ gives
+\[
+ r(x)-x\alpha_j
+ \le\sum_{i<j} b_i(R_i-3^i\alpha_j)
+ \le2\sum_{i<j}(R_i-3^i\alpha_j)
+ =D_j-1+\alpha_j\le D_j .
+\]
+
+\paragraph{Proof of the uniform bound.}
+Let $b(x)$ count the first $x$ sites occupied in the selected $m$-block, with $b(0)=0$. Its remaining sites contain at most $r(m-x)$ points, so (4) yields
+\[
+ r(x-1)\le b(x)+D_j-1\quad(x\ge1),\qquad
+ |b(x)-x\alpha_j|\le D_j.                                       \tag{5}
+\]
+For the first inequality apply the digit identity at $x-1$ and subtract $r(m-x)\ge R_j-b(x)$. For the second use $b(x)\le r(x)$ and $b(x)\ge R_j-r(m-x)$.
+
+Choose $m\le N<3m$. If $N<2m$ then $A(N)=P_j$ and $r(N)\le R_j+r(m-1)\le R_j+Y_j-1$, so $4A(N)-r(N)\ge D_j+3$. Otherwise put $x=N-2m+1$. Splitting into two intervals of length $m$ and a remainder, and using (5), gives
+\[
+ \begin{aligned}
+ r(N)&\le2R_j+r(x-1)\le2R_j+b(x)+D_j-1,\\
+ 4A(N)-r(N)&\ge D_j+3+3b(x).
+ \end{aligned}                                                   \tag{6}
+\]
+This proves the first assertion of (1), independently of the choice of maximizers.
+
+\paragraph{A weighted consequence.}
+For any nonnegative nonincreasing sequence $w_n$ of finite support, summing by parts gives
+\[
+ \sum_{a\in A}w_a
+ \ge\frac14\sum_{n\ge1}(w_n-w_{n+1})r(n)
+ \ge\frac14\sup_{B\ {\rm free}}\sum_{b\in B}w_b .
+\]
+For $w_n\to0$ the full chain follows by expanding $w_a=\sum_{n\ge a}(w_n-w_{n+1})$ and interchanging nonnegative sums, allowing infinite values. Truncation gives the comparison of the outer quantities for arbitrary nonnegative nonincreasing weights. In particular the inequality alone gives no convergence theorem for reciprocal sums.
+
+\section{An upper estimate computed from shorter intervals}
+Define $y_j=Y_j/m$. To compute $y_j$ one needs only lengths $1,3,\ldots,m/3$ when $j>0$. For $m\le N\le3m$, put
+\[
+ U_j(N)=Ny_j,\qquad E_j=\max_{m\le N\le3m}
+             \left(\frac{U_j(N)}{r(N)}-1\right),\qquad e_j=\frac{D_j}{R_j}.
+\]
+At a shared endpoint both estimates apply. No evaluation of $r(m)$ is needed to form $U_j$.
+
+\paragraph{Theorem 2.}
+For every $j\ge0$ we have
+\[
+ 0\le U_j(N)-r(N)\le4D_{j+1},\qquad
+ e_{j+1}\le E_j\le12e_{j+1}.                                   \tag{7}
+\]
+For $a\ge0$ and $H\ge1$, define $L=\log(\alpha_a/\alpha_{a+H})$. Then
+\[
+ L\le\sum_{j=a}^{a+H-1}E_j\le12e_a+36L,\qquad L=O(\sqrt H).    \tag{8}
+\]
+The implied constant is absolute. The maximum error within each range is taken before summing, and the estimate is uniform in the starting exponent.
+
+\paragraph{Proof of (7).}
+Split $N$ into whole $m$-blocks and a remainder. By (4),
+$r(N)\le N\alpha_j+D_j\le Ny_j$. Apply the same splitting to $3m-N$ and use (3) to obtain
+\[
+ r(N)\ge R_{j+1}-r(3m-N)\ge N\alpha_j-D_{j+1}.
+\]
+As $N/m\le3$ and $D_j\le D_{j+1}$, the absolute error is at most $4D_{j+1}$. Divide by $r(N)\ge R_j\ge R_{j+1}/3$ for the upper relative bound. At $N=3m$ the error before division is $3Y_j-R_{j+1}=2D_j+D_{j+1}$, proving the lower bound.
+
+\paragraph{Proof of the error sum.}
+Write $\lambda_j=\log(\alpha_j/\alpha_{j+1})\in[0,\log(3/2)]$. From (3),
+\[
+ \lambda_j\le \exp(\lambda_j)-1\le e_{j+1}
+ =\frac{R_j}{R_{j+1}}e_j+\exp(\lambda_j)-1
+ \le\frac12e_j+\frac32\lambda_j .                              \tag{9}
+\]
+Sum over the stated range and use (7). This gives the two inequalities in (8). The bound for $L$ follows in Section 4.
+
+\paragraph{Reading the estimate from one set.}
+If $W(N)=|S\cap[1,N]|$, then $W(N)=(m+1)/2+x$ on $m\le N<3m$, with $x=\max(0,N-2m+1)$. Equations (2) and (5) give
+\[
+ |A(N)-W(N)\alpha_j|\le(3D_j+1)/2 .
+\]
+Since $N/W(N)\le4$ and $|r(N)-N\alpha_j|\le D_{j+1}$, the relative error of $NA(N)/W(N)$ is at most $21e_{j+1}+2/R_j$. Thus the count adjusted for unused sites also has total worst relative error $O(\sqrt H)$ on every run of $H$ ranges, using $R_j\ge2^j$.
+
+\section{Sharpness and the remaining fixed-length question}
+\paragraph{A uniform bound on the change of density.}
+For all positive integers $u,v$ one has $r(2uv)\ge r(u)r(v)$. Take extremizers on the zero-based intervals and form all integers $b+2uc$ from their elements. Every second difference of the low digits in a progression is a multiple of $2u$ of magnitude less than $2u$. Thus the low digits form a progression, necessarily constant. The high digits must then be constant as well.
+
+Here is a self-contained estimate for the other factor. For large $v$ set $d=\lceil\sqrt{\log v}\rceil$ and $t=\lfloor v^{1/d}/2\rfloor$. Write vectors in $\{0,\ldots,t-1\}^d$ as base-$2t$ integers. They are less than $v$. Some squared Euclidean norm occurs at least $t^d/(1+d(t-1)^2)$ times. Three terms in arithmetic progression in this class satisfy the midpoint equation coordinatewise, as no carries occur. Strict convexity of squared norm forces the vectors to coincide. Consequently
+\[
+ \log(v/r(v))=O(d+\log d+(\log v)/d)=O(\sqrt{\log v})
+\]
+using $t\ge v^{1/d}/4$ for large $v$. With $u=3^a$ and $v=\lfloor3^H/2\rfloor$ the product bound gives $\alpha_a/\alpha_{a+H}\le3^H/r(v)$. This completes (8), including small $H$ by increasing the constant.
+
+\paragraph{Sharpness of the support.}
+There are arbitrarily large $j$ with $E_j$ arbitrarily small by (8). Along a sequence with $E_j\to0$, put $N=2m-1$. Every free $B\subseteq S$ has $B(N)\le P_j$. By (7) and the definition of $E_j$,
+\[
+ \frac{B(N)}{r(N)}
+ \le(1+E_j)\frac{m}{2m-1}\frac{Y_j+1}{2Y_j}
+ \longrightarrow \frac14\quad\text{on the right}.
+\]
+Here $Y_j\ge R_j\ge2^j$. The lower bound in (1) finishes the proof for $A$.
+
+\paragraph{The exact missing limit.}
+For any $\varepsilon>0$ only $O(\sqrt H/\varepsilon)$ of the $H$ exponents in any such run have $E_j>\varepsilon$. For example, on $2^s\le j<2^{s+1}$ discard exponents with $E_j>2^{-s/4}$. Their union has natural density zero. The corresponding union of interval lengths has logarithmic density zero since each range has bounded harmonic weight.
+
+Equations (7)--(9) give the equivalence
+\[
+ E_j\to0\quad\Longleftrightarrow\quad
+ \frac{r(3^{j+1})}{3r(3^j)}\to1.                               \tag{10}
+\]
+Indeed the forward implication follows from $\lambda_j\le E_j$, and in the reverse direction (9) contracts previous errors. Sparse drops are compatible with (8). A sequence equal to one at square indices and zero elsewhere obeys the same order of summatory bound on every run. This example concerns the estimate alone. Proving the limit on the right of (10) for the extremal function, even for $k=3$, remains an additional task.
+
+\section{How much error must occur}
+The total error in (8) has a matching lower estimate even when averaged over interval lengths with harmonic weights. For integers $0\le a<b$ write
+\[
+ M(a,b)=\sum_{j=a}^{b-1}\ \sum_{N=3^j}^{3^{j+1}-1}
+             \frac{1}{N}\left(\frac{U_j(N)}{r(N)}-1\right).
+\]
+For the same explicit upper estimates as in (7),
+\[
+ \frac19\log\frac{\alpha_a}{\alpha_{b-1}}
+ \le M(a,b)\le 24e_a+72\log\frac{\alpha_a}{\alpha_b}.           \tag{11}
+\]
+For the upper bound use $\sum_{N=m}^{3m-1}1/N\le2$ and (8). The lower bound uses the unused part of the estimate $r(N)\le N\alpha_j+D_j$. In fact
+\[
+ U_j(N)-r(N)\ge (N/m-1)D_j .
+\]
+For $2m\le N<3m$ this is at least $D_j$. On that interval $r(N)\le3R_j$, and the harmonic weight is at least $1/3$. The contribution of this interval is therefore at least $e_j/9$. Now sum using $e_j\ge\lambda_{j-1}$ for $j>0$.
+
+\paragraph{Relative changes in the upper estimates.}
+Since $Y_{j+1}=Y_j+2R_j$, we have
+\[
+ y_j-y_{j+1}=\frac{2D_j}{3m},\qquad
+ 1-\frac{y_{j+1}}{y_j}=\frac{2e_j}{3(1+e_j)}.                  \tag{12}
+\]
+Thus $y_j$ is a decreasing upper bound for density on its own range, with equality allowed between successive estimates. Vanishing relative drops of this sequence are equivalent to (10). A further consequence is a certificate for a given range. Computing $y_j,y_{j+1},y_{j+2}$ determines both $e_j$ and $e_{j+1}$ by (12), so (7) bounds the worst error there without enumerating intermediate lengths. This certification looks ahead, whereas evaluating $U_j$ itself only uses shorter lengths.
+
+\paragraph{A small example for three terms.}
+Enumeration gives $r(1)=1$, $r(3)=2$, $r(9)=5$ and $r(27)=11$. Thus $P_2=4$, $Y_2=7$ and $D_2=2$. On $9\le N\le27$ the estimator is $7N/9$. At $N=27$ it gives $21$ versus the true value $11$. This illustrates why the uniform error estimate and a typical-scale theorem do not establish a pointwise asymptotic.
+
+\paragraph{Scope.}
+The construction uses smaller instances of the same extremal problem. Even a proof that these ratios stabilize would still leave the task of extracting an explicit asymptotic scale from them. None of (1)--(12) reduces the gap between the known powers of $\log N$ in estimates for $\log(N/r_3(N))$.
+
+\section{When the progression length grows}
+For this section the infinite set may depend on $k$. Define
+\[
+ C_k=\sup_{B\ {\rm free}}\inf_{N\ge1}\frac{B(N)}{r_k(N)} .
+\]
+We prove
+\[
+ \max\{1/4,\,1-5/k\}\le C_k\le1,\qquad
+ C_k\le1-\frac{1}{3k-3}\quad(k\ge9,\ k\equiv3\pmod6).          \tag{13}
+\]
+Thus one cannot replace the uniform loss $O(1/k)$ by $o(1/k)$ for all $k$. These estimates concern simultaneous approximation as $k$ grows.
+
+\paragraph{A finite word with dense prefixes.}
+For $m\ge1$ let $d_m=\lfloor(m-1)/(k-1)\rfloor$. Among all free words of length $m$, choose a word $B_m$ maximizing the least density of any nonempty prefix. Here a binary word represents its occupied sites. For every $n\ge1$ this same word satisfies
+\[
+ B_m(x)\ge\frac{x\,r_k(n)}{n+d_m}\qquad(1\le x\le m).            \tag{14}
+\]
+To see this, repeat an optimal $n$-word periodically with $d_m$ zeros after each copy. Every $m$-window is free. A progression within it has step at most $d_m$ and cannot cross the gap. Subtract the average occupancy from each bit and form the partial sums over one period, starting at zero. Start reading immediately after a minimum partial sum. All subsequent partial sums relative to this start are nonnegative by periodicity, even if $m$ exceeds the period. The resulting word witnesses the desired prefix density for this $n$. Maximizing over finitely many words gives (14) for every $n$ at once.
+
+\paragraph{Placing the words.}
+For $k\ge4$ and $L=1,2,4,\ldots$, discard the first $g_L=\lfloor2L/(k-1)\rfloor$ sites of $[L,2L)$ and place $B_{L-g_L}$ on the remainder. Denote the resulting set by $B$. A crossing progression ending in this block has step at least $g_L+1>2L/(k-1)$, an impossibility.
+
+If $L\le N<2L$, at least $N-(4L-2)/(k-1)$ sites through $N$ lie in the retained intervals, by summing the discarded lengths. Every word used so far has $d_m\le N/(k-1)$. Apply (14) with $n=N$ to each completed word and the current prefix. For $k\ge5$ we obtain
+\[
+ \frac{B(N)}{r_k(N)}\ge\frac{1-4/(k-1)}{1+1/(k-1)}=1-\frac5k .
+\]
+Together with (1) this proves the lower bound for every $k\ge3$.
+
+\section{An obstruction to a better uniform rate}
+Suppose $k\ge9$ and $k\equiv3\pmod6$. The optimum at $2k-1$ is $2k-2$. Deleting $k$ hits every consecutive $k$-window and the only progression of step two. This is the unique single deletion that works since all consecutive windows intersect only at $k$.
+
+If a free set attains the optimum at $2k-1$, it must also omit $2k$, since otherwise the interval $[k+1,2k]$ is full. Both forced omissions are multiples of three. At $3k$, the two disjoint step-three progressions starting at $1$ and $2$ require at least two more omissions. Hence the count there is at most $3k-4$.
+
+The finite optimum is $r(3k)=3k-3$. Three disjoint consecutive $k$-windows prove the upper bound. To realize it, delete the three sites
+\[
+ k-2,\qquad 2k-4,\qquad 3k-6.                                \tag{15}
+\]
+Here are all the checks. The step of a $k$-term progression in $[1,3k]$ cannot exceed three.
+
+\begin{enumerate}
+\item No consecutive run has length $k$. The holes are $k-2$ apart, the first is at $k-2$, and the final run has length six.
+\item In the odd row the first and third holes are $k-2$ steps apart, with fewer than $k$ sites at each end. In the even row the hole has index $k-2$ in a row of length $(3k-1)/2$, leaving $k-3$ and $(k+3)/2$ sites on the two sides. Both counts are less than $k$.
+\item The holes cover all three residue classes modulo three. Each class has exactly $k$ sites.
+\end{enumerate}
+
+A set missing the optimum at $2k-1$ already loses at least $1/(2k-2)$ of the optimum there. Otherwise it loses at least $1/(3k-3)$ at $3k$. This proves (13).
+
+\paragraph{A separate obstruction at three terms.}
+If $k=3$ and a set attains every optimum through $9$, it must accept every integer whose addition preserves freeness. Indeed a legal addition increases the previous optimum by one. This greedy rule through nine gives $\{1,2,4,5\}$. But $\{1,3,4,8,9\}$ is free, a contradiction. At a first failure the relative loss is at least $1/r_3(9)=1/5$, using the small enumeration in Section 5. Hence $1/4\le C_3\le4/5$. This upper obstruction concerns small prefixes and does not bound the lower limit over large prefixes.
+
+\paragraph{Why the same short obstruction does not apply to every length.}
+For a prime $k$, deleting multiples of $k$ attains every prefix optimum through $k(k-1)$. All possible positive steps are then less than $k$ and hence invertible modulo $k$. Every $k$-term progression visits residue zero. Disjoint consecutive $k$-windows give the matching upper bound $N-\lfloor N/k\rfloor$. In particular, obstructions restricted to $N\le c k$ for a fixed $c$ cannot cover all large primes.
+
+\section{The exact three-term threshold through length 58}
+Define $C_3(T)$ by optimizing the worst prefix ratio only up to length $T$, over free subsets of $[1,T]$. We obtain the finite result
+\[
+ C_3(T)=\frac45\quad(9\le T\le57),\qquad
+ C_3(58)=\frac{15}{19},\qquad \frac14\le C_3\le\frac{15}{19}. \tag{16}
+\]
+The proof uses two finite enumerations with sites numbered from one.
+
+\paragraph{Upper obstruction.}
+The five free sets below give lower bounds $s_n$ on $r_3(n)$ by their sizes. Freeness can be checked by testing $2y-x$ for each pair $x<y$ in a row.
+\[
+\begin{array}{c|l}
+ n & \text{occupied sites}\\ \hline
+14 & 1,2,4,5,10,11,13,14\\
+20 & 1,2,6,7,9,14,15,18,20\\
+26 & 1,2,5,7,11,16,18,19,23,24,26\\
+32 & 1,2,4,8,9,11,19,22,23,26,28,31,32\\
+58 & 1,2,5,6,12,14,15,17,21,31,38,39,42,43,49,51,52,54,58
+\end{array}
+\]
+Start with the family consisting of the empty set. At position $i$, retain every current set $P$ and also form $P\cup\{i\}$ whenever $2x-i\notin P$ for every $x\in P$. This tests every progression ending at the new site. At each listed $n$ keep only sets satisfying $19|P|>15s_n$. The counts after filtering are
+\[
+\begin{array}{c|rrrrr}
+ n&14&20&26&32&58\\ \hline
+ s_n&8&9&11&13&19\\
+ \text{minimum required}&7&8&9&11&16\\
+ \text{surviving sets}&23&19&2&3&0
+\end{array}
+\]
+A set beating $15/19$ at all five lengths would survive every filter. Thus none exists. Only the five explicit witnesses and enumeration of the filtered families are needed for this direction.
+
+\paragraph{Matching construction.}
+Consider the free set
+\[
+ \{1,2,4,5,10,12,13,17,26,27,31,34,38,43,46\}.
+\]
+To check the denominator independently, compute the maxima in increasing order of $n$. For each $n$ branch on inclusion and exclusion as above. Initialize the best size at $r_3(n-1)$. After deciding $i\ge1$ positions, prune whenever $|P|+r_3(n-i)$ cannot improve the best size, since the suffix is itself free. Update at completed leaves. The first lengths attaining the sizes $1$ through $19$ in order are
+\[
+ 1,2,4,5,9,11,13,14,20,24,26,30,32,36,40,41,51,54,58 .
+\]
+The displayed set has minimum ratio $4/5$ through $57$, attained at $9$, and $15/19$ at $58$. Combine this with the greedy obstruction in Section 7. Extending the finite ceiling to the unrestricted supremum uses only restriction to the first $58$ sites. A matching infinite construction is unknown here.
+
+\section{A smooth test for the missing limit}
+We now return to (10). In Sections 9 and 10 use nonnegative integers, which leaves the extremal sizes unchanged. For $t>0$ put
+\[
+ w_t(a)=\frac{t}{(t+a)(t+a+1)},\qquad
+ V(t)=\max_{B\ {\rm free}}\sum_{a\in B}w_t(a),\qquad
+ \rho(n)=r(n)/n .
+\]
+The weights sum to one and their tail from $j$ is $v_j=t/(t+j)$. The maximum exists. From a maximizing sequence take a diagonal subsequence whose bits stabilize on every finite interval. The limit remains free, and the uniform tail bound gives convergence of the weighted sums.
+
+\paragraph{Monotonicity.}
+For $s>t$, write $w_s=p*w_t$ by solving the convolution equation successively from index zero. The coefficients of $p$ are nonnegative. Indeed $p(0)>0$, and for $0\le i<n$,
+\[
+ \frac{w_t(n-i)}{w_t(n-1-i)}
+ \le\frac{w_t(n)}{w_t(n-1)}
+ \le\frac{w_s(n)}{w_s(n-1)}.
+\]
+The first ratio is $(t+n-i-1)/(t+n-i+1)$. Multiply by $p(i)w_t(n-1-i)$ and sum over $i<n$, using induction. This bounds the already determined part of $w_s(n)$ by $w_s(n)$, giving $p(n)\ge0$. Summation gives $\sum p(i)=1$. For every free $B$ the shifted suffix $\{a-i:a\in B,\ a\ge i\}$ is free. Averaging its $w_t$-mass over $p(i)$ proves $V(s)\le V(t)$.
+
+\paragraph{Finite comparison.}
+For $b\ge1$ and $N\ge1$,
+\[
+ \frac{V(bN)}{1+1/b}\le\rho(N)
+ \le(1+1/\sqrt b)^2 V(N/b).                                    \tag{17}
+\]
+Partition into $N$-blocks. Each contains at most $r(N)$ points. The sum of the weights at their first sites is at most $w_t(0)+1/N$ by monotonicity in the site, proving the first bound. For the second, slide an $N$-extremizer across the first $h=\lceil N/\sqrt b\rceil$ sites, intersecting with these sites after each shift. There are $N+h-1$ possible shifts, and each site is covered exactly $r(N)$ times. Thus $V(t)\ge r(N)h/((N+h-1)(t+h))$. Set $t=N/b$.
+
+\paragraph{Equivalence.}
+The right side of (10) holds if and only if $V(2t)/V(t)\to1$. In this case $V(N)\sim\rho(N)$. Indeed (10) gives $e_j\to0$ by (9). Since $y_j/\alpha_j=1+e_j$ by (2), equation (7) gives $\rho(N)/\alpha_j\to1$ uniformly on $3^j\le N\le3^{j+1}$. Thus densities at lengths tending to infinity with bounded ratio in either direction are asymptotically equal. By (17) and monotonicity,
+\[
+ \frac{\rho(\lceil bt\rceil)}{(1+1/\sqrt b)^2}\le V(t)
+ \le(1+1/b)\rho(\lfloor t/b\rfloor)\quad(t\ge b).
+\]
+First let $t$ grow at fixed $b$, then let $b$ grow. Conversely if $V(2t)/V(t)\to1$, monotonicity and iteration compare $V$ at any fixed multiplicative distance. Equation (17) then gives $\rho(N)\sim V(N)$, which implies (10).
+
+\section{What a weighted maximizer would have to satisfy}
+Choose any maximizing set $B_t$ for $V(t)$. Write
+\[
+ \mu_t(a)=\frac{\mathbf 1_{B_t}(a)w_t(a)}{V(t)},\qquad
+ F_j=v_j-\mu_t([j,\infty)),\qquad F(t)=\sup_{j\ge0}F_j .
+\]
+The weights restricted to $a\ge j$ are $v_j$ times the translated weights $w_{t+j}$. Hence $\mu_t([j,\infty))\le v_jV(t+j)/V(t)\le v_j$. We have $F_0=0$ and $0\le F_j\le v_j\to0$.
+
+\paragraph{Theorem 3.}
+Uniformly over the choice of maximizing sets,
+\[
+ \frac{F(t)^2}{8}\le\frac{V(t/2)}{V(t)}-1,\qquad
+ 1-\frac{V(2t)}{V(t)}\le2F(t).                                 \tag{18}
+\]
+In particular (10) is equivalent to $F(t)\to0$. In the coordinate $a/(t+a)$ this says that the probability laws $\mu_t$ become uniform on $[0,1]$. Indeed the tail errors at the grid sites are $F_j$ and the largest grid spacing is $1/(t+1)$.
+
+\paragraph{Proof.}
+For a bounded monotone sequence $Q_j$, summation by parts gives
+\[
+ \sum_{a\ge0} Q_a(\mu_t(a)-w_t(a))
+      =\sum_{j\ge1}(Q_{j-1}-Q_j)F_j .
+\]
+With $Q_j=w_{2t}(j)/w_t(j)=2/((1+v_j)(1+v_{j+1}))$, this is bounded below by $-2F(t)$, since $Q$ increases with range at most two. The $w_t$-average of $Q$ is one and the $\mu_t$-average is at most $V(2t)/V(t)$. This proves the second bound.
+
+For the other direction take
+\[
+ Q_j=\frac{w_{t/2}(j)}{w_t(j)}
+     =\frac{1}{2(1-v_j/2)(1-v_{j+1}/2)}.
+\]
+This decreases, and $Q_{j-1}-Q_j\ge(v_{j-1}-v_j)/4$ by varying just the first factor. If $F(t)>0$, take $J\ge1$ attaining the maximum. For $j\ge J$ the tail of $\mu_t$ cannot increase, so $F_j\ge(F(t)-v_J+v_j)_+$, where $z_+=\max(z,0)$. Therefore
+\[
+ \begin{aligned}
+ \sum_{j\ge1}(v_{j-1}-v_j)F_j
+ &\ge\sum_{j\ge J}(v_j-v_{j+1})(F(t)-v_J+v_j)_+\\
+ &\ge\int_0^{v_J}(F(t)-v_J+u)_+\,du=F(t)^2/2 .
+ \end{aligned}
+\]
+The first inequality uses decreasing grid spacings, the second an upper sum on the indicated intervals. Comparing the two averages of $Q$ now proves (18), including the trivial case $F(t)=0$.
+
+\paragraph{Research status.}
+This is a criterion. We have no proof that all large $t$ force small discrepancy, nor a fixed-$k$ equivalent for $r_k(N)$. The finite experiments in this note check examples of the identities and inequalities. They do not establish the limit.
+
+\section{An exact limit of the interval inequalities on a grid}
+A separate calculation tests whether combining more interval placements improves the earlier doubling bound. We specify the whole finite system here. For $0\le i\le256$ use nondecreasing real values $Q_i$ with $Q_0=0$ and $Q_{128}>0$. Impose
+\[
+ Q_{i+j}\le Q_i+Q_j,\qquad Q_i+Q_j\le Q_{2i+j}\quad(i\ge j\ge1)
+\]
+whenever the indices in the respective inequality are in range. The second bound comes from placing two intervals with a gap of length $i$.
+
+For each $1\le a\le256$ use a separate nondecreasing profile $f=f_a$ on $\{0,\ldots,a\}$ with $f(0)=0$. Require $f(i)+f(a-i)=Q_a$ and $f(i)-f(j)\le Q_{i-j}$ for $0\le j<i\le a$. For actual maxima on a grid of unit length $s\ge1$ integral, take $Q_i=r_3(is)$ and average prefix counts at length $is$ in an $as$-extremizer and its reflection.
+
+\paragraph{Three translated intervals.}
+Take integers $d\ge1$, $a+2d\le256$, $0\le b<y\le a$, $1\le x\le a$, $0\le u<a$. Whenever
+\[
+ x+\max(x,y-b)\le d+b,\qquad y+\max(y-b,a-u)\le d+u,
+\]
+impose the inequality
+\[
+ \begin{aligned}
+ Q_{a+2d}&\ge f(x)+f(y)-f(b)+Q_a-f(u)-T,\\
+ T&=\max\{0,f(\min(x,y))-f(\max(u,b))\}.
+ \end{aligned}                                                   \tag{19}
+\]
+The maximum in $T$ simply selects zero for an empty intersection. Take the intervals $[0,x),[b,y),[u,a)$ in the source, remove their common intersection from the middle one, and translate by $0,d,2d$ in grid units. Each intervening gap is at least as long as either adjacent interval. A triple meeting more than one interval must use all three. Translating back preserves the midpoint equation, and deletion excludes a constant triple. Averaging with the reflected source proves (19).
+
+\paragraph{Exact optimum of this finite system.}
+The minimum of $Q_{256}/Q_{128}$ is $123/104$. The lower certificate adds $45$ weighted rows from the system. All profile coefficients cancel, leaving precisely $Q_{256}-(123/104)Q_{128}\ge0$. The upper certificate supplies integer arrays satisfying the system with $Q_{128}=59904$ and $Q_{256}=70848$. Both certificates are included with the note.
+
+For fixed $a,d,b,y$, increasing $x$ or decreasing $u$ can only increase the right side of (19). The intersection loss increases by at most the gain. Thus it suffices to check the largest allowed $x$ and smallest allowed $u$. The verifier checks $49{,}085{,}274$ such inequalities using integer arithmetic, together with all profile and interval constraints.
+
+This certificate concerns only the stated finite system. The arrays need not arise from actual sets. Stronger statements may use other scales, integer endpoint corrections, or additional relations between the profiles of different extremizers.
+\end{document}

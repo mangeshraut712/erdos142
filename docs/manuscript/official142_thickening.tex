@@ -1,0 +1,218 @@
+\section{Many progressions after translating the individual terms}
+\label{sec:official142-thickening}
+
+Fix $k\ge3$, write $r=r_k$, $\rho(v)=r(v)/v$, $m=r(N)$
+and $\rho=\rho(N)$. Let $d=\lceil\log_2 k\rceil$ and let
+$c_*>0$ be any available coefficient in
+\[
+              \log(1/\rho(v))\le(c_*+o(1))(\log v)^{1/d}.
+\]
+For example one can use (P2), or the smaller coefficient in (T53)
+for $k=3$. We give an unconditional abundance statement at almost
+every step in a range that grows with $N$.
+
+Let $A\subset[0,N)$ be progression-free of size at least $\eta m$
+for fixed $0<\eta\le1$, where progression-free here means avoiding
+nonconstant progressions of length $k$. For a vector
+$\mathbf j=(j_0,\ldots,j_{k-1})\in[0,L)^k$ of integers, call an
+ordered tuple $(a_0,\ldots,a_{k-1})$ of distinct sites a solution
+at $q$ if
+\[
+                  (a_i+qj_i)_{0\le i<k}
+                 \text{ is a strictly increasing progression}.    \tag{D101}
+\]
+The $a_i$ themselves need not be increasing. Their second
+differences are the negatives of $q$ times those of $\mathbf j$,
+so at least one of the latter must be nonzero.
+
+For any fixed $C>c_*$, put $H=\log(1/\rho)$. For all sufficiently
+large $N$, outside a single exceptional set of positive integers
+$q$ of size at most
+\[
+                m\exp\!\left(O_{\eta}\left(\frac{H}{\log H}\right)\right)
+                                                                    \tag{D102}
+\]
+the following holds. Take any integers $L_0\le L\le1/\rho$,
+$1\le q\le N/L$ outside that set, and any $A'\subseteq A$ with
+$|A'|\ge\eta m/2$. Here $L_0$ depends only on $k,\eta,C$ and the
+chosen density estimate. There is a single vector $\mathbf j$
+such that the number of solutions in $A'$ is at least
+\[
+                   m\exp\!\left((\log L/C)^d\right).               \tag{D103}
+\]
+If $q\ge N/(2L)$, we can require the residues of the $a_i$ modulo
+$q$ to be distinct, and also require different counted solutions
+to give different ordered modular progressions.
+For each fixed $0<\delta<1$, the exceptional proportion among
+$q\le N/L$ is $o(1)$ uniformly for $L_0\le L\le\rho^{-1+\delta}$.
+No density drop at $2N$ is assumed.
+
+For example when $k=3$, for every such $q,L,A'$ some single
+$1\le h\le 2(L-1)$ gives at least (D103) ordered triples
+$a,b,c$ of distinct sites in $A'$ with $|a+c-2b|=hq$.
+The conclusion concerns a multiple of $q$, whereas (D95) under
+its density loss hypothesis can force the offset $q$ itself.
+
+\paragraph{Sampling only the progressions present.}
+Let $X\subset[0,M)$ have size $n$ and let $P_k(X)$ count its
+strictly increasing $k$-term progressions. For any positive
+integer $s$ put $w=1/(4s-2)$ and $p=w r(s)$. Then
+\[
+            r(M)\ge p\left(n-\frac{w}{k-1}P_k(X)\right).            \tag{D104}
+\]
+To prove this take independent uniform $\theta,\xi$ on the
+circle and send $x$ to $\{x\theta+\xi\}$. Fix a progression-free
+label set $Z\subset[0,s)$ of size $r(s)$. Keep $x$ if its image
+lies in one of the arcs
+\[
+                \frac{z+[0,1/2)}{2s-1},\qquad z\in Z.
+\]
+The retention probability is $p$. If an entire progression survives,
+multiply its image representatives by $2s-1$. Their second
+differences are multiples of $2s-1$, yet have absolute value
+strictly below $2s-1$ because the representatives after scaling
+lie in $[0,s-1/2)$. Thus they vanish as ordinary real differences.
+The fractional parts have second differences of absolute value
+strictly below one, so the integer labels also form an ordinary
+progression. All labels must agree by the choice of $Z$.
+
+For a specified progression in $X$, the images of its first two
+terms are independent uniform circle points. Indeed their difference
+is a nonzero integer multiple of $\theta$ and the independent
+translation makes the first uniform conditional on $\theta$.
+For the progression to stay in one fixed arc of length $w$, the
+first point must belong to the arc, and for each such point the
+second must be in an interval of length $w/(k-1)$. Its allowed
+positions run from the first point a fraction $1/(k-1)$ of the
+way toward each end. These conditions also suffice since the
+ordinary real progression then projects to the given circle
+progression. Thus the survival probability is exactly $pw/(k-1)$.
+Delete one site for every surviving progression and average.
+This proves (D104).
+
+\paragraph{Enlarging a set in one direction.}
+Suppose $B\subseteq A'$ has $b>0$ sites and no differences
+$jq$ with $1\le j\le2L$. The union
+\[
+       X=\{a+jq:a\in B,\ 0\le j<L\}\subset[0,M),\qquad
+       M=N+(L-1)q
+\]
+has size $n=Lb$ with unique representations. A progression of
+step $v$ in $X$ using a site of $B$ twice has $iv=jq$ for
+some $1\le i<k$, $1\le j<L$. Hence at most
+$(k-1)(L-1)n$ progressions can use a source twice, by counting
+steps and initial terms. When $q\ge N/(2L)$ we may instead exclude
+all progressions repeating a residue modulo $q$. Then $iv=jq$
+for some $1\le i<k$, $1\le j<3L$, since $M<3Lq$.
+There are at most $3(k-1)Ln$ excluded progressions in either case.
+
+Every other progression in $X$ gives a vector $\mathbf j$ and
+a solution in $B$, by the unique representations. For a fixed
+vector the solution determines the progression. In the modular
+case $B$ has distinct residues since $N\le2Lq$ and all the
+indicated differences were excluded. Thus the ordered residues
+also determine the solution for a fixed vector. By (D104) some
+vector has at least
+\[
+      \frac{(k-1)n}{L^k}
+            \left[\frac1w\left(1-\frac{r(M)}{pn}\right)-3L\right]
+                                                                    \tag{D105}
+\]
+solutions with the specified properties. This finite bound holds
+also when $M>2N$. In particular, if $q\le N/L$, $s\ge3L+1$
+and $pLb\ge4m$, then $r(M)\le2m$ by splitting and the bracket
+is at least $2s-1-3L\ge s$.
+
+\paragraph{How often can two translates overlap?}
+For an integer $K\ge1$ let $\tau_K(h)$ count positive divisors
+of $h$ at most $K$. For every integer $u\ge1$ we have
+\[
+         \sum_{h=1}^N \tau_K(h)^u
+                  \le N(1+u\log K)^{2^u-1}.                        \tag{D106}
+\]
+In fact a tuple of $u$ divisors at most $K$ occurs for at most
+$N/v$ integers $h$, where $v\le K^u$ is its least common multiple.
+The number of tuples with this least common multiple is at most
+the number of ordered factorizations of $v$ into $2^u-1$ positive
+factors. Index the factors by the nonempty subsets of
+$\{1,\ldots,u\}$. For each prime power $\ell^j\mid v$, $j\ge1$,
+assign one copy of $\ell$ to the factor indexed by the positions
+of the tuple divisible by $\ell^j$. The product of the factors
+whose indices contain a given position recovers that entry.
+This is an injection. Summing reciprocal products over factors
+individually at most $K^u$ proves (D106) by the harmonic sum bound.
+
+Now take $K=2\lfloor1/\rho\rfloor$. Write $R_A(h)$ for the number
+of ordered pairs of sites of $A$ with difference $h$. Put
+$U(q)=\sum_{j=1}^K R_A(jq)$. H\"older's inequality gives
+\[
+ \begin{aligned}
+ \sum_{q\ge1} U(q)
+   &=\sum_{h=1}^N R_A(h)\tau_K(h)\\
+   &\le m^2\rho^{-1/u}(1+u\log K)^{(2^u-1)/u}.
+ \end{aligned}                                                       \tag{D107}
+\]
+Indeed $\sum_{h>0}R_A(h)\le m^2$ and $R_A(h)\le m$.
+Taking $u=\lfloor(\log_2 H)/2\rfloor$ for large $H$, the
+number of $q$ with $U(q)>\eta m/4$ is bounded by (D102),
+since $2^u\le\sqrt H$ and $\log K\le H+\log 2$.
+Here $H\to\infty$ by progression removal. Relative to $N/L$
+the bound is $O(\rho L\exp(O_\eta(H/\log H)))$, as claimed.
+
+For every other $q$, delete one endpoint per such pair from $A$.
+Intersect the remainder with $A'$ to get $B$ of size at least
+$\eta m/4$, suitable simultaneously for the relevant values of $L$.
+Fix $c_*<C'<C$ and take $s=\lfloor\exp((\log L/C')^d)\rfloor$.
+For sufficiently large $L$ we have $s\ge3L+1$ and
+\[
+           p\ge\rho(s)/4\ge L^{-c_*/C'+o(1)}/4\ge16/(\eta L).
+\]
+Thus (D105) gives at least $(k-1)\eta m s/(4L^{k-1})$ solutions.
+Since $d\ge2$, this exceeds (D103) for sufficiently large $L$.
+This proves the assertion.
+
+\paragraph{A smaller exceptional set from progression counts.}
+The divisor estimate used only the size of $A$. Using progression
+avoidance also in the collision count sharpens (D102) to
+\[
+                m\exp\!\left((c_*+o(1))H^{1/d}\right).             \tag{D108}
+\]
+In particular for fixed $\delta>0$ the exceptional proportion tends
+to zero uniformly up to $L=\rho^{-1}\exp(-(c_*+\delta)H^{1/d})$.
+For fixed $L$ one can instead use an exceptional set within
+$[1,\lfloor N/L\rfloor]$ of size at most
+\[
+                      \frac{8L}{\eta}r(\lfloor N/L\rfloor).         \tag{D109}
+\]
+Thus, for instance, the conclusion for almost every $q\le N/L$
+holds whenever $L\rho(\lfloor N/L\rfloor)=o(1)$ in the stated
+range of $L$.
+
+For (D109) take $K=2L$. For each $a\in A$ and $1\le j\le2L$,
+the sites $a+jq$ as $1\le q\le \lfloor N/L\rfloor$ lie in a
+single progression. Their occupied indices form a progression-free
+set, so at most $r(\lfloor N/L\rfloor)$ are occupied.
+Summing first over $q$ gives
+$\sum_{1\le q\le N/L}U(q)\le2Lm r(\lfloor N/L\rfloor)$.
+Use the threshold $\eta m/4$ as before.
+
+For (D108) return to $K=2\lfloor1/\rho\rfloor$. Summing over
+all $q$ in the same way gives
+\[
+                 \sum_{q\ge1}U(q)
+                    \le m\sum_{j=1}^K r(\lceil N/j\rceil).
+\]
+For large $N$, $K\le N$ since $m\to\infty$. If $4\le j\le K$
+then $2\lfloor j/4\rfloor\lceil N/j\rceil\le N$, and the product bound in the proof of (D2)
+gives $r(\lceil N/j\rceil)\le m/r(\lfloor j/4\rfloor)$.
+The first three terms cost at most $3m$. For any $\gamma>0$
+the remaining sum divided by $m$ is at most
+\[
+   4\sum_{i=1}^{\lfloor K/4\rfloor}\frac1{r(i)}
+       \ \ll_\gamma\
+       (1+\log K)\exp\!\left((c_*+\gamma)(\log K)^{1/d}\right).
+\]
+Here we used the stated density estimate for large $i$, absorbing
+the finitely many other terms into the constant. Since
+$\log K=H+O(1)$, applying the same threshold and then letting
+$\gamma$ decrease to zero proves (D108).

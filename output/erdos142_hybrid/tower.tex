@@ -1,0 +1,240 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+\title{A piecewise cut for sets without three-term progressions}
+\author{Private research note on Erd\H{o}s problem 142}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a computer-assisted lower bound for the size of a subset of an interval containing no three-term arithmetic progression. In a modification of a torus construction, removing points from a short range of heights permits a larger addition at other heights. A finite sum of convex functions verifies the midpoint inequality. Two exact implementations check a positive volume recurrence. This is a partial result on problem 142.
+\end{abstract}
+
+\section{The bound and its scope}
+Let $r_k(N)$ be the largest size of a subset of $\{1,\ldots,N\}$ with no arithmetic progression of length $k$ and positive integer step. Use natural logarithms unless indicated. Put
+\[
+ \lambda=\frac{112103}{200000}=0.560515,\qquad a=\log(1/\lambda).
+\]
+\paragraph{Theorem.}
+For every sufficiently large integer $N$,
+\[
+ r_3(N)\ge N\exp\left(-\sqrt{8a}\sqrt{\log N}\right).
+                                                                    \tag{1}
+\]
+Here $\sqrt{8a}<2.152021$. In base two the corresponding coefficient of $\sqrt{\log_2 N}$ in the exponent of $2$ is $\sqrt{8a/\log 2}<2.584841$. Every such set also avoids each longer progression.
+
+The proof adapts the tower of Elsholtz and Roth and subsequent affine cuts, notches and auxiliary floors described in Section 8. Our change consists of a simultaneous deletion and addition in the auxiliary set, using different linear functions at different heights. The comparison with the earlier local coefficient $2.2022129624$ concerns the leading term. We make no assertion of priority.
+
+\paragraph{Organization.}
+Sections 2--4 give the geometric construction. Sections 5--6 give a finite certificate for its volume, including the losses needed at every dimension. Section 7 transfers it to integers. The proof gives no matching upper bound or limit for $r_3(2N)/(2r_3(N))$.
+
+\section{Two kinds of floor}
+Represent the circle by $[0,4)$ with addition modulo four and measure $dt/4$. Use product probability measure. A potential on a measurable set is a bounded nonnegative measurable function $f$ with
+\[
+ f(x)+f(z)-2f(y)\ge \|x-z\|_2^2\quad\text{if }x+z\equiv2y\pmod4.       \tag{2}
+\]
+The squared distance uses the given real representatives. All points lie in the set, and equal endpoints are allowed. Call $B$ a block if its points $(u,t)$ have $0\le t<3$ and no triple as in (2) has $t_x+t_z=2t_y+4$. Use a block $B$ of dimension $d$ and a set $F$ of dimension $d-1$, both with potentials.
+
+We form a subset of dimension $d+1$ with points $(u,t,w)$. Write $\tau=t\bmod 2$ in $[0,2)$ and put
+\[
+ U(\omega)=b+m\omega,\quad h(\tau,\omega)=1+\tau-U(\omega),
+ \qquad
+ (b,m)\in\{(0.495,1.450),(0.550,1.378),(0.676,1.163)\}.
+\]
+These three cuts are indexed by $0,1,2$. All decimals specifying the construction are exact. Fix $e=10^{-10}$. Define $P_\tau=B_\tau$ for $\tau<1$, where $B_\tau=\{u:(u,\tau)\in B\}$, and $P_\tau=F$ for $\tau\ge1$.
+
+\paragraph{Ordinary floor.}
+The high part $H$ and the low part $L$ are given by
+\[
+ \begin{aligned}
+ H:\ &1+e\le w<3,\quad (u,t)\in B,\quad t\ge U(w-2),\\
+ L:\ &w=\omega\in[0,1),\quad 0\le h(\tau,\omega)<1,\quad
+        u\in P_\tau,\quad |\tau-1|\ge e .
+ \end{aligned}                                                     \tag{3}
+\]
+The low part uses both lifts $t=\tau,\tau+2$. The ordinary floor $H\cup L$ is a block with level $w$. Indeed a positive wrap has endpoints in $H$ and center in $L$, since $w_x,w_z<3$. Then
+\[
+ t_x+t_z\ge 2U(w_y)>2\tau_y,\qquad t_x+t_z\equiv 2\tau_y\pmod4.
+\]
+The sum is below six. It must equal $2\tau_y+4$, forcing $\tau_y<1$. But $(u_y,\tau_y)\in B$, contradicting the block property.
+
+\paragraph{Auxiliary floor.}
+Only cut 2 uses the modification below. It needs a potential and will play the role of $F$. It is never used as a block in (3).
+
+\section{Trading a strip for a larger notch}
+Let $\mathcal P=\{(0.5,0.15),(0.56,0.075),(0.64,0)\}$. On $[0.5,1)$ let $g$ interpolate these data linearly, then stay zero from $0.64$ onwards. On $[0,0.5)$ put
+\[
+ W(\omega)=\min_{(y,z)\in\mathcal P}\frac{y-\omega+2\omega z}{y+\omega}.
+                                                                    \tag{4}
+\]
+Delete from $L$ just those points with $\omega\ge0.5$ and $h<g(\omega)$. Add a part $Q$ with
+\[
+ w=2+\omega,\quad 0\le\omega<0.5,\quad t=\tau\in[0,1-e],
+ \quad (u,t)\in B,\quad 0\le h(\tau,\omega)\le W(\omega)-e.          \tag{5}
+\]
+Since $W\le1$, points in $Q$ have $t<U(w-2)$, disjoint from $H$. Write $Y$ for the retained low part together with $Q$, and use $(\omega,\tau)$ for their common coordinates. For ordinary floors take $Y=L$.
+
+\paragraph{A convex function on these coordinates.}
+Set $\theta=(1+h)/2$ at a point of $Q$ and define
+\[
+ q(s)=\max\left(0,\max_{(y,z)\in\mathcal P}\frac{s-z}{y}\right),
+ \qquad
+ \Psi(h,\omega)=\sum_{s\in\mathcal S} \exp(-ks)(s-h-q(s)\omega)_+ ,
+                                                                    \tag{6}
+\]
+where $r_+=\max(r,0)$, $k>0$ is a parameter and $\mathcal S$ is an equally spaced mesh on $[0,1]$ including both endpoints, of spacing at most $e/8$. Thus $\Psi$ is convex and nonnegative. On $Y$ with $\omega\ge0.5$ it vanishes, since $s-q(s)y\le z$ at every node, hence $s-q(s)\omega\le g(\omega)$ throughout by interpolation and monotonicity.
+
+At a point of $Q$,
+\[
+ \theta-h-\frac{\theta-z}{y}\omega
+  =\frac{y-\omega+2\omega z-(y+\omega)h}{2y}\ge e/2.
+\]
+Also $\theta-h\ge e/2$, proving the same gap with slope $q(\theta)$. A mesh point $s\in[\theta-e/4,\theta-e/8]$ therefore gives a hinge of height at least $e/4$, since $q$ is nondecreasing. If $h'\ge\theta$ and $\omega'\ge0$, then
+\[
+ \Psi(h,\omega)-2\Psi(h',\omega')
+ \ge \exp(-k\theta)\big((e/4)\exp(ke/8)-2|\mathcal S|\big).           \tag{7}
+\]
+Fix $k$ large enough for the parentheses to exceed one. The right side is at least $\exp(-k)$. On ordinary floors set $\Psi=0$.
+
+\section{Verification of the potential}
+Let $M\ge1$ bound both input potentials, and let $D=16(d+1)$ bound any squared distance. Put $r(u,\tau)=f_B(u,\tau)$ for $\tau<1$ and $f_F(u)$ otherwise. Use
+\[
+ f=\begin{cases}
+ f_B(u,t)+2w^2 &\text{on }H,\\
+ B_0+A\tau^2+r(u,\tau)+2\omega^2+
+       E\exp(-l\omega)+P\Psi(h,\omega)&\text{on }Y .
+ \end{cases}                                                       \tag{8}
+\]
+Choose $B_0>2(M+18)+D$ and $A\ge2+(2M+D)/(2e^2)$.
+
+\paragraph{All points in one part.}
+On $H$ the congruence in $w$ is a real midpoint equality since the range has width less than two. Apply (2) for $B$ and the quadratic identity for $2w^2$. On $Y$ reduce the $w$ equation modulo two. The $\omega$ values lie in $[0,1)$, hence satisfy the real midpoint equation. Reducing the $t$ equation modulo two and subtracting the affine term gives the same conclusion for $h\in[0,1)$ and hence for $\tau$. The endpoint lift bits agree in each coordinate by the original congruences modulo four. Thus the squared distance in the last two coordinates is $(\tau_x-\tau_z)^2+(\omega_x-\omega_z)^2$.
+
+The exponential and (6) have nonnegative midpoint differences. If both endpoint rows are below one, apply (2) to the three points $(u,\tau)$ in $B$. If both are above one, apply (2) in $F$. In either case the quadratics suffice. Otherwise $|\tau_x-\tau_z|\ge2e$, and the term $(A-2)(\tau_x-\tau_z)^2/2$ absorbs $2M+D$. This covers coincident endpoints too.
+
+\paragraph{Mixed triples.}
+A center in $H$ with an endpoint in $Y$ is covered by $B_0$, since $B_0-2(M+18)>D$. For a center in $Y$ two high endpoints are impossible by the argument after (3) with $\omega_y$ in place of $w_y$, since $2<w_x+w_z<6$. Suppose $z\in H$ and $x\in Y$. Put $J=B_0+4A+M+2$.
+
+If $x\in L$, then $w_z=2\omega_y-\omega_x$. Consequently $\omega_y\ge0.5$, $\Psi_y=0$ and $\omega_y-\omega_x\ge e/2$. Choose $l$ with $\exp(le/2)\ge3$, then $E=(2J+D+1)\exp(l)$. Thus $E(\exp(-l\omega_x)-2\exp(-l\omega_y))\ge E\exp(-l\omega_y)>2J+D$.
+
+If $x\in Q$, the congruences give $w_z=2+2\omega_y-\omega_x$ and $t_z=2\tau_y-\tau_x$. For the latter, both $t_z+\tau_x$ and $2\tau_y$ lie in $[0,4)$. The high cut gives $2\tau_y-\tau_x\ge U(2\omega_y-\omega_x)=2U(\omega_y)-U(\omega_x)$, so $2h_y\ge1+h_x$. By (7) take $P=(2J+2E+D+1)\exp(k)$. This completes (2). All constants in (8) may be chosen so that $\sup f\le C_e(M+d+1)$ with the same finite $C_e$ at every dimension.
+
+\section{Volume recurrence}
+Write $T_d,Z_d$ for two blocks, $F_d$ for an unrestricted output, and use normalized volumes for all sets and their slices. In dimensions one and two let $F_j=[0,2)^j$ with potential $2\|x\|_2^2$. All midpoint equations there hold over the reals. Initialize $T_2=Z_2$ by the ordinary construction with input block $[0,2)$, a one-point space $F_0$ of mass one with zero potential, and $U(\omega)=0.5+\omega$. Its slices have volume at least $1/8$ off $[1,1+e)$ in $[0,3)$. Indeed the high slice has length at least $0.5$, and the low slice before lifting has length at least $0.5-2e$. For $d\ge2$ take
+\[
+ \begin{aligned}
+ T_{d+1}&=\text{ordinary cut 0 on }(T_d,F_{d-1}),\\
+ Z_{d+1}&=\text{ordinary cut 1 on }(T_d,F_{d-1}),\\
+ F_{d+1}&=\text{auxiliary cut 2 on }(Z_d,F_{d-1}).
+ \end{aligned}
+\]
+All sets and functions are Borel by construction. The largest potential up to dimension $d$ is at most $\exp(O_e(d))$ by (8) and its linear bound.
+
+\paragraph{Comparison without the small gaps.}
+For each cut $j$ let $X$ be the input slice profile and $M$ the input free volume. We first set the geometric gap widths to zero, keeping the deletion by $g$. Use $\Delta(w)=g(w)$ for cut 2 with $0.5\le w<1$, and zero otherwise. Integrals with reversed limits mean zero. For $1\le w<3$ the output profile of the ordinary parts is
+\[
+ O_j(X,M)(w)=\frac14\int_{\max(0,U(w-2))}^3 X(s)\,ds.
+\]
+For $0\le w<1$ the two lifts give
+\[
+ O_j(X,M)(w)=\frac12\left(
+ \int_{\max(0,U(w)-1+\Delta(w))}^{\min(1,U(w))}X(s)\,ds
+ +M(U(w)-1)_+\right).                                             \tag{9}
+\]
+Indeed $U(w)<2$, and $U(w)-1+\Delta(w)\le0.989$ for cut 2, so the deletion never touches the free row. For the auxiliary floor use the total volume
+\[
+ \begin{aligned}
+ \mathcal F(Z,M)={}&\frac14\int_0^3 O_2(Z,M)(w)\,dw\\
+ &+\frac1{16}\int_0^{1/2}
+ \int_{\max(0,U(\omega)-1)}^{\min(1,U(\omega)-1+W(\omega))}
+ Z(s)\,ds\,d\omega .
+ \end{aligned}                                                     \tag{10}
+\]
+The second term uses just one lift. The two factors of $1/4$ come from the $t$ and $w$ coordinates. Boundaries of the inner integrals do not affect the volumes.
+
+\section{An integer certificate and the gaps}
+We verify the existence of two positive step functions $X,Z$ and a scalar $R>0$ satisfying
+\[
+ \begin{aligned}
+ O_0(X,R/\lambda)&\ge\lambda X+1000,\\
+ O_1(X,R/\lambda)&\ge\lambda Z+1000,\\
+ \mathcal F(Z,R/\lambda)&\ge\lambda R+1000 .
+ \end{aligned}                                                     \tag{11}
+\]
+Subdivide each unit interval into $n=400000$ equal half-open cells. On each output cell $[l,r)$ use only whole input cells in the following ranges. Round lower endpoints up and upper endpoints down to grid points. In the high integral start at $\max(0,U(r-2))$. In (9) take
+\[
+ [\max(0,U(r)-1+\Delta(l)),\min(1,U(l)))\quad\text{and}\quad [1,U(l))
+\]
+for the inherited and free rows, respectively. In the extra term of (10) take
+\[
+ [\max(0,U(r)-1),\min(1,U(l)-1+W(r))).
+\]
+These choices give lower bounds. Each $U$ increases, the jump of $\Delta$ is on a cell boundary, and thereafter $\Delta$ is nonincreasing. Each quotient in (4) decreases, including its continuous extension to $0.5$. Integrate the resulting constant lower bounds in the outer variable by multiplying by $1/n$.
+
+\paragraph{Finite witness.}
+Initialize every entry of $X,Z,R$ at $10^{10}$. At each step set $M=\lfloor R/\lambda\rfloor$. Evaluate the three discretized left sides of (11) on the old data with mass $M$, divide each by $\lambda$, then take floors to give the next state. Round the third result only after both outer integrals are added. After 60 steps the two minima are $2876215962$ and $3381353339$, both maxima are $14055269750$, and $R=7998368718$. The minimum increases on the next step, in the same order, are
+\[
+ (3006,\ 3534,\ 8359).
+\]
+Hence (11) follows by positivity and $\lambda\cdot3006>1000$. No convergence of the iteration is assumed. The accompanying Python and C++ programs compute these integers independently. Each sums exact cell values using differences of prefix sums. The Python program groups at most 32 slice sums before conversion to unbounded integers. The C++ program accumulates in signed 128-bit integers. Range checks are included.
+
+\paragraph{Restoring the gaps with room to spare.}
+Put $\mu=\lambda+10^{-8}$ and $B=2\cdot10^{10}$. Each of $X,Z,R,R/\lambda$ is bounded by $B$. Changing $\lambda$ to $\mu$ in (11) decreases the input mass by $(R/\lambda)10^{-8}/\mu<400$. Its coefficient is at most $1/2$ in (9), at most $1/8$ in (10), and zero on high slices. Each target increases by at most $B\cdot10^{-8}=200$. Thus at least 400 units of slack remain.
+
+With $c=10^{-12}$ the slice volumes of $T_d,Z_d$ off $[1,1+e)$ dominate $c\mu^d X,c\mu^d Z$, respectively, and $|F_d|\ge c\mu^dR$. The initial bounds follow from Section 5 since $cB<1/8$. For induction divide the input lower bounds by $c\mu^d$, giving $X,Z$ with the gap removed and scalar $R/\mu$. Apply the positive operators to these comparison inputs. The missing input interval costs at most $eB/4$ on high slices. Low slices lose at most $eB$ from $|\tau-1|<e$, with no further loss below one. In (10) the missing output interval has width $e$ and profile at most $B$. In the added part both upper cuts move by at most $e$ each. The total loss in each comparison is at most $10eB=20$. This leaves at least 380 units at every step, proving the induction.
+
+\section{From the torus to integers}
+Put $a_*=\log(1/\mu)$, $L=\log N$, $d=\lfloor L^{1/4}\rfloor$ and let $q$ be a nearest integer to $\sqrt{2L/a_*}/d$. For sufficiently large $N$ these parameters are positive and $d\ge2$. Put $D=qd$ and $\delta=N^{-1/D}$. The product $F_d^q$ has volume at least $c^q\mu^D$. The sum of the potentials on its factors satisfies (2) by additivity of squared distances. Its range is contained in $[0,H]$ for some $H=q\exp(O_e(d))\ge1$.
+
+\paragraph{Separation.}
+Choose $\alpha$ uniformly on the $D$-dimensional torus. For each integer $1\le h<N$ the point $2h\alpha$ is uniform, since multiplication by a positive integer maps equal subintervals linearly around the circle. Its chance of having every coordinate within torus distance $\delta$ of zero is $(\delta/2)^D$. Since
+\[
+ (N-1)(\delta/2)^D<1,
+\]
+some $\alpha$ avoids all such events. In particular, for every positive step $h<N$, representatives of two points differing by $2h\alpha$ have Euclidean distance at least $\delta$.
+
+\paragraph{Selection.}
+Partition the potential range into at most $1+3H/\delta^2$ intervals of width at most $\delta^2/3$. Some inverse image inside the product has measure at least $c^q\mu^D/(1+3H/\delta^2)$. Choose a uniform translation $\beta$. The expected number of $j\in\{1,\ldots,N\}$ with $j\alpha+\beta$ in this inverse image is at least
+\[
+ \frac{Nc^q\mu^D}{1+3H/\delta^2}.                               \tag{12}
+\]
+Some translation achieves this many hits. Three hits in progression of positive step $h$ give a modular midpoint. By separation the right side of (2) is at least $\delta^2$, while the potential difference is at most $2\delta^2/3$. Thus the hit set is free.
+
+\paragraph{Rounding.}
+Taking logarithms in (12) gives
+\[
+ \log\frac{N}{r_3(N)}\le a_*D+\frac{2L}{D}+O_e(q+d+\log q).
+\]
+With $D_*=\sqrt{2L/a_*}$ we have $|D-D_*|\le d/2$ and
+\[
+ a_*D+2L/D-\sqrt{8a_*L}=a_*(D-D_*)^2/D.
+\]
+This is bounded, while $q+d=O(L^{1/4})$. As $e$ is fixed and $a_*<a$, the fixed saving $(\sqrt{8a}-\sqrt{8a_*})\sqrt L$ eventually exceeds this entire error. This proves (1).
+
+\section{Checks, attribution and limits}
+\paragraph{The two numerical constants.}
+For $x>1$ put $z=(x-1)/(x+1)$. Integration of the geometric expansion of $2/(1-z^2)$ bounds the error after $m$ terms by
+\[
+ 0\le\log x-2\sum_{i=0}^{m-1}\frac{z^{2i+1}}{2i+1}
+ \le\frac{2z^{2m+1}}{(2m+1)(1-z^2)} .
+\]
+For $m=20$ at $x=1/\lambda$ and $x=2$, rational comparison after squaring yields
+\[
+ \begin{aligned}
+ 2.15202095&<\sqrt{8a}<2.152021,\\
+ 2.58484059&<\sqrt{8a/\log 2}<2.584841.
+ \end{aligned}
+\]
+Both inequalities are checked in the accompanying comparison script. Changing the base of the exponential also changes the base of the logarithm inside the square root.
+
+\paragraph{Sources of the construction.}
+Elsholtz and Roth, arXiv 2611.40206 version 1, develop the tower method and potential transfer in Sections 3 and 6. The affine cuts, auxiliary recursion and notch were motivated by the public notes of A. LaVerdi, revision c46e51b, Sections 2--6, and the public summary of Kawane's shifted pivot construction. The accompanying source register gives links and distinguishes public reports from computations reproduced here. The proof of (1) uses no reported numerical optimum.
+
+\paragraph{What remains.}
+The volume certificate gives a one-sided improvement for a specific construction. The constants hidden in the transfer estimate can be extremely large. The proof gives no practical threshold for comparisons at finite $N$. Nor does the failure of a larger trial parameter in the same finite test rule out other witnesses.
+
+For $k\ge4$ the inequality $r_k(N)\ge r_3(N)$ follows by taking the first three terms of any forbidden progression. The geometry here uses the midpoint of a triple, so this inclusion gives no upper bound for longer progressions. An equivalent for the extremal size requires control of $\log(N/r_k(N))$ to additive $o(1)$ for each fixed $k$. Even a matching leading coefficient on the square-root scale would leave that requirement unresolved.
+\end{document}

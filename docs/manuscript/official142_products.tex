@@ -1,0 +1,148 @@
+\section{Digit constructions and their converses}
+\label{sec:official142-products}
+
+Throughout this section $[m]=\{0,\ldots,m-1\}$. A digit mask is a subset
+$D\subseteq[q]$, where $q\ge2$ is an integer. Its depth-$h$ expansion is
+\[
+ A_h(D)=\left\{\sum_{i=0}^{h-1}d_i q^i : d_i\in D\right\}.
+\]
+One can decide whether \emph{every} such expansion avoids nonconstant
+$k$-term progressions by a test whose maximum depth depends only on $k$.
+
+\paragraph{Finite carry test.}
+Put $B_k=\min(3^{k-2},2k^3)$. If a progression occurs at any depth,
+one occurs at depth at most $B_k$. For $k=3$ the maximum depth $3$ is
+sharp. In particular a verified mask with no such progression at any of
+the first $B_k$ depths gives $r_k(q^h)\ge |D|^h$ for every $h\ge1$.
+
+\paragraph{Proof.}
+Let $\Delta^2v$ have entries $v_{j+2}-2v_{j+1}+v_j$. Read the digit
+columns $v\in D^k$ from least to most significant, with a carry vector
+$c\in\{-1,0,1\}^{k-2}$, starting at zero. A transition is permitted
+exactly when
+\[
+                         c'=(c+\Delta^2v)/q
+\]
+is integral. Its components remain in the given range, since
+$|c_j+(\Delta^2 v)_j|\le 2q-1$. After $i$ columns the carry is
+$\Delta^2 u/q^i$, where $u$ is the vector of the $i$-digit prefixes.
+A path starting and ending at zero therefore gives an integer
+progression. It is nonconstant precisely when some column is nonconstant,
+by uniqueness of the base-$q$ representation.
+
+If all carries on a nonconstant path are zero, one nonconstant column
+already gives the progression. Otherwise a shortest nonconstant return
+has no internal zero. It also has no repeated internal state, since deleting a loop
+between two equal nonzero states preserves a nonzero state on the path.
+Here the number of reachable states is at most $3^{k-2}$. To get the
+second bound, observe that the prefixes form an arithmetic progression
+modulo $q^i$. Thus $u_j/q^i=\{s+jt\}$ for some $0\le s,t<1$,
+and $c_j=-\Delta^2\lfloor s+jt\rfloor$. Cut the $t$-interval at all
+fractions with denominator at most $k-1$, treating each cut as a
+separate case. There are at most $2(1+\sum_{b=1}^{k-1}b)$ cases.
+Within an open component the integer parts of $jt$ and the circular
+order of $\{-jt\}$ are fixed. For each case there are at most $k$
+lists of integer parts as $s$ varies. At coincident endpoints the floor
+takes the value on their right. The total is at most $2k^3$.
+
+For sharpness take $q=7$ and $D=\{0,2,5\}$. The nonconstant-column
+values of $v_2-2v_1+v_0$ are
+\[
+              -10,-8,-6,-5,-4,-3,-2,1,2,3,4,5,6,7,10.
+\]
+The only first nonzero carry is $+1$, and it cannot return in one
+column since $-1$ is absent. At depth three the numbers
+$2,133,264$ form a progression. Their respective digit triples from
+low to high are $(2,0,0),(0,5,2),(5,2,5)$.
+
+\paragraph{A restricted product converse.}
+Call a mask cyclically avoiding if every $k$-term arithmetic tuple in
+$D$ modulo $q$ has zero step, including tuples with repeated residues.
+For such a mask the largest progression-free subset of
+$\{x\in[qn]:x\bmod q\in D\}$ has size exactly $|D|r_k(n)$.
+Indeed any possible progression would lie in one residue class, and
+each of the $|D|$ classes is a copy of $[n]$. Independent extremizers
+in those classes attain the upper bound. More generally, if $D$ contains
+$1+\lceil(k-1)/2\rceil$ consecutive digits, cyclic avoidance is
+\emph{necessary} for $A_2(D)$ to avoid progressions. For a nonconstant
+cyclic progression lift the step to $d$ with $|d|\le q/2$. The
+quotients $\lfloor(x+jd)/q\rfloor$ over its $k$ terms span at most
+$\lceil(k-1)/2\rceil$. Translate all quotients by the same integer
+into the run in $D$ to obtain a genuine depth-two progression.
+
+\subsection{Lifting polynomial-free sequences by squared digit norms}
+
+For $1\le D<k$ let $R_{k,D}(N)$ be the largest size of a subset of $[N]$
+excluding the values of every \emph{nonconstant} $k$-tuple
+$(P(0),\ldots,P(k-1))$ of integers with $P$ a real polynomial of
+degree at most $D$. Repetitions are allowed in the tuple and a constant
+tuple is harmless. Thus $R_{k,1}=r_k$. The following is a direct
+derivation of a classical type of lower bound.
+
+Suppose $2D<k$, choose $q\ge2,d\ge1$ with $q^d\le N$, and put
+$m=1+\lfloor(q-1)/2^D\rfloor$, $T=1+d(m-1)^2$. Then
+\[
+ R_{k,D}(N)\ \ge\ \frac{m^d R_{k,2D}(T)}{2T-1}.                 \tag{P1}
+\]
+For a set $S\subseteq[T]$ attaining the indicated extremum, select
+digit vectors $x\in[m]^d$ with $\sum_i x_i^2\in S+t$.
+Averaging over the $2T-1$ translations $-(T-1)\le t\le T-1$
+gives the claimed size. If the encoded integers have zero differences
+of order $D+1$, the corresponding low-digit differences of this order
+are multiples of $q$ and have absolute value at most
+$2^D(m-1)<q$. Indeed each sign in the difference uses binomial
+weights of total $2^D$. This proves vanishing for the lowest digits.
+Subtract these digits and divide by $q$, repeating for all coordinates.
+Each digit coordinate is therefore a polynomial in the slot index
+of degree at most $D$, by interpolation or Newton differences. If
+some coordinate is nonconstant, their sum of squares is a nonconstant
+polynomial of degree at most $2D$, since among the highest-degree coordinates
+the squares of their leading coefficients have positive sum. As $2D<k$,
+its values on all $k$ slots cannot coincide. This contradicts the
+defining property of the translate of $S$.
+
+\paragraph{Optimized leading loss for the lower bound.}
+Write $n=\lceil\log_2 k\rceil$. For each fixed $k\ge3$,
+\[
+ r_k(N)\ge N\exp\left[-(c_n+o(1))(\log N)^{1/n}\right],
+ \qquad c_n=n\,2^{(n-1)/2}(\log 2)^{(n-1)/n}.                   \tag{P2}
+\]
+All logarithms in this estimate outside the definition of $n$ are
+natural. To verify the constants let $s$ be the largest integer
+$j\ge0$ for which $2^jD<k$. We inductively bound
+$\log(N/R_{k,D}(N))$ by $(C_{D,s}+o(1))(\log N)^{1/(s+1)}$.
+For $s=0$, the singleton bound gives $C_{D,0}=1$.
+If $s\ge1$, take $L=\log N$, $d=\lfloor t L^{1/(s+1)}\rfloor$ and
+$q=\lfloor\exp(L/d)\rfloor$, with $t>0$ fixed.
+The rounding changes $d\log q-L$ by $o(1)$, and
+$\log T\sim2L/d$. Applying (P1) and the inductive estimate gives
+\[
+ C_{D,s}=\min_{t>0}\left[D(\log2)t+
+              C_{2D,s-1}(2/t)^{1/s}\right].
+\]
+The minimization gives
+$C_{D,s}^{s+1}=(s+1)^{s+1}2D(\log2)C_{2D,s-1}^s/s^s$.
+For $D=1$ we have $s=n-1$. Multiplying along the successive values
+$D=1,2,\ldots,2^{n-2}$ gives (P2).
+The unrestricted converse would need an upper estimate for arbitrary
+integer sets, including those with varying digit masks and no common
+quadratic constraint.
+
+\paragraph{Sharp cutoff for the single squared norm.}
+For every $D<k\le2D$ there is a nonconstant degree-$D$ vector
+polynomial whose values on the $k$ slots are nonnegative integer
+vectors of equal squared norm. To see this, start with the monic
+$Q(t)=\prod_{j=0}^{2D-1}(t-j)$. For a monic rational residual of
+degree $2d\ge4$, subtract the square of
+$P_d=t^d+b t^{d-1}+c t^{d-2}$. Choose $2b$ equal to its coefficient
+of $t^{2d-1}$, and $b^2+2c$ one less than its coefficient of
+$t^{2d-2}$. The new residual is monic of degree $2d-2$. At degree two,
+complete the square to obtain $Q+C=\sum_{d=1}^D P_d^2$ with rational
+coefficients and constant $C$. On all $k$ slots the squared norm
+equals $C$. Clear denominators using a common positive integer $h$.
+Replace each coordinate $hP_d$ by the two coordinates $M+hP_d$ and
+$M-hP_d$, choosing an integer $M$ at least the largest absolute value
+on those slots. The resulting digits have squared norm $2DM^2+2h^2C$.
+The vector varies since a monic polynomial of degree $D$ cannot be
+constant on more than $D$ slots. Thus the single squared-norm test in
+(P1) can miss nonconstant polynomial tuples throughout this range.

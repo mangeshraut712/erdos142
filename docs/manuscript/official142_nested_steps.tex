@@ -1,0 +1,1027 @@
+\section{Nested faces and repeated majorities}
+\label{sec:official142-nested-steps}
+
+Keep $U_\epsilon(m,d)$, $F_\epsilon(N)$ and the occupancies
+$a_{s,u}$ from (S11), (S23) and (S25). We first obtain a comparison
+between one class and several others that gives the leading
+logarithmic equivalent for fixed deletion allowances below one
+half. A four-level inequality then extends the equivalent to
+all fixed allowances below $25/44$ in (S51). Repeated majorities
+extend the range further to $2/3$ in (S56). The arguments
+apply to the heavily occupied part of any progression-free set,
+without a condition on its other classes.
+
+Fix $0<\gamma<1/2$ and $0<a<b<\infty$. There is an integer
+$J=J(\gamma)$ such that for $e^{ad}\le m\le e^{bd}$ and
+$d\to\infty$, any progression-free subset of the digit cube has
+at most
+\[
+                  O_{a,b,\gamma}(d^{J-1/2}m^{d-2})                 \tag{S39}
+\]
+words in classes with $a_{s,u}\ge 1/2+\gamma$.
+Consequently for every fixed $0<\epsilon<1/2$,
+\[
+      \log\frac{N}{F_\epsilon(N)}
+         =2\sqrt{2(\log2)\log N}+O_\epsilon(\log\log N).            \tag{S40}
+\]
+The more precise (S25) applies below one third. The polynomial
+factor in (S39) leaves the exact prefactor unresolved for the
+additional range. Uniformly over the digit maps in (S12),
+a progression-free construction of size at least
+$N\exp(-c\sqrt{\log N})$ with fixed $c<2\sqrt{2\log2}$ must place
+all but a vanishing fraction of its words in classes of occupancy
+less than $1/2+\gamma$. This is a necessary condition in the
+specified digit representation only.
+
+\paragraph{A comparison across several gaps.}
+Let $\mathcal K$ be a compact subset of the interior of the moment
+hull in (S13). With the same $a,b,\gamma$, there are positive
+constants $D,K,\zeta$ with $K>1$, and an integer $P\ge2$, such that
+for all sufficiently large $d$ the following holds. Take a nonempty
+class $(s,u)$ with $z=(s/(dm),u/(dm^2))\in\mathcal K$. Suppose
+the $J$ gaps are positive multiples of $P$ with
+\[
+    Dd\le\Delta_1,\qquad K\Delta_j\le\Delta_{j+1}\ (1\le j<J),
+       \qquad \Delta_J\le\zeta m^2\sqrt d .                       \tag{S41}
+\]
+Then the indicated lower classes are nonempty and
+\[
+          a_{s,u}+\frac1J\sum_{j=1}^J a_{s,u-\Delta_j}
+                              \le 1+\gamma .                       \tag{S42}
+\]
+In particular the $J+1$ classes cannot all have occupancy at
+least $1/2+\gamma$. To prove the comparison we first give a
+finite inequality for functions on a sign cube. We then realize
+its configurations using (S26) independently on disjoint blocks.
+
+\subsection*{A sign cube with nested random faces}
+
+Set $\xi=\gamma/4$, $\eta=\gamma^2/64$ and
+$J=\lceil\eta^{-2}\rceil$. Start with $h_1=2$ and successively
+choose $h_{j+1}$ a multiple of $h_j$ with
+$h_{j+1}\ge J h_j^2/\eta$ for $1\le j\le J$.
+Put $H=h_{J+1}$. We have $J$ groups of $H$ sign positions each.
+In each group take an independent uniform ordering. For
+$1\le j\le J$ let $D_j$ consist of the first $h_j$ positions
+of each of the first $j$ groups. Let $D_{J+1}$ be all positions.
+These sets are nested. Draw a uniform independent sign vector
+$\sigma\in\{-1,1\}^{JH}$. For any set $D$ of positions,
+$\sigma^D$ denotes the vector with the signs on $D$ reversed.
+
+For a fixed function $f:\{-1,1\}^{JH}\to\{0,1\}$ let $p_j$
+be its average over the face obtained by varying the signs
+of $\sigma$ in $D_j$, with all other signs held fixed.
+Let $U_j$ be the average of $f(\tau)f(\tau^{D_j})$ over
+$\tau$ in that face. Thus $U_j>0$ means that the face contains
+two opposite vertices where $f$ is one. We claim that
+\[
+       \mathbb E f(\sigma)\le
+          \frac1J\sum_{j=1}^J\Pr(U_j>0)+\frac{\gamma}{2}.         \tag{S43}
+\]
+Indeed, fixing all orderings and then averaging independent signs
+on the larger face gives
+$\mathbb E(p_j p_{j+1})=\mathbb E p_{j+1}^2$. Hence
+\[
+        \sum_{j=1}^J\mathbb E(p_j-p_{j+1})^2
+               =\mathbb E p_1^2-\mathbb E p_{J+1}^2\le1 .          \tag{S44}
+\]
+
+Next condition only on $D_{j+1}$ and the signs outside it,
+writing $\mathbb E_*$ for this expectation over the remaining
+randomness. Inside the larger face the flip set $D_j$ consists
+of independent uniform $h_j$-subsets of $h_{j+1}$ positions in
+groups $1,\ldots,j$. This remains true at $j=J$.
+The signs on the larger face remain independent and uniform.
+We have
+\[
+              \mathbb E_* U_j\ge p_{j+1}^2-\eta .                 \tag{S45}
+\]
+To see this, first choose $h_j$ positions with replacement in
+each of the $j$ groups, reversing a sign once per choice. The
+probability of any repetition is at most
+$j h_j(h_j-1)/(2 h_{j+1})\le\eta$. Conditional on no repetition
+we recover the required flip. On the larger face the sign
+products $\chi_S(\tau)=\prod_{i\in S}\tau_i$ over subsets of its
+free positions form an orthonormal basis by independence and
+dimension. Under the flips with replacement a product has expected
+multiplier
+\[
+          \prod_{l=1}^j (1-2s_l/h_{j+1})^{h_j}\ge0 ,
+\]
+where $s_l$ counts its indices in group $l$. This uses the evenness
+of $h_j$. Expanding $f$ restricted to the face in this basis and
+averaging the product before and after the flip gives the sum
+of the squared coefficients times their multipliers. The constant
+term alone contributes $p_{j+1}^2$. Removing the repetition event
+changes the expectation of a variable in $[0,1]$ by at most its
+probability. Finally the expectation averaged over all signs
+in the larger face and the flip set equals $\mathbb E_* U_j$,
+by first averaging over the free signs on $D_j$. This proves (S45).
+
+Since $U_j\le p_j 1_{\{U_j>0\}}$, it follows that
+\[
+        p_{j+1}^2\le p_{j+1}\Pr_*(U_j>0)
+                +\eta+\mathbb E_*|p_j-p_{j+1}|.
+\]
+When $p_{j+1}\ge\xi$ divide by $p_{j+1}$, and otherwise
+bound $p_{j+1}$ by $\xi$. On averaging, $\mathbb E p_{j+1}$
+equals $\mathbb E f(\sigma)$. Averaging also over $j$ and
+using Cauchy--Schwarz and (S44) gives the error
+$\xi+(\eta+J^{-1/2})/\xi\le3\gamma/8$, proving (S43).
+
+\subsection*{Realization by disjoint blocks of digits}
+
+Put $Q=JH$ and $P=2h_J$. Define
+\[
+       b_0=0,\qquad b_j=\Delta_j/h_j,\qquad
+       w_j=b_j-b_{j-1}\quad(1\le j\le J).
+\]
+The $w_j$ are even integers. Take $K\ge2\max_{1\le j<J}
+h_{j+1}/h_j$ so $b_j\ge2b_{j-1}$. Then
+\[
+       \frac{Dd}{2h_J}\le w_j\le\Delta_J,\qquad
+                     h_j\sum_{l=1}^j w_l=\Delta_j .                \tag{S46}
+\]
+Partition the digit positions into $Q$ disjoint blocks of sizes
+$n_i$ differing by at most one, each indexed by one sign position.
+Write $l(i)$ for the group of block $i$. In this block we will
+use a triple with endpoint moments $T_i=(s_i,u_i)$ and middle
+moments $(s_i,u_i-w_{l(i)})$. The endpoint moments will sum to
+$T=(s,u)$.
+
+For a sign vector $\sigma$, concatenate the indicated endpoints
+of the triples to obtain a word $Y_\sigma$. Choosing the middle
+word on blocks in $D_j$ and the same endpoints elsewhere gives a
+word $M_j$ of class $T-(0,\Delta_j)$ by (S46).
+Every opposite pair $Y_\tau,Y_{\tau^{D_j}}$ on the corresponding
+face has midpoint $M_j$, independent of the signs reversed.
+The two endpoints differ because the flip set is nonempty and
+all the block triples are nonconstant.
+
+We prove that we may choose a random configuration of these
+triples, independently of all signs and orderings, such that
+each fixed choice $Y_\sigma$ and each fixed choice of $M_j$
+has total variation distance at most $\gamma/4$ from the uniform
+law on its stated class. All numbers of blocks and signs are
+fixed while $d\to\infty$.
+
+\paragraph{Sampling the block moments.}
+Let $p$ be the tilted digit law with normalized mean $z$ from
+(S13). Conditional on the full moments $T$, its product law is
+uniform on the class. Sample the block moments under this law.
+For a fixed small $\alpha>0$ choose a fixed $C$ so large that
+except with probability at most $\alpha$, all blocks satisfy
+\[
+    \left\|(s_i/m,u_i/m^2)-n_i z\right\|_2\le C\sqrt d .            \tag{S47}
+\]
+Indeed the conditional law on each block has density bounded
+relative to $p^{\otimes n_i}$ by the upper atom bound for its
+complement divided by the lower bound for the full class.
+Chebyshev's inequality and a union over $Q$ blocks suffice.
+Use the distribution conditioned further on (S47).
+
+For a fixed choice of upper or middle in each block put
+$T_i'=T_i-(0,v_i)$, with $v_i=0$ or $w_{l(i)}$, and
+$T'=\sum_i T_i'$. We use either all upper blocks or a choice
+of middle blocks as in $D_j$. Thus $\sum v_i\le\Delta_J$.
+All shifted pairs have the required parity. For $n$ digits
+write $P_n(S)$ for the probability under $p^{\otimes n}$ of
+moment pair $S$. On the tuples in (S47) we have
+\[
+        \frac{P_d(T)}{P_d(T')}
+              \prod_{i=1}^Q\frac{P_{n_i}(T_i')}{P_{n_i}(T_i)}
+                             \ge 1-\alpha                          \tag{S48}
+\]
+provided $\zeta>0$ in (S41) is sufficiently small, then $d$
+sufficiently large. All these probabilities are positive.
+Indeed $n_i\ge d/(2Q)$ for large $d$. The normalized deviations
+scaled by $\sqrt{n_i}$ are in a fixed bounded set by (S47),
+and their changes are at most $\sqrt{2Q}\,\zeta$. The full change
+in units of $\sqrt d$ is at most $\zeta$. Apply the tilted
+two-moment local estimate used in (S26) to each factor, with
+$\log\log(3m)=o(n_i)$. On these bounded sets the limiting
+Gaussians are continuous and bounded away from zero uniformly
+over compact parameter sets. Hence the ratios are as close to
+one as desired by choosing $\zeta$ small and $d$ large. The
+same argument proves positivity of all block middle targets
+on (S47) whether or not they are used in a particular output.
+
+The left side of (S48) is the ratio of the probability of
+the shifted tuple under the uniform class of $T'$ to that of
+the original tuple under the uniform class of $T$, before
+conditioning on (S47). The shift map is injective. After
+conditioning on (S47) in the original law, the shifted law
+therefore has overlap at least $(1-\alpha)^2$ with the tuple
+law of the uniform class of $T'$. Here overlap is the sum of
+the pointwise minima, equal to one minus total variation.
+This proves distance at most $2\alpha$. The conclusion is
+unchanged if, given the tuple, one fills its blocks independently
+and uniformly on their respective classes, since this is the
+conditional law on the full class.
+
+\paragraph{Choosing the triples.}
+The normalized means of the block middle classes stay in a
+fixed compact subset of the interior of the moment hull by
+(S47) and (S41). Also
+$e^{a n_i}\le m\le e^{2bQ n_i}$ for large $d$.
+Choose $D$ large enough to have $D/(2h_J)>2\kappa(2bQ)$.
+Then each $w_{l(i)}$ satisfies (S26) at length $n_i$ with
+$\delta=1$ and $R=\sqrt{2Q}$, using (S46) and $\zeta\le1$.
+Apply the coupling theorem there in each block independently
+given the tuple. For any fixed output choice the distance
+from independent uniform fillings of its specified block
+classes is $o(1)$, by summing the $Q$ individual distances.
+The estimate is uniform over (S47) by (S26). Choose for
+example $\alpha=\gamma/16$. Combined with (S48) this gives
+distance at most $\gamma/4$ for large $d$.
+
+For each realized configuration take $f(\sigma)$ to be the
+indicator of membership of $Y_\sigma$ in the progression-free
+set. If $U_j>0$, the word $M_j$ cannot belong to the set.
+Consequently (S43) bounds the mean upper membership plus the
+average of the $J$ middle memberships by $1+\gamma/2$.
+Take the expectation over configurations. The two total variation
+errors together are at most $\gamma/2$, proving (S42).
+
+\subsection*{Counting occupied classes}
+
+For completeness we give the selection bound that accounts for
+the polynomial factor in (S39). Consider a set of integers in
+an interval of length $W$ with no point admitting $j$ gaps to
+smaller points, the first gap at least $Dd$ and each successive
+gap at least $K$ times its predecessor. Its cardinality is
+\[
+          O_{j,D,K}\big(d(1+\log(1+W/d))^{j-1}\big).               \tag{S49}
+\]
+For $j=1$ the diameter is less than $Dd$. For the induction
+let $u_0$ be the smallest point and discard the $O_D(d)$ points
+below $u_0+Dd$. Partition the remaining distances from $u_0$
+into intervals
+\[
+             [y,(1+1/K)y),\qquad y=Dd(1+1/K)^i,\quad i\ge0 .
+\]
+There are $O_{D,K}(1+\log(1+W/d))$ occupied intervals.
+Inside any one of them, a point with $j-1$ gaps as above
+would have its largest such gap at most $y/K$. Its distance
+to $u_0$ supplies the final gap, a contradiction.
+Applying the induction bound in each interval, with width
+at most $W$ after restriction to the original interval, proves
+(S49). One cannot simply take the largest point and assume
+its gaps cover several scales, as a set with rapidly increasing
+successive distances illustrates.
+
+Use the compact set $\mathcal K$ from the proof of (S11).
+Outside it the total fraction of the cube is
+$O(e^{-(2b+1)d})$, negligible here. For fixed sum $s$ split
+the values of $u$ inside this compact set into bins of width
+$\zeta$ in the normalized second coordinate of (S2), and split
+each bin further by residue modulo $P$. In a single part,
+every gap is a multiple of $P$ and at most $\zeta m^2\sqrt d$.
+By (S42), among classes of occupancy at least $1/2+\gamma$
+there can be no point with $J$ gaps as in (S49). Taking
+$W=\zeta m^2\sqrt d$ gives $O_{a,b,\gamma}(d^J)$ such classes
+per bin, including all residues, since $\log m\le bd$.
+The product Gaussian bound following (S16) gives
+$O((m^3d)^{-1}e^{-c(w_1^2+w_2^2)})$ for each class probability
+under uniform digits. Summing suprema in the second coordinate
+costs a constant depending on $\zeta$, and summing over $s$
+costs $O(m\sqrt d)$. This proves (S39).
+
+For (S40) put $X_0=2N-1$ and $L=\log X_0$.
+In the range of (S12) the choices with $d\ge8\sqrt L$
+or $m^d\le X_0^{1/2}$ are negligible by the same whole-cube
+bounds used there. Otherwise
+$1/128\le(\log m)/d\le36$ and $d\asymp\sqrt L$.
+Using (S39) with $\gamma=1/2-\epsilon$ and the span constraint
+gives
+\[
+    F_\epsilon(N)\ll_\epsilon
+      N (\log N)^{J/2-1/4}
+                  \exp\{-2\sqrt{2(\log2)\log N}\}.                \tag{S50}
+\]
+Indeed $m^{d-2}\le(4+o(1))X_0\exp(-d\log2-2L/d)$ uniformly,
+and the exponent cost is at least $2\sqrt{2(\log2)L}$.
+For the lower bound apply (S23) with a smaller allowance
+$\min(\epsilon,1/\log(3N))$, obtaining the same exponential
+factor with prefactor of order $N(\log N)^{1/4}$.
+Taking logarithms proves (S40). Finally apply (S50) with
+$\epsilon=1/2-\gamma$ to just the classes of occupancy at
+least $1/2+\gamma$ in any progression-free set. This gives
+the claimed necessary condition even when all remaining classes
+are unrestricted.
+
+\subsection*{A four-level inequality}
+
+We now lower the occupancy threshold to $19/44$. Fix
+$0<\theta<25/44$ and take $J$ as before with $\gamma=\theta/2$.
+The assertion (S39) holds for classes with
+$a_{s,u}\ge19/44+\theta$, with the implied constant allowed to
+depend on $a,b,\theta$. Consequently
+\[
+   \log\frac{N}{F_\epsilon(N)}
+       = 2\sqrt{2(\log2)\log N}+O_\epsilon(\log\log N)
+             \qquad (0<\epsilon<25/44\text{ fixed}).              \tag{S51}
+\]
+In particular, for a progression-free set of size at least
+$N\exp(-c\sqrt{\log N})$ with $c<2\sqrt{2\log2}$ in any of
+the maps in (S12), the fraction of its words in classes
+of occupancy at least $19/44+\theta$ tends to zero.
+
+\paragraph{The four functions.}
+Consider indicators $f_0,f_1,f_2,f_3$ on a probability space
+with commuting measure-preserving involutions $R_1,R_2,R_3$.
+Write $R_j f$ for composition with that involution. Suppose
+$R_j f_i=f_i$ whenever $j\le i$, and
+\[
+             f_i f_j (R_j f_i)=0 \qquad(0\le i<j\le3).             \tag{S52}
+\]
+Then
+\[
+ \begin{aligned}
+    &\sum_{0\le i<j\le3} 2^{3-i}\mathbb E(f_i f_j)
+       +\sum_{0\le i<j\le2} 2^{2-i}\mathbb E(f_i R_j f_i)\\
+    &\hspace{3em}\le
+         8\mathbb E f_0+4\mathbb E f_1+2\mathbb E f_2+5\mathbb E f_3 .
+ \end{aligned}                                                       \tag{S53}
+\]
+Here is a direct counting proof. At a fixed point evaluate
+all four functions after applying
+$R_1^{v_1}R_2^{v_2}R_3^{v_3}$, $v\in\{0,1\}^3$.
+By invariance the entries form a binary tree with root $f_3$,
+two children $f_2(v_3)$, four grandchildren $f_1(v_2,v_3)$
+and eight leaves $f_0(v_1,v_2,v_3)$. Count these entries
+with their indicated multiplicities even if transformed
+points coincide. Call an entry active if it is one.
+Each ancestor and two descendants that differ exactly in
+the ancestor's branching bit form a triple with at most two
+active entries, by (S52).
+
+For each of the two subtrees below the root write $A$ for
+the number of active entries and $P$ for the number of pairs
+of active entries in its triples. The subtree has five triples,
+two involving a parent and its two leaves, one involving the
+subtree root and its two children, and two involving the
+subtree root and corresponding leaves. No pair is counted twice.
+Let $c$ be the activity of the subtree root, $m$ the number
+of active children and $n$ the number of active leaves.
+
+We claim $P\le A$. For $c=0$ the last three triples contribute
+at most $(m+n)/2$, by pairing corresponding entries across
+branches. The first two contribute at most $(m+n)/2$ as
+well, since a pair uses two active entries. For $c=1$ the
+last three contribute $m+n$. Now $m\le1$, $n\le2$, and at
+most one of the first two triples can contribute since their
+entries are disjoint and $m+n\le3$. This proves the claim.
+
+Let the full tree root have activity $e$. Use subscripts
+$L,R$ for the subtrees. If $e=1$, their active entries are
+disjoint at corresponding positions, so in each of the five
+corresponding triples at most one subtree supplies a pair.
+Thus $P_L+P_R\le5$ in this case. Combining with the claim gives
+\[
+      P_L+P_R+e(A_L+A_R)\le A_L+A_R+5e .
+\]
+Average over the initial point. The ancestor pairs for $i<j$
+give $2^{3-i}\mathbb E(f_i f_j)$ and the same-level pairs
+across bit $j\le2$ give $2^{2-i}\mathbb E(f_i R_j f_i)$.
+This is (S53). The finite checker independently tests all
+$2^{15}$ assignments. Of the $6991$ admissible ones, $334$
+attain equality.
+
+\paragraph{Applying the inequality to the random faces.}
+Use (S41) with $\gamma=\theta/2$. In the random configuration
+leading to (S48) let $F_i$ for $1\le i\le J$ be the indicator
+that $M_i$ belongs to the progression-free set. We claim it is
+impossible that all $J$ lower classes have occupancy at least
+$19/44+\theta$. Otherwise their probabilities of membership
+are each at least $19/44+\theta-\gamma/4$, by the total variation
+bound. Reduce the mean of each indicator to
+\[
+                   \beta=19/44+\theta/2
+\]
+by multiplying it by an independent Bernoulli variable of
+parameter $\beta/\mathbb E F_i$. Use a single variable per
+level, fixed under every sign reversal, and continue to
+denote the resulting indicators by $F_i$.
+
+On this whole probability space let $R_j$ reverse the signs on
+$D_j$, leaving every other random choice unchanged. These are
+commuting measure-preserving involutions. For $j\le i$ they
+preserve $F_i$ since $D_j\subseteq D_i$. For $i<j$, the
+word $M_j$ is the midpoint of $M_i$ and its image under $R_j$.
+Indeed the words agree on $D_i$ and outside $D_j$, and on
+$D_j\setminus D_i$ the two endpoints of the block triples are
+exchanged. This difference set is nonempty and the block triples
+are nonconstant. Thus (S52) holds for every ordered selection
+of four levels, since multiplying the indicators by the auxiliary
+variables cannot introduce a progression.
+
+For every $1\le i<j\le J$,
+\[
+                     \mathbb E (F_i R_j F_i)\ge\beta^2-\eta .      \tag{S54}
+\]
+To verify this, fix the block configuration, the auxiliary
+variables, $D_i$, $D_{j+1}$ and the signs outside $D_{j+1}$.
+The function $F_i$ of the remaining signs uses no additional
+information about the orderings. In each of the first $i$ groups
+the flip outside $D_i$ is a uniform choice of $h_j-h_i$
+positions among $h_{j+1}-h_i$. In groups $i+1,\ldots,j$ it is
+a uniform choice of $h_j$ among $h_{j+1}$. These choices are
+independent by the initial independent orderings, including
+when $j=J$. All chosen sizes are even. In the first case the
+repetition bound for sampling with replacement is at most that
+in the second, since
+$(h_j-h_i)/(h_{j+1}-h_i)\le h_j/h_{j+1}$.
+The probability of any repetition is at most $\eta$ as in (S45).
+The sign product expansion there gives the square of the
+conditional mean of $F_i$ as a lower bound up to $\eta$.
+Average and apply Jensen's inequality to prove (S54).
+
+\paragraph{Finding four levels with many simultaneous memberships.}
+Put $\omega=\theta/8$ and $t=2+\lceil1/(4\omega)\rceil$.
+Call a pair of levels good if
+$\mathbb E(F_i F_j)\ge\beta^2-\omega$.
+There cannot be $t$ levels with every pair bad. On them the
+variance of the sum of the indicators would be less than
+$t/4-t(t-1)\omega<0$. Since
+\[
+              J\ge\binom{t+2}{3},                                 \tag{S55}
+\]
+there are four levels with every pair good.
+Indeed $t+2\le5+2/\theta\le7/\theta$ and
+$J\ge65536/\theta^4$, giving (S55).
+For the elementary selection argument, among
+$\binom{r+s-2}{r-1}$ vertices with pairs colored good or bad
+one finds $r$ mutually good or $s$ mutually bad vertices.
+Induct on $r+s$, starting with $r=1$ or $s=1$. Fix one vertex.
+By Pascal's identity its good neighbors have at least the
+bound for $(r-1,s)$ or its bad neighbors have at least the
+bound for $(r,s-1)$. Apply the induction and include the fixed
+vertex when necessary. Use $r=4$ and $s=t$ here.
+
+Relabel the four good levels in increasing order as $0,1,2,3$,
+using their corresponding reversals. The two coefficient sums
+on the left of (S53) are $34$ and $10$ respectively, while
+the right side is $19\beta$. Since $\eta\le\omega$,
+(S54) and goodness imply
+\[
+         44(\beta^2-\omega)\le19\beta ,
+         \qquad\text{or}\qquad
+         \beta(\beta-19/44)\le\omega .
+\]
+But $\beta(\beta-19/44)=\beta\theta/2>\theta/8$.
+This contradiction verifies the claim. In particular a class
+and $J$ lower classes all of occupancy at least $19/44+\theta$
+cannot satisfy (S41). Apply (S49) in each bin and residue just
+as for (S39). This proves the new occupancy bound.
+For (S51) set $\theta=25/44-\epsilon$ in the proof of (S50).
+The lower estimate is unchanged. Applying the upper estimate
+to only the indicated classes proves the final assertion.
+
+\subsection*{Repeated majorities and the one-third threshold}
+
+We can go further by replacing an indicator by a majority of
+three indicators and using that majority in the next comparison.
+For each fixed $0<\theta<2/3$ the upper bound (S39) holds with
+a possibly larger $J=J(\theta)$ for the classes satisfying
+$a_{s,u}\ge1/3+\theta$. In particular
+\[
+   \log\frac{N}{F_\epsilon(N)}
+     =2\sqrt{2(\log2)\log N}+O_\epsilon(\log\log N)
+         \qquad (0<\epsilon<2/3\text{ fixed}).                    \tag{S56}
+\]
+The earlier four-level estimate has the advantage of an explicit
+smaller number of levels. We give a proof of (S56) independent
+of the enumeration in (S53).
+
+\paragraph{An operation on the indicators.}
+Fix $\beta=1/3+\theta/2$. As in the proof of (S54), suppose
+all the lower classes have occupancy at least $1/3+\theta$
+and thin their indicators independently to have mean $\beta$.
+Take $\gamma$ sufficiently small in terms of $\theta$, with
+$J=\lceil\eta^{-2}\rceil$, $\eta=\gamma^2/64$ as before.
+We will prove that the resulting system of indicators is
+impossible for all sufficiently small $\gamma$. Only then
+do we fix the gap constants in (S41) and let $d$ tend to
+infinity. In particular no local limit estimate with a growing
+number of blocks is needed.
+
+Choose an increasing list of levels. Start at the first
+level $i$ with $G=F_i$. As long as the last level used is $i$,
+we maintain that $G$ is an indicator invariant under $R_i$
+and that $G(R_kG)F_k=0$ for every $k>i$. At the next chosen
+level $j>i$ form
+\[
+          G'=G(R_jG)+F_j(G+R_jG).                                 \tag{S57}
+\]
+At most two of $G,R_jG,F_j$ can be one, so $G'$ is the
+indicator that two are one. It is invariant under $R_j$.
+At any point of $F_k=1$, $k>j$, each of these three indicators
+is disjoint from its image under $R_k$. For $R_jG$ this uses
+commutation and $R_j F_k=F_k$. Two disjoint subsets of three
+positions cannot both have size two. Thus $G'(R_kG')F_k=0$
+and the operation can be repeated.
+
+Let $Z$ be the product of any selection of $F_k$ with $k>j$,
+including the empty product. For $\mathbb E Z>0$ we have
+\[
+ \mathbb E(G'Z)\ge
+    \frac{(\mathbb E GZ)^2}{\mathbb E Z}
+       +2\mathbb E(G F_j Z)-\eta .                                \tag{S58}
+\]
+For the second term use invariance of $F_jZ$ under $R_j$.
+For the first, condition on the block configuration and coins,
+all $D_l$ with $l\le i$ or $l\ge j+1$, and the signs outside
+$D_{j+1}$. Denote this conditioning by $\mathcal C$.
+It fixes $Z$, since all its factors use middle blocks throughout
+$D_{j+1}$. Also $G$ as a function of the remaining signs is
+fixed. It depends on the orderings only through earlier sets.
+It can depend on individual signs in $D_i$, but invariance
+under their simultaneous reversal gives
+$R_jG=G(\sigma^{D_j\setminus D_i})$, suppressing the fixed data.
+The conditional sampling of $D_j\setminus D_i$ is exactly
+that of (S54), as the additional conditioning on nested sets
+outside this range leaves each intervening ordering uniform.
+The same sign expansion including the unflipped positions gives
+\[
+     \mathbb E(G(R_jG)\mid\mathcal C)
+           \ge\mathbb E(G\mid\mathcal C)^2-\eta .
+\]
+Multiply by $Z$, average and use Cauchy--Schwarz with weight $Z$
+to obtain (S58).
+
+\paragraph{Selecting levels by averages on intervals.}
+Put $u=(\beta+1/3)/2$, $\delta=(\beta-u)/2$ and define
+$a_1=u$, $a_{l+1}=a_l^2+2u a_l$. As $a_{l+1}\ge3u a_l$
+by induction, fix $q\ge2$ with $a_q>1$. Choose a positive
+integer $H_0$ so large that
+$q\sqrt{q/H_0}\le\delta\beta^q/4$.
+Take $\gamma$ small enough that the thinning above is possible,
+$J\ge q^{H_0}$ and $\eta\le u\delta\beta^q$.
+
+Partition the first $q^{H_0}$ levels into $q$ equal consecutive
+intervals, splitting each into $q$ again until reaching singletons.
+Write $P_I=|I|^{-1}\sum_{i\in I}F_i$. For an interval $I$
+and its children $I_1,\ldots,I_q$,
+\[
+ \frac1q\sum_{j=1}^q\mathbb E(P_{I_j}-P_I)^2
+        =\frac1q\sum_{j=1}^q\mathbb E P_{I_j}^2-\mathbb E P_I^2 .
+\]
+Average uniformly over the parents in each generation and sum
+over generations. The right sides telescope to at most one.
+Thus some parent has average squared difference at most $1/H_0$.
+Fix it and put $P=P_I$. For every child
+$\mathbb E|P_{I_j}-P|\le\sqrt{q/H_0}$.
+
+Select one level uniformly and independently from each child,
+independently of the original experiment. Denote the resulting
+indicators by $B_1,\ldots,B_q$ in increasing order. In (S57)
+use the actual reversals at the selected indices. Inequality
+(S58) continues to hold with expectation over the selections
+as well, by including the indices in $\mathcal C$ and using
+weighted Cauchy--Schwarz only after averaging.
+
+For a product $Z$ of any $r$ distinct selected indicators,
+including $Z=1$ for $r=0$, we have
+\[
+          |\mathbb E Z-\mathbb E P^r|\le\delta\beta^q/4 .
+\]
+Indeed averaging the selected indices gives the product of
+the corresponding child averages, and replacing one factor
+at a time costs at most $r\sqrt{q/H_0}$. Jensen gives
+$\mathbb E P^r\ge\beta^r$ for $r\ge1$. Nonnegative covariance
+of $P$ and $P^r$ gives $\mathbb E P^{r+1}\ge\beta\mathbb E P^r$,
+as is seen by taking an independent copy and multiplying
+differences. It follows that for any unused factor $B_j$,
+\[
+       \mathbb E Z\ge\beta^q/2,\qquad
+       \mathbb E(B_j Z)\ge (u+\delta)\mathbb E Z .                \tag{S59}
+\]
+For the second inequality the gap before the replacements
+is at least $\delta\mathbb E P^r$, and their total cost
+is at most $\delta\beta^q/2$.
+
+\paragraph{Amplification.}
+Start at $G_1=B_1$ and apply (S57) at successive selected
+levels. For every product $Z$ using only factors later than
+the first $l$ we claim
+\[
+                     \mathbb E(G_l Z)\ge a_l\mathbb E Z .         \tag{S60}
+\]
+For $l=1$ use (S59). For the next level use (S58) and
+the induction hypothesis applied to both $Z$ and $B_{l+1}Z$.
+By (S59) the result is at least
+\[
+      (a_l^2+2a_l(u+\delta))\mathbb E Z-\eta
+                      \ge a_{l+1}\mathbb E Z
+\]
+since $a_l\ge u$ and $\eta\le u\delta\beta^q$.
+Taking $l=q$ and $Z=1$ contradicts $a_q>1$.
+
+Consequently for a fixed sufficiently small $\gamma$ no
+configuration in (S41) has all its lower classes at the stated
+occupancy. The packing argument (S49) and the summation in
+(S50) now apply with this fixed $J$ and $\theta=2/3-\epsilon$.
+The lower construction is unchanged. This proves (S56).
+For every fixed $c<2\sqrt{2\log2}$, any set of size at least
+$N\exp(-c\sqrt{\log N})$ in this digit model avoiding three
+terms must place all but a vanishing fraction of its mass at
+occupancies below $1/3+\theta$ for each fixed $\theta>0$.
+The argument gives no bound of this strength on the mass in
+the remaining classes.
+
+\subsection*{Sharpness of the abstract recursion}
+
+The threshold $1/3$ is sharp for the commuting reversals, the
+exclusions between levels and the weighted correlation inequalities
+used by the recursion. We give a model of arbitrary finite depth
+where all path flags are independent of one another, each with mean
+$1/3$, and the correlation inequalities hold with zero error.
+The model concerns these abstract conditions only. We do not obtain
+a realization by the nested random faces of a digit cube or by
+progression-free sets.
+
+\paragraph{Colors and queries.}
+Fix a depth $L$ and use the three colors $1,2,3$. At each level
+$j=1,\ldots,L$ draw a uniform transposition $\pi_j$ of the three
+colors and then choose $c_j$ uniformly among the two colors it
+moves. The pairs are independent between levels. Independently
+take uniform bits $v_1,\ldots,v_L$ and a uniform query color
+$q_L$. Define
+\[
+    q_{j-1}=\pi_j^{v_j}(q_j),\qquad F_j=1_{\{q_j=c_j\}}
+                  \qquad (j=L,\ldots,1).
+\]
+Let $R_j$ switch bit $v_j$, preserving all other choices. These
+commuting involutions preserve the law and fix $F_i$ when $j\le i$.
+On $F_j=1$ the two queries $q_{j-1}$ and $R_j q_{j-1}$ differ,
+since $\pi_j$ moves $c_j$. They stay distinct on applying the
+same preceding permutations down to any $i<j$. Thus
+$F_i F_j(R_j F_i)=0$.
+
+Even conditional on the whole bit vector, the flags are independent
+Bernoulli variables of mean $1/3$. Indeed given the query at the
+top and the color pairs strictly above $j$, the color $q_j$ is
+determined while $c_j$ is still uniform. The conditional chance
+of $F_j=1$ is therefore $1/3$ even with all later flags specified.
+Expose the levels in descending order to obtain independence.
+
+\paragraph{The weighted inequality.}
+At level $i$ the occupancy table consists of all
+$F_l\circ R_S$ with $l\le i$, $S\subseteq\{1,\ldots,i\}$,
+where $R_S$ denotes the product of the indicated reversals.
+Let $G$ be any real function of this table. In particular the
+indicators produced up to level $i$ by the recursion have this
+form, since an update at $i$ uses an earlier function, its image
+under $R_i$ and $F_i$. For $j>i$ take
+$Z=\prod_{k\in I}F_k$ for $I\subseteq\{j+1,\ldots,L\}$, allowing
+the empty product. We claim
+\[
+       \mathbb E[G(R_jG)Z]\ \ge \frac{(\mathbb E[GZ])^2}{\mathbb E Z}.
+\]
+
+Fix the bit vector and all color pairs at levels strictly below
+$j$, calling this information $\mathcal P$. For a query color
+$r$ at level $j-1$, these data determine the whole table through
+$i$, including every reversal used to form it. Write $g(r)$
+for the resulting value of $G$. Thus $G=g(q_{j-1})$ and
+$R_j G=g(R_j q_{j-1})$ with the same function $g$.
+Conditional on $\mathcal P$ and $Z=1$, the color $q_j$ is
+uniform. Indeed simultaneously relabeling $q_L$ and all colors
+at levels strictly above $j$, conjugating their transpositions
+by the same permutation, preserves the law, the conditioning
+and every future flag, and permutes $q_j$ accordingly.
+The transposition $\pi_j$ is independent of this query and of
+the conditioning. For any fixed color, a uniform transposition
+takes it to each of the three colors with probability $1/3$.
+It follows that $q_j$ and $\pi_j(q_j)$ are independent uniform
+colors under this conditioning. The two queries at level $j-1$
+are precisely this pair in the order specified by $v_j$.
+
+Put $\bar g=(g(1)+g(2)+g(3))/3$, which is $\mathcal P$-measurable.
+Conditional independence gives
+\[
+       \mathbb E[G(R_jG)Z]=\mathbb E[\bar g^2 Z],\qquad
+       \mathbb E[G Z]=\mathbb E[\bar g Z].
+\]
+Cauchy--Schwarz with weight $Z$ proves the claim, since
+$\mathbb E Z=3^{-|I|}>0$. This argument uses only the
+occupancy table through $i$ as input to $G$. It makes no
+assertion for functions that can inspect the hidden color
+choices of later levels.
+
+\paragraph{Equality at each update.}
+Starting with a single flag, each recursively produced indicator
+selects exactly one of the three possible query colors at its
+latest level, when the bits and color pairs up to that level
+are fixed. This holds initially by definition. If $G$ has this
+property, carry its selected color forward by the intervening
+permutations to level $j-1$, calling the color there $r$.
+As the query at $j$ varies, $G$ and $R_j G$ select $r$ and
+$\pi_j(r)$ in some order, while $F_j$ selects $c_j$.
+If $r$ is fixed by $\pi_j$, the two earlier selections agree
+and differ from $c_j$. Otherwise the earlier selections are the
+two moved colors, one of which is $c_j$. In either case the update
+\[
+                 G(R_jG)+F_j(G+R_jG)
+\]
+selects exactly one color, the one selected twice. Consequently
+$\bar g=1/3$ for each such earlier $G$ and the weighted inequality
+is an equality. All updated means remain $1/3$, consistent with
+the fixed point of the scalar recursion.
+
+More generally, for fixed bits and color pairs through $i$, the
+three tables at the three queries at level $i$ have pairwise
+disjoint supports. Each table entry tests equality to a single
+color after a permutation. Thus an indicator rule requiring any
+two accepted tables, including two copies of the same table, to
+have intersecting supports can accept at most one of the three
+queries. Its mean is at most $1/3$ because $q_i$
+is uniform independently of the data through $i$. Any deduction
+below this threshold for the original digit classes must use
+some further property beyond the abstract assumptions exhibited
+here.
+
+
+\subsection*{A strict improvement for nested random faces}
+
+There is an absolute $\delta\in(0,1/3)$ such that the upper bound
+(S39) holds for classes of occupancy at least $1/3-\delta$, with
+a fixed number of levels $J$. In particular
+\[
+ \log\frac{N}{F_\epsilon(N)}
+       =2\sqrt{2(\log 2)\log N}+O_\epsilon(\log\log N)
+      \qquad (0<\epsilon<2/3+\delta\text{ fixed}).                 \tag{S61}
+\]
+The proof gives no numerical value for $\delta$. It uses the law
+of the difference of two nested flip sets, in addition to the
+single-flip comparisons in the majority argument.
+
+\paragraph{A second positive form.}
+Take the signs, orderings, blocks and levels of (S54), including
+any independent thinning coins. The table through level $j$ means
+all flags at levels at most $j$ evaluated after any subset of
+the reversals through $j$. For every bounded real function $H$
+of this table and $j<k$,
+\[
+ \mathbb E[H(R_kR_j H)]\ \ge\ (\mathbb E H)^2
+                    -O(\eta)\|H\|_\infty^2 .                      \tag{S62}
+\]
+In fact condition on the block data and coins, all flip sets
+through $j$, $D_{k+1}$ and the signs outside $D_{k+1}$.
+As a function of the remaining signs $H$ is now fixed.
+The reversal $R_kR_j$ flips $D_k\setminus D_j$. Within the
+first $j$ groups its sizes are $h_k-h_j$ in populations of
+size $h_{k+1}-h_j$, and in groups $j+1,\ldots,k$ they are
+$h_k$ in populations of size $h_{k+1}$. These samples are
+independent, uniform and of even size. The expansion in (S45)
+with the repetition estimate in (S54) proves (S62). For a signed
+product the error from repetitions is at most
+$2\eta\|H\|_\infty^2$.
+
+For $i<j<k$ we also have
+\[
+ \mathbb E[F_i(R_kR_j F_i)]\le
+                   \mathbb E[F_i(R_j F_i)]+O(\eta).              \tag{S63}
+\]
+This time condition through level $i$ in place of $j$, keeping
+$D_{k+1}$ and the exterior signs fixed. Compare the two
+flip laws marginally, ignoring $D_i$ where $F_i$ uses no
+signs. In each of the first $i$ groups the population size
+is $h_{k+1}-h_i$, and the respective sample sizes are
+$h_k-h_j$ and $h_j-h_i$. In groups $i+1,\ldots,j$ the
+population size is $h_{k+1}$ and the sizes are $h_k-h_j$
+and $h_j$. These are uniform samples by the uniform orderings.
+The first size in each comparison is at least the second.
+For a sign product the multipliers with replacement are powers
+of the same number in $[-1,1]$ with these even exponents.
+The larger exponent gives the smaller multiplier, and any
+additional groups in the first flip give factors in $[0,1]$.
+The repetition error is $O(\eta)$ for both samplings since
+all sizes are at most $h_k$ and each population has size
+at least $h_{k+1}/2$. This proves (S63) by summing over the
+squared sign coefficients.
+
+The three-color model above does not have (S62) with vanishing
+error. For $i<j<k$ take $H=F_j(F_i-R_j F_i)$, so $R_jH=-H$.
+The flip at $k$ fixes the query at $k-1$ with probability $1/3$.
+On this event $R_kH=H$, and otherwise $F_j(R_kF_j)=0$.
+Conditional on any fixed query at $k-1$, fresh lower color
+choices give $\mathbb E H^2=2/9$, by the exclusion at $j$
+and independence along each path. Hence
+$\mathbb E[H(R_kR_j H)]=-2/27$ in that model.
+
+\paragraph{Taking the limiting laws.}
+Write $b=1/3$. We show that no sequence of systems as in (S54)
+with $\gamma\to0$ and $J=\lceil\eta^{-2}\rceil\to\infty$ can
+have all flag means tending uniformly to $b$. Higher means can
+always be reduced to a common target with the coins in (S54).
+
+Suppose such systems exist. We may take limiting table laws on
+every fixed number of ordered levels, consistent under passing
+to any increasing sublist. In taking a sublist keep only its
+flags and the evaluations using its own reversals. Here are
+details of the selection. For each $m$ color increasing lists
+of each size $t\le m$ by their finite table probabilities
+rounded down in multiples of $1/m$. For sufficiently many levels
+one can select $m$ of them with a common color for each size.
+Indeed the finite homogeneous subset assertion for one size
+follows by induction on $t$, starting with the pigeonhole
+principle. Choose a first point and thin the remaining points
+by the assertion for $t-1$ so that all $t$-sets starting there
+have one color. Repeat on the remaining set until enough first
+points have been chosen to apply the pigeonhole principle to
+their colors. The required initial size is finite by working
+backwards through these thinnings. Apply this successively for
+the finitely many sizes. Now take a diagonal subsequence as
+$m\to\infty$. All fixed finite laws converge, and the rounding
+errors vanish. We work only with these finite laws. All
+symmetries, exclusions and comparisons above pass to the limit
+with zero error.
+
+For a product $Z$ of $r$ distinct flags write $\mu_r=\mathbb E Z$,
+including $\mu_0=1$. These numbers are limits of the moments of
+averages of many flags, since repeated indices in any fixed
+power have vanishing proportion. Thus $\mu_r\ge b^r$ and
+$\mu_{r+1}/\mu_r$ is nondecreasing by Cauchy--Schwarz.
+For the iterated majority $G_l$ on $l$ levels and $Z$ on $r$
+later levels put $c_{l,r}=\mathbb E(G_lZ)/\mu_r$. From (S58),
+\[
+ c_{1,r}=\frac{\mu_{r+1}}{\mu_r},\qquad
+ c_{l+1,r}\ge c_{l,r}^2+
+                 2\frac{\mu_{r+1}}{\mu_r}c_{l,r+1}.
+\]
+If $u=\mu_2/\mu_1>b$, then for all $r\ge1$ these quantities
+dominate the iteration starting at $u$ with update
+$a\mapsto a^2+2ua$. It eventually exceeds one, a contradiction.
+Hence $\mu_2=b^2$ and averages of arbitrarily many later flags
+converge in mean square to $b$. In particular $c_{l,1}=c_{l,0}$
+by averaging the last flag. It follows that $c_{l,0}=b$ for every
+$l$, since the iteration $a\mapsto a^2+2ba$ fixes $b$ and any
+strict increase above $b$ would eventually exceed one.
+By (S57), for every later level $k$,
+\[
+             \mathbb E[G_l(R_kG_l)]=b-2b^2=b^2 .                \tag{S64}
+\]
+
+\paragraph{Independence of individual entries from an opposite table.}
+For a level $j$ and $k>j$, the symmetric form
+\[
+ (C,H)\longmapsto \mathbb E[C(R_k R_j H)]-\mathbb E C\,\mathbb E H
+\]
+on functions of the table through $j$ is positive semidefinite
+by (S62). It vanishes on the diagonal at $C=F_j$ or any majority
+ending at $j$, by invariance under $R_j$ and (S64). It vanishes
+there also for $C=F_i$, $i<j$, by (S63) and (S64), and for
+$C=R_j F_i$ by symmetry. Cauchy--Schwarz for this form and
+replacement of $H$ by $R_j H$ now give, for each such $C$,
+\[
+                  \mathbb E[C(R_k H)]=b\,\mathbb E H .            \tag{S65}
+\]
+
+\paragraph{The forced three-level law.}
+For $i<j<k$ encode the three flags by
+\[
+ U=F_i+2R_j F_i+4F_j,\qquad V=R_k U .
+\]
+The only possible codes are $0,\ldots,6$ by (S52). Given $V$,
+each of the three bits of $U$ has mean $b$ by (S65), as does
+the indicator of two bits being set, by the majority case.
+Thus code zero has conditional probability $1/3$, and codes
+have equal conditional probabilities within each pair
+\[
+                         \{3,4\},\quad\{1,6\},\quad\{2,5\}.
+\]
+Indeed the probability of one specified bit equals the
+probability of two bits, so the singleton has the same mass
+as the complementary pair. Unconditionally each nonzero code
+has probability $1/9$, since all three pairs of bits have joint
+mean $1/9$ by (S64), $\mu_2=b^2$ and symmetry. The same
+conditional statements hold with $U,V$ exchanged.
+
+Write $p_{uv}=\Pr(U=u,V=v)$. The two rows or columns in each
+displayed pair coincide. Put $a=p_{55}$, $c=p_{56}$ and
+$e=p_{53}$. Reversing at $j$ interchanges codes $5,6$ and
+interchanges $1,2$ in both variables. Since
+$p_{50}=1/27$, the row sum gives $a+c+e=1/27$.
+Apply (S62) to $1_{\{U=5\}}-1_{\{U=6\}}$, which changes sign
+under $R_j$. This gives $2(c-a)\ge0$, hence $a\le1/54$.
+
+On the other hand average $F_i(R_k F_i)$ over $q$ earlier
+levels $i<k$, calling the result $B_q$. It has mean $1/9$,
+vanishes on $F_k=1$, and satisfies
+\[
+ \frac1{54}\le\mathbb E B_q^2
+      =\frac1{9q}+\left(1-\frac1q\right)a .
+\]
+Here the lower bound is Cauchy--Schwarz on $F_k=0$, and the
+off-diagonal term is exactly the probability of $(5,5)$.
+We conclude that $a=c=1/54$, $e=0$, and
+$\mathbb E(B_q-(1-F_k)/6)^2\to0$.
+The row and column equalities now give, at every triple of levels,
+\[
+ \begin{aligned}
+ &\text{A code in }\{3,4\}\text{ cannot face a code in }
+                                     \{1,2,5,6\},\\
+ &p_{uv}=1/54\qquad (u,v\in\{1,2,5,6\}).
+ \end{aligned}                                                       \tag{S66}
+\]
+
+\paragraph{A four-level contradiction.}
+Take $h<i<j<k$. For this paragraph denote the codes and flags by
+\[
+ \begin{gathered}
+ U=F_h+2R_i F_h+4F_i,\qquad W=R_j U,\qquad
+ V=R_k U,\qquad Y=R_j V,\\
+ A=F_i,\qquad K=F_j,\qquad L=R_k F_j,\qquad T=F_k .
+ \end{gathered}
+\]
+For any bounded function $f$ of $U,V$,
+\[
+             \mathbb E[KL f]=\tfrac16\mathbb E[(1-T)f].           \tag{S67}
+\]
+Indeed insert arbitrarily many levels between $i$ and $k$ and
+average the choice of $j$ over them. Consistency keeps the
+left side unchanged, and the mean square estimate for $B_q$
+gives the right side.
+
+Write $w(u,v)=1_{\{\{u,v\}=\{5,6\}\}}$,
+$s(u,v)=1_{\{\{u,v\}=\{1,2\}\}}$, and put
+\[
+           d(u,v)=1_{\{u,v\in\{1,2\}\}}-w(u,v).
+\]
+We claim
+\[
+  \mathbb E\big[KL d(U,V)-K w(V,Y)
+                     +(A-K)L s(V,Y)\big]\ge0 .                   \tag{S68}
+\]
+Here is a direct check. It suffices to sum the expression over
+the four evaluations under $R_j,R_k$, which exchange respectively
+the columns and the rows of
+$\left(\begin{smallmatrix}U&W\\V&Y\end{smallmatrix}\right)$.
+If $K=L=0$ it vanishes.
+
+Call two entries opposite on the low bits if their residues
+modulo four are $1,2$ in either order. When $K=1$ and $V,Y$
+are opposite on the low bits, $U,W$ are also opposite on the
+low bits. Indeed apply (S66)
+on $(h,j,k)$ first at the current point and then after $R_i$.
+For each low bit, the lower row contains it exactly once, so
+the code for that row at these levels is in $\{1,2,5,6\}$.
+The upper row has high bit $K=1$, so its code must be $5$ or
+$6$. Thus it also contains that low bit exactly once. Both
+low bits cannot occur in the same entry of the upper row,
+since code $7$ is excluded and code $3$ cannot face either
+lower entry by (S66) on $(h,i,k)$.
+
+If $K=1,L=0$, the only possible negative contribution is
+$-w(V,Y)$. When this equals $-1$, the lower high bits are
+both one. The lower code on $(i,j,k)$ is then $3$, forcing
+the upper code with high bit $K=1$ to be $4$. Thus both
+upper high bits are zero. By the observation $s(U,W)=1$,
+so the row exchange gives a compensating $+1$. This handles
+also $K=0,L=1$ by exchanging the rows.
+
+Finally let $K=L=1$. Then $w(V,Y)=0$ by (S52). If $s(V,Y)=1$
+and $A=0$, the observation gives $U\in\{1,2\}$ and
+$d(U,V)=1$, paying for the last term. The only remaining
+negative case is $w(U,V)=1$. Both high bits in the other
+column are then zero by (S52). Its entries must be opposite
+on the low bits. Indeed for either low bit the row containing it
+in the first column cannot repeat it by (S52). The code of
+that row on $(h,j,k)$, using $R_i$ for the second low bit,
+is $5$. The other row has high bit one and lacks the bit in
+the first column, so (S66) forces code $6$. This proves the
+assertion about the other column. There $d(W,Y)=1$ and the
+last term vanishes since $V$ has high bit one. The column
+exchange therefore compensates the negative contribution,
+proving (S68). The finite checker independently sums over
+the four evaluations in each orbit. Of $32768$ initial tables,
+$1387$ pass the exclusions of (S52) and (S66), giving $2774$
+nonnegative sums including $2758$ equalities.
+
+But (S66) gives $\mathbb E d(U,V)=1/27$ and
+$\mathbb E w(V,Y)=1/27$, the latter by reversing at $k$.
+On $T=1$ we have $w(U,V)=0$ by (S52), hence (S67) gives
+$\mathbb E[KL d(U,V)]\le1/162$. By (S65),
+$\mathbb E[K w(V,Y)]=1/81$ and
+$\mathbb E[(A-K)L s(V,Y)]=0$, since both tests
+$w(V,Y)$ and $L s(V,Y)$ are images under $R_k$ of functions
+of the table through $j$. This contradicts (S68).
+
+\paragraph{Returning to digit classes.}
+The contradiction yields some fixed $\delta>0$ and all
+sufficiently small $\gamma$ for which the nested systems cannot
+have all flag means at least $1/3-2\delta$. Otherwise one
+could thin to common means tending to $1/3$ along a sequence
+with $\gamma\to0$. Decrease $\delta$ if necessary and fix
+such a $\gamma$ with $\gamma/4\le\delta$. The total variation
+estimate after (S48) rules out all the lower occupancies being
+at least $1/3-\delta$ in (S41). All block parameters are now
+fixed before the dimension tends to infinity. The packing
+and summation in (S49)--(S50), with the same lower construction
+as in (S56), prove (S61). As before, in the indicated digit
+maps a progression-free set of size at least
+$N\exp(-c\sqrt{\log N})$ for fixed $c<2\sqrt{2\log 2}$
+has only a vanishing fraction of its mass in classes at or
+above this occupancy.

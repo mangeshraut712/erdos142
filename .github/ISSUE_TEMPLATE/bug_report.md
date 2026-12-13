@@ -20,5 +20,5 @@ assignees: ["mangeshraut712"]
 
 ### Checkpoint and Verifier State
 
-- Checkpoint file checked: `AUTONOMOUS_CHECKPOINT_20261024.json`
+- Checkpoint file checked: (copy the name reported by the checker)
 - `python verification/check_repository.py` output:

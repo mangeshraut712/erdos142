@@ -1,0 +1,881 @@
+\section{Partial digit moment classes}
+\label{sec:official142-partial-moments}
+
+Retain the equal radix and the two statistics $s,u$ of (S7).
+Write $\mathcal C(s,u)$ for a full class in the digit cube,
+and let $U_\epsilon(m,d)$ be the largest size of a subset of that
+cube avoiding nonconstant triples in progression and taking in each class
+either no words or at least a $1-\epsilon$ fraction of the words.
+Allowing a small fixed fraction of deletions changes the order of
+the optimum by a factor of $d$ in the following range.
+
+\paragraph{Theorem.}
+Fix $0<a<b<\infty$. There exists $\epsilon_0(a,b)>0$ such that
+for every fixed $0<\epsilon\le\epsilon_0$, as $d\to\infty$,
+\[
+     U_\epsilon(m,d)\asymp_{a,b,\epsilon}\sqrt d\,m^{d-2}
+           \qquad (e^{ad}\le m\le e^{bd}).                          \tag{S11}
+\]
+For comparison, (S10) also holds with $36$ there replaced by
+any fixed $b$, by taking the margin parameter $\theta$ there
+sufficiently small in terms of $b$.
+In particular let $X_0=2N-1$, $L=\log X_0$. For all sufficiently
+small fixed $\epsilon>0$,
+\[
+ \max_{\substack{(2m-1)^d\le X_0,\ m\ge2\\ d\ge \sqrt L/6}}
+        U_\epsilon(m,d)
+  \asymp_\epsilon N(\log N)^{1/4}
+           \exp\{-2\sqrt{2(\log2)\log N}\}.                         \tag{S12}
+\]
+The range includes the optimizing dimension in (S1).
+The restriction on class densities matters, and the upper estimate
+gives no upper bound for unrestricted progression-free sets.
+
+\paragraph{Why nearby levels can coexist.}
+Choose $H=c_0 d$ with $c_0>0$ sufficiently small depending on $a$.
+Mark each word $y$ for which some nonzero integer vector $v$ satisfies
+$\|v\|_2^2\le H$ and $|y\cdot v|\le2H$.
+For fixed $v$ at most a fraction $(4H+1)/m$ of the cube is marked,
+by fixing all but a coordinate with nonzero coefficient.
+For $t>0$ the number of vectors to test is at most
+\[
+       \left(e^{tc_0}\left(1+\frac{2e^{-t}}{1-e^{-t}}\right)\right)^d
+\]
+by summing $e^{t(H-\|v\|_2^2)}$. Choose $t$ large and then $c_0$
+small to make the base less than $e^{a/2}$. The marked fraction
+is $o(1)$ uniformly. Delete all classes with marked fraction
+above $\epsilon$, and the marked sites in all other classes.
+The total fraction lost is still $o(1)$ for fixed $\epsilon>0$.
+Under uniform independent digits the variance of $u$ is at most
+$dm^4$, so at least $3/4$ of the original mass lies within
+$2m^2\sqrt d$ of its mean. Partition this range into at most
+$1+4m^2\sqrt d/H$ intervals of length at most $H$. Some interval retains
+$\gg_a\sqrt d\,m^{d-2}$ sites. It takes whole remaining classes.
+A triple $y-v,y,y+v$ in this interval would have
+$\|v\|_2^2\le H$ and $4|y\cdot v|\le H$ by taking the average
+and difference of the endpoint values of $u$. Its center would
+have been marked. This proves the lower bound.
+
+\paragraph{Spreading a progression over its classes.}
+For a pair $(s,u)$ put $z=(s/(dm),u/(dm^2))$. Fix a compact set
+$\mathcal K$ in the interior of the convex hull of
+$\{(t,t^2):0\le t\le1\}$. We will prove the following assertion,
+with constants allowed to depend on $a,b,\mathcal K$.
+For all large $d$, if $\mathcal C(s,u)$ is nonempty, $z\in\mathcal K$
+and $\Delta$ is even with
+\[
+                       C d\le\Delta\le m^2\sqrt d ,                 \tag{S13}
+\]
+there is a law on triples $Y-V,Y,Y+V$ in the cube with middle
+class $\mathcal C(s,u)$ and both endpoints in
+$\mathcal C(s,u+\Delta)$. For each of the three positions, the
+density of its marginal relative to the uniform law on its class
+has $L^2$ norm at most a constant $C_1$.
+In particular the three positions can simultaneously avoid
+arbitrary deleted fractions at most $\epsilon$ in their respective
+classes if $3 C_1\sqrt\epsilon<1$, by Cauchy--Schwarz and a union
+bound. The two endpoints need not be independent.
+
+\paragraph{A local estimate for digit laws with prescribed means.}
+We use point probabilities in what follows. Write
+$Z(j)=(j/m,j^2/m^2)$ for $0\le j<m$. There is a law
+\[
+                p(j)=\frac{\exp(\lambda\cdot Z(j))}
+                       {\sum_{l=0}^{m-1}\exp(\lambda\cdot Z(l))}
+\]
+with $\mathbb E_p Z=z$ and $\|\lambda\|_2=O_{\mathcal K}(1)$.
+Indeed every unit direction has projection of $(t,t^2)-z$
+bounded below by a fixed positive constant on some interval of
+uniformly positive length. This follows from positive distance
+to the boundary of the convex hull and the uniform Lipschitz
+bound on the curve. For all large $m$ a fixed fraction of the
+grid lies in that interval. Thus the log of the average of
+$\exp(\lambda\cdot(Z(j)-z))$ is at least
+$c\|\lambda\|_2-C'$. At its minimum differentiation gives the claim.
+In particular $p(j)\asymp1/m$, and a product of copies of $p$
+is uniform conditionally on any moment class.
+
+For $d/3\le D\le d$, the probability under $p^{\otimes D}$ of
+any prescribed pair of integer moments is at most $C'/(m^3 d)$.
+It is at least $c_K/(m^3 d)$ if the moments have equal parity
+and their normalized sums of $Z$ lie within $K\sqrt d$ of $Dz$,
+for each fixed $K$. To justify the tilted version of (S2),
+let $g_p(\alpha,\beta)$ be the digit exponential sum there with
+probabilities $p$ in place of the uniform probabilities.
+The bound (S3) for $\int |g_p|^6$ follows by the same counting
+since $p\ll1/m$. Also
+$1-|g_p|^2\gg 1-|g_{\rm unif}|^2$ by averaging
+$1-\cos$ of the phase difference of two digits, since $p\gg1/m$.
+Thus the two neighborhoods and the gap away from them in (S2)
+are unchanged up to constants. Along any subsequence we can
+pass to a further subsequence with $\lambda$ convergent. The
+normalized covariance then converges to the covariance of
+$(t,t^2)$ under a positive continuous density on $[0,1]$,
+which is positive definite. The centered Taylor expansion with
+uniform cubic remainder and Gaussian domination used in (S2)
+apply on this subsequence. The lattice factor is still two
+by parity. The complementary error is negligible since
+$\log\log(3m)=o(D)$. The limiting Gaussian is positive on every
+compact set, so the two claimed bounds follow by subsequences.
+
+\paragraph{A random step on part of the word.}
+Use $n=\lfloor d/64\rfloor$, and reserve $D=d-32n-8$ coordinates
+for completion, so $d/3\le D\le d$ for large $d$.
+The first $32n$ coordinates consist of two groups, each with
+$n$ blocks of sixteen digits. The following eight coordinates
+will handle a remainder. We construct a random center $X$ and
+step $V$ on these $32n+8$ coordinates. Each consecutive pair
+of coordinates of $V$ is $(v,-v)$ for some integer $v$.
+The squared norm of $V$ is always $\Delta$.
+
+Take an auxiliary digit law $q_0$ proportional to
+$\psi(j/m)$ where
+$\psi(t)=[(t-1/4)(3/4-t)]_+^3$.
+Write $P=p^{\otimes16}$, $Q=q_0^{\otimes16}$.
+Choose a small fixed $\alpha\in(0,1/4)$ with $\alpha Q\le P/2$
+pointwise, possible uniformly since $p\asymp 1/m$ and $q_0\ll1/m$.
+Set $k=\lfloor\alpha n\rfloor$.
+In each group select a uniform $k$-subset of active blocks,
+independently between groups. Conditional on these subsets,
+all blocks are independent. In an inactive block use step zero
+and center law
+\[
+                      P_0=(P-\alpha Q)/(1-\alpha).
+\]
+In each active block the center law is $Q$, independent of its
+step. Use the law $q_0^{\otimes 8}$ in the remainder block.
+
+Fix a finite set $\mathcal A$ of positive integer four-vectors
+of the same squared norm $H_0$, of cardinality $B$ sufficiently
+large as specified below. No two distinct vectors are parallel.
+Such a set of any required finite size exists by grouping the
+vectors in $\{1,\ldots,l\}^4$ by their at most $4l^2$ norms.
+Put $h=\Delta/2$. Increase the lower constant in (S13) so that
+$h\ge 2kH_0$. Define
+\[
+ \begin{aligned}
+ A&=\left\lfloor\sqrt{(h-kH_0)/(kH_0)}\right\rfloor,\\
+ h-kH_0(1+A^2)&=kR+R',\qquad 0\le R'<k .
+ \end{aligned}
+\]
+Then $1\le A\asymp\sqrt{\Delta/d}$ and
+$0\le R<H_0(2A+1)$. By the four-square argument of (S7)
+take integer four-vectors $v_R,v_{R'}$ with these squared norms.
+In each active block draw $a'$ independently uniformly from
+$\mathcal A$. In each active block draw an independent
+random sign. Multiply all eight pair coefficients by this sign,
+using the entries of
+\[
+              (a',0,0,0,0) \quad\text{and}\quad (A a',v_R)
+\]
+in the first and second group respectively. Use $v_{R'}$ as
+the four pair coefficients of the remainder. This gives the
+asserted norm, and all steps in the two main groups have maximum
+coordinate $O_{\mathcal A}(A)$. These coordinates are $o(m)$
+by (S13), and the remainder steps are $O(\sqrt d)=o(m)$.
+Thus $X,X\pm V$ stay inside the cube, by the support of $q_0$
+wherever the step can be nonzero.
+
+\paragraph{Degree estimates.}
+Let $\mathcal O$ be the event $X\cdot V=0$.
+For $j=-1,0,1$ let $D_j$ be the density of the subprobability
+$\Pr(X+jV\in\cdot,\mathcal O)$ relative to
+$P_*=p^{\otimes(32n+8)}$. We claim
+\[
+           \Pr(\mathcal O)\gg\frac1{m\sqrt\Delta},\qquad
+           \int D_j^2\,dP_*\ll\frac1{m^2\Delta}.                   \tag{S14}
+\]
+For the first, condition on the step choices. The characteristic
+function of $X\cdot V$ is a product of absolute squares of the
+digit characteristic function at frequencies $v t$ because of
+the equal digit laws within each nonzero pair. In particular it
+is real and nonnegative. On $|t|\le c/(m\sqrt\Delta)$ it is at
+least $1/2$ for small absolute $c$, since $X\cdot V$ has mean
+zero and variance at most $m^2\Delta$, and
+$\cos x\ge1-x^2/2$. Integrating over one period proves the bound.
+
+For the second estimate use two independent sets of step choices
+$V,V'$ and sum over the common output $y$. Conditional on the
+choices in a block, let $p_v(y)$ be the probability of its output
+$X+jV=y$ in that block, before requiring orthogonality.
+Use $P_b$ for the product of copies of $p$ in that block.
+Normalize the block weight
+\[
+        \frac{p_v(y)p_{v'}(y)}{P_b(y)}
+             = Z(v,v')\,\nu_{v,v'}(y),                             \tag{S15}
+\]
+where $\nu_{v,v'}$ is a probability law. Here $v,v'$ stand
+for the entire steps in that block. Independence given the choices
+shows that $\int D_j^2\,dP_*$ is the average of
+\[
+    \left(\prod_{\rm blocks} Z(v,v')\right)
+    \Pr_\nu\{y\cdot V=j\Delta,\ y\cdot V'=j\Delta\},
+\]
+with the product of the block laws in (S15) for $\nu$. This uses
+$(y-jV)\cdot V=y\cdot V-j\Delta$ and the analogous identity for
+the second copy.
+
+We record uniform bounds used twice below. Each $Z(v,v')$
+is between two fixed positive constants, independent of $\mathcal A$
+for all sufficiently large $d$ after fixing that set.
+Indeed, writing $l=16$ or $8$, each output law is at most
+$C'm^{-l}$ and is at least $c m^{-l}$ on the central box with
+digit fractions between $0.4$ and $0.6$. This follows from
+$P_0\ge P/2$, the fixed bump $\psi$ and the $o(m)$ shifts.
+Also the laws $\nu_{v,v'}$ have these same types of bounds.
+Consecutive point probabilities of $\nu_{v,v'}$ along any one
+coordinate, inside the cube, differ by $O(m^{-l-1})$ by the
+bounded first derivatives of the normalized exponential and bump
+profiles and the positive lower bound for $m^l P_b$.
+All these constants may depend on $\mathcal K$.
+
+\paragraph{Bounding the average of the normalizers.}
+We show $\mathbb E\prod Z(v,v')=O(1)$ for each $j$.
+The remainder block costs a bounded factor. In one group, first
+make the two activities at each block independent Bernoulli
+variables of parameter $\alpha$, independently across blocks.
+Conditioning each of the two counts on $k$ recovers the required
+model. With independent activities the mean of $Z(v,v')$ in a block is
+\[
+        \sum_y\frac{\overline p(y)^2}{P(y)}
+           =1+\sum_y\frac{(\overline p(y)-P(y))^2}{P(y)}
+           \le 1+C_{\mathcal A} A^4/m^4 ,
+\]
+where $\overline p$ denotes the mean output law of one copy.
+Indeed $\overline p-P$ is $\alpha$ times the change from $Q$
+to its average under the signed shifts. The two signs cancel
+the linear Taylor term and the second derivatives of the product
+of the bump profiles are bounded, including across their support
+boundary. The pointwise error is therefore
+$O_{\mathcal A}(m^{-16} A^2/m^2)$. The product of the mean
+normalizers over the group is bounded since
+$n A^4/m^4=O(1)$ by the upper bound in (S13).
+
+For clarity, the conditioning costs a bounded factor in this
+calculation. Tilt each independent block law of the two sets of
+choices by $Z/\mathbb E Z$. Under the tilted product all four
+pairs of activity indicators have probabilities bounded below
+by a positive constant by (S15). Thus the probability that both
+counts take their prescribed values is $O(1/n)$. Indeed for the
+two-dimensional characteristic function $\phi(t,s)$ of one
+pair, with phases $e^{2\pi i x}$, comparison of $(0,0)$ with
+$(1,0),(0,1)$ in $1-|\phi|^2$ gives
+\[
+                |\phi(t,s)|\le e^{-c(\|t\|^2+\|s\|^2)}
+\]
+where $\|\cdot\|$ is distance to the nearest integer.
+Integrate the $n$th power on the two-torus.
+Before tilting, the count event has probability $\gg_\alpha1/n$.
+For one binomial count the largest probability is $\gg1/\sqrt n$
+by the variance bound, and the probability at $\lfloor n\alpha\rfloor$
+is comparable to the largest by ratios of consecutive terms.
+The two counts are independent. The conditional mean of the
+product of the $Z$'s is its original mean times the ratio of the
+tilted to original count probabilities, as claimed.
+
+\paragraph{Two simultaneous linear conditions.}
+Consider the original choices with exactly $k$ activities in
+each group in each copy. At either scale, if the two active
+subsets overlap in fewer than $k/2$ places, there are at least
+$k/2$ blocks active only in the first copy and at least $k/2$
+active only in the second. Otherwise, except on an event of
+probability at most $2^k B^{-k/4}$, at least $k/4$ common blocks
+have nonparallel four-vectors. Indeed parallelism requires the
+same draw from $\mathcal A$ up to the independently added signs,
+so the bound follows by a union over subsets of the common blocks.
+Use the union bound over the two scales. If $C_2\ge1$ bounds
+the individual normalizers from above, the exceptional contribution
+is at most
+\[
+                 2 C_2^{2n+1}2^k B^{-k/4}.
+\]
+As $k/d\to\alpha/64>0$ and $C_2$ does not depend on $\mathcal A$,
+we can and do choose $B$ so large that this is at most
+$\exp(-(4b+1)d)$ for all sufficiently large $d$. In particular
+it is $O(1/(m^2\Delta))$ in the stated range. This choice is
+made before fixing the lower constant in (S13).
+
+For the other choices we bound the joint point probability
+in (S15) by Fourier inversion. For one block of length $l$
+write $\Phi(\xi)$ for the characteristic function of its
+$\nu_{v,v'}$ at a frequency vector $\xi$. For any one coordinate
+with frequency $t$,
+\[
+      |\Phi(\xi)|\le
+       \min\left\{\exp(-c\min(1,m^2\|t\|^2)),
+                           \frac{C'}{m\|t\|}\right\}.               \tag{S16}
+\]
+Omit the second bound at integral $t$. For the first,
+the central box lower bound expresses the law as a mixture with
+a fixed positive proportion uniform on that box. On a consecutive
+interval of length $l_0\asymp m$ the uniform digit characteristic
+function has modulus at most $1/(2l_0\|t\|)$ by the geometric sum.
+For $l_0\|t\|\le1$, average $1-\cos(2\pi t(i-i'))$ over the
+positive fraction of pairs with $l_0/4\le |i-i'|\le l_0/2$.
+This gives a lower bound $c l_0^2\|t\|^2$ on one minus the
+squared modulus. The product structure of the uniform box
+then gives the first estimate. The second follows by summing
+by parts in that coordinate, since the consecutive differences
+and the two endpoint terms sum in absolute value to $O(1/m)$
+after summing over the other coordinates.
+
+On multiplying the bounds from at least $\gamma d$ distinct
+blocks at the same indicated coordinate frequency $t$, for any
+fixed $\gamma>0$, (S16) gives
+\[
+               O_\gamma((1+m\sqrt d\,\|t\|)^{-6}).
+\]
+For $m\|t\|\le1$ use Gaussian decay. Otherwise use the second
+bound for six blocks and the first for the others, absorbing
+$d^3$ by exponential decay.
+
+For the joint Fourier variables $y'=(t,s)$ the frequencies in
+each block are the entries of $t v+s v'$. At each scale
+$A^i$, $i=0,1$, there is an invertible real two-by-two matrix
+$M_i$ with integer entries from a fixed finite list such that
+each coordinate of $A^i M_i y'$ occurs in at least $\gamma d$
+blocks, with disjoint blocks used for the four coordinates.
+Indeed in the case of one-sided activities select a repeated
+nonzero coefficient from each side, giving a diagonal matrix.
+In the common-block case choose a repeated pair of signed
+nonparallel four-vectors by pigeonholing, then two indices
+giving a nonzero minor. Use half the repeated blocks for each
+index. Only the first four pairs in each block are needed,
+and $\gamma$ may depend on the fixed finite list.
+
+Put $R_0=m\sqrt d$. Dropping other factors of modulus at most
+one, Fourier inversion bounds the joint probability by a constant
+times
+\[
+    \int_{\mathbb T^2}
+       \prod_{i=0}^1\prod_{j'=1}^2
+       (1+R_0\|(A^i M_i y')_{j'}\|)^{-6}\,dy'
+                \ll (R_0 A)^{-2} \ll (m^2\Delta)^{-1}.
+\]
+To verify the first inequality on the right, divide the torus
+into $A^2$ equal squares of side $1/A$. The $i=1$ factors
+integrate on each square to $O(A^{-2}R_0^{-2})$, by rescaling
+and the fact that an integer matrix with nonzero determinant
+takes Haar measure to Haar measure. The latter follows by
+integrating characters. For $i=0$ the product is bounded by
+$C'(1+R_0\,\operatorname{dist}(y',\ker M_0))^{-6}$ using the
+real inverse matrix and nearest integer representatives.
+The torus kernel is finite. The sum of the suprema of this
+last bound over the squares is $O(1)$, since $R_0\ge A$ for
+large $d$ and at most $O((j'+1)^2)$ squares are within
+$(j'+1)/A$ of the kernel for each integer $j'\ge0$.
+Combining this estimate with the average of the normalizers
+and the exceptional bound proves (S14).
+
+\paragraph{Completing the required moments.}
+Write $l=32n+8$. Restrict the construction on the first $l$
+coordinates to $\mathcal O$ and to
+\[
+              \left\|\sum_{i=1}^{l} Z(X_i)-l z\right\|_2
+                            \le K\sqrt d .
+\]
+For large fixed $K$ these two tests retain probability
+$\gg1/(m\sqrt\Delta)$. Indeed the second test fails under
+$P_*$ with probability $O(1/K^2)$ by bounded variance.
+By Cauchy--Schwarz with the density $D_0$ in (S14), the
+intersection of this failure with $\mathcal O$ has probability
+$O(1/(K m\sqrt\Delta))$. Apply the first estimate of (S14).
+After normalizing, each partial output $X+jV$ therefore has
+density of bounded $L^2(P_*)$ norm by (S14).
+
+For the remaining $D=d-l$ digits, complete the center using
+$p^{\otimes D}$ conditional on supplying the exact moments
+missing from $(s,u)$, and extend the step by zeros.
+The required moments have equal parity and are within $K\sqrt d$
+of the prescribed mean in normalized coordinates. Thus the
+conditioning event has probability at least $c_K/(m^3d)$
+by the tilted local estimate. Both completed endpoints have
+sum $s$ and squared sum $u+\Delta$ by $\mathcal O$.
+
+For each position $j$, the missing moments of its partial
+output relative to $(s,u+j^2\Delta)$ are exactly those used
+for the center. Thus the completion conditional on that output
+is the same as under the uniform law on its full class, even
+when several steps could give the same partial output.
+The density of the first $l$ coordinates of this uniform class
+law relative to $P_*$ is the probability of the required
+completion under $p^{\otimes D}$ divided by the probability
+of its full class under $p^{\otimes d}$. The numerator has
+the lower bound just proved and the denominator is at most
+$C'/(m^3d)$ by the same local estimate. This density is bounded
+below on the support of our partial output. Dividing the partial
+output density by it gives the full density because the conditional
+laws agree. More explicitly, if $A_1$ and $A_2$ denote the partial
+output and uniform-class marginal densities relative to $P_*$,
+the squared norm on the full class is
+$\int_{A_2>0} A_1^2/A_2\,dP_*\ll\int A_1^2\,dP_*\ll1$. This proves the assertion at (S13).
+
+\paragraph{Summing over all classes.}
+We now choose the compact set. The convex hull in the definition
+of $\mathcal K$ is $0\le z_1\le1$, $z_1^2\le z_2\le z_1$,
+by convexity and interpolation with the chord. Impose
+$z_2-z_1^2\ge\delta$ and $z_1-z_2\ge\delta$ on this hull for
+a sufficiently small fixed $\delta>0$. Under uniform digits
+the probability of classes outside this compact set is
+$O(e^{-(2b+1)d})$. In fact if the first inequality fails,
+at least half the digit fractions lie within $\sqrt{2\delta}$
+of their mean. A fixed grid of mesh $\sqrt{2\delta}$ gives
+$O_\delta(1)$ covering choices of intervals of length at most
+$4\sqrt{2\delta}$ for these entries. If the second fails,
+at least half the fractions $t$ have $t(1-t)\le2\delta$,
+so lie within $4\delta$ of an endpoint. In either case the
+probability is at most
+$O_\delta(1)2^d(C'\sqrt\delta)^{d/2}$ for all sufficiently
+large $m$ with an absolute $C'$. This proves the assertion
+on choosing $\delta$ small. In particular the exceptional mass
+is negligible compared with $\sqrt d/m^2$.
+
+Use $\epsilon_0>0$ with $3 C_1\sqrt{\epsilon_0}<1$ for this
+compact set. Retain only occupied classes in the compact set.
+For each sum $s$, divide the squared sums into bins in the
+second normalized coordinate of (S2), of the form $[j,j+1)$
+for $j\in\mathbb Z$. In one bin a difference in $u$ is less
+than $m^2\sqrt d$ and is even by parity. Hence the smallest
+and largest occupied values differ by less than $C d$ by
+(S13). This allows $O(d)$ values per bin.
+Under uniform digits write $w_1,w_2$ for the two centered and
+scaled coordinates of (S2), applicable since $\log m\le bd$.
+The probability of each class is
+$O((m^3d)^{-1}e^{-c(w_1^2+w_2^2)})$ by the geometric mean
+of the two bounds there. The sum of the suprema of
+$e^{-c w_2^2}$ over the bins is finite, and summing
+$e^{-c w_1^2}$ over $s$ costs $O(m\sqrt d)$.
+Thus the total occupied probability is $O(\sqrt d/m^2)$,
+which proves (S11).
+
+For (S12), the ranges $d\ge8\sqrt L$ and $m^d\le X_0^{1/2}$
+are negligible by the whole-cube bounds after (S10).
+In the remaining range $1/128\le(\log m)/d\le36$.
+Apply (S11) with these constants. As in (S1),
+\[
+             \sqrt d\,m^{d-2}
+           \le (4+o(1))\sqrt d\,X_0 e^{-d\log2-2L/d}
+\]
+uniformly there, using $m\le(X_0^{1/d}+1)/2$.
+Arithmetic-geometric mean gives the asserted upper bound.
+Take $d$ nearest to $\sqrt{2L/\log2}$ and $m$ the largest
+allowed integer for this $d$. The last estimate is then an
+asymptotic equality and rounding $d$ changes the exponent by
+$o(1)$ as in (S1). The lower bound of (S11) proves (S12).
+
+\subsection*{Sharp constants when the deletion allowance tends to zero}
+
+There is a transition from the single-shell equivalent to a thick
+annulus. The relevant parameter is the number of short integer steps
+compared with $m\epsilon$. Define
+\[
+ \begin{aligned}
+ Z_0(\lambda)&=\sum_{j\in\mathbb Z}\exp(-\lambda j^2),&
+ H(t)&=\inf_{\lambda>0}\{\lambda t+\log Z_0(\lambda)\},\\
+ \kappa&=H^{-1},&
+ G_0&=\sqrt{180/(2\pi)} .
+ \end{aligned}                                                       \tag{S17}
+\]
+Here $t\ge0$. We verify the existence of the inverse below.
+
+\paragraph{Theorem.}
+Suppose $d\to\infty$, $e^{ad}\le m\le e^{bd}$ for fixed
+$0<a<b<\infty$, and $0\le\epsilon=\epsilon(m,d)\to0$.
+If $\log(m\epsilon)/\log d\to\infty$, put
+$\rho=d\kappa(\log(m\epsilon)/d)$. Then
+\[
+                U_\epsilon(m,d)\sim G_0\rho\,m^{d-2}/\sqrt d .       \tag{S18}
+\]
+In particular if $(\log m)/d\to c>0$ and
+$\log(1/\epsilon)/d\to h\in[0,c)$, the equivalent is
+$G_0\kappa(c-h)\sqrt d\,m^{d-2}$.
+For every fixed integer $r\ge0$ suppose $m\epsilon=o(d^{2r+2})$,
+and for $r\ge1$ suppose also $d^{2r}=o(m\epsilon)$. Then
+\[
+            U_\epsilon(m,d)\sim 2(r+1)G_0\,m^{d-2}/\sqrt d .         \tag{S19}
+\]
+The assertion for $r=0$ includes zero deletions. These formulas leave
+open the transition constants when $m\epsilon$ is comparable to a
+fixed positive even power of $d$.
+
+\paragraph{The entropy of bounded steps.}
+For $\lambda>0$ take the symmetric probability law with weights
+$e^{-\lambda j^2}/Z_0(\lambda)$. Its second moment decreases
+continuously and strictly from infinity to zero as $\lambda$ increases
+from zero to infinity. Indeed the derivative is minus the variance of
+$j^2$ by absolute convergence locally in $\lambda$, and as
+$\lambda\downarrow0$ every finite set has mass tending to zero.
+For $t>0$ the law with second moment $t$ therefore attains the
+infimum in (S17) in the sense that its parameter is the unique
+minimizer. Its entropy $-\sum_j p_j\log p_j$ is $H(t)$.
+Every finitely supported probability law $q$ of second moment $t$
+has entropy at most $H(t)$ by Jensen's inequality applied to
+$\log(p_j/q_j)$ on its support. In particular $H$ is unbounded
+by testing laws uniform on growing integer intervals.
+It is continuous and strictly increasing on $(0,\infty)$, with
+derivative the positive minimizing parameter. Also $H(0)=0$ and
+\[
+      H(t)=t\log(1/t)+O(t),\qquad
+      \kappa(y)\sim y/\log(1/y)\qquad(t,y\downarrow0).                \tag{S20}
+\]
+For the first formula use $\lambda=\log(1/t)$ for the upper bound
+and masses $1-t,t/2,t/2$ on $0,1,-1$ for the lower bound.
+Substituting $t=y/\log(1/y)$ and its fixed positive multiples
+gives the inverse estimate. It follows that in (S18)
+$\rho\to\infty$ and $\rho=O_b(d)$.
+
+As a numerical reference, with $c_*=(\log2)/2$ one has
+\[
+                     0.0839706<\kappa(c_*)<0.0839707 .
+\]
+For the left inequality insert $\lambda=\log v$, $v=21.827$, and
+$Z_0\le1+2/v+2v^{-4}/(1-v^{-5})$ in (S17). For the right
+inequality take $q_{\pm2}=0.000004$, $q_{\pm1}=0.04196935$ and
+$q_0=0.9160533$. Its second moment is $0.0839707$ and its entropy
+exceeds $c_*$. In both comparisons the strict margin in entropy
+exceeds $9\cdot10^{-8}$. These checks use rational arithmetic by
+scaling each logarithm argument by a power of two into $[1,2]$ and
+using
+\[
+     \log y=2\sum_{i=0}^{11}\frac{z^{2i+1}}{2i+1}+E,
+     \qquad z=\frac{y-1}{y+1},\qquad
+     0\le E\le\frac{2z^{25}}{25(1-z^2)} .
+\]
+This series follows by integrating the geometric series.
+
+\paragraph{Lower estimates by deleting short steps.}
+Use $Q=u-b_0s$ with $b_0$ an odd integer nearest to $m$, so $Q$
+takes even integer values. To retain $J$ consecutive even levels
+of $Q$, set $B=2(J-1)$. Mark each word $x$ such that some integer
+$v\ne0$ satisfies
+\[
+      \|v\|_2^2\le B,\qquad
+      |2x\cdot v-b_0\textstyle\sum_i v_i+\|v\|_2^2|\le B .
+\]
+The average of the two endpoint values of $Q$ minus its middle
+value in a progression is $\|v\|_2^2$. Its first two values differ
+by the expression in absolute value up to sign. Hence no such
+progression survives in any $J$ consecutive levels after marking.
+Each direction marks a fraction at most $(B+1)/m$ by fixing all
+but one digit.
+
+For (S18) take fixed $0<\delta<1$ and
+$J=1+\lfloor(1-\delta)\rho/2\rfloor$. The number of directions
+is at most $\exp(dH(B/d))$ by summing
+$\exp(\lambda(B-\|v\|_2^2))$ and minimizing. Uniformly on
+$0<t\le\kappa(b)$ the ratio $H((1-\delta)t)/H(t)$ is bounded
+strictly below one by continuity, strict increase and (S20).
+Consequently the marked fraction is $o(\epsilon)$ since
+$dH(\rho/d)=\log(m\epsilon)\gg\log d$ with ratio tending to
+infinity. For (S19) take $J=r+1$. There are $O_r(d^{2r})$
+directions since each has support of size at most $2r$ and
+bounded entries. Again the marked fraction is $o(\epsilon)$ if
+$r\ge1$. For $r=0$ no marking is required.
+
+Discard entire classes whose marked fraction exceeds $\epsilon$,
+and remove only marked words elsewhere. The total proportion lost
+is $o(1)$ by the preceding estimates. For each fixed $z>0$ the
+central interval $|Q-\mathbb E Q|\le zm^2\sqrt d$ initially has
+proportion tending to $\int_{-z}^z G_0 e^{-90w^2}\,dw$ by the
+normal limit in the annulus argument of (A1). That limit requires
+only $m,d\to\infty$ here by the bounded-digit characteristic
+function proof there. Cover the even values in this interval by
+at most $zm^2\sqrt d/J+2$ groups of $J$ consecutive even values.
+The most populous surviving group meets the class requirement
+since $Q$ is constant on every class. Letting $z$ tend to zero
+gives size at least $(2G_0-o(1))Jm^{d-2}/\sqrt d$.
+This proves both lower estimates on letting $\delta$ tend to zero
+in (S18). Independently, replacing $32$ in the direction count
+of (A2) by $e^\lambda$ for the minimizing $\lambda$ permits every
+fixed annulus coefficient less than $\kappa(c_*)$ in (A1), hence
+also $\kappa(c_*)$ there by passage to the lower limit, for each
+fixed progression length.
+
+\paragraph{A coupling using permuted steps.}
+Use the compact set $\mathcal K$ and tilted digit law $p$ of
+(S13). Suppose $z=(s/(dm),u/(dm^2))\in\mathcal K$ and the class
+$\mathcal C(s,u)$ is nonempty. Fix $0<\eta<1/2$,
+$n=\lfloor(1-\eta)d\rfloor$, and a fixed positive integer $M$.
+Consider a multiset of $n$ integers in $[-M,M]$, with equal counts
+at $j$ and $-j$ for each $j$, of positive squared norm $\Delta$.
+Write $T$ for the number of distinct permutations and $l$ for the
+count of $1$. Suppose $l\ge c_1\Delta$ for a fixed $c_1>0$.
+
+We claim that there is a law of progressions with middle class
+$\mathcal C(s,u)$ and endpoint classes $\mathcal C(s,u+\Delta)$
+for which the squared $L^2$ norms of each marginal relative to
+the uniform law on its class are bounded by
+\[
+         O\big(\Delta(1+m/T)\big)
+      \quad\text{and, if } l\ge c_2 d,\quad
+         O\big(1+m\Delta/T\big) .                                  \tag{S21}
+\]
+The constants may depend on $a,b,\mathcal K,\eta,M,c_1$ and,
+for the second bound, the fixed $c_2>0$.
+
+Take $V$ a uniform permutation and $X$ independently with law
+$P=p^{\otimes n}$. Require the event $\mathcal E$ that all
+$X_i$ are in $[M,m-1-M]$ and $X\cdot V=0$. The interior
+condition alone holds with probability $1-O_M(n/m)$, with
+implicit dependence on $\mathcal K$. Conditional on it the digits
+are still identically distributed and independent. Given $V$,
+the symmetric multiplicities make the characteristic function
+of $X\cdot V$ a product of absolute squares. As in (S14)
+this yields
+\[
+                        \Pr(\mathcal E)\gg 1/(m\sqrt\Delta).
+\]
+For $j=-1,0,1$ let $D_j$ denote the density of the subprobability
+of $X+jV$ restricted to $\mathcal E$, relative to $P$. For every
+output $y$ in the cube,
+\[
+       D_j(y)\ll\Pr_V(y\cdot V=j\Delta).
+\]
+Indeed $P(y-jV)/P(y)\le\exp(O_M(n/m))$ whenever the input is
+allowed, by the bounded tilt and the Lipschitz digit statistics.
+Taking two independent permutations $V,V'$ therefore gives
+\[
+   \int D_j^2\,dP
+    \ll\mathbb E_{V,V'}\Pr_{Y\sim P}
+       (Y\cdot V=Y\cdot V'=j\Delta).
+\]
+The probability of parallelism is $2/T$, since the vectors have
+equal positive norm and opposite multisets coincide. In this
+case fixing all but a nonzero coordinate bounds the inner
+probability by $O(1/m)$. For nonparallel vectors fix all but
+two coordinates with nonzero minor, obtaining $O(1/m^2)$.
+
+If $l\ge c_2d$, condition on $V$. Both $(1,1)$ and $(1,-1)$
+occur as pairs $(V_i,V'_i)$ at least $l^2/(2n)$ times except
+on a set of conditional probability $O(1/d)$. Indeed each count
+has mean $l^2/n$ and variance at most its mean by sampling without
+replacement, since distinct inclusion indicators have nonpositive
+covariance. For the typical choices the two equations determine
+the two digit sums on these disjoint index sets once the other
+digits are fixed. Each sum of $L'$ independent digits of law $p$
+has largest atom $O(1/(m\sqrt{L'}))$. This follows from (S16)
+for one digit, valid by the same central interval and derivative
+bounds, integrating the product as after (S16) when $L'\ge6$
+and using $\max p\ll 1/m$ otherwise. Thus the typical choices
+give $O(1/(m^2d))$. Including the atypical nonparallel choices
+and then the parallel ones bounds $\int D_j^2\,dP$ by
+$O(1/(m^2d)+1/(mT))$ in this case.
+
+To complete the moments we must still impose
+$\|\sum_{i=1}^n Z(X_i)-nz\|_2\le K\sqrt d$. We check that a
+large fixed $K$ suffices even when $T$ is small. Conditional
+on $V$, split the indices into two groups, one containing all
+$l$ copies of $1$ and the other all $l$ copies of $-1$.
+If the moment test fails, one group deviates from its own mean
+by more than $K\sqrt d/2$. Before imposing $\mathcal E$ this
+has probability $O(1/K^2)$ by bounded variance. Given that
+group, the other group fulfills the required dot product equation
+with probability at most $O(1/(m\sqrt l))$, by fixing all but
+its indicated unit coefficients and using the digit sum bound.
+Thus on $\mathcal E$ we lose at most $O(1/(K^2m\sqrt\Delta))$
+in absolute probability. The surviving probability is
+$\gg1/(m\sqrt\Delta)$.
+
+Normalize and complete on the remaining $d-n$ coordinates just
+as for (S13). The tilted local estimate there holds for
+$\eta d\le D\le d$ without change except in constants, since
+$\log\log(3m)=o(D)$ and $\sqrt d=O_\eta(\sqrt D)$.
+The missing moments again have the correct parity and are the
+same for all three outputs relative to their target classes.
+The squared norm of each completed marginal density is therefore
+$O(m^2\Delta\int D_j^2\,dP)$ by the conditional density calculation
+following (S16). This proves (S21).
+
+\paragraph{Excluding gaps.}
+In this argument keep only classes with $z\in\mathcal K$ for the
+compact set chosen in the proof of (S11).
+For every fixed $R\ge1$ the upper endpoint $m^2\sqrt d$ in
+(S13) can be increased to $2R m^2\sqrt d$ with constants
+depending on $R$. In fact the step size remains $o(m)$,
+$nA^4/m^4=O_R(1)$ in the normalizer estimate of that proof,
+and $m\sqrt d\ge A$ still holds. The exceptional exponential
+bound there still suffices since $m^2\Delta\le2R m^4\sqrt d$.
+Consequently, for $\epsilon\to0$ we can exclude pairs of occupied
+classes of common sum within this enlarged range above $Cd$
+for some fixed $C$. Increase $C$ if needed to exceed
+$2\kappa(b)+2$. For each fixed $0<\delta<1$ we also exclude
+gaps up to $Cd$ that are at least
+\[
+   \begin{array}{ll}
+       (1+\delta)\rho &\text{in (S18)},\\
+       2r+2            &\text{in (S19)} .
+   \end{array}                                                       \tag{S22}
+\]
+Only positive even $\Delta$ are in question. As in (S13), it
+suffices that $\epsilon$ times the squared norm bounds in (S21)
+tend to zero. We give the argument on arbitrary subsequences,
+passing further so that $\Delta/d$ and $\rho/d$ when applicable
+have limits.
+
+First suppose $\Delta/d\to t>0$. Then
+\[
+              \limsup \frac{\log(m\epsilon)}{d}< H(t),
+\]
+where $\log0=-\infty$. This follows from (S22) and
+$\log(m\epsilon)/d=H(\rho/d)$ in (S18), and from the polynomial
+upper bound on $m\epsilon$ in (S19). Choose a fixed
+$0<\eta<1/2$ sufficiently small that
+$(1-\eta)H(t/(1-\eta))$ still exceeds this upper limit.
+There is a bounded symmetric multiset as in (S21) with
+$l\gg d$ and $\log T/d$ also exceeding the upper limit by a
+fixed positive margin for all sufficiently large $d$.
+
+To see this, use weights $e^{-\lambda j^2}$ on $[-M,M]\cap\mathbb Z$
+normalized to have total mass one, choosing the parameter for
+second moment $\Delta/n$. For $M$ large this is possible for
+all sufficiently large $d$. Indeed choose two fixed positive
+parameters bracketing the minimizing parameter for $t/(1-\eta)$.
+Their truncated second moments bracket $\Delta/n$ by convergence
+of the Gaussian sums and strict monotonicity. On this parameter
+interval the sums and their first two derivatives converge
+uniformly as $M\to\infty$, by Gaussian tails. Hence the entropy
+of the truncated law can be made as close as desired to
+$H(t/(1-\eta))$ by fixing $M$ sufficiently large and then
+taking $d$ sufficiently large. If $p_j'$ are these probabilities,
+use counts $N_j=N_{-j}=\lfloor np_j'\rfloor$ for $2\le j\le M$,
+and
+\[
+       N_1=N_{-1}=\Delta/2-\sum_{j=2}^M j^2N_j,
+          \qquad N_0=n-2\sum_{j=1}^M N_j .
+\]
+All counts differ from $np_j'$ by $O_M(1)$ and are positive
+for large $d$. The squared norm is exactly $\Delta$.
+The logarithm of $T=n!/\prod_j N_j!$ is the entropy of the
+rounded frequencies times $n$, up to $O_M(\log n)$ by integral
+comparison for $\sum_{i=1}^n\log i$. This proves the margin.
+Apply the second bound in (S21), since $m\epsilon\Delta/T\to0$.
+
+It remains to handle $\Delta=o(d)$. Take any fixed
+$0<\eta<1/2$, and $l=\Delta/2$ copies each of $1,-1$, filling
+the remaining positions with zeros. Then
+\[
+         T=T_l=\binom nl\binom{n-l}l,\qquad
+         \log T=\Delta\log(d/\Delta)+O(\Delta).
+\]
+The logarithmic estimate follows directly from the factorials,
+since $2l=o(n)$. In (S18), (S22) now implies $\rho=o(d)$.
+Thus (S20) gives
+$\log(m\epsilon)=\rho\log(d/\rho)+O(\rho)$.
+The function $x\log(d/x)$ increases for $0<x<d/e$. Hence
+$\log T\ge(1+\delta/2)\log(m\epsilon)$ for large $d$, using
+$\log(d/\Delta)\to\infty$ to absorb the relative error.
+In (S19), $T_l/(2l)$ increases from $l=r+1$ up to $l=o(d)$
+for large $d$, by the successive ratios
+$T_{l+1}/T_l=(n-2l)(n-2l-1)/(l+1)^2$. Thus
+$T/\Delta\gg_r d^{2r+2}$ with $\eta$ fixed. In either case
+$m\epsilon\Delta/T\to0$. Also $\epsilon\Delta\to0$, since
+$m\epsilon\le\exp(o(d))$ and $m\ge e^{ad}$. The first bound
+in (S21) completes the exclusion.
+
+\paragraph{The sharp upper constants.}
+Choose the compact set as in the proof of (S11). The omitted
+probability $O(e^{-(2b+1)d})$ is negligible even compared with
+$1/(m^2\sqrt d)$. In (S18) put
+$J_+=1+\lfloor(1+\delta)\rho/2\rfloor$, and in (S19) put
+$J_+=r+1$. For each fixed sum $s$, there are at most $J_+$
+occupied squared sums within $|w_2|\le R$, by the excluded gaps
+and the spacing two from parity. There are also at most $J_+$
+in each unit bin of $w_2$ anywhere in the retained compact set.
+Consequently the occupied probability outside
+$|w_1|,|w_2|\le R$ within this set is
+\[
+             O\left(e^{-c'R^2}\frac{J_+}{m^2\sqrt d}\right)
+\]
+for a fixed $c'>0$, by summing the product Gaussian bound in
+(S11) over the bins and over $s$. The implied constant here
+is independent of $R$ since the bin count uses only the original
+upper endpoint in (S13). In the central box use (S2) at each
+of the at most $J_+$ squared sums for each $s$, bounding the
+Gaussian by $\sup_y G(w_1,y)$. The mesh of $w_1$ is
+$1/(m\sqrt d)$, so as in (S10) the Riemann sum gives
+\[
+   \limsup_{d\to\infty}\frac{\sqrt d\,U_\epsilon(m,d)}
+                              {J_+m^{d-2}}
+        \le 2\int_{\mathbb R}\sup_y G(x,y)\,dx=2G_0
+\]
+after $R\to\infty$. This proves (S19), and letting
+$\delta\downarrow0$ proves (S18).
+
+\subsection*{Optimizing the dimension as the allowance changes}
+
+Let $F_\epsilon(N)$ denote the maximum on the left of (S12).
+Put $a_*=\log2$, $c_*=a_*/2$, $D_*=\sqrt{2L/a_*}$ and
+$B_*=4X_0\exp(-2a_*D_*)$, with $L=\log X_0$ as before.
+Suppose $\epsilon=\epsilon_N\to0$ and
+$\log(1/\epsilon)/D_*\to h$, allowing $+\infty$. Then
+\[
+ F_\epsilon(N)\sim
+ \begin{cases}
+    G_0\kappa(c_*-h)\sqrt{D_*}\,B_* & 0\le h<c_*,\\
+    2G_0 B_*/\sqrt{D_*}             & c_*<h\le+\infty .
+ \end{cases}                                                        \tag{S23}
+\]
+In particular, for $\log(1/\epsilon)=o(\sqrt{\log N})$ the
+exact prefactor on the scale of (S12) is
+$8G_0\kappa(c_*)(2/\log2)^{1/4}$. There is also a critical
+regime. If $\log(1/\epsilon)=c_*D_*-\beta\sqrt{D_*}
++o(\sqrt{D_*})$ for a fixed real $\beta$, then
+\[
+ F_\epsilon(N)\sim
+       \frac{2G_0 B_*}{\log D_*}\,
+       \max_{x\in\mathbb R}(\beta+c_*x)_+\exp(-a_*x^2),               \tag{S24}
+\]
+where $y_+=\max(y,0)$. The maximum is strictly positive and is
+attained uniquely at
+$x=(-\beta+\sqrt{\beta^2+2c_*^2/a_*})/(2c_*)$ by differentiation.
+
+\paragraph{Proof.}
+Discard the same negligible ranges as for (S12), even on the
+smallest scale $B_*/\sqrt{D_*}$. In the remaining range
+$d\asymp D_*$ and $(\log m)/d$ lies in the fixed compact interval
+there. Write $m_d=\lfloor(X_0^{1/d}+1)/2\rfloor$. Uniformly
+in this range,
+\[
+ \begin{aligned}
+   \log m_d &= L/d-a_*+O(e^{-L/d}),\\
+   m_d^{d-2}&=(1+o(1))B_*\exp\left(-a_*(d-D_*)^2/d\right).
+ \end{aligned}
+\]
+This uses $2L=a_*D_*^2$. By (S11) applied at a sufficiently
+small fixed allowance, $U_\epsilon\ll\sqrt d\,m^{d-2}$.
+Thus we may further discard $\log(m_d/m)\ge1$ and
+$|d-D_*|>K\sqrt{D_*\log D_*}$ for large enough fixed $K$.
+The former costs a factor $e^{-(d-2)}$ and the latter a factor
+$O(D_*^{-3})$ on increasing $K$. In particular the remaining
+choices satisfy $d\sim D_*$, $(\log m)/d\to c_*$.
+For $h<c_*$ use (S18), and for $h>c_*$ use (S19) at $r=0$.
+The estimates are uniform by their sequential formulation.
+Taking $m=m_d$ and $d$ nearest $D_*$ realizes both respective
+upper bounds, proving (S23).
+
+For (S24) set $x=(D_*-d)/\sqrt{D_*}$. Uniformly on the remaining
+range $|x|\le K\sqrt{\log D_*}$, the previous displays give
+\[
+ \log(m\epsilon)=(\beta+c_*x+o(1))\sqrt{D_*},\qquad
+ m_d^{d-2}=(1+o(1))B_* e^{-a_* x^2}.
+\]
+The logarithmic expansion uses $x^2=O(\log D_*)=o(\sqrt{D_*})$
+and the exponential expansion uses $|x|^3/\sqrt{D_*}=o(1)$.
+For the upper bound fix $\xi>0$ and enlarge the allowance to
+$\bar\epsilon=e^w/m$ with $w=\max(\log(m\epsilon),\xi\sqrt{D_*})$.
+This still tends uniformly to zero and $w/\log d\to\infty$.
+By (S20),
+\[
+                   d\kappa(w/d)\sim\frac{2w}{\log D_*}
+\]
+uniformly, since $\xi\sqrt{D_*}\le w\ll\sqrt{D_*\log D_*}$.
+Apply (S18) with this allowance, divide by $2G_0B_*/\log D_*$
+and take the upper limit. The result is at most
+$\sup_x\max(\beta+c_*x,\xi)e^{-a_*x^2}$. Let $\xi\downarrow0$.
+For the lower bound take $d$ nearest $D_*-x\sqrt{D_*}$ with
+$x$ the maximizing argument of (S24) and $m=m_d$. Then
+$\beta+c_*x>0$, so (S18) applies directly to the original
+allowance and gives the claimed maximum. These equivalents
+describe the specified partially occupied classes. General
+progression-free sets can occupy much smaller parts of many
+classes, and their optimum is not bounded above by this argument.

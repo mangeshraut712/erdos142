@@ -1,0 +1,100 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newtheorem{theorem}{Theorem}
+\title{The limit of equal digit counts in the polynomial construction}
+\author{Working paper on Erd\H{o}s problem 142}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The usual squared-radius argument works on words of degree at most $D$ when the number of times exceeds $2D$. Could the full list of digit counts replace that argument at shorter lengths? We show that when $3\le k\le 2D$ there are nonconstant polynomial words with identical digit counts at every time. In fact one can prescribe any finite list of columns up to translation. This rules out a family of refinements of the last step of the construction.
+\end{abstract}
+
+\section{Two sides of a threshold}
+At times $t=0,\ldots,k-1$ consider rows $x(t)\in\Z^d$ whose coordinates are evaluations of real polynomials of degree at most $D$. A row histogram records how often each integer occurs among its $d$ coordinates.
+
+\begin{theorem}
+Let $k\ge3$ and $D\ge1$. If $k>2D$, identical row histograms force all coordinates to be constant. If $k\le2D$, there is a finite array with identical row histograms and every coordinate nonconstant. In the second case one may specify finitely many nonconstant integer-valued columns of degree at most $D$ on the time set and require the array to include every translate of each of them fitting in $[0,L]$, for all sufficiently large $L$. The array may depend on $L$ and has entries in $[0,L]$.
+\end{theorem}
+
+For $k>2D$, $\sum_i x_i(t)^2$ has a common value at more than $2D$ times. Thus it is constant as a polynomial, which forces each coordinate to be constant by the sum of squares of the top coefficients. The rest of the proof assumes $k\le2D$, hence $D\ge2$.
+
+A \emph{shape} $u$ is a nonconstant column shifted to have minimum zero. Write $h_u=\max_t u(t)$ and $q_t(u,r)=r^{u(t)}(1-r)^{h_u-u(t)}$. We use the continuous polynomial values at $r=0,1$, including the convention $0^0=1$. Use $\Delta^j v(0)=\sum_{t=0}^j(-1)^{j-t}\binom jt v(t)$ for the $j$th forward difference at zero. Vanishing for all $1\le j<k$ is equivalent to constancy.
+
+\section{Balancing columns at each real point}
+Put $e_j=1$ for $1\le j\le D$ and $e_j=2$ for $D<j<k$. Form the column in $\R^{k-1}$ with entries
+\[
+       F_{ju}(r)=\frac{\Delta^j q_{\cdot}(u,r)(0)}{(2r-1)^{e_j}},
+                       \qquad 1\le j<k .                            \tag{1}
+\]
+These are polynomials over $\Q$. Indeed on writing $z=r/(1-r)$ the numerator becomes $(1-r)^{h_u}\Delta^j z^{u(\cdot)}(0)$. The expansion at $z=1$ has zero constant term and, when $j>D$, zero linear term. At $r=1/2$ the entries are
+\[
+     2^{e_j-h_u}
+       \begin{cases}
+       \Delta^j u(0),&j\le D,\\
+       \Delta^j (u^2)(0)/2,&j>D.
+       \end{cases}                                                  \tag{2}
+\]
+The formula is valid also if the numerator is identically zero.
+
+\paragraph{Claim.}
+At every fixed $r\in[0,1]$, some finite collection of columns $F_u(r)$ has zero in the interior of its convex hull in $\R^{k-1}$.
+
+For $r\ne1/2$, before taking differences and rescaling rows we can approximate each coordinate vector of $\R^k$ up to positive scalar factors. At $r<1/2$ use $u(t)=n(t-i)^2$ at each desired index $i$, and at $r>1/2$ use the normalized negative of this shape. Divide by the largest value of $q_t$ and take $n\to\infty$. This also works at the two endpoints. The map of differences has rank $k-1$ and kills the all-ones vector. Any nonzero linear functional on the resulting space therefore has both positive and negative values on the images of the coordinate vectors. Approximation gives both signs on actual columns.
+
+At $r=1/2$, suppose a linear functional is nonnegative on every column. By (2), absorbing positive row factors and ignoring a positive column factor, we would have
+\[
+      \sum_{1\le j<k,\ j\le D} a_j\Delta^j u(0)
+          +\sum_{D<j<k} b_j\Delta^j(u^2)(0)\ \ge0                 \tag{3}
+\]
+for all integer polynomial words. Indeed neither sum changes on shifting $u$ by a constant. Apply (3) to positive multiples of any polynomial with integer coefficients and let the multiple tend to infinity. By homogeneity, rational approximation and continuity, the quadratic term is a positive semidefinite form on all real polynomials of degree at most $D$.
+
+If some $b_j\ne0$, take the least such $j$. Put $p(t)=t^{j-D}$. Then $\deg p^2=2(j-D)<j$ since $j<2D$. The quadratic form vanishes at $p$, so its associated bilinear form must vanish between $p$ and $t^D$ by testing $p+\epsilon t^D$ for both signs of small $\epsilon$. That value is $j!b_j\ne0$, a contradiction. With every $b_j=0$, both signs of $u$ in (3) force all $a_j=0$, by triangularity on the monomials of degree at most $\min(D,k-1)$.
+
+Thus for every unit functional there is a strictly negative column, at every $r$. By compactness of the unit sphere times $[0,1]$ and continuity in (1), one finite list of shapes suffices for all the pairs. This proves the claim by separation. Add the prescribed shapes to this list. They cannot destroy the interior property.
+
+\section{One exact polynomial identity}
+
+Let $F(r)$ be the matrix of this fixed finite list. It has full row rank, and for each $r$ there is a vector $v$ with all entries positive and $F(r)v=0$. For example express a sufficiently small negative multiple of the sum of all the columns as a convex combination, then add that multiple in absolute value to each coefficient.
+
+Set $H=F F^{\top}$ and use the polynomial matrix
+\[
+        P=\det(H) I-F^{\top}\operatorname{adj}(H)F.
+\]
+It has rational coefficients, $F P=0$, and $P(r)v=\det(H(r))v$ on the kernel. As $\det(H(r))>0$, for each point there is a \emph{constant rational} vector $v$ with $P(r)v$ strictly positive on a neighborhood, by approximation. Extract a finite cover and use a continuous partition of unity to combine those vectors into a continuous vector $g(r)$ with $P(r)g(r)>0$ everywhere. One partition is obtained by normalizing the distances to the complements of the neighborhoods, using the constant one for a neighborhood with empty complement.
+
+Approximate $g$ uniformly by a vector of rational polynomials $G$. For completeness the Bernstein polynomial of degree $m$ uses the expectation of $g(X/m)$ for binomial $X$ with parameters $m,r$. Uniform continuity and the variance bound $1/(4m)$ for $X/m$ give uniform convergence. Replacing its finitely many vector samples by nearby rational vectors changes this expectation by at most the largest replacement error. Since $P$ is bounded and $Pg$ has a strictly positive minimum over components and points, we can ensure
+\[
+                W=P G>0\ \hbox{on }[0,1],\qquad F W=0.           \tag{4}
+\]
+
+\paragraph{Positive coefficients after a change of basis.}
+Every component $W_u$ has a representation
+\[
+              W_u(r)=\sum_{a=0}^{m} c_{u,a}\,r^a(1-r)^{m-a},
+                     \qquad c_{u,a}\in\Q_{>0}                       \tag{5}
+\]
+for every sufficiently large $m$. Indeed in the basis with the extra factors $\binom ma$, the coefficient for the monomial $r^b$ is
+$\binom ab/\binom mb$ for $m\ge b$, by counting $b$ selected successes in $m$ independent trials. This differs from $(a/m)^b$ by $O_b(1/m)$ uniformly. Compare sampling with and without replacement, bounding the probability of a repeated index by $\binom b2/m$. Hence the coefficients for $W_u$ differ uniformly from $W_u(a/m)$ by $O_{W_u}(1/m)$, and are positive for large $m$. Multiply back the binomial factors.
+
+\section{Integer columns and scope}
+
+Take one sufficiently large $L$ and use (5) at degree $m=L-h_u$ for each shape. Multiply row $j$ of the identity $FW=0$ by $(2r-1)^{e_j}$. The polynomials
+\[
+      \sum_{u,a} c_{u,a}\,
+             r^{u(t)+a}(1-r)^{L-u(t)-a}
+\]
+are consequently identical at every time $t$. The displayed basis of degree $L$ is linearly independent, as seen by dividing by $(1-r)^L$ and using powers of $r/(1-r)$. Thus the total coefficient assigned to each value $u(t)+a$ is independent of $t$. Clear the finitely many positive rational coefficients with one integer. Use the resulting positive integers as the multiplicities of the translated shapes. Every column is nonconstant and the row histograms agree. All translates fitting the interval appear. This proves the theorem.
+
+\paragraph{An immediate obstruction.}
+For $k\le2D$ take one array from the theorem. On its alphabet there cannot be functions $f_t$ with $\sum_t f_t(a)=0$ for every letter $a$ and $\sum_t f_t(u(t))>0$ for every nonconstant polynomial column on that alphabet. Summing over columns would give a positive number, whereas the common row histogram makes the sum zero. For any fixed alphabet extending that array's interval, every histogram with at least the array's multiplicity at each letter contains a forbidden polynomial word among its permutations. Append constant columns for surplus counts.
+
+This explains why keeping all strings of one well-populated digit histogram cannot extend the usual last squared-radius step. It gives no restriction on arbitrary subsets of a histogram, interactions between digit positions or the extremal size in the integer problem. The comparison with combinatorial degenerations is motivated by Hametner and Solymosi, \emph{Large solution-free sets via combinatorial degenerations}, arXiv:2609.13972. The argument here is self-contained and uses polynomial words on consecutive times.
+\end{document}

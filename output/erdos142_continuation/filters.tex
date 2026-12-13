@@ -1,0 +1,384 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\title{A common filter for folding long modular progressions}
+\author{Private research note on Erd\H{o}s problem 142}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+One restriction on the sum of piecewise linear functions makes all coordinates
+of every retained modular progression affine after folding. This gives a
+first-stage density factor $Q/(Q+1)$ for all lengths at least $K(Q)$.
+We give filters with $K(2)=5$, $K(3)=9$, $K(4)=13$ and a family with
+$K(Q)=(155038/250895)Q^2+O(Q)$. A separate finite test attains the
+minimum degree for filters divisible by all the specified stride
+differences through $Q=93$. The argument concerns the first stage of a
+lower construction.
+\end{abstract}
+
+\section{The statement}
+
+Write $\mathbb T=\mathbb R/\mathbb Z$ with representatives in $[0,1)$ and use
+normalized Haar measure. A modular progression of length $k$ has terms
+$x_j=x_0+jh$ in $\mathbb T^d$, $0\le j<k$. Steps of finite order and repeated
+terms are allowed. Fix an integer $Q\ge2$ and write
+\[
+ M=\operatorname{lcm}(1,\ldots,Q),\qquad
+ \alpha=\frac{Q}{Q+1},\qquad
+ y(x)=\frac{\{Mx\}}{M},\qquad
+ f(x)=\sum_{r=1}^{M-1}(x-r/M)_+ .
+\]
+Here $u_+=\max(u,0)$ and $\{u\}$ is the fractional part.
+For dimension $d$ set $e=1/d$ and use
+\[
+ I_e=\{0\le x<\alpha:\operatorname{dist}(x,M^{-1}\mathbb Z)\ge e\}.
+\]
+This removes open neighborhoods of radius $e$ around every multiple,
+including zero and its translates. For small $d$ the set can be empty.
+
+\paragraph{Filter criterion.}
+Let $E$ denote a formal variable, or the forward shift on a sequence.
+Write $[s]=1+E+\cdots+E^{s-1}$. Suppose
+$T\in\mathbb Z[E]$ has degree $m$, strictly positive coefficients at
+all indices $0,\ldots,m$, and
+\[
+       G_s=T/[s]\in\mathbb Z_{\ge0}[E]\qquad(1\le s\le Q).
+       \tag{1}
+\]
+Define
+\[
+ P(E)=(1-E)^2T(E)^2,\quad K=2m+3,\quad
+ W=\frac{e}{2\|P\|_1},\qquad \|P\|_1=\sum_j|[E^j]P|.
+\]
+For any interval $J$ of width at most $W$, form
+\[
+ \mathcal H_J=\left\{(x_1,\ldots,x_d)\in I_e^d:
+                    \sum_{i=1}^d f(x_i)\in J\right\}.             \tag{2}
+\]
+For every modular progression of length $k\ge K$ in $\mathcal H_J$,
+the folded sequence $y(x_{j,i})$ is affine over the reals in $j$ in
+each coordinate $i$. For fixed $Q,T$ and all sufficiently large $d$,
+some $J$ has
+\[
+           |\mathcal H_J|\ge \alpha^d\exp(-O_{Q,T}(\log d)).
+           \tag{3}
+\]
+The same exponential factor holds on products of sufficiently fine
+grids as quantified in Section 6. For $k\ge5$ let $\gamma_{k,1}$ denote the supremum of the factors
+$Q/(Q+1)$ admitted by (1) with $K\le k$. The slab is a joint constraint.
+A single arc need not have the affine property.
+
+\section{Proof of the filter criterion}
+
+\paragraph{A short stride without winding.}
+Work in one coordinate with step $h$, using any real lift.
+Among $0,h,\ldots,Qh$ modulo one, two coincide or a circular gap is
+at most $1/(Q+1)$. Thus for some $1\le s\le Q$ and $a\in\mathbb Z$,
+\[
+              s\delta=sh-a,\qquad |s\delta|\le1/(Q+1).
+\]
+The same $s$ works for this coordinate at every starting index.
+Whenever $x_j,x_{j+s}$ belong to $[0,\alpha)$, their real difference
+is $s\delta$. Any other lift would have magnitude at least
+$1-1/(Q+1)=\alpha$, impossible even at equality. Consequently each
+stride triple of representatives is an ordinary arithmetic progression.
+
+\paragraph{The cost of crossing a hinge.}
+For $x,z$ in the retained arc and $u=(x+z)/2$, convexity gives
+$f(x)+f(z)-2f(u)\ge0$. If $x,z$ lie on opposite sides of a hinge
+$r/M$, then this hinge contributes exactly
+$\min(|x-r/M|,|z-r/M|)\ge e$. Thus any stride triple whose endpoints
+lie in different cells $[r/M,(r+1)/M)$ has defect at least $e$.
+The case of equal endpoints gives zero.
+
+For a window of $K$ consecutive terms starting at an index $v$, write
+$P(E)F_v=\sum_{j=0}^{K-1}([E^j]P)F_{v+j}$ for a scalar sequence $F$.
+Using (1), for each coordinate we may factor the \emph{same} polynomial
+as
+\[
+                P(E)=(1-E^s)^2G_s(E)^2.                           \tag{4}
+\]
+Acting on the sequence of values of $f$, this is a sum of stride
+defects with nonnegative integer weights. Every positive weight is at
+least one. Applying $P$ instead to the sequence of coordinate sums
+in (2) gives magnitude at most $W\|P\|_1=e/2$, because $P(1)=0$
+and we may subtract the left endpoint of the interval from every sum.
+By linearity this is the sum of the nonnegative quantities in (4)
+over the coordinates. Thus in every stride triple with positive weight
+the endpoints are in the same cell. This conclusion holds separately
+for the stride chosen in each coordinate.
+
+\paragraph{Every increment is controlled.}
+If the triple starts at $j$ and has positive weight, then
+\[
+              y(x_{j+2s})-y(x_j)=2s\delta,
+              \qquad |\delta|<1/(2sM).
+\]
+Every adjacent folded increment belongs to $(-1/M,1/M)$ and is
+congruent to $\delta$ modulo $1/M$. Indeed the original increment
+is $h$ modulo one and $h-\delta=a/s\in M^{-1}\mathbb Z$.
+If $\delta>0$ the only options are $\delta$ and $\delta-1/M$.
+If $\delta<0$ they are $\delta$ and $\delta+1/M$.
+For $\delta=0$ the only option is zero.
+The $2s$ increments in the span sum to $2s\delta$,
+so every one of them equals $\delta$.
+
+No assumption that all coefficients of $G_s^2$ are positive
+is needed. Since $T^2=[s]^2G_s^2$ is strictly positive in every degree
+from zero to $2m$, the integer intervals
+$[j,j+2s-2]$ with $[E^j]G_s^2>0$ cover those indices. The last such
+interval ends at $2m$. The controlled increment indices are
+$[j,j+2s-1]$, so these cover the entire window from $0$ through
+$2m+1$, including the last increment. This also treats $s=1$
+and constant $G_s$. Apply the same argument on every consecutive
+window for $k>K$. This proves the affine assertion.
+
+\section{Two elementary degree bounds}
+
+\paragraph{Consecutive products.}
+The product of $[s]$ for $2\le s\le Q$ works with
+$K=Q(Q-1)+3$. A shorter or equal product is
+\[
+ T=\prod_{\lfloor Q/2\rfloor<r\le Q}[r],\qquad
+ K=3+Q(Q-1)-\lfloor Q/2\rfloor(\lfloor Q/2\rfloor-1).
+                                                                    \tag{5}
+\]
+Indeed the largest multiple $r$ of $s$ at most $Q$ exceeds $Q/2$.
+Now $[r]/[s]=1+E^s+\cdots+E^{r-s}$, giving (1).
+
+\paragraph{A finite test of the least possible degree.}
+Let $\Phi_r$ be the monic polynomial with the primitive $r$th roots
+of unity as simple zeros. For $r\ge2$ compute it recursively from
+\[
+ \Phi_r=[r]\bigg/\prod_{j\mid r,\ 2\le j<r}\Phi_j.
+\]
+This identity follows by partitioning the nontrivial $r$th roots by
+order. Since the divisors are monic, induction gives integer
+coefficients by polynomial division. Put
+$T_Q^*=\prod_{r=2}^Q\Phi_r$ and let $\phi(r)$ count the integers
+in $[1,r]$ coprime to $r$. The least degree of a nonzero complex polynomial
+divisible by $(1-E^s)^2$ for every $1\le s\le Q$ is
+$2\sum_{r=1}^Q\phi(r)$, since each of these roots including one
+must occur with multiplicity at least two. Equality is attained by
+$(1-E)^2(T_Q^*)^2$.
+
+For every $2\le Q\le93$ the integer test below verifies (1) and
+strict coefficient positivity for $T_Q^*$. The resulting sufficient
+length is $1+2\sum_{r=1}^Q\phi(r)$. The first values are
+\[
+\begin{array}{c|rrrrrrrrrrr}
+ Q&2&3&4&5&6&7&8&9&10&11&12\\\hline
+ K&5&9&13&21&25&37&45&57&65&85&93
+\end{array}                                                        \tag{6}
+\]
+Minimality here applies only to the indicated divisibility requirement.
+For $Q=94$ the coefficient of $E$ in $T_Q^*$ vanishes, so that in
+$T_Q^*/[2]$ it equals $-1$. Thus the unmodified test fails at this
+index.
+
+For reproducibility the entire finite test uses the following steps.
+Start at $T=1$ and successively multiply by the recursively computed
+$\Phi_Q$ for $2\le Q\le94$. For each $Q\le93$ test that all coefficients
+$t_j$ of $T$ through its degree $m$ are positive. For every
+$1\le s\le Q$ compute
+\[
+               g_j=t_j-t_{j-1}+g_{j-s},\qquad 0\le j\le m+1,
+\]
+using zero outside the given range for $t$ and at negative indices
+for $g$. Check $g_j\ge0$ through $m-s+1$ and zeros in the last $s$
+positions. These are exactly the coefficient identities for
+$(1-E^s)G_s=(1-E)T$. Check the two specified coefficients separately
+at $94$. The accompanying $\mathtt{filters\_check.py}$ implements these
+integer tests, and $\mathtt{filters\_checks.json}$ gives all the lengths.
+The constructions in (5) and the next sections are independent of
+this finite verification.
+
+\section{Gaussian polynomials and nonnegative quotients}
+
+A polynomial of degree $m$ is called symmetric unimodal here if it has
+nonnegative coefficients $t_j=t_{m-j}$ with
+$t_0\le t_1\le\cdots\le t_{\lfloor m/2\rfloor}$.
+Products preserve this property. Indeed each factor is a nonnegative
+linear combination of the centered polynomials
+$E^j[m-2j+1]$ for $0\le j\le\lfloor m/2\rfloor$ by taking successive
+differences. Products of two such terms have symmetric trapezoidal
+coefficients centered at the same midpoint of the total degree range,
+as follows by counting pairs of indices with a prescribed sum.
+
+If $T$ is symmetric unimodal with integer coefficients and constant
+term one, and $[s]$ divides $T$, then $G_s$ is symmetric by reversal
+of the division identity. The recurrence in Section 3 implies $g_j\ge0$
+inductively up to the middle of $G_s$, since there $j\le m/2$.
+Symmetry handles the rest. Thus for these $T$ it suffices to prove
+divisibility.
+
+\paragraph{Elementary proof of Gaussian unimodality.}
+Use $[m]!=\prod_{j=1}^m[j]$, with $[0]!=1$. For $0\le a\le m$ the
+Gaussian binomial is
+\[
+ A_{m,a}(E)=\frac{[m]!}{[a]![m-a]!}
+   =\sum_{0\le i_1<\cdots<i_a<m}
+        E^{\sum i_j-a(a-1)/2}.
+\]
+The equality follows by splitting off subsets containing $m-1$.
+Both sides obey
+$A_{m,a}(E)=A_{m-1,a}(E)+E^{m-a}A_{m-1,a-1}(E)$
+at interior indices and equal one at $a=0,m$. Reflecting indices about $(m-1)/2$
+shows symmetry in degree $a(m-a)$.
+
+In a real Euclidean space with orthonormal basis $v_0,\ldots,v_{m-1}$
+for $m\ge1$ put
+\[
+ Uv_i=\sqrt{(i+1)(m-1-i)}\,v_{i+1}\quad (i<m-1),\qquad
+ Uv_{m-1}=0,\qquad D=U^*.
+\]
+Then $(DU-UD)v_i=(m-1-2i)v_i$.
+Extend both operators to the exterior power of order $a$ by summing
+their actions on each entry of a wedge. The increasing wedges form
+an orthonormal basis. In this basis the operators remain adjoints,
+since moving one index up or down has the same coefficient in reverse
+and repeated indices give zero. Terms acting on distinct entries
+cancel in the commutator. On the space of grade
+$j=\sum i_r-a(a-1)/2$ the commutator is therefore multiplication by
+$a(m-a)-2j$. For a vector $v$ of that grade,
+\[
+          \|Uv\|^2-\|Dv\|^2=(a(m-a)-2j)\|v\|^2 .
+\]
+Below the middle this makes $U$ injective into the next grade.
+The dimensions are the displayed subset counts, proving unimodality.
+A Gaussian multinomial $[B]!/\prod_i[b_i]!$ for nonnegative integers
+summing to $B$ is a product of successive Gaussian binomials, obtained
+by choosing the $b_i$ in turn. It is symmetric unimodal, has constant
+term one, and has degree $(B^2-\sum_i b_i^2)/2$.
+
+\section{A shorter asymptotic filter}
+
+Fix a finite list $\mathcal D$ of integers $v\ge2$ with
+$\sum_{v\in\mathcal D}1/v=1$, counting repetitions. Put
+$L=\operatorname{lcm}_{v\in\mathcal D} v$. Starting with $T_1=1$,
+define for $Q\ge2$
+\[
+ b=\lceil Q/L\rceil,\qquad B=Lb,\qquad
+ T_Q=T_b\,\frac{[B]!}{\prod_{v\in\mathcal D}[B/v]!}.               \tag{7}
+\]
+Here $b<Q$ and the factorial quotient is a Gaussian multinomial.
+By Section 4 the product is symmetric unimodal with constant term
+one and integer coefficients. In particular all its coefficients
+through the top degree are strictly positive.
+
+For a primitive root of order $r\ge2$ the multiplicity in $[m]!$
+is $\lfloor m/r\rfloor$, by looking at the factors whose indices
+are multiples of $r$. In the multinomial in (7) its multiplicity is
+\[
+        n-\sum_{v\in\mathcal D}\lfloor n/v\rfloor
+            =\sum_{v\in\mathcal D}\{n/v\},\qquad
+        n=\lfloor B/r\rfloor .
+\]
+Here $\lfloor B/(rv)\rfloor=\lfloor n/v\rfloor$. The right side
+vanishes exactly when $L\mid n$. For $b<r\le Q$ one has
+$1\le n<L$, so all such primitive roots occur. Induction on $Q$
+supplies orders $2,\ldots,b$ from $T_b$. Every $[s]$ with
+$1\le s\le Q$ therefore divides $T_Q$, since its zeros are simple
+and have orders in this range of covered orders. The quotient has
+integer coefficients by monic division and is nonnegative by
+Section 4. This proves (1).
+
+Let $A=1-\sum_{v\in\mathcal D}v^{-2}$ and $m(Q)=\deg T_Q$.
+The exact recurrence and its consequence are
+\[
+ 2m(Q)=A B^2+2m(b),\qquad
+ K(Q)=2m(Q)+3=c_{\mathcal D}Q^2+O_{\mathcal D}(Q),\qquad
+ c_{\mathcal D}=\frac{A}{1-L^{-2}}.                               \tag{8}
+\]
+Indeed the successive inputs are $\lceil Q/L^j\rceil$ until the first
+one equal to one. Thus the successive rounded values of $B$ are
+$Q/L^j+O(L)$. The sum of the errors in their squares is
+$O_{\mathcal D}(Q)$ by the geometric series, and extending the
+main series to infinity changes it by $O_{\mathcal D}(1)$.
+The following choices give explicit coefficients.
+\[
+\begin{array}{c|r|c}
+ \mathcal D& L & c_{\mathcal D}\\\hline
+ (2,2)&2&2/3\\
+ (2,3,6)&6&22/35\\
+ (2,3,7,42)&42&1090/1763\\
+ (2,3,7,43,1806)&1806&155038/250895
+\end{array}
+\]
+For finite $Q$ one may take the shortest among the available
+constructions. With $c=155038/250895$, for all large $k$ take
+$Q=\lfloor\sqrt{k/c}\rfloor-C$ where $C$ is a sufficiently large
+absolute integer. The error bound in (8) gives $K(Q)\le k$.
+The first-stage loss in density therefore satisfies
+\[
+                 1-\gamma_{k,1}\le\sqrt{c/k}+O(1/k).
+\]
+The volume limit below is taken at fixed $k,Q$. This last estimate
+compares the resulting factors as $k$ increases. No uniformity in
+$k$ of the dimension required below is asserted.
+
+\paragraph{Additional checks.}
+The accompanying script verifies the rational constants and the
+multiplicity test over three periods for each list. For the first
+three lists it also constructs the recursive polynomials through
+$Q=42$ using the subset recurrence. On grids of orders $60,107,143,210$
+it exhausts starts and steps for (5) at $2\le Q\le6$, with
+$d=M$ times the grid order to specify the gap. It checks the stride
+defects and the affine implication on zero filtered defect, including
+nonconstant progressions with repeated sites. These finite calculations
+illustrate the argument. The proof of (7)--(8) holds for every $Q$.
+
+\section{Volume and the first stage on integer grids}
+
+Since the excluded neighborhoods have total circular measure at most
+$2Me$, we have $|I_e|\ge\alpha-2M/d$. Also $0\le f\le M$.
+Partition the range $[0,dM]$ into at most
+$1+2M\|P\|_1d^2$ intervals of width at most $W$, assigning each
+endpoint once. A most populous interval for the product measure
+gives
+\[
+      |\mathcal H_J|\ge
+      \frac{(\alpha-2M/d)^d}{1+2M\|P\|_1d^2}
+\]
+for sufficiently large $d$, proving (3).
+
+For the grid version take pairwise coprime integers $q_i>M$ also
+coprime to $M$ and put $p=\min_i q_i$. Use uniform probability on
+each grid $\{a/q_i:0\le a<q_i\}$. Since $I_e$ is a union of
+$O(M)$ intervals, its grid mass differs from its length by
+$O(M/q_i)$, uniformly in $d$. Select the interval $J$ afresh for
+the grid product. If $\beta$ denotes its retained probability,
+the same counting argument gives, for sufficiently large $d,p$,
+\[
+ \log(1/\beta)\le d\log((Q+1)/Q)
+                 +O_{Q,T}(\log d+d/p).                             \tag{9}
+\]
+Indeed the per-coordinate probability is at least
+$\alpha-O(M/d+M/q_i)$, and the logarithm has bounded derivative
+above $\alpha/2$.
+
+For $N\le\prod_i q_i$, send $n\in[0,N)\cap\mathbb Z$ to the point
+with coordinates $x_i=((n+b_i)\bmod q_i)/q_i$. Independent uniform
+residue shifts $b_i$ give expected retained count $N\beta$, so some
+choice attains at least this count. In coordinate $i$ the digit
+\[
+              a_i=Mq_i y(x_i)=q_i\{Mx_i\}
+\]
+is an integer in $[0,q_i)$ congruent to $M(n+b_i)$ modulo $q_i$.
+Thus different input integers have different digit vectors by the
+Chinese remainder theorem. Every integer progression of length
+$k\ge K$ on the retained sites gives an ordinary affine progression
+of the digit vectors by Section 2. At least one coordinate varies
+whenever the integer progression is nonconstant.
+
+This is the first-stage input to the separate note $\mathtt{lifts.tex}$,
+which treats the radius selection and its cost. Equation (9) accounts
+only for the arc, gaps and slab. It does not claim that the retained
+integer sites already avoid progressions or give an asymptotic
+equivalent for the interval maximum.
+\end{document}

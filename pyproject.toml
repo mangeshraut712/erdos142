@@ -1,7 +1,7 @@
 [project]
 name = "erdos142"
-version = "0.0.0"
-description = "Research notes and finite verifiers for an open attempt on Erdős problem 142"
+version = "2026.12.13"
+description = "Working papers and finite verifiers for Erdős problem 142 on progression-free sets"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "Apache-2.0" }
@@ -17,6 +17,7 @@ dependencies = []
 
 [project.optional-dependencies]
 verification = ["numpy>=1.24,<3"]
+research = ["numpy>=1.24,<3", "z3-solver>=4.12,<6"]
 exploration = ["numpy>=1.24,<3", "scipy>=1.10,<2"]
 test = ["numpy>=1.24,<3", "pytest>=7.0"]
 

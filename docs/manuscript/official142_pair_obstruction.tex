@@ -1,0 +1,461 @@
+\section{An obstruction from quadratic phases in the pair estimate}
+\label{sec:official142-pair-obstruction}
+
+Can a large second moment of $R_h$ in (U35) give a much larger
+density increase than the last row of (U41)? We give an example
+on odd cyclic groups that limits deductions from these statistics.
+The starting function $\varphi$ is an indicator, of density $a=d$,
+with $B_1=V=G$ and $\beta=1$. It contains progressions. We impose
+the conclusions of (U29)--(U30), including the smoothing by a
+regular Bohr set $J$ of rank $O(L^4)$. We do not impose any
+minimality on this choice of $J$.
+
+Use $L=\log(4/d)$, $t=L^{1/4}$, $u=L^{2/3}(\log L)^{1/3}$ and
+$s=e^u$. There are examples with $L\to\infty$ in which $Y$ is an
+actual intersection of translates from (U14). With
+$P=\varphi*\mu_Y$, $F=\varphi*\mu_J*\mu_J$ and $Q=F*\mu_Y$,
+they satisfy
+\[
+ \begin{gathered}
+   b_*=2+o(1),\qquad \|F\|_\infty\le sd,\qquad
+   \int(P-Q)^2=o(d^2),\\
+   \int P^2\sim\int Q^2\sim 2d^2,\qquad
+   \int_{\{Q>td\}}Q^2\sim\int_{\{P>td\}}P^2\sim d^2 .
+ \end{gathered}                                                     \tag{U44}
+\]
+For $\chi_h=\int R_h$ put
+\[
+ C_F(h,k)=d^{-4}\int F(x)F(x+h)F(x+k)F(x+h+k)\,dx .
+\]
+For a set of $h$ of $p_h$-probability $1-o(1)$ all three tests in
+(U36) hold and we have
+\[
+ \begin{gathered}
+   \chi_h\sim2d^2,\qquad \int_{\{Q>td\}} R_h\sim d^2,\\
+   \frac{|\operatorname{supp}R_h|}{|G|}\ll e^{-u/3},\\
+   \mathbb E_{y,y'\in T_h} C_F(h,y-y')
+       =d^{-4}\int R_h^2\gg e^{u/3}.
+ \end{gathered}                                                     \tag{U45}
+\]
+Here $y,y'$ are independent uniform points.
+For any sequence of Bohr sets $B$ of rank $k$ and width
+$0<v\le1/8$ with $\log(1/v)=O(\log L)$ we have
+\[
+        \max\{\|\varphi*\mu_B\|_\infty,\|F*\mu_B\|_\infty\}
+             \le\begin{cases}
+                    (4+o(1))td & k=o(L^4),\\
+                    (2+o(1))te^{u/3}d & k=O(L^4).
+                 \end{cases}                                     \tag{U46}
+\]
+Both bounds are attained to leading order, the first at rank one
+and the second at rank $\Theta(L^4)$. Even the second is $o(sd)$.
+No regularity assumption is needed in (U46).
+
+\paragraph{Two estimates for quadratic windows.}
+For an odd prime $p$ and $0<r<1/2$ write
+$D_p(r)=\{x\in\mathbb Z/p:\|x^2/p\|\le r\}$.
+Its density is $2r+O(\log p/\sqrt p)$ and its indicator has every
+nonconstant Fourier coefficient $O(\log p/\sqrt p)$.
+If $h\ne0$ and $0<r,r'<1/2$, then
+\[
+  p^{-1}|D_p(r)\cap(D_p(r')+h)|
+                     =4rr'+O((\log p)^2/\sqrt p).
+\]
+Indeed expand the window $1_{\{\|z/p\|\le r\}}$ on $\mathbb Z/p$.
+The constant coefficient is $2r+O(1/p)$. The geometric series
+bounds the others by $1/(2|j|)$ for $0<|j|\le(p-1)/2$, so the sum of
+absolute coefficients is $O(\log p)$. For $a\ne0\bmod p$ the
+normalized exponential sum of $(ax^2+bx)/p$ has modulus $1/\sqrt p$.
+Squaring the modulus and grouping pairs by their difference $h'$
+leaves a linear sum with coefficient $2ah'$, zero unless $h'=0$,
+where the normalized sum is one. For the two windows, harmonics
+$j,j'$ give quadratic coefficient $j+j'$. If it vanishes with
+$j'\ne0$, the linear coefficient $-2hj'$ is nonzero. This leaves
+only the pair of constant harmonics for the main term.
+
+\paragraph{The indicator and its linear coordinate.}
+Let $n$ tend to infinity through integers, and put
+\[
+ T=n^{1/4},\quad U=n^{2/3}(\log n)^{1/3},\quad
+ r=e^{-U/3},\quad d_0=4e^{-n},\quad m=2\lfloor8T^2\rfloor+1.
+\]
+Choose primes $p,p'$ with $\log p\sim n^4\log n$ and $\log p'\sim n^6$
+using the prime interval following (E3). Work in
+$G=\mathbb Z/p\times\mathbb Z/m\times\mathbb Z/p'$,
+cyclic by coprimality. Denote the coordinates by $(x,j,b)$.
+Put $D=D_p(r)$ and $\alpha=|D|/p\sim2r$.
+On the middle cyclic group choose
+\[
+     c_0=4T,\qquad c_j=(m-4T)/(m-1)\quad(j\ne0).
+\]
+Their mean is one and their mean square tends to two.
+Use the genuine indicator
+\[
+     E_j=D_{p'}(d_0c_j/(2\alpha)),\qquad
+     \varphi(x,j,b)=1_D(x)1_{E_j}(b).
+\]
+The radii here are in $(0,1/2)$ for large $n$. For
+$\gamma_j=|E_j|/p'$ we have
+$d=\alpha\mathbb E_j\gamma_j=d_0+O(\log p'/\sqrt{p'})$.
+Write $f_j=\alpha\gamma_j/d$, so $f_j=c_j+O(e^{-n^5})$
+uniformly. In particular $L=n+O(e^{-n^5})$ and $U=u+o(1)$.
+The three points $(x,0,0)$ with $x=-1,0,1$ are occupied.
+
+\paragraph{The tilted selection.}
+For $h=(h_x,h_j,h_b)$ let $Z(h)=(\varphi\circ\varphi)(h)/d^2$.
+When $h_x,h_b$ are both nonzero, the two window estimates give
+\[
+      Z(h)=\mathbb E_j f_j f_{j+h_j}+O(e^{-n^3}).
+\]
+Indeed the errors in the window estimates, even after dividing
+by $d^2$, are $O(e^{-n^3})$. Write $b_0=\mathbb E_j f_j^2$.
+For $h_j=0$ the main term is $b_0=2+o(1)$. For all other $h_j$
+it is $(m-b_0)/(m-1)=1+o(1)$, since $f_j$ is constant off zero.
+The exceptional shifts with $h_x=0$ or $h_b=0$ have total mass at
+most $1/p+1/p'$ and $Z\le1/d$.
+Thus uniformly for orders $q\asymp L$ in the selection of (U29),
+\[
+       M_q=\int Z^q=(1+o(1))b_0^q/m .
+\]
+This gives (U13) and $b_*=b_0+o(1)$ for the slopes in (U29).
+The tilted probability with density $Z^q/M_q$ assigns probability
+$1-o(1)$ to $h_j=0$ with $h_x,h_b\ne0$.
+
+Use exactly the draws of (U14), with the weight $D_Y^2/A_*$.
+The mean pair probability of the complementary shifts is $o(1)$
+under this law. Markov's inequality allows this probability to
+be $o(1)$ for an individual draw while keeping the three tests in
+the proof of (U29), whose total failure probability is below $3/4$.
+Fix this $Y$. Since the collision probability of its middle
+coordinate is $1-o(1)$, some value $j_0$ has probability $1-o(1)$.
+Also $\delta=|Y|/|G|\ge\exp(-O(L^2))$.
+If the first draw defining $Y$ is $(a_1,j_1,b_1)$, then
+every $y\in Y$ has $y_x+a_1\in D$.
+
+\paragraph{Smoothing and the two large levels.}
+Take $J=\{0\}\times\{0\}\times\mathbb Z/p'$.
+It has a Bohr description of rank $\Theta(L^4)$ at any positive
+width at most $1/(8n)$.
+For each of the first two coordinates of modulus $b'$ use the
+characters with numerators $n^i$ for
+$0\le i\le\lceil\log_n b'\rceil$ in that coordinate.
+A nonzero coordinate starts at distance at least $1/b'$ from zero.
+While this distance is less than $1/(4n)$ it multiplies by $n$
+at each iteration without wrapping, so it must reach at least
+$1/(4n)$ within the list. This works even for noncoprime $n,b'$.
+Thus small enlargements keep $J$ unchanged and it is regular.
+We have exactly
+\[
+        \varphi*\mu_J=F=d\,\alpha^{-1}1_D(x)f_j,
+\]
+because averaging twice over a subgroup equals averaging once.
+In particular $\|F\|_\infty\le sd$.
+
+For every character nontrivial on the first or third coordinate,
+the Fourier coefficient of $\varphi$ has modulus $O(e^{-n^3})$.
+This follows by expanding the product in each middle slice and
+using the single-window estimates. Write $\pi$ for the middle
+coordinate distribution on $Y$ and $f*\pi(j)=\sum_l\pi(l)f_{j-l}$.
+The projection of $P$ onto functions of the middle coordinate is
+$d(f*\pi)$, as is the projection of $Q$. By Parseval the squared
+error for $P$ is at most $O(e^{-2n^3})/\delta$, since
+$\int\mu_Y^2=1/\delta$. The same holds for $Q$ by averaging.
+Since $\pi(j_0)=1-o(1)$ and $\|f\|_2=O(1)$, both $P/d$ and $Q/d$
+differ from $f_{j-j_0}$ by $o(1)$ in $L^2$.
+This reference function has squared mass $1+o(1)$ at $j=j_0$,
+where its value is $(4+o(1))t$, and is bounded by two elsewhere.
+For either approximation, on the part of this slice at height
+at most $t$ the squared reference value is bounded by four times
+the squared error. Off the slice at height above $t$ the squared
+approximating value is bounded by four times the squared error.
+This proves (U44), including the high tail, and verifies (U30)
+by its squared error bound and the pointwise argument there.
+
+\paragraph{Support of the conditional averages.}
+Suppose $p_h>0$ and $h_x\ne0$. If $R_h(w)>0$, some $y\in T_h$
+has $F(w-y)F(w-y+h)>0$. Put $z=w_x-y_x$.
+The four elements $y_x+a_1,y_x+a_1-h_x,z,z+h_x$ belong to $D$.
+Subtracting their squares in pairs gives
+\[
+  \left\|\frac{2h_x(y_x+a_1)-h_x^2}{p}\right\|\le2r,\qquad
+  \left\|\frac{2h_x z+h_x^2}{p}\right\|\le2r .
+\]
+Consequently $\|2h_x(w_x+a_1)/p\|\le4r$.
+Since $2h_x$ is invertible, the support has mass at most $8r+1/p$.
+For $h_j=0$ as well, the two-window estimate gives
+$\chi_h=d^2 b_0 |D\cap(D+h_x)|/(p\alpha^2)\sim 2d^2$.
+These conditions hold with $p_h$-probability $1-o(1)$ by the
+selection. Expanding the convolution square gives the equality
+in (U45), and Cauchy--Schwarz on the support proves the lower bound.
+In fact the probability measure of density $R_h/\chi_h$ gives mass
+at most $O(e^{-u/12})$ to heights $R_h/\chi_h<e^{u/4}$.
+
+Write $\pi_h$ for the middle-coordinate distribution on $T_h$.
+Counting ordered pairs in $Y$ by their difference gives
+\[
+    \sum_{h:p_h>0}p_h(1-\pi_h(j_0))=1-\pi(j_0)=o(1).
+\]
+Thus we can require $\pi_h(j_0)=1-o(1)$ outside a set of
+$p_h$-probability $o(1)$ by Markov's inequality. On the slice
+$j=j_0$ the middle-coordinate projection of $Q/d$ is
+$(f*\pi)(j_0)=(4+o(1))t$. Elsewhere it is at most
+$2+f_0(1-\pi(j_0))=o(t)$. By the squared error
+$O(e^{-2n^3})/(\delta d^2)$ for this projection, the symmetric
+difference of the slice and $\{Q>td\}$ has ambient measure at most
+$e^{-n^3}$ for large $n$. Its $R_h$ integral is $o(d^2)$ uniformly
+in $h$, since $R_h\le s^2d^2$. For the chosen differences with
+$h_j=0$ and $h_x\ne0$, split the convolution according to whether
+$y_j=j_0$ to obtain
+\[
+      \int_{\{j=j_0\}}R_h
+         =d^2\,\frac{\pi_h(j_0)f_0^2+(1-\pi_h(j_0))f_1^2}{m}\,
+                        \frac{|D\cap(D+h_x)|}{p\alpha^2}
+         \sim d^2 .
+\]
+This proves the remaining integral bound of (U45). In particular
+the last test in (U36) holds since $\{Q>td\}\subseteq E$ there.
+The second test follows from $\chi_h\sim2d^2$. Failure of the first
+has $p_h$-probability at most $1/s^2$ by (U35) since $V^+=G$.
+
+\paragraph{The available density increase.}
+Let $M=|G|$ and $B=B(\Gamma,v)$ be as in (U46).
+On $\mathbb Z/M$ the indicator of $\|z/M\|\le v$ has sum of absolute
+Fourier coefficients $O(\log M)$ by the same geometric series
+bound used for the quadratic windows. Substitution of $\xi z$ for
+$z$ can only merge frequencies, so this also bounds each individual
+constraint on $B$. Since $1_B$ is their product, the triangle
+inequality for the convolution of the Fourier coefficients and the
+volume bound before (U2) give
+\[
+       \sum_\xi|\widehat{\mu_B}(\xi)|
+            \le(2C\log M/v)^k=\exp(O(k\log L)),
+\]
+where $\log M\sim n^6$.
+The coefficients of $\varphi$ off the middle coordinate have
+modulus at most $e^{-n^4\log n/3}$ for large $n$, by the
+single-window estimates. For $k=o(L^4)$ their total contribution
+to $\varphi*\mu_B$ is $o(d)$ uniformly. The projection onto the
+middle coordinate has maximum $df_0=(4+o(1))td$ before averaging.
+For $k=O(L^4)$ discard only the coefficients nontrivial on the last
+coordinate. They have modulus at most $e^{-n^6/3}$ and again cost
+$o(d)$ in total. The remaining projection is $F$ with maximum
+$df_0/\alpha=(2+o(1))te^{u/3}d$. This proves (U46) for $\varphi$,
+and hence also for $F$ by averaging.
+
+The subgroup $j=0$ has a rank-one description at width $1/(4m)$
+and gives density $d f_0$. The set $J$ at width $1/(8n)$ gives
+density $d f_0/\alpha$ on its zero translate.
+
+Smoothing on the rank-one subgroup alone would
+also give the small squared error in (U30), by the projection
+estimate for $P$, and would remove the first-coordinate dependence.
+Thus the example permits the polynomial gain used in (U41).
+It precludes forcing a gain $\exp(u^c)$ for fixed $c>0$ at rank
+$o(L^4)$ and the widths of (U46) from the displayed pair estimates alone.
+It leaves open arguments using a more selective initial smoothing
+or the original missing progressions.
+
+\subsection{A greedy choice of the smoothing list}
+In a variant of the example, (U44)--(U46) hold with $J$ obtained
+by the actual selection in (U15)--(U18), with no frequencies added
+after the greedy procedure. We prove existence of successful choices
+of the draws, the tuple in (U16) and the greedy ordering. Other
+choices may give different smoothings. As before the indicator contains
+progressions.
+
+Use the preceding construction with $d_0=4e^{-n+1/n}$ and
+$2n^{n^4}<p\le32n^{n^4}$, possible by the prime interval after
+(E3). Denote the initial indicator and its density by
+$\bar\varphi,\bar d$, keeping $D,\alpha,m,E_j,\gamma_j$ as before
+and writing $f_j=\alpha\gamma_j/\bar d$, $b_0=\mathbb E_j f_j^2$.
+We will add a set of mass at most $e^{-n^4/2}$. All unbarred
+quantities $\varphi,d,L,Z,Y,P,F,Q$ and all selections below refer to
+the resulting indicator. Then
+$L=n-1/n+O(e^{-n^4/3})$, so the least even order in (U13) is
+$1000n$, $q_*=32000n$ and we prepare the first candidate
+$q=q_*+10^8$ of (U29). The change in $d_0$ ensures this rounding
+is independent of the addition. Still $U=u+o(1)$.
+
+\paragraph{Two families of translates.}
+Take $s_i=(0,0,\beta_i)$ for $1\le i\le q$. We can choose their
+last coordinates so that, for every $j$,
+\[
+   K_j=\bigcap_{i=1}^q(E_j-\beta_i),\qquad
+   \kappa_j=|K_j|/p'=(1+o(1))\gamma_j^q .
+\]
+Indeed for independent uniform $\beta_i$ the first moment of
+$\kappa_j$ is $\gamma_j^q$ and the second is
+\[
+    \mathbb E_{h\bmod p'}\left(
+               |E_j\cap(E_j+h)|/p'\right)^q
+                           =(1+o(1))\gamma_j^{2q}.
+\]
+For $h\ne0$ this follows from the two-window estimate since
+$\log p'\sim n^6$, $q=O(n)$ and $\log(1/\gamma_j)\sim n$.
+The term $\gamma_j^q/p'$ is negligible. Chebyshev's inequality
+suffices because there are just two distinct $E_j$.
+In particular $\max_j\kappa_j=\exp(-(32000+o(1))n^2)$.
+
+Let $C\ge1$ be a fixed sufficient sample-size constant for (U15)
+as used in (U30), with $\sigma=\eta/(8\cdot20)$. Set
+$\ell_-=n^2$, $\ell_+=\lceil10^8(C+1)n^2\rceil$.
+Choose $H_1,\ldots,H_{\ell_+}$ in the last group so that
+\[
+ \Pr_{j,b}\big(H_l-b\in K_{-j}\text{ for all }1\le l\le\ell_-\big)
+                                                  \le e^{-10000 n^4}.
+\]
+For independent uniform choices the expected left side is at most
+$(\max_j\kappa_j)^{\ell_-}$.
+
+In the first group form
+\[
+  X_0=\{x:\|n^i x/p\|\le1/32\ (0\le i\le n^4)\},
+  \qquad X=X_0\cap(x_*-D).
+\]
+By averaging choose $x_*$ so that $|X|/p\ge\alpha|X_0|/p
+\ge\alpha\,64^{-(n^4+1)}$, using the volume bound before (U2).
+Write
+\[
+  C_0=D_{p'}(e^{-n^4}),\qquad
+  T_0=X\times\{0\}\times C_0,\qquad h_l=(x_*,0,H_l).
+\]
+The mass of $T_0$ is at least $e^{-7n^4}$ for large $n$.
+Define $\varphi$ by adjoining to the support of $\bar\varphi$ all sets
+\[
+                   s_i+h_l-T_0
+        \qquad (1\le i\le q,\ 1\le l\le\ell_+).
+\]
+These additions have first coordinate in $x_*-X\subset D$, middle
+coordinate zero and total mass at most
+$q\ell_+|C_0|/p'\le e^{-n^4/2}$. In particular they preserve the
+first-coordinate support exactly.
+
+\paragraph{Checking the first selection after the addition.}
+Changing the indicator changes each autocorrelation by at most
+$2e^{-n^4/2}$. For $h_x,h_b\ne0$ the estimate
+$Z(h)=\mathbb E_j f_j f_{j+h_j}+O(e^{-n^3})$ still holds with
+the new normalization. The bound $Z\le1/d$ handles the exceptional
+shifts as before. For $w=q_*,q,q+10^8$ this gives
+$M_w=(1+o(1))b_0^w/m$. Hence (U13) holds, the first two slopes
+in (U29) differ by $o(1)$, and $q$ is allowed with $b_*=b_0+o(1)$.
+The set $S=\{Z\ge b_* /(1+\eta)\}$ agrees with $\{h_j=0\}$
+outside those exceptional shifts.
+
+Take the actual intersection $Y=\{y:\varphi(s_i+y)=1\ \forall i\}$.
+Before the addition this was $\{(x,j,b):x\in D,\ b\in K_j\}$.
+It gains mass at most $qe^{-n^4/2}$. Since $\gamma_1/\gamma_0
+\sim1/(4n^{1/4})$, we obtain
+\[
+ \delta=(1+o(1))\alpha\gamma_0^q/m
+           =\exp(-(32000+o(1))n^2),\qquad \pi(0)=1-o(1)
+\]
+for the actual middle law $\pi$ on $Y$.
+In particular $\delta/(d^q\sqrt{M_q})\to\infty$, since
+$\gamma_0/d\sim4n^{1/4}/\alpha$, so the size test of (U29)
+holds. Under the pair law on $Y$, exceptional shifts have probability
+at most $(1/p+1/p')/\delta=o(d)$ by bounding the largest coordinate
+atoms. Elsewhere $Z=b_0+o(1)$ if the middle coordinates agree,
+and $Z=1+o(1)$ otherwise. The pair probability outside $S$ is
+therefore $o(1)$ and the mean of $(Z-b_* /(1+\eta))_+$ is
+$(\eta/(1+\eta)+o(1))b_*$. This checks all three tests in the proof
+of (U29). This draw has positive probability under the weighted law.
+
+\paragraph{The exact set of good shifts.}
+Take all inherited frequencies zero, so $W=V^+=G$ in (U15)--(U16).
+The even exponent $a'=2\lceil\log(4/\delta)\rceil$ is
+$(64000+o(1))n^2$, and $\ell=\lceil C\cdot20^2 a'\rceil$ lies
+between $\ell_-$ and $\ell_+$. Use the first $\ell$ entries of
+$(h_l)$ as the tuple in (U16). Call its full set of good shifts
+$\mathcal T$ to distinguish it from $T_h$ in (U35).
+
+Every $z\in T_0$ gives $h_l-z\in Y$ for all $l$, by construction,
+and all these points have middle coordinate zero. Any such tuple
+meets (U15). Indeed, for any $y$ with $y_j=0$ the $L^{a'}$
+distance between $1_S(\cdot-y)$ and $1_{\{j=0\}}$ is at most
+$(1/p+1/p')^{1/a'}=o(1)$. This also bounds the distance for
+the empirical average, and for the true average on $Y$ we add
+at most $1-\pi(0)=o(1)$. Thus $T_0\subseteq\mathcal T$
+and $\tau=|\mathcal T|/|G|\ge e^{-7n^4}$, more than the
+lower bound of (U16).
+
+If $z=(x,j,b)$ lies outside $X\times\{0\}\times\mathbb Z/p'$,
+then no point $s_i+h_l-z$ is among the additions, by its first
+two coordinates. Membership of $z$ in $\mathcal T$ then forces
+$H_l-b\in K_{-j}$ for all $l\le\ell_-$. Thus the part of
+$\mathcal T$ outside this cylinder has relative mass at most $e^{-9993n^4}$,
+by the choice of the $H_l$ and the lower bound on $\tau$.
+Consequently $|\widehat{\mu_{\mathcal T}}|\ge1/2$ at each of
+the first-coordinate frequencies $n^i$, $0\le i\le n^4$,
+and at the middle frequency $1$. Indeed their real parts on the
+cylinder are at least $\cos(2\pi/32)$.
+
+The auxiliary Bohr set of (U18) is all of $G$, so its large spectrum
+is just zero. Every nonempty signed sum of the indicated frequencies
+is nonzero. A middle term cannot cancel, and among the powers
+the largest dominates the smaller ones while their total is less
+than $2n^{n^4}<p$. We may therefore take these frequencies first
+in the greedy procedure and then continue it to termination.
+By (U18) the list has size $O(\log(4/\tau))=O(n^4)$.
+Use the regular width of (U18) with a sufficiently large polynomial
+rank cap at least a large constant times $n^4$ and initial parent width $1/8$. That width is inverse polynomial
+in $n$ and at most $1/(8n)$ by the factors of $\lambda$.
+The resulting $J$ forces $j=0$ since $m<8n$ eventually.
+It also forces $x=0$, because while the successive distances
+are at most $1/(8n)$ they multiply by $n$ without wrapping.
+If $x\ne0$ the last distance would be at least
+$n^{n^4}/p\ge1/32$.
+
+\paragraph{Stability of the pair estimates.}
+For every $B$ in (U46) of rank $O(L^4)$ we have
+\[
+             \|(\varphi-\bar\varphi)*\mu_B\|_\infty
+                                             \le e^{-n^4/3}.
+\]
+Indeed the added indicator is bounded by the sum of $q\ell_+$
+translates of the last-coordinate window $1_{C_0}$, reflected
+if necessary. Each has mean $O(e^{-n^4})$ and all its nonconstant
+Fourier coefficients are $O(\log p'/\sqrt{p'})$. The bound
+$\sum|\widehat{\mu_B}|\le\exp(O(n^4\log n))$ proved above
+suffices. Hence (U46) carries over from $\bar\varphi$ to
+$\varphi$, and to $F=\varphi*\mu_J*\mu_J$ by averaging.
+Since $J$ fixes the first two coordinates, the last-coordinate
+estimate for $\bar\varphi$ also gives
+\[
+   \left\|F-\frac{d}{\alpha}1_D(x) f_j\right\|_\infty
+                                         \le e^{-n^4/4}.
+\]
+Here replacing $\bar d$ by $d$ costs at most
+$e^{-n^4/2}\max f_j/\alpha$. The same estimate holds with
+one copy of $\mu_J$. Thus the subgroup $j=0$ and $J$ still
+attain the respective bounds, and $F$ vanishes exactly off $D$
+in the first coordinate.
+
+The middle projection of $\varphi$ differs from $df_j$ uniformly
+by $O((m+\max f_j)e^{-n^4/2})$, and off the middle coordinate
+the Fourier coefficients of $\varphi$ are still $O(e^{-n^3})$.
+For the actual $P=\varphi*\mu_Y$ and $Q=F*\mu_Y$, Parseval
+therefore gives
+\[
+   \|P/d-f*\pi\|_2^2+\|Q/d-f*\pi\|_2^2
+                    \ll e^{-2n^3}/(\delta d^2)+e^{-n^4/2}.
+\]
+This proves (U44) as before and both sets $\{P>td\}$, $\{Q>td\}$
+differ from $\{j=0\}$ by ambient mass at most $e^{-n^3}$.
+Indeed $(f*\pi)(0)\sim4t$ and the other values are $o(t)$.
+The estimates of (U30) follow as above.
+
+Finally $Y$ and $F$ both require the first coordinate in $D$, so
+the exact support argument of (U45) holds with $a_1=0$.
+For $p_h$-probability $1-o(1)$ we have
+$h_x\ne0$, $h_j=0$ and $\pi_h(0)=1-o(1)$ by the same pair
+count. The uniform estimate for $F$ gives $\chi_h\sim2d^2$ and
+\[
+ \int_{\{j=0\}}R_h
+     =d^2\frac{|D\cap(D+h_x)|}{p\alpha^2}
+                 \sum_i\pi_h(i)\frac{f_{-i}^2}{m}
+                     +o(d^2)\sim d^2 .
+\]
+The change from this slice to $\{Q>td\}$ costs at most
+$s^2d^2e^{-n^3}$. The size test of (U36) again fails with
+$p_h$-probability at most $1/s^2$. This proves (U45) and all
+three tests for the actual selection.

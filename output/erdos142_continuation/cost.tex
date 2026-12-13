@@ -1,0 +1,200 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+\title{The cost of integer recurrences in the polynomial construction}
+\author{Private research note on Erd\H{o}s problem 142}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Allowing a general leading coefficient in the integer recurrence gives a shorter power-sum construction. A larger range of primes in the root-counting argument strengthens the lower estimate on the cost of this method. The resulting upper and lower estimates on the best coefficient within this class differ by a factor of order $\sqrt{\log k}$.
+\end{abstract}
+
+\section{The class of constructions}
+For $k\ge3$ let $r_k(N)$ be the largest cardinality of a subset of $[0,N)\cap\mathbb Z$ with no arithmetic progression of length $k$ and positive step. Put $n=\lceil\log_2 k\rceil$ and
+\[
+ B_k=\limsup_{N\to\infty}
+       \frac{\log(N/r_k(N))}{(\log N)^{1/n}}.
+\]
+Logarithms without a subscript are natural. We use the iteration in the companion note $\mathtt{lifts.tex}$ with terminal cost $\sigma=1$. At every stage $j=0,\ldots,n-2$ set $D=2^j$. In particular $2D<k$.
+
+Write $E$ for the forward shift on real sequences indexed by nonnegative integers, and $\Delta=E-1$. An admissible pair at degree $D$ consists of the following polynomials.
+\begin{itemize}
+\item $H$ is a nonzero integer polynomial of degree $r\le k$ divisible by $(z-1)^{D+1}$. Its leading coefficient can be any nonzero integer.
+\item $G$ is a monic real polynomial of degree at most $k$ with $G(1)=0$. For every real solution $x$ of $H(E)x=0$, the sequence of ordinary squares satisfies $G(E)(x^2)=0$. The same $G$ is used for all solutions.
+\end{itemize}
+Charge the full interval cost $a_j=\log C$ with $C=\|H\|_1/2$, where $\|H\|_1$ is the sum of absolute coefficients. The two coefficient signs have equal mass $C$ since $H(1)=0$. This integer is at least two since a difference of two distinct monomials has a simple root at one. The basic choice $H=(z-1)^{D+1}$, $G=(z-1)^{2D+1}$ gives $a_j=D\log 2$. Define
+\[
+ \mathcal A_k=\min n\left(2^{n-1}\prod_{j=0}^{n-2}a_j\right)^{1/n},   \tag{1}
+\]
+where admissible pairs may be chosen separately at each stage. The minimum exists by the well ordering of the possible integers $C$.
+
+\paragraph{Result.}
+We have $B_k\le\mathcal A_k$ for every fixed $k$. As $k\to\infty$,
+\[
+ k^{3/8}(\log k)^{3/2}\ll\mathcal A_k\ll k^{3/8}(\log k)^2.         \tag{2}
+\]
+The constants in (2) are absolute. The interval construction takes $N\to\infty$ first at each fixed $k$. Only the upper estimate transfers to $B_k$. The lower estimate uses both the prescribed charge and the common recurrence for all squares.
+
+\section{Clearing denominators on the original slots}
+We justify the general leading coefficient in (1). Replace $H$ by $-H$ if necessary so its leading coefficient is $A>0$. Suppose $x_0,\ldots,x_{k-1}$ lie in $[0,1/C)$ and have integral $(D+1)$st differences. All available entries of $H(E)x$ are integral by monic division by $(z-1)^{D+1}$. Their absolute values are below one by the coefficient masses. Thus they vanish, and forward substitution with $H/A$ gives a unique continuation from the original slots, including when $k=r$.
+
+Set $w=\Delta^{D+1}x$. It satisfies the recurrence $H(z)/(z-1)^{D+1}$ of degree $r-D-1$ and leading coefficient $A$. If the degree is zero, $w$ vanishes. Otherwise the first $r-D-1$ entries are among the original differences and hence integral. Induction gives
+\[
+                  A^i w_i\in\mathbb Z\qquad(i\ge0).
+\]
+Indeed, to compute $w_i$ at a later slot, divide an integer combination of earlier values by $A$. Multiplication by $A^i$ clears all their denominators.
+
+Factor $H=(z-1)^m V_0$ with $V_0(1)\ne0$. By the Euclidean algorithm and clearing denominators, choose $U,V\in\mathbb Z[z]$ and an integer $M_0>0$ with
+\[
+                 U(z)(z-1)^{D+1}+V(z)V_0(z)=M_0.
+\]
+Take a nonnegative integer $u$ bounding the indices of the terms of $U$, with $u=0$ allowed if $U=0$. Put $b=k+u$ and $M=A^b M_0$. Then
+\[
+ Mx_i\equiv P(i)\pmod1\quad(0\le i<k),
+ \qquad P=A^b V(E)V_0(E)x,\qquad \Delta^mP=0.                      \tag{3}
+\]
+Only $w_0,\ldots,w_{k-1+u}$ occur in the discarded term on these slots. The fixed denominator in (3) therefore suffices. The polynomial $P$ is defined on the entire continuation even though the congruence is used only on the original slots.
+
+\paragraph{Why the finite congruence suffices.}
+Use $d$ coordinates of the retained arc, delete the points within $d^{-1/8}$ of a multiple of $1/M$, and restrict the sum of squares to an interval of width $\exp(-d^{3/4})$. Consider any $k$-tuple in this restriction with integral $(D+1)$st differences in each coordinate. Continue each real word and write $S_i$ for the sum of its coordinate squares at slot $i$. The sequence $S_i-S_0$ satisfies $G$ and starts with $k$ values of magnitude at most $\exp(-d^{3/4})$. Thus
+\[
+ |S_i-S_0|\le(2+\|G\|_1)^i\exp(-d^{3/4}).
+\]
+For $0\le i\le T=\lfloor d^{3/4}/(2\log(2+\|G\|_1))\rfloor$ every coordinate is bounded in magnitude by $\sqrt{2d}$. The fixed linear combination defining each $P$ gives $|P(i)|=O(\sqrt d)$ up to $T/2$ for large $d$. Interpolate $P(Tt)$ at $t=\lfloor lT/(2m)\rfloor/T$ for $0\le l<m$. These nodes stay separated by at least $1/(4m)$, so the Lagrange basis derivatives on $[0,1/2]$ are bounded in terms of $m$. On the first $k$ slots the increments of $P$ are $O(\sqrt d/T)=O(d^{-1/4})$.
+
+By (3) and the gaps, those increments agree exactly with the real increments of $\{Mx_i\}$ on the original slots. Its $(D+1)$st differences are integers bounded in magnitude by $2^D$ times the maximum increment. They vanish for all sufficiently large $d$, giving real polynomiality of degree at most $D$.
+
+\paragraph{Transfer.}
+At this point Sections 5 and 6 of $\mathtt{lifts.tex}$ apply unchanged. In brief, use distinct primes $q_i$ in $[N^{1/d},16N^{1/d}]$ exceeding the fixed $M$. Independent uniform residue shifts of the integer inputs, followed by division by $q_i$, give coordinate grid fractions at least $1/C-O(d^{-1/8}+N^{-1/d})$. Selecting a most populous interval for the sum of squares costs $O(d^{3/4}+\log d)$ in logarithmic units. Thus the cost before radius selection is at most $d\log C+o(d)$ for the growing dimensions used there.
+
+The folded digits $q_i\{Mx_i\}$ preserve all input residues up to invertible affine changes. They form polynomial sequences of degree at most $D$ on any retained degree-$D$ word. A nonconstant word varies in some digit since $\prod_i q_i\ge N$. The sum of squared digits is then a nonconstant polynomial of degree at most $2D<k$, by its leading coefficient. Selecting a translate of a largest set of radii avoiding nonconstant polynomial words of degree at most $2D$ gives the recurrence (6) of $\mathtt{lifts.tex}$. Its optimization with the terminal singleton gives (1) as an upper estimate for $B_k$. All constants in this transfer may depend on the fixed polynomials and on $k$.
+
+\section{More choices of coefficients in the power-sum construction}
+For an integer $h\ge2$ set $R=8h^2$. To a vector $(c_0,\ldots,c_R)\in\{0,\ldots,R\}^{R+1}$ associate the $h$ integers
+\[
+               \sum_{i=0}^R c_i i^l\qquad(0\le l<h),
+\]
+where $i^0=1$ even at zero. For each $l$ there are at most $1+(R+1)R^{l+1}\le(R+1)^{l+2}$ values. Altogether the number of records is at most
+\[
+                  (R+1)^{h(h+3)/2}<(R+1)^{R+1}.
+\]
+Subtract two distinct vectors with the same record and use the differences as coefficients of a polynomial. Divide out any initial power of $z$. This gives a nonzero integer polynomial $P$ with nonzero constant term, degree $r_0\le R$, and $\|P\|_1\le R(R+1)$. Matching power sums makes the derivatives through order $h-1$ vanish at one, since the falling factorials are combinations of these powers. Division by a power of $z$ preserves this vanishing.
+
+Set $b=\lceil(D+1)/h\rceil$ and $H=P^b$. For distinct roots $\alpha_i$ of $P$ with multiplicities $m_i$, a common recurrence for the squares is
+\[
+        G(z)=\prod_{i\le j}(z-\alpha_i\alpha_j)^{b(m_i+m_j)-1}.
+\]
+Indeed the solutions of $H$ are spanned over the complex numbers by $t^l\alpha_i^t$ for $0\le l<bm_i$, as in Section 4 of $\mathtt{lifts.tex}$ after dividing by the leading coefficient. Products give the displayed multiplicities as sufficient bounds. The coefficients are real by conjugation and $G(1)=0$. If there are $v$ distinct roots, then
+\[
+ \deg G=b(v+1)r_0-v(v+1)/2\le2bR^2.
+\]
+Hence $2bR^2\le k$ suffices for admissibility, including $\deg H\le k$. The cost is at most $b\log(R(R+1))$ by submultiplicativity of the coefficient norm.
+
+\paragraph{Choice at each degree.}
+Put
+\[
+          W_j=(k/D)^{1/3},\qquad F_j=\min(D,W_j),
+          \qquad h=\lfloor F_j/8\rfloor .
+\]
+When $h\ge2$ take the construction above. Since $b\le3D/h$,
+\[
+          2bR^2\le384Dh^3\le(3/4)k.
+\]
+Also $h\ge F_j/16$ and $\log(R(R+1))\ll n$. When $h<2$, use the basic cost $D\log 2$ and note $F_j<16$. These choices give
+\[
+                         a_j\ll n D/F_j.                            \tag{4}
+\]
+Since $\log_2 k=n+O(1)$, we have
+\[
+ \sum_{j=0}^{n-2}\log_2(D/F_j)
+ =\sum_{j=0}^{n-2}\big(j-\min(j,(n-j)/3)\big)+O(n)
+ =3n^2/8+O(n).                                                      \tag{5}
+\]
+The sum of the minima differs by $O(n)$ from the area of a triangle with base $n$ and height $n/4$. Summing (4) in base-two logarithms and using (1) gives
+$\log_2\mathcal A_k\le3n/8+2\log_2 n+O(1)$, proving the upper estimate in (2).
+
+\section{The cost forced by roots of unity}
+Fix any admissible pair at degree $D$. First,
+\[
+                           C\ge D+1.                               \tag{6}
+\]
+Form two multisets of exponents by repeating each exponent according to its positive or negative coefficient mass in $H$. Both have size $C$. The vanishing derivatives at one give equal sums of falling factorials through degree $D$, hence equal power sums through degree $D$. If $C\le D$, Newton's identities successively give equality of all elementary symmetric functions. The monic polynomials with these multisets as roots would coincide, forcing $H=0$.
+
+Write $L=\log\|H\|_1$ and $h=D/L$, now a real number. We have $a_j=L-\log2\ge L/2$. Suppose first that $h$ is larger than an absolute constant. Put
+\[
+                        X=h\log h/8 .
+\]
+For every prime $X/16<p\le X$, write $a_p'$ for the multiplicity of the primitive $p$th roots in $H$, allowing zero. They have a common multiplicity since $\Phi_p(z)=1+\cdots+z^{p-1}$ is irreducible over the rationals by Eisenstein's criterion applied to $\Phi_p(1+z)$.
+
+\paragraph{A norm estimate at a primitive root.}
+Write $a=a_p'$ and
+\[
+ H(z)=(z-1)^{D+1}\Phi_p(z)^a J(z),\qquad
+ U(z)=H^{(a)}(z)/a!.
+\]
+Here $J$ is integral by division by monic polynomials, and $U$ is integral by the binomial formula. At each primitive $p$th root $\zeta$,
+\[
+          U(\zeta)=(\zeta-1)^{D+1}\Phi_p'(\zeta)^a J(\zeta)\ne0 .
+\]
+The product of $J(\zeta)$ over these roots is a nonzero integer, since it is the determinant of multiplication by $J$ on $\mathbb Z[z]/(\Phi_p)$, diagonalized over $\mathbb C$ by evaluation. Moreover $\prod_\zeta|1-\zeta|=p$, and $(\zeta-1)\Phi_p'(\zeta)=p\zeta^{p-1}$. Thus
+\[
+ p^{D+1+a(p-2)}
+ \le\prod_\zeta|U(\zeta)|
+ \le (k^a\|H\|_1)^{p-1}.                                          \tag{7}
+\]
+The upper bound uses $\binom{i}{a}\le k^a$ at every exponent $i\le k$ in $H$. In particular no monicity of $H$ enters (7).
+
+For large $h$ all these primes satisfy $\log p\ge(\log h)/2$ and $(p-1)L\le D\log h/8$. Dropping the extra exponent $a(p-2)$ in (7) gives
+\[
+ a_p'\ge\frac{(D+1)\log p-(p-1)L}{(p-1)\log k}
+                \gg\frac{D}{h\log k}.                             \tag{8}
+\]
+In particular each multiplicity is positive. The prime estimate in Section 6 of $\mathtt{lifts.tex}$ with lower endpoint $X/16$ gives $\gg X/\log X\gg h$ primes in this range.
+
+\paragraph{Distinct products of roots.}
+The common recurrence for squares annihilates products of two real solutions by polarization. Splitting into real and imaginary parts gives the same assertion for complex solutions. For distinct primes $p,q$ in the range above and primitive roots $\zeta,\xi$ of these respective orders, take the two solutions
+\[
+              t^{a_p'-1}\zeta^t,\qquad t^{a_q'-1}\xi^t .
+\]
+Their product requires multiplicity at least $a_p'+a_q'-1$ at $\zeta\xi$ in $G$. Indeed $E-\zeta\xi$ lowers the polynomial degree of that product by one, and the factors corresponding to any other root preserve the degree. The $(p-1)(q-1)$ products are distinct because a root whose order divides both $p$ and $q$ is one. All products have order $pq$, so different unordered prime pairs yield disjoint lists.
+
+There are $\gg h^2$ unordered pairs. Each gives $\gg h^2(\log h)^2$ roots, each of multiplicity at least $a_p'$ since $a_q'\ge1$. By (8),
+\[
+                 k\ge\deg G\gg\frac{D h^3(\log h)^2}{\log k}.       \tag{9}
+\]
+This is where the choice of a prime range of size proportional to $h\log h$ matters.
+
+\section{Summing the lower estimates}
+Use $D=2^j$, $W_j=(k/D)^{1/3}$ as in Section 3. Combining (9) with the elementary bounds for small $h$ gives the uniform estimate
+\[
+            h\ll\frac{W_j n^{1/3}}{(1+\log W_j)^{2/3}} .
+\]
+For $h$ above the fixed threshold in (9) and above $\sqrt{W_j}$, we have $\log h\gg1+\log W_j$, so (9) suffices. In the other cases use boundedness of $(1+\log W)^{2/3}/\sqrt W$ for $W\ge1$. Since $1+\log W_j$ is comparable to $n-j$ on the whole index range, this yields
+\[
+           a_j\ge L/2\gg(D/W_j)(n-j)^{2/3}n^{-1/3}.                 \tag{10}
+\]
+
+Let $m=\lfloor n/4\rfloor$. For $0\le j\le m$ use (6), giving $a_j\gg j+1$. In this range $D/F_j\le 2^{1/3}$ since $4j\le n$ and $\log_2 k>n-1$. For $m<j\le n-2$ we have $4j>n$ and $F_j=W_j$, so use (10). Taking logarithms gives
+\[
+ \begin{aligned}
+ \sum_{j=0}^{n-2}\log_2 a_j
+ &\ge \sum_{j=0}^{n-2}\log_2(D/F_j)+\log_2((m+1)!)\\
+ &\quad+\frac23\log_2((n-m-1)!)
+       -\frac{n-m-2}{3}\log_2 n-O(n)\\
+ &=\frac{3n^2}{8}+\frac n2\log_2 n-O(n).
+ \end{aligned}
+\]
+Here the late factors $n-j$ run from $n-m-1$ down to two. We used (5) and the integral estimate $\log(l!)=l\log l+O(l)$. Finally (1) gives
+\[
+                 \log_2\mathcal A_k\ge
+                 3n/8+\tfrac32\log_2 n-O(1).
+\]
+Together with $n=\log_2 k+O(1)$ this proves (2).
+
+\paragraph{Scope.}
+The lower bound applies to the optimized expression (1), with a singleton at the terminal stage. It leaves open the effect of different terminal estimates, other charges such as the separate first-degree filter, and arguments that need a square recurrence only for the sequences actually retained. The upper bound supplies a construction coefficient for each fixed length. It gives no matching estimate for arbitrary progression-free sets.
+\end{document}

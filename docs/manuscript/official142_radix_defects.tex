@@ -1,0 +1,170 @@
+\section{Doubling a digit and representing every small defect}
+\label{sec:official142-radix-defects}
+
+Fix $k\ge3$, let $r=r_k$, $r(0)=0$, $m=r(N)$ and $\rho=m/N$.
+Let $A\subset[0,N)$ be $k$-term-progression-free and put
+$D=2|A|-r(2N)$. For a positive integer $q$ let $\nu_A(q)$ denote
+the maximum number of triples in $A$ with
+$|a+c-2b|=q$ whose sets of sites are pairwise disjoint.
+Repetitions within a triple are allowed for now. Write $w_+=\max(w,0)$.
+We claim that
+\[
+ \begin{aligned}
+   2k\nu_A(q)&\ge
+   \big(D-\min\{r(q\lceil N/q\rceil-N),\,2r(N-q\lfloor N/q\rfloor)\}\big)_+
+                      &&(q\ge1),\\
+   2k\big(\nu_A(q)+\nu_A(2q)\big)&\ge D &&(1\le q\le N).
+ \end{aligned}                                                       \tag{D95}
+\]
+In particular the first estimate has no error for any divisor of $N$.
+It also applies to the even offsets missed by the odd defects in (D54).
+The proof of the second line selects a family disjoint across both
+types of defect.
+
+\paragraph{The change of digits.}
+For $a=qu+v$ with $0\le v<q$, take the two images
+\[
+                    2qu+v,\qquad (2u+1)q+v.                          \tag{D96}
+\]
+All images are distinct, by recovering the low digit and dividing the
+higher digit by two with remainder. They belong to an interval of length
+$2N+q\lceil N/q\rceil-N$ starting at zero. Each image $t$
+is congruent to $a$ modulo $q$ and has error $t-2a\in(-q,q]$.
+For three consecutive terms of an image progression, let $a,b,c$
+be their source sites in order. The integer $a+c-2b$ is divisible
+by $q$ and has absolute value strictly below $2q$, by the error
+bound. In a nonconstant image progression of length $k$, not all
+these second differences vanish. Otherwise the sources form a
+progression, which cannot be constant since a source has only two
+images, and cannot be nonconstant by the assumption on $A$.
+
+Select such a progression whenever one exists and delete both
+images of all its sources. Each selection costs at most $2k$
+images and gives one of the required triples. When no progression
+remains, splitting the interval at $2N$ bounds the number of
+remaining images by $r(2N)+r(q\lceil N/q\rceil-N)$.
+Alternatively start by discarding $A\cap[q\lfloor N/q\rfloor,N)$,
+losing at most $2r(N-q\lfloor N/q\rfloor)$ images. The rest fit in
+$[0,2N)$. This proves the first line.
+
+For $q\le N$ keep both images except that whenever the second
+image would be at least $2N$ replace it by $(2u-1)q+v$.
+The new image is nonnegative since the replacement subtracts
+$2q\le2N$. The errors now lie in $(-2q,q]$, so every second
+difference of the sources of a progression belongs to
+\[
+                         \{0,\pm q,\pm2q\}.                          \tag{D97}
+\]
+First resolve collisions by selecting each coincident pair and
+deleting both images of each of its sources. Such a pair must
+come from two second images, with the same low digit and high
+digits $u$ differing by one. Its sources differ by $q$ and hence
+give a triple of defect $q$ by repeating one source. Now use the
+progression selection as before. Each step still costs at most
+$2k$ images, counting multiplicities. This proves (D95).
+
+\paragraph{Distinct source sites.}
+For integers $h$ let $R_A(h)$ count the ordered pairs in $A^2$
+of difference $h$. In any one of the selections for $q$, including
+the collision steps, let $B(q)$ count the steps involving a repeated
+source within an image progression or a collision. For $1\le q$
+set
+\[
+ \mathcal H_q=\{q\}\ \cup\
+ \left\{q/j+lq:
+     1\le j<k,\ j\mid q,\ -2\le l\le1,\ l\in\mathbb Z,\
+     q/j+lq\ne0\right\}.
+\]
+Then
+\[
+  B(q)\le\sum_{h\in\mathcal H_q}R_A(h),\qquad
+  \sum_{q\ge1} B(q)^2\le (4k)^2 E(A).                              \tag{D98}
+\]
+Here one may choose the selection procedure separately at each $q$.
+Indeed the two images of a single source differ by $q$ in absolute
+value. If that source repeats in a selected increasing progression
+its step is $q/j$ for some $1\le j<k$. Two adjacent terms with
+different sources exist since $k\ge3$. Their directed source
+difference $h$ is congruent to $q/j$ modulo $q$ and has absolute
+value below $2q$, since the error difference has absolute value
+below $3q$. This proves membership in $\mathcal H_q$, also allowing
+$h=q$ for a collision. Selected pairs are disjoint across steps.
+Finally $|\mathcal H_q|\le4k$ and a fixed nonzero $h$ belongs to at
+most $4k$ such lists since each possible multiplier determines $q$.
+Use Cauchy--Schwarz and $\sum_h R_A(h)^2=E(A)$.
+
+\paragraph{A consequence at any exceptional scale.}
+Suppose $0<\epsilon\le1$, $r(2N)\le(2-\epsilon)m$ and
+$|A|\ge(1-\epsilon/8)m$. Choose an integer $s\ge2$ with
+$r(s)\ge8/\epsilon$ and put $H=\lfloor N/(2s)\rfloor$.
+Use the set of offsets
+\[
+ \mathcal Q=\{q\ge1:\ |N-jq|\le H
+                           \text{ for some integer }j\ge1\}.
+\]
+It includes $[1,H]$ and $[N-H,N+H]$ on integer sites.
+For $q\in\mathcal Q$ there are at least $\epsilon m/(4k)$
+disjoint selections with defect $q$. For all $1\le q\le N$
+there are at least this many with defect either $q$ or $2q$.
+Indeed $D\ge3\epsilon m/4$ and $r(H)\le\epsilon m/8$
+by the product in (D2). One of the two error lengths in (D95)
+is at most $H$ on $\mathcal Q$.
+
+For each offset in $\mathcal Q$ use the first procedure, and for
+the other offsets through $N$ use the second. Except at
+\[
+     O_{\epsilon,k}\big(E(A)/m^2\big)
+                      \ \le\ m\rho^{1/3-o(1)}                       \tag{D99}
+\]
+offsets, we obtain at least $\epsilon m/(8k)$ pairwise disjoint
+ordered $k$-tuples of distinct source sites. Each tuple has all
+second differences as in (D97), with at least one nonzero, and
+only $0,\pm q$ are needed on $\mathcal Q$. This follows by
+(D98) with threshold $\epsilon m/(8k)$ and then (E18).
+The last bound is for fixed $k,\epsilon$ as $N\to\infty$.
+
+For fixed $\eta>0$, if we restrict to $q\ge\eta N$ we may
+also require distinct residues in all retained tuples, after
+increasing the exceptional count by $O_{\epsilon,k,\eta}(E(A)/m^2)$.
+Indeed the number of source sites lost on keeping one per
+residue is at most $\sum_{1\le j\le1/\eta} R_A(jq)$.
+The sum over $q$ of the squares of these bounds is
+$O_\eta(E(A))$ by the same argument as in (D98).
+Use thresholds $\epsilon m/(16k)$ for both losses, discarding
+each tuple that meets a deleted source. Thus reduction modulo
+$q$ gives at least $\epsilon m/(8k)$ disjoint modular progressions
+with distinct terms at every remaining $q\in[\eta N,N+H]$.
+
+\paragraph{Simultaneous small subsets.}
+For a finite set $C$ write
+$V(C)=\{|a+c-2b|:a,b,c\in C\}$. Under the same density loss,
+for all sufficiently large $N$ there are
+$\gg_{\epsilon,k}(m/\log N)^{1/3}$ pairwise disjoint subsets
+$C$ of $A$, each of size $O_{\epsilon,k}(m^{2/3}(\log N)^{1/3})$,
+such that simultaneously
+\[
+       \mathcal Q\subseteq V(C),\qquad
+       V(C)\cap\{q,2q\}\ne\varnothing\quad(1\le q\le N).           \tag{D100}
+\]
+Indeed let $J=\lfloor(\epsilon m/(16k\log N))^{1/3}\rfloor$,
+which tends to infinity by (P2). Independently color each source
+site uniformly with one of $J$ colors. For each $1\le q\le N+H$
+fix the disjoint triples already obtained at that offset,
+allowing repetitions within a triple. For a specified color,
+each triple has probability at least $J^{-3}$ of lying entirely
+in it, independently across these triples. The probability of no
+success is at most
+$\exp(-\epsilon m/(4kJ^3))\le N^{-4}$.
+A union bound over offsets and colors proves simultaneous coverage
+for some coloring. At least half its classes have size at most
+$2m/J$, giving (D100).
+
+These implications give tests in the reverse direction. For
+example, suppose $|A|\sim r(N)$ and at some $q=q(N)$ with
+$|N-jq|=o(N)$ for positive integers $j=j(N)$, deletion of $o(m)$
+sites can eliminate all triples with defect $q$. Then
+$r(2N)\sim2r(N)$ along this sequence, by the first line of (D95)
+and the product bound on the error. The same conclusion holds
+without the proximity condition if $q\le N$ and one can eliminate
+both defects $q,2q$. These arguments leave open whether such
+offsets always exist.

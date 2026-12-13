@@ -11,63 +11,25 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.evidence import results
 
 
 def build_dashboard_html() -> str:
     # 1. Load latest checkpoint
     checkpoint_paths = sorted((ROOT / "checkpoints").glob("AUTONOMOUS_CHECKPOINT_*.json"))
-    checkpoint_name = checkpoint_paths[-1].name if checkpoint_paths else "AUTONOMOUS_CHECKPOINT_20261024.json"
-    cp_file = ROOT / "checkpoints" / checkpoint_name
-    tracked_hashes = 0
-    if cp_file.exists():
-        try:
-            cp_data = json.loads(cp_file.read_text(encoding="utf-8"))
-            tracked_hashes = len(cp_data.get("file_sha256", {}))
-        except Exception:
-            pass
-
-    # 2. Collect verifier results
-    results_dir = ROOT / "verification/results"
-    results_list = []
-    total_checks = 0
-
-    if results_dir.exists():
-        for res_file in sorted(results_dir.glob("*.json")):
-            try:
-                data = json.loads(res_file.read_text(encoding="utf-8"))
-                name = res_file.stem
-                status = data.get("status", "unknown")
-                date = data.get("date", "2026-10")
-                scope = data.get("scope", "")
-
-                c = data.get("checks")
-                checks_count = 0
-                if isinstance(c, int):
-                    checks_count = c
-                elif isinstance(c, dict):
-                    checks_count = sum(v for v in c.values() if isinstance(v, int))
-                else:
-                    tot = data.get("total_checks") or data.get("counts")
-                    if isinstance(tot, int):
-                        checks_count = tot
-                    elif isinstance(tot, dict):
-                        checks_count = sum(v for v in tot.values() if isinstance(v, int))
-
-                total_checks += checks_count
-                results_list.append({
-                    "name": name,
-                    "status": status,
-                    "date": date,
-                    "checks": checks_count,
-                    "scope": scope[:140] + ("..." if len(scope) > 140 else "")
-                })
-            except Exception:
-                pass
-
-    # Sort results by date / name descending
-    results_list.sort(key=lambda r: (r["checks"], r["name"]), reverse=True)
-
-    results_json = json.dumps(results_list)
+    cp_data = json.loads(checkpoint_paths[-1].read_text(encoding="utf-8"))
+    tracked_hashes = len(cp_data["file_sha256"])
+    table = ROOT / "verification/results/OFFICIAL142_CUTOFFS_20261212.json"
+    runs = json.loads(table.read_text(encoding="utf-8"))["runs"]
+    intervals = {k: [[x + 1 for x in row["extremizer"]] for row in rows]
+                 for k, rows in runs.items()}
+    results_list = results(ROOT)
+    total_checks = sum(row["checks"] or 0 for row in results_list)
+    results_list.sort(key=lambda row: (row["date"], row["name"]), reverse=True)
+    results_json = json.dumps(results_list).replace("<", r"\u003c")
 
     html = f"""<!DOCTYPE html>
 <!-- SPDX-License-Identifier: Apache-2.0 -->
@@ -103,7 +65,8 @@ def build_dashboard_html() -> str:
         --card-bg: rgba(28, 28, 30, 0.85);
         --card-border: rgba(255, 255, 255, 0.12);
         --ink: #f5f5f7;
-        --muted: #86868b;
+        --muted: #aeadba;
+        --apple-blue: #69b6ff;
         --blue-subtle: rgba(0, 113, 227, 0.2);
         --green: #30d158;
         --green-bg: rgba(48, 209, 88, 0.15);
@@ -297,7 +260,7 @@ def build_dashboard_html() -> str:
       gap: 24px;
     }}
     @media (max-width: 768px) {{
-      .calc-grid {{ grid-template-columns: 1fr; }}
+      .calc-grid {{ grid-template-columns: minmax(0,1fr); }}
     }}
     .control-group {{
       margin-bottom: 16px;
@@ -363,15 +326,25 @@ def build_dashboard_html() -> str:
     }}
     td.mono {{ font-family: var(--mono); }}
     tr:hover td {{ background: var(--blue-subtle); }}
-    .status-badge {{
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 600;
-      background: var(--green-bg);
-      color: var(--green);
+
+    .pill {{ overflow-wrap: anywhere; max-width: 100%; }}
+    td:first-child {{ max-width: 24rem; overflow-wrap: anywhere; }}
+    td:last-child {{ min-width: 18rem; }}
+    td a {{ color: var(--apple-blue); }}
+    @media (max-width: 600px) {{
+      body {{ padding: 20px 16px; }}
+      .nav-bar {{ gap: 8px 14px; }}
+      h1 {{ font-size: 32px; }}
+      .card {{ padding: 16px; }}
     }}
+    .interval-controls {{ display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; }}
+    .interval-controls select {{ font: inherit; color: inherit; background: var(--bg); padding: 3px 10px; border-radius: 6px; }}
+    #interval-length {{ flex: 1; min-width: 130px; accent-color: var(--apple-blue); }}
+    #interval-points {{ display: flex; flex-wrap: wrap; gap: 5px; margin: 20px 0 14px; }}
+    #interval-points span {{ display: grid; place-items: center; width: 34px; height: 34px; font: 14px var(--mono); border-radius: 7px; background: var(--bg); color: var(--muted); }}
+    #interval-points .chosen {{ background: #0960b5; color: white; font-weight: bold; }}
+    .interval-caption {{ margin-top: 6px; color: var(--muted); font-size: 14px; }}
+    .interval-caption a {{ color: var(--apple-blue); }}
     .search-input {{
       padding: 8px 14px;
       border-radius: 10px;
@@ -389,45 +362,58 @@ def build_dashboard_html() -> str:
   <div class="container">
     <header>
       <div class="badge-row">
-        <span class="pill open"><span class="dot"></span> Target: OPEN</span>
-        <span class="pill alert"><span class="dot"></span> Oct 21 Claims: WITHDRAWN</span>
-        <span class="pill pass"><span class="dot"></span> Verifiers: EXIT 0</span>
-        <span class="pill"><span class="dot"></span> {checkpoint_name}</span>
+        <span class="pill pass"><span class="dot"></span> Local bound proved externally</span>
+        <span class="pill open"><span class="dot"></span> Official #142 open</span>
+        <span class="pill open"><span class="dot"></span> Independent proof open</span>
+        <span class="pill"><span class="dot"></span> {cp_data["checkpoint_date"]}</span>
       </div>
       <h1>Erdős 142 Research Dashboard</h1>
       <p class="subtitle">
-        Auxiliary identities, mathematical obstructions, parameter cones, and finite verifier evidence for the local density increment target <code>r<sub>4</sub>(N) = o(N / log N)</code>.
+        How many integers can we keep in an interval without making an arithmetic progression of length <em>k</em>? Explore finite examples and the gap between the proposed bounds.
       </p>
       <div class="nav-bar">
         <a href="https://github.com/mangeshraut712/erdos142">GitHub Repository</a>
-        <a href="../CURRENT_STATUS.md">Current Status</a>
-        <a href="../NEXT_AUTONOMOUS_ACTION.md">Next Action</a>
+        <a href="STUDY.md">Study guide</a>
+        <a href="../output/pdf/envelopes.pdf">Construction PDF</a>
+        <a href="../output/pdf/powers.pdf">Upper estimate PDF</a>
+        <a href="../output/pdf/window.pdf">Density windows PDF</a>
         <a href="../OPEN_LEMMAS.md">Open Lemmas</a>
         <a href="../PROOF_DEPENDENCIES.md">Proof Dependencies</a>
-        <a href="audits/MULTISCALE_BOHR_OVERLAPS_20261024.md">Latest Audit (MS24)</a>
+        <a href="audits/LOCAL_TARGET_20261211.md">External bound</a>
       </div>
     </header>
 
+    <h2 class="section-title">Explore progression-free sets</h2>
+    <section class="card" aria-label="Interval explorer">
+      <div class="interval-controls">
+        <label>Progression length <em>k</em>
+          <select id="progression-length"><option>3</option><option>4</option><option>5</option></select>
+        </label>
+        <label for="interval-length">Interval size <em>N</em> = <strong id="length-label">9</strong></label>
+        <input type="range" id="interval-length" min="1" max="125" value="9">
+      </div>
+      <div id="interval-points" role="img"></div>
+      <strong id="interval-summary" aria-live="polite"></strong>
+      <p class="interval-caption">Blue positions form the selected set. <span id="interval-scope"></span>
+      <a href="../verification/results/OFFICIAL142_CUTOFFS_20261212.json">Source records</a></p>
+    </section>
+
     <div class="stats-grid">
       <div class="stat-card">
-        <b>3,000,000+</b>
-        <span>Finite Checks Verified</span>
+        <b>{total_checks:,}</b>
+        <span>Finite checks reported in artifacts</span>
       </div>
       <div class="stat-card">
         <b>{tracked_hashes}</b>
         <span>Tracked File SHA-256 Digests</span>
       </div>
       <div class="stat-card">
-        <b>12+</b>
-        <span>Verified Theorems &amp; Bounds</span>
-      </div>
-      <div class="stat-card">
-        <b>0</b>
-        <span>Target Counterexamples Found</span>
+        <b>{len(results_list)}</b>
+        <span>Archived result files</span>
       </div>
     </div>
 
-    <h2 class="section-title">Proof Architecture &amp; Active Obstructions</h2>
+    <h2 class="section-title">The notebook’s independent proof attempt</h2>
     <div class="card">
       <div class="pipeline-wrapper">
         <div class="pipeline-row">
@@ -452,8 +438,8 @@ def build_dashboard_html() -> str:
           </div>
           <span class="p-arrow">&rarr;</span>
           <div class="p-node" onclick="showNode('p5')">
-            <h4>5. Local Target</h4>
-            <p>r<sub>4</sub>(N) = o(N/log N) [OPEN]</p>
+            <h4>5. Phase selection</h4>
+            <p>Uniform gain on eligible hosts remains open</p>
           </div>
         </div>
         <div id="pipeline-detail" class="detail-box">
@@ -495,20 +481,20 @@ def build_dashboard_html() -> str:
             <span class="calc-val" id="val-deg">0.0720</span>
           </div>
           <div class="calc-row">
-            <span>Quartic Residual Bound (R<sub>4</sub> &le; 3a<sup>4</sup>)</span>
-            <span class="calc-val" id="val-r4">0.000123</span>
+            <span>Balanced indicator energy (U = wa(1 &minus; a))</span>
+            <span class="calc-val" id="val-energy">0.033120</span>
           </div>
           <div class="calc-row">
-            <span>Target Gain Divergence Gap F<sub>&epsilon;</sub>(a) &rarr; &infin;</span>
-            <span class="calc-val" style="color: var(--red);">UNACHIEVABLE VIA K</span>
+            <span>Bound on |&lang;&psi;, Kf&rang;| / a<sup>3/2</sup> for bounded inputs</span>
+            <span class="calc-val" id="val-ratio">2.70</span>
           </div>
         </div>
       </div>
     </div>
 
-    <h2 class="section-title">Verified Artifact Matrix</h2>
+    <h2 class="section-title">Historical verifier results</h2>
     <div class="card">
-      <input type="text" id="filter-input" class="search-input" placeholder="Search verifier name or keyword..." onkeyup="filterTable()">
+      <input type="text" id="filter-input" class="search-input" placeholder="Search verifier name or keyword..." aria-label="Filter by date, scope, name or status" oninput="filterTable()">
       <div class="table-container">
         <table id="verifier-table">
           <thead>
@@ -528,24 +514,58 @@ def build_dashboard_html() -> str:
   </div>
 
   <script>
+    const intervals = {json.dumps(intervals)};
+    const progression = document.getElementById("progression-length");
+    const lengthInput = document.getElementById("interval-length");
+    function showInterval() {{
+      const k = Number(progression.value);
+      const rows = intervals[k];
+      lengthInput.max = rows.length;
+      const n = Number(lengthInput.value);
+      document.getElementById("length-label").textContent = n;
+      const chosen = new Set(rows[n - 1]);
+      const points = document.getElementById("interval-points");
+      points.replaceChildren();
+      for (let i = 1; i <= n; i++) {{
+        const point = document.createElement("span");
+        point.textContent = i;
+        if (chosen.has(i)) point.className = "chosen";
+        points.append(point);
+      }}
+      document.getElementById("interval-summary").textContent =
+        chosen.size + " of " + n + " positions selected (" + (100 * chosen.size / n).toFixed(1) + "%).";
+      points.setAttribute("aria-label", Array.from(chosen).join(", "));
+      document.getElementById("interval-scope").textContent = n <= 16
+        ? "The Python checker independently verifies optimality for this interval."
+        : "The Python checker verifies the witness. Optimality here relies on the recorded search.";
+    }}
+    progression.addEventListener("change", showInterval);
+    lengthInput.addEventListener("input", showInterval);
+    showInterval();
+
     const verifierData = {results_json};
 
     function populateTable(items) {{
       const tbody = document.getElementById("table-body");
-      tbody.innerHTML = items.map(r => `
-        <tr>
-          <td class="mono"><strong>${{r.name}}</strong></td>
-          <td><span class="status-badge">${{r.status}}</span></td>
-          <td>${{r.date}}</td>
-          <td class="mono"><strong>${{r.checks.toLocaleString()}}</strong></td>
-          <td>${{r.scope}}</td>
-        </tr>
-      `).join("");
+      tbody.replaceChildren();
+      for (const r of items) {{
+        const row = tbody.insertRow();
+        const link = document.createElement("a");
+        link.href = "../verification/results/" + encodeURIComponent(r.name) + ".json";
+        link.textContent = r.name;
+        row.insertCell().append(link);
+        const status = row.insertCell();
+        status.textContent = r.status;
+        if (r.status === "passed") status.style.color = "var(--green)";
+        row.insertCell().textContent = r.date;
+        row.insertCell().textContent = r.checks == null ? "—" : r.checks.toLocaleString();
+        row.insertCell().textContent = r.scope;
+      }}
     }}
 
     function filterTable() {{
       const q = document.getElementById("filter-input").value.toLowerCase();
-      const filtered = verifierData.filter(r => r.name.toLowerCase().includes(q) || r.scope.toLowerCase().includes(q));
+      const filtered = verifierData.filter(r => [r.name, r.scope, r.status, r.date].some(v => v.toLowerCase().includes(q)));
       populateTable(filtered);
     }}
 
@@ -553,8 +573,8 @@ def build_dashboard_html() -> str:
       p1: "<strong>Step 1: Host Progression Setting.</strong> Let A &sub; Z_p be cyclically 4-AP-free, localized to an approximate Bohr host &Omega; with density a = |A &cap; &Omega;| / |&Omega;| and indicator u = 1_A - a 1_&Omega;.",
       p2: "<strong>Step 2: Quadratic Frame Certificate.</strong> Frame certificate |&lang;u, &phi;&rang;| with tent weight w(x, h). Retains exact cubic terms and authentic diagonals.",
       p3: "<strong>Step 3: Pointwise Hole Annihilation (PC24 / MS24).</strong> B(v) K(v, c) &equiv; 0. Any extension vertex v with occupied pair c &sub; A must be outside A, otherwise four occupied points form a forbidden 4-AP.",
-      p4: "<strong>Step 4: Spatial Decoupling &amp; Bilinear Ceiling (BP24).</strong> Because B(v) = 0 on row support of K, u(v) = -a identically. This forces &lang;u, Kf&rang; = -a &lang;g, f&rang;, establishing |E[&psi; Kf]| &le; 6w a^(3/2) &le; 6 a^(3/2). The ratio is bounded; no divergent super-critical gain exists.",
-      p5: "<strong>Step 5: Local Target r_4(N) = o(N / log N).</strong> OPEN. The October 21 closure was withdrawn. The missing step is proving quadratic phase selection without passing through the incidence operator K."
+      p4: "<strong>Step 4: Spatial Decoupling &amp; Bilinear Ceiling (BP24).</strong> Because B(v) = 0 on row support of K, u(v) = -a identically. This forces &lang;u, Kf&rang; = -a &lang;g, f&rang;, establishing |E[&psi; Kf]| &le; 6w a^(3/2) &le; 6 a^(3/2). The ratio stays bounded for inputs of magnitude at most one.",
+      p5: "<strong>Phase selection remains open.</strong> Low completion mean gives an increment for every fixed number of linear constraints. Uniform phase selection on general mixed hosts remains open."
     }};
 
     function showNode(id) {{
@@ -573,18 +593,29 @@ def build_dashboard_html() -> str:
       const ceiling = 6 * w * Math.pow(a, 1.5);
       const norm = Math.sqrt((72 * a * w) / p);
       const deg = 2 * a * w;
-      const r4 = 3 * Math.pow(a, 4);
+      const energy = w * a * (1 - a);
 
       document.getElementById("val-ceiling").innerText = ceiling.toFixed(4);
       document.getElementById("val-norm").innerText = norm.toFixed(4);
       document.getElementById("val-deg").innerText = deg.toFixed(4);
-      document.getElementById("val-r4").innerText = r4.toFixed(6);
+      document.getElementById("val-energy").innerText = energy.toFixed(6);
+      document.getElementById("val-ratio").innerText = (6 * w).toFixed(2);
     }}
 
     document.getElementById("range-a").addEventListener("input", updateCalc);
     document.getElementById("range-w").addEventListener("input", updateCalc);
     document.getElementById("range-p").addEventListener("input", updateCalc);
 
+    document.querySelectorAll(".p-node").forEach(node => {{
+      node.tabIndex = 0;
+      node.setAttribute("role", "button");
+      node.addEventListener("keydown", event => {{
+        if (event.key === "Enter" || event.key === " ") {{
+          event.preventDefault();
+          node.click();
+        }}
+      }});
+    }});
     populateTable(verifierData);
     updateCalc();
   </script>

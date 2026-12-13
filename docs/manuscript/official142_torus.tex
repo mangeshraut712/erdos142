@@ -1,0 +1,368 @@
+\section{A two-dimensional torus construction}
+\label{sec:official142-torus}
+A bounded function with nonuniform curvature allows some digit
+coordinates to wrap. We obtain the lower estimate
+\[
+ \limsup_{N\to\infty}\frac{\log(N/r_3(N))}{\sqrt{\log N}}
+                  \le 2\sqrt{\log(32/9)} <2\sqrt{2\log2}.           \tag{T1}
+\]
+The construction applies to every $k\ge3$ since it avoids three terms.
+For $k\ge5$, (P2) gives a stronger exponent. The comparison in (T1)
+concerns the rates derived here.
+
+\paragraph{The two sheets.}
+Write $\mathbb T=\mathbb R/\mathbb Z$. Represent every point of
+$\mathbb T^2$ uniquely by $z=(u+s)/2$ with $u\in[0,1)^2$ and
+$s\in\{0,1\}^2$. For this paragraph write $S=u_1+u_2$ and $t=u_1$.
+Keep sheet $(0,0)$ on the set
+\[
+ T=\{1/4\le S\le7/4 \text{ and } (S\le5/4\text{ or }t\ge1/2)\}.
+\]
+Also keep sheet $(1,1)$ on $E=T\cap\{S>5/4\}$. Write $G$ for these
+points of the torus. Area in $(S,t)$ has unit Jacobian. On
+$1/4\le S\le5/4$ the ordinary square slices have total area
+$1-(1/4)^2/2-(3/4)^2/2=11/16$. On $5/4<S<3/2$ the two retained
+widths total one, giving $1/4$. On $3/2<S<7/4$ they total $2(2-S)$,
+giving $3/16$. Thus the normalized Haar measure is
+\[
+                       \alpha=\mu(G)=(|T|+|E|)/4=9/32.              \tag{T2}
+\]
+
+For a torus progression $z_0,z_1,z_2$ in $G$, index its projected
+points by $u_j$ and put $S_j=u_{j,1}+u_{j,2}$, $t_j=u_{j,1}$.
+Write $D f=f(z_0)+f(z_2)-2f(z_1)$ and $\Delta f=f(z_0)-f(z_2)$.
+The coordinates of $\delta=Du$ are integers of magnitude at most one.
+Since $\delta+s_0+s_2-2s_1\equiv0\pmod2$, equal endpoint sheets
+force $\delta=0$. Different endpoint sheets force both coordinates
+of $\delta$ to be odd, and at least one endpoint lies over $E$.
+The choice $\delta=(-1,-1)$ would force
+$S_1=(S_0+S_2+2)/2>(5/4+1/4+2)/2=7/4$.
+If $\delta$ has opposite signs, $S_1=(S_0+S_2)/2$. Both endpoint
+sums cannot exceed $5/4$ in this case: all three first coordinates
+would belong to $[1/2,1)$, forcing $|Dt|<1$. Thus $5/4$ lies
+between the endpoint sums and $|S_1-5/4|\le|\Delta S|$.
+
+\paragraph{A function with vanishing transverse curvature.}
+Put $a=S-5/4$ and on $G$ use the function
+\[
+                   F=64 S+16a^2+a^2 t^2.
+\]
+It is bounded by an absolute constant $K$, and $|a|\le1$.
+In the case $\delta=(1,1)$, $DF\ge128-2(16+1)>1$.
+For opposite signs in $\delta$, the last term loses at most
+$2a_1^2$ with $a_1=S_1-5/4$, so that $DF\ge8(\Delta S)^2-2a_1^2
+\ge6(\Delta S)^2$. In the remaining case $\delta=0$, the coordinates
+$(S,t)$ of the midpoint are the ordinary averages. On the
+line segment between the projected endpoints, for every real $(b,c)$
+the second directional derivative of $16a^2+a^2t^2$ satisfies
+\[
+ (32+2t^2)b^2+8atbc+2a^2c^2\ge b^2+a^2c^2.
+\]
+Indeed $8|atbc|\le16t^2 b^2+a^2c^2$ and $0\le t\le1$.
+Integrate the derivative in direction $(\Delta S,\Delta t)/2$
+over the segment parameter $q\in[-1,1]$ with weight $1-|q|$.
+Its integral is the centered second difference. The weighted mean
+of $(a_1+q\Delta S/2)^2$ is at least $a_1^2$ by symmetry.
+Consequently $DF\ge((\Delta S)^2+a_1^2(\Delta t)^2)/4$.
+The polynomial formula used on this segment extends to the whole
+rectangle, so no convexity of $T$ is needed.
+
+Let $\|x\|_{\mathbb T}$ denote distance to the nearest integer.
+Use the unimodular map $U(w_1,w_2)=(w_1+w_2,w_1)$.
+For a torus progression of step $h\theta$ in one block, write
+$(v_1,v_2)=U(4h\theta)$. The factor four comes from doubling
+the torus representatives to obtain $u$ and taking the difference
+of endpoints two steps apart. In particular
+$\|v_1\|_{\mathbb T}\le|\Delta S|$ and
+$\|v_2\|_{\mathbb T}\le|\Delta t|$.
+For every progression whose block has $DF<1$ we have proved
+\[
+ 4 DF\ \ge\ \|v_1\|_{\mathbb T}^2+a_1^2\|v_2\|_{\mathbb T}^2.
+\]
+For opposite signs this also uses $|a_1|\le|\Delta S|$ and
+$\|v_2\|_{\mathbb T}\le1/2$. All blocks have nonnegative defect.
+
+\paragraph{An ellipsoid determined by the midpoint.}
+Use $r$ independent copies of the block. Conditional on belonging to
+$G$, the random variable $S$ has bounded density, as the widths of
+its vertical slices are bounded. Thus $-\log|S-5/4|$ has finite
+nonnegative mean. Markov's inequality gives an absolute $D>0$ such
+that in $G^r$, with relative probability at least $3/4$, one has
+$\prod_{j=1}^r |S_j-5/4|\ge e^{-Dr}$, where $j$ now indexes blocks.
+Also, the sum of the $r$ functions $F$ has conditional variance at most
+$rK^2$ by independence. Chebyshev's inequality puts at least $3/4$
+of the mass in an interval of length $4K\sqrt r$. The intersection
+of these two conditions therefore has relative mass at least $1/2$.
+Subdivide that interval into slabs of width at most $W$.
+For $0<W<1/2$ some slab contains a measurable set $H\subseteq G^r$
+obeying the product condition and
+$\mu(H)\gg\alpha^r W/\sqrt r$.
+
+Take $x,\theta$ independently uniform in $\mathbb T^{2r}$ and keep
+the integers $n\in[1,N]$ for which $x+n\theta\in H$. For a given
+center $n$ and integer $h>0$ with both $n\pm h\in[1,N]$, condition
+on the midpoint $y=x+n\theta\in H$. Conditional on the actual $y$,
+the step parameter $\theta$ remains uniform by translation invariance.
+If both endpoints are selected, the sum of all $DF$ is at most
+$2W<1$. Applying $U$ in each block, the random pairs
+$(v_{j,1},v_{j,2})=U(4h\theta_j)$ are jointly Haar-uniform.
+They must satisfy
+\[
+ \sum_{j=1}^r\big(\|v_{j,1}\|_{\mathbb T}^2
+                +a_j^2\|v_{j,2}\|_{\mathbb T}^2\big)\le8W,
+ \qquad a_j=S(y_j)-5/4 .
+\]
+The centered lift of this event lies inside a Euclidean ellipsoid of
+volume $(8\pi W)^r/(r!\prod_j|a_j|)$. The ball formula follows
+by Gaussian integration in polar coordinates. Since $r!\ge(r/e)^r$
+and $y$ satisfies the product condition, the conditional probability
+of both endpoints being selected is at most $(C_0 W/r)^r$ for an
+absolute $C_0$. There are at most $N^2$ center-step pairs. The expected
+number of selected integers is $N\mu(H)$ and the expected number
+of their nonconstant three-term progressions is at most
+$N^2\mu(H)(C_0 W/r)^r$.
+
+Choose $W=rN^{-1/r}/(2C_0)$ and $r$ nearest to
+$\sqrt{\log N/\log(1/\alpha)}$. Then $W<1/2$ for large $N$.
+Removing one point from each surviving progression yields a
+progression-free set. For some $x,\theta$ its size is at least
+$(1-2^{-r})N\mu(H)\gg N\sqrt r\,\alpha^r N^{-1/r}$.
+Rounding the optimizing real $r$ changes $r\log(1/\alpha)+(\log N)/r$
+by $o(1)$. In particular there is an absolute constant $c>0$ such that
+\[
+ r_3(N)\ge c N(\log N)^{1/4}
+          \exp\{-2\sqrt{\log(32/9)\log N}\}                         \tag{T3}
+\]
+for all sufficiently large $N$, which implies (T1).
+
+\paragraph{A dimension-independent restriction on block density.}
+Let $G_0\subseteq\mathbb T^b$ have boundary of Haar measure zero
+and mass $\gamma$. Suppose a real function on $G_0$ has nonnegative
+defect along all three-term progressions on every sufficiently large
+odd-prime grid in $G_0$, and that zero defect there forces the
+endpoints to coincide. The preceding block has this property. On an
+odd-prime grid its sum $S$ cannot equal $5/4$, so the bound for $DF$
+forces $4h\theta=0$ when $DF=0$, and multiplication by four is invertible.
+We claim that
+\[
+ \gamma^{1/b}\le\inf_{s>0} e^{s/3}\frac{1-e^{-s}}{s}
+             \le e^{2/3}(1-e^{-2})/2<0.85.                          \tag{T4}
+\]
+This limits the possible volume of such fixed blocks as $b$ increases.
+
+Indeed put $C=G_0\cap(\frac1p\mathbb Z/\mathbb Z)^b$. Of the
+$|C|^d$ words in $C^d$, fix a largest class with the same
+multiplicities of every letter. It has at least $|C|^d/(d+1)^{|C|}$
+words, all with the same coordinate sum of function values.
+In a progression in this class, all coordinate defects vanish,
+so the three words coincide.
+
+For completeness, let $B\subseteq\mathbb F_p^n$ avoid nonconstant
+three-term progressions. Viewed on $B^3$ over $\mathbb F_p$ the tensor
+\[
+        \prod_{i=1}^n\big[1-(x_i+z_i-2y_i)^{p-1}\big]
+\]
+is one exactly on the diagonal $x=y=z$. Its monomials have total
+degree at most $n(p-1)$, so each has degree at most $n(p-1)/3$ in at
+least one of $x,y,z$. Assign each monomial to one such variable and
+collect terms with the same monomial in that variable. The polynomial
+becomes a sum of at most $3M$ terms, each a function of one variable
+times a function of the other two, with
+\[
+ M=\#\{a\in\{0,\ldots,p-1\}^n:\textstyle\sum_i a_i\le n(p-1)/3\}
+        \le \left[t^{-(p-1)/3}\sum_{j=0}^{p-1} t^j\right]^n,
+ \quad 0<t<1.
+\]
+A diagonal tensor with $|B|$ nonzero entries requires at least $|B|$
+such terms. If a putative sum uses $r_x,r_y,r_z$ terms of the three
+orientations and $r_x<|B|$, choose a vector orthogonal to the $r_x$
+functions of $x$ with at least $|B|-r_x$ nonzero coordinates. In the
+homogeneous linear system there are at least this many free
+coordinates and one can set all of them equal to one. Contracting in
+$x$ now gives a diagonal matrix of rank at least $|B|-r_x$, whereas
+the $r_y+r_z$ surviving terms each have rank at most one. This proves
+the required count, including the immediate case $r_x\ge|B|$.
+
+Apply the bound $|B|\le3M$ to the class above with $n=bd$.
+Take $d$th roots and let $d\to\infty$ at fixed $p$. Then set
+$t=e^{-s/p}$, divide the resulting one-coordinate bound by $p$,
+and send $p\to\infty$. The grids approximate the volume since the
+boundary has measure zero. The limit of the geometric sum divided
+by $p$ is $(1-e^{-s})/s$, proving (T4).
+
+\subsection*{A slanted region and a lift by coprime moduli}
+
+A different choice of the two sheets strengthens the exponential
+constant in (T1). It also improves the first step of the recursion
+(P1). With $t=u_1$, $S=u_1+u_2$ as above, put $J=S+t=2u_1+u_2$.
+Fix $0<\eta<1/10$. Use the zero sheet on
+$T'=\{1/3\le J\le8/3\}$ and duplicate it on
+$E'=T'\cap\{J>2+\eta\}$, obtaining $G'_\eta$. When $0\le w\le1$,
+the areas of $\{J<w\}$ and $\{J>3-w\}$ both equal $w^2/4$, by the
+intercepts of the triangles at opposite corners. Hence its Haar mass
+$\beta_\eta$ satisfies
+\[
+       \beta_\eta=\beta-O(\eta),\qquad
+       \beta=\tfrac14\big(1+1/4-3(1/3)^2/4\big)=7/24.              \tag{T5}
+\]
+Indeed the diagonal $J=2+\eta$ sweeps a region of area $O(\eta)$.
+
+For differing endpoint sheets again $\delta=Du\in\{-1,1\}^2$.
+A negative wrap in both coordinates would yield
+$J_1=(J_0+J_2+3)/2>(2+1/3+3)/2=8/3$. For $\delta=(-1,1)$,
+denote the endpoint on the duplicated sheet by $e$ and the other
+by $v$. We have $t_e>2+\eta-S_e$ and $t_v>S_v-1$, since
+the second coordinate of $v$ is less than one. Also
+$t_e+t_v=2t_1-1<1$, whence $S_e-S_v>\eta$.
+Thus $DS\ge0$ always. Whenever $DS=0$ and $Dt=-1$, the endpoint
+sums differ by more than $\eta$.
+
+\paragraph{Curvature on the well-separated slices.}
+Put $I=[1,3/2]$, $w(S)=\operatorname{dist}(S,I)^2$ and
+$g(t)=8t+t^2$. On the unit square $0\le w\le1$, $0\le g\le9$.
+With $C=1000$, $A=10000$, use
+\[
+   F_0=A S+C S^2+w(S)g(t),\qquad F'=B F_0+g(t),\quad B=32/\eta^2 .
+\]
+The range of $F'$ has length $O(B)$ with absolute implied constant.
+We verify that every different-sheet triple has $DF'>1$.
+For $\delta=(1,1)$ the bound $DF_0\ge2A-8C-18$ suffices.
+For $\delta=(-1,1)$ we also have
+$t_e+t_v>S_e+S_v-2=2S_1-2$ and $t_e+t_v<1$, whence $S_1<3/2$.
+Moreover $J_e>2$ implies $S_e>1$. Thus $w(S_1)\le(\Delta S)^2$.
+The last term of $F_0$ loses at most $18w(S_1)$, giving
+$DF_0\ge(C/2-18)(\Delta S)^2$. Since $|\Delta S|>\eta$ and
+$Dg\ge-18$, this proves the claim in this case.
+
+For $\delta=(1,-1)$ write $w_1=w(S_1)$. The midpoint sum $S_1$
+is the ordinary average, and $Dg\ge8-2=6$. Distance to $I$ is
+$1$-Lipschitz, so the departures of $w(S_0),w(S_2)$ from $w_1$
+are at most $\sqrt{w_1}|\Delta S|+(\Delta S)^2/4$.
+It follows that
+\[
+ DF_0\ge (C/2-9/2)(\Delta S)^2+
+                    6w_1-18\sqrt{w_1}|\Delta S|\ge0 .
+\]
+The last inequality uses $18\sqrt{w_1}|\Delta S|\le
+3w_1+27(\Delta S)^2$. Thus $DF'\ge Dg>1$.
+
+If $\delta=0$ we claim
+\[
+ 4DF'\ge B(\Delta S)^2+(1+B w_1)(\Delta t)^2.                    \tag{T8}
+\]
+On each smooth piece $w''\ge0$, $|w'|\le2\sqrt w$ and $|g'|\le10$.
+The directional Hessian of $CS^2+w(S)g(t)$ at direction $(b,c)$ is
+at least $2C b^2-40\sqrt w|bc|+2wc^2\ge b^2+wc^2$.
+The first derivatives match at the two boundaries of $I$. The
+segment integration from the proof of (T3) thus applies piecewise.
+Since $w$ is convex, its mean under the symmetric triangular kernel
+is at least $w_1$. We obtain $4DF_0\ge(\Delta S)^2+w_1(\Delta t)^2$.
+Also $Dg=(\Delta t)^2/2$, proving (T8).
+
+Conditional on membership in $G'_\eta$, the probability of $S\in I$
+is $p+O(\eta)$ for $p=3/7$. Indeed for $1<S<3/2$ the limiting
+single and extra sheet widths are respectively $2-S$ and $S-1$,
+and the total unnormalized area of the limiting template is $7/6$.
+The density of $S$ is bounded uniformly for small $\eta$. Consequently
+$1_{S\notin I}(-\log\operatorname{dist}(S,I))$, defined to be zero
+inside $I$, has uniformly bounded expectation. Take
+$r$ nearest to $\sqrt{\log N/\log(1/\beta)}$ and $\eta=1/r$.
+With relative probability at least $3/4$ in $(G'_\eta)^r$ the number
+of coordinates with $S_j\in I$ is at most $pr+O(\sqrt r)$, by the
+binomial variance bound. With probability at least $3/4$,
+the product of distances to $I$ over the other coordinates is at
+least $e^{-D r}$ for an absolute $D$, by Markov's inequality.
+Both conditions imply
+\[
+    \prod_{j=1}^r \sqrt{w(S_j)+1/B}\ \ge\ e^{-D' r}B^{-pr/2}.
+\]
+Here $O(\sqrt r)\log B=O(r)$, and all constants are independent of
+$r$. Chebyshev's inequality also gives relative probability at least
+$3/4$ for $\sum F'$ to lie in an interval of length $O(B\sqrt r)$.
+The three conditions intersect in relative mass at least $1/4$.
+Pigeonhole a width-$W$ slab in this window, retaining absolute
+mass $\gg\beta_\eta^r W/(B\sqrt r)$ of good points.
+
+Repeat the random midpoint and deletion argument of (T3).
+A progression in the slab has all blocks on equal endpoint sheets
+when $2W<1$. By (T8), the torus pairs
+$(v_{j,1},v_{j,2})=U(4h\theta_j)$ at an actual retained midpoint
+must then satisfy
+\[
+ \sum_j\bigl(B\|v_{j,1}\|_{\mathbb T}^2+
+              (1+B w(S_j))\|v_{j,2}\|_{\mathbb T}^2\bigr)\le8W .
+\]
+The ellipsoid volume is at most
+$(C_1W/(r B^{1-p/2}))^r$ by the product condition, with $C_1$
+absolute. Choose $W=r B^{1-p/2} N^{-1/r}/(2C_1)$, which tends to
+zero. The expected progression count is then at most $2^{-r}$
+times the expected set size. Deleting one point per progression
+retains density $\gg\beta^r\sqrt r\,B^{-p/2}N^{-1/r}$, since
+$\beta_\eta^r\gg\beta^r$. Now $B=32r^2$ and $1/4-p/2=1/28$, giving
+\[
+ r_3(N)\gg N(\log N)^{1/28}
+                \exp\{-2\sqrt{\log(24/7)\log N}\}.                 \tag{T6}
+\]
+
+\paragraph{Using the larger block inside the polynomial recursion.}
+Fix $k\ge3$ and put $n=\lceil\log_2 k\rceil$. For all such $k$ the
+conclusion (P2) holds with the improved constant
+\[
+ c'_n=c_n\left[\frac{\log(24/7)}{2\log2}\right]^{1/n}.             \tag{T7}
+\]
+We use a different path to the quadratic radius set to retain the gain
+in (T5) when $n\ge3$.
+
+For fixed $\eta$ take $d=2r$ nearest, among positive even integers,
+to $t_0(\log N)^{1/n}$ for an arbitrary fixed $t_0>0$, and set
+$P=N^{1/d}$. Choose distinct odd primes $q_i\in[P,16P]$,
+$1\le i\le d$. Their supply follows from the elementary binomial
+coefficient argument for (E3), which gives
+$\gg P/\log P$ primes there. This exceeds $d$ for large $N$.
+Represent an integer $a$ in the torus grids by
+$z_i=(x_i+a)/q_i\bmod1$, with $x_i$ independent uniform integers
+modulo $q_i$. For each fixed $a$, the $z_i$ are independent uniform
+grid points. The product grid in a pair counts $G'_\eta$ with
+probability $\beta_\eta+O(1/P)$ uniformly in the pair. Its planar
+polygonal boundaries cross $O(q_i+q_j)$ rectangles of the grid,
+each of area $1/(q_iq_j)$. Thus across all blocks the mass is
+$(1+o(1))\beta_\eta^r$, since $r/P\to0$.
+
+On all grid points in $(G'_\eta)^r$, restrict the three real sums
+$\sum S$, $\sum S^2$, $\sum t$ to respective slabs of widths
+$1/2$, $\eta^2/8$, $1/4$. Each sum has range $O(r)$. Successive
+pigeonhole selections give a subset of grid mass
+$\gg_\eta r^{-3}\beta_\eta^r$. In any integer progression whose
+terms lie in this subset, each consecutive triple has total $DS$
+at most one, whereas a positive $DS$ contributes two and all the
+others are nonnegative. Hence each block has $DS=0$. Now its
+$D(S^2)=(\Delta S)^2/2$, so the second slab excludes every block
+with $Dt=-1$. All surviving $Dt$ are zero or one, and the last
+slab forces every $Dt=0$. Together these equalities give $Du=0$
+in every coordinate of each consecutive triple.
+
+Write $v_i=q_i u_i$ for the resulting integer digits,
+where the projected coordinate is $u_i=2z_i\bmod1$ in $[0,1)$.
+The radius $\sum_i v_i^2$ belongs to $[T]$ for
+$T=1+\sum_i(q_i-1)^2$. Exactly as in (P1), pigeonhole a translate
+of a largest $R_{k,2}(T)$ set of radii. This costs a relative factor
+of at most $(2T-1)/R_{k,2}(T)$ independently of the fixed slabs.
+Averaging the independent $x_i$ gives a choice selecting at least
+\[
+             \gg_\eta N r^{-3}\beta_\eta^{d/2}
+                            \frac{R_{k,2}(T)}{2T-1}
+\]
+integers. If these included a nonconstant $k$-term progression, all
+its coordinate digits would be ordinary integer progressions by the
+slab argument. At least one is nonconstant: otherwise its positive
+step would be divisible by all the distinct odd $q_i$, whose
+product is at least $N$. The radius would then be a nonconstant
+polynomial of degree two or less on the $k$ slots, contrary to the
+choice of the radius set.
+
+Here $\log T\sim2(\log N)/d$. Thus this first step of (P1) costs
+$d\log(1/\beta_\eta)/2+O_\eta(\log d)$ in log density before the
+quadratic radius loss. Use the degree-two induction already proved
+after (P1), minimize in $t_0$, and then let $\eta\downarrow0$.
+This replaces the first $D\log2=\log2$ in that recurrence by
+$\log(24/7)/2$ while preserving the other factors, yielding (T7).

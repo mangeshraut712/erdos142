@@ -1,0 +1,441 @@
+\section{Concentration after independent shifts of all rows}
+\label{sec:row-erasure}
+
+We retain the hypotheses, notation and choice of $n$ in
+(H14)--(H26). We strengthen (H32) to a moment of a smoothed
+intersection. In addition, the intersection must correlate with
+the large values of a smoothed copy of the original indicator.
+Both tests use a single neighborhood chosen before the rows.
+The key point is that we can afford to change a small fraction
+of the rows. Requiring every row to remain unchanged in a
+coupling would increase the cost of the frequency selection.
+
+\paragraph{Statements.}
+Write $p_h=X_h/\chi_h$ in this section, using $p_h$ for a
+density rather than a weight. Put
+\[
+ w_0=L^\eta(\log L)^2,\qquad
+ T=\frac{L^{1-\eta}}{\log L},\qquad
+ b=\lfloor\alpha n/100\rfloor,\qquad l=n-b .
+\]
+For a collection of usable differences of $\mathbb P_n$-mass
+$1-o(1)$ there is an allowed regular neighborhood $D$ for
+each such $h$, with inherited widths at most $\lambda w_V/128$.
+With
+\[
+       f_h=p_h*\mu_D,\qquad F=\varphi*\mu_D^{*2}
+\]
+we have, for a constant $c_\eta>0$,
+\[
+ \left(\mathbb E_{y,y'\in V_h}
+           [\beta (f_h\circ f_h)(y-y')]^l\right)^{1/l}
+                         \ge \exp(c_\eta k).                      \tag{H33}
+\]
+In particular the same inequality holds at order $n$.
+There is also a point $y\in V_h$ and an integer $0\le j\le w_0$
+with a set $B\subseteq y-V$
+such that
+\[
+ \begin{gathered}
+       |B|/|V|\ge\exp(-2n(1+j)),\qquad F\le d e^w,\\
+  \int p_h(x)\,\mathbb E_{z\in B}
+                 F(x+z)1_{\{F(x+z)>e^jTd\}}\,dx\ge0.001 e^j d .
+ \end{gathered}                                                     \tag{H34}
+\]
+The deficit of $B$ in this test is $O(L^{1+\eta}(\log L)^2)$.
+The other source is the intersection itself, of relative
+density at least $\rho d^2$ in $B_1$.
+
+\paragraph{Deleting arbitrary positions.}
+A sequence of $l$ rows is called good if every prefix satisfies
+(H22), it has at least $\alpha n$ hits in (H24) using the
+prefixes of this sequence, and its last intersection satisfies
+\[
+                        D_l\ge d^l\exp(ns/3).                    \tag{H35}
+\]
+We claim that with probability $1-o(1)$ under $\mathbb P_n$
+every subsequence obtained by deleting $b$ positions is good.
+The number of subsequences to test is at most
+$(en/b)^b=\exp(o(n))$, for example by expanding $(1+b/n)^n$.
+The lower bound for $D_n$ used in (H22) holds apart from
+probability $e^{-AL^2}$ and implies that bound for all the
+prefixes under consideration. The upper bounds for $C_{Y_j}$
+hold simultaneously by exchangeability and the individual
+error $e^{-16rs\log L}$ in the proof of (H22).
+
+By (H20), $\mathbb E_n Z(h)^r=M_{n+r}/M_n\le e^{16rs\log L}$,
+so we may also impose $Z(h)\le e^{32s\log L}$ at cost $o(1)$.
+For a fixed subsequence its law restricted to this last event
+is bounded, relative to $l$ uniform rows, by
+\[
+    \exp(32bs\log L-ns)
+      \prod_{j<l}\frac{P_j(s_{j+1})^2}{d^2\beta} .                 \tag{H36}
+\]
+Indeed the unused rows insert $Z(h)^b$ in (H21). When $D_l>0$
+all rows are in $B_1+V$. On failure of (H35) the product is
+at most $\beta^{-l}\exp(2ns/3)$, so the probability is at most
+$\exp(32bs\log L-ns/3)(1+\varepsilon)^l$.
+Under the prefix bounds, failure of the hit count costs at most
+\[
+  \exp(32bs\log L-ns)(1.01)^l
+    \exp(32s\alpha n\log L)\sum_{j\le\alpha n}\binom lj .
+\]
+This is the successive integration in (H24). Both bounds are
+$\exp(-\Omega(n))$, since $s\ge\log1.06$ and
+$\alpha\log L=1/256$. This proves the claim after the union
+bound. Thus except for a set of $h$ of mass $o(1)$ the
+conditional probability of the claim is at least $0.99$.
+
+\paragraph{A coupling with independent smoothing.}
+For each remaining usable $h$ take the posterior of (H25).
+Set $\epsilon_1=\delta_0=\alpha/10^5$ and
+$\lambda_1=\epsilon_1/(100R)$. In the construction (U124)
+choose the final $J$ with regularity error $\epsilon_1$
+by (U2), retaining the same initial widths. The proof of
+(U124) holds pointwise before averaging, so the conclusion
+still holds. Choose $D$ on this same list with initial
+widths $\lambda_1 w_J/128$, using (U2) at the usual error.
+These widths have only polynomial loss. The inherited bound
+for $D$ follows from $w_J\le\lambda v_1/8$ on these axes
+and $w_V\ge\lambda v_1/16$, since $\lambda_1\le\lambda/2$
+for large $L$. The relations for unmarked additions remain
+valid with these smaller widths. Thus $D$ is allowed in
+(H19), giving the cap on $F$ in (H34).
+
+Write $Q_h$ for the conditional law of all $n$ rows given $h$.
+Let $Q'_h$ be obtained by adding independent shifts of law
+$\mu_D^{*2}$ to all rows, independently of the original rows.
+There is a coupling of these laws with expected number of
+different positions at most
+\[
+                      (26\delta_0+o(\delta_0))n .                \tag{H37}
+\]
+Indeed, given the other $n-1$ rows, write $r_*$ for the
+predictive density of one row, and $e_*$ for its error as
+in (H26). We have $\mathbb E e_*\le\delta_0$ by exchangeability.
+For any event $U$ compare its probabilities under $r_*$
+and $r_* *\mu_D^{*2}$. Both laws are supported on $B_1^+$
+so first intersect $U$ with that set. The test
+$D_*=1_U-1_U*\mu_D^{*2}$ has absolute value at most one and
+norm $\|D_*\|_2\le 2\sqrt{(1+\varepsilon)\beta}$.
+Insert $\kappa_h$, then the signed kernel $K_J$, then remove
+$\kappa_h$ as in (H5). This costs at most $10e_*+o(\delta_0)$,
+uniformly in $U$, by the multiplier error there and
+$\|r_*\|_\infty\le1/(\rho d^2\beta)$. Also
+$\|D_* *K_J\|_\infty\le16\epsilon_1$, using translation
+of one copy of $\mu_J$ as in (H8). Taking the supremum and
+averaging proves the claimed bound per position before
+smoothing any other rows.
+
+Change the law one coordinate at a time. The total variation
+cost of each change is at most the preceding bound, since
+the smoothings already made in other positions commute with it
+and contract total variation. The two consecutive laws agree
+on the other positions. Conditional on them, couple the old
+and new entries to agree on the minimum of the two probability
+masses at every point and distribute the remaining masses
+independently. This changes a single entry with probability
+equal to the joint total variation distance. Composing these
+conditional transitions and summing the costs proves (H37).
+
+By Markov and the definition of $b$, with $Q'_h$-probability
+at least $0.9$ there is a good subsequence of length $l$.
+Indeed on the event that the original tuple passes every
+deletion test and at most $b$ positions were changed we can
+choose $l$ unchanged positions. Only the marginal law $Q'_h$
+is used below. In particular, independence of the added shifts
+is a property of its construction, with no such claim about
+the coupling in (H37).
+
+\paragraph{The moment after smoothing.}
+By exchangeability under $Q'_h$ the probability that the
+first $l$ rows are good is at least $0.9/\binom nb=\exp(-o(n))$.
+Generate these rows in two stages. First take $y$ uniform
+on $V_h$ and generate $l$ independent rows of density
+$f_h(\cdot-y)$ conditionally on $y$. Then add a further
+independent uniform element of $D$ to each entry. Denote
+the first-stage entries by $u_i$ and the second-stage
+entries by $s_i$.
+
+For $j<l$ use $Y_j$ formed from the past $s_i$. If
+$D_j\ge e^{-AL^2}$ put
+\[
+               G_j=1_{\{P_j>td\}}*\mu_D,
+\]
+and otherwise set $G_j=0$. Conditional on all $u_i$ and
+the preceding second-stage shifts, $G_j(u_{j+1})$ is the
+probability of a hit with the stated prefix size. Count in
+$N_*$ just those hits for which $G_j(u_{j+1})<\alpha^2/2$.
+At each position the conditional expectation of
+$(1/\alpha)^{1_{\rm counted}}$ is at most $1+\alpha/2$.
+Multiplying these conditional bounds gives
+\[
+  \Pr(N_*\ge\alpha n/2)
+        \le \exp(-(\alpha n/2)\log(1/\alpha)+\alpha n/2)
+        =o\left(1/\tbinom nb\right).                               \tag{H38}
+\]
+The last comparison uses $\log\binom nb\le b\log(en/b)$.
+Thus the event
+$\#\{j<l:G_j(u_{j+1})\ge\alpha^2/2\}\ge\alpha n/2$
+has probability at least $0.8/\binom nb$.
+
+Change the first-stage law to independent uniform points of
+$B_1^+$, keeping the same second-stage smoothing. For each
+past, (H19) and $1_{\{P_j>td\}}\le P_j/(td)$ give
+$\int G_j^k\le\beta L^{-\theta k/2}$. Thus the conditional
+chance of passing the last test at any one position is at most
+$(2/\alpha^2)^k L^{-\theta k/2}\le e^{-(\theta/4)k\log L}$.
+A union bound over sets of indices gives probability at most
+$2^l e^{-(\theta/8)k\alpha n\log L}=\exp(-\Omega_\eta(nk))$.
+Write $\beta_1=|B_1^+|/M$. The squared norm of the likelihood
+ratio of the original two-stage law of $(\boldsymbol u,\boldsymbol s)$
+to this comparison law is
+\[
+                \mathbb E_{y,y'\in V_h}
+                    [\beta_1(f_h\circ f_h)(y-y')]^l .             \tag{H39}
+\]
+Indeed the second conditional distributions cancel. Expand
+the square of the first-stage mixture and integrate its
+independent coordinates, all supported in $B_1^+$.
+Cauchy--Schwarz on the event just found gives a lower bound
+$\exp(\Omega_\eta(nk))$ in (H39). Since
+$\beta_1\le(1+\varepsilon)\beta$, this proves (H33).
+
+\paragraph{Returning to one original indicator.}
+Use (H35) on a good subsequence and exchangeability again.
+Conditionally on $h,y$, the second-stage rows have density
+$(p_h*\mu_D^{*2})(\cdot-y)$. For a candidate point $y'\in V$
+its chance of passing one row is $dR_h(y-y')$, where
+\[
+                 R_h(z)=\frac1d\int p_h(x) F(x+z)\,dx .
+\]
+The $l$ rows are conditionally independent. Averaging the
+surviving fraction, then using (H35), gives
+\[
+ \mathbb E_{y\in V_h,\,y'\in V} R_h(y-y')^l
+       \ge (0.9/\tbinom nb)\exp(ns/3)\ge\exp(ns/4) .             \tag{H40}
+\]
+Fix a $y$ achieving at least this last mean over $y'$.
+
+We first remove a large upper tail. For $w_0\le u\le w$,
+\[
+         \Pr_{z\in y-V}(R_h(z)>e^u)\le e^{-4nu}.                 \tag{H41}
+\]
+Otherwise let $B'$ be the exceptional set. Put
+$Q(x)=\mathbb E_{z\in B'} F(x+z)$, a translate of an
+average using a subset of $V$, and put $p=\lceil8L/u\rceil$.
+We have $\int p_h Q>e^u d$. Jensen on the support of $X_h$
+gives
+\[
+           \int Q^p\ge \chi_h(e^u d)^p
+                     \ge\beta(e^{u/2}d)^p
+\]
+for large $L$, since $\chi_h\ge\rho d^2\beta$.
+Apply the many-point selection proving (H3) with this $p$
+in place of $k$, $e^w$ as the height ratio and $e^{u/2}/2$
+in place of $t_1$. Translation of the argument of $Q$ does
+not change this test. The support calculation allows both
+copies of $\mu_D$. The respective entropy deficits are
+$O(pw)$ and $O(p(nu+w))=O(pnu)$ since the relative size of
+the averaging set exceeds $e^{-4nu}$. The proof of (H2)
+now gives a log gain $\gg u$ with
+\[
+       O(p^2wnu\log L)=O(L^3 w(\log L)/u)
+\]
+additions, only $O(L^3 w/u)$ marked. The spectral insertion
+error is still $o(1)$ since $pw=O(L\log L)$.
+These costs qualify for (H1) because $u^2\ge w_0^2=L^\eta w\log L$.
+Even the prospective total is $O(L^3(\log L)^2)$.
+This proves (H41).
+
+As $R_h\le e^w$, integration of the upper tail by (H41)
+bounds the contribution of $R_h>e^{w_0}$ to the mean of
+$R_h^l$ by
+\[
+ e^{(l-4n)w_0}+\int_{w_0}^w l e^{(l-4n)u}\,du=o(1).
+\]
+The part below $1.01$ contributes at most $1.01^l$,
+which is $o(e^{ns/4})$ by $s\ge\log1.06$.
+Partition the rest into bins
+$1.01 e^j\le R_h<1.01 e^{j+1}$ for integers $0\le j\le w_0$,
+intersected with $R_h\le e^{w_0}$. Some bin $B$ has relative
+size at least $e^{-2n(1+j)}$. Otherwise these bins together
+contribute at most
+$\sum_{j\ge0}e^{-2n(1+j)}(1.01 e^{j+1})^l=o(1)$, contrary
+to (H40). Fix that bin and index.
+
+\paragraph{A relative form of sampling.}
+For any test $D_0$ taking values in $[0,1]$ use the experiment
+of (U111) and put $a_0=\int D_0(p*b)$,
+$a_1=\int D_0(p*b*H)$. Then
+\[
+     \ell(\sqrt{a_0}-\sqrt{a_1})^2
+               \le\mathsf h(p*H)-\mathsf h(p).                  \tag{H42}
+\]
+Use $D_0$ in place of the indicator in the proof of (U38) defining $g$ and
+$g_{\boldsymbol y'}$ there. Under the product of the marginals
+of $S_{i+1},\boldsymbol y'$, the exponential of
+\[
+   \ell\big[t g_{\boldsymbol y'}(S_{i+1})-
+           \log(1+(e^t-1)g(S_{i+1}))\big]
+\]
+has mean at most one for all real $t$. Indeed, condition on
+$S_{i+1}$, use independence and bound $e^{tx}$ by
+$1+(e^t-1)x$ on $[0,1]$. The entropy inequality in the proof
+of (U38), followed by Jensen for the logarithm, gives
+\[
+     \ell[t a_0-\log(1+(e^t-1)a_1)]\le I_i
+                         \le\mathsf h(p*H)-\mathsf h(p).
+\]
+Bound the logarithm by $(e^t-1)a_1$ and take
+$t=\log(a_0/a_1)$ for positive means. Then
+$a_0\log(a_0/a_1)-a_0+a_1\ge(\sqrt{a_0}-\sqrt{a_1})^2$
+by $z\log z-z+1\ge0$ at $z=\sqrt{a_0/a_1}$. Zero means
+follow by taking limits in the bound for arbitrary $t$.
+
+At each update (U114) use (H42) twice, keeping the old noise
+$b$ both times, first with $p$, then with $p*H_i$.
+The second entropy gain is at most the first by (U112), and
+the new sum law is $p*b*H_i*H_i$. Use (H42) once per final
+step. The Cauchy--Schwarz argument in (U113) now bounds the
+change of the square root of any test mean by
+$2\sqrt{D_A(J_0+1)/\ell_0}$. The entropy cost bound
+$3\ell_0 D_B$ still applies.
+
+\paragraph{Discarding moderate values of the smoothed indicator.}
+Suppose
+$\int (p_h*\mu_B)\min(F,e^jTd)>1.008 e^j d$.
+Use the relative version of (U113) on $p_h,\mu_B$ with
+$\ell_0=\lceil10^{10} T D_A(J_0+1)\rceil$ and $W,m$
+as in (U120). The shifted supports fit in $B_1^+$ and $y-V^+$,
+so $D_A\ll L$ and $D_B\ll n(1+j)$. For the test
+$\min(F/(e^j T d),1)$ the square root of the mean changes
+by at most $10^{-4}/\sqrt T$. Since
+$(\sqrt{1.008}-10^{-4})^2>1.007$, the final sum law has
+mean of $F$ at least $1.007 e^j d$.
+
+Here one must preserve a gain near one, so the factor four
+from absolute interpolation would be too costly. Instead apply
+the interpolation argument of (U40) with nodes $1$ and
+$B_0' j^4$ for $1\le j\le m$, where $B_0'=10^5$.
+The coefficient at $1$ is
+$\prod_{j=1}^m(1-1/(B_0' j^4))^{-1}\le\exp(4/B_0')$.
+The other coefficients are the old ones multiplied by
+$1/(1-B_0' j^4)$. Thus the sum of absolute coefficients is
+at most $\exp(4/B_0')+4/(B_0'-1)<1.001$.
+By polynomial interpolation at zero of $x\mapsto z^x$
+the error is bounded by
+$|\log z|^{m+1} (B_0')^m(m!)^4/(m+1)!$ for $0<z\le1$.
+In (U124) use precision parameter $100m$ in place of $m$,
+keeping the number of final shifts equal to $m$.
+Then $|\log z|\le20\varepsilon/(100m)^3$ on the retained
+spectrum, so the error there is at most $40^{-m}$.
+Widths still lose only polynomial factors. The error in
+inserting this signed kernel against $F$ is $o(d)$ by the
+same Parseval estimate as in (H5), using $\|F\|_2\le\sqrt\beta$.
+Consequently the new neighborhood gives density at least
+$1.005 e^j d$ for large $L$, a log gain $\gg1+j$ since
+$d\ge0.999a$.
+
+The total number of additions is
+\[
+        O(T L n(1+j)\log L)=O((1+j)L^{3-\eta}).
+\]
+Only $O((1+j)L^{3-\eta}/\log L)$ are marked by (U126), used
+at threshold $1-L^{-2}$ and degree $\lfloor\sqrt L\rfloor$.
+The total is $O(L^3(\log L)^2)$ since $j\le w_0$.
+This gives (H1), a contradiction. Thus the truncated mean is
+at most $1.008 e^j d$, whereas the full mean is at least
+$1.01 e^j d$ by the choice of $B$. Subtraction proves (H34).
+The two tests concern the same smoothed intersection and the
+same original indicator. Neither test has been ruled out here.
+
+\paragraph{A limitation of the first uniform-prior update.}
+The entropy cost of the large level set alone cannot replace
+the factor $T$ in the relative sampling argument by a polynomial
+in $\log T$ and the entropy deficits. We give a finite abelian
+example for the update (U111) starting with $W=G$ and the uniform
+prior. It even allows $F$ to be a smoothed indicator and the
+first source to be a normalized intersection of two translates.
+
+In this paragraph let $q$ tend to infinity through integers,
+$P=q^3$, $c=49/50$, and
+$r=\lceil\exp((\log q)^{1/\eta})\rceil$ for fixed $0<\eta<1/4$.
+Write $\mathbb Z_j=\mathbb Z/j\mathbb Z$ and use
+\[
+       G=\mathbb Z_q\times\mathbb Z_P\times
+         (\mathbb Z_{50})^{\mathbb Z_P}\times\mathbb Z_r^2 .
+\]
+Write a point as $(a,u,z,t_1,t_2)$ and call $a$ its label.
+Put $D=\{a=0\}$, let $\varphi$ indicate
+$\{a=0,\ (t_1=0\text{ or }t_2=0)\}$, and set $h=(0,0,0,1,1)$.
+Use the whole group as ambient support. Then
+\[
+ d=\int\varphi=\frac{2r-1}{qr^2},\qquad
+ \chi_h=\int\varphi(x)\varphi(x+h)\,dx=\frac2{qr^2},
+ \qquad F=\varphi*\mu_D^{*2}=qd\,1_D .
+\]
+Indeed the two last coordinates of a point of the intersection
+are $(0,-1)$ or $(-1,0)$. The first source
+$p_h=\varphi(\cdot)\varphi(\cdot+h)/\chi_h$ has label zero.
+Fix $S\subset\mathbb Z_{50}$ of size $49$ and take the second
+source $b=\mu_B$ for
+\[
+       B=\{a=0\text{ or }z_u\in S\},\qquad K=1+(q-1)c .
+\]
+Its label probabilities are $1/K$ at zero and $c/K$ elsewhere,
+and its second coordinate is uniform. With $L=\log(4/d)$,
+the entropy deficits in (U113) are $1+\log(1/\chi_h)=O(L)$
+and $1+\log(q/K)=O(1)$. The uniform law on the large level
+set $D$ has entropy deficit $\log q$ relative to $G$, and
+$\log q\sim L^\eta$.
+
+Let $H$ be the posterior difference kernel in (U111) with noise
+$b$ and $1\le\ell\le q\log q$ observations. For any further
+probability density $R$, uniformly over this range,
+\[
+      \int (p_h*b)\frac{F}{d}=\frac qK\longrightarrow\frac1c,
+      \qquad
+      \int (p_h*b*H*R)\frac{F}{d}=1+o(1).                         \tag{H43}
+\]
+Thus already the first update loses the gain, including when
+the test is truncated at $Td$ with $T=q$.
+
+To verify this, write $N_a$ for the number of observations
+with label $a$, and $\pi(a)$ for the posterior probability
+that the hidden shift has label $a$. Except with probability
+at most $\binom\ell2/P$, all observed second coordinates are
+distinct, by conditional independence given the shift. On
+this event, subtracting any proposed second coordinate of
+the shift preserves distinctness. For a proposed label $a$,
+exactly $\ell-N_a$ constraints must be satisfied in the
+$\mathbb Z_{50}$ coordinates of the hidden shift. They involve
+different entries and each permits a fraction $c$ of its
+entry values. Since $b$ is uniform on its support, averaging
+the likelihood over the other shift coordinates therefore
+gives a common factor times $c^{\ell-N_a}$. Hence
+$\pi(a)=c^{-N_a}/\sum_{a'}c^{-N_{a'}}\le c^{-N_a}/q$.
+
+Conditional on the true shift, each $N_a$ is binomial with
+success probability at most $1/K\le1/(cq)$. Using the
+unconditional binomial moment bound after dropping the
+distinctness restriction gives
+\[
+ \mathbb E\sum_a\pi(a)^2
+   \le \frac{\binom\ell2}{P}
+       +\frac1q\exp\!\left(\frac{(c^{-2}-1)\ell}{cq}\right)
+     =o(1),                                                       \tag{H44}
+\]
+since $(c^{-2}-1)/c<1/10$. For $\ell\le q$ this is $O(1/q)$.
+The label probabilities of $H$ are
+$\mathbb E\sum_a\pi(a)\pi(a+t)$ at $t\in\mathbb Z_q$, each
+bounded by (H44) by Cauchy--Schwarz. Convolution with $R$
+cannot increase their maximum. If $\gamma$ is the probability
+of label zero under $H*R$, the second integral in (H43) equals
+$q(c+(1-c)\gamma)/K$, proving the claim.
+
+This example addresses the specified initial observation
+scheme. It does not obstruct a different prior or a direct
+choice of frequencies. Indeed $D$ itself is detected by the
+single label character and has occupied density $qd$.
+The example imposes no progression-free hypothesis.

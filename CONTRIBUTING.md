@@ -9,8 +9,7 @@ secrecy. See [docs/PRIORITY_AND_ATTRIBUTION.md](docs/PRIORITY_AND_ATTRIBUTION.md
 
 ## Mathematical honesty (non-negotiable)
 
-- Official Erdős problem 142 and the local target `r_4(N) = o(N/log N)`
-  remain **open** in this pack. Do not mark them solved.
+- The full equivalent remains open. Credit the [external input](docs/audits/LOCAL_TARGET_20261211.md) for the earlier logarithmic bound. Identify any assumptions still needed for an independent proof.
 - Finite Python checks are diagnostics. They are not an asymptotic proof.
 - Do not invent a prize amount, DOI, or literature credit. If a bounty
   exists, verify it on [erdosproblems.com](https://www.erdosproblems.com/)
@@ -39,13 +38,15 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e ".[verification]"
 python verification/check_repository.py
+python -m unittest discover tests
 python verification/run_current.py --suite all --output .verification-runs/latest
 ```
 
 The runner uses a temporary copy so historical JSON captures stay unchanged.
 New independent utilities belong in `verification/`; preserve existing dated
-root-level proof/checker/report groups and their recorded paths. New research
-claims must update the nine navigation/ledger files and the latest checkpoint.
+root-level proof/checker/report groups and their recorded paths. Update the [study guide](docs/STUDY.md) and affected ledgers for new claims.
+
+For new files, stage the intended paths, then run `python verification/update_checkpoint_hashes.py --tracked`. Regenerate both dashboards with `python scripts/generate_dashboard.py` and `python verification/generate_dashboard.py`. Run the hash update once more to capture the rendered files. Review the diff and rerun the checks before committing.
 Keep historical snapshots intact and label numerical tolerance checks separately
 from exact arithmetic and asymptotic arguments.
 

@@ -1,0 +1,341 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.3pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{How long can an interval set survive\\successive midpoint deletions?}
+\author{Working paper on Erd\H{o}s problem 142}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In each round remove all elements that are not midpoints of two distinct elements still present. We bound the length of the original interval in terms of the initial density and the number of rounds until the set is empty. At fixed positive density, the number of rounds must be at least a positive power of the interval length. We use an estimate for correlations with an arbitrary upper part of the set in its deletion order. A succession of local observations reveals information about the deletion round. Clipping the log likelihood gains lets us extract many labels of high posterior probability, even if some of the original probabilities are extremely small.
+\end{abstract}
+
+\section{Deletion and ordered labels}
+
+Let $A$ be a nonempty subset of $\{0,\ldots,N-1\}$. Put
+\[
+ A_0=A,\qquad A_{j+1}=\{y\in A_j:\ y-h,y+h\in A_j
+                         \text{ for some integer }h>0\}.
+\]
+Let $q(A)$ be the first $j$ with $A_j=\varnothing$. It is at most $|A|$, since the least remaining point always disappears. Equivalently, $q(A)$ is the least $q$ allowing a function $b:A\to\{1,\ldots,q\}$ with
+\begin{equation}\label{rank}
+             b(y)<\max(b(x),b(z))
+        \quad(x+z=2y,\ x,y,z\in A,\ x\ne z).
+\end{equation}
+Indeed, give an element removed in round $i$ the label $q(A)+1-i$. When a center is removed, at least one endpoint must have left earlier. Conversely the greatest remaining label always disappears. Restricting to any subset and relabeling in increasing order preserves \eqref{rank}.
+
+\begin{theorem}\label{main}
+There is an absolute $C$ such that for $L=1+\log(N/|A|)$ and $q=q(A)$,
+\begin{equation}\label{claim}
+           \log N\le C L^3\log(2L)\big(L+\log q\big).
+\end{equation}
+\end{theorem}
+For example, every set of density at least $\alpha>0$ in every sufficiently long interval requires at least $N^{c_\alpha}$ rounds, where one may take $c_\alpha=c/((1+\log(1/\alpha))^3\log(2+2\log(1/\alpha)))$ for an absolute $c>0$.
+
+There is a consequence for midpoint potentials. Suppose a real function $f$ on $A$ takes values in $[0,H]$ and satisfies $f(x)+f(z)-2f(y)\ge 2$ on all the progressions in \eqref{rank}. The labels $1+\lfloor f\rfloor$ satisfy \eqref{rank}, so \eqref{claim} holds with $1+H$ in place of $q$. It also holds with the maximum expected lifetime of the following walk in place of $H$. At $y$, choose a positive admissible $h$ and jump to either $y-h$ or $y+h$ with equal probability, stopping when no choice exists. The maximum is interpreted as a supremum over policies and starting positions. The value function has the asserted defect by making a prescribed first choice and then using nearly optimal continuations. It is finite since the expected square of the position increases by at least the probability of still moving at each step. Indeed a jump of length $h$ adds $h^2$ in conditional expectation, so the expected number of jumps is at most $(N-1)^2$ by summing to a finite horizon and passing to the limit.
+
+\paragraph{Inputs and scope.}
+For context, the individual removals defining non-mid-point reducibility occur for example in C.~Elsholtz and A.~Roth, arXiv:2611.40206v1, Definition 2.1. Here the deletion is simultaneous and its duration matters. We use Theorem~1 of the accompanying note \emph{Convolution bounds from predicting several translates at once} (CB) and the elementary counting argument in Section~7 of \emph{Short grids with restricted differences in a three-term progression bound} (SG). We recall the required statements below. At $q=1$ our argument recovers the order of the upper estimate in CB. SG gives a stronger estimate in that case. Equation \eqref{claim} goes beyond applying an ordinary three-term bound to a single label of size at least $|A|/q$, which would charge $\log q$ in every factor of $L$.
+
+\section{One observation at nearly maximal density}
+
+Embed the interval in $G=\Z/(2N+1)\Z$, where a modular midpoint of three interval points is an ordinary midpoint. We write $\int$ for uniform averaging on $G$, $M=|G|$, $F*H(t)=\int F(v)H(t-v)\,\mathrm dv$ and $F\circ H(t)=\int F(v)H(v+t)\,\mathrm dv$. Write $\mu_S$ for uniform probability on a nonempty set $S$. Products and sums of laws will be specified by independent samples. For a frequency list $\Gamma$ and width vector $v$ in $(0,1/8]$ write
+\[
+ B(\Gamma,v)=\{x\in G:\ \|\xi x/M\|_{\R/\Z}\le v_\xi
+                                     \text{ for every entry }\xi\}.
+\]
+For a large parameter $X$ use
+\[
+ \delta=10^{-12},\quad\varepsilon=10^{-9}\delta,\quad
+ R_*=\lceil X^{12}\rceil,\quad \lambda=\varepsilon/(100 R_*),
+ \quad\eta=10^{-20}.
+\]
+A neighborhood is regular when expanding and contracting the widths by the factors $1\pm\lambda$ gives $B^\pm$ with $|B^+\setminus B^-|\le\varepsilon |B|$. An initial vector of widths can be scaled by a common factor in $[1/2,1]$ for regularity by CB Section~2. All ranks used will fit $R_*$. All constants in this proof are absolute.
+
+Consider a fixed indicator $I$ supported on a subset of the original set with ordered labels. Use a reference density $a$ with $a\ge e^{-X}$. From a regular neighborhood $D=B(\Gamma,v)$ form a regular $D'$ with the same frequencies at initial widths $\lambda v/100$, then
+\[
+      B=2D',\qquad V=2V_0,\qquad K=\mathrm{law}(u-u'),\qquad
+             u,u'\ \text{independent uniform on }V_0 .
+\]
+Here $2D'$ means the image under multiplication by two. $V_0$ is regular on the frequencies of $D'$ at initial widths $\lambda/100$ times the widths of $D'$. In particular $B,V$ are regular on the list $\Gamma/2$. Write $K_2$ for the law of twice a sample from $K$. Assume
+\begin{equation}\label{caps}
+ |B|\ge e^{20X},\qquad
+ \E_{s\in E} I(z+s)\le (1+\eta)a
+                 \quad(E=B,V,V_0,\ z\in G).
+\end{equation}
+
+\begin{lemma}\label{upperpart}
+Fix $y\in G$ with $d=\E_{s\in B} I(y+s)\ge(1-10^{-14})a$. Either there is a translate of a regular neighborhood $J$ on which $I$ has density $ae^g$ with
+\begin{equation}\label{expensive}
+ g\ge 10^{-14},\qquad h\ll X^2 g\log X,\qquad h_0\ll X^2 g ,
+\end{equation}
+or the following holds for every union $P$ of top labels, identified with its indicator on the support of $I$:
+\begin{equation}\label{top}
+ \E_{h\sim K}P(y+h)\ge 10^{-3}a
+                     \quad\Longrightarrow\quad
+                 \E_{s\in B} P(y+s)\ge d/3 .
+\end{equation}
+Here $J$ inherits the frequencies of $B$, adds $h$ frequencies and marks $h_0$ of the additions. It satisfies the width and relation conditions in Section~\ref{volume}.
+\end{lemma}
+
+\begin{proof}
+Use $\beta=|B|/M$, $f(t)=I(y+t)1_B(t)/d$ and $f_0=f-1_B$. Put $m=2\lceil500X\rceil$. We first show that if \eqref{expensive} is unavailable then
+\begin{equation}\label{auto}
+                 \|(f_0\circ f_0)/\beta\|_{L^m(K_2)}\le10^{-6}.
+\end{equation}
+For $s$ in the support of $K_2$, the lost part of $B$ on translation by $s$ lies in its inner boundary strip of width at most $\lambda/50$ times the widths of $B$. Its sum with $V$ is in $B^+\setminus B^-$. On any set $S$ we have $\sum_{x\in S} I(y+x)\le (1+\eta)a|S+V|$ by summing the $V$-averages of the restriction to $y+S$. Thus the lost integral of $f$ is at most $2\varepsilon\beta$. That of $1_B$ is at most $\varepsilon\beta$. Consequently, on this support,
+\[
+  \left|\frac{f\circ f}\beta-1-Z\right|\le5\varepsilon,
+                 \qquad Z=(f_0\circ f_0)/\beta .
+\]
+The Fourier coefficients of $Z$ are nonnegative, and $K_2$ has nonnegative Fourier transform since it is the difference law of two independent samples from $\mu_V$. Thus all integer moments of $Z$ under $K_2$ are nonnegative by expansion. If \eqref{auto} fails, take $n=10^8m$ and retain the $m$-th term of the $n$-th power expansion:
+\[
+ \left\|\frac{f\circ f}\beta\right\|_{L^n(K_2)}
+   \ge \big(\tbinom nm 10^{-6m}\big)^{1/n}-5\varepsilon
+   \ge 100^{1/10^8}-5\varepsilon>1+4\cdot10^{-8}.
+\]
+We used $\binom nm\ge(n/m)^m$ and the triangle inequality.
+
+Here is the precise call to CB. Its height parameter is $2X$, since $0\le f\le 1/d$. Use moment order two, shifts $V$ and price $\Lambda=C_1X^2$ with fixed $C_1=10^{40}$. In CB Section~3 the pair integral is $(f\circ f)(s)/\beta$ at the difference $s$ of the two shifts. Thus the displayed norm is $b_n(\mu_V)$ there. Biased sampling at $n$ gives a probability law $P_1$ on $V$ with
+\[
+  \log\left(\frac1\beta\int(f*P_1)^2\right)>3\cdot10^{-8},\qquad
+       \log(|V^+|\max P_1)\le 6nX+\log(1+\varepsilon).
+\]
+The log price divided by $\Lambda$ is below $10^{-9}$. The hypotheses for CB Theorem~1 hold for sufficiently large $X$, including $\Lambda\ge(2\cdot10^6/\delta)^{180}\,2X$. It gives $g'=\log\|f*\mu_J\|_\infty\ge 2\cdot10^{-8}/8$, $h\ll X^2 g'\log X$ and $h_0\ll X^2g'$ with the stated width and relation properties. Hence some translate has $I$-density at least $de^{g'}$ and its log gain from $a$ is at least $g'/2$. This proves \eqref{auto} in the absence of \eqref{expensive}.
+
+For any $0\le u\le f$ write $p_u=\int u/\beta$. By Cauchy--Schwarz on the Fourier expansion of the even moment,
+\[
+ \left\|\frac{f_0*u}{\beta}\right\|_{L^m(K_2)}^2
+       \le\left\|\frac{f_0\circ f_0}{\beta}\right\|_{L^m(K_2)}
+                         \left\|\frac{u\circ u}{\beta}\right\|_{L^m(K_2)}.
+\]
+Indeed each tuple has nonnegative weight $\widehat K_2(-\sum \xi_i)$ and the two squares of products give the autocorrelations. The second norm is at most that with $f$ in place of $u$, thus below $1.001$. By the same boundary estimate on $B$, using its symmetry,
+\begin{equation}\label{mixed}
+       \left\|\frac{f*u}{\beta}-p_u\right\|_{L^m(K_2)}
+                                  \le0.002 .
+\end{equation}
+
+For a top part satisfying the premise of \eqref{top}, bias $K$ by $P(y+h)$ and normalize, calling this law $K_P$. By H\"older, evaluating at $2h$ under $K_P$ multiplies the error in \eqref{mixed} by at most $(10^3/a)^{1/m}<2$. Take $u(t)=P(y+t)1_B(t)/d$. In the sum for $f*f(2h)$ with $P(y+h)=1$, every nonconstant pair has at least one endpoint in $P$ by \eqref{rank}. The constant pair is also covered because its center lies in $P$. Therefore $f*f(2h)\le 2(f*u)(2h)$. Applying \eqref{mixed} first to $f$ and then to $u$, and averaging, yields
+$1-0.004\le2(p_u+0.004)$, proving \eqref{top}.
+\end{proof}
+
+\section{Observations without cumulative boundary loss}\label{chain}
+
+Start with an indicator $I$ of density $a\ge e^{-X}$ on one translate of a regular $B_0$, zero elsewhere, using at most $q_0$ labels. Let $m_0$ be a positive integer. For each $0\le i<m_0$, take $D=B_i$ in Section 2 and write $B_{i+1}=B$, $W_i=V$, $W_i^0=V_0$, $K_i=K$. The symbol $W_i^0$ always means the undoubled set at this step. For shell estimates at the final observation we may use $W_{m_0-1}$ inside $B_{m_0}$.
+
+There are three ways to end this sequence early. A failure of the cardinality test in \eqref{caps} ends the argument at a small neighborhood. A translate violating its density test gives a density increment of log size at least $\log(1+\eta)$, without added frequencies. Finally \eqref{expensive} can give an increment at some step. In the absence of all three events \eqref{top} is available at every step. In using this alternative the density $a$ refers to the start of the sequence, including for the later steps.
+
+Choose $x$ uniformly in the support of $I$, and independently take $u_i$ uniform in $B_i$ for $1\le i\le m_0$, independently for different $i$. Observe successively
+\[
+                   Z_i=x+\sum_{j=i}^{m_0}u_j\qquad(1\le i\le m_0),
+\]
+in increasing order of $i$. Put $p_0$ equal to the initial distribution of the label of $x$. Let $p_i$ be its conditional distribution given all observations through $i$. Given $Z_i$, the earlier observations supply only the independent $u_j$ for $j<i$. Thus $p_i$ is a function of $Z_i$ alone.
+
+Write $R_i$ for the law of $\sum_{j=i}^{m_0}u_j$ and put
+\[
+       d_i(z)=(I*R_i)(z),\qquad d_i^P(z)=(P*R_i)(z)
+\]
+for any set $P$ of labels, using its indicator on $I$. These convolutions are averages against probability laws. Then
+\begin{equation}\label{bayes}
+ \Pr(Z_i=z)=\frac{d_i(z)}{a|B_0|},\qquad p_i(P)=\frac{d_i^P(Z_i)}{d_i(Z_i)}.
+\end{equation}
+The arguments with a fixed value of $Z_i$ only use values of positive probability. We have $d_i\le(1+\eta)a$ everywhere. Relative to the original frequencies of $B_i$, all later displacements together have phase at most $\lambda/20$ times its widths. In fact each step costs at most $\lambda/50$ times the previous widths after doubling, and the geometric series suffices. This also applies to $i=0$. Thus all $Z_i$ are supported in the initial translate expanded to $B_0^+$. Consequently, for $0<b<1$,
+\begin{equation}\label{goodi}
+ \Pr(d_i(Z_i)<(1-b)a)\le
+      \frac{(1+\eta)(1+\varepsilon)-1}{b}.
+\end{equation}
+Indeed sum the deficits from $(1+\eta)a$ over the expanded translate, using $\sum_z d_i(z)=a|B_0|$. Each deficient site has deficit at least $ba$ and contributes probability at most $1/|B_0|$. This bound is uniform in the duration. Expanding a new boundary independently in every conditional probability would lose this feature.
+
+\paragraph{Shell comparisons.}
+For every $i\ge1$ and $0\le F\le I$,
+\[
+  \left|(F*R_i)(z)-\E_{t\in B_i} F(z+t)\right|\le 2\varepsilon a .
+\]
+Indeed the symmetric difference from translating $B_i$ by the later sum lies in the shell between widths $1\pm\lambda/20$ times the original widths. Adding $W_{i-1}$ remains in $B_i^+\setminus B_i^-$, and summing $W_{i-1}$-averages as before proves the estimate. Also for $1\le i<m_0$,
+\begin{equation}\label{shell}
+      \left|\E_{y\in z+B_i}(F*K_i)(y)-(F*R_i)(z)\right|
+                                                   \le4\varepsilon a.
+\end{equation}
+Each sample of $K_i$ has phases at most $\lambda/20$ times the widths of $B_i$, so the same comparison twice proves \eqref{shell}.
+
+\section{Information gained from a top part}
+
+For a terminal alternative, if any $B_i$, $1\le i\le m_0$, has a translate with a single label of density at least $0.005a$, retain that label there. Its points are free. Otherwise suppose $1\le i<m_0$ and
+\[
+                 Z_i=z,\qquad d_i(z)\ge(1-10^{-18})a .
+\]
+Every atom of $p_i$ is then below $0.01$ by the shell comparison. Choose a top part $P$ by including labels in descending order until its probability first reaches $0.01$. Thus $0.01\le p_i(P)\le0.02$.
+
+Take $y$ temporarily uniform in $z+B_i$. By \eqref{bayes} and \eqref{shell},
+\[
+     \E_y(P*K_i)(y)\ge 0.0099a,\qquad (P*K_i)(y)\le (1+\eta)a.
+\]
+The upper estimate follows by averaging first on $W_i^0$. Hence more than $0.008$ of the centers have $(P*K_i)(y)\ge10^{-3}a$. Also
+\[
+    \E_y \E_{s\in B_{i+1}} I(y+s)
+       \ge d_i(z)-2\varepsilon a
+\]
+by \eqref{bayes} and $R_i=\mu_{B_i}*R_{i+1}$, using the first shell comparison. As the inner mean is at most $(1+\eta)a$, fewer than $0.001$ of the centers have it below $(1-10^{-14})a$. For more than $0.007$ of the centers Lemma~\ref{upperpart} therefore gives
+\[
+    \E_{s\in B_{i+1}}P(y+s)\ge(1-10^{-14})a/3 .
+\]
+At each of these centers the posterior given $Z_{i+1}=y$ assigns $P$ probability greater than $0.3$, and $d_{i+1}(y)\ge0.99a$. The actual transition probability is
+\[
+      \Pr(Z_{i+1}=y\mid Z_i=z)
+       =\frac{1_{z+B_i}(y)}{|B_i|}\,\frac{d_{i+1}(y)}{d_i(z)} .
+\]
+This follows from the independent $u_i$ in $Z_i=Z_{i+1}+u_i$. Therefore
+\begin{equation}\label{notice}
+    \Pr\big(\TV(p_{i+1},p_i)\ge0.2\mid Z_i=z\big)\ge0.006 ,
+\end{equation}
+where $\TV$ denotes half the sum of absolute differences. The statement also holds conditional on the whole observed history.
+
+\paragraph{Clipping large gains.}
+Let $B_*$ denote the random label of $x$. Put
+\[
+       T_i=\min\left(2,\log\frac{p_{i+1}(B_*)}{p_i(B_*)}\right),
+                         \qquad 0\le i<m_0 .
+\]
+All probabilities evaluated at the actual label are positive almost surely. For a transition from probabilities $p$ to $p'$, conditional on the observations through that transition, the label has law $p'$. Since $\min(2,\log t)\ge2(1-1/\sqrt t)$ for $t>0$, we get
+\[
+       \E(T_i\mid Z_1,\ldots,Z_{i+1})
+          \ge \sum_j(\sqrt{p'_j}-\sqrt{p_j})^2
+          \ge \TV(p',p)^2.
+\]
+The second inequality is Cauchy--Schwarz applied to the product of the difference and sum of square roots. By \eqref{goodi} with $b=10^{-18}$, the required $z$ have probability greater than $0.98$. Combining with \eqref{notice}, for $m_0\ge2$ we have
+\[
+      \E\sum_{i=0}^{m_0-1}T_i\ge 10^{-4}m_0.
+\]
+The first summand only needs nonnegative expectation. No independence of the summands is used.
+
+Since $\sum T_i\le2m_0$, with probability at least $2\cdot10^{-5}$ we have
+\[
+ \log\frac{p_{m_0}(B_*)}{p_0(B_*)}\ge \sum T_i
+                                         \ge 5\cdot10^{-5}m_0 .
+\]
+The probability that $p_0(B_*)<e^{-10^{-5}m_0}/q_0$ is at most $e^{-10^{-5}m_0}$. For $m_0\ge10^7$, \eqref{goodi} with $b=1/2$ and subtraction give probability at least $10^{-5}$ for the event
+\[
+ d_{m_0}(Z_{m_0})\ge a/2,\qquad
+           p_{m_0}(B_*)\ge e^{4\cdot10^{-5}m_0}/q_0 .
+\]
+Thus for some such last center, at most $q_0\exp(-4\cdot10^{-5}m_0)$ labels together have conditional mass at least $10^{-5}$. Since $R_{m_0}=\mu_{B_{m_0}}$, retaining those labels in that translate gives density at least $10^{-6}a$. We have paid a constant factor in density while shrinking the label count exponentially in the number of observations.
+
+\section{Volume and iteration}\label{volume}
+
+We give the accounting for arbitrary initial rank $r$ as well. A step from $D$ to $B$ in Section 2 divides the old frequencies by two. The same description applies to a direct increase or to the output of CB, with divisor one allowed. In a successful CB step, the inherited widths are at least their previous values divided by a fixed polynomial in $X$, and every added width $a_\xi$ is at least the reciprocal of such a polynomial. Every unmarked addition has
+\[
+   k_\xi\xi=\gamma+\sum_{\zeta\ \mathrm{marked}} b_\zeta\zeta,
+   \qquad k_\xi\ge1,\quad k_\xi a_\xi\le1/8,
+\]
+where the sum is over marks at the same step. The sum of the absolute coefficients is at most a fixed polynomial in $X$. The phase of $\gamma$ is at most $1/10$ in turns when the inherited frequencies in their new coordinates meet their previous widths divided by a fixed polynomial in $X$. These are exactly the relations of CB Theorem~1, including the preliminary changes of widths in Section 2. Counts \eqref{expensive} are charged only at successful increases.
+
+For a path of $n$ steps, $h$ total additions and $h_0$ marks, with initial neighborhood $D_0$ and final one $D_n$, we use
+\begin{equation}\label{cost}
+      \log\frac{|D_0|}{|D_n|}
+                \ll \big((r+h_0)(n+1)+h\big)\log X .
+\end{equation}
+This is the count of SG Section~7 with final extra width factor one. The proof there uses only the above relations and invertibility of the changes of coordinates. To recall it, let $P_*\ge100$ be a common polynomial upper bound for all the factors, reciprocals of new widths and coefficient sums, and $Q=100P_*^3$. Carry each frequency to final coordinates by the subsequent divisions. Use phase cells of length at most $vQ^{-n-1}$ for an initial width $v$, $Q^{-n-1}$ for each mark and $a_\xi$ for any other addition, using the ceiling of the reciprocal as the number of equal arcs. Work on the image of the initial neighborhood by the inverse change on points, so there are only $O(Q^{n+1})$ relevant cells per initial coordinate. A difference of points in one common cell satisfies the final widths. Indeed, inductively at step $i$ the phase bounds are its widths times $Q^{-(n-i)}$. The inherited entries and marks satisfy these bounds directly. For an unmarked addition let $z$ be the difference in current coordinates and $b=Q^{-(n-i+1)}$. Test the relation for $\gamma$ at $jz$, $1\le j\le\lfloor1/(P_*b)\rfloor$. The consecutive phase increments are equal as real numbers since the phases stay in $[-1/10,1/10]$. Thus the phase of $\gamma$ at $z$ is at most $2P_*b$. The marked part contributes at most $P_*b$, and $3P_*b\le a_\xi Qb$. The initial cell bound on this addition and $k_\xi a_\xi\le1/8$ allow division without wrapping. This proves the induction. Subtract one point of a largest cell and count cells to obtain \eqref{cost}.
+
+\paragraph{When just one label remains.}
+Continue with the same parameters $X,R_*,\delta$ on the retained set. At one step test \eqref{caps} and \eqref{expensive}. If the cardinality test passes and there is no increment, the upper-part argument still works with $P=I$. In fact for one label all the nonconstant pairs at occupied centers are absent. We spell out the contradiction. For uniform $y$ in the present translate of $D$, both
+\[
+                  d=\E_{s\in B} I(y+s),\qquad (I*K)(y)
+\]
+have means at least $(1-2\varepsilon)a$. The loss lies in the inner shell of relative width $\lambda/20$ of $D$, which remains in its regularity shell on adding $V_0$. The $V_0$ test bounds it by $(1+\eta)a\varepsilon |D|$. Both quantities are at most $(1+\eta)a$, so for some $y$ both exceed $(1-10^{-14})a$. The proof of Lemma~\ref{upperpart} gives the lower bound $1-0.004$ for the average of $f*f(2h)/\beta$ when $K$ is biased by $I(y+h)$. But only the constant term can occur, so this average is at most $1/(|B|d^2)<1/2$. Thus as long as the volume test passes there is a log gain at least $\log(1+\eta)$ with no additions, or a gain as in \eqref{expensive}.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Start with the full group and the zero frequency of width $1/8$. The initial log reciprocal density is at most $L+1$. Use a fixed observation count and a fixed height parameter throughout:
+\[
+    m_0=\left\lceil 10^7(1+(\log q)/L)\right\rceil,\qquad
+                     X=X_0+100L ,
+\]
+where $X_0$ is a sufficiently large absolute constant. At each restart use the current subset and density. If a size test fails, count its candidate as the last step and stop. If a density increment occurs within a sequence of observations, go directly to that translate, retaining the subset there. Charge all intermediate width changes, at most $m_0$ steps including the increment. This uses the fixed starting indicator of that sequence, restricted only at the chosen translate. A single-label alternative begins the terminal procedure. Otherwise the label reduction of Section 4 applies, and we restart from its last neighborhood.
+
+There are at most $(\log q)/(4\cdot10^{-5}m_0)\le L$ reductions because label counts never increase. At each reduction the log loss is at most $\log 10^6$ and the single-label alternative costs at most $\log 200$ once. Thus all densities at restarts exceed $e^{-X}$, and the sum of positive log gains is $O(L)$ since no density can exceed one. This argument works on each initial segment and justifies the assumed density bounds throughout. The number of increases is $O(L)$ as each has a fixed positive lower bound. Therefore the procedure terminates at a failed size test with
+\[
+ n\ll Lm_0\ll L+\log q,\qquad h\ll X^3\log X,\qquad h_0\ll X^3 .
+\]
+The rank cap always has room, including for the provisional ranks in CB, since the count constants are independent of the cap. Applying \eqref{cost} with $r=1$, using $\log|D_n|<20X$ and $X\ll L$, proves \eqref{claim}.
+\end{proof}
+
+\section{A construction with a bounded number of rounds}\label{slow}
+
+We show that the factor involving $\log q$ cannot simply be discarded. There is a difference between requiring a specified gain at one endpoint and requiring a specified second difference. A small random perturbation exploits this difference.
+
+Use $\mathbb T_4=\R/(4\Z)$ with its uniform probability law. Suppose a Borel set $E\subseteq\mathbb T_4^d$, $d\ge2$, has measure $\rho>0$ and a Borel function $0\le f\le H$ such that
+\[
+      f(x)+f(z)-2f(y)\ge\|x-z\|^2\quad
+                 (x+z=2y,\ x,y,z\in E).
+\]
+The norm uses shortest representatives in $[-2,2)$ with the Euclidean norm. Repeated endpoints are permitted.
+
+\begin{theorem}\label{torus}
+For every $N\ge2$ there is $A\subseteq\{0,\dots,N-1\}$ with
+\begin{equation}\label{number}
+      |A|\ge \tfrac12\rho N,\qquad
+      q(A)\le1+10^8(1+H/d)N^{2/(d+1)} .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+With all the $a_j,b_j$ independent uniform on $[-1,1]$, put
+\[
+ F(x)= f(x)+\psi(x),\qquad
+ \psi(x)=\frac1{100}\sum_{j=1}^d \big(a_j\cos(\pi x_j)+b_j\sin(\pi x_j)\big).
+\]
+This perturbation has period two in each variable. The Hessian operator norm is below $1$. The ordinary midpoint of any two chosen lifts of $x,z$ agrees with $y$ modulo two. Integrating the second derivative along a shortest segment thus gives
+\begin{equation}\label{perturb}
+     F(x)+F(z)-2F(y)\ge \tfrac12\|x-z\|^2
+\end{equation}
+at the specified midpoints. In fact the loss is at most $\|x-z\|^2/4$.
+
+Choose independent uniform $\theta,\beta$ in $\mathbb T_4^d$ and keep $j$ when $j\theta+\beta\in E$. Put $u=10^{-8}d\,N^{-2/(d+1)}$. Call three hits bad if their indices form a nonconstant progression and their images $x,y,z$ satisfy $\max(F(x),F(z))<F(y)+u$. By \eqref{perturb} this requires
+\[
+                   \|x-z\|\le2\sqrt u,\qquad |F(x)-F(z)|\le2u .
+\]
+Given the images, let $r$ be the norm of the representative of $x-z$ modulo two in $[-1,1)^d$. In some coordinate the absolute size of that representative is at least $r/\sqrt d$. The pair of sine and cosine differences there has Euclidean norm at least $2r/\sqrt d$, by the chord formula and $\sin(\pi t/2)\ge t$ for $0\le t\le1$. Hence at least one coefficient of the random perturbation difference has magnitude at least $r/(100\sqrt d)$. Expose the other random parameters. The probability of the second requirement is at most $200u\sqrt d/r$ when $r>0$.
+
+For a fixed integer triple, $x$ is uniform and independent of $x-z$ since $\beta$ is uniform and nonzero integer multiplication preserves the uniform distribution. Thus $r$ is the radius of a uniform point of $[-1,1)^d$, independent of the first hit. It is positive almost surely. With $v_d$ the volume of the Euclidean unit ball, the probability of a bad triple is therefore at most
+\[
+ \rho\,\frac{200u\sqrt d}{2^d}
+        \frac{d v_d}{d-1}(2\sqrt u)^{d-1}
+   \le 200\rho\sqrt d\,v_d u^{(d+1)/2}\le\frac{\rho}{4N}.
+\]
+We used $v_d\le(5/\sqrt d)^d$, from integrating $\exp(-d\|x\|^2/2)$ over the ball and bounding by the integral over the whole space. The last estimate reduces to $200d\,5^d10^{-4(d+1)}\le1/4$, true at two and decreasing thereafter.
+
+Delete one position per bad triple. Before deletion there are $\rho N$ hits in expectation, and the expected number of bad triples is at most $\rho N/4$. Some choice leaves at least $\rho N/2$ positions. On the remaining points assign the labels $1+\lfloor(F-\inf_E F)/u\rfloor$. Every progression has an endpoint at least $u$ above the center in value, so \eqref{rank} holds. The range is at most $H+d$, proving \eqref{number}.
+\end{proof}
+
+\paragraph{A two-sided comparison.}
+Given $0<\alpha<1$ write $q_\alpha(N)$ for the smallest $q(A)$ among sets of at least $\alpha N$ elements. In dimension $d$ the elementary product $[0,2)^d$ with $f=2\sum x_j^2$ meets the assumptions, with $\rho=2^{-d}$ and $H=8d$. The accompanying construction \emph{Convex envelopes and ordered lifts in a torus construction for three-term progressions} gives a better base. Its Sections 6--10 give, at every large $d$, an unrestricted set of measure at least $c_0\mu^d$ with a bounded potential of the displayed kind, where $c_0>0$ and $\mu>0.560674$. For $L_\alpha=1+\log(1/\alpha)$, it follows that
+\[
+ \frac{c}{L_\alpha^3\log(2L_\alpha)}
+ \le\liminf_{N\to\infty}\frac{\log q_\alpha(N)}{\log N}
+ \le\limsup_{N\to\infty}\frac{\log q_\alpha(N)}{\log N}
+ \le\frac{2\log(1/0.560674)+o(1)}{L_\alpha},
+ \qquad\alpha\downarrow0 .
+\]
+Indeed, for the last bound choose the largest integer $d$ with $c_0\mu^d\ge2\alpha$ and take $N\to\infty$ with this dimension fixed. No uniform bound on the height in that limit is needed. Without the companion construction, $2\log 2$ works in place of $2\log(1/0.560674)$. The first inequality follows from Theorem~\ref{main} by using $L\le L_\alpha$.
+
+\paragraph{What this does not settle.}
+A proof that a dense set survives many deletion rounds is stronger than forcing a single progression in some ranges of $L$. In the one-round case the above volume bound still allows $\log N$ of order $L^4\log(2L)$. In particular it gives no equivalent for $r_3(N)$ and does not prove convergence of the doubling density ratio.
+\end{document}

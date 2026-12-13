@@ -1,0 +1,240 @@
+\section{Sampling a truncated average of the occupied set}
+\label{sec:official142-truncated-sampling}
+
+There is a way to distinguish a large density increase from a small
+increase requiring fewer frequencies, using the physical distribution
+of the average in (U21). We first select a single set $Y$ that works
+for all truncation levels. We then show that failure of both increases
+forces a fixed proportion of the squared mass into a prescribed range
+of values. A bound on that proportion would improve the absolute
+exponent in (U24).
+
+\paragraph{Local hypotheses.}
+Use the local construction in (U11)--(U14) with parent density $a$,
+rank $r$, width $v$, and $L=\log(4/a)$. Use the direct tests with
+$c=10^{-7}$ and regularity error $\varepsilon=10^{-9}$, writing
+$\lambda=\varepsilon/(100R)$ as in (U2). The smaller error still
+meets the margins in the proof of (U26). Assume that no direct test
+gives a density above $(1+c)a$, and that the candidate $B_1$ has
+at least $100/a^3$ elements. The diagonal estimate in (U12) uses
+only this last size bound. Take $R$ large enough to allow the
+prospective extra frequencies below, at most $C_1 L^4$ in all,
+with $C_1$ absolute. The alternative children are tested separately.
+
+As in (U13), $\varphi$ is one of the local indicators $f,g$ on
+$B_1$, $\beta=|B_1|/M$, $\int\varphi=d\beta$, and $d\ge0.999a$.
+The group has odd order $M$. Put $Z=(\varphi\circ\varphi)/(d^2\beta)$
+and let $K$ be the law of the difference of two independent uniform
+points in $V$. All integrals without an indicated weight use normalized
+counting measure. Put $\eta=10^{-6}$.
+
+\paragraph{A selection with a small error in the second moment.}
+There is a height $b_*\ge1.06$ and a nonempty $Y\subseteq V$ such that,
+writing $\delta=|Y|/|V|$, $P=\varphi*\mu_Y$ and
+$\mathcal B=b_*d^2\beta$, one has
+\[
+\begin{gathered}
+ \log(4/\delta)\ll L^2,\qquad
+ \Pr_{y,y'\in Y}\big(Z(y-y')< b_* /(1+\eta)\big)\le\eta^2,\\
+ (1-\eta)\mathcal B\le\int P^2\le(1+12\eta)\mathcal B .
+\end{gathered}                                                     \tag{U29}
+\]
+Here and below $y,y'$ are independent uniform points of $Y$.
+To see this, repeat the logarithmic moment selection in (U20) with
+$p_0=10^8$ and the first $\lceil 3L/\eta\rceil$ slope differences.
+Since the nondecreasing slopes lie between $\log(1.06)$ and $L$,
+some $s_{j+1}-s_j\le\eta/2$. The order $q=q_*+jp_0$ is still $O(L)$.
+For $b_*=\exp(s_j)$ and the probability measure
+$\nu=KZ^q/\int KZ^q$ the two estimates in (U20) now give
+\[
+   \nu(Z<b_* /(1+\eta))\le(1+\eta)^{-p_0}\le\eta^4,\qquad
+   \mathbb E_\nu Z\le e^{\eta/2}b_*\le(1+\eta)b_* .
+\]
+Thus $\mathbb E_\nu(Z-b_* /(1+\eta))_+\le3\eta b_*$, by subtracting
+the expectation of the minimum of $Z$ and $b_* /(1+\eta)$.
+Under the draws weighted by $D_Y^2/A_*$ in the proof of (U14),
+the mean of each pair statistic equals its expectation under $\nu$.
+By Markov's inequality we can require simultaneously that
+$D_Y^2\ge A_*/4$, the exceptional pair probability is at most $\eta^2$,
+and the pair mean of $(Z-b_* /(1+\eta))_+$ is at most $12\eta b_*$.
+The three failure probabilities sum to at most $1/4+\eta^2+1/4$.
+Since $\int P^2=d^2\beta\,\mathbb E_{y,y'}Z(y-y')$, this proves
+(U29), including the size estimate as in (U14).
+
+\paragraph{Preservation of the large values.}
+For this same $Y$ there is a regular Bohr set $J$ on the inherited
+list $\Delta=\Gamma/2$ with at most $C_1 L^4$ additional frequencies
+such that
+\[
+\begin{gathered}
+ \int |P-P*\mu_J*\mu_J|^2\le18\eta\mathcal B,\\
+ \int_{\{P>sd\}}P^2>72\eta\mathcal B
+   \ \Longrightarrow\ \|\varphi*\mu_J\|_\infty>sd/2
+   \quad(s>0).
+\end{gathered}                                                     \tag{U30}
+\]
+Indeed in (U15)--(U19) use $S=\{Z\ge b_* /(1+\eta)\}$,
+$m=20$ and $\sigma\le\eta/(8m)$. Increasing the absolute constant
+in the sample size suffices. Then (U17) costs at most $\eta/2$.
+For $T$ and $H=\mu_T\circ\mu_T$ from that construction write
+\[
+ B_m=\sum_\xi |\widehat P(\xi)|^2|\widehat{\mu_T}(\xi)|^{2m}.
+\]
+We have $B_m\ge(1-\eta^2-\eta/2)\mathcal B/(1+\eta)
+\ge(1-2\eta)\mathcal B$. At most $4^{-m}(1+12\eta)\mathcal B$
+of this sum lies outside $E_T=\{|\widehat{\mu_T}|\ge1/2\}$.
+Thus $\sum_{E_T}|\widehat P|^2\ge(1-3\eta)\mathcal B$.
+By (U18) the regular set $J$ has
+$|\widehat{\mu_J}|^2\ge1-\eta$ on $E_T$, since each character
+there differs from one by at most $5\varepsilon$ throughout $J$.
+Its rank cost is $O(\log(4/\tau))=O(L^4)$ as in (U16).
+By symmetry of $J$, the multiplier of its twofold convolution is
+$|\widehat{\mu_J}|^2\in[0,1]$. Parseval and $(1-z)^2\le1-z$ on
+this interval give an error at most
+$(1+12\eta-(1-\eta)(1-3\eta))\mathcal B\le18\eta\mathcal B$.
+If $\|\varphi*\mu_J\|_\infty\le sd/2$, then also
+$P*\mu_J*\mu_J\le sd/2$, so the squared error on $P>sd$ is at
+least $P^2/4$. This proves the simultaneous implications in (U30).
+
+\paragraph{Sampling below a threshold.}
+For $1\le t\le\min(L,1/d)$ the following implication holds for some
+regular $J_t$ using at most $C_1 tL^3$ extra frequencies.
+\[
+ \int_{\{P>td\}} P^2\le 10^{-3}\mathcal B
+ \quad\Longrightarrow\quad
+ \|\varphi*\mu_{J_t}\|_\infty\ge1.05a .                            \tag{U31}
+\]
+The dependence on $t$ is linear because the empirical error can be
+measured relative to the unknown mean plus $1/t$.
+Put $g_1(x)=\min(P(x)/(td),1)$ and
+$F(s)=\mathbb E_{y\in Y}g_1(s+y)$. Then
+\[
+   \int \varphi F=\int P g_1
+     \ge (1-\eta-10^{-3})\mathcal B/(td).
+\]
+Choose $\ell=\lceil 100\eta^{-2}tL\rceil$ independent samples from
+$Y$ and let $F_{\boldsymbol y}(s)$ be the empirical mean of
+$g_1(s+y_i)$. For a variable $X\in[0,1]$ of mean $p$, convexity of
+the exponential gives
+$\mathbb E e^{u(X-p)}\le\exp(p(e^u-1-u))\le\exp(pu^2)$
+for $|u|\le1$, the last inequality by the power series. Use both
+signs of $u=\eta/2$ for the independent samples. At each fixed $s$,
+\[
+ \Pr\big(|F_{\boldsymbol y}(s)-F(s)|>\eta(F(s)+1/t)\big)
+    \le 2e^{-\ell\eta^2/(2t)}
+    \le\eta d/(4t).
+\]
+The last step uses $t\le1/d$, $d\ge0.999a$ and $a=4e^{-L}$.
+Call a tuple good if the set where
+$|F_{\boldsymbol y}-F|>\eta(F+1/t)$ occupies at most a fraction
+$\eta d/(2t)$ of
+$B_1^+=B(\Delta,(1+\lambda)v_1)$, where $v_1$ is the width of $B_1$.
+Averaging and Markov's inequality give probability at least $1/2$
+of a good tuple.
+
+As in (U16), take $W$ regular on $\Delta$ of initial width
+$\lambda w/(8m)$, with $w$ the width of $V$ and $m=20$.
+Since $Y+W\subseteq V^+$, there is a tuple $\boldsymbol h$ for which
+$T=\{u\in W:\boldsymbol h-(u,\ldots,u)\text{ is good in }Y^\ell\}$
+has relative size $\tau\ge(\delta/(1+\varepsilon))^\ell/2$ in $W$.
+In particular $\log(4/\tau)\ll tL^3$.
+For a shift $z$ define
+\[
+   A(z)=\frac{1}{d\beta}\int \varphi(s)F(s+z).
+\]
+If $z$ is a sum of at most $m$ differences from $T-T$ then
+$B_1+z\subseteq B_1^+$ because $2m$ times the width of $W$ is
+at most $\lambda v_1$. In this average, replacing $F$ by any good
+empirical mean costs at most $\eta(A(z)+2/t)$. Indeed on the
+exceptional set use the error bound one, $\varphi\le1$, and
+$|B_1^+|/M\le(1+\varepsilon)\beta$, giving a cost at most $\eta/t$.
+On the rest integrate $\eta(F+1/t)$.
+
+When $u,v'\in T$, the empirical means for
+$\boldsymbol h-u$ at $s+z$ and $\boldsymbol h-v'$ at
+$s+z+v'-u$ coincide, where subtraction from tuples is coordinatewise.
+Writing $z'=z+v'-u$ and applying the two error estimates as long as
+both partial sums have at most $m$ terms gives
+\[
+      A(z')+2/t\ \ge\ \frac{1-\eta}{1+\eta}\big(A(z)+2/t\big).
+\]
+Since $A(0)\ge(1-\eta-10^{-3})b_*/t$, $b_*\ge1.06$ and
+$((1-\eta)/(1+\eta))^m\ge1-40\eta$, this gives
+$A(z)\ge0.998 b_*/t$ after $m$ steps. Average over independent
+differences of law $H=\mu_T\circ\mu_T$. Using $g_1\le P/(td)$
+and symmetry of $H$ now gives
+\[
+  0.998\mathcal B
+       \le td\int\varphi(F*H^{*m})
+       =td\int P(g_1*H^{*m})
+       \le\int P(P*H^{*m})= B_m .
+\]
+Here $B_m$ uses the new $T$. Repeat (U18) with this set. The part
+of $B_m$ off $E_T$ is again bounded by
+$4^{-m}(1+12\eta)\mathcal B$. On $E_T$ use the retention $1-\eta$
+of the resulting $J_t$ and $|\widehat P|\le|\widehat\varphi|$.
+Thus $\int|\varphi*\mu_{J_t}|^2\ge0.997\mathcal B$.
+Dividing by $d\beta$ gives at least $0.997 b_*d\ge1.05a$ for
+the maximum, proving (U31).
+
+\paragraph{A required range of values and a conditional exponent.}
+Both $J$ and $J_t$ have width at least
+$v\lambda^5/(C_2(1+L^4))$ for an absolute $C_2$ by the scale choices
+through $B_0,V,W,Q$ in (U18). In either case the corresponding child
+for the occupied set is a translate of that Bohr set or its half,
+as in (U19), with the same width, rank and regularity.
+Consequently the following restriction is unconditional. Fix $t$ in
+(U31) and $s\ge t$. Among regular children with at least this width,
+suppose no child with at most $C_1tL^3$ extra frequencies reaches
+$1.05a$ and none with at most $C_1L^4$ extra frequencies exceeds
+$sd/2$. Then by (U30)--(U31) the same selected $P$ satisfies
+\[
+     \int_{\{td<P\le sd\}}P^2
+      >(10^{-3}-72\eta)\mathcal B>0.0009\mathcal B .              \tag{U32}
+\]
+Here is a sufficient extra hypothesis. Fix $0<\gamma\le1$ and
+$K_1\ge1$. Restrict to the local applications above with $L$
+sufficiently large, $\log |B_1|\ge L^{6-\gamma}$, and the occupied
+set attaining the cyclic progression-free maximum on its parent.
+Suppose in each such application a selection satisfying (U29) with
+its uniform size bound can be made for which the integral in (U32) is at most
+$0.0009\mathcal B$ at
+\[
+                  t=K_1 L^{1-\gamma},\qquad s=\exp(L^\gamma).
+\]
+These thresholds are in range for large $L$, since $d\le(1+c)a$.
+The hypothesis would give, for some $c'>0$,
+\[
+        r_3(N)\le N\exp\left(-c'
+          (\log N/\log\log N)^{1/(6-\gamma)}\right).
+\]
+Indeed a direct test or the first type of child gives a fixed
+multiplicative increase at cost $O(L^{4-\gamma})$ frequencies.
+The second type gives log density increase at least $L^\gamma/2$
+at cost $O(L^4)$, since $d\ge0.999a$. For bounded $L$ one can
+always use (U24)'s local alternatives at bounded cost by using
+$\theta^2=1/(1000L)$ at that step. In the full group embedding
+of (U24), put $a_0=r_3(N)/(2N+1)$ and $L_0=\log(4/a_0)$.
+As after (B3), replace the occupied set at the start and after each
+increase by a maximizer on the current host. The density can only
+rise upon replacement. The total log increase never exceeds
+$L_0$ and there are $O(L_0)$ steps. Each completed step costs at most
+$O(L_0^{4-\gamma})$ times its log increase in extra frequencies.
+A rank cap of order $L_0^{5-\gamma}$ therefore suffices, including
+the prospective $O(L_0^4)$ frequencies in an attempted step. The log
+inverse width stays $O(L_0\log(2L_0))$. If $\log(2N+1)$ exceeds
+a sufficiently large multiple of $L_0^{6-\gamma}\log(2L_0)$, the
+volume bound before (U2) therefore gives
+$\log |B_1|\ge\max(L_0^{6-\gamma},\log(100/a_0^3))$ at each
+attempted step. This verifies both size hypotheses and would allow
+increases past density one. Hence
+$\log(2N+1)\ll L_0^{6-\gamma}\log(2L_0)$, which implies the stated
+bound.
+
+For example $\int P^3\ll L^{1-\gamma}d^3\beta$ for such a selection
+would suffice by bounding the integral above $td$ by $\int P^3/(td)$
+and choosing $K_1$ large enough. The examples in (U21)--(U23)
+explain why the third moment cannot be bounded in this way from
+the pair selection alone. The required bound on the intermediate
+range in (U32) is unproved. Section~\ref{sec:official142-smoothed-pairs} gives a separate
+increment on this range, improving (U24) unconditionally.

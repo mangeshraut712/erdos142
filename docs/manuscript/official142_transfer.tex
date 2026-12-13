@@ -1,0 +1,129 @@
+\section{Short differences and density loss at every scale}
+\label{sec:official142-transfer}
+
+Write $r(n)=r_k(n)$, $\rho(n)=r(n)/n$, $b(n)=\log(1/\rho(n))$ and
+$s=\lceil\log_2 k\rceil$ for fixed $k\ge3$. The finite graph density
+$\delta(D)=\delta_k(D)$ and the finite interval maximum $B_k(N,D)$
+are defined in Section~\ref{sec:cutoffs}. All logarithms in this
+section are natural unless a base is indicated.
+
+\paragraph{A logarithmic equivalent at all interval lengths.}
+For $1\le D\le N/4$, put $q=\lfloor N/(2D)\rfloor$. One has
+\[
+ \frac{N}{N+D}\ \le\ \frac{N\delta(D)}{r(N)}
+     \ \le\ \frac{N}{D r(q)}
+     \ \le\ \frac{3q}{r(q)}.                                      \tag{D9}
+\]
+The lower estimate follows from (D1). For the upper estimate use
+$\delta(D)\le r(D)/D$ and $r(N)\ge r(2Dq)\ge r(D)r(q)$,
+by the carry-free product in the proof of (D2). Here $q\ge2$ and
+$N/D<2(q+1)\le3q$, including when $N/(2D)$ is an integer.
+By (P2) the difference $b(N)-\log(1/\delta(D))$ therefore lies between
+$-\log(1+D/N)$ and $O_k(1+(\log(N/D))^{1/s})$.
+
+There is an explicit, graph-computable sublinear cutoff for which
+\[
+ b(N)\ \sim\ \log(1/\delta(D(N)))\qquad(N\to\infty) .              \tag{D10}
+\]
+Indeed take $u=\lfloor\sqrt N\rfloor$, $t=\log(1/\delta(u))$ and
+$D(N)=\max(1,\lfloor N\delta(u)\rfloor)$. By (D1) and (R1),
+$t\to\infty$ since $\delta(u)\le\rho(u)\to0$. The other side of
+(D1) gives $t\le b(N)+\log(1+u/N)$ and also
+$t\le b(u)+\log2=O_k(1+(\log N)^{1/s})$.
+Thus $D(N)\to\infty$, $D(N)/N\to0$, and
+$\log(N/D(N))=t+o(1)$. Estimate (D9) now has additive error
+$O_k(1+b(N)^{1/s})=o(b(N))$, proving (D10).
+
+\paragraph{Cutoffs independent of a preliminary graph calculation.}
+For every fixed $k$ let $j(N)$ be the largest positive integer $j$
+with $N\ge\max((k-1)!,N_k(2^j))$ as in (R7)--(R9), or zero
+if there is none. Thus $j(N)\to\infty$ and
+$b(N)\ge j(N)\log 2-\log 3$. For $d\ge2$ the very first
+refinement bound in (R7) gives $K_d(B)\ge 2^{16B}$, so
+$j(N)=O(\log\log N)$. For any $h(N)\to\infty$ with
+$h(N)=o(j(N)^s)$, take
+\[
+                      D(N)=\lfloor N\exp(-h(N))\rfloor .
+\]
+Here $h(N)=o(\log N)$, so the floor has vanishing relative cost.
+The error in (D9) is $O_k(1+h(N)^{1/s})=o(b(N))$ and (D10)
+follows. One explicit choice is $h(N)=j(N)$.
+
+At length three (U123) allows any $h(N)\to\infty$ with
+$h(N)=o((\log N)^{2/5})$, since the error
+is then $O(1+\sqrt{h(N)})=o(b(N))$.
+The error in (D10) is relative to the
+logarithmic loss. A relative equivalent for the cardinality requires
+additive error $o(1)$ in that loss.
+
+\paragraph{Characterization of all-scale relative transfer.}
+The following four statements are equivalent for the actual extremal
+function and its short-difference graph.
+
+\begin{enumerate}
+\item There exist integer cutoffs $D(N)=o(N)$ for which
+$r(N)\sim N\delta(D(N))$.
+\item The consecutive dyadic densities satisfy
+$\rho(2^{j+1})/\rho(2^j)\to1$.
+\item For each fixed $t>0$ one has
+$\rho(\lfloor tN\rfloor)/\rho(N)\to1$.
+\item For each fixed $t>0$ one has
+$\delta(\lfloor tN\rfloor)/\delta(N)\to1$.
+\end{enumerate}
+
+In the first statement one may replace $N\delta(D(N))$ by
+$B_k(N,D(N))$, by the sandwich in (D1); for $D=0$ this is an
+identity. To deduce the second statement, use the first with
+$N=2^{j+1}$, and note that
+$\delta(D)\ge r(N/2)/(N/2+D)$ by (D1). Since
+$\rho(N)\le\rho(N/2)$ by interval splitting, the ratio tends to one.
+
+We prove that the second statement implies the third uniformly over
+compact subintervals of $0<t<\infty$. For $2^j\le N<2^{j+1}$,
+choose fixed integers $A,B\ge1$ so that both $N$ and
+$\lfloor tN\rfloor$ lie in $[2^{j-A},2^{j+B}]$ for all large $j$
+and all $t$ in the chosen compact interval. Fix $h>A$, put
+$m=2^{j-h}$ and $T=2^{j+B}$. For any integer $2^{j-A}\le X\le T$,
+partitioning $[0,X)$ into pieces of length at most $m$ and then doing
+the same for $[X,T)$ gives
+\[
+ 1-\frac{T}{X}\left(1-\frac{\rho(T)}{\rho(m)}\right)-\frac mX
+    \ \le\ \frac{\rho(X)}{\rho(m)}\ \le\ 1+\frac mX .
+\]
+For fixed $h$ the ratio $\rho(T)/\rho(m)$ is a product of $B+h$
+consecutive dyadic ratios and tends to one. Here $T/X\le2^{A+B}$
+and $m/X\le2^{A-h}$. Apply the bounds to both $X=N$ and
+$X=\lfloor tN\rfloor$, take $j\to\infty$ and then $h\to\infty$.
+This proves the uniform assertion. Its converse at $t=2$ on dyadic
+integers is immediate.
+
+Under the third statement, (D1) gives for every fixed integer $C\ge1$
+\[
+ \frac{C}{C+1}\rho(CN)\ \le\ \delta(N)\ \le\ \rho(N).
+\]
+Taking first $N\to\infty$ and then $C\to\infty$ yields
+$\delta(N)\sim\rho(N)$, hence the fourth statement. Conversely,
+under the fourth, for $N\ge C$ the bounds
+\[
+ \delta(N)\ \le\ \rho(N)\
+      \le\ (1+1/C)\delta(\lfloor N/C\rfloor)
+\]
+give the same equivalent by taking these limits. This also transfers
+the fourth statement to the third.
+
+Finally the fourth statement constructs cutoffs for the first using
+only the graph densities. Let $h$ be the largest integer between
+$1$ and $\lfloor(\log_2 N)/2\rfloor$ satisfying
+\[
+       \delta(\lfloor N/2^h\rfloor)\le(1+1/h)\delta(N).
+\]
+Use $h=0$ if the set is empty. Each fixed positive integer is
+admissible for all sufficiently large $N$, so $h\to\infty$.
+Then $D=\lfloor N/2^h\rfloor$ is sublinear and tends to infinity.
+Monotonicity gives $\delta(N)\le\delta(D)\le(1+1/h)\delta(N)$,
+whence $N\delta(D)\sim r(N)$. This proves the equivalence.
+For the unrestricted asymptotic to follow by this route, one must
+both rule out persistent dyadic density drops and determine the
+finite graph density to the precision needed for a substantive
+formula. The density-one assertion (D2) alone allows infinitely
+many exceptional dyadic ratios.

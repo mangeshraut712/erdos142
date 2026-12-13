@@ -1,0 +1,124 @@
+\section{Midpoint restrictions on one- and two-dimensional templates}
+\label{sec:official142-midpoint-grid}
+
+Let $H\subseteq\mathbb T^d$ be measurable. Suppose that for an
+unbounded set of odd primes $p$ there is a real function on $H$ with
+strictly positive midpoint defect on every retained triple of nonzero
+step in $(\tfrac1p\mathbb Z/\mathbb Z)^d$. Then
+\[
+                                \mu(H)\le\tfrac12.                    \tag{T19}
+\]
+Indeed, on any translate of the $p$-grid with a retained point, choose
+a retained site $x$ with maximal function value. Of the two points
+$x-h,x+h$ for $h\ne0$, at most one is retained. These pairs partition
+the other $p^d-1$ sites because $p$ is odd. Each translated grid thus
+retains at most $(p^d+1)/2$ points. Its translation average is
+$p^d\mu(H)$; letting $p$ grow proves (T19). On the circle, $[0,1/2)$
+attains equality with the square of the ordinary representative as its
+function. For a retained triple the second difference of the three
+representatives lies strictly between $-1$ and $1$ and is integral,
+so ordinary strict convexity gives the desired defect.
+
+For $d=2$, if strict midpoint defect is required on every retained
+triple with nonzero step of order five, then
+\[
+                                 \mu(H)\le\tfrac25.                   \tag{T20}
+\]
+This uses only the five-point torsion in each coordinate. The
+corresponding finite maximum on $\mathbb F_5^2$ is exactly ten, as
+shown below. Translation averaging then gives $25\mu(H)\le10$.
+Strict positivity on some unbounded sequence of primes alone need
+not supply the order-five hypothesis. The sharp finite maximum leaves
+open whether equality is possible on the continuous torus under
+additional requirements at other orders.
+
+\paragraph{The finite certificate.}
+For $E\subseteq\mathbb F_5^2$ iteratively replace $E$ by its sites
+which are midpoints of distinct pairs of points of $E$. Stop when
+the set stabilizes. A set admitting a strict midpoint potential has
+empty final set, by the maximum argument on each nonempty subset.
+Conversely, if the final set is empty, successively remove points which
+are not midpoints. In any retained triple the earliest removed site is
+an endpoint. Assigning decreasing powers of three in this removal
+order gives positive defect on all triples.
+
+It suffices for the upper bound to exclude an eleven-point set. Move
+a maximal site to zero. The other ten sites must choose one member
+from each of ten of the twelve pairs $\{v,-v\}$ disjoint from zero.
+There are $\binom{12}{10}2^{10}=67584$ cases. For each such choice, initialize $E$ to the eleven chosen sites.
+In both coordinates reduce modulo five and set
+\[
+    E' = \{x\in E:\text{ some }y\in E\setminus\{x\}
+                                  \text{ satisfies }2x-y\in E\}.
+\]
+If $E'=E$, record $|E|$ and move to the next choice.
+Otherwise replace $E$ by $E'$ and repeat.
+The recorded final sizes and their multiplicities are
+\[
+\begin{array}{c|rrrrrr}
+ \text{size}&4&5&7&8&9&10\\\hline
+ \text{count}&3840&4800&480&8400&14160&35904
+\end{array}
+\]
+Thus none has empty final set. For attainment, encode $(a,b)$ as
+$a+5b$, with $0\le a,b\le4$. The ten sites in the following order
+can each be removed without being a midpoint of a pair of remaining
+sites:
+\[
+                    2,\ 4,\ 5,\ 7,\ 10,\ 11,\ 6,\ 12,\ 1,\ 15 .
+\]
+The reverse powers-of-three assignment gives a concrete potential for
+this set. All steps of both checks are integer operations.
+
+\paragraph{The exact obstruction on the seven-by-seven grid.}
+Under the same midpoint hypothesis for all nonzero shifts of order
+seven in dimension two,
+\[
+                           \mu(H)\le 19/49.                            \tag{T21}
+\]
+The finite maximum on $\mathbb F_7^2$ is nineteen. We give the
+symmetry reduction, the finite counts, and a witness. All pair tests
+below are in $\mathbb F_7^2$. Encode $(x,y)$ by $x+7y$ using
+representatives in $[0,7)$.
+
+Suppose a set of twenty sites has an ordering in which each site
+can be removed without being a midpoint of two distinct remaining
+points. Apply an affine transformation to send the first two sites
+to $0,(1,0)$. At most four sites can lie on their line, since the
+other six points there are three pairs opposite about $0$. Keep
+the first two sites, any successive sites on that line before the
+first outside it, and then that first outside site. A linear map
+$(x,y)\mapsto(x+by,cy)$ fixing the line pointwise takes that
+outside point to $(0,1)$. Thus all possible ordered prefixes are
+obtained by putting zero, one or two distinct residues from
+$\{2,3,4,5,6\}$ between $0,1$ and the final site $7$.
+Discard a prefix if a site is the midpoint of two later prefix sites.
+
+For each remaining prefix $P$, start with all sites outside it and
+exclude $2u-v$ whenever $u$ precedes $v$ in $P$. On the remaining
+sites join distinct $x,y$ if $x+y=2u$ for some $u\in P$. Enumerate
+the independent sets $T$ of size $20-|P|$ in this graph. This list
+includes every possible continuation, since each prefix site must
+be removable before the tail. For each $T$ remove all sites that
+are not midpoints of a distinct pair in the current tail, repeating
+until it stabilizes. The finite counts grouped by prefix length are
+\[
+\begin{array}{c|rrr}
+ |P| &3&4&5\\ \hline
+ \text{prefixes}&1&4&6\\
+ \text{candidate tails}&116647&18428&20010\\
+ \text{empty final tails}&0&0&0
+\end{array}
+\]
+These counts can be reproduced by including or omitting each
+available site in turn, deleting its graph neighbors upon inclusion.
+An exact implementation prunes by partitioning the available sites
+into cliques of forbidden pairs, since each clique can supply at
+most one site. Every tail tested has a nonempty final set. Conversely,
+the removal test empties the nineteen-site set with encodings
+\[
+ 0,1,2,7,8,9,10,15,17,20,21,23,24,26,29,31,35,37,40 .
+\]
+Hence twenty sites are impossible, and the removal-order potential
+above witnesses nineteen. Averaging the finite upper bound on
+translated seven-grids proves (T21).

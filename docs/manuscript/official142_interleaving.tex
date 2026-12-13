@@ -1,0 +1,243 @@
+\section{Interleaving at every nearby center and the possible locations of density drops}
+\label{sec:official142-interleaving}
+
+Write $r(n)=r_k(n)$, $r(0)=0$ and $\rho(n)=r(n)/n$ for fixed
+$k\ge3$. A drop from $\rho(N)$ to $\rho(2N)$ forces a mixed
+sumset of the two parity classes of every near-extremizer to
+meet many translates of the reflected set. We also determine which
+schedules of dyadic drops can be excluded using a collection of
+inequalities for the cardinalities alone.
+
+\paragraph{Two interleavings.}
+Let $A\subset[0,N)$ avoid nonconstant $k$-term progressions and
+write $m=|A|$. Split its sites into $2e$ and $2o+1$, forming the
+sets $E$ of indices $e$ and $O$ of indices $o$. Put $S=E+O$.
+For integers $u$ define
+\[
+ \begin{aligned}
+  d_-(u)&=2|u-(N-1)|,&
+  d_+(u)&=|2u+1|-1,\\
+  D_\pm(u)&=(2m-r(2N)-r(d_\pm(u)))_+ .
+ \end{aligned}
+\]
+Then
+\[
+ \begin{aligned}
+   2|S\cap(u-A)|&\ge D_-(u),\\
+   |S\cap(A+u)|+|S\cap(A-u-1)|&\ge D_+(u).
+ \end{aligned}                                                     \tag{D53}
+\]
+In particular $|S\cap(A\cup(A-1))|=o(m)$ for a near-extremizer
+$m\sim r(N)$ suffices for $r(2N)\sim2r(N)$ along the same sequence.
+
+Indeed, use the even sites $2a$ and the odd sites $2u+1\pm2a$
+for $a\in A$. The union lies in an interval of length at most
+$2N+d_\pm(u)$ by taking the extreme images of $0,N-1$.
+An even step stays in one copy and is impossible. For an odd
+step every consecutive triple has its endpoints in one copy
+and its midpoint in the other. Write $a,c$ for the original
+endpoints and $b$ for the original midpoint. With the minus
+sign both orientations give $a+c+2b=2u+1$, so $u-b\in S$.
+Removing both copies of every such $b$ suffices.
+With the plus sign the tests are $b+u\in S$ for a midpoint
+in the odd copy and $b-u-1\in S$ for one in the even copy.
+Remove just the indicated copies. The remaining size is at
+most $r(2N)+r(d_\pm(u))$ by splitting, proving (D53).
+
+For either sign one can select at least $D_\pm(u)/(2k)$
+alternating progressions having disjoint sets of original sites
+across progressions. After each selection remove both copies of
+all its original sites. Each removal costs at most $2k$ and the
+same upper bound holds when no progression is left. Read in the
+original coordinates, the even and odd subsequences are two
+progressions with the same absolute step. They have opposite
+directions for the minus sign. In particular the first triple
+in each selection gives a representation
+\[
+      a+c+2b=2u+1\quad(-),\qquad
+      |a+c-2b|=|2u+1|\quad(+).                                  \tag{D54}
+\]
+Within a representation $a,c$ have opposite parities but $b$
+may equal one of them. For either sign, at most $O(m^2)$ pairs
+of an index $u$ and such a representation have this coincidence,
+even counting ordered endpoints. In fact a choice of $a,c$ and
+of which equals $b$ determines at most two indices. Thus outside
+$O(m/\xi)$ indices, fewer than $\xi m$ of the selected first
+triples at that index have a repeated original site, for every
+$\xi>0$.
+
+\paragraph{A uniform obstruction at an exceptional scale.}
+Suppose $0<\epsilon\le1$, $r(2N)\le(2-\epsilon)r(N)$ and
+$m\ge(1-\epsilon/8)r(N)$. Fix any positive integer $q$ with
+$r(q)\ge4/\epsilon$ and let $H=\lfloor N/(4q)\rfloor$.
+The product in (D2) gives $r(2H)\le\epsilon r(N)/4$, also
+true when $H=0$. Consequently
+\[
+ \begin{gathered}
+    |S\cap(u-A)|\ge\epsilon r(N)/4
+                       \qquad (|u-(N-1)|\le H),\\
+    |S|\ge\epsilon(2H+1)/4 .
+ \end{gathered}                                                       \tag{D55}
+\]
+Indeed $D_-(u)\ge\epsilon r(N)/2$ throughout, and each sum
+can be counted for at most $m$ indices in the first inequality.
+The same lower bound on $D_+(u)$ holds for $|2u+1|\le2H+1$.
+For fixed $\epsilon$ both families in (D54) therefore give
+$\gg_{\epsilon,k}m$ disjoint representations at every indicated
+index, and one can require three distinct original sites except
+at $O_{\epsilon,k}(m)=o(N)$ indices. These claims hold for every
+$A$ satisfying the size assumption, including after deletions
+that leave that assumption in force.
+
+\paragraph{A restriction on the schedule of exceptions.}
+Let $s=\lceil\log_2 k\rceil$, $\theta=1/s$. For any fixed
+$\zeta>0$ the set of indices $j\ge0$ with
+$\rho(2^{j+1})/\rho(2^j)\le2^{-\zeta}$ satisfies
+\[
+  |\mathcal E\cap [J,J+h)|\le C h^\theta
+        \quad(J\ge0,\ h\ge1\text{ integers}) .                  \tag{D56}
+\]
+This follows by summing the nonnegative increases of
+$\log_2(1/\rho(2^j))$ on that interval, using (D2) and (P2).
+
+Conversely, for any set $\mathcal E$ satisfying (D56) we construct
+a sequence $R(n)$ of integers, $R(0)=0$, such that the following
+properties hold.
+\begin{itemize}
+ \item Its successive increments are zero or one. Its linear
+ interpolant is nondecreasing and satisfies splitting and every
+ two-interval inequality (D51).
+ \item $R(2xy)\ge R(x)R(y)$ for all real $x,y\ge0$,
+ and $\log(n/R(n))\asymp (\log n)^\theta$ as $n\to\infty$.
+ There are nonincreasing rational numbers $\delta_*(D)$ and
+ integers $B_*(N,D)$ satisfying all the numerical inequalities
+ of (D1) with $R$ in place of $r$.
+ \item For some fixed $\zeta>0$, the indices with
+ $R(2^{j+1})/(2R(2^j))\le2^{-\zeta}$ coincide with $\mathcal E$
+ apart from finitely many indices.
+\end{itemize}
+This construction concerns only these numerical inequalities.
+The sequence, cutoff densities and interval bounds are artificial.
+In particular the construction gives no progression-free words.
+Even the schedule $\mathcal E=\{i^s:i\ge1\}$ is possible for
+these inequalities, since an interval of length $h$ contains at
+most $1+h^\theta$ such powers.
+
+\paragraph{Constructing the sequence.}
+Increase $C$ in (D56) to at least one. Choose an integer $T\ge10$
+and put
+\[
+       a=\frac{1}{1000k(T+2)},\qquad c=\frac{a}{8C},\qquad X=2^T .
+\]
+Take $T$ large enough that $X^{1-a}\ge100k/a$,
+which is possible by exponential growth.
+Let $G(t)$ be the total length of the portions of
+$[j,j+1)$, $j\in\mathcal E$, lying between $T$ and $t$ for
+$t>T$, and let $G(t)=0$ for $t\le T$. Define for all real $t$
+\[
+  \psi(t)=(1+(t-T)_+)^\theta-1,\qquad
+  b(t)=a\psi(t)+cG(t),\qquad
+  f(x)=x2^{-b(\log_2 x)}\quad(x>0),\quad f(0)=0.
+\]
+Put $R(n)=\lceil f(n)\rceil$ and also write $R$ for its linear
+interpolant. The function $b$ is nondecreasing and $a$-Lipschitz
+since $\theta\le1/2$. Thus $f$ is nondecreasing, $f(x)/x$ is
+nonincreasing, and $f$ is $1$-Lipschitz since for $0<x\le y$
+one has $f(y)-f(x)\le(y-x)f(y)/y\le y-x$.
+This proves the asserted integer increments. The ratio property
+gives splitting for $f$, hence for $R$ at integer arguments by
+rounding up. It extends to real arguments by cutting each unit
+square along the line where the sum of the arguments is an integer.
+On each resulting triangle the splitting inequality is affine,
+and all vertices have integer coordinates.
+
+For every $x\ge0$ we have $f(x)-1\le R(x)\le f(x)+2$, and
+$R(x)=f(x)=x$ up to $X$. In particular these interpolation
+errors do not change the limiting order of the loss, since
+$b(t)\asymp t^\theta$ by (D56) and $f(x)\ge x^{1-a}$ for $x\ge1$.
+The successive increases of $\log_2(2^j/R(2^j))$ equal
+$c1_{\mathcal E}(j)+o(1)$ as $j\to\infty$, since
+$\psi(j+1)-\psi(j)\to0$. Thus $\zeta=c/2$ works.
+
+For (D51) write $z=x+y+h$. Its hypotheses give
+$x+y\le(k-1)z/k$. When $z>X$ we have
+\[
+ \begin{aligned}
+ \frac{f(x)+f(y)}{f(z)}
+ &\le(x/z)^{1-a}+(y/z)^{1-a}\\
+ &\le 2^a(1-1/k)^{1-a}\le1-1/(2k).
+ \end{aligned}                                                     \tag{D57}
+\]
+Use the Lipschitz bound for $b$, concavity, $2^a\le1+a$ and
+$(1-1/k)^{1-a}\le1-(1-a)/k$. Since $f(z)\ge X^{1-a}$,
+the slack exceeds five and covers both interpolation errors on
+the left and the one on the right. For $z\le X$ the inequality
+follows from linearity.
+
+For the product take $x\ge y>0$. If $2xy\le X$ it follows
+from $R(t)\le t$. Otherwise, first suppose $y\ge1$ and take
+$u=\log_2 x\ge v=\log_2 y\ge0$. Then
+\[
+ \begin{aligned}
+ \psi(u+v+1)-\psi(u)-\psi(v)
+     &\le2T^\theta+3-\tfrac12 v^\theta,\\
+ G(u+v+1)-G(u)-G(v)&\le C(v^\theta+3).
+ \end{aligned}
+\]
+Indeed $t^\theta-T^\theta-1\le\psi(t)\le t^\theta$ for
+$t\ge0$. By concavity $(u+v)^\theta-u^\theta$ is at most
+$(2^\theta-1)v^\theta\le v^\theta/2$. The second bound follows
+by covering the new interval by at most $v+3$ consecutive unit
+cells and applying (D56). Hence
+$b(u+v+1)-b(u)-b(v)\le2a(T+2)$, and
+$f(2xy)\ge2^{1-2a(T+2)}f(x)f(y)$.
+The factor is greater than $1.9$. When $y<1$ the same factor
+suffices, since $f(y)=y$ and
+\[
+   f(2xy)/f(x)\ge\min\{2y,(2y)^{1-a}\}\ge 2^{1-a}y
+\]
+by the ratio and Lipschitz properties used above. Throughout,
+$R(t)\le(1+1/16)f(t)$ by equality up to $X$ and the lower
+bound on $f(X)$ afterwards. Also $R(2xy)\ge(1-1/16)f(2xy)$,
+which proves the product. The case $y=0$ is immediate.
+
+\paragraph{The numerical cutoff comparison.}
+Put
+\[
+ \delta_*(D)=\max_{n\ge1}\frac{R(n)}{n+D},\qquad
+ B_*(N,D)=\max\{R(N),\lceil N\delta_*(D)\rceil\}.
+\]
+The maximum exists because $R(n)/n\to0$, so $\delta_*$ is
+rational and nonincreasing. For $1\le m\le(k-1)(D+1)$
+the upper bound $\delta_*(D)\le R(m)/m$ is automatic if
+$m\le X$. Otherwise $D\ge m/(2(k-1))$. For $n\le m$ the
+first estimate in (D57) applied to the single term at $n$ gives
+\[
+ R(n)\le f(m)(n/m)^{1-a}+1\le f(m)(n/m+a)+1
+                    \le f(m)(n+D)/m .
+\]
+Here $a+1/f(m)\le1/(2(k-1))$. For $n\ge m$ the same conclusion
+follows from $f(n)\le(n/m)f(m)$ and $1/f(m)\le D/m$.
+
+It remains to check $B_*(N,D)\le(N+D)\delta_*(D)$ after
+rounding. At $D=0$ we have $\delta_*(0)=1$. At $D\ge2$,
+$R(2)=2$ gives $D\delta_*(D)\ge2D/(2+D)\ge1$.
+For $D=1$ we claim that a maximizer satisfies $R(n)=n$.
+If $n<2X$ and $R(n)<n$ then
+$R(n)/(n+1)\le(n-1)/(n+1)<X/(X+1)$.
+If $n\ge2X$, then $b(\log_2 n)\ge a(2^\theta-1)\ge a/(2k)$.
+Since $2^{-a/(2k)}\le1-a/(6k)$, we have
+$R(n)/(n+1)\le1-a/(12k)<X/(X+1)$.
+The value $X/(X+1)$ is attained at $X$, proving the claim.
+Thus $\delta_*(1)=n/(n+1)$ for some positive integer $n$.
+The rounding error in $\lceil N\delta_*(1)\rceil$ is at most
+$n/(n+1)$, as required. All other comparisons of (D1) now
+follow directly from the definitions.
+
+The accompanying finite checks enumerate both interleavings for
+$3\le k\le6$, $1\le N\le8$ and all indices with
+$d_\pm(u)\le 2N-2$. They also use rational interval bounds to
+certify individual ceilings in the construction for $T=36$,
+$k\in\{3,4,5,8\}$ and the shifted schedule $\{T+i^s:i\ge0\}$.
+The checks of (D1) there use a finite sample of the possible
+lengths in the maximum. The proof above applies to all lengths.

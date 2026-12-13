@@ -1,0 +1,322 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\title{Simultaneous crossing triples in nearly optimal free sets}
+\author{Private research note on Erd\H{o}s problem 142}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A single three-term-progression-free set can support large disjoint families of
+crossing triples for every cut and shift in a prescribed range. It may agree with
+any weighted optimizer on an arbitrarily long prefix and have arbitrarily small
+relative loss. With more blocks every sufficiently early prefix site can be
+matched at every shift. The count is uniform in the loss, while the last
+block moves outward as the tolerance decreases. This distinguishes a counting obstruction from
+one involving the weight or exact optimality.
+\end{abstract}
+
+\section{The result}
+Use integer sites throughout. Call a subset of the nonnegative integers free if
+it contains no three-term arithmetic progression of positive step. Write
+$r(N)$ for the largest size of a free subset of $[0,N)$. Define
+\[
+ w_t(u)=\frac{t}{(t+u)(t+u+1)},\qquad
+ W_t(A)=\sum_{u\in A}w_t(u),\qquad V(t)=\max_{A\ {\rm free}}W_t(A).
+\]
+The maximum exists by diagonal extraction, since freeness is closed under
+pointwise limits and the weight from $H$ onward is $t/(t+H)$. For $j\ge i$ put
+\[
+ C_{i,j}(A)=(A\cap[0,i))\cup(j+A).
+\]
+This is the copy used in Sections 6--8 of the earlier note
+\emph{Changing the scale at every cut of a progression-free set}.
+
+\paragraph{Theorem.}
+Fix $0<a\le1/4$ and $b\ge4a$. Take $t$ sufficiently large in terms of $a,b$,
+put $N=\lceil bt\rceil$ and let $H\ge N$ be any integer. Given any optimizer
+$A_*$ of $V(t)$, there is a free $A\subset[0,6H)$ such that
+\[
+ A\cap[0,H)=A_*\cap[0,H),\qquad
+ W_t(A)\ge\left(1-\frac{t}{t+H}\right)V(t).
+ \tag{1}
+\]
+Set $X=A_*\cap[0,\lceil2at\rceil)$. Then $|X|\ge atV(t)$.
+For \emph{every} $P\subseteq X$ with $m=|P|\ge atV(t)$ and \emph{every}
+integer pair $4at\le i\le j\le bt$, there are at least
+\[
+                  \frac{a m}{32(b+1)}
+                  \tag{2}
+\]
+triples of the form $x,j+z',j+y'$ in $C_{i,j}(A)$ with $x\in P$,
+$z',y'\in A\cap[H,6H)$ and $x+y'-2z'=j$. Each triple is an increasing
+arithmetic progression of step at least $H$. All source sites in a selection
+are distinct, including within each triple. The selection may depend on $P,j$.
+For fixed $P,j$ it works for every indicated $i$.
+
+In particular take $H=\lceil\max(b,1/\epsilon)t\rceil$ for any $0<\epsilon<1$.
+The relative loss is below $\epsilon$, while (2) is at least
+$a^2tV(t)/(32(b+1))$, independently of $\epsilon$. Each cut, including $j=i$,
+requires the deletion of at least
+\[
+           \frac{a^2 t\,w_t(6H+N)}{32(b+1)}V(t)                 \tag{3}
+\]
+in weight to make the copy free. Indeed all images are below $6H+N$,
+and the progressions are disjoint.
+
+\section{A modular variance estimate}
+For an odd prime $q$ use $G=\mathbb Z/q\mathbb Z$ with representatives in
+$[0,q)$. For $R,S\subset G$ write
+\[
+ d_{R,S}(h)=\#\{(r,s)\in R\times S:r+s=h\},\qquad
+ L(R,S)=\sum_{h\in G}\left(d_{R,S}(h)-\frac{|R||S|}{q}\right)^2 .
+\]
+Write $u\cdot S=\{us:s\in S\}$. For a uniformly random nonzero $u\in G$,
+\[
+ {\mathbb E}L(R,u\cdot S)=
+ |R||S|+\frac{|R|(|R|-1)|S|(|S|-1)}{q-1}
+       -\frac{|R|^2|S|^2}{q}\le |R||S| .                       \tag{4}
+\]
+Indeed a collision of two distinct pairs requires different entries in both
+coordinates, then exactly one nonzero multiplier works. The inequality for
+nonempty sets follows from $(|R|-1)/|R|\le(q-1)/q$. Translation of either
+input preserves $L$.
+
+Let $n=\lfloor at\rfloor$ and use Bertrand's postulate to fix a prime
+$2N<q<4N$. Take $F\subset[0,N)$ free of size $M=r(N)$. In $G$ this set is
+free of nonconstant modular three-term progressions since any integer second
+difference in $F$ has magnitude less than $q$. This property is preserved by
+every invertible affine map on $G$. We have $|X|\le M$.
+
+Use (4) to choose a nonzero dilation $Z_0$ of $F$ with
+$L(X,(-2)\cdot Z_0)\le M^2$. Translating $Z_0$ if necessary we can arrange
+\[
+             Z=Z_0\cap[0,n),\qquad s=|Z|\ge nM/q
+\]
+by averaging over translations. Use (4) again to choose one nonzero dilation
+$Y$ of $F$ with
+\[
+             L(X,Y)+L((-2)\cdot Z,Y)\le 2M^2.                   \tag{5}
+\]
+The two terms here use the same multiplier. All choices are complete before
+selecting $P,i,j$.
+
+\section{The integer lift}
+Put $D=2H$, $E=A_*\cap[0,H)$ and $Y'=Y\cap[2n,N+2n)$. Set
+\[
+                 A=E\cup(D+Z)\cup(2D+Y').
+\]
+This lies in $[0,6H)$ since $2n\le N\le H$. Each block is free. Two initial
+terms in $E$ have third term below $D$. A first term in $E$ and two later
+terms in $D+Z$ are impossible since the gap between blocks exceeds the width
+of the second block. Any triple whose middle term belongs to $D+Z$ would
+end below $2D+2n$, short of the third block. Finally the last two terms
+cannot both be in the third block if the first is earlier, since the gap
+exceeds $N$. This proves freeness.
+
+For completeness the tail bound in (1) follows from the monotonicity of
+$V$. Here is the argument from Section 1 of the earlier note. For $v>t$
+solve $w_v=p*w_t$ successively on the nonnegative integers.
+We have $p_0>0$. If $p_0,\ldots,p_{l-1}\ge0$, then
+\[
+ \frac{w_t(l-r)}{w_t(l-1-r)}
+ =\frac{t+l-r-1}{t+l-r+1}\le
+ \frac{v+l-1}{v+l+1}=\frac{w_v(l)}{w_v(l-1)}\qquad(0\le r<l).
+\]
+Comparison to the preceding convolution equation gives $p_l\ge0$.
+Summing gives $\sum p_l=1$, hence $W_v$ on a free set averages $W_t$
+on translated suffixes, each at most $V(t)$. Thus $V(v)\le V(t)$.
+Since $w_t(H+u)=t w_{t+H}(u)/(t+H)$ this proves (1). The same reasoning
+at $h=\lceil2at\rceil$ gives $|X|/t\ge h V(t)/(t+h)\ge a V(t)$.
+
+Fix $P,i,j$ as in the theorem. Regard all solutions
+\[
+       x+y-2z=j\pmod q,\qquad x\in P,\quad z\in Z,\quad y\in Y        \tag{6}
+\]
+as triples in three separate vertex classes, even when residues coincide.
+The integer $j-x+2z$ belongs to $[2n,N+2n)$ because $x<2at$,
+$j\ge4at$, $j\le N$ and $0\le z<n$. Since $N+2n<q$, every solution has
+$y=j-x+2z$ over the integers and $y\in Y'$. Taking $z'=D+z$ and
+$y'=2D+y$ gives the required progression with $x<i$. The three source
+blocks are disjoint, and the step $j+D+z-x$ is at least $D$.
+
+\section{Uniform disjointness}
+Write $e$ for the number of solutions of (6). By (5) and Cauchy--Schwarz,
+\[
+                  e\ge m s M/q-\sqrt{2m}\,M .                    \tag{7}
+\]
+Indeed the degrees of the $x$ vertices are $d_{(-2)\cdot Z,Y}(j-x)$.
+Take any maximal vertex-disjoint family of $h'$ solutions. Its vertices meet
+all solutions. The sum of degrees on its $x$ vertices is at most
+$h's M/q+\sqrt{2h'}M$. On its $z$ vertices use
+$d_{X,Y}(j+2z)$ as an upper bound. On its $y$ vertices use
+$d_{X,(-2)\cdot Z_0}(j-y)$. Each list evaluates at distinct residues,
+so each of these last two sums is at most $h'M^2/q+\sqrt{2h'}M$ by
+Cauchy--Schwarz. Together with (7) and $h',m\le M$ this yields
+\[
+      h'\ge \frac{m s}{3M}-\frac{4\sqrt2\,q}{3\sqrt M}.            \tag{8}
+\]
+The variance estimates involve the whole $X$. No property of a randomly
+chosen $P$ or a randomly chosen shift is being assumed.
+
+Here $M\le V(t)/w_t(N-1)\le (b+2)^2tV(t)$ by testing $F$.
+Thus $m/M\ge a/(b+2)^2$ and $s/M\ge n/q\ge a/(8(b+1))$ for $t\ge2/a$.
+Also $q/M^{3/2}\to0$. Indeed take $\lfloor\log_{32}N\rfloor=d$ digits in
+base 32 from $\{0,\ldots,15\}$ and fix their squared norm at a most
+frequent value. An integer midpoint identity holds digit by digit since
+both sums have digits at most 30. Three such vectors of equal norm with
+one the midpoint of the others are identical by strict convexity.
+Consequently $M\ge16^d/(225d+1)\gg N^{4/5}/\log N$.
+The error in (8) is therefore $o(M)$, uniformly in $H,A_*,P,i,j$.
+For sufficiently large $t$ this gives $h'\ge ms/(4M)$, proving (2).
+
+\section{Matching every eligible prefix site}
+We can require the same prefix sites at every shift by allowing a larger
+constant in the span. Retain $a,b,t,n,N,H,q,F,M$ from above and put
+\[
+   K=\lceil1024(b+1)/a\rceil,\qquad
+   d=\lceil\log_2 K\rceil,\qquad L=3^d.
+\]
+
+\paragraph{Stronger theorem.}
+For all sufficiently large $t$ in terms of $a,b$, every free
+$E\subset[0,H)$ has a free extension $A\subset[0,60LH)$ with
+$A\cap[0,H)=E$ and the following property.
+For each integer $0\le j\le N$ one can assign to \emph{every}
+$x\in E$ with $x\le j-2n$ two sites $z'_x,y'_x$ of $A$ beyond $H$
+so that $x,j+z'_x,j+y'_x$ is an increasing arithmetic progression
+of step at least $H$. The assigned sites are all distinct for this $j$.
+For any cut $0\le i\le j$ keep just the triples with $x<i$.
+These are source-disjoint triples in $C_{i,j}(A)$.
+
+With $E=A_*\cap[0,H)$ this extension satisfies (1). In particular for
+$4at\le i\le j\le bt$ it matches \emph{all} of the same $X$ from Section 1,
+giving at least $atV(t)$ triples at every shift, independently of $H$.
+The later sites may change with the shift. The smaller span in Section 1
+gives a better location bound.
+
+\paragraph{Random blocks.}
+Let $R=E\cap[0,N)$, so $|R|\le M$. Use $K$ independent pairs
+$(Z_0,Y)$, each member an independent uniformly random invertible affine
+image of $F$ in $G$. Put $Z=Z_0\cap[0,n)$ and
+$Y'=Y\cap[2n,N+2n)$ in each pair. Within one pair use
+\[
+              p=M/q,\qquad \tau=M^2/q,\qquad \mu=np^2.
+\]
+For any one random image, the membership probability at a site is $p$.
+For two distinct sites their joint probability is
+$M(M-1)/(q(q-1))\le p^2$, since invertible affine maps act transitively
+on ordered pairs of distinct sites. Thus the variance of the number
+of image sites in a fixed set is at most its mean.
+
+For a shift $j$, form edges $(x,z,y)$ with $x\in R$, $x\le j-2n$,
+$z\in Z$ and $y=j-x+2z\in Y'$. Treat all right vertices $z,y$ as
+separate between the two classes and between pairs of blocks. Delete
+every edge touching a right vertex of degree greater than $2\tau$,
+using degrees before deletion. For a fixed eligible $x,j$ and one
+pair of blocks let $U$ be the number of its edges before deletion.
+For each $z\in[0,n)$, its proposed $y=j-x+2z$ lies in $[2n,N+2n)$.
+The probability of the edge is $p^2$. Different $z$ give different $y$,
+so the indicators have nonpositive pairwise covariance by independence
+of the two images. Hence
+\[
+ {\mathbb E}U=\mu,\qquad {\rm Var}(U)\le\mu,\qquad
+ \Pr(U<3\mu/4)\le16/\mu .
+\]
+
+For one proposed edge, the degree of its $z$ if present is bounded by
+$d_{R,Y}(j+2z)$, evaluated modulo $q$. This bound counts the points of
+$Y$ on a fixed set, with mean and variance at most $\tau$. The probability
+that it exceeds $2\tau$ is at most $1/\tau$. Conditional on the edge being
+present, this probability is at most $1/(p\tau)$, since the bound depends
+only on $Y$ and the conditioning on $Y$ is just $y\in Y$.
+For its $y$ use $d_{R,(-2)\cdot Z_0}(j-y)$ and the same argument.
+Thus the expected number of deleted edges incident to $x$ is at most
+$2\mu/(p\tau)$. By Markov's inequality the probability that fewer than
+$\mu/2$ edges survive for this $x,j$ is at most
+\[
+             16/\mu+8/(p\tau)\ll_{a,b} q^2/M^3,                 \tag{9}
+\]
+since $n/q\ge a/(8(b+1))$ and $M\le q$.
+
+For each $x,j$ these failures are independent across the $K$ pairs.
+There are at most $q^2$ choices of $x,j$, so the probability that
+\emph{some} choice has at least six failures is at most
+\[
+           q^2\binom K6\big(C_{a,b}q^2/M^3\big)^6=o(1).
+\]
+Here $q^{14}/M^{18}\ll q^{-2/5}(\log q)^{18}$ by the digit bound in
+Section 4. Fix a realization with at most five failures per choice.
+Since $K-5\ge K/2$, for each shift every eligible $x$ has at least
+$D_0=K\mu/4$ surviving choices, and every right vertex has degree at
+most $\Delta=2\tau$. We have $K\ge128q/n$, hence $D_0\ge16\Delta$.
+
+\paragraph{Choosing disjoint pairs.}
+Fix $j$ and independently choose a uniform surviving edge for each
+eligible $x$. Let $B_{xv}$ be the event that the choices of distinct
+$x,v$ use a common right vertex. Write $p_{xv}=\Pr(B_{xv})$ using
+unordered pairs. For each $x$,
+\[
+              \sum_{v\ne x}p_{xv}\le 2\Delta/D_0\le1/8 .
+\]
+Indeed, given the choice at $x$, at most $2\Delta$ edges at the other
+sites touch its two right vertices. Each has probability at most $1/D_0$.
+An event is independent of the collection of events using neither of
+its two left sites. The sum of probabilities of its neighbors, the other
+events sharing a left site, is at most $1/4$.
+
+Here is the elementary local lemma argument. For any event $B$ in this
+family and any collection $\mathcal S$ of other events, its probability
+conditioned on avoiding $\mathcal S$ is at most $2\Pr(B)$.
+Prove this by induction on $|\mathcal S|$. Avoidance of $\mathcal S$
+has positive probability by multiplying successive conditional avoidance
+probabilities using smaller collections, since $2\Pr(B)\le1/4$ for every
+event. Condition first on avoiding the nonneighbors in $\mathcal S$,
+which leaves $\Pr(B)$ unchanged. If any neighbors remain, by the
+induction hypothesis and the union bound the probability of avoiding
+them under this conditioning is at least $1-2(1/4)=1/2$. Division
+proves the claim. It follows by the same product argument that avoiding
+every collision has positive probability. Make this choice separately
+for each $j$.
+
+\paragraph{Placing all blocks in one free set.}
+Choose $K$ distinct integers $\ell_r$ from $[0,L)$ having only digits
+zero and one in base three. These form a free set by the digitwise
+midpoint equation. For the $r$th pair let
+\[
+ T_r=24LH+6H\ell_r,\qquad
+ A=E\ \cup\bigcup_{r=1}^K(T_r+Z_r)\
+      \cup\bigcup_{r=1}^K(2T_r+Y'_r).
+\]
+The three groups are contained respectively in
+$[0,H)$, $[24LH,30LH)$ and $[48LH,60LH)$. Gaps exceed every group
+width, ruling out a progression using exactly two groups. Within the second
+group a progression would give a second difference of the $\ell_r$ equal
+to zero, since the site errors have second difference of magnitude less
+than $2n<6H$. The indices must then coincide and the individual block is
+free. In the third group the same proof uses $2N<12H$.
+
+With one term from each group the second difference is
+\[
+             12H(\ell_s-\ell_r)+x+y-2z,\qquad
+             x\in E,\quad z\in Z_r,\quad y\in Y'_s .
+\]
+Here $0<x+y-2z<3H$ by the two cutoffs. This proves freeness.
+Finally lift each selected edge by $z'_x=T_r+z$ and $y'_x=2T_r+y$.
+The integer equation $y=j-x+2z$ proves the claimed progression.
+Different pairs have disjoint blocks, so the matching gives disjoint
+source sites. This completes the stronger theorem.
+
+\paragraph{Scope.}
+The construction proves coexistence for honest free sets with any prescribed
+fixed relative tolerance, and even for a tolerance tending to zero if the
+allowed span grows accordingly. It does not preserve exact optimality or
+give $W_t(C_{i,j}(A))>V(t)$. The lower bound in (3) decays with $H/t$.
+Thus it leaves open a contradiction using exact optimality, an excess in
+weight or a sharper location constraint. It proves neither a fixed density
+drop nor its disappearance. The argument uses three terms throughout.
+\end{document}

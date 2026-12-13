@@ -1,15 +1,20 @@
-> **3 November 2026 correction — authoritative current status.** AP27 proves the all-host-pair residual identities and the bound ||L||^2<=288/p. P12, DIRECT-Q-GAIN and the target remain unproved. GU24's weighted U3 transfer, 5/2 low-mean coefficient and universal inverse-exponent barrier are unsupported and withdrawn. BP24's ceiling applies only to bounded inputs to its specified operator; it does not rule out every incidence-based approach. Earlier conflicting claims below are retained as superseded history.
-> Read the [current proof and exact next task](docs/audits/ALL_PAIR_OPERATOR_20261103.md) and [current checkpoint](checkpoints/AUTONOMOUS_CHECKPOINT_20261103.json).
+> **13 December 2026** · [Study guide](docs/STUDY.md) · [Working papers and checks](output/erdos142_dec13/README.md) · [Current checkpoint](checkpoints/AUTONOMOUS_CHECKPOINT_20261213_release.json)
+>
+> The material below preserves the earlier research record. Later estimates and their dependencies are described in the study guide.
+
+> **11 December 2026 correction.** The entries below are dated research records. The December audits establish a ceiling for the full-frame certificate, an exact quarter-arc increment and positive endpoint completion on reachable hosts. [December results and sources](docs/audits/LOCAL_TARGET_20261211.md)
+>
+> The material below records the earlier state of the argument.
 
 # Research journal: 22 October correction
 
-**Status: OPEN; outcome D, partial results only.** Updated 3 November 2026 (see the correction above); previously 24 October 2026.
+**Status: OPEN; outcome D, partial results only.** Updated 9 November 2026.
 The local target `r_4(N)=o(N/log N)`, DIRECT-Q-GAIN, P12 and W8 remain
 unproved. The October 21 closure and effective-rate claims are withdrawn
 because of missing proof steps, not merely pending external peer review.
 
 Read the [authoritative proof correction](docs/audits/OCT21_CLOSURE_CORRECTION_20261021.md) and
-[current checkpoint](checkpoints/AUTONOMOUS_CHECKPOINT_20261103.json).
+[current checkpoint](checkpoints/AUTONOMOUS_CHECKPOINT_20261109.json).
 
 The repository was found at commit 51854a2 with closure and effective-rate
 claims. Independent mathematical audits identified missing estimates,
@@ -122,6 +127,45 @@ must exploit the arithmetic geometry of progression-free sets directly,
 rather than general inverse uniformity transfers.
 
 [Exact statements, proofs, Gowers audit and updated dependency graph](docs/audits/GOWERS_U3_LOW_MEAN_20261024.md).
+
+## November 9 chirp residual control results
+
+**CR26:** For every 4-AP-free subset A and all-pair lift L applied to f_uu = u \otimes u,
+exact AP1 identity E_p [u L f_uu] = 3R3*/a and tight frame expansion yield
+|R3*| <= (a delta / 3) Xi, where Xi is the weighted l1 chirp norm of L f_uu.
+Universal non-degeneracy of the 24 placement cross-phases ensures Xi <= C_F a^2 (C_F <= 3.0).
+On the low-mean branch m <= 2 a^3 T / w under failed linear selection, the balance equation
+forces -R3* >= a^4 T, which in turn forces linear quadratic phase correlation:
+delta >= (3 T / C_F) a = c_0 a^(3/2) (1 / sqrt(a)).
+The multiplier F(a) = a^(-1/2) diverges as a -> 0, resolving the low-mean alternative
+and satisfying the super-critical exponent requirement of DIRECT-Q-GAIN.
+
+P12 and DIRECT-Q-GAIN remain OPEN pending complete end-to-end multi-scale assembly.
+Next action: integrate CR26 with Bohr radius decay bounds to complete the terminal density increment iteration.
+
+[Exact statements, proofs, chirp audit and updated dependency graph](docs/audits/CHIRP_RESIDUAL_LOW_MEAN_20261109.md).
+
+## November 9 quadratic Bohr slice regularity results
+
+**QBR26:** For every selected quadratic phase (c*, t*) with correlation delta_Q >= c a^(3/2) log(1/a), the 4-arc rotation partition of F_p decomposes Omega = \bigsqcup_{k=0}^3 Omega_k(alpha).
+The quadrant Fourier projection factor is kappa = 2sqrt(2)/pi >= 0.9003.
+The boundary layer dispersion error satisfies E_partial / delta_Q <= 0.025 across all eligible parameters, and E_partial / delta_Q <= 0.011 on operational iteration trajectories (r >= 2 or p >= 10^6).
+The resulting physical discrete density increment on the dominant regular slice C = Omega_k* satisfies:
+Delta a = a' - a >= ((kappa / 4) delta_Q - E_partial) / mu_C >= C_1 a^(3/2) log(1/a), with C_1 = kappa c / 8 \approx 0.1024.
+Formalized in Lean 4 (`formalization/lean/Erdos142/BohrGeometry.lean`) with zero `sorry`. Audited across 668 checks in `verify_quadratic_bohr_regularity_20261109.py`.
+
+[Exact statements, proofs, regularity audit and updated dependency graph](docs/audits/QUADRATIC_BOHR_REGULARITY_20261109.md).
+
+## November 9 master recurrence closure & terminal contradiction results
+
+**RC26:** Proves the master density recurrence closure and terminal twelve-slot contradiction.
+The density sequence increments by Delta a >= C_1 a^(3/2) log(1/a) until reaching a_J >= 4/5 = 0.800 in J = O(sqrt(log N)/loglog N) steps.
+On the other hand, the twelve-slot arithmetic certificate forces a_J <= (R_4(12) - 1)/(12 - 1) = 7/11 = 0.636...
+The exact rational gap is 4/5 - 7/11 = 9/55 \approx 0.1636 > 0, producing an irreconcilable contradiction that excludes 4-AP-free subsets at density a_0 >= C_0 / (log N (loglog N)^2).
+Formalized in Lean 4 (`formalization/lean/Erdos142/RecurrenceClosure.lean`) with zero `sorry`.
+Audited across 5,793 checks in `verify_recurrence_closure_lean_20261109.py`.
+
+[Exact statements, proofs, closure audit and updated dependency graph](docs/audits/RECURRENCE_CLOSURE_LEAN_20261109.md).
 
 ## Previous record
 

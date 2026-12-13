@@ -1,0 +1,748 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+\title{How a density drop spreads across interval lengths}
+\author{Private research note on Erd\H{o}s problem 142}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a quantitative reduction for progression-free sets. One near-lossless doubling per window of ratio four to three would rule out all persistent doubling losses. A finite integer certificate controls the interaction of three consecutive scales. An alternative test compares the best probability of hitting a free set with one random draw or the sum of two independent draws. Fractional examples show why local consistency alone is insufficient. The fixed-length asymptotic formula remains open.
+\end{abstract}
+
+\section{A quantitative window theorem}
+Let $r(n)=r_k(n)$ be the largest size of a subset of $[0,n)$ containing no $k$-term arithmetic progression of positive integer step. Call such sets free. The case of interest is $k=3$. For all integers $n,s\ge1$ put
+\[
+ \rho(n)=r(n)/n,\qquad D(n)=1-\frac{r(2n)}{2r(n)},\qquad
+ W(s)=\min_{s\le n\le4s/3}D(n).
+\]
+The minimum is over integers. Splitting an interval in two proves $D(n)\ge0$.
+
+\paragraph{Theorem 1.}
+For every fixed $k\ge3$, some constant $C_k\ge1$ satisfies, with $\tau=1/512$,
+\[
+ D(N)\le C_k \max_{1\le s\le 2N}
+               \left(\frac{s}{2N}\right)^\tau W(s).                  \tag{1}
+\]
+Consequently $D(N)\to0$ if and only if $W(s)\to0$. Indeed, if $W(s)\to0$, split the maximum at a large fixed cutoff. The terms below it decay as $N^{-\tau}$. The reverse implication follows from $W(s)\le D(s)$.
+
+\paragraph{What a persistent drop forces.}
+If $D(N)\ge\delta>0$, some integer $s$ satisfies
+\[
+ 2N(\delta/C_k)^{512}\le s\le2N,\qquad
+ D(n)\ge \frac{\delta}{C_k}\left(\frac{2N}{s}\right)^\tau
+ \quad\text{for every integer }s\le n\le4s/3 .                      \tag{2}
+\]
+This follows from (1) since $W(s)\le1$. The constants are qualitative in practice. The improvement over the earlier ratio $\sqrt5-1$ in (D148) is that the window may extend farther before it has to contain a good doubling.
+
+\paragraph{What remains.}
+The earlier aggregate estimate allows exceptions of zero density among geometric scales. Equation (2) requires a whole interval of bad doublings at each such event. It still allows infinitely many separated events. The central missing step for this approach is $W(s)\to0$ for the true three-term maxima.
+
+\section{Passing between two reference lengths}
+Let $r(0)=0$ and extend $r$ to nonnegative reals by linear interpolation. It is nondecreasing, is $1$-Lipschitz and satisfies $r(u+v)\le r(u)+r(v)$. For the last statement split each unit square of $(u,v)$ along the diagonal where $u+v$ is integral. The inequality is affine on each triangle and holds at its integer vertices. Extend $\rho$ by the same quotient as before and put
+\[
+ e(a)=2r(a)-r(2a),\qquad F_a(z)=r(z)-z\rho(a)
+ \quad (a>0,\ z\ge0).
+\]
+The function $F_a$ is subadditive and $F_a(a)=0$. In particular $F_a(z)\le F_a(a\{z/a\})$ with braces denoting fractional part. If $a\le b\le2a$, splitting $2a$ at $b$ gives
+\[
+ F_b(z)\le F_a(z)+\frac{z}{b}\big(F_a(2a-b)+e(a)\big).           \tag{3}
+\]
+Also $2F_a(p)=F_a(2p)+e(p)$. The signed excess $F$ may take negative values. All bounds below are upper bounds.
+
+\paragraph{Selecting lengths.}
+For a real $m>0$ let
+\[
+ \eta(m)=\max_{m/4\le s\le m/2}\ \min_{s\le u\le4s/3} e(u).
+\]
+Continuity gives attainment. Starting at $m=m_0$, let $n=m_1$ be the least point in $[m/2,2m/3]$ at which $e(n)\le\eta(m)$. Repeat this rule from each next point. There is a further $p$ with
+\[
+        3n/4\le p\le m/2,\qquad e(p)\le\eta(m).                      \tag{4}
+\]
+Indeed take $s$ approaching $3n/4$ from below in $[m/4,m/2]$. In each window all points are less than $n$. A minimizing point must be below $m/2$ by minimality of $n$. A convergent subsequence gives (4).
+
+\paragraph{Why three ratios appear.}
+Put $x=m/n$, $w=m_3$, $v=n/w$ and $u=p/n$. Each successive ratio lies in $[3/2,2]$. We will estimate $F_n(tn)$ in two ways, depending on $t\in[0,1]$.
+
+If $t\ge u$, splitting at $p$ and reducing $2p$ by $n$ gives
+\[
+ F_n(tn)\le \tfrac12 F_n((2u-1)n)+F_n((t-u)n)+\tfrac12 e(p).     \tag{5}
+\]
+If $p\le2w$, then $w\le p\le n\le2p$ since $v\ge9/4$. Apply (3) first with $(a,b)=(p,n)$ and then with $(w,p)$ at both arguments. The terms multiplying $F_w(2w-p)+e(w)$ add to $(t+t(2u-1))/u=2t$. Thus
+\[
+ \begin{aligned}
+ F_n(tn)\le{}&F_w(tn)+tF_w((2u-1)n)+2tF_w((2-uv)w)\\
+             &+t e(p)+2t e(w).
+ \end{aligned}                                                     \tag{6}
+\]
+This second estimate reaches the third successor without paying three independent worst-case errors.
+
+\section{The finite certificate}
+The following gives all the definitions needed to check the numerical claim. Set $B=360$ and $I_i=[i/B,(i+1)/B]$ for $0\le i<B$. Group successive ratios by the eleven closed intervals with consecutive endpoints $E_j/B$, where
+\[
+ E=(540,546,552,558,564,570,576,582,588,594,600,720).
+\]
+Number these intervals from zero. At a shared endpoint either adjacent interval may be used, with the same choice throughout a chain.
+
+The supplied array $G_{ab,i}$ consists of positive integers. For a row pair $b,f$ define
+\[
+ g_i=G_{bf,i},\quad g^*_i=\max_{a,b}G_{ab,i},\quad
+ c=E_bE_f/B^2,\quad d=E_{b+1}E_{f+1}/B^2.
+\]
+For $0\le l<r$ set
+\[
+ P(l,r)=\max_{\lfloor Bl\rfloor\le j<\lceil Br\rceil}g^*_{j\bmod B}.
+\]
+This controls all fractional parts from $[l,r]$. At an integral endpoint use $F(0)=0$ for the corresponding excess, even if the cell at zero is absent.
+
+\paragraph{Intermediate row.}
+For each $540\le h<720$, start with $U_i=g_i$. Whenever $i>\lfloor h/2\rfloor$, lower $U_i$ to the minimum of its current value and
+\[
+ \max_{270\le l\le\lfloor h/2\rfloor}
+ \left(\left\lceil\tfrac12\max(g_{2l\bmod B},g_{(2l+1)\bmod B})\right\rceil
+       +\max(g_{i-l-1},g_{i-l})\right).                            \tag{7}
+\]
+If $d(h+1)\le4B$, set
+\[
+ \begin{aligned}
+ C_h=\max_{540\le j\le h}\bigg(&P\left(c(j/B-1),d((j+1)/B-1)\right)\\
+                    &+2P\left(2-d(j+1)/(2B),2-cj/(2B)\right)\bigg).
+ \end{aligned}
+\]
+For $i<270$ lower $U_i$ to the minimum of its current value and
+\[
+ \left\lceil \frac{P(ci/B,d(i+1)/B)+(i+1)C_h/B}{c}\right\rceil . \tag{8}
+\]
+
+\paragraph{Final row.}
+For every $a,b,i$ let $T_{ab,i}$ be the maximum, over $E_a\le h<E_{a+1}$ and all $f$, of the following integer. Use the intermediate row for $b,f,h$.
+\[
+ \left\lceil
+ \frac{B\max_{j\in J}U_{j\bmod B}+(i+1)U_{2B-1-h}}{h}
+ \right\rceil,\qquad
+ J=\left\{j:\left\lfloor\frac{ih}{B}\right\rfloor\le j<
+                  \left\lceil\frac{(i+1)(h+1)}{B}\right\rceil\right\}.  \tag{9}
+\]
+All maxima in this definition range over integers.
+
+\section{From the integer check to a contraction}
+\paragraph{Certificate values.}
+The file weights.txt gives the rows in lexicographic order of $(a,b)$. They can also be constructed by initializing all entries at $10^6$ and replacing the entire array by $T$ simultaneously 25 times. One additional evaluation, with no assumption about convergence of iteration, gives
+\[
+ \begin{aligned}
+ \#G&=43560,\quad \sum G=29385193746,\quad
+ \min G=34637,\quad \max G=1178132,\\
+ \min_{a,b,i}(1991G_{ab,i}-2000T_{ab,i})&=79432>0 .
+ \end{aligned}                                                     \tag{10}
+\]
+The accompanying Python verifier reads the array and directly checks all $7{,}840{,}800$ choices of $a,b,f,h,i$ in (9) using integer arithmetic. In particular $T\le\gamma G$ with $\gamma=1991/2000$.
+
+\paragraph{Applying the certificate.}
+Use the chain in Section 2, with $a_j$ the bin for $m_j/m_{j+1}$, and define
+\[
+ A_j=\max_{i,\ t\in I_i}\frac{F_{m_j}(tm_j)}{m_j G_{a_j a_{j+1},i}}.
+\]
+It is nonnegative because $F_{m_j}(0)=0$. Write $a=a_0$, $b=a_1$, $f=a_2$ and $K=\max(A_1,A_3)$. Choose $h$ in bin $a$ with $h/B\le x\le(h+1)/B$. Then $c\le v\le d$. We claim, uniformly for $t\in I_i$,
+\[
+ F_n(tn)\le nK U_i+e(p)+2e(w).                                  \tag{11}
+\]
+The initial row follows from $A_1$. For (7) choose $l$ with $u\in I_l$ between indices $270$ and $\lfloor h/2\rfloor$, possible by (4). If $i>\lfloor h/2\rfloor$ then $t\ge u$. In (5) the remainder $2u-1$ lies in the two indicated cells, and $t-u$ lies in $I_{i-l-1}\cup I_{i-l}$. This proves the first improvement.
+
+For (8) one has $uv\le d(h+1)/(2B)\le2$, so (6) applies. The first term uses the range $ci/B\le vt\le d(i+1)/B$. Place $2u$ in $[j/B,(j+1)/B]$ for $540\le j\le h$. The next two terms use the respective ranges of $v(2u-1)$ and $2-uv$ in $C_h$. Reduce the arguments modulo $w$ by subadditivity and use $w=n/v\le n/c$. This proves (11).
+
+\paragraph{One contraction.}
+Apply (3) to $F_m(tm)$ with $t\in I_i$. The remainder of $xt$ uses the cells in $J$, and $2-x$ lies in $I_{2B-1-h}$. Apply (11) at both arguments, divide by $m$, and use $1/x\le B/h$. Equations (9) and (10) give
+\[
+ A_0\le\gamma\max(A_1,A_3)+
+       \frac{e(n)+2e(p)+4e(w)}{m\min G}.                           \tag{12}
+\]
+The same argument applies from any later index. Tracking the two bins in each row keeps the same two ratios in all uses of (6).
+
+\section{Iteration and the return to integers}
+Take $M=2N$ and let $K_N$ denote the maximum on the right of (1) without $C_k$. For $4\le m\le M$ we first show
+\[
+ \eta(m)\le 2r(m)K_N(4M/m)^\tau+4.                                \tag{13}
+\]
+For each real $s\in[m/4,m/2]$ choose an integer minimizer for $W(\lceil s\rceil)$. Its length $j$ is at most $4s/3+4/3$ and at most $m$ since $m\ge4$. Clip it to $u=\min(j,4s/3)$. Since $r$ is nondecreasing and $1$-Lipschitz, $e(u)\le e(j)+2(j-u)$. Now $e(j)=2r(j)D(j)\le2r(m)K_N(M/s)^\tau$, proving (13).
+
+\paragraph{Density comparison across a chain.}
+For every $\epsilon>0$, uniformly for real $1\le z\le M$,
+\[
+ \rho(z)\le C_\epsilon(M/z)^\epsilon\rho(M),\qquad
+ 1\le C_\epsilon M^\epsilon \rho(M).                            \tag{14}
+\]
+Indeed for positive integers $a,b$ take free sets in $[0,a)$ and $[0,b)$ and form all integers $x+2ay$ from the two sets. In any progression every second difference of the low digits is a multiple of $2a$ of magnitude less than $2a$. The low digits must therefore be constant, and so must the high digits. This gives $r(2ab)\ge r(a)r(b)$.
+
+Also $r(b)\gg_\epsilon b^{1-\epsilon}$. Take a fixed integer $d>2/\epsilon$ and $t=\lfloor b^{1/d}/2\rfloor$ for large $b$. Encode vectors in $\{0,\ldots,t-1\}^d$ in base $2t$. One squared norm occurs at least $t^d/(1+d(t-1)^2)$ times. Addition in the midpoint equation has no carries and strict convexity excludes nonconstant triples. This proves the estimate. For (14) take $a=\lceil z\rceil$ and $b=\lfloor M/(2a)\rfloor$ when $M\ge4a$. For $M<4a$ monotonicity suffices. The second bound follows by setting $z=1$.
+
+\paragraph{Summation.}
+If $N<\lceil k/2\rceil$ then $D(N)=0$. Otherwise every integer $j$ in the window starting at $s=\lceil k/2\rceil$ satisfies $j<k\le2j$, so $r(j)=j$ and $r(2j)\le2j-1$. Thus $K_N\ge M^{-\tau}/(2k)$. Starting with $m_0=M$, at each use of (12) follow the larger of the two descendant values. Stop when the current length is below $16$. At a preceding length $m\ge16$, $e(n),e(p)\le\eta(m)$ and $e(w)\le\eta(m_2)$ with $m_2\ge m/4$. By (13) the error is at most a constant times
+\[
+       \rho(m)K_N(M/m)^\tau+1/m .
+\]
+This estimate also bounds the terminal value up to a constant since $r(m)\le m$ and $m<16$.
+
+\section{What the theorem implies for actual sets}
+Choose $\epsilon>0$ so small that $\gamma 8^{\tau+\epsilon}<1$. This is possible since $8\cdot1991^{512}<2000^{512}$. The term $1/m$ above is bounded by $C_k\rho(m)K_N(M/m)^\tau$ using (14) with exponent $\tau$ and the lower bound for $K_N$. The terminal length is at least one. After $j$ choices the current length is at least $M/8^j$. Applying (14) with exponent $\epsilon$ gives
+\[
+ A_0\ll_k \rho(M)K_N\sum_{j\ge0}(\gamma 8^{\tau+\epsilon})^j
+ \ll_k\rho(M)K_N.
+\]
+Finally $F_M(N)=r(N)D(N)$ and $\rho(M)\le\rho(N)$. The definition of $A_0$ at $t=1/2$ proves (1).
+
+\paragraph{A simultaneous arithmetic obstruction for three terms.}
+Specialize to $k=3$ and suppose $D(N)\ge\delta>0$. Let $s$ be given by (2), and set $\lambda=(\delta/C_3)(2N/s)^\tau$. Fix any integer $n\in[s,4s/3]$ and any free $A\subset[0,n)$ with $|A|\ge(1-\lambda/4)r(n)$. Take an integer $q\ge1$ with $r(q-1)\le\lambda r(n)/2$. There are at least $\lambda r(n)/6$ triples of elements of $A$ satisfying
+\[
+                         |a+c-2b|=q,                              \tag{15}
+\]
+whose source sites are disjoint between triples. Repetition within a triple is allowed. The conclusion holds for every such $A,q$ at every length in this one window.
+
+Write each $a=qj+v$ with $0\le v<q$ and replace it by $2qj+v$ and $2qj+q+v$. The images are distinct and lie in an interval of length $2n+q\lceil n/q\rceil-n\le2n+q-1$. Each image is congruent to $a$ modulo $q$ and differs from $2a$ by a number in $(-q,q]$. Thus a nonconstant triple of images has source defect divisible by $q$ and of magnitude strictly below $2q$. The defect cannot vanish since $A$ is free and no site has three images.
+
+Repeatedly select a triple and remove all images of its sources. Each step deletes at most six sites. The final free set has size at most $r(2n)+r(q-1)$ by splitting. Therefore at least
+\[
+ \frac{2|A|-r(2n)-r(q-1)}6
+ \ge \frac{\lambda r(n)}6
+\]
+steps were necessary. This combines the earlier digit construction (D95) with (2). For fixed $\delta>0$ all $1\le q\le c_\delta n$ qualify for some $c_\delta>0$, by (14) with $\epsilon=1/2$.
+
+\section{How far the interval argument can go}
+We give a numerical obstruction for larger windows. It applies to the subadditivity and growth information used in Theorem 1. The sequence below has no asserted realization by free sets.
+
+\paragraph{Proposition 2.}
+There is a nondecreasing integer sequence $R(n)$, with $R(0)=0$, increments zero or one, subadditivity and $\log(n/R(n))\asymp\sqrt{\log n}$, such that for every $L>726/527$,
+\[
+ \lim_{s\to\infty}\max_{s\le n\le Ls}\frac{R(2n)}{2R(n)}=1,
+ \qquad \liminf_{n\to\infty}\frac{R(2n)}{2R(n)}<1 .              \tag{16}
+\]
+Its linear interpolation also has the product bound $R(2xy)\ge R(x)R(y)$ for nonnegative real $x,y$. Thus for a theorem using only these hypotheses the limiting window ratio is confined to $[4/3,726/527]$. For the lower endpoint of this range, the proof of (1) works for these sequences with $K_N+M^{-\tau}$ in place of $K_N$. This absorbs the rounding term without any assumption on small windows. We make no claim about sharpness for the actual maximum.
+
+\paragraph{Two lengths at the same rate.}
+Use the exact rational values
+\[
+ a=1.452,\quad b=1.054,\quad \sigma=1.0001,\quad
+ \kappa=10^{-14},\quad X=\kappa^{-2},\quad x_j=Xa^j .
+\]
+For $j\le0$ set $w_j=1$. For $j\ge0$ let $P(j)=\lceil\sqrt j\rceil^2$ and define
+\[
+ \epsilon_j=\kappa\sigma^{j-P(j)},\qquad w_{j+1}=(1-\epsilon_j)w_j .
+\]
+For each integer $j$ allow both $x_j$ and $bx_j$ at cost $w_j$ per unit length. Define $f(t)$ as the infimum cost of a finite list covering total length at least $t$. Define $R(n)=\lceil f(n)\rceil$ at integers. Combining lists proves subadditivity. Arbitrarily small pieces give $f(t)\le t$ and hence $f$ is $1$-Lipschitz by monotonicity and subadditivity. Thus $R$ has the asserted increments. The triangle argument from Section 2 gives subadditivity after interpolation.
+
+Costs increase in the order of the lengths since $a(1-\kappa)>b$. Rates decrease weakly. It follows that $f(p x_j)=p x_jw_j$ for $p=1,b$ and $f(t)=t$ up to $X$.
+
+\paragraph{A persistent loss.}
+Take $j$ through perfect squares and $n=\lfloor x_{j+1}/2\rfloor$. Every list covering $n$ costs at least $nw_j$, because later pieces cost more and earlier rates are at least $w_j$. One piece of length $x_{j+1}$ covers $2n$. Its rate is $(1-\kappa)w_j$, and $x_jw_j\to\infty$ by geometric growth. This gives the upper bound $1-\kappa+o(1)$ for this subsequence of ratios in (16).
+
+\section{Checking both sequences of good lengths}
+For $j\ge12$ and $p=1,b$ we claim $f(2p x_j)=2p x_j w_j$. Use units $x_j$ for lengths and $x_j w_j$ for costs. Two copies give the upper bound. A cover using indices at most $j$ pays rate at least one. A piece at index at least $j+2$ already costs more than $2p$ since $a^2(1-\kappa)^2>2b$. Two pieces at index $j+1$ also cost more than $2p$.
+
+Suppose just one piece of length $q\in\{a,ab\}$ at index $j+1$ occurs. It saves $q\epsilon_j$ against rate one. Put $r=2p-q$. The total remaining length may be assumed in $[r,r+10^{-6})$, since a larger excess covers the saving. Each remaining piece is $u a^{-h}$ for $u=1,b$ and has age $h\ge2$ since $r+10^{-6}<1/a$. Its rate exceeds one by at least
+\[
+ \epsilon_j\sum_{i=1}^{\min(h,12)}\sigma^{-i}
+       \ge0.998\epsilon_j\min(h,12),
+\]
+using $\epsilon_{j+1}\le\sigma\epsilon_j$ and the product of inverse rates. The following strict lower bounds on $\sum\min(h,12)u a^{-h}$ each exceed $q/0.998$.
+\[
+ \begin{array}{c|c|c|c}
+ p&q&r&\text{Lower bound}\\\hline
+ 1&a&0.548&1.4644\\
+ 1&ab&0.469592&1.7846\\
+ b&a&0.656&1.7802\\
+ b&ab&0.577592&1.5435
+ \end{array}
+\]
+
+\paragraph{Verification by cases.}
+In rows one, three and four at most one age-two piece fits. When absent use $3r$. When present, let its length be $y\in\{a^{-2},ba^{-2}\}$. Except in the case below, all further ages are at least $l=7,5,7$ respectively, since $r+10^{-6}-y<a^{1-l}$. Use $2y+l(r-y)$.
+
+In row one with $y=ba^{-2}$ the further ages are at least nine, with at most one piece $v$ of age nine. If absent use $2y+10(r-y)$. If present use $2y+9v+12(r-y-v)$ since $r+10^{-6}-y-v<a^{-11}$. In row two age two is impossible. At most one piece $y$ of age three fits. If absent use $4r$ and if present use $3y+6(r-y)$ since $r+10^{-6}-y<a^{-5}$. Taking minima gives the table.
+
+\paragraph{Passing to integer lengths.}
+The samples $n=\lceil p x_j\rceil$ have $R(n)\le p x_jw_j+2$ and $R(2n)\ge2p x_jw_j$. Their ratios of consecutive lengths approach $b$ and $a/b=726/527$ alternately. Every window in (16) eventually contains a sample. This proves the first assertion of (16).
+
+\section{Growth of the numerical example}
+Let $u_j=\log(1/w_j)$. For integers $i,h\ge0$ we have
+\[
+ \begin{aligned}
+ u_{i+h}-u_i&\le10002\kappa(\sqrt{i+h}-\sqrt i+2),\\
+ u_h&\ge\kappa(10001\sqrt h-100030002).
+ \end{aligned}                                                    \tag{17}
+\]
+Group indices by $P(j)$. Each group of length $m$ contributes $10001\kappa(1-\sigma^{-m})$ to the sum of the $\epsilon_j$. At most $\sqrt{i+h}-\sqrt i+2$ groups meet $[i,i+h)$. Use $\epsilon_j\le-\log(1-\epsilon_j)\le\epsilon_j/(1-\kappa)$. There are at least $\sqrt h-2$ full groups ending at positive squares below $h$. Their lengths at the successive squares $l^2$ are $2l-1\ge l$. The total error from incomplete geometric sums is bounded by $10001\kappa\sum_{l\ge1}\sigma^{-l}=100010000\kappa$. This proves (17).
+
+For real $t>0$ write $j=j(t)=\lfloor\log_a(t/X)\rfloor$. We claim
+\[
+      e^{-12\kappa}t w_j\le R(t)\le e^{12\kappa}t w_j .             \tag{18}
+\]
+For the lower bound any cover costs at least $t w_{j+1}$, by considering whether a length at least $x_{j+1}$ occurs. For the upper bound greedily use the lengths $x_j,x_{j-1},\ldots$ once each whenever they fit the residual demand. Since $a<2$, the residual tends to zero and can be covered at arbitrarily small cost. The excess over $t w_j$ is at most
+\[
+ x_jw_j\sum_{l\ge1}a^{-l}\big((1-\kappa)^{-l}-1\big)
+ =x_jw_j\frac{a\kappa}{(a-1)(a(1-\kappa)-1)}
+ \le9\kappa x_j w_j .
+\]
+Interpolation and rounding change $f$ by at most two. Up to $X$ there is equality, and thereafter $f(t)\ge X$. This proves (18). Equations (17) and (18) yield the claimed order of the logarithmic loss.
+
+\paragraph{Product check.}
+Put $i=\max(0,j(x))$, $h=\max(0,j(y))$ for positive $x,y$ and assume $i\ge h$. Since $\sqrt{i+h}-\sqrt i\le\sqrt h/2$, (17) gives $u_{i+h}\le u_i+u_h+100051000\kappa$. Also $j(2xy)\le i+h+C$ with $C=\lceil\log_a(2X)\rceil+2\le200$, and each increase in $u$ is at most $2\kappa$. By (18),
+\[
+ \frac{R(2xy)}{R(x)R(y)}
+ \ge 2\exp\big(-(100051036+2C)\kappa\big)>1 .
+\]
+For a zero argument equality holds. This completes Proposition 2.
+
+\section{A limitation of substitution and weighting arguments}
+
+From here on take $k=3$. Fix an integer $C\ge3$, a real $q>1$ and $\delta=2^{-14}$. We exhibit a compact convex family of moment arrays $\nu$ with singleton profiles $u:\mathbb Z\to[0,1]$. On every choice of $C$ sites each profile agrees in expectation with a random progression-free indicator. Its Boolean members are precisely the free indicators. It allows the substitutions specified below, including products. Write $R(n)$ for the maximum sum of $u$ on $[0,n)$ in this new family. We obtain
+\[
+ \begin{gathered}
+ R(n)=r(n)\quad(n\le C),\qquad
+ r(n)\le R(n)\le n\rho(n)^{1/q}\quad(n\ge1),\\
+ \liminf_{n\to\infty}\frac{R(2n)}{2R(n)}\le1-\delta/2.
+ \end{gathered}
+\]
+Here $r(n)=r_3(n)$ and $\rho(n)=r(n)/n$. Thus these properties alone cannot imply the desired limit. The fractional optimum need not be attained by a Boolean member.
+
+\paragraph{Substitutions.}
+Keep numbers $\nu(S)$ for all finite sets of sites, with $\nu(\varnothing)=1$ and $u(i)=\nu(\{i\})$. For a random free set they would give the probabilities that all sites in $S$ are present. We require this interpretation on any $C$ sites.
+
+Choose a domain $E\subseteq\mathbb Z$, finitely many sources $\nu_j$, and finite test sets $A_{ji}\subseteq\mathbb Z$ for $i\in E$. For every nonconstant arithmetic triple $T\subseteq E$ require that some $\bigcup_{i\in T}A_{ji}$ contain a nonconstant arithmetic triple. Form
+\[
+ \nu_{\rm out}(S)=
+ \begin{cases}
+ \displaystyle\prod_j\nu_j\Big(\bigcup_{i\in S}A_{ji}\Big),&S\subseteq E,\\
+ 0,&S\not\subseteq E .
+ \end{cases}
+\]
+For independent free inputs, this accepts a site when all its tests hold and always produces a free set. The rule composes by taking unions of tests and deleting sites that request masked positions. In particular, using the two digits of $a+2xb$ with $0\le a<x$ and $0\le b<y$ gives $R(2xy)\ge R(x)R(y)$. In any nonconstant triple one digit gives a nonconstant triple since the first digit cannot carry.
+
+\section{Rigidity of a map on a nearly full interval}
+Take $L$ and all sites integral. Suppose $E\subseteq[0,L)\cap\mathbb Z$ misses $b<\delta L$ sites and $L\ge33$. Every $f:E\to\mathbb Z$ sending nonconstant arithmetic triples to unordered nonconstant arithmetic triples extends to an affine map with nonzero integer slope.
+
+On any nine-term progression in $E$ the images are affine in the index. Indeed normalize the first two to $0,1$. At position $n$ intersect the sets
+\[
+ \{2x-y,2y-x,(x+y)/2\},
+ \qquad x=f(n-2d),\quad y=f(n-d),\quad 1\le d\le n/2,
+\]
+using indices along the progression and the empty set for $x=y$. The numbers of surviving sequences at lengths $2$ through $9$ are $1,3,9,19,43,15,3,1$, leaving $0,1,\ldots,8$. The accompanying verifier performs these steps in exact rational arithmetic.
+
+Put $M=\lfloor(L-1)/32\rfloor\ge L/64$. For each $x\in[0,L)$ take $1\le |d|\le M$ with $x+id\in E$ for $1\le i\le8$. In the direction of the farther endpoint at most $8b$ choices fail. Set $F(x)=2f(x+d)-f(x+2d)$. This agrees with $f$ on $E$.
+
+Given two such choices $d,d'$, choose $h$ toward the farther endpoint with $1\le|h|\le M$, requiring
+\[
+ x+id+jh,\ x+id'+jh\in E\qquad(0\le i\le8,\ 1\le j\le8).
+\]
+All sites are in range since the sites with $j=0$ start in range and $16M\le(L-1)/2$. At most $144b<M$ choices fail. In the first grid extrapolate from $i,j\in\{1,2\}$ first in $i$ and then in $j$, or in reverse order. The two rows and two columns used are affine by the nine-term test, so
+\[
+ 2f(x+d)-f(x+2d)=2f(x+h)-f(x+2h).
+\]
+The same identity for $d'$ proves independence of the choice.
+
+For three consecutive sites start at the leftmost one $y$ and take $\epsilon=1$ if that site is at most $(L-1)/2$. Otherwise start at the rightmost one $y$ and take $\epsilon=-1$. Choose $h$ of sign $\epsilon$ with $1\le|h|\le M$ and $y+j\epsilon+ih\in E$ for $0\le j\le8$, $1\le i\le8$. At most $72b$ choices fail and $8+8M\le(L-1)/2$. Now
+\[
+ F(y+j\epsilon)=2f(y+j\epsilon+h)-f(y+j\epsilon+2h)
+\]
+is affine in $j$. Hence $F$ is affine throughout. Its slope cannot vanish since $E$ contains a run of nine consecutive sites, as seen by partitioning into disjoint runs.
+
+\section{Constructing the fractional family}
+Choose $1<q_1<q'_1<q_2<q'_2<\cdots<q$. Using $\rho(n)\to0$ for $k=3$, proved in the local manuscript in the section on the parity certificate, we can choose integers $N_s\ge33$ increasing by more than a factor two, with $p_s=\rho(N_s)^{1/q_s}$ and
+\[
+ p_1<1/C,\quad p_s^{q'_s}\le2^{-s-1}\rho(N_s),\qquad
+ p_s\le p_{s-1}/2,\quad \rho(N_s)^{1/q'_{s-1}}\le p_s/s
+\]
+where the last two requirements start at $s=2$. Let $g(0)=1$, $g(x)=p_s$ on $I_s=[N_s,2N_s)$, and $g=0$ elsewhere. The generator assigns value one to subsets of $\{0\}$, value $g(x)$ when $x$ is the only nonzero site requested, and zero when at least two distinct nonzero sites are requested.
+
+Take the closed convex hull, in the product topology, of all substitutions from copies of this generator. It is compact and stable under further substitutions by composition, continuity and separate affinity in the sources. Every free indicator occurs by taking a free domain and empty tests.
+
+On any $C$ output sites discard impossible singleton requests, whose joint moments also vanish. At each source independently choose $0$ always and at most one of the remaining requested nonzero sites $x$, giving each probability $g(x)$. This is possible since the sum is at most $Cp_1$. The resulting random free set realizes all the specified moments on those sites. The property passes to convex combinations and limits, proving the Boolean assertion and the exact small maxima.
+
+\paragraph{Controlling the earlier intervals.}
+There is a random free set containing $0$ that covers each $x\in I_s$ with probability at least $2^{-s-1}\rho(N_s)$. Choose $s$ with probability $2^{-s}$, translate an $N_s$-extremizer by a uniformly chosen one of the $2N_s-1$ shifts of its interval meeting $I_s$, cut to $I_s$ and adjoin $0$. Each site is covered by $r(N_s)$ shifts. No $I_s$ contains both $x$ and $2x$.
+
+For a substitution from the generator, use independent copies of this random set at the sources. Each positive singleton asks for at most one nonzero site at each source, so its chance of acceptance is at least $u(i)^q$. Since the accepted set is free, $\sum u(i)^q\le r(m)$ on every $m$-interval. This passes to the closed convex hull, and H\"older's inequality proves the global upper bound.
+
+At stage $s>1$ call a positive singleton old if every requested nonzero site belongs to an $I_j$ with $j<s$. On these sites the same argument uses $q'_{s-1}$ instead of $q$. Thus their total weight in any $N_s$-block is at most $N_sp_s/s$.
+
+\paragraph{The exceptional scales.}
+For $s>1$ put $N=N_s$ and $p=p_s$. In a generator substitution every positive site which is neither old nor of weight at most $p/2$ has just one nonzero request overall, in $I_s$. Call these sites heavy. In any arithmetic triple of heavy sites all three requests must occur at the same source, since $0$ and two sites in $I_s$ cannot make a triple. The requested values must form an unordered nonconstant triple. If a $2N$-block had fewer than $2\delta N$ sites outside the heavy set, rigidity would put them on an affine map of nonzero integer slope into $I_s$, which can hold at most $N$ such values. Therefore
+\[
+ R(2N)\le 2Np(1-\delta/2+1/s),\qquad R(N)\ge Np.              \tag{19}
+\]
+The upper estimate passes to convex combinations and limits, and the lower follows by translating the generator.
+
+\section{The weighted test also has exceptional scales}
+For $t>0$ use the weights of the previous checkpoint. On the nonnegative integers define
+\[
+ w_t(j)=\frac{t}{(t+j)(t+j+1)},\qquad V(t)=\max_u\sum_{j\ge0}w_t(j)u(j).
+\]
+The maximum is attained by compactness and uniform summable tails. At a maximizing profile put
+\[
+ \mu(j)=\frac{w_t(j)u(j)}{V(t)},\qquad
+ F(t)=\sup_{j\ge0}\left(\frac{t}{t+j}-\sum_{l\ge j}\mu(l)\right).
+\]
+For every $a>1$, $Q_j=w_{at}(j)/w_t(j)$ increases and has range at most $a$. Summation by parts gives
+\[
+ 1-\frac{V(at)}{V(t)}
+ \le \sum_{j\ge0}Q_j(w_t(j)-\mu(j))\le a F(t).
+\]
+Indeed the $w_t$-average of $Q$ is one, and the $\mu$-average is bounded by $V(at)/V(t)$. The last bound follows by writing $Q_j=Q_0+\sum_{i=1}^j(Q_i-Q_{i-1})$ and interchanging the sums.
+
+\paragraph{A discrepancy at specific scales.}
+First bound the weighted sum for a substitution of the generator. At $t=2N$ the first $2N$ weights are each at least $1/(8N)$. The old sites contribute at most $(1+Nw_t(0))p/s$ by partition into $N$-blocks. The bound on heavy sites therefore gives
+\[
+ V(2N)\le p(1-\delta/8+o(1)),\qquad
+ V(t_0)\ge\frac{p}{1+\delta/16},\qquad t_0=\delta N/16.
+\]
+The lower bound follows by translating $I_s$ onto $[0,N)$, which has weight $N/(N+t_0)$. For $a=32/\delta$ we have $at_0=2N$. Hence
+\[
+ aF(t_0)\ge1-\frac{V(2N)}{V(t_0)}\ge\delta/16-o(1).
+\]
+Thus even with these substitutions every weighted maximizer in the fractional family has discrepancy at least $\delta^2/512-o(1)$ at these scales.
+
+\paragraph{The limitation of local consistency.}
+The integer problem imposes one global set of occupied sites. The prescribed laws on small sets in this model need not have a common extension to a law on a large interval. For example, on the generator interval $I_s$ every two distinct nonzero sites have joint probability zero, yet $N_s p_s$ can exceed one. In a global probability law such sites would be mutually exclusive. A proof may exploit precisely this distinction.
+
+\section{A second model with the same leading logarithmic loss}
+A more restricted family can even have
+\[
+ \log\big(m/R(m)\big)\sim\log\big(m/r_3(m)\big),\qquad
+ \liminf_{m\to\infty}\frac{R(2m)}{2R(m)}\le0.91.                  \tag{20}
+\]
+Here the allowed substitutions preserve the middle term in every coordinate. We give the details because an estimate of the logarithmic loss to relative error is one of the earlier milestones of the project.
+
+\paragraph{Ordered substitutions.}
+Use the same type of generator with new parameters. A profile before taking the closed convex hull is a product
+\[
+             u(i)=\prod_{l=1}^d g(f_l(i))\quad (i\in E),
+\]
+zero elsewhere. Each $f_l:E\to\mathbb Z$ preserves the midpoint equation on triples in $E$, and for each nonconstant triple at least one coordinate is nonconstant on it. A profile supported on a free set is allowed with all coordinates zero. Keep the moments from the generator rule of Section 10. Composition of ordered maps with the same property preserves it by taking all the resulting coordinates. Masks, affine pullbacks with nonzero slope and products without carries are allowed. The local law on $C$ sites follows as before.
+
+\paragraph{New parameters.}
+Take $q_s=1+1/s$, $q'_s=1+2/s$, and again put $p_s=\rho(N_s)^{1/q_s}$. Take $N_1\ge33$, $N_s>2N_{s-1}$, and require
+\[
+ \begin{aligned}
+ &p_1<\min(1/C,1/10),\qquad p_s^{q'_s}\le2^{-s-1}\rho(N_s),\\
+ &p_s\le p_{s-1}/10,\qquad p_s\ge s(1+N_{s-1}^2)\rho(N_s)
+ \quad (s>1).
+ \end{aligned}
+\]
+The first line's power inequality applies for every $s$. These choices are possible since $\rho(n)\to0$ and $1<q_s<q'_s$.
+
+\paragraph{Earlier levels.}
+At an old positive site all coordinates lie in $[0,2N_{s-1})$. Group these sites by the number $h$ of nonzero coordinates and by the sum of squared coordinates. Each group is free by strict midpoint convexity in the vector of coordinates. For a fixed $h$ there are at most $1+4hN_{s-1}^2$ squared norms and the weight is at most $p_1^h$. In an $N_s$-block the total old weight is at most
+\[
+ r(N_s)\sum_{h\ge0}(1+4hN_{s-1}^2)p_1^h=O(N_s p_s/s).
+\]
+
+\section{Why the logarithmic equivalent allows drops}
+\paragraph{The global comparison.}
+Fix $Q>1$. Choose $J$ so large that $Q'=q'_{J+1}<Q$, and set $T=N_J\cdot 2$. At positive sites, group by the number $h$ of nonzero coordinates and the integer
+\[
+       \sum_l\big((T-f_l(i))_+^2-T^2\big)\in[-hT^2,0],
+       \qquad x_+=\max(x,0).
+\]
+Independently in each coordinate select every value below $T$ and select larger values by the random free set from Section 12. The probability that all coordinates pass is at least $u(i)^{Q'}$, since $q'_j\le Q'$ on all levels above $J$.
+
+Within any group the accepted sites are free. Indeed a triple would give equality in the midpoint inequality for the convex function $(T-x)_+^2$ in every coordinate. Every nonconstant coordinate must therefore be entirely in $[T,\infty)$, where three selected values in progression are impossible. Some coordinate must be nonconstant.
+
+As $u(i)\le p_1^h$, summing the expected counts in all groups on an $m$-interval gives
+\[
+ \sum_i u(i)^Q\le r(m)\sum_{h\ge0}(1+hT^2)p_1^{h(Q-Q')}
+                  =O_Q(r(m)).
+\]
+The constants may depend on the fixed family. Convexity and passage to the limit preserve the inequality. Thus $r(m)\le R(m)\ll_Q m\rho(m)^{1/Q}$. Let $m\to\infty$ and then $Q\downarrow1$ to obtain the first assertion of (20).
+
+\paragraph{A denser rigidity test.}
+For integral $L$ let $E\subset[0,L)\cap\mathbb Z$ have $b<L/10$ holes, $L\ge33$. Suppose a map to the integers preserves midpoints on every triple in $E$. For $1\le d\le b+1$, call $i$ a start if $i,i+d\in E$. Starts of the same parity have equal differences $f(i+d)-f(i)$. To compare two starts $i,i'$ of that parity, take a start $j$ of parity $i+d$ with $(i+j+d)/2,(i'+j+d)/2\in E$. Among at least $\lfloor(L-d)/2\rfloor>4b$ candidates, at most $2b$ fail the start condition and at most $2b$ fail the midpoint tests. The two pairs $i,j+d$ and $i+d,j$ have the same midpoint, proving equality of differences even when one pair coincides.
+
+At $d=1$ this comparison also connects the two parities, giving a common difference $c$. Inductively at either parity take $i,i+1,i+d\in E$, possible since at most $3b$ candidates fail. This gives difference $dc$ at that parity. Every consecutive gap of $E$ is at most $b+1$, so the map is affine there.
+
+\paragraph{Loss on doubling.}
+At level $s>1$ every positive site outside the old group with weight greater than $p_s/10$ has just one nonzero coordinate, in $I_s$. The sum of coordinates takes values there, preserves midpoints and is nonconstant on every triple of these sites. Indeed a varying coordinate in a triple cannot include zero and two members of $I_s$. If over nine tenths of a $2N_s$-block were such sites, rigidity would give a nonzero integer slope, impossible for that many sites in $I_s$. A triple exists by density. Thus $R(2N_s)/(2N_sp_s)\le0.9+0.1/10+O(1/s)$. Since $R(N_s)\ge N_s p_s$, this proves (20).
+
+\section{A sharper upper estimate from the weighted maximum}
+Return now to genuine free subsets of the nonnegative integers. For $w_t(a)=t/((t+a)(t+a+1))$ define
+\[
+ V(t)=\max_{A\ {\rm free}}\sum_{a\in A}w_t(a),\qquad v_j=t/(t+j).
+\]
+The maximum exists by a diagonal subsequence and the tail bound $v_j$. It decreases weakly with $t$. To see this for $s>t$, solve $w_s=p*w_t$ recursively on nonnegative indices. The coefficients are nonnegative. At index $n\ge1$ compare the terms determined so far with the preceding convolution identity using
+\[
+ \frac{w_t(n-i)}{w_t(n-1-i)}
+ \le\frac{w_t(n)}{w_t(n-1)}
+ \le\frac{w_s(n)}{w_s(n-1)}\quad(0\le i<n).
+\]
+This proves the induction since $p(0)>0$. Summation gives $\sum p=1$. Average the weights of shifted suffixes of a free set to obtain $V(s)\le V(t)$.
+
+\paragraph{Proposition 3.}
+For any positive integer $n$ and $t>0$ one has
+\[
+ \frac{V(t)}{1+n/t}\le\rho(n)\le(1+\beta_n(t))V(t),\qquad
+ \beta_n(t)=2(\log 2)\frac{t}{n}.                    \tag{21}
+\]
+For $t/n\to0$ this improves the previous upper error of order $\sqrt{t/n}$. For the lower bound partition into $n$-blocks. The first weights of the blocks sum to at most $w_t(0)+1/n$ by monotonicity.
+
+\paragraph{A constant profile from inward tests.}
+At each site $i$ in $[0,n)$ start a ray pointing right if $2i<n$ and left otherwise. Include $i$ and stop at the boundary. Define the matrix $K$ with column $i$ equal to $w_t(|a-i|)$ at sites $a$ on this ray and zero elsewhere. There exist nonnegative numbers $p_i$ satisfying
+\[
+                    Kp=\mathbf 1 .
+\]
+Indeed let $(Lf)_a=\sum_{|b-a|=1}(f_b-f_a)$ with neighbors in the interval. All off-diagonal entries of $LK$ are nonnegative. On the supported side this is convexity of the weights, with monotonicity at the far endpoint. On the empty side only a positive jump or zero can occur. Each column sum vanishes. Thus $I+\eta LK$ is column stochastic for sufficiently small $\eta>0$. Apply its successive powers to a probability vector and average the first $h$ results. A subsequential limit as $h\to\infty$ is fixed, by telescoping. The image under $K$ of this fixed vector lies in the kernel of $L$, hence is constant by the maximum principle. It is positive since every column has positive sum. Rescale to obtain $p$.
+
+Each column paired with an indicator of a free set has value at most $V(t)$ by translation or reflection and restriction. Thus $r(n)\le V(t)\sum_i p_i$. Write $h_i=1+\max(i,n-1-i)$ for the ray length and $\omega_i=p_i h_i/(t+h_i)$. By column sums,
+\[
+             \sum_i\omega_i=n,\qquad
+             \sum_i p_i=n+t\sum_i\omega_i/h_i .
+\]
+Already $h_i>n/2$ gives error $2t/n$. Section 19 proves the sharper coefficient in (21) and explains the limit of this method.
+
+\section{A single moment detects an exceptional scale}
+Let $A$ be any free set on the nonnegative integers. Define $a_j=w_t(j)\mathbf1_A(j)/V(t)$, $\epsilon=1-\sum_j a_j$, and
+\[
+ B_j=v_j-\sum_{l\ge j}a_l,\qquad
+ M_t(A)=\sum_{j\ge1}(v_{j-1}-v_{j+1}) B_j .
+\]
+Each $B_j$ is nonnegative by the shifted suffix bound $v_j V(t+j)/V(t)\le v_j$. In particular $B_0=\epsilon$. Since $\sum_{j\ge1}(v_{j-1}-v_{j+1})v_j=v_1$ by telescoping, the moment can also be evaluated by
+\[
+ M_t(A)=\sum_{j\ge0}a_j(v_j+v_{j+1}-1)+v_1\epsilon .                \tag{22}
+\]
+For an optimizer the sum on the right equals $-t\,\frac{d}{dt}\log\sum_{j\in A} w_t(j)$ with $A$ held fixed. Indeed $-t\,w_t^\prime(j)/w_t(j)=v_j+v_{j+1}-1$ and the differentiated series converges locally uniformly. No derivative of the maximum is needed.
+
+\paragraph{Theorem 4.}
+For every $t>0$, integer $N\ge1$, and free $A$,
+\[
+ D(N)\le\beta_N(t)+\frac{t+1}{2N}\epsilon
+                  +\frac{(t+2N)^3}{2Nt^2} M_t(A).                 \tag{23}
+\]
+Indeed $w_t(j)-a_j=B_j-B_{j+1}$. Divide by $w_t(j)$ and sum up to $m-1$ to obtain
+\[
+ m-\frac{|A\cap[0,m)|}{V(t)}
+ \le(t+1)\epsilon+\sum_{j=1}^{m-1}\frac{2(t+j)}t B_j
+ \le(t+1)\epsilon+\frac{(t+m)^3}{t^2}M_t(A).
+\]
+The boundary term discarded is $-B_m/w_t(m-1)$. For the last inequality use $v_{j-1}-v_{j+1}=2t/((t+j)^2-1)$. Take $m=2N$, bound the count by $r(2N)$, and use the upper bound in (21) at $N$. If the lower bound for $\rho(2N)$ is negative then (23) is automatic.
+
+\paragraph{A forced bias.}
+Suppose $D(N)\ge\delta>0$ and set $T=\delta N/8$. For $0<t\le T$ we have $\beta_N(t)\le\delta/4$, even using the preliminary coefficient two. Thus any $A$ of relative weighted loss $\epsilon\le\delta/4$ satisfies
+\[
+ M_t(A)\ge\frac{\delta\,t^2}{27N^2}
+ \quad(0<t\le T).                                                \tag{24}
+\]
+In fact $(t+1)/(2N)\le1$ and $t+2N\le3N$. The bound holds at every point of $[T/K,T]$ for any fixed $K\ge1$, uniformly over all these near-optimal sets.
+
+\section{An equivalent test using sparse weighted samples}
+For each fixed $K>1$ the following condition is equivalent to $D(N)\to0$. For every large real $s$ there exist $t\in[s,Ks]$ and a free set $A$ of relative weighted loss $o(1)$ such that
+\[
+ \frac{\sum_{j\in A}w_t(j)\,t/(t+j)}
+      {\sum_{j\in A}w_t(j)}\longrightarrow\frac12
+                    \qquad(s\to\infty).                           \tag{25}
+\]
+The set and the scale may depend on $s$. Only a single scalar average is tested, and $K$ may be any fixed constant. In particular one may test a specified geometric sequence of scales for sufficiency.
+
+\paragraph{Sufficiency.}
+The maximum difference between $v_j$ and $v_{j+1}$ is $1/(t+1)$. Hence (22) tends to zero under (25). Any subsequence with $D(N)\ge\delta>0$ would contradict (24) by taking $s=T/K$, for which the lower bound is at least $\delta^3/(1728K^2)$.
+
+\paragraph{Necessity.}
+If $D(N)\to0$, then $\rho(n)$ at any two growing integer lengths of bounded ratio in both directions is asymptotically equal. For completeness put both lengths in $[2^j,2^{j+B}]$ with $B$ fixed. For fixed $h$ let $b=2^{j-h}$ and $P=2^{j+B}$. Splitting an interval of length $n$ and its complement in $P$ into $b$-blocks gives
+\[
+  1-\frac{P}{n}\left(1-\frac{\rho(P)}{\rho(b)}\right)-\frac bn
+  \le \frac{\rho(n)}{\rho(b)}
+  \le 1+\frac bn .
+\]
+The ratio $\rho(P)/\rho(b)$ is a product of $B+h$ consecutive doubling ratios. Let $j\to\infty$ and then $h\to\infty$. Apply (21) at $n=\lfloor t/b_0\rfloor$ for its lower bound on $\rho(n)$ and at $n=\lceil b_0t\rceil$ for the upper bound, with fixed $b_0>1$. Sending $b_0$ to infinity after $t$ shows $V(t)\sim\rho(\lfloor t\rfloor)$ and $V(t/2)/V(t)\to1$.
+
+For any free set let $Q_j=w_{t/2}(j)/w_t(j)=1/(2(1-v_j/2)(1-v_{j+1}/2))$. Direct subtraction gives $Q_{j-1}-Q_j\ge(v_{j-1}-v_{j+1})/4$. Since $B_0=\epsilon$, summation by parts gives
+\[
+ \begin{aligned}
+ M_t(A)/4&\le \sum_{j\ge1}(Q_{j-1}-Q_j) B_j\\
+        &=\sum_{j\ge0}Q_j(a_j-w_t(j))+Q_0\epsilon\\
+        &\le V(t/2)/V(t)-1+2\epsilon .
+ \end{aligned}
+\]
+Thus $M_t(A)\to0$ at every growing scale for every choice of sets with $\epsilon=o(1)$. Equation (22) then proves (25), using $0\le v_j-v_{j+1}\le1/(1+t)$.
+
+\paragraph{Open step.}
+We have not shown (25) for the true three-term problem. Even if it holds, evaluating the resulting slowly varying factor to relative error remains necessary for an explicit asymptotic formula in problem 142.
+\section{The leading constant for inward tests}
+We complete (21). For brevity let $w_j=w_t(j)$. Define $P$ by $\sum_{i=0}^j P_iw_{j-i}=1$ for all $j\ge0$. The ratio induction of Section 16 with target ratio one gives $P_i>0$, since all weight ratios are strictly below one. Also $P$ decreases weakly. Indeed put $d_0=P_0$ and $d_i=P_i-P_{i-1}$ for $i>0$. Then $(d*w)_j=0$ for $j\ge1$, and $d_1<0$. Assuming $d_i\le0$ for $1\le i<j$, $j\ge2$, multiply the zero identity at $j-1$ by $w_j/w_{j-1}$. Replacing this ratio at each $i>0$ by the smaller ratio $w_{j-i}/w_{j-1-i}$ can only increase the sum. Thus $d_j\le0$.
+
+\paragraph{Mass decreases towards the center.}
+On the left part $2a<n$ write $u_a=1-\sum_{2i\ge n}p_iw_{i-a}$. The equation $Kp=\mathbf1$ gives $(p*w)_a=u_a\ge0$. Here $u$ is decreasing and concave by monotonicity and convexity of $w$. Convolving with $P$ and differencing yields
+\[
+ p_a=P_a u_0+\sum_{j=0}^{a-1}P_j(u_{a-j}-u_{a-j-1}).
+\]
+Every summand decreases weakly as $a$ increases, and each new term is nonpositive. The same proof starts at the right endpoint on the other part. Thus on each side $\omega_i$ decreases towards the center, while $1/h_i$ increases. Their mean product is at most the product of their means, by summing opposite-signed pairwise differences multiplied together.
+
+The longer part has the larger mean of $1/h_i$ when sizes differ. Ignore an empty part. Hence
+\[
+ \sum_i\omega_i/h_i\le
+ \frac{n}{\lceil n/2\rceil}\sum_{h=\lfloor n/2\rfloor+1}^n\frac1h
+ \le 2\log 2.                                                     \tag{26}
+\]
+For even $n$ integrate $1/x$ on $[n/2,n]$. For odd $n$ integrate over unit intervals centered at the summation indices, using convexity. The sum is at most $\log(2+1/n)\le(1+1/n)\log2$. This proves (26) and (21).
+
+\paragraph{Asymptotic cost.}
+Using $Kp=\mathbf1$ again and $|1/h_a-1/h_i|\le4|a-i|/n^2$ gives
+\[
+ \left|\sum_a1/h_a-\sum_i\omega_i/h_i\right|
+ \le \frac{4}{n^2}\left(\sum_i p_i\right)t\log(1+n/t).
+\]
+Indeed $\sum_{j<n}jw_j\le\sum_{j=1}^{n-1}v_j\le t\log(1+n/t)$. For $n\to\infty$ and $t/n\to0$ the error tends to zero by (26), and $\sum_a1/h_a\to2\log2$. Thus $\sum_i p_i=n+(2\log 2+o(1))t$. The next section explains why a different choice of affine tests cannot lower this cost.
+
+\section{Optimality among all affine weighted tests}
+An affine test gives weight $w_j$ to $a+jd$ for $j\ge0$, restricted to $[0,n)$, with $a,d$ integers and $d\ne0$. It pairs with any free indicator to at most $V(t)$. Among nonnegative linear combinations covering each site to weight at least one, the minimum sum of coefficients is exactly $\sum_i p_i$ from Section 16. This concerns only such combinations. A stronger bound for actual free sets remains possible.
+
+\paragraph{A matching vector.}
+Write $c=n\bmod2$, $m=\lfloor(n-1)/2\rfloor$. Give site $a$ radius $x=m-\min(a,n-1-a)$. Seek values $g_x=1-e_x$ with $e_0=0$, $e_x=1$ for $x>m$, and $e$ nondecreasing. The inward score from radius $i$ is
+\[
+ Y_i=\sum_{x=0}^i w_{i-x}g_x+\sum_{y\ge0}w_{i+1+y}g_{y+c}
+ \qquad (0\le i\le m).
+\]
+This counts the two central sites separately for even $n$. To obtain $Y_i=Y_0$, take consecutive differences of $1-Y_i$ and convolve with $P$ from Section 19. Since $P*w=\mathbf1$ and $e_0=0$, the equivalent system is
+\[
+ e_i=\sum_{j=1}^i P_{i-j}\sum_{y\ge0}(w_{j+y}-w_{j+y+1})e_{y+c}
+                      \qquad(1\le i\le m).                       \tag{27}
+\]
+All coefficients are nonnegative with row sums $1-P_iw_0<1$ including boundary coordinates. For $m>0$ this map contracts in maximum norm. Start with zero on the unknown coordinates and iterate. All values stay in $[0,1]$.
+
+To see that each iterate stays nondecreasing in radius, the coefficient tail from $y=b$ is $H_i(b)=\sum_{j=1}^i P_{i-j}w_{j+b}$. At $b=0$ it increases with $i$ since $P_i$ decreases. In $H_{i+1}(0)-H_i(0)$ only the last term can be positive. Multiplying each term by $w_{j+b}/w_j$, increasing in $j$ by log convexity, preserves nonnegativity. Thus every tail increases with $i$. Expressing $e_{y+c}$ as a sum of nonnegative step functions proves the assertion, including at the limit.
+
+\paragraph{Compression.}
+For any affine test, start its in-range run at index zero, increasing its weights if necessary. Write its sites as $z_j$ and $C=(n-1)/2$. The intervals
+\[
+ [C-|z_j-C|-j,\ C+|z_j-C|-j]
+\]
+have integer endpoints and intersect pairwise since $|z_j-z_l|\ge|j-l|$. Thus some integer $b$ belongs to all of them. The consecutive sites $b+j$ are no farther from $C$, so their scores are at least as large term by term. From $b$ the inward direction goes at least as far as the outward one and stays at least as close to $C$ at each common step. Hence every test scores at most $Y_0>0$. The vector with entries $g_x/Y_0$ pairs to one with every column of $K$ and to at most one with every test. Its sum is $\sum_i p_i$ by $Kp=\mathbf1$. Pairing with any cover proves the lower bound.
+\section{The moment as an average over translations}
+We now strengthen (24) by using the restriction on every translated block of a given length. Keep the notation from Sections 16 and 17, with $w_j=w_t(j)$. For each free set $A$ put
+\[
+ b_i=1-\frac{1}{V(t)}\sum_{j\ge0} w_j\mathbf1_A(i+j)
+       \qquad (i\ge0).
+\]
+These numbers belong to $[0,1]$, and $b_0=\epsilon$. We will prove a positive representation
+\[
+ M_t(A)=\sum_{i\ge1}R_i b_i,\qquad
+ R_i\ge w_i/8\quad(i\ge1),\qquad \sum_{i\ge1}R_i=v_1 .            \tag{28}
+\]
+Here $R$ denotes a sequence of coefficients, independent of $A$.
+
+\paragraph{Dividing two power series.}
+Define $R$ recursively by $(R*w)_n=t\,\partial_t w_n=w_n(1-v_n-v_{n+1})$. Thus $R_0=-v_1$. For $n\ge1$ put $d_n=w_n/w_{n-1}$ and $z_n=v_{n-1}-v_{n+1}$. Subtracting $d_n$ times the preceding identity gives
+\[
+ R_nw_0=w_n z_n+\sum_{i=1}^{n-1}R_i w_{n-1-i}(d_n-d_{n-i}).        \tag{29}
+\]
+The coefficients of earlier terms are nonnegative. Put $S_n=(w*w)_n/w_n$. The same subtraction gives
+\[
+ w_n(S_n-S_{n-1})=w_n w_0-\sum_{i=1}^{n-1} w_i w_{n-1-i}(d_n-d_{n-i}).
+\]
+Thus $S_n-S_{n-1}\le8z_n$ suffices by induction for $R_n\ge w_n/8$ in (29).
+
+\paragraph{Only the center can increase the sum.}
+Pair terms $i,n-i$ of $S_n$. For each fixed $i$ the ratio $w_{n-i}/w_n$ decreases with $n$, since $d_n$ increases. On passing from $n-1$ to $n$, the newly counted central term bounds the entire increase. For odd $n$ the prior single central term already covers one term of the new central pair. Hence
+\[
+ S_n-S_{n-1}\le
+ \frac{w_{\lfloor n/2\rfloor}w_{\lceil n/2\rceil}}{w_n}
+ \le 16 w_n\le 8z_n \qquad(n\ge2).
+\]
+For even $n$ the central weight is at most $4w_n$. For $n=2m+1$ with $m\ge1$, the product of the two central ratios is largest as $t\downarrow0$, giving $4(2m+1)^2/(m(m+2))\le16$. For $n=1$ use $S_1-S_0=w_0\le z_1$ directly.
+
+Summing the nonnegative convolution of the positive-index part of $R$ with $w$ now gives total $v_1$, since $\sum_n t\,\partial_t w_n=0$ by local uniform convergence. Consequently all sums converge absolutely. Expanding $\sum_{i\ge1}R_i b_i$ by the defining convolution gives (22) exactly, proving (28).
+
+\section{A stronger test from overlapping blocks}
+\paragraph{Theorem 5.}
+Let $U(t)$ be the maximum of $\sum_{a\in A}(w*w)_a$ over free $A$, attained by summability and compactness. Put $G(t)=1-U(t)/V(t)$. For every $t>0$ and every free $A$,
+\[
+ D(N)\le\beta_N(t)+\frac{\min\{8M_t(A),\,G(t)\}}{2Nw_{2N}}.         \tag{30}
+\]
+In particular if $D(N)\ge\delta>0$, then throughout $0<t\le\delta N/4$,
+\[
+ M_t(A)\ge\frac{\delta t}{64N}\quad\text{for all free }A,\qquad
+ G(t)\ge\frac{\delta t}{8N}.                                      \tag{31}
+\]
+This improves the power of $t/N$ in (24) and removes the restriction on the weighted loss.
+
+\paragraph{Proof.}
+For each $j\ge0$ at most $r(m)$ of $j+1,\ldots,j+m$ belong to $A$. Averaging with $w_j$ gives
+\[
+ \sum_{i=1}^m b_i\ge m-r(m)/V(t).
+\]
+By (28), $8M_t(A)\ge w_m\sum_{i=1}^m b_i$. Also $G(t)$ is the minimum of $\sum_{i\ge0}w_i b_i$ over free sets, by convolution. It satisfies the same lower bound $w_m(m-r(m)/V(t))$. Set $m=2N$ and use $\rho(N)\le(1+\beta_N(t))V(t)$ to obtain (30). Indeed $\rho(2N)/V(t)\le(1-D(N))(1+\beta_N(t))$. In the indicated range $\beta_N(t)\le\delta/2$ and $(t+2N)(t+2N+1)\le8N^2$, proving (31).
+
+\paragraph{Two equivalent conditions.}
+For any fixed $K>1$, each of the following alone is equivalent to $D(N)\to0$.
+\[
+ \begin{aligned}
+ &\inf_{s\le t\le Ks}\ \inf_{A\ {\rm free}} M_t(A)\longrightarrow0,\\
+ &\inf_{s\le t\le Ks} G(t)\longrightarrow0
+                        \qquad(s\to\infty).                        \tag{32}
+ \end{aligned}
+\]
+For sufficiency take $s=\delta N/(4K)$ at a putative drop. The respective lower bounds are $\delta^2/(256K)$ and $\delta^2/(32K)$. For necessity, take a $V(t)$-maximizer. Then $b_0=0$ so $0\le G(t)\le8M_t(A)$ by (28), and Section 18 shows $M_t(A)\to0$.
+
+\paragraph{Research target.}
+If $I,J$ are independent with law $w_t$, then $V(t)$ and $U(t)$ are the best probabilities of hitting a free set with $I$ and $I+J$, respectively. We still need to prove that the second probability can approach the first in relative terms somewhere in every bounded-ratio window for one fixed $K>1$. This is the unresolved part of (32).
+\section{Certified infinite probabilities for three terms}
+For the true three-term problem $G(t)>0$ at every finite $t>0$. Indeed $V(t)\ge w_0>0$, while $\rho(m)\to0$ by the local parity argument. Choose $m$ with $\rho(m)<V(t)$ and use $G(t)\ge w_m(m-r(m)/V(t))$ from Section 22. This observation does not supply any fixed positive lower bound as $t$ grows.
+
+The table gives rigorous enclosures, rounded outwards, for the unrestricted infinite maxima and their relative difference. The maxima for the two columns may use different sets. The intervals in the final column were computed before rounding the other columns.
+\[
+ \begin{array}{c|c|c|c}
+ t& V(t) & U(t)& G(t)\\\hline
+ 1/4&[0.928173,0.929023]&[0.860223,0.861944]&[0.071354,0.074056]\\
+ 1/2&[0.871181,0.872874]&[0.758768,0.762231]&[0.125061,0.130724]\\
+ 1&[0.785817,0.789175]&[0.626102,0.633080]&[0.194368,0.206638]\\
+ 2&[0.677033,0.683646]&[0.487846,0.501865]&[0.258731,0.286406]\\
+ 4&[0.559887,0.572719]&[0.369142,0.396848]&[0.291201,0.355456]\\
+ 8&[0.449553,0.473793]&[0.283208,0.336595]&[0.251269,0.402254]
+ \end{array}                                                       \tag{33}
+\]
+
+\paragraph{Exact search and extension.}
+Take $H=64$ and $L=512$. For weights $f=w$ and $f=w*w$, compute the exact maximum $C_f$ on $[0,H)$. The verifier solves each suffix in order of increasing length, branching over the first selected site. When site $i$ is added after $x<i$, forbid $2i-x$ for each such $x$. These are exactly the new forbidden endpoints. The optimum of the remaining unrestricted suffix bounds every continuation, so pruning at this bound is valid. Denominators are cleared before comparison. For the lower bound extend the winning set greedily through $L-1$ and check all triples. Unit weights in the same algorithm give all $r(j)$ through $r(64)=20$.
+
+\paragraph{The infinite remainder.}
+At the six tabulated scales both sequences $f$ are nonincreasing from $H$ onwards. For $u=w*w$ use $u_n=w_n S_n$ and Section 21 to obtain
+\[
+ u_n-u_{n-1}\le 16w_n^2-\frac{2u_{n-1}}{t+n+1}\le0
+ \quad(n\ge H).
+\]
+Indeed $u_{n-1}\ge w_{n-1}\sum_{i<n}w_i\ge w_n n/(t+n)$, and $n\ge8t$. On each $H$-block starting at $b=H,2H,\ldots,L-H$, every prefix count is bounded by $r(j)$. Thus summation by parts bounds the contribution of that block by
+\[
+ \sum_{j=0}^{H-1} f_{b+j}(r(j+1)-r(j)).
+\]
+From $L$ onwards bound each block by $r(H)$ times its first weight. By monotonicity their total is at most $r(H)(f_L+(1-\sum_{i<L} f_i)/H)$. Adding these bounds to $C_f$ gives the upper endpoints. These six enclosures supply no extrapolation to growing $t$.
+
+\section{How frequently the probability gap can be large}
+We finish with a bound uniform over the starting scale. There is an absolute constant $C$ such that, for every $s\ge1$ and every integer $J\ge1$,
+\[
+ \sum_{j=1}^J G(2^js)\le C\sqrt J .                                \tag{34}
+\]
+In particular $G$ has limit inferior zero along every geometric sequence of ratio two. Any interval of $J$ consecutive dyadic scales contains at most $C\sqrt J/\eta$ values with $G\ge\eta>0$.
+
+\paragraph{Proof.}
+Take a $V(t)$-maximizer. Equations (28) and the estimate in Section 18 give
+\[
+ G(t)\le 8M_t(A)\le32\left(\frac{V(t/2)}{V(t)}-1\right).
+\]
+The ratio on the right lies in $[1,2]$, by monotonicity and the pointwise weight ratio. Thus $G(t)\le64\log(V(t/2)/V(t))$. The sum telescopes to at most $64\log(V(s)/V(2^Js))$.
+
+Let $a=\lfloor s\rfloor$ and $b=2^J$. By (21),
+\[
+ V(s)\le2\rho(a),\qquad
+ V(2^Js)\ge\frac{\rho(2ab)}{1+2\log2}\ge
+ \frac{\rho(a)\rho(b)}{2(1+2\log2)} .
+\]
+Here $2ab\ge2^Js$, and the final inequality is the digit product of Section 5. For completeness, in the squared-norm construction there take $d=\lceil\sqrt J\rceil$ and alphabet size $h=\lfloor 2^{J/d}/2\rfloor$. For large $J$, $h\ge2^{J/d}/4$, giving
+\[
+ \rho(2^J)\ge\frac{h^d}{2^J(1+d h^2)}
+          \ge\frac{4^{-d}}{1+d\,2^{2J/d}}
+          \ge\exp(-C'\sqrt J).
+\]
+Adjusting constants at the first few indices proves (34).
+
+\paragraph{The unresolved quantifier.}
+For any target error $\eta>0$, (34) guarantees a scale with $G(t)\le\eta$ in every window $[s,2^J s]$ once $J\ge(C/\eta)^2$. The required ratio grows with the accuracy. Equation (32) requires a single fixed ratio for arbitrarily high accuracy as $s\to\infty$. The estimates still allow widely separated exceptional scales. Even resolving that question would leave the value of the slowly varying density to determine.
+\end{document}

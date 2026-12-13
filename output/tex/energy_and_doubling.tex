@@ -1,0 +1,426 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\title{Additive energy and doubling in progression-free sets}
+\author{Offline research on Erd\H{o}s problem 142}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+If a finite set in an abelian group has normalized additive energy
+$\alpha$, it has a subset of relative size at least
+$\sqrt\alpha/64$ whose sumset and difference set together have
+size at most $2^{28}\alpha^{-3}$ times its size. We prove this by
+averaging weighted paths and minimizing a quartic on a box.
+The size exponent is sharp for polynomial bounds on doubling.
+A projection to integer intervals then bounds the normalized
+energy of any $k$-term-progression-free set of size $n$ by a constant
+times $(r_k(n)/n)^{1/3}$. The asymptotic size of $r_k(N)$
+remains undetermined. Equation numbers agree with the longer manuscript.
+\end{abstract}
+
+\section{A large subset with small doubling from weighted paths}
+\label{sec:official142-weighted-energy}
+
+For a nonempty finite set $A$ in an abelian group define
+\[
+    E(A)=\#\{(x,y,z,w)\in A^4:x+y=z+w\},\qquad
+    \alpha=E(A)/|A|^3.
+\]
+We prove the following form of the Balog--Szemerédi--Gowers
+principle, with explicit constants. There exists $C\subseteq A$ with
+\[
+       |C|\ge 2^{-6}\sqrt\alpha\,|A|,
+       \qquad |C+C|+|C-C|\le 2^{28}\alpha^{-3}|C|.                       \tag{E11}
+\]
+The square-root dependence in
+the first bound is optimal in general when the doubling constant
+may depend only on $\alpha$ through a fixed power. We do not
+claim optimality for the power three in the second bound.
+
+Here is the reason for the weights. To count a sum $y+y'$ we use
+a path through two other sites $x,v$. The three labels of the path
+determine $y+y'$. We charge each label by a squared representation
+count, and bound the cost of pairs with few intermediate choices
+by averaging a reciprocal. Minimizing an energy on half the available
+mass leaves a large set of unused positions on which the number of
+weighted paths is bounded below.
+
+\paragraph{Notation and a preliminary restriction.}
+In this section convolutions and all energies use counting measure.
+For a finitely supported nonnegative function $h$ put
+\[
+       r_h(s)=\sum_x h(x)h(s-x),\qquad
+       E(h)=\sum_s r_h(s)^2,\qquad
+       q_h(y)=\sum_x h(x)r_h(x+y).
+\]
+Thus $E(h)=\sum_y h(y)q_h(y)$ and the partial derivative with respect
+to $h(y)$ is $4q_h(y)$. All four positions in an ordered additive
+quadruple contribute, including coincident positions. For another
+such function $f$ we have
+\[
+             \sum_y h(y)q_f(y)\le E(h)^{1/4} E(f)^{3/4}.            \tag{E12}
+\]
+Indeed the left side is $\langle h*f,f*f\rangle$.
+The square of the $\ell^2$ norm of $h*f$ is the inner product
+of the two difference counts of $h,f$, by grouping the four
+variables according to their common difference. Each difference
+count has squared norm equal to the corresponding energy, by
+rearrangement. Cauchy--Schwarz twice proves (E12).
+
+First pass to a nonempty subset maximizing $E(B)/|B|$ among
+subsets of the input. Relabel the subset $A$, put $m=|A|$, and
+use its own $\alpha=E(A)/m^3$. Both $\alpha m^2$ and $\alpha$
+have not decreased, so (E11) for this set suffices.
+Write $f=1_A$. For each $y\in A$,
+\[
+                 q_f(y)\ge \alpha m^2/4.                           \tag{E13}
+\]
+Deleting $y$ loses at most $4q_f(y)$ quadruples, and must lose
+at least $E(A)/m$ by maximality. This also holds for $m=1$.
+
+\paragraph{When both kinds of label are frequent.}
+For $\epsilon\in\{-1,1\}$ put
+$r_\epsilon(s)=\#\{(x,v)\in A^2:x+\epsilon v=s\}$.
+Both lists have squared sum $\alpha m^3$.
+Call a label heavy if $r_\epsilon(s)>\sqrt\alpha\,m$.
+Suppose first that in each list the heavy labels carry at least
+three quarters of its squared sum. Let $D$ be the set of heavy
+differences. We have $D=-D$ and $|D|\le m$.
+
+For a sum $s$ use $B_s=A\cap(s-A)$. The total number of
+ordered pairs $x,y\in B_s$ with $x-y\notin D$, summed over
+all $s$, is
+\[
+                  \sum_{d\notin D}r_{-1}(d)^2\le \alpha m^3/4 .
+\]
+Indeed $x-y=(s-y)-(s-x)$, and the two pairs of a common
+difference recover $s$. Since the heavy sums contribute at least
+$3\alpha m^3/4$ to $\sum_s |B_s|^2$, some heavy $s$ has at most
+$|B_s|^2/3$ such bad pairs. Remove the sites with more than
+$5|B_s|/12$ bad partners. The remaining set $C$ has size at
+least $|B_s|/5$ and is symmetric under $y\mapsto s-y$.
+For each $x,y\in C$ at least $|B_s|/6$ sites $z\in B_s$
+give both $x-z$ and $z-(s-y)$ in $D$. Their ordered label pairs
+are distinct and add to $x+y-s$. Hence
+\[
+    |C+C|\le6|D|^2/|B_s|,\qquad
+    |C+C|/|C|\le30/\alpha .
+\]
+Symmetry gives $C-C=C+C-s$, so this suffices for (E11).
+
+\paragraph{Selecting a weighted neighborhood.}
+In the remaining case choose a sign $\epsilon$ for which labels
+of multiplicity at most $\sqrt\alpha\,m$ carry at least one
+quarter of the energy. Define
+\[
+   g(d)=\frac{r_\epsilon(d)}m 1_{\{r_\epsilon(d)\le\sqrt\alpha\,m\}},
+   \qquad \sum_d g(d)^2\le\alpha m.
+\]
+Choose $c$ uniformly in $A$ and put
+$h_0(x)=f(x)g(x+\epsilon c)$, $b_0=m^{-1}\sum_x h_0(x)$.
+For $x,y\in A$ let
+\[
+ \begin{aligned}
+   \omega(x,y)&=\frac1m\sum_{v\in A}g(x+\epsilon v)^2g(y+\epsilon v)^2,\\
+   V_0&=\sum_{x,y\in\operatorname{supp} h_0}
+                      \frac{h_0(x)^2 h_0(y)^2}{\omega(x,y)}.
+ \end{aligned}
+\]
+The term $v=c$ makes every denominator in use positive.
+We have $\mathbb E b_0\ge\alpha/4$ by the energy share,
+and $\mathbb E V_0\le m^2$ since every pair with positive
+$\omega$ contributes one in expectation. Fix a choice with
+\[
+             b_0\ge\alpha/8,\qquad
+             V_0\le (8b_0/\alpha)^4 m^2.                           \tag{E14}
+\]
+In fact the mean of $b_0$ restricted by the indicator of the
+first condition is at least $\alpha/8$, so the corresponding
+fourth moment is at least $(\alpha/8)^4$ by convexity.
+Failure of the second condition throughout would contradict
+the bound for $\mathbb E V_0$.
+
+\paragraph{Using the residual capacity.}
+Let $B=b_0m/2$, and minimize $E(h)$ under $0\le h\le h_0$ and
+$\sum h=B$. The feasible region is nonempty and compact.
+Write $Q=E(h)$ and $\delta=h_0-h$. By (E12) and (E13),
+\[
+     Q\ge \frac{(B\alpha m^2/4)^4}{(\alpha m^3)^3}
+       =\alpha (b_0/8)^4 m^3 .
+\]
+For every $y$ with $\delta(y)>0$, one has
+\[
+                           q_h(y)\ge Q/B .                         \tag{E15}
+\]
+Indeed a small transfer of mass from any $x$ with $h(x)>0$
+to $y$ is feasible, so $q_h(y)\ge q_h(x)$ by the derivative
+formula. For $x=y$ this inequality is immediate. Average with
+weights $h(x)/B$. This is why we use the unfilled mass.
+
+For such $y$ set
+$V_y=\sum_{x\in\operatorname{supp}h}h(x)^2/\omega(x,y)$.
+We have $\sum_y\delta(y)^2 V_y\le V_0$ over these sites.
+Retain those with $\delta(y)V_y\le 2V_0/B$. Since
+$\sum\delta=B$, the retained mass is at least $B/2$.
+
+\paragraph{Counting the paths.}
+Define the nonnegative function
+\[
+    W(w)=\sum_{s-d_1+d_2=w}r_h(s)^2g(d_1)^2g(d_2)^2,
+             \qquad \sum_w W(w)\le Q(\alpha m)^2 .
+\]
+For any retained $y,y'$ use $s=y+x$, $d_1=x+\epsilon v$,
+$d_2=y'+\epsilon v$ with $x\in\operatorname{supp}h$, $v\in A$.
+For fixed $y,y'$ the triple determines $x$ and $v$. Thus
+\[
+ \begin{aligned}
+ W(y+y')&\ge m\sum_{x\in\operatorname{supp}h}r_h(y+x)^2\omega(x,y')\\
+   &\ge m q_h(y)^2/V_{y'}\ge
+                     \frac{m Q^2\delta(y')}{2B V_0}.
+ \end{aligned}                                                     \tag{E16}
+\]
+The second line uses Cauchy--Schwarz, (E15) and the retention test.
+
+For differences use $r_h^-(s)=\sum_x h(x)h(x-s)$.
+Then $\sum_s r_h^-(s)^2=Q$ and
+$\sum_x h(x)r_h^-(y-x)=q_h(y)$ by rearrangement.
+Let $W_-$ have the same definition as $W$ with $r_h^-$
+in place of $r_h$ and $s+d_1-d_2=w$ as the constraint.
+Putting $s=y-x$ with the same $d_1,d_2$ proves (E16)
+for $W_-(y-y')$ with the identical lower bound.
+
+For $0<t\le\sqrt\alpha$ take $C_t$ to be the retained sites with
+$\delta(y)\ge t$. Integrating the sizes over this range gives
+\[
+ \int |C_t|\,dt\ge B/2,\qquad
+ \int (|C_t+C_t|+|C_t-C_t|)\,dt
+                  \le \frac{4B V_0\alpha^2m}{Q}.
+\]
+Indeed each possible sum $w$ occurs only at levels
+$t\le2B V_0 W(w)/(mQ^2)$ by (E16). The analogous assertion for
+differences uses $W_-$, whose total mass equals that of $W$. Levels with
+$|C_t|<B/(4\sqrt\alpha)$ contribute at most $B/4$ to the
+first integral. Some remaining level therefore satisfies
+\[
+    \frac{|C_t+C_t|+|C_t-C_t|}{|C_t|}\le \frac{16V_0\alpha^2m}{Q}
+                  \le 2^{28}\alpha^{-3},
+     \qquad |C_t|\ge \sqrt\alpha\,m/64.
+\]
+This proves (E11).
+
+\paragraph{Varying the cutoff.}
+Return to the original set of size $n$ and original parameter
+$\alpha$. For any $1\le\lambda\le\alpha^{-1/2}$, some nonempty
+$C\subseteq A$ satisfies one of the following pairs of bounds,
+where $K=|C+C|/|C|$.
+\[
+  \begin{array}{lll}
+   \text{(i)} & |C|\ge\sqrt\alpha\, n/(5\lambda),&
+                         K\le30\lambda^6/\alpha,\\
+   \text{(ii)}& |C|\ge\lambda\sqrt\alpha\,n/64,&
+                         K\le2^{28}\alpha^{-3}.
+  \end{array}                                                       \tag{E11a}
+\]
+To see this, let $m,\beta$ be the size and energy parameter after
+the preliminary restriction. Then $\sqrt\beta\,m\ge\sqrt\alpha\,n$
+and $\beta\ge\alpha$. Use the heavy cutoff $\tau m$ with
+$\tau=\sqrt\beta/\lambda$. When both lists have sufficient heavy
+energy, $|D|\le\beta m/\tau^2$ and $|B_s|>\tau m$. We get
+$|C|\ge\tau m/5$ and $K\le30\beta^2/\tau^6$, proving (i).
+Otherwise $g\le\tau$, so we integrate only up to $\tau$.
+The proof gives the same doubling bound and
+$|C|\ge B/(4\tau)\ge\beta m/(64\tau)$, proving (ii).
+
+\paragraph{Sharpness of the size scale.}
+Let $A$ be the union of $j$ blocks $\{t e_i:1\le t\le l\}$
+on distinct coordinate axes in $\mathbb Z^j$, with $l\ge j$.
+Within one block the energy is $(2l^3+l)/3$ by summing squared
+triangular multiplicities. Sums between different blocks have
+exactly two ordered representations, distinguish the two axes,
+and are disjoint from the within-block sums. Thus
+\[
+ E(A)=j(2l^3+l)/3+2j(j-1)l^2,\qquad \alpha\asymp j^{-2}.
+\]
+For $C\subset A$ the cross sums alone give
+$2|C+C|\ge |C|^2-l|C|$, since the sum of squared block sizes
+is at most $l|C|$. Thus $|C+C|\le K|C|$ implies
+$|C|\le l+2K$. Taking $l$ larger than any prescribed polynomial
+in $j$ shows that a polynomial bound on $K$ in $1/\alpha$ cannot
+guarantee a size of larger order than $\sqrt\alpha |A|$.
+The same example embeds into the integers by encoding the
+coordinates in base $2l+1$, with no carries in two-term sums.
+
+The exponent remains sharp for progression-free sets. For fixed
+$p>0$ take $l=\lceil j^{2p+3}\rceil$ and replace the coefficients
+on each axis by a $k$-term-progression-free $X\subset[1,l]$
+of size $u=l^{1-o(1)}$ from (P2a). Any three consecutive terms of a
+progression would have to lie on the same axis, since all nonzero
+coordinates are positive. The base encoding preserves this argument.
+Cauchy--Schwarz gives $u^4/(2l)\le E(X)\le u^3$. The energy is now
+$jE(X)+2j(j-1)u^2$, so $\alpha=j^{-2+o(1)}$.
+With $K=O(\alpha^{-p})=o(u)$ the cross sums give
+$|C|\le u+2K$. Thus no exponent smaller than $1/2$ can replace
+$1/2$ in the size bound, even with this restriction.
+
+\section{Two interval estimates}
+
+For fixed $k\ge3$, let $r_k(N)$ be the largest size of a subset
+of $[0,N)\cap\mathbb Z$ containing no $x,x+d,\ldots,x+(k-1)d$
+with $d>0$. For positive integers $u,v$,
+\[
+                     r_k(2uv)\ge r_k(u)r_k(v).                    \tag{D2a}
+\]
+Indeed for admissible sets $A,B$ on these intervals take all
+$a+2ub$ with $a\in A$, $b\in B$. Their low digits in a progression
+would have second differences divisible by $2u$ and smaller than
+$2u$ in absolute value. Thus they form a progression and must be
+constant by admissibility, forcing the high digits to be constant too.
+
+We will also use the elementary lower bound
+\[
+          r_k(N)\ge N\exp(-(c_2+o(1))\sqrt{\log N}),\qquad
+          c_2=2\sqrt{2\log 2}.                                   \tag{P2a}
+\]
+All logs are natural. Put $d=\lfloor\sqrt{2\log N/\log 2}\rfloor$,
+$q=\lfloor N^{1/d}/2\rfloor$ for large $N$. Of the $q^d$ vectors
+in $\{0,\ldots,q-1\}^d$, at least $q^d/(dq^2)$ share one squared
+norm, since there are at most $dq^2$ possible values. Encode them
+in base $2q$. They lie in $[0,N)$ and a three-term progression
+would hold coordinatewise since two-term sums have no carries.
+Two distinct points on the same sphere have midpoint strictly
+inside the sphere. Thus no nonconstant progression is possible.
+The logarithm of $Ndq^2/q^d$ is at most
+$d\log 2+2\log N/d+O(\log d)+o(1)$ since $d/N^{1/d}\to0$.
+This proves (P2a), and also supplies sets of size $N^{1-o(1)}$.
+
+\paragraph{Projection to a short interval controlled by a sumset.}
+There is a comparison valid even for sets much smaller than a fixed
+fraction of the maximum. For distinct-summand sums and differences put
+\[
+ S=\{a+c:a,c\in A,\ a\ne c\},\qquad
+ T=\{2b-c:b,c\in A,\ b\ne c\}.
+\]
+For any finite $k$-term-progression-free $A\subset\mathbb Z$ with
+$m=|A|\ge2$ and every integer $s\ge1$,
+\[
+ r_k(s)\ge m-\frac{\binom m2+m\min(2|S|,3|T|)}s.                    \tag{G10}
+\]
+The two sources of loss are collisions between occupied bins and
+potential midpoints of new progressions. Counting distinct sums
+controls the second loss independently of how large the original
+integers are.
+
+Take independent uniform $\theta,\xi$ on the circle and send $a$ to
+the bin $b_a=\lfloor s\{a\theta+\xi\}\rfloor\in[0,s)$; let
+$t_a=\{s(a\theta+\xi)\}$. The two circle values for distinct
+$a,c$ are independent uniform points. Their difference is uniform,
+and adding $\xi$ makes the first uniform conditionally on the
+difference. So at most $\binom m2/s$ bin collisions are lost in
+expectation upon retaining one representative per occupied bin.
+
+If bins $b_a,b_b,b_c$ form an ordinary progression and
+$d=a+c-2b\ne0$, then, in the circle of circumference $s$,
+\[
+         s\theta d\equiv t_a+t_c-2t_b\pmod{s}.
+\]
+Given $u=a+c$ and $b$ with $u\ne2b$, the variable $s\theta(u-2b)$
+is uniform modulo $s$ and independent of $t_b$, because $\xi$ is
+uniform even conditionally on $\theta$. The required value must lie
+in the interval $[-2t_b,2-2t_b)$ modulo $s$, an event of probability
+at most $2/s$. Mark $b$ whenever this event occurs for any such
+$u\in S$. The expected number of marked sites is at most $2m|S|/s$.
+Alternatively fix $a$ and $v=2b-c\in T$, $a\ne v$. Conditional
+on $t_a$, the same uniform variable $s\theta(a-v)$ would have to
+lie between $t_a-2$ and $t_a+1$. Marking the first site instead
+costs at most $3m|T|/s$ in expectation.
+
+Use the cheaper rule and delete marked representatives. A nonconstant
+progression of the remaining $k$ bins would lift to $k$ distinct
+sites of $A$. At least one consecutive triple has $a+c-2b\ne0$,
+for otherwise all $k$ sites form an ordinary nonconstant progression.
+That triple required a marked site. The resulting bin set is therefore
+admissible in $[0,s)$, and taking expectations proves (G10).
+The identical proof applies to finite subsets of $\mathbb Z^d$,
+using the dot product with a uniform torus point for $a\theta$.
+
+\paragraph{Energy of progression-free sets.}
+Let $A\subset\mathbb Z$ be $k$-term-progression-free of size
+$n\ge1$ and write $\alpha=E(A)/n^3$. We obtain
+\[
+             \alpha^3\le20\cdot 2^{28}\,r_k(n)/n .                \tag{E17}
+\]
+In fact take $C$ from (E11), put $t=|C|$ and $D=|C+C|$.
+Equation (G10) with $s=5D$ gives $r_k(5D)\ge t/2$ since
+$D\ge t$, with the singleton case immediate. If $5D\ge n$,
+partition the interval into at most $10D/n$ intervals of length
+at most $n$. Then $r_k(n)/n\ge t/(20D)$, as required.
+If $5D<n$, monotonicity gives $r_k(n)/n\ge\sqrt\alpha/128$,
+which also suffices. Thus this estimate is independent of the
+diameter of $A$.
+
+\paragraph{Comparison at the ambient scale.}
+Let $n\le N$, $n\ge\eta r_k(N)$ for fixed $0<\eta\le1$,
+$\rho=r_k(N)/N$ and $s=2$. Then
+\[
+ \frac{E(A)}{n^3}\le\rho^{1/3}
+      \exp\!\left(O_{k,\eta}((\log(2/\rho))^{1/s})\right).        \tag{E18}
+\]
+Indeed if $n>N/4$ then $r_k(n)/n\le4\rho$.
+Otherwise $q=\lfloor N/(2n)\rfloor$ satisfies
+$N/(4n)\le q\le1/(2\eta\rho)$, and (D2a) gives
+$r_k(n)r_k(q)\le r_k(N)$. Thus $r_k(n)/n\le4\rho q/r_k(q)$.
+Apply (P2a) and then (E17).
+
+As $\rho\to0$, for every integer $h$, Cauchy--Schwarz on
+the $n$ possible sums $2b+h$ gives
+\[
+ \#\{(a,b,c)\in A^3:a+c-2b=h\}
+ \le \sqrt{n E(A)}\le n^2\rho^{1/6-o(1)}.                         \tag{E19}
+\]
+\paragraph{A smaller error term from the two cases.}
+Suppose the lower bound (P2a) holds at length $k$ with leading
+coefficient $c_s$ or with any smaller available coefficient $c_*$.
+Use $c_*=c_s$ when no improvement is available. For $H=\log(1/\rho)$
+the following refinement of (E18) holds as $\rho\to0$.
+\[
+  \log\frac{\alpha}{\rho^{1/3}}\le
+    \left(\frac{c_*}{3\cdot18^{1/s}}+o(1)\right)H^{1/s}.           \tag{E20}
+\]
+It suffices to treat $\alpha\ge\rho^{1/3}$. Fix $0<e<1/3$
+and take $\lambda=\alpha^{-1/3+e}$ in (E11a).
+In case (i), projecting and partitioning as in (E17) yields
+\[
+   r_k(n)/n\gg\min(\alpha^{5/6-e},\alpha^{3-6e})
+               =\alpha^{3-6e}\ge\rho^{1-2e}.
+\]
+For large $H$ this contradicts $r_k(n)/n\le
+\rho\exp(O_{k,\eta}(H^{1/s}))$ from the proof of (E18).
+Case (ii) therefore gives $t=|C|\ge\alpha^{1/6+e}n/64$ and
+$D=|C+C|\le2^{28}\alpha^{-3}t$.
+
+When $N/4<5D\le N$, use $t/2\le r_k(N)$.
+When $5D>N$, partition the interval of length $5D$ into
+at most $10D/N$ pieces of length at most $N$.
+Both arguments give $\alpha^3\ll\rho$.
+
+Otherwise $q=\lfloor N/(10D)\rfloor\ge N/(20D)$. By (D2a) and (G10),
+\[
+     r_k(q)\le 2r_k(N)/t,\qquad
+     \alpha^3\ll\rho q/r_k(q).
+\]
+Hence $\log r_k(q)\le (1/18+e/3)H+O_{\eta}(1)$ by the
+size bound and $n\ge\eta r_k(N)$. Applying (P2a)
+first gives $\log q=O(H)$, then
+$\log q\le (1/18+e/3+o(1))H$. Substitute this in the second
+inequality and apply the leading coefficient bound for $q/r_k(q)$,
+with bounded $q$ harmless. The resulting upper limit for
+$H^{-1/s}\log(\alpha/\rho^{1/3})$ is at most
+$(c_*/3)(1/18+e/3)^{1/s}$. Letting $e$ decrease to zero
+proves (E20).
+\end{document}

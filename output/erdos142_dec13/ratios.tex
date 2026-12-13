@@ -1,0 +1,417 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Successive progression lengths on long intervals}
+\author{Working paper on Erd\H{o}s problem 142}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An observation of Szemer\'edi recorded by Erd\H{o}s concerns the ratio of the extremal sizes for two successive progression lengths. We give a partial result. For one fixed length between 3 and 64 the ratio is small throughout arbitrarily large intervals whose upper ends grow faster than every fixed power of their lower ends. A separate result applies to every sufficiently large prescribed starting point, allowing the length to depend on the starting point. Both use the integer upper bound in Raghavan's preprint and an elementary construction. We determine the best powers of interval width obtainable from the stated endpoint estimates and two elementary inequalities alone. These arguments leave the limit over all integers open.
+\end{abstract}
+
+\section{Two different orders of quantification}
+For $k\ge3$ let $r_k(n)$ be the largest size of a subset of $\{1,\dots,n\}$ without a progression of $k$ terms of positive common difference. Write
+\[
+   g_k(n)=\log\frac{r_{k+1}(n)}{r_k(n)}\ge0.
+\]
+All logarithms are natural. The existence of a fixed $k\ge3$ with $g_k(n)\to\infty$ is the ratio question from the additional text to Erd\H{o}s problem 142. The 1980 survey, p.~92, singles out $k=3$. Establishing the full asymptotic formula in problem 142 would be a separate task.
+
+For $1<X<Y$ put
+\[
+     I(X,Y)=\{n\in\Z:X\le\log n\le Y,\ n\ge1\}.
+\]
+In this formula and below logarithms are evaluated only at positive arguments.
+
+\begin{theorem}\label{application}
+Assume the integer bound in Theorem~1.4 of Raghavan, \emph{Improved Bounds for 3-Progressions}, arXiv:2603.27045v3. Put
+\[
+ U=\frac{1296}{1295},\qquad V=(6/5)^{1/61}.
+\]
+The following conclusions hold for some constants $\delta_U,\delta_V>0$.
+\begin{enumerate}
+\item For every sufficiently large $X$ there is a $k\in\{3,\ldots,64\}$ with
+\[
+   g_k(n)\ge(\log n)^{1/7}
+   \qquad \forall n\in I\big(X,\delta_U X^U/(\log X)^{1/185}\big).
+\]
+\item There is one $k\in\{3,\ldots,64\}$ for which, at arbitrarily large $X$,
+\[
+   g_k(n)\ge(\log n)^{1/7}
+   \qquad \forall n\in I\big(X,\delta_V X^V/(\log X)^{7(V-1)}\big).
+\]
+\end{enumerate}
+\end{theorem}
+In particular a single length has ratio with lower limit zero. This last, weaker conclusion already follows by multiplying the ratios at one scale and using the pigeonhole principle. The content here is simultaneous control on an entire prescribed or recurring interval. We make no claim to historical priority.
+
+\paragraph{Second input, kept separate.}
+If the stronger estimate of the accompanying companion note \emph{Short grids with restricted differences in a three-term progression bound} holds, the upper endpoint $64$ can be replaced by $16$, with exponent $1/5$ on $\log n$ in both conclusions. In this version $U=136/135$, $V=(4/3)^{1/13}$, and the logarithmic divisors have powers $1/27$ and $5(V-1)$, respectively. This version needs the companion argument. Theorem~\ref{application} does not.
+
+\section{Elementary facts and endpoint inputs}
+For any fixed $k\ge3$ put $E(n)=\log(2n/r_k(n))$. Then $E(n)\ge\log2$. Two useful inequalities are
+\begin{align}
+ r_k(N)&\le\ceil{N/n}r_k(n) &&(N\ge n\ge1), \label{cut}\\
+ r_k(2mn)&\ge r_k(m)r_k(n) &&(m,n\ge1).\label{tile}
+\end{align}
+Partitioning into intervals proves \eqref{cut}. For \eqref{tile} work with sets in $[0,m)$ and $[0,n)$ and form the numbers $a+2mb$ from these sets. In a progression all second differences of $a$ must vanish because they are multiples of $2m$ of magnitude less than $2m$. The $a$ coordinates are therefore constant, after which the $b$ coordinates are constant too.
+
+\begin{lemma}\label{compare}
+For $n,n'\ge2$,
+\[
+ E(n)\le4\max(1,\log n/\log n')E(n').
+\]
+Consequently, with $t(n)=\log\log n$, we have
+\[
+ \log E(n)\le \log E(n')+(t(n)-t(n'))_+ +\log4,
+ \qquad z_+=\max(z,0).
+\]
+\end{lemma}
+\begin{proof}
+For $N\ge n$, \eqref{cut} gives $E(n)\le E(N)+\log 2$. This proves the first case $n\le n'$. Otherwise let $s=\ceil{\log n/\log(2n')}\ge1$ and $N=(2n')^s$. By monotonicity and \eqref{tile}, $r_k(N)\ge r_k(n')^s$. Thus
+\[
+ E(n)\le s E(n')+2\log 2\le4(\log n/\log n') E(n').
+\]
+Taking logarithms gives the second assertion.
+\end{proof}
+
+We will need the following elementary form of the construction by iterating spheres. We include the proof to make the precise lengths clear.
+
+\begin{lemma}\label{sphere}
+For each $q\ge2$, with $K=2^{q-1}+1$, one has
+\[
+             \log(2n/r_K(n))\ll_q(\log n)^{1/q}\qquad(n\ge2).
+\]
+\end{lemma}
+\begin{proof}
+For a power of two $D\le 2^{q-2}$, let $A_D(n)$ be the maximum size of a subset of $[0,n)\cap\Z$ containing no nonconstant word $(P(0),\ldots,P(K-1))$ from a real polynomial of degree at most $D$. Terms are allowed to repeat. The absence of such a word for $D=1$ is just progression avoidance.
+
+Suppose $D=2^{q-j}$, $2\le j\le q$. We prove $\log(n/A_D(n))\ll_q(\log n)^{1/j}$ by induction on $j$. For large $n$ choose
+\[
+ d=\ceil{(\log n)^{1/j}},\qquad L=\fl{n^{1/d}/2^{D+1}},\qquad B=2^{D+1}L.
+\]
+Use $d$ digits in $[0,L)$ to form base $B$ integers. There are $L^d$ of them, all less than $n$, with $\log(n/L^d)=O_q(d)$. A polynomial word of degree at most $D$ has zero consecutive differences of order $D+1$. At each digit the corresponding difference has magnitude at most $2^{D+1}(L-1)<B$. Reduction modulo $B$ followed by division, successively, proves vanishing at every digit. Hence each digit word agrees with a polynomial of degree at most $D$, by interpolation at its first $D+1$ terms and the difference recurrence.
+
+The sum of the digit squares now agrees with a polynomial of degree at most $2D$. If some digit varies, the highest nonzero degree among the varying digit polynomials doubles in this sum, with positive leading coefficient. Since $2D<K$, the resulting word cannot be constant. All these sums lie in $[0,M)$ where $M=d L^2+1$ and $\log M=O_q((\log n)^{1-1/j})$.
+
+When $j=2$, keep a most populous level of the sum of squares. Its cost in log density is at most $\log M$. When $j>2$, take an extremal set of size $A_{2D}(M)$ and keep the sums in a translate of it. Among $2M-1$ shifts from $1-M$ to $M-1$, every sum occurs in exactly $A_{2D}(M)$ translates. Some shift thus costs at most $\log(2M/A_{2D}(M))$ in log density. This is $O_q((\log n)^{1/j})$ by induction. In both cases we have excluded the original polynomial word. The result follows by taking $j=q$ and enlarging constants for small $n$.
+\end{proof}
+
+\section{A bound starting at every scale}
+Let $m=2h$ with $h\ge1$ integral. Set $k_i=3+i$ and
+\[
+ E_i(n)=\log\frac{2n}{r_{k_i}(n)}\quad(0\le i\le m).
+\]
+Thus $g_{k_i}(n)=E_i(n)-E_{i+1}(n)$ for $i<m$. Assume
+\begin{equation}\label{ends}
+ E_0(n)\ge c_0\left(\frac{\log n}{\log\log n}\right)^a,\qquad
+ E_m(n)\le C_0(\log n)^b,\qquad 0<b<a\le\tfrac12
+\end{equation}
+for all sufficiently large $n$, with fixed positive $c_0,C_0$. In the application with $m=62$ use $a=1/6$ from the cited Theorem~1.4 in the v3 PDF and $b=1/7$ from Lemma~\ref{sphere} with $q=7$. For the conditional version take $m=14$, $a=1/4$, $b=1/5$ and $q=5$.
+
+Define for $0\le d\le 1/2$ and nonempty $I(X,Y)$
+\[
+ G_d(X,Y)=\max_{0\le i<m}\ \min_{n\in I(X,Y)}
+                   \frac{g_{k_i}(n)}{(\log n)^d}.
+\]
+One index works for every integer in the interval whenever $G_d$ has a positive lower bound. Constants below may depend on the parameters in \eqref{ends} and on $m$.
+
+\begin{theorem}\label{uniform}
+For all sufficiently large $X$ and any $Y>X$ with $I(X,Y)\ne\varnothing$,
+\begin{equation}\label{gu}
+ G_d(X,Y)\ge
+ c\frac{X^{a-d}}{(\log Y)^a}\left(\frac X Y\right)^{h-a}
+     - C X^{b-d}.
+\end{equation}
+Here $c,C>0$ are independent of $X,Y,d$.
+\end{theorem}
+\begin{proof}
+Let $n_i$ attain the minimum for index $i$ and write $u_i=\log n_i$,
+$Q=Y/X$, $G=G_d(X,Y)$. For $0\le j<m$ put
+\[
+ P_j=\prod_{0\le i<j}\max(1,u_i/u_{i+1}).
+\]
+Starting with $E_0(n_0)$, at each index use $E_i(n_i)\le E_{i+1}(n_i)+G u_i^d$. For $i<m-1$ use Lemma~\ref{compare} to move the first term to $n_{i+1}$. The result is
+\[
+ E_0(n_0)\le 4^{m-1}
+ \left(P_{m-1}C_0 u_{m-1}^{b}
+                  +G\sum_{j=0}^{m-1} P_j u_j^d\right).
+\]
+The backward moves in scale have a smaller total cost than treating each one separately. Indeed
+\[
+ P_j^2=\frac{u_0}{u_j}
+         \prod_{0\le i<j}\max\left(\frac{u_i}{u_{i+1}},\frac{u_{i+1}}{u_i}\right)
+ \le \frac{u_0}{u_j} Q^{2h-1}.
+\]
+For $0\le w\le1/2$ this gives
+\[
+ P_j u_j^w
+ \le X^w (u_0/X)^a Q^{h-1/2}
+        (u_0/X)^{1/2-a}(u_j/X)^{w-1/2}
+ \le X^w (u_0/X)^a Q^{h-a}.
+\]
+Substitute $w=b,d$ and use $E_0(n_0)\ge c_0 u_0^a/(\log Y)^a$. Cancelling $(u_0/X)^a$ proves \eqref{gu}.
+\end{proof}
+
+Set
+\[
+ U=\frac{h-b}{h-a}, \qquad
+ \rho(\theta)=a-(h-a)(\theta-1).
+\]
+For $1<\theta<U$ the choice $Y=X^\theta$, $d=\rho(\theta)>b$ gives
+\[
+ G_{\rho(\theta)}(X,X^\theta)\gg_\theta(\log X)^{-a}.
+\]
+At the endpoint choose $d=b$ and $Y=\delta_U X^U/(\log X)^{a/(h-a)}$. The positive term in \eqref{gu} is then at least $c\,\delta_U^{-(h-a)}U^{-a}$ for large $X$ and $0<\delta_U\le1$. Taking $\delta_U$ small enough gives $G_b\ge1$. This proves part 1 of Theorem~\ref{application}.
+
+\section{Longer intervals at arbitrarily large scales}
+The previous estimate had to use one predetermined interval. If we can move the interval, a different exponent is available. Write
+\[
+ V=\left(\frac{a(1-b)}{b(1-a)}\right)^{1/(m-1)},\qquad
+ D(\theta)=\frac{a}{a+(1-a)\theta^{m-1}},\qquad
+ B(\theta)=\frac{a(\theta-1)}{a-D(\theta)}.
+\]
+Here $D(V)=b$ and $B(V)=a(V-1)/(a-b)$.
+
+\begin{theorem}\label{rec}
+For each $1<\theta\le V$ there exists a constant $\delta>0$ such that
+\[
+ G_{D(\theta)}\!\left(X,\frac{\delta X^\theta}{(\log X)^{B(\theta)}}\right)
+ \ \ge 1
+\]
+for arbitrarily large $X$. For $1<\theta<V$ one also has
+$G_{D(\theta)}(X,X^\theta)\ge c_\theta(\log X)^{-a}$ for arbitrarily large $X$, with $c_\theta>0$. Each assertion holds along a sequence with one fixed length $k$.
+\end{theorem}
+
+\begin{proof}
+Write $t=t(n)=\log\log n$ and work only with $t$ sufficiently large. Let
+\[
+ T(z)=\frac{\theta z}{1+(\theta-1)z},\qquad d=D(\theta),
+ \qquad d_j=T^j(d)\quad(0\le j\le m-1)
+\]
+where the superscript denotes iteration. Since $T(z)/(1-T(z))=\theta z/(1-z)$, we have $d_{m-1}=a$ and $b\le d=d_0<d_1<\dots<d_{m-1}$.
+
+We give the scale choice explicitly. Fix $\beta,L\ge0$, put $W(t)=\beta\log t+L$, and let $z\in[d,a]$. For
+\[
+ u=\frac{t+zW(t)}{1+(\theta-1)z},\qquad
+                  u\le s\le\theta u-W(u),
+\]
+we have
+\begin{equation}\label{gain}
+ zs+(t-s)_+\le T(z)t-\frac{T(z)-z}{\theta-1}W(t)+O(1).
+\end{equation}
+Indeed, if $s\le t$, use $t-(1-z)u$ and substitute for $u$. If $s\ge t$, use $z\theta u-zW(u)$ and $W(u)=W(t)+O(1)$. The two substitutions give the same coefficient of $W(t)$, since $(T(z)-z)/(\theta-1)=z(1-z)/(1+(\theta-1)z)$. All errors are uniform in $L$ once $t$ is sufficiently large in terms of~$L$, as $u/t,s/t$ then lie in a fixed compact subinterval of $(0,\infty)$.
+
+Take $\beta=B(\theta)$ and suppose that, for the fixed $L$ under consideration, all sufficiently large starting points $X=e^u$ fail to give the first assertion with $\delta=e^{-L}$. Equivalently, for each $i<m$ and every sufficiently large $u$ there is an integer $n'$ with
+\begin{equation}\label{bad}
+  s=t(n')\in[u,\theta u-W(u)],\qquad
+  E_i(n')\le E_{i+1}(n')+\exp(ds).
+\end{equation}
+The interval contains integers when $u$ is large. For $i=m-1$, the endpoint estimate on $E_m$ bounds the right side of \eqref{bad} by $(C_0+1)e^{d s}$. Select $u$ by \eqref{gain} with $z=d$ and apply Lemma~\ref{compare} from $n'$ to $n$. This gives
+\[
+ \log E_{m-1}(n)\le d_1 t
+       -\frac{d_1-d}{\theta-1}W(t)+O(1).
+\]
+Inductively, after $j$ applications,
+\begin{equation}\label{recstep}
+ \log E_{m-j}(n)\le d_j t
+       -\frac{d_j-d}{\theta-1}W(t)+O(1)
+       \qquad(1\le j\le m-1).
+\end{equation}
+To pass from $j$ to $j+1$ take $i=m-j-1$ in \eqref{bad}, and $z=d_j$ in \eqref{gain}. The error $e^{ds}$ in \eqref{bad} can be bounded by the same upper estimate as $E_{m-j}(n')$ for large $s$, since $d_j>d$ and $W(s)=o(s)$ for fixed $L$. Apply the comparison lemma, use \eqref{gain}, and replace $W(s)$ by $W(t)+O(1)$. The coefficients add to $(d_{j+1}-d)/(\theta-1)$. At each stage the constant in $O(1)$ can be chosen independently of $L$. Only the starting threshold changes with $L$.
+
+At $j=m-1$ the bound applies to $E_1$ at every sufficiently large $n$. Now choose a bad $n$ from \eqref{bad} for $i=0$ and arbitrarily large $u$, without any change of scale. This gives
+\[
+  \log c_0+a t-a\log t
+      \le \log E_0(n)
+      \le a t-a\log t-\frac{a-d}{\theta-1}L+O(1).
+\]
+Taking $L$ sufficiently large gives a contradiction. For $\theta=V$ this proves part 2 of Theorem~\ref{application}.
+
+For the assertion without the logarithmic divisor in the width, let $1<\theta<V$, so $d>b$. Use $L=\beta=0$. If the asserted lower bound fails eventually for a small $\eps>0$ in place of $c_\theta$, the error $e^{ds}$ in \eqref{bad} becomes $\eps e^{ds}u^{-a}$. The endpoint term $C_0 e^{bs}$ is bounded by this error for all sufficiently large $u$. Induction as before gives
+\[
+     \log E_{m-j}(n)\le d_j t - a\log t+\log\eps+O(1)
+                  \qquad(1\le j\le m-1),
+\]
+using $\log s=\log u+O(1)=\log t+O(1)$ each time. The constants are uniform in $\eps$ after shifting the starting threshold. At a bad point for $i=0$ this contradicts \eqref{ends} for $\eps$ small enough. Finally, selecting an index occurring infinitely often proves the fixed-length assertions.
+\end{proof}
+
+\section{Limitations of the endpoint argument}
+Here we determine which powers in the preceding results could be improved by using additional information. The examples in this section are functions of the size and length parameters. We do not claim that they are extremal sizes of sets avoiding any given pattern.
+
+\begin{theorem}\label{limits}
+Consider integer-valued substitutes $R_k(n)$, $3\le k\le3+m$, for $r_k(n)$. Require \eqref{ends}, \eqref{cut}, \eqref{tile}, monotonicity in both variables, increments zero or one in $n$, and $R_k(n)=n$ for $0\le n<k$, $R_k(k)=k-1$. Require also
+\[
+ \sum_{n\ge1}\frac{R_k(n)}{n^2}<\infty,\qquad
+ \frac{R_k(2n)}{2R_k(n)}\longrightarrow1.
+\]
+Under these requirements alone the following examples exist, with $G,g$ computed from $R$.
+\begin{enumerate}
+\item At $Y=X^U/(\log X)^{a/(h-a)}$, one example has $G_0(X,Y)\to0$ along a sequence $X\to\infty$.
+\item At $Y=X^V/(\log X)^{B(V)}$, one example has $G_0(X,Y)\to0$ as $X\to\infty$. In particular, every adjacent ratio has upper limit one.
+\item For each $1<\theta<U$ there is an example with
+$G_{\rho(\theta)}(X,X^\theta)\ll(\log X)^{-a}$ along a sequence. For each $1<\theta<V$ there is one with
+$G_{D(\theta)}(X,X^\theta)\ll(\log X)^{-a}$ for all large $X$.
+\end{enumerate}
+\end{theorem}
+The examples at $U,V$ use prefactor one in the upper end of the window. The positive results allow a sufficiently small prefactor depending on the constants in the hypotheses. Since enlarging the interval can only decrease $G_d$, these examples show sharpness of the powers and of the indicated logarithmic corrections for these hypotheses. In particular, even disappearance of all fixed-factor density drops would not by itself settle the ratio question.
+
+\subsection{Converting real functions to integer sequences}
+We will specify nondecreasing $1$-Lipschitz functions $p_i:[0,\infty)\to[0,\infty)$, all vanishing at zero and satisfying
+\begin{align}
+ p_0(t)\ge p_1(t)\ge\cdots\ge p_m(t)&=bt,\label{order}\\
+ a t-a\log(1+t)-O(1)\le p_0(t)&\le at+O(1).\label{modelend}
+\end{align}
+With $\eta=1/(1000(3+m)^2)$, define
+\[
+ \phi_i(x)=
+ \begin{cases}
+ x&0\le x\le1,\\
+ \exp(p_i(\log x))&x\ge1,
+ \end{cases}
+ \qquad
+ F_i(n)=n\exp(-\eta\,\phi_i(\log n))\qquad(n\ge1).
+\]
+For $k=k_i=3+i$ put
+\[
+ R_k(0)=0,\qquad R_k(n)=\ceil{\min((1-1/k)n,F_i(n))}.
+\]
+The function $\phi_i$ is nondecreasing and $\phi_i(x)/x$ is nonincreasing for $x>0$. Thus $\phi_i$ is subadditive and $1$-Lipschitz, since
+$\phi_i(x+y)\le\phi_i(x)+\phi_i(y)\le\phi_i(x)+y$ for $x,y\ge0$. The ratio $F_i(n)/n$ is nonincreasing and $F_i(n)$ is nondecreasing. These properties pass to the minimum. Its decreasing density gives subadditivity, which passes to the ceiling by the ceiling inequality. Hence \eqref{cut} and the increment condition follow. Monotonicity in $k$ follows from \eqref{order}. For $n\le k$ we have $\eta\phi_i(\log n)\le \eta\log k\le1/k$ for all $k\le3+m$. It follows that $F_i(n)\ge(1-1/k)n$ for $n\le k$, proving the initial conditions.
+
+We check even the stronger inequality
+\begin{equation}\label{sharpProd}
+                  R_k((2n-1)l)\ge R_k(n)R_k(l)\qquad(n,l\ge1).
+\end{equation}
+The case $n=1$ is immediate. For $n\ge2$ the linear part of the minimum at $(2n-1)l$ is at least $nl$. Also $R_k(j)\le1.1 F_i(j)$ for all $j\ge1$. Indeed $F_i(j)\ge j^{1-\eta}$, so for $j<16$ use $R_k(j)\le j$, and otherwise use $R_k(j)\le F_i(j)+1$. By subadditivity of $\phi_i$,
+\[
+ F_i((2n-1)l)\ge (2-1/n)^{1-\eta}F_i(n)F_i(l)
+          \ge 1.1^2 F_i(n)F_i(l).
+\]
+Both entries of the minimum therefore suffice.
+
+Eventually $R_k(n)=\ceil{F_i(n)}$. With $x=\log n$ and $t=\log x$, this gives
+\begin{equation}\label{convert}
+    \log\frac{2n}{R_{k_i}(n)}=\log2+\eta\exp(p_i(t))+O(n^{-1+\eta}).
+\end{equation}
+This verifies \eqref{ends}. Summability follows from $\phi_i(x)\ge x^b$ for $x\ge1$, by the integral test. Moreover
+\[
+ 0\le \phi_i(x+c)-\phi_i(x)\le c\,\phi_i(x)/x=O_c(x^{a-1})
+\]
+for fixed $c>0$. This proves the doubling assertion, and likewise the limit for any fixed dilation larger than one with integer rounding.
+
+In particular, at a real time $t$ where $p_i(t)=p_{i+1}(t)$, rounding $\exp(\exp t)$ to either nearest bounding integer yields $g_{k_i}(n)=o(1)$ as $t\to\infty$. The error in $\log n$ is $O(1/n)$, controlled by the Lipschitz bounds for $\phi_i$ and \eqref{convert}.
+
+\subsection{An interval with alternating contact times}
+Fix $1<\theta\le U$. We produce examples for parts 1 and 3 of Theorem~\ref{limits}. Set $\beta=0$ for $\theta<U$ and $\beta=a/(h-a)$ for $\theta=U$. Choose very large starting times $u$ and use disjoint intervals
+\[
+    [u,v],\qquad v=\theta u-\beta\log u.
+\]
+Prescribe $p_0(t)=a(t-\log(1+t))$ for sufficiently large $t$, $p_m(t)=bt$. Write $z_0=p_0(v)$ and
+\[
+ c=\begin{cases}
+    1 & \theta<U,\\[2pt]
+    (z_0-bu)/(h(v-u))& \theta=U,
+ \end{cases}\qquad z_j=z_0-jc(v-u)\quad(0\le j\le h).
+\]
+In the second case $c\to1$ and $c\le1$, since
+\[
+ z_0-bu-h(v-u)=a\log u-a\log(1+v)<0.
+\]
+Thus $a<c\le1$ throughout. For $\theta<U$ we have
+$z_h=\rho(\theta)u-a\log(1+v)>bu$ for all sufficiently large $u$. For $\theta=U$ we have $z_h=bu$ exactly.
+
+For $1\le j<h$ set $p_{2j}=z_j$ on $[u,v]$. For $1\le j\le h$ let $p_{2j-1}$ interpolate linearly from $z_j$ at $u$ to $z_{j-1}$ at $v$. These functions have the prescribed order since $p_1$ reaches $p_0$ at $v$ with slope $c>a$ and $p_{m-1}$ starts at least at $bu$ with slope $c>b$. The internal comparisons follow from $z_0>\cdots>z_h$.
+
+Fill the gaps by linear interpolation of the internal functions. Choose each next $u$ at least $R$ times the previous $v$, where $R>\max(a/b,(1-b)/(1-a))$. All values at time $t$ lie in $[bt,at]$, so these interpolations have slopes between zero and one. The function $p_0$ is convex on these gaps. To ensure $p_0\ge p_1$ there, replace each internal interpolant by its minimum with $p_0$. At the beginning, extend all functions linearly from zero to the first starting point. This proves \eqref{order}--\eqref{modelend}.
+
+Each adjacent pair agrees at $u$ or $v$, except possibly the final pair at $u$ in the case $\theta<U$. For that pair the difference in \eqref{convert} is $O(\exp(\rho(\theta)u)u^{-a})$ at the rounded left endpoint. Taking $X=e^u$ and rounding inwards proves the required assertions.
+
+\subsection{Contacts in every sufficiently late interval}
+Fix $1<\theta\le V$, $d=D(\theta)$, and choose
+\[
+ (\beta,\lambda)=
+ \begin{cases}
+   (0,a)&\theta<V,\\
+   (B(V),0)&\theta=V .
+ \end{cases}
+\]
+Thus
+\[
+ (1-a)d\theta^{m-1}=a(1-d),\qquad
+                \lambda+\frac{a-d}{\theta-1}\beta=a.
+\]
+At $\theta=V$ we have $d=b$. When $\theta<V$ we have $d>b$. For a large fixed constant $L$ choose $t_1$ sufficiently large and set
+\[
+ t_{j+1}=\theta t_j-\beta\log t_j-L,\qquad
+ z_j=d t_j-\lambda\log(1+t_j)\qquad(j\ge1).
+\]
+Then $t_j$ increases to infinity, $bt_j\le z_j\le d t_j$, and both $z_j$ and $t_j-z_j$ are strictly increasing. Define for $0\le l\le m-1$
+\[
+  u_{l,j}=t_j-z_j+z_{j+l}, \qquad w_{l,j}=z_{j+l}.
+\]
+Include the extra point $(u_{l,0},w_{l,0})=(0,0)$ at each level. Both $w_{l,j}$ and $u_{l,j}-w_{l,j}$ are strictly increasing with $j$.
+
+Start with $p_m(t)=bt$. For $0\le l\le m-2$ set
+\[
+ p_{m-1-l}(t)=
+   \min\{w_{l,j}+t-u_{l,j},\,w_{l,j+1}\}
+       \quad(u_{l,j}\le t\le u_{l,j+1}).
+\]
+This is a continuous, nondecreasing, $1$-Lipschitz function. It is the largest such function taking the prescribed endpoint values. The change from slope one to slope zero occurs at
+\[
+ u_{l,j}+w_{l,j+1}-w_{l,j}=u_{l+1,j}
+       \quad(j\ge1),\qquad
+ p_{m-1-l}(u_{l+1,j})=w_{l+1,j}.
+\]
+At the first level the endpoint values dominate $bt$. At all later levels the preceding function attains the new endpoint values. Consequently the functions have the required order and every new pair agrees at those times. In the first interval starting from zero only the endpoint comparison is needed.
+
+For each fixed $0\le l\le m-1$ and large $j$,
+\begin{align}
+ t_{j+l}&=\theta^l t_j-\beta\frac{\theta^l-1}{\theta-1}\log t_j+O_L(1),\label{tform}\\
+ u_{l,j}&=(1-d+d\theta^l)t_j+O_L(\log t_j),\label{uform}\\
+ u_{l,j+1}&=\theta u_{l,j}-\beta\log u_{l,j}-L+O(1).\label{ugap}
+\end{align}
+The first formula follows by iterating the recurrence, since $\log t_{j+l}-\log t_j$ is bounded for bounded $l$. The second follows by substitution. The error in \eqref{ugap} must be uniform in $L$. To check this, write
+\[
+ u_{l,j}=(1-d)t_j+d t_{j+l}
+       -\lambda\log\big((1+t_{j+l})/(1+t_j)\big).
+\]
+The last term is bounded independently of $L$ since $1\le t_{j+l}/t_j\le \theta^l$. Apply the recurrence to the first two terms and compare their logarithms to $\log u_{l,j}$ using the same ratio bound. Thus we may choose $L$ so that the right side of \eqref{ugap} is always at most $\theta u_{l,j}-\beta\log u_{l,j}-1$ for large $j$.
+
+To define $p_0$, observe that at level $l=m-1$
+\begin{align*}
+ w_{l,j}-a u_{l,j}
+    &=(1-a)z_{j+l}+a z_j-a t_j\\
+    &=-\left(\lambda+(1-a)d\beta\,\frac{\theta^{m-1}-1}{\theta-1}\right)
+                     \log t_j+O_L(1)\\
+    &=-a\log(1+u_{l,j})+O_L(1).
+\end{align*}
+We used $(1-a)d(\theta^{m-1}-1)=a-d$. These points are exactly the late transitions of $p_1$ from slope one to slope zero. Between them the maximum of $p_1(t)-at$ occurs at an endpoint. Hence $p_1(t)\le at+O_L(1)$. Take a sufficiently large $C$ and let
+\[
+       p_0(t)=\max\{p_1(t),\,at-a\log(1+t)-C\}.
+\]
+This has all required properties and equals $p_1$ at every sufficiently late $u_{m-1,j}$. This completes \eqref{order}--\eqref{modelend}.
+
+Given a large $u$, each of the $m$ sequences of times has a term $s$ between $u$ and $\theta u-\beta\log u-1$. Indeed take the first term at least $u$ and use \eqref{ugap} at the preceding term, since $v\mapsto\theta v-\beta\log v$ increases for large $v$. Rounding $\exp(\exp s)$ upwards thus keeps the integer in $I(X,X^\theta/(\log X)^\beta)$ for $X=e^u$. At $\theta=V$ all pairs agree at their respective contacts, including the final pair since $z_j=bt_j$. This proves part 2. For $\theta<V$, only the final pair needs an additional estimate. At its time $s=t_j$ formula \eqref{convert} bounds the difference by $O(e^{ds}(1+s)^{-a})$. Dividing by $(\log n)^d$ gives $O((\log X)^{-a})$. This proves part 3 and completes Theorem~\ref{limits}.
+
+\section{What remains to be proved}
+The construction with contacts explains an obstruction to passing from recurring intervals to convergence on the full sequence. Each adjacent pair can have arbitrarily late near-equalities, at different times for different pairs, while the extreme lengths remain far apart throughout. A proof based on the extremal sets themselves could impose relations between lengths beyond the numerical hypotheses used here.
+
+A specific sufficient condition follows from the proof. If for each $k=3,\ldots,3+m$ the exponent
+\[
+        \lim_{n\to\infty}
+        \frac{\log\log(2n/r_k(n))}{\log\log n}
+\]
+exists, the endpoint estimates force a strictly decreasing adjacent pair of exponents. For that pair $E_{i+1}(n)/E_i(n)\to0$ and $E_i(n)\to\infty$, so $g_{k_i}(n)\to\infty$. Existence of those limits has not been proved. Even such an argument would leave the full asymptotic formula open.
+\end{document}

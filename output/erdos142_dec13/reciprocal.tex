@@ -1,0 +1,486 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Reciprocal sums, weighted maxima\\and the two questions of Erd\H{o}s}
+\author{Research and verification note}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\section{The statements}
+
+A set is $k$-free if it contains no arithmetic progression of $k$
+terms with positive integer step. Let $r_k(n)$ be the maximum size of
+a $k$-free subset of $[1,n]$ and put $r_k(0)=0$. All intervals of
+sites refer to integers.
+
+\paragraph{The reciprocal question.}
+In \emph{Some of My Favorite Problems and Results} (1997, printed
+p.~51, equation (2.5) and the paragraph that follows), Erd\H{o}s
+offered \$5,000 for the assertion that an infinite set of positive
+integers whose reciprocal series diverges has progressions of
+every length. This is problem 3. Equivalently, for every $k\ge3$,
+\[
+ A\text{ is } k\text{-free}\quad\Longrightarrow\quad
+                   \sum_{n\in A}\frac1n<\infty.              \tag{R}
+\]
+Erd\H{o}s discusses uniformity in the next paragraph. We give
+elementary implications in both directions, with a comparison
+valid for more general weights.
+
+\paragraph{The asymptotic question.}
+In \emph{On the Combinatorial Problems Which I Would Most Like to
+See Solved} (1981, printed p.~4, Section II.1), Erd\H{o}s offered
+\$10,000 for the asymptotic formula. We use the target
+\[
+                     r_k(n)\sim f_k(n)
+ \quad\text{for each fixed } k\ge3,                          \tag{A}
+\]
+where $f_k$ is specified independently of the unknown maxima. The
+one-element difference between the least forcing cardinality and the
+maximum avoiding size is immaterial here since $r_k(n)\to\infty$.
+For instance a set of powers of three contains no nonconstant triple.
+The original offers concern different theorems.
+
+\paragraph{Verification and attribution.}
+The external input for (R) is the public OpenAI proof, family 159,
+revision \texttt{adc7f1241b42e322a6451854ab7e4b4c146bf78a}.
+The local Lean proofs in this note make the dependencies explicit.
+They also give a quantitative consequence and an independent
+implication from (R) alone. No novelty or award is claimed for
+verifying the earlier result. The asymptotic equivalent (A) is open
+in this work.
+
+\section{From pointwise convergence to a uniform tail}
+
+Fix $k\ge3$, abbreviate $r=r_k$ and let $w$ be any nonnegative
+function decreasing weakly on positive integers. For inclusion of
+zero in Lean we take $1/0=0$ and allow arbitrary finite $w(0)\ge0$.
+Changing the value at one site has no effect on convergence.
+
+\begin{theorem}\label{th:series}
+The following assertions are equivalent.
+\begin{enumerate}
+\item For every $k$-free $A$, the sum $\sum_{i\in A}w(i)$ converges.
+\item The series $\sum_{j\ge0}r(3^j)w(3^j)$ converges.
+\item Given $\eps>0$, there is an $M$ such that every finite $k$-free
+      $S\subset[M,\infty)$ has $\sum_{i\in S}w(i)<\eps$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Put $R_j=r(3^j)$ and place a maximizer $B_j$ in each interval
+$(2\cdot3^j,3^{j+1}]$. The union $A$ is free. In fact a progression
+crossing into its final block has step greater than $3^j$. Neither
+that block nor the range $[1,3^j]$ can contain two terms of that
+progression. For this single $A$,
+\[
+ \sum_{i\in A}w(i)\ge\sum_{j\ge0}R_jw(3^{j+1})
+ \ge\frac13\sum_{j\ge1}R_jw(3^j).
+\]
+The second inequality uses $R_{j+1}\le3R_j$ by splitting intervals.
+Conversely each shell $[3^j,3^{j+1})$ contributes at most
+$2R_j w(3^j)$ to the weight of a free set. This gives the uniform
+tail assertion and hence convergence by nonnegativity.
+\end{proof}
+
+\paragraph{Two proofs of the logarithmic estimate.}
+With $w(i)=1/i$, (R) implies that the nonincreasing sequence
+$\alpha_j=R_j/3^j$ is summable. Thus $j\alpha_j\to0$, by bounding
+half of $j\alpha_j$ by the tail starting at $\lfloor j/2\rfloor$.
+For $3^j\le n<3^{j+1}$, use $r(n)\le 3R_j$ to conclude
+\[
+                          r_k(n)=o(n/\log n).               \tag{1}
+\]
+This proof uses no quantitative theorem about progressions.
+
+The second route uses the public Lean statement
+\[
+ r_k(n)\le C n\exp\{-c(\log\log n)^{1+\eta}\}
+ \quad(n\ge3),\qquad C,c,\eta>0
+\]
+for each fixed $k\ge3$. For any fixed real $B$, the logarithm of
+the ratio to $n/(\log n)^B$ is at most
+$\log C+(B-cx^\eta)x$ where $x=\log\log n$. This tends to
+$-\infty$, proving the stronger family
+\[
+                       r_k(n)=o(n/(\log n)^B).              \tag{2}
+\]
+For $k=2$ the same estimates follow from $r_2(n)\le r_3(n)$.
+The two methods yield (1) in the set convention of the Formal
+Conjectures file. The exponent in the public Lean statement suffices.
+The stronger bound in the September research manuscript is not
+a premise. Neither (1) nor (2) specifies $f_k$ in (A).
+
+\section{One set for all truncated weighted maxima}
+
+The shell comparison in Theorem~\ref{th:series} gives a factor of
+six by moving each occupied shell to the preceding selected block.
+We improve the factor to four, while taking separate maxima at
+each prefix before summation.
+
+\begin{theorem}\label{th:four}
+There exists a $k$-free set $A$ such that for every $M\ge0$,
+$m=3^M$ and $n\ge0$,
+\[
+ r\big((n+1-3m)_+\big)\le 4 |A\cap (2m,n]|.                   \tag{3}
+\]
+Here $z_+=\max(z,0)$. For all $N\ge0$ put
+$w_N(i)=w(i)\mathrm{1}_{i\le N}$, $\Delta_i=w_N(i)-w_N(i+1)$.
+For every finite free set $S\subset[3m,N]$ we have
+\[
+ \sum_{i\in S}w(i)
+ \le\sum_{i=1}^N\Delta_i\,r\big((i+1-3m)_+\big)
+ \le4\sum_{i\in A\cap(2m,N]} w(i).                             \tag{4}
+\]
+All the choices of $M,N,w,S$ use the same $A$.
+\end{theorem}
+
+\begin{proof}
+Use the union of the $B_j$ above. Fix $M$ and put
+$P_j=|A\cap(2m,3^j]|$ for $j\ge M$. Then
+$P_M=0$, $P_{j+1}=P_j+R_j$.
+Two consequences of subadditivity are
+\[
+ \begin{aligned}
+ r(x+1)+r(3^j-x)&\le2P_j+2R_M
+                         &&(j\ge M,\ 0\le x<3^j),\\
+ r(3^j-3m)&\le2P_j-2R_M &&(j\ge M+1).
+ \end{aligned}                                                 \tag{5}
+\]
+At $j=M$ both terms on the first left side are at most $R_M$.
+In the next step write $x=a3^j+y$, $0\le y<3^j$, $a=0,1,2$.
+The sum for $j+1$ is at most the previous sum at $y$ plus $2R_j$.
+The second inequality starts with equality at $M+1$ and likewise
+costs at most $2R_j$ per step.
+
+For $n\ge3m$ choose $j$ with $3^j\le n<3^{j+1}$ and put
+$x=(n-2\cdot 3^j)_+$. Since the unused part of $B_j$ has at most
+$r(3^j-x)$ sites,
+\[
+ P_j+R_j\le |A\cap(2m,n]|+r(3^j-x).
+\]
+Since $n+1-3m\le3^j+(3^j-3m)+(x+1)$, (5) now gives
+\[
+ \begin{aligned}
+ r(n+1-3m)&\le R_j+r(3^j-3m)+r(x+1)\\
+           &\le |A\cap(2m,n]| +3P_j\le4|A\cap(2m,n]|.
+ \end{aligned}
+\]
+For $n<3m$ the left side of (3) vanishes. To obtain (4), expand
+$w(i)=\sum_{j=i}^N\Delta_j$ and interchange the finite sums. The
+number of sites of $S$ up through $j$ is at most the corresponding
+extremum, and all $\Delta_j$ are nonnegative.
+\end{proof}
+
+\paragraph{Sharpness on these blocks.}
+For any free set supported on the same blocks, no factor smaller
+than four works in (3). We give a separate argument for this
+sharpness claim. It uses no quantitative upper bound.
+
+First $R_{j+1}\ge2R_j$ by separating two copies of a maximizer with
+a gap of $3^j$. The elementary equal-norm digit construction gives
+$r(n)\gg_\eps n^{1-\eps}$ for every $\eps>0$. To see this, take
+fixed $d>2/\eps$, write $d$ digits in base $2t$ with
+$t=\lfloor n^{1/d}/2\rfloor$, restrict digits to $[0,t)$ and
+choose a largest squared-norm level. It contains at least
+$t^d/(1+d(t-1)^2)$ points. The midpoint condition has no carries,
+and strict convexity forces equality of the three vectors.
+
+It follows that $\log(1/\alpha_j)=o(j)$. Because $\alpha_j$ decreases
+weakly, for arbitrarily large $h$ there are $j>h$ with
+$\log(\alpha_{j-h}/\alpha_{j+1})\le1/h$. Otherwise disjoint
+intervals of this fixed length beyond a cutoff would give linear
+growth of $\log(1/\alpha_j)$. At such indices
+\[
+ \frac{\sum_{i<j} R_i}{R_j}\le
+ \sum_{l=1}^h e^{1/h}3^{-l}+\sum_{l>h}2^{-l}
+ \longrightarrow \frac12
+ \quad\text{on the right}.
+\]
+Take $M=0$ and $n=2\cdot3^j$. The left side of (3) is
+$r(2\cdot3^j-2)\ge R_{j+1}-R_j-2=(2-o(1))R_j$
+along a sequence of these indices with $h\to\infty$.
+No site of the next block is yet available. This proves sharpness
+for this support, leaving open the optimum over unrestricted
+supports.
+
+\section{Extending every set in a fixed prefix}
+
+The uniformity in Theorem~\ref{th:series} can also control the
+position of an infinite collection of geometric cuts. For a real
+phase $\theta$ define
+\[
+ h(x)=\frac{\log x}{\log 2},\qquad
+ s_\theta(x)=\lfloor h(x)-\theta\rfloor \qquad(x\ge1).
+\]
+The argument uses logarithmic coordinates only to locate the cuts.
+
+\begin{lemma}\label{le:cuts}
+Let $S$ be a set of positive integers and let $d(x)\ge0$ on $S$.
+If $\sum_{x\in F} d(x)<1/4$ for every finite $F\subset S$, some
+$\theta\in[0,1/2]$ satisfies
+\[
+ h(x)+1-d(x)\le h(y)\le h(x)+1
+   \quad\Longrightarrow\quad s_\theta(y)=s_\theta(x)+1
+ \qquad(x\in S,\ y\ge1).                                      \tag{6}
+\]
+\end{lemma}
+\begin{proof}
+Put $u=\{h(x)\}$ for each $x\in S$ and exclude
+$(u-d(x),u+d(x))$. These open intervals cannot cover $[0,1/2]$,
+since a finite subcover would have total length less than $1/2$.
+For any remaining phase, if $\theta\le u$ then
+$\{h(x)-\theta\}\ge d(x)$. If $\theta>u$ then
+$\{h(x)-\theta\}\ge1/2>d(x)$. Thus changing $h(x)$ to $h(y)$
+as in (6) increases the floor by exactly one.
+\end{proof}
+
+\begin{theorem}\label{th:join}
+Assume (R). Fix $k\ge3$ and a nonnegative integer $b$.
+There is $M>2b$ such that every $k$-free set $S\subset[M,\infty)$
+admits a partition $S=S_0\sqcup S_1$ with the following property.
+For \emph{every} $k$-free $F\subset[0,b]$, both $F\cup S_0$ and
+$F\cup S_1$ are $k$-free. The partition can be chosen by the parity
+of $s_\theta$. In particular, for any finite $S$ and any real
+weights one of the parts has at least half the total weight and
+works for every such $F$.
+\end{theorem}
+
+\begin{proof}
+By the uniform reciprocal tail, choose $M>2b$ so that every finite
+free set beyond the cutoff has reciprocal sum less than
+$1/(4(2b+1))$. Use $d(x)=2b/x$ in Lemma~\ref{le:cuts}.
+Whenever $x<y$ and $2x-b\le y\le2x$ we have
+\[
+ 0\le 1+h(x)-h(y)=\frac{\log(2x/y)}{\log 2}
+    \le\frac{2x-y}{y\log 2}\le\frac{2b}x.
+\]
+All such pairs starting at $x\in S$ therefore have consecutive slots.
+A crossing progression cannot begin with two points of $F$ since
+its step would be at most $b$ and its first point outside $F$ at
+most $2b$. If it starts at $a\in F$ and continues to $x,y\in S$,
+then $y=2x-a$. The consecutive slots have opposite parity.
+This excludes a crossing in either part. The weight assertion
+follows by adding the two weights.
+\end{proof}
+
+\paragraph{Sharpness at three terms.}
+For $b\ge1$ take $F=\{1\}$ and $S=\{x,2x-1\}$ with $x$ arbitrarily
+large. Both sets are three-term free. The union contains a triple,
+so no uniformly valid selection can retain both unit weights. The
+universal factor $1/2$ is therefore exact for $k=3$.
+
+\paragraph{More colors for longer progressions.}
+Write $q=1+\lfloor\log_2(k-1)\rfloor$. Use the same partition rule
+modulo $q$ instead of two. Omitting any one color permits adjoining
+the rest to every such $F$. In fact a crossing would start at
+$a\in F$ and continue through $a+iD\in S$ for $1\le i\le k-1$.
+The $q$ sites with $i=1,2,4,\ldots,2^{q-1}$ have consecutive slots
+by (6) because $a+2iD=2(a+iD)-a$. Thus a finite weighted set can
+retain at least a fraction $1-1/q$ by dropping a lightest color.
+This consequence and the sharpness example above are ordinary
+deductions from the verified slot statement.
+
+\section{The best limiting fraction for many fixed lengths}
+
+The preceding two-color theorem is exact for $k=3$. We now address
+the fraction of weight that can be kept for longer progressions.
+For real $R>2$, let $E_k(R)$ be the largest universal guarantee under
+the following conditions. Take arbitrary integers $b\ge1$, any finite
+$k$-free $S\subset [Rb,\infty)$ and nonnegative weights on $S$
+of positive total mass. A choice $T\subset S$ must satisfy
+\[
+           F\cup T\text{ is $k$-free for every $k$-free }
+                          F\subset[0,b].
+\]
+The guarantee is the infimum over these data of the largest retained
+fraction. It is nondecreasing in $R$. By taking $F=\{0\}$ and
+$S=\{D,2D,\ldots,(k-1)D\}$ with unit weights and $D\ge Rb$,
+\[
+                   E_k(R)\le1-\frac1{k-1}.                      \tag{7}
+\]
+
+Call a bijection $\phi:\{1,\ldots,m\}\to\Z/m\Z$ a logarithm of
+length $m$ when $\phi(ij)=\phi(i)+\phi(j)$ for $ij\le m$.
+This is the terminology used by Blackburn and McKee,
+\emph{Constructing $k$-radius sequences}, arXiv:1006.5812, Section~5.
+The problem of producing such logarithms precedes this note.
+Their use here is to handle the ratios of successive terms of a
+progression that crosses a large gap.
+
+\begin{theorem}\label{th:log}
+If $2\le m\le k-1$ admits such a logarithm, then
+\[
+                    E_k(R)\ge 1-\frac1m-O_m(1/\log R)
+                    \qquad (R\to\infty).                       \tag{8}
+\]
+In particular
+\[
+          \lim_{R\to\infty} E_k(R)=\frac{k-2}{k-1}
+\]
+for $3\le k\le195$, and whenever $k$ or $2k-1$ is prime.
+This limit requires no assumption of reciprocal convergence.
+\end{theorem}
+
+\paragraph{Approximating a finite list of phases.}
+Let $p_1,\ldots,p_d$ be the primes up to $m$. For any targets
+$\beta_j\in\R/\Z$ and $0<\xi<1/4$ we show that some real
+$0\le t\le\exp(C_m/\xi)$ satisfies
+\[
+                    \|t\log p_j-\beta_j\|_{\R/\Z}<\xi
+                               \quad(1\le j\le d).              \tag{9}
+\]
+Here $\|u\|_{\R/\Z}$ is distance to the nearest integer.
+We include an elementary estimate for the size of $t$.
+
+For integer $H=\lceil 4\sqrt d/\xi\rceil$ set
+$a_l=(H+1-|l|)_+$ for $l\in\Z$ and write
+\[
+ K(u)=\frac{|\sum_l a_l e^{2\pi i l u}|^2}{\sum_l a_l^2}.
+\]
+This nonnegative trigonometric polynomial has integral one on
+the circle. Its Fourier coefficients are nonnegative with sum
+$K(0)\le2H+1$ by Cauchy--Schwarz. Since
+\[
+ \sum_l a_l^2=(H+1)(2H^2+4H+3)/3,\qquad
+ \sum_l a_l^2-\sum_l a_l a_{l+1}=H+1,
+\]
+we have $\int K(u)\sin^2(\pi u)\,du\le1/(H+1)^2$.
+On the $d$-torus the polynomial
+\[
+ P(u)=\left(1-\frac{\sum_j\sin^2(\pi u_j)}{4\xi^2}\right)
+                            \prod_{j=1}^d K(u_j)
+\]
+has integral at least $1-d/(4\xi^2(H+1)^2)>1/2$. It can be positive
+only if all $\|u_j\|_{\R/\Z}<\xi$ since
+$|\sin(\pi x)|\ge2\|x\|_{\R/\Z}$.
+
+The frequencies have $|n_j|\le2H+1$, with sum of absolute coefficients
+at most $(1+d/(4\xi^2))(2H+1)^d$ by convolution. Any nonzero frequency
+gives
+\[
+ \left|\sum_j n_j\log p_j\right|
+ \ge\exp\left(-(2H+1)\sum_j\log p_j\right).
+\]
+Indeed the sum is the logarithm of the ratio of two distinct positive
+integers by unique factorization. The log difference is at least
+the reciprocal of the larger by integration. The time average of
+a nonconstant exponential on $[0,T]$ has magnitude at most
+$1/(\pi T|\sum n_j\log p_j|)$. The bounds above make the total
+nonconstant contribution less than $1/2$ for
+$T=\exp(C_m/\xi)$ and a sufficiently large constant $C_m$.
+Averaging $P((t\log p_j-\beta_j)_j)$ now proves (9).
+
+\paragraph{Avoiding every crossing at once.}
+Choose $\beta_j=\phi(p_j)/m$ modulo one. By factorization and (9),
+\[
+             \|t\log i-\phi(i)/m\|_{\R/\Z}
+                  \le \xi\log_2 m \qquad(1\le i\le m),
+\]
+where $\log_2 m$ here means logarithm to base two.
+Take $\xi=2C_m/\log R$ for sufficiently large $R$, so $t\le\sqrt R$.
+A progression crossing from $F$ to $S$ must start at $a\le b$ and
+have $a+D\ge Rb$. Thus $D\ge(R-1)b$ and
+\[
+   0\le t\log(a+iD)-t\log D-t\log i
+        \le \sqrt R/(R-1) \qquad(1\le i\le m).
+\]
+Modulo one the phases of these $m$ sites lie within
+$\delta=\xi\log_2 m+\sqrt R/(R-1)$ of a rotated grid of $m$ points,
+with one site per grid label. Every closed arc of length
+$1/m+2\delta$ contains at least one phase. A uniform random rotation
+of such an arc captures on average the same fraction of the total
+weight. Remove the sites whose phases lie in a rotation of at most
+average weight. Every potential crossing is broken, independently
+of $F$. This proves (8).
+
+\paragraph{Which lengths are certified.}
+When $p=m+1$ is prime, a discrete logarithm modulo $p$ gives $\phi$.
+If $p=2m+1$ is prime, take the cyclic group of nonzero residues
+modulo its subgroup $\{\pm1\}$. The representatives $1,\ldots,m$
+are all distinct there, so a logarithm in this quotient works.
+These are the standard prime cases cited in the reference above.
+For completeness the cyclicity used here follows by taking an element
+of maximal prime-power order for each prime dividing the exponent
+and multiplying these elements of coprime orders. The product
+has order equal to the exponent. Every field element in the group
+is a root of $X^{\mathrm{exponent}}-1$, so the order of the group
+is at most the exponent.
+
+The attached \texttt{logarithms.txt} gives the values at the primes
+for each $m=2,\ldots,194$. These witnesses were generated locally
+by \texttt{logarithms.cpp}. The independent \texttt{check\_logarithms.py}
+factors each argument, checks bijectivity and verifies all $93\,729$
+restricted product identities. This recovers a known range without
+using any assertion of nonexistence outside it. For $m=k-1$,
+(7) and (8) give the claimed limit.
+
+\section{Arbitrary weights and the formal scope}
+
+\paragraph{Dropping monotonicity for uniform tails.}
+The equivalence of the first and last assertions of
+Theorem~\ref{th:series} has an elementary extension to \emph{every}
+nonnegative weight. Write $c=3/2$ and
+\[
+ V_j=\max\left\{\sum_{x\in T}w(x):
+             T\subset(c^j,c^{j+1}]\text{ is $k$-free}\right\}.
+\]
+The maximum includes the empty set. Choose one maximizer in each
+shell. Group the choices by $j$ modulo three. Each of the three
+unions is free, since at the last occupied shell $(L,3L/2]$ of any
+crossing progression all earlier sites are at most $4L/9$. The
+step must exceed $5L/9$, longer than either available range.
+Convergence on every infinite free set therefore implies
+$\sum_{j\ge0}V_j<\infty$, and conversely the tails of this series
+bound all finite free tails. The site 1 is immaterial. This proof
+has no dependency on (R). The decreasing condition is needed in
+the comparison with the particular series of Theorem~\ref{th:series}.
+For example, the weight that vanishes on powers of three and is one
+elsewhere gives a zero series on those powers and infinite weight on
+the free set $\{2\cdot3^j:j\ge0\}$.
+
+\paragraph{Formal checks.}
+The accompanying Lean sources use the definitions from the public
+proof and the arithmetic progression definitions of Formal Conjectures.
+For $k\ge2$ a positive-step word of length $k$ gives a set of cardinality
+$k$. Conversely the cardinality in the set definition excludes a zero
+step. Both directions, the equality of the two maxima and the equivalence
+between arbitrarily large lengths and every fixed length were checked.
+The subtype reciprocal sum and the indicator sum are equivalent even
+if zero belongs to the set.
+
+\begin{center}
+\begin{tabular}{p{.33\linewidth}p{.59\linewidth}}
+\textbf{Lean files} & \textbf{Mathematical content}\\ \hline
+\texttt{Bridge}, \texttt{FromReciprocal} &
+Two routes to (1), one implication to (2).\\
+\raggedright\texttt{ApplyResults}, \texttt{Correspondence} &
+Application to the public proof, equality of definitions,
+and the uniform reciprocal tail.\\
+\texttt{Universal}, \texttt{Quarter} &
+Theorem~\ref{th:series}, the factor-six argument, (3) and (4).\\
+\texttt{Dyadic} &
+The common shift lemma and the extension theorem for both colors,
+including arbitrary finite weights, with (R) as a hypothesis.
+\end{tabular}
+\end{center}
+
+The replay runner collects the declaration closure and checks it in a
+fresh Lean kernel environment before comparing the root types.
+The sources were grouped for elaboration. The audit records the changed
+import boundaries and namespace openings. This is a second kernel
+pass using Lean 4.34.1. The numerical logarithm witnesses, the
+sharpness arguments, the general-phase estimate and the other
+research articles are separate mathematical work. They are outside
+the formal scope of the table.
+\end{document}

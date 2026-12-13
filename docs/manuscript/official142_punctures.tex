@@ -1,0 +1,149 @@
+\section{Replacing one residue class at the larger scale}
+\label{sec:official142-punctures}
+
+Fix $k\ge3$, write $r=r_k$, $r(0)=0$, and $\rho(n)=r(n)/n$.
+Let $p\ge k$ be prime, $M\ge p$, $n=\lfloor M/p\rfloor$ and
+$m=r(n)$. Let $C\subset[0,M)$ avoid nonconstant $k$-term
+progressions, with $\Delta=r(M)-|C|$. A puncture is an increasing
+$k$-term progression in $[0,M)$ of step coprime to $p$ having
+exactly one site outside $C$. Call this site its hole. Write
+$H_i$ for the distinct holes in residue $i\bmod p$ and
+$H=\bigcup_i H_i$. A site can occur as a hole in any slot.
+
+\paragraph{A finite comparison.}
+For every integer $1\le T\le n$,
+\[
+       pm-r(M)\le (p-1)\Delta+p\,r(T-1)+\frac mT |H| .             \tag{D172}
+\]
+Indeed let $c_i$ count the sites of $C$ in residue $i$,
+$0\le i<p$. Remove this class and insert
+\[
+    \{p(x+t)+i:x\in A,\ 0\le x+t<n\},
+       \qquad A\subset[0,n),\quad 0\le t<T,
+\]
+where $A$ avoids $k$ terms and $t$ is integral. Any progression
+must be mixed and have step coprime to $p$. Since $p\ge k$,
+its residues are distinct. Thus exactly one term was inserted,
+and this term belongs to $H_i$ by progression-freeness of $C$.
+Deleting the inserted sites in $H_i$ suffices. Take $|A|=m$.
+Clipping loses at most $r(T-1)$ sites and each hole appears
+for at most $m$ shifts. Averaging gives
+$m-c_i-\Delta\le r(T-1)+m|H_i|/T$. Sum over $i$ to get (D172).
+
+\paragraph{Many separate completions.}
+Suppose $0<\eta\le1/2$, $n$ is sufficiently large in terms of
+$k,\eta$, and
+\[
+           r(M)\le(1-\eta)pm,\qquad \Delta\le\eta m/16 .          \tag{D173}
+\]
+At least $\eta p/2$ residues satisfy $m-c_i-\Delta\ge\eta m/4$,
+since the sum of the left sides is at least $15\eta pm/16$
+and each is at most $m$. Fix any such residue. Choose the least positive integer
+$B$ with $r(B)\ge32/\eta$ and put
+$T=\lfloor n/(2B)\rfloor$, $\lambda=\eta/(16k)$. For
+\emph{every} $A$ as above of size at least $(1-\eta/32)m$
+and every integer $|t|\le T$, the insertion gives a matching
+of at least $3\lambda m$ punctures, all with holes in the
+inserted set. Here a matching uses disjoint sets of all $k$
+sites. Indeed $r(T)\le\eta m/32$ by the product in the proof
+of (D2). After clipping, the union exceeds $r(M)$ by at least
+$3\eta m/16$. Greedily select progressions, removing their
+$k$ sites each time, until none remain.
+
+For this residue we can obtain
+\[
+          J=\left\lfloor\frac{\lambda T}{2k^5m}\right\rfloor
+             \gg_{k,\eta}1/\rho(n)                                \tag{D174}
+\]
+matchings of at least $\lambda m$ punctures each, with no
+hole and no unordered pair of old sites repeated anywhere.
+Even the input $A$ can be prescribed anew before each round.
+Indeed form one matching as above for each $0\le t<T$.
+Forbid previously used holes, and every hole of any puncture
+containing a previously used pair of old sites. A fixed pair
+determines at most $k^3$ possible holes, by specifying the slots
+of the two sites and the missing slot. Each earlier matching
+had at most $m$ members since the holes came from the inserted
+set. Thus it forbids at most
+$(1+k^3\binom{k-1}{2})m\le k^5m$ holes. Each forbidden hole
+discards at most $m$ entries across the $T$ matchings.
+Over fewer than $J$ earlier rounds this discards at most
+$\lambda Tm/2$ entries, so some matching still suffices.
+This proves (D174), since $\rho(n)\to0$ by the density bound for fixed $k$. In particular $|H_i|\gg_{k,\eta} n$ and
+$|H|\gg_{k,\eta} M$, uniformly in the prime.
+
+The old sites in each selected puncture contain a progression
+of step coprime to $p$ and length
+\[
+        l=\lfloor k/2\rfloor+1_{\{k\equiv3\bmod4\}}.             \tag{D175}
+\]
+Use the longer consecutive run on either side of the hole.
+For $k\equiv3\bmod4$ only the central hole could leave this
+run too short. That hole has odd index starting at zero, so
+take all even indices, doubling the step. No resulting progression
+can occur in two different matchings, since
+$l\ge2$ and an old pair cannot be reused. For $k=5$ the central
+hole can leave just the four indices $0,1,3,4$, which need not
+contain a triple.
+
+\paragraph{The three-term case at each prescribed shift.}
+Write $C_j=\{x:px+j\in C\}$ for $0\le j<p$. For $k=3$, each
+of the indicated residues $i$, each input $A$ and every
+$|t|\le T$ as above, some distinct $j,l$ different from $i$
+give $\gg_{p,\eta}m$ solutions of one of
+\[
+ \begin{aligned}
+     x+y-2z&=(2i-j-l)/p+2t,\\
+     x+z-2y&=(2l-j-i)/p-t,
+ \end{aligned}
+ \qquad (x,y,z)\in C_j\times C_l\times A .                        \tag{D176}
+\]
+The solutions are disjoint in each coordinate. These are the
+cases of an inserted midpoint and an inserted endpoint. Group
+the matching by case and the ordered residues of the two old
+sites. In either case the constant on the right before the
+shift is in $\{-1,0,1\}$. For $p=3$ the two old residue
+classes are forced. This conclusion concerns the actual two
+classes of the larger near-extremizer, without requiring them
+to be near-extremal separately.
+
+\paragraph{A criterion at the larger scale.}
+For fixed prime $p\ge k$ it suffices for slow variation to find,
+in every sufficiently large multiplicative window $[s,ps]$,
+one length $M$ with $C$ as above satisfying
+\[
+                   \Delta=o(r(M)),\qquad |H|=o(M) .              \tag{D177}
+\]
+The errors must vanish as $s\to\infty$. One may first delete
+$o(r(M))$ old sites, as these count toward the same error.
+It is enough, for instance, to have $o(M)$ progressions of
+length (D175) at steps coprime to $p$, since a fixed old pair
+determines only $O_k(1)$ holes. Indeed use (D177) on
+$[ps,p^2s]$ so $s\le n\le ps$. We have $r(M)\le pm+p$
+by splitting. By (D173)--(D174), $r(M)\ge(1-o(1))pm$.
+Thus $r(pn)\ge r(M)-p=(1-o(1))pm$. Apply (D135) for $p\ge5$
+or (D152) for $p=3$.
+
+There is a simultaneous obstruction even for growing primes.
+If $\rho(2N)\le(1-\epsilon)\rho(N)$ for fixed
+$0<\epsilon\le1/2$, then for \emph{every} $M,p$ with
+\[
+          M\ge16N/\epsilon,\qquad
+          n_0(k,\epsilon)\le\lfloor M/p\rfloor\le\epsilon N/8
+                                                                    \tag{D178}
+\]
+the conclusions above hold with $\eta=\epsilon/2$ whenever
+$\Delta\le\epsilon m/32$. In fact splitting at lengths $2N$
+and $n$ gives
+\[
+ \frac{r(M)}{pm}\le
+       (1+1/n)(1+2N/M)(1-\epsilon)(1+n/N)
+                         \le 1-\epsilon/2
+\]
+for $n_0$ sufficiently large. In particular another sufficient
+test uses one $M$ in every $[s,B_0s]$ for any fixed $B_0>1$,
+with a prime $p=p(M)\to\infty$, $n\to\infty$,
+$\Delta=o(r(n))$ and $|H|=o(M)$. Apply this test at
+$s=\lceil16N/\epsilon\rceil$ to contradict (D178) at any
+persistent dyadic deficit. The existence of the sparse sets
+of holes required by these tests remains open.

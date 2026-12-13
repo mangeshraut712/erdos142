@@ -1,0 +1,314 @@
+\section{High moments on nested character neighborhoods}
+\label{sec:official142-moments}
+
+The absence of midpoint configurations gives a deficit on a set of
+endpoints of density comparable to $a$ in the local measure of
+Section~\ref{sec:bohr}. Moments of order $\asymp\log(4/a)$ detect
+this deficit. We derive the one-sided estimate
+\[
+       r_3(N)\le N\exp\{-c(\log N/\log\log N)^{1/6}\}
+                 \qquad(N\text{ sufficiently large})                \tag{U11}
+\]
+for an absolute $c>0$. All sums and norms below use normalized
+counting measure on the odd cyclic group unless a probability measure
+is specified. Write $f\circ g(h)=\mathbb E_s f(s)g(s+h)$ for real
+functions. Thus $\widehat{f\circ g}=\overline{\widehat f}\,\widehat g$.
+
+\paragraph{From a missing midpoint to an excess of differences.}
+Use the local setup of Section~\ref{sec:bohr} with data
+$B_0,B_1,V,K,z,x,y,b,f,g$ as in Section~\ref{sec:official142-batch}.
+Take the proposed density increment to be $ca$ for an absolute
+$0<c<10^{-5}$ to be chosen small enough. The direct alternatives on
+$B_0,B_1,V,V/2$ already suffice if any of their translates has density
+above $U=(1+c)a$. We take the regularity error $\varepsilon$ to be
+a sufficiently small \emph{absolute} constant. The local translate
+tests also control the occupied part of each boundary. In fact
+$I*\mu_L\le U$ for a tested symmetric set $L$ gives
+$\int_E I\le U|E+L|/M$ for every $E$: every contribution from
+$I1_E$ to its convolution with $\mu_L$ remains in $E+L$.
+All displacements defining $x_z,y_z,b_z$ have original $\Gamma$
+coordinates at most $\lambda v/4$. For $B_1=2B_0$ this uses the
+width of $B_0$ being at most $\lambda v/8$, and for $V+V$ the
+$\Gamma$ coordinates are at most twice the $\Gamma/2$ coordinates.
+The resulting lost points of the parent translate belong to its
+inner boundary strip of width $\lambda v/4$. Adding $L=B_0$ keeps
+that strip inside the shell in (U2), whose relative size is at most
+$\varepsilon$. Hence each local average has mean at least
+$a-U\varepsilon$ over parent centers. Since all three are at most
+$U$, choose a common $z$ where each shortfall is at most
+$3(ca+U\varepsilon)$. Thus $x,y,b=a+O((c+\varepsilon)a)$, and
+\[
+ b=\int K(h)I(z+h),\qquad
+ \int K(h)I(z+h)(f\circ g)(h)\le1/M .
+\]
+Here $\beta=|B_1|/M$. Assume $M\beta\ge100/a_0^3$,
+$a\ge a_0$. The $\Delta=\Gamma/2$ coordinates of $h\in V+V$ have
+magnitude at most $\lambda v_1/4$, where $v_1$ is the width of $B_1$.
+The part of $B_1$ lost on shifting by $h$ lies in an inner strip
+that still lies inside the (U2) shell after adding $V$. Both functions
+$s\mapsto I(z+s)$ and $s\mapsto I(z+s/2)$ have average at most $U$
+on every translate of $V$, the second by the direct test on $V/2$.
+Thus the lost mass of $f$ or $g$ is at most $U\varepsilon\beta$.
+Putting
+$f_0=f-x1_{B_1}$ and $g_0=g-y1_{B_1}$, we have
+\[
+    f_0\circ g_0(h)=f\circ g(h)-xy\beta+O(a^2\varepsilon\beta)
+                 \quad (h\in V+V).
+\]
+Indeed the two mixed terms before multiplication by $x$ or $y$ are
+$x\beta+O(U\varepsilon\beta)$ and $y\beta+O(U\varepsilon\beta)$,
+and $1_{B_1}\circ1_{B_1}=\beta+O(\varepsilon\beta)$ there.
+Under the probability measure $K(h)I(z+h)/b$, the mean of
+$|f_0\circ g_0|$ is at least $0.9a^2\beta$. Thus for every even
+$p\ge 1000\log(4/a)$, Jensen gives
+\[
+              \|f_0\circ g_0\|_{L^p(K)}
+                    \ge b^{1/p}\,0.9a^2\beta\ge0.8a^2\beta.        \tag{U12}
+\]
+
+Expand the $p$th moment into ordered frequency tuples. Its weight at
+$(\xi_1,\ldots,\xi_p)$ is $\widehat K(-\sum_i\xi_i)\ge0$, since
+$K=\mu_V*\mu_V$ with $V=-V$. Cauchy--Schwarz on these tuples gives
+\[
+ \|f_0\circ g_0\|_{L^p(K)}^2
+       \le\|f_0\circ f_0\|_{L^p(K)}\,\|g_0\circ g_0\|_{L^p(K)} .
+\]
+Choose $\varphi=f$ or $g$ accordingly, write $d=x$ or $y$, and set
+$X=(\varphi_0\circ\varphi_0)/(d^2\beta)$ with
+$\varphi_0=\varphi-d1_{B_1}$. Then $\|X\|_{L^p(K)}\ge1/3$.
+Each integer moment $\int K X^j$ is nonnegative, including for odd
+$j$, by the same Fourier expansion, since $\widehat X\ge0$.
+Take the least even $p\ge1000\log(4/a)$ and $q_*=32p$. In the binomial
+expansion of $\int K(1+X)^{q_*}$ retain the term of degree $p$. Since
+$\binom{q_*}p\ge(q_*/p)^p$, this yields
+$\|1+X\|_{L^{q_*}(K)}\ge(32/3)^{1/32}>1.07$. As with the mixed
+correlation, on the support of $K$ we have
+$|(\varphi\circ\varphi)/(d^2\beta)-(1+X)|\ll\varepsilon$.
+Consequently
+\[
+          \|\varphi\circ\varphi\|_{L^{q_*}(K)}\ge1.06d^2\beta .         \tag{U13}
+\]
+
+\paragraph{Concentrating a tilted moment.}
+Put $L=\log(4/a)$, $Z=(\varphi\circ\varphi)/(d^2\beta)$,
+$M_q=\int K Z^q$, and $\psi(q)=\log M_q$ for positive $q$.
+The function $\psi$ is convex by H\"older. Set $p_0=10000$ and
+$q_j=q_*+jp_0$ for $j\ge0$. For $j\ge1$ define
+$s_j=(\psi(q_j)-\psi(q_{j-1}))/p_0$. Convexity and $M_0=1$
+(with $Z^0=1$) imply $s_j\ge\psi(q_*)/q_*\ge\log(1.06)$
+by (U13). Also $Z\le 1/d$ so $s_j\le\log(1/d)\le L$.
+The $s_j$ are nondecreasing. Thus for some $1\le j\le\lceil L+2\rceil$
+one has $s_{j+1}-s_j\le1$, by telescoping. Fix this index,
+write $q=q_j=O(L)$ and $b_*=e^{s_j}$. With respect to the tilted
+probability measure $d\nu=KZ^q/M_q$ in normalized counting measure,
+\[
+ \Pr_\nu(Z<b_*/1.005)\le1.005^{-p_0},\qquad
+ \mathbb E_\nu Z\le e b_* .                                      \tag{U20}
+\]
+Indeed, the $Z^{q}$-mass of the lower tail is at most
+$(b_*/1.005)^{p_0}M_{q-p_0}$, and
+$M_q/M_{q-p_0}=b_*^{p_0}$. Convexity gives
+$\psi(q+1)-\psi(q)\le s_{j+1}\le s_j+1$ for the second assertion.
+
+\paragraph{Selecting many pairs with a common difference condition.}
+Fix this $q$, let $S=\{Z\ge b_*/1.005\}$ and put
+$\beta_+=|B_1+V|/M\le(1+\varepsilon)\beta$. Take independent
+$s_1,\ldots,s_q$ uniform on $B_1+V$, and keep
+\[
+             Y=\{v\in V:\varphi(s_i+v)=1\text{ for every }i\}.
+\]
+For $v,v'\in V$ the probability that both survive is exactly
+$(\varphi\circ\varphi(v'-v)/\beta_+)^q$. Every contributing $s_i$
+automatically lies in $B_1-v\subset B_1+V$. Write $D_Y=|Y|/|V|$.
+The distribution of $v'-v$ for uniform independent $v,v'\in V$ is $K$.
+Thus $A_*=\mathbb E D_Y^2=(d^2\beta/\beta_+)^q M_q>0$.
+Give each draw of $Y$ weight $D_Y^2/A_*$ times its original
+probability. Under this new law $Y$ is nonempty almost surely. For
+every nonnegative function $g$, its expected mean $g(y-y')$ over
+independent $y,y'\in Y$ is exactly $\int K Z^q g/M_q$, by the pair
+survival formula. For $g=1_{S^c}$ and $g=Z$ these quantities are
+bounded by (U20). Further, the new probability of
+$D_Y^2<A_*/4$ is at most $1/4$, by its defining weight. Markov's
+inequality twice and $1000\cdot1.005^{-p_0}<1/4$ now give a common draw
+with $D_Y^2\ge A_*/4$, at most $0.001$ of pair differences outside
+$S$, and pair mean of $Z$ at most $4e b_*$. In particular,
+with $\delta=D_Y$ and $B_0'=\mathbb E_{y,y'\in Y}
+(\varphi\circ\varphi)(y-y')$, we have
+\[
+ \log(4/\delta)\ll q L\ll L^2,\qquad
+ \mathbb P_{y,y'\in Y}(y-y'\in S)\ge0.999,\qquad
+ B_0'\le4e b_*d^2\beta.                                    \tag{U14}
+\]
+
+\paragraph{Sampling an average on a regular neighborhood.}
+We preserve most of this probability after adding a sum of independently
+sampled differences from a common set $T$. Define
+\[
+   F(s)=\mathbb E_{y\in Y}1_S(s-y),\qquad P=\log(4/\delta).
+\]
+Let $m=20$, let $p'$ be the least even integer at
+least $2P$, and let $\ell=\lceil C m^2p'\rceil$ for a sufficiently
+large absolute constant $C$. Write $V=B(\Delta,w)$,
+$V^+=B(\Delta,(1+\lambda)w)$, so $|V^+|\le(1+\varepsilon)|V|$.
+For $\boldsymbol y=(y_1,\ldots,y_\ell)$ sampled independently
+from $Y$, put
+$F_{\boldsymbol y}(s)=\ell^{-1}\sum_i1_S(s-y_i)$.
+With probability at least $1/2$ one has
+\[
+      \|F_{\boldsymbol y}-F\|_{L^{p'}(\mu_{V^+})}
+                                  \le \sigma,\qquad
+                  \sigma\le 10^{-4}/m.                            \tag{U15}
+\]
+For fixed $s$ each summand lies in $[0,1]$. The logarithm of its
+centered exponential moment at $t$ is at most $t^2/8$, since its
+second derivative is a variance under a tilted probability law
+and is at most $1/4$. Independence and optimization over $t$ give
+$\Pr(|F_{\boldsymbol y}(s)-F(s)|>u)\le2e^{-2\ell u^2}$.
+Integration in $u$ gives a $p'$th moment at most
+$(C_1\sqrt{p'/\ell})^{p'}$ by the elementary factorial bound for
+$(p'/2)!$. Average this over $s\in V^+$ and use Markov, enlarging
+$C$ to obtain (U15).
+
+Choose a regular $W$ on $\Delta$ with initial width
+$\lambda w/(8m)$, and denote its width by $w_W$. Among all tuples
+$\boldsymbol h\in(V^+)^\ell$, one has
+\[
+ T=\{t\in W:\boldsymbol h-(t,\ldots,t)
+                 \text{ is a tuple in }Y^\ell\text{ satisfying (U15)}\},
+ \qquad \tau=|T|/|W|\ge\tfrac12(\delta/(1+\varepsilon))^\ell .
+                                                                    \tag{U16}
+\]
+Indeed $Y+W\subseteq V^+$, and for every $t\in W$ at least
+$|Y|^\ell/2$ good tuples contribute. In particular
+$\log(4/\tau)\ll m^2P^2$.
+
+Let $H=\mu_T\circ\mu_T$. If $t,u\in T$ then the empirical averages
+associated to $\boldsymbol h-t$ at $s$ and to $\boldsymbol h-u$
+at $s+t-u$ coincide. Thus $F(s+t-u)-F(s)$ is the sum of two empirical
+errors, with opposite signs. On any translate of $Y$ lying in $V^+$,
+the mean absolute value of any one such error is at most
+$(|V^+|/|Y|)^{1/p'}\sigma\le2\sigma$, by H\"older and (U15).
+All translates of $Y$ by partial sums of at most $m$ members of
+$T-T$ stay in $V^+$, because $2mw_W\le\lambda w/4$.
+Telescoping and averaging over these differences gives
+\[
+ \left|\mathbb E_{y\in Y}\big[F(y)-(F*H^{*m})(y)\big]\right|
+                                      \le4m\sigma .                \tag{U17}
+\]
+
+\paragraph{Annihilating the spectrum of the sampled shifts.}
+Put $s_0=\lceil 30\log(4/\tau)\rceil$ and choose a regular $Q$ on
+$\Delta$ with initial width $\lambda w_W/(4s_0)$. Write
+$D=\{\gamma:|\widehat{\mu_Q}(\gamma)|\ge1/2\}$.
+There is a set $\Lambda$ of at most $s_0$ frequencies such that
+\[
+   \{\xi:|\widehat{\mu_T}(\xi)|\ge1/2\}
+                        \subset D+\operatorname{Span}_\pm(\Lambda).
+                                                                    \tag{U18}
+\]
+For a proof, start with the empty set and successively include members
+of the spectrum outside the displayed signed span plus $D$. As in
+the proof of (U4), every nonempty signed sum of the chosen distinct
+frequencies avoids $D$. Suppose one could choose $s_0$ frequencies.
+Take phases $\omega_\xi$ with
+$\mathbb E_{t\in T}\Re(\omega_\xi\chi_\xi(t))\ge1/2$ and form
+$P_*=\prod_{\xi}(1+\frac14\Re(\omega_\xi\chi_\xi))$.
+Since $\log(1+v)\ge v-v^2$ for $|v|\le1/4$, Jensen gives
+$\mathbb E_{t\in T}P_*(t)\ge e^{s_0/16}$.
+On the other hand, setting $W^+=B(\Delta,(1+\lambda)w_W)$, we have
+$\mu_W\le(1+\varepsilon)\mu_{W^+}*\mu_Q^{*2s_0}$ pointwise.
+This follows because subtracting any sum of $2s_0$ elements of $Q$
+from a point of $W$ remains in $W^+$. The probability density on the
+right before its scalar factor has Fourier coefficients of magnitude
+at most $2^{-2s_0}$ outside $D$. Expanding $P_*$ gives constant
+coefficient one, and other terms of total absolute coefficient sum at
+most $2^{s_0}$, all outside $D$. Therefore $\mathbb E_{t\in W}P_*(t)
+\le(1+\varepsilon)(1+2^{-s_0})\le2$. Since $P_*\ge0$ and $T\subset W$,
+we obtain $e^{s_0/16}\le2/\tau$, contradicting the choice of $s_0$.
+This proves (U18).
+
+Choose $J$ on $\Delta\cup\Lambda$ by (U2) with initial width
+$\lambda w_Q/8$ where $w_Q$ is the width of $Q$. For every $j\in J$
+$|\chi_\gamma(j)-1|\le4\varepsilon$ for $\gamma\in D$ by taking the
+Fourier coefficient of the translation difference of $\mu_Q$.
+The contribution of a signed sum is at most $2\pi s_0\lambda w_Q/8
+\le\varepsilon$, so $|\chi_\xi(j)-1|\le5\varepsilon$ if
+$|\widehat{\mu_T}(\xi)|\ge1/2$. In particular
+$|\widehat{\mu_J}(\xi)|^2\ge0.99$ on that spectrum.
+
+\paragraph{Keeping the positive contribution of the sampled shifts.}
+By (U14) and (U17), at least $0.998$ of $y-y'+h$, with independent
+$y,y'\in Y$ and $h$ of law $H^{*m}$, lie in $S$. Let $B_m$ denote the
+mean of $\varphi\circ\varphi$ at this random difference. Its definition
+and Fourier expansion give
+\[
+ B_m\ge(0.998/1.005)b_*d^2\beta,\qquad
+ B_m=\sum_\xi |\widehat\varphi(\xi)|^2|\widehat{\mu_Y}(\xi)|^2
+                              |\widehat{\mu_T}(\xi)|^{2m} .          \tag{U19}
+\]
+Every term is nonnegative. The sum of those with
+$|\widehat{\mu_T}|<1/2$ is at most $4^{-m}B_0'$ by the Fourier
+identity at $m=0$. By (U14) and the choice of $m$ this is at most
+$0.001b_*d^2\beta$. Add $j-j'$ for independent uniform $j,j'\in J$
+to the same random difference. The new mean $B_{m,J}$ has the same
+Fourier sum with the additional nonnegative factor
+$|\widehat{\mu_J}(\xi)|^2$. Hence
+\[
+        B_{m,J}\ge0.99(B_m-4^{-m}B_0')\ge0.98b_*d^2\beta .
+\]
+For each fixed $y,y',h,j'$ the average of
+$\varphi\circ\varphi(y-y'+h+j-j')$ over $j$ is at most
+$\|\varphi*\mu_J\|_\infty\int\varphi=\|\varphi*\mu_J\|_\infty d\beta$.
+Thus some translate of $J$ or $J/2$, according as $\varphi=f$ or $g$,
+has occupied density $a'\ge0.98b_*d$. Taking $c,\varepsilon$
+sufficiently small gives $d\ge0.999a$, so $\log(a'/a)\ge s_j/2$
+by $s_j\ge\log(1.06)$.
+Oddness of the ambient group makes the halved set a Bohr set of the
+same width and rank. Its regularity is inherited from $J$.
+
+\paragraph{Counting the losses.}
+Use the embedding and initial host from Section~\ref{sec:bohr}.
+Put $a_0=r_3(N)/(2N+1)$ and $L_0=\log(4/a_0)$. All
+regularity errors use the same absolute $\varepsilon$ chosen above.
+Every step increases the log density by at least an absolute positive
+constant, including a direct alternative. Thus only $O(L_0)$ steps are
+possible. Here $m$ is absolute, so (U14) and (U16) bound the rank
+added per step by $s_0\ll P^2\ll L_0^4$. Direct alternatives preserve
+rank. The prospective rank sum, including one additional candidate,
+is $O(L_0^5)$. Fix a sufficiently large $R=\lceil C_2 L_0^5\rceil$
+and $\lambda=\varepsilon/(100R)$ at the outset. The width shrinks
+through $B_0,V,W,Q,J$ by a factor at worst $C_3(1+s_0)\lambda^{-5}$
+including the halvings in (U2).
+Its logarithm is $O(\log(2L_0))$ per step. The candidate $B_1$ at
+every stage consequently has logarithmic inverse width
+$O(L_0\log(2L_0))$ and logarithmic inverse mass $O(L_0^6\log(2L_0))$
+by the Bohr volume bound. If $\log(2N+1)>C_4L_0^6\log(2L_0)$ with
+$C_4$ large enough, the diagonal condition $M\beta\ge100/a_0^3$ would
+hold throughout, forcing the density above one. This proves
+$\log(2N+1)\ll L_0^6\log(2L_0)$. If $L_0\le\log(2N+1)$ then
+$\log(2L_0)\ll\log\log(2N+1)$. The complementary case already
+gives a stronger bound. Absorbing the fixed embedding factor proves
+(U11).
+
+\paragraph{A lower bound on the moment order from a mixed deficit alone.}
+The sparse test in (U12)--(U13) can require order comparable to
+$\log(1/a)$ even for bounded nonnegative weights. In $\mathbb F_p$,
+take $p\equiv3\pmod4$ prime, $a=1/p$, and let $\epsilon$ equal the
+quadratic character off zero, with $\epsilon(0)=1$. With uniform
+averaging, $C=\epsilon\circ\epsilon$ satisfies $C(0)=1$ and
+$C(h)=-1/p$ for $h\ne0$. Indeed, for the quadratic character with
+value zero at the origin, the unnormalized off-zero correlation is
+$\sum_y\chi(y^2-1)=-1$ by the substitution $y=2x/h+1$ and the
+$p-1$ factorizations $(y-z)(y+z)=1$. Changing its value at zero
+adds $\chi(h)+\chi(-h)=0$. The weights $f_\pm=a(1\pm\epsilon)$
+have means $d_\pm=a(1\pm1/p)$ and $f_+\circ f_-=a^2(1-C)$,
+which vanishes on an event of mass $a$. Nevertheless
+$(f_\pm\circ f_\pm)/d_\pm^2=(1\pm2/p+C)/(1\pm1/p)^2$.
+Away from zero this is $1+O(1/p)$, and at zero it is at most $3$.
+Its $L^q$ norm therefore tends to one for every $1\le q=o(\log p)$,
+since its mean is one and $3^q/p=o(1)$. Such primes are unbounded:
+subtracting one from four times the product of any finite list of them
+gives a number with a new prime factor congruent to three modulo four.
+This obstruction concerns the weighted mixed deficit alone. A stronger
+inference for progression-free sets could use further relations between
+the two weights.

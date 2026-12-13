@@ -1,0 +1,260 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\title{Doubling an interval using three translated pieces}
+\author{Offline research on Erd\H{o}s problem 142}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every fixed progression length at least three, doubling
+an integer interval increases its maximum progression-free
+cardinality by at least a factor $123/104$. We give an elementary
+proof valid at every positive integer length. The placement
+keeps three portions of the same extremizer. The translations
+are chosen so that a triple meeting all three portions would
+lift to a forbidden triple in the original set. We first prove the
+factor $13/11$ and then improve it using six placements.
+\end{abstract}
+
+\section{A doubling bound from three translated slices}
+\label{sec:official142-translated-slices}
+
+For integers $k\ge3$ and $N\ge1$, let $r_k(N)$ denote the
+largest size of a subset of $\{0,1,\ldots,N-1\}$ containing
+no $x,x+d,\ldots,x+(k-1)d$ with $d>0$.
+For all integers $N\ge1$ and $k\ge3$ we have
+\[
+                     r_k(2N)\ge \frac{13}{11}r_k(N).              \tag{D79}
+\]
+This improves the factor $160/137$ obtained by the earlier
+two-interval argument. The question of whether the ratio tends
+to two for each fixed $k$ remains open in this work.
+
+\paragraph{The placement.}
+Write $r=r_k$, $m=r(N)$ and $M=r(2N)$. Use integer sites in
+half-open intervals. Fix $d=\lfloor N/2\rfloor$ and take positive
+integers $X,Y,U<N$ such that
+\[
+ \begin{aligned}
+    X&\le U,\\
+    X+\max(X,Y)&\le d+1,\\
+    Y+\max(Y,N-U)&\le d+U+1 .
+ \end{aligned}                                                     \tag{D80}
+\]
+For a maximizing set $A\subset[0,N)$ take the union
+\[
+   (A\cap[0,X))\ \cup\ \big(d+(A\cap[0,Y))\big)
+      \ \cup\ \big(2d+(A\cap[U,N))\big).
+\]
+The intervals are disjoint in $[0,2N)$. The distance between
+successive intervals, measured from the last integer in one to
+the first in the next, is at least the larger of their lengths.
+This also gives the corresponding distance bound for the two
+outer intervals. A progression meeting two or more intervals
+must have at most one point in each. Indeed a step crossing
+between intervals exceeds the span of each of them, which
+precludes consecutive terms in either. Thus only $k=3$ needs
+another check. Subtracting $0,d,2d$ from the triple gives a
+progression in $A$. Its first term is strictly less than its
+last by $X\le U$, so the progression is nonconstant. This
+contradiction proves that the union is admissible. Bounding the
+omitted part of $A$ separately for each slice gives
+\[
+               M\ge3m-r(N-X)-r(N-Y)-r(U).                          \tag{D81}
+\]
+
+\paragraph{Two uses of the placement.}
+For positive integers $i,j$ we also have
+\[
+       r(i+j)\le r(i)+r(j)\le r(i+j+\max(i,j)-1).
+\]
+For the right inequality leave $\max(i,j)-1$ unoccupied sites
+between two intervals, as in the distance argument above.
+For $N\ge4$ put
+\[
+ \begin{aligned}
+    e&=N-d,& x&=\lfloor d/2\rfloor,& y&=\lfloor e/2\rfloor,\\
+    u&=\lfloor(e+y)/2\rfloor,&
+    a&=\max(1,\lfloor u/2\rfloor),& v&=d+1-a,\\
+    t&=\lfloor(e+v)/2\rfloor,&
+    b&=\lfloor t/2\rfloor,& h&=2b+a-1 .
+ \end{aligned}
+\]
+We apply (D81) at $(x,y,u)$ and $(a,v,t)$. The other packings
+used in the proof are
+\[
+ \begin{aligned}
+  r(N-x)+r(d)&\le M,& r(N-y)+r(e)&\le M,\\
+  r(N-a)+r(u)&\le M,& r(N-b)+r(t)&\le M,\\
+  r(N-v)+r(h)&\le M,& r(a)+r(b)&\le r(h).
+ \end{aligned}                                                     \tag{D82}
+\]
+We check the lengths below. First (D81) gives
+\[
+  4M\ge 3m+r(d)+r(e)+r(N-a)\ge4m+r(N-a).
+\]
+Its second application gives
+\[
+ \begin{aligned}
+  3M&\ge 3m-r(N-a)+r(h)+r(N-b)\\
+     &\ge 4m-r(N-a)+r(a)\ge5m-2r(N-a).
+ \end{aligned}
+\]
+Combining these inequalities yields $11M\ge13m$.
+
+\paragraph{Rounding.}
+We have $1\le x\le y\le u\le d$ since $y<e\le d+1$.
+Thus $1\le a\le x$ and $y\le v\le d$, with $v\ge2$.
+In particular $u\le t\le e$, $v\le t$ and $a\le b$.
+For the first gap in (D80) use $x+y\le d$ and $a+v=d+1$.
+For the second gap, both $(Y,U)=(y,u)$ and $(v,t)$ have
+$Y\le d$, $U\le e$ and $2U\ge e+Y-1$, so $N-U\ge Y$
+and $Y+N-U\le d+U+1$.
+
+In the first four packings of (D82) the first length is the
+larger or equal one, since $x\le e$, $y\le d$, $a\le e$
+and $b\le d$ with $u\le d$ and $t\le e$. Use
+$2x\ge d-1$, $2y\ge e-1$, $2a\ge u-1$ and $2b\ge t-1$.
+The last packing follows from $a\le b$. For the one involving
+$N-v$ we have $h\le e+a-1=N-v$. Also $a\le\max(1,3e/8)$
+and $e\ge2$ give $5a\le2e+4\le3d+7-e$. Hence
+$e+2a\le3v+4$, and
+\[
+           2b+a\le (e+v)/2+a\le2v+2.
+\]
+Thus $h\le2v+1$ and $2(N-v)+h-1\le2N$ as required.
+For $N\le3$ the respective lower bounds $2,3,4$ on $r_k(2N)$
+follow from the sets $\{0,1\}$, $\{0,1,3\}$ and $\{0,1,3,4\}$,
+which suffice since $r_k(N)\le N$.
+\section{Moving the middle slice into the interior}
+\label{sec:official142-interior-slices}
+
+For every integer $k\ge3$ and $N\ge1$ we have
+\[
+                     r_k(2N)\ge\frac{123}{104}r_k(N).               \tag{D83}
+\]
+The improvement over (D79) is $1/1144$ in the doubling factor.
+Two placements with an interior middle slice allow endpoint
+populations to cancel before any losses are estimated.
+
+Write $r=r_k$, $m=r(N)$, $M=r(2N)$ and $d=\lfloor N/2\rfloor$.
+For a maximizing set $A\subset[0,N)$ let $F(s)$ be the mean of
+its populations in $[0,s)$ and $[N-s,N)$ for integer $0\le s\le N$.
+Then $F(s)+F(N-s)=m$ and $m-r(N-s)\le F(s)\le r(s)$.
+Use source intervals $[0,X)$, $[B,Y)$ and $[U,N)$ with integer
+endpoints satisfying
+\[
+ \begin{aligned}
+  &0<X\le U<N,\qquad 0\le B<Y\le N,\\
+  &X+\max(X,Y-B)\le d+B+1,\qquad
+    Y+\max(Y-B,N-U)\le d+U+1.
+ \end{aligned}                                                      \tag{D84}
+\]
+Translate the slices by $0,d,2d$ respectively. The two gap tests
+give precisely the separation used in (D80). A crossing triple
+again lifts to a triple with first term less than last because
+$X\le U$. Apply the construction both to $A$ and to $N-1-A$.
+Averaging the two counts gives
+\[
+              M\ge F(X)+F(Y)-F(B)+m-F(U).                          \tag{D85}
+\]
+
+\paragraph{The six placements.}
+Suppose $N\ge6$. For each index in
+$I=\{10,24,25,26,28,32,36,39,40,48,50,52,56\}$ put
+\[
+ \ell_i=\left\lfloor\frac{iN+s_i}{128}\right\rfloor,\qquad
+ s_i=64\text{ except for }
+ (s_{10},s_{25},s_{40},s_{52})=(76,48,104,84).
+\]
+Write $R_i=r(\ell_i)$, $\bar R_i=r(N-\ell_i)$ and
+$F_i=F(\ell_i)$. Apply (D85) with the following multiplicities.
+\[
+ \begin{array}{c|cccc}
+ \text{multiplicity}&X&B&Y&U\\ \hline
+ 20&\ell_{32}&0&\ell_{32}&\ell_{48}\\
+ 3&\ell_{28}&0&\ell_{36}&\ell_{50}\\
+ 1&\ell_{25}&0&\ell_{39}&\ell_{52}\\
+ 5&\ell_{24}&0&\ell_{40}&\ell_{52}\\
+ 4&\ell_{36}&\ell_{10}&\ell_{48}&\ell_{56}\\
+ 4&\ell_{48}&\ell_{36}&N-\ell_{40}&N-\ell_{52}
+ \end{array}                                                       \tag{D86}
+\]
+The two last rows together contribute
+$4(2F_{48}-F_{10}+m-F_{56}+m-F_{40}+F_{52})$.
+After collecting terms use $F_i\ge m-\bar R_i$ for positive
+coefficients and $F_i\le R_i$ for negative ones. This gives
+\[
+ \begin{aligned}
+ 37M&\ge91m-D,\\
+ D&=40\bar R_{32}+12R_{48}
+       +3\bar R_{28}+3\bar R_{36}+3R_{50}\\
+   &\quad+\bar R_{25}+\bar R_{39}+2R_{52}
+       +5\bar R_{24}+\bar R_{40}+4R_{10}+4R_{56}.
+ \end{aligned}                                                      \tag{D87}
+\]
+
+\paragraph{Bounding the omitted populations.}
+Set $e=N-d$. In each row use $M\ge r(i)+r(j)$ by packing two
+intervals as in (D82).
+\[
+ \begin{array}{c|cc}
+ \text{multiplicity}&i&j\\ \hline
+ 40&N-\ell_{32}&e\\
+ 12&N-\ell_{24}&\ell_{48}\\
+ 3&N-\ell_{25}&\ell_{50}\\
+ 2&N-\ell_{26}&\ell_{52}\\
+ 4&N-\ell_{28}&\ell_{56}\\
+ 3&N-\ell_{36}&3\ell_{24}-1\\
+ 1&N-\ell_{39}&3\ell_{26}-1\\
+ 1&N-\ell_{40}&2\ell_{28}+\ell_{24}-1\\
+ 1&9\ell_{10}-4&3\ell_{25}-1
+ \end{array}                                                       \tag{D88}
+\]
+For positive integer $s$ the same packing gives
+$r(3s-1)\ge2r(s)$ and hence $r(9s-4)\ge4r(s)$.
+Also $r(2\ell_{28}+\ell_{24}-1)\ge R_{28}+R_{24}$
+since $\ell_{28}\ge\ell_{24}$. Thus the table gives
+\[
+ \begin{aligned}
+ 67M-D\ \ge{}&40r(e)+7(R_{24}+\bar R_{24})
+    +2(R_{25}+\bar R_{25})\\
+    &\qquad +2(R_{26}+\bar R_{26})+R_{28}+\bar R_{28}
+                 \ \ge\ 32m .
+ \end{aligned}                                                     \tag{D89}
+\]
+Here $2r(e)\ge m$ and $R_i+\bar R_i\ge m$ by splitting.
+Adding (D87) and (D89) proves (D83).
+
+\paragraph{Finite verification of the lengths.}
+We give the complete residue check for the two tables.
+For each $6\le N\le133$ form the following list of integers.
+\begin{itemize}
+\item Include $\ell_i-1,N-\ell_i-1$ for $i\in I$ and
+$\ell_{28}-\ell_{24}$.
+\item For each row of (D86) include
+\[
+ \begin{gathered}
+ X-1,\quad U-X,\quad N-U-1,\quad B,\quad Y-B-1,\quad N-Y,\\
+ d+B+1-2X,\quad d+B+1-X-(Y-B),\\
+ d+U+1-Y-(Y-B),\quad d+U+1-Y-(N-U).
+ \end{gathered}
+\]
+\item For each row of (D88) include
+$i-1,j-1,2N+1-2i-j,2N+1-i-2j$.
+\end{itemize}
+The minimum among the $128\cdot123$ entries is zero.
+Increasing $N$ by $128$ adds $64$ to $d,e$ and $i$ to
+$\ell_i$. Substitution shows that each entry increases by
+a fixed nonnegative integer, with minimum increase zero.
+Thus (D84) holds for (D86), and $i+j+\max(i,j)-1\le2N$
+for (D88) at every $N\ge6$. Finally for $N\le5$ we have
+$m\le5$, and $\lceil13m/11\rceil\ge123m/104$ for those
+five possible values. Hence (D79) covers the remaining cases.
+\end{document}

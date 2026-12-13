@@ -1,10 +1,11 @@
-<!-- SPDX-License-Identifier: Apache-2.0 -->
-<!-- Copyright 2026 Mangesh Raut -->
+# Research questions
 
-# Research roadmap
+The [study guide](STUDY.md) defines the notation. Each item below can be investigated independently.
 
-Updated 22 October 2026. **Target OPEN; closure claims withdrawn.**
+1. **Review the transfer to integers.** In [Convex envelopes](../output/pdf/envelopes.pdf), trace each wrap case to the corresponding region of the [geometry checker](../output/erdos142_dec13/envelope/geometry.py). Check the continuous interpolation error and the strict slack needed for the last rounding step.
+2. **Audit the upper estimate.** Trace the order-eight input from [convolution bounds](../output/pdf/concentration.pdf) into [restricted grids](../output/pdf/powers.pdf). Check the induction for a loss that depends on the grid size.
+3. **Study exceptional losses.** The [window reduction](../output/pdf/window.pdf) requires a small loss somewhere in each sufficiently late interval of one fixed ratio. Can translated copies of the same extremizer give this uniformity?
+4. **Separate the quantifiers.** Determine what extra input could extend the recurring intervals in the [ratio paper](../output/pdf/ratios.pdf) to all large integers for a single fixed length.
+5. **Revisit the independent four-term route.** Any replacement for the phase-selection argument should explain why the [known counterexample](audits/CR26_CANONICAL_CEILING_20261211.md) falls outside its hypotheses.
 
-Prove the missing residual control and cross-spectrum concentration on genuinely eligible hosts, including the low-mean branch, or prove conditional W8 directly. Preserve the original T5, density, AP-free, weight and diagonal hypotheses. Start with the [corrected next action](../NEXT_AUTONOMOUS_ACTION.md) and [audit](audits/OCT21_CLOSURE_CORRECTION_20261021.md).
-
-The [latest checkpoint](../checkpoints/AUTONOMOUS_CHECKPOINT_20261103.json) records source hashes and verification scope. Original notes remain in [audits](audits/); superseded versions are preserved in [history](../history/proof_audit_20261021/).
+For a first contribution, reproduce one calculation and write down precisely which step of the paper uses it. See the [review guide](PEER_REVIEW_GUIDE.md).

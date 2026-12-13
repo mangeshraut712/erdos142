@@ -1,0 +1,152 @@
+\section{The sharp length for two antipodally centered arcs}
+\label{sec:official142-two-arc-limit}
+
+Let $A,B\subset\mathbb T$ be disjoint arcs of positive lengths $a\ge b$
+whose centers differ by $1/2$. Endpoints may be included or excluded.
+Suppose a bounded measurable function $F$ on their union has
+\[
+ F(x)+F(x+3h)-F(x+h)-F(x+2h)>0
+\]
+whenever all four points belong to the union and $2h\ne0$ in
+$\mathbb T$. Then
+\[
+                  a\le 1/3,\qquad a+b\le 5/9 .                       \tag{F4}
+\]
+If $a+b=5/9$, the widths must be $a=1/3$ and $b=2/9$.
+The half-open arcs and function of (F1) attain both bounds.
+This determines the largest retained length for this class of
+one-coordinate certificates, allowing independent choices of the
+function on the two arcs.
+
+Translate the centers to $0$ and $1/2$. If $a>1/3$, the three points
+$-1/6,1/6,1/2$ lie in the interiors. Start a quartet of step $1/3$
+at each in turn. Each defect is twice the value at its initial point
+minus the sum of the two other values. Their sum is zero, whereas
+each must be positive. Hence $a\le 1/3$.
+
+Write $I=(-a/2,a/2)$, $J=(-b/2,b/2)\subseteq I$, and
+$f(x)=F(x)$ on $I$, $g(x)=F(1/2+x)$ on $J$. We first establish
+two local consequences of the strict inequality. Convolve $f,g$ in
+their ordinary interval coordinates with the same nonnegative smooth
+kernel of integral one supported on $[-\eta,\eta]$. Denote the
+results by $f_\eta,g_\eta$ on the intervals shortened by $\eta$ at
+each end. Every defect with four positions in these shortened intervals
+is the average of the original defects at the same step and thus
+remains positive when $2h\ne0$. Applying this to an ordinary quartet
+in $I$ and dividing by $2h^2$, then taking $h\to0$, gives
+$f_\eta''(x)\ge0$. On the shortened $J$, the alternating quartet with
+step $1/2+v$ gives, for both signs of sufficiently small nonzero $v$,
+\[
+ f_\eta(x)+g_\eta(x+3v)-g_\eta(x+v)-f_\eta(x+2v)>0.
+\]
+Its value is zero at $v=0$, so its derivative there vanishes. Thus
+$g_\eta'=f_\eta'$ on the shortened $J$.
+
+Suppose $S=a+b\ge5/9$ with $a\le1/3$, and suppose that either
+$S>5/9$ or $a<1/3$. Write $q=(1-S)/2$. In both cases
+$a+3b=3S-2a>1$, so $b>q$. Also $S>1/2$ gives
+$q<1/4$ and $3q<(1+S)/2$. Choose
+\[
+                  q<h<\min\{b,1/4,(1+S)/6\}.
+\]
+There is an $x$ such that $x,x+h\in I$ and $z,z+h\in J$, where
+$z=x+2h-1/2$. Indeed the two open intervals for $x$ are
+\[
+ (-a/2,a/2-h),\qquad (1/2-2h-b/2,1/2-3h+b/2).
+\]
+They are nonempty since $h<b\le a$. Their intersection is nonempty
+by $h>q$ and $3h<(1+S)/2$. The points $x,x+h,1/2+z,1/2+z+h$
+form a circle quartet of step $h$. Choose $\eta>0$ smaller than
+the distances of these folded positions to their respective interval
+boundaries. Its smoothed defect is
+\[
+ [g_\eta(z+h)-g_\eta(z)]-[f_\eta(x+h)-f_\eta(x)].
+\]
+The first increment equals the increment of $f_\eta$ on $[z,z+h]$.
+Since $h<1/4$ implies $z<x$, convexity of $f_\eta$ makes this
+defect nonpositive. This contradicts strict positivity at $h$ and
+proves (F4).
+
+\paragraph{Sharp average population within the four-term construction.}
+For the fixed pair $(H,F)$ of (F1), write $M_4(N)$ for the supremum
+of the Haar mass of a single slab of $\sum_{i=1}^d F(x_i)$
+on $H^d$, over $d\ge1$, all widths $W$ and all rotations with
+$\|2h\theta\|_{\mathbb T,2}^2>2W$ for $1\le h\le N$.
+With $L=\log N$ and $b_0=\log(9/5)$ one has
+\[
+               M_4(N)\asymp L^{1/4}\exp(-2\sqrt{2b_0L}).              \tag{F6}
+\]
+Thus even the power of the logarithmic prefactor is determined up
+to constant factors for the average over translations of (F2).
+
+Here are details of the concentration estimate that gives the upper
+bound. Under uniform probability on $H$ let $X=F(x)$. In two
+independent coordinates $X_1+X_2$ has a bounded density supported
+in $[0,3]$. Indeed on each of four rectangles of folded coordinates
+this sum is $y_1^2+y_2^2$ plus a constant. The area between any two
+such squared radii differing by $W$ is at most $\pi W$ in the
+entire plane. Normalize by $|H|^2$ and sum over the rectangles.
+
+In one coordinate the part of the law from $x\in(0,1/3)$ has density
+$1/(2|H|\sqrt u)$ on $0<u<1/9$. Choose two disjoint closed intervals
+of equal positive length there, one a translate of the other by
+$\tau>0$. With some fixed probability $p>0$, the law of $X$ can be
+sampled as $Y+\tau B$, where $Y$ is uniform on the first interval and
+$B$ is independently zero or one with equal probabilities. This
+follows by subtracting a small constant density on both intervals;
+the remaining mass supplies the other branch of the mixture.
+Reserve two variables and apply this decomposition independently to
+the other $d-2$. The number $m$ of chosen mixture branches is
+binomial with parameters $d-2,p$. Condition on these choices and
+on all values except the reserved pair and the $m$ fair bits. The
+remaining sum has a density bounded by $C/\sqrt{1+m}$. To see this,
+each bit sum translates the reserved density by a multiple of $\tau$.
+At each real argument at most $2+3/\tau$ such translates contribute,
+and the largest probability of a fair sum is at most
+$C/\sqrt{1+m}$ by the central binomial estimate. Chebyshev gives
+$\Pr(m<p(d-2)/2)=O(1/d)$ for $d\ge3$. Averaging proves that every
+width-$W$ slab has mass $O(|H|^d W/\sqrt d)$ for $d\ge2$.
+
+Applying the box pigeonhole bound of (T15) to $2\theta$ yields
+$W\le 2d\exp(-2L/d)$. Thus the mass is at most
+$C\sqrt d\exp(-b_0d-2L/d)$. Put $d_0=\sqrt{2L/b_0}$. The identity
+$b_0d+2L/d=2b_0d_0+b_0(d-d_0)^2/d$ proves that the supremum over
+$d\ge2$ is $O(\sqrt{d_0}\exp(-2b_0d_0))$: for $d\le2d_0$ the
+prefactor already suffices, and for $d>2d_0$ the remaining exponent
+is at least $b_0d/4$. For $d=1$ the inverse image of a width-$W$
+interval on each arc has length at most $\sqrt W$, giving $O(N^{-1})$.
+The other inequality in (F6) is the slab mass constructed in (F2).
+
+\paragraph{The leading constant for products of finitely many arcs per coordinate.}
+More generally, allow each factor $H_i$ to consist of at most $s$
+arcs with a bounded measurable function $F_i$ satisfying the
+inequality in (F1) on each retained quartet, with a common factor
+$c>0$ multiplying its right side. Use a single width-$W$ slab and
+require $c\|2h\theta\|_{\mathbb T,2}^2>2W$ throughout the same range.
+At fixed $s,c$ the mass $M$ of every such slab satisfies
+\[
+          \log(1/M)\ge 2\sqrt{2b_0 L}-O_{s,c}(\log(2+L)).             \tag{F7}
+\]
+For each open component in an ordinary interval coordinate the
+common smoothing argument above gives $f_\eta''\ge2c$ by taking
+$h\to0$ in the quantitative four-point inequality. Hence
+$f_\eta(x)-cx^2$ is convex. Restrict first to a compact subinterval
+inside each of two components. On their rectangle the sum of the
+two smoothed functions minus $c\|x\|_2^2$ is convex, and the ray
+argument in (T15) bounds the area in a slab by $\pi W/c$.
+At almost all sites interval convolutions converge to the original
+bounded function as $\eta\downarrow0$. Enlarge the slab by an
+arbitrarily small amount, pass to the limit by Fatou's lemma,
+then exhaust the two open components. Endpoints have zero mass.
+This yields a bound of $s^2\pi W/c$ on the first two coordinates
+after conditioning on the others. Each remaining factor has
+measure at most $5/9$ by (F5). For $d\ge2$, the bound
+$W\le2cd\exp(-2L/d)$ now gives (F7) by the same optimization
+with prefactor $d$. For $d=1$ the length below consideration
+is $O_s(\sqrt{W/c})$ on the arcs. Indeed a strongly convex
+function increases away from its minimum by at least
+$c(t_2^2-t_1^2)$ between radii $t_1\le t_2$ on either side,
+as in (T15). One can again work first on compact subintervals
+with smoothed functions and pass to the limit.
+Equation (F2) attains the leading constant in (F7) when $s\ge2$
+by taking $cF$ in every coordinate.

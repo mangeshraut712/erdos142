@@ -1,0 +1,388 @@
+\section{Predicting a shifted sample}
+\label{sec:official142-forecast}
+
+For an absolute $c_2>0$ and all sufficiently large $N$ we obtain
+\[
+ r_3(N)\le N\exp\left[-c_2
+               \left(\frac{\log N}{\log\log N}\right)^{1/4}\right].
+                                                                    \tag{K1}
+\]
+The cost in (J13) assigns the initial size deficit to every
+observation. To reduce this cost, we study the conditional law of
+the next observation. If it is spread over too many points, the
+next two observations share substantial information. Their
+difference is typically popular, while two independent draws
+from the same conditional marginal seldom have this property on
+its more diffuse parts. We quantify this across pairs of different
+probability scales. Once the shared information becomes small,
+the marginal itself has a large correlation moment. We may then
+use the fiber estimate (J15).
+
+\paragraph{Parameters and the penalty.}
+Use the notation and hypotheses of (J2)--(J3). Write $H_0=10^9 L^2$
+and $p=\log L$ as before. We improve (J2) to
+\[
+   g\gg 1,\qquad h\ll L^2p g,\qquad h_0\ll L^2 g .                 \tag{K2}
+\]
+We still allow $O(L^3 p)$ prospective additions and require the
+same width and relation conditions. Take $L$ sufficiently large.
+The argument of (J4) now permits the uniform assumption
+\[
+     \log B_1(F,A)\le 10^{-50}L\qquad (D(A)<H_0).                  \tag{K3}
+\]
+Indeed apply the high test to $\varphi$ with $u=L$ and
+$t=\exp(10^{-50}L/2)$ if this fails. The part at most $td$
+contributes at most $td^2\beta$ and the log gain is $\gg L$,
+at cost $O(L^3p)$ with $O(L^3)$ marked.
+
+Put $t_*=\lceil\log_2(L/10)\rceil$, $u_j=\max(10,L2^{-j})$,
+$z_j=j/(4t_*)$. For $0\le j\le t_*$ set
+\[
+ \begin{gathered}
+ R_c=\frac{L}{10^{20}p},\qquad w_c=\log(1000R_c),\\
+ G_c(w)=
+ \begin{cases}
+  10^{-3}e^w,& w\le w_c,\\
+  R_c(1+w-w_c),&w>w_c,
+ \end{cases}\\
+ E_j(x)=G_c(10p(x/H_0-0.45)-j),\qquad
+             \Pi_j(x)=10^{-3}x/H_0+E_j(x).
+ \end{gathered}                                                    \tag{K4}
+\]
+The tangent line bounds the slope at the largest energies.
+Define $\mathcal M_j$ as in the maximization preceding (J8) using
+(K4). The initial score is still above $0.055$, by the proof of (J8).
+
+Consider $j<t_*$ with $u=u_j$, $F\le d e^u$ and score
+$\mathcal M_j(F,z_j)>0.05$. As before, choose an interval
+$[z,z']$ of length $1/(4t_*\lceil L^4\rceil)$ in
+$[z_j,z_{j+1}]$ with score increase at most $L^{-2}$,
+using (K3). For a maximizing $A$ at $z$ put
+\[
+  D=D(A),\quad b=B_1(F,A),\quad P=\Pi_j(D),\quad
+  E=E_j(D),\quad B_c=\min(E,R_c).
+\]
+We have $E\le P\le\min(10^{-50}L,u)$ by (K3) and $Z_F\le e^u$.
+Consequently $D<0.7H_0$. Indeed at $0.7H_0$ the argument of
+$G_c$ exceeds $(2.5-1/\log 2)p>1.05p$, and $w_c<p$.
+The tangent value there exceeds $0.05pR_c>10^{-50}L$.
+
+Choose the error $\epsilon$, a moment order $q$ and a cutoff
+$x_0$ by the following table, rounding the entry for $q$ down.
+\[
+\begin{array}{c|c|c|c}
+  & \epsilon & q & x_0\\ \hline
+ E\le p & 10^{-8}/p^4 & 10^{-13}H_0/(up^6) & H_0/(p^5\sqrt{1+B_c})\\
+ E>p & 10^{-8} & 10^{-13}H_0/(up(1+B_c)) & H_0/(p\sqrt{1+B_c})
+\end{array}                                                        \tag{K5}
+\]
+Use $T_0=qu$, $v=\log(10^4/\epsilon^2)$. Uniformly for large $L$,
+\[
+\begin{gathered}
+ 100(v+1)\le\epsilon q,\qquad T_0=o(x_0),\qquad
+ x_0^2/(H_0 u)\ll\epsilon q,\\
+ \min\left\{\frac{q(1+E)x_0}{H_0},
+       \frac{(1+E)x_0^2}{H_0u}\right\}\bigg/p^2\longrightarrow\infty .
+\end{gathered}                                                     \tag{K6}
+\]
+In the first row $q\gg L/p^6$ and $1+B_c\le1+p$.
+In the second $q\ge10^{15}$ by the cap on $B_c$ and $u\le L$.
+The ratio $T_0/x_0$ is at most $10^{-13}\sqrt{1+B_c}/p$
+in the first row and $10^{-13}/\sqrt{1+B_c}$ in the second.
+The third estimate follows by substitution, allowing a factor
+two for the floor. The two entries in the minimum are respectively
+$\gg L/p^{11}$ and $\gg L/p^{10}$ in the first row and
+$\gg\sqrt L/p^2$ and $\gg L/p^2$ in the second, using $B_c\le E$.
+
+Two bounds for the change of penalty will be used.
+\[
+ \begin{aligned}
+   \Pi_j(D+20T_0)&\le P+\epsilon/10,\\
+   \Pi_j(D)-\Pi_j(D-x)&\ge c_3(1+E)x/H_0\qquad(0\le x\le D).
+ \end{aligned}                                                     \tag{K7}
+\]
+For the first, $D+20T_0<H_0$. The argument of $G_c$ increases
+by $200pT_0/H_0$. On this interval $G_c'$ is at most $2B_c$
+by (K4). Its contribution is thus at most $4\cdot10^{-11}/p^4$
+in the first row and $4\cdot10^{-11}$ in the second. The
+linear term contributes $0.02T_0/H_0$. For the second use
+convexity of $E_j$ on $[0,D]$. If $D>0$ the decrease is at
+least $(x/D)(E-E_j(0))$ for that term, and $E_j(0)=o(1)$.
+Adding the linear term suffices, including when $E$ is small.
+
+\paragraph{Two tests on a single set.}
+We need (J5)--(J7) also for $10\le u<p$. Their proofs apply
+unchanged since the probability of the small sets in the weighted
+experiment is at most $e^{-3ru}$ for any integer order $r\ge1$,
+using $(1+\varepsilon)^2\le e^u$. We may use error $2e^{-2ru}$
+in (J6), since $Z_F\le e^u$ and $b_r\ge(1+\varepsilon)^{-1}$.
+In particular any nonempty $C\subseteq V_{z'}$ with
+$D(C)+3ru<H_0$ satisfies
+\[
+ \log B_r(F,C)\le \log b-P+\Pi_j(D(C)+3ru)+L^{-2}+2e^{-2ru}.       \tag{K8}
+\]
+For $r=1$ we may instead just use the score, with no $3u$
+in the penalty and no exponential error.
+
+Apply the weighted experiment (J5) to $A$ at order $q$.
+For each $w=v,p^2$ the expected fraction of pairs with
+$Z_F(y-y')<be^{-w/q}$ is at most $e^{-w}$. By Markov and
+the size bound there is a single subset of size at least
+$e^{-3T_0}|A|$ satisfying both tests with fractions at most
+$4e^{-w}$. Prune as in (J11) at the first threshold, removing
+points with more than an $\epsilon/2$ fraction of failures.
+The loss is at most $8e^{-v}/\epsilon$ in relative size.
+Write $Y$ for the remainder. Thus $D\le D(Y)\le D+4T_0$ and
+\[
+\begin{aligned}
+ \Pr_{y'\in Y}\{Z_F(y-y')\ge be^{-v/q}\}&\ge1-\epsilon
+                                     &&(y\in Y),\\
+ \Pr_{y,y'\in Y}\{Z_F(y-y')<be^{-p^2/q}\}&\le8e^{-p^2}.
+\end{aligned}                                                      \tag{K9}
+\]
+
+\paragraph{A bound for independent observations.}
+Choose $W$ regular on $\Delta$ with initial widths
+$(z'-z)\lambda w_V/8$ as in (J13). Take any nonempty $T\subseteq W$.
+Let $\nu$ be the law of $y+t$ for independent uniform $y\in Y$,
+$t\in T$. Here $\nu(s)$ is a point probability.
+Its support lies in $V_{z'}$ and $\nu(s)\le1/|Y|$. On the
+support put
+\[
+   Z(s)=\log\frac{1}{|Y|\nu(s)},\qquad
+   D_x=\{s:Z(s)\ge x\},\qquad
+   \mathcal S=\{(s,t):Z_F(s-t)\ge b e^{-p^2/q}\}.
+\]
+In $\mathcal S$ both variables denote observations.
+For $x_0\le x,x'\le 2H_0$ we claim
+\[
+ (\nu\otimes\nu)\big(\mathcal S\cap(D_x\times D_{x'})\big)
+       \le \exp\left(-c_4\frac{(1+E)xx'}{H_0u}\right).             \tag{K10}
+\]
+If $\nu(D_x)<e^{-x/4}$ or the corresponding bound holds at $x'$,
+use $1+E\le2u$ and decrease $c_4$. Otherwise the conditional
+law on $D_x$ has maximum mass at most $e^{-3x/4}/|Y|$.
+It is a mixture of uniform laws on sets $C$ of size
+$k_x=\lfloor e^{3x/4}|Y|\rfloor$ in $V_{z'}$. Indeed the
+extreme points of the probability simplex with entries at most
+$1/k_x$ have every positive entry equal to $1/k_x$, since two
+fractional entries allow a perturbation in both directions.
+Apply the same argument at $x'$.
+
+Use the common integer order $r=\lfloor\min(x,x')/(32u)\rfloor$.
+It is $\gg\min(x,x')/u$ by (K6). Each of the sets at $x$ has
+\[
+ D(C)+3ru\le D+4T_0-3x/4+\log 2+3x/32\le D-x/2.
+\]
+In particular $D\ge x/2$. By (K7)--(K8),
+\[
+  \log B_r(F,C)\le \log b-c_5(1+E)x/H_0.
+\]
+Indeed $ru\gg x_0$ and $L^{-2}=o(x_0/H_0)$ by (K5).
+For the two sets $C,C'$ at the respective levels,
+$Z_F^r$ has nonnegative Fourier coefficients. Cauchy--Schwarz
+therefore bounds its average over their differences by
+$(B_r(F,C)B_r(F,C'))^{r/2}$.
+Divide by $(be^{-p^2/q})^r$
+and use $p^2/q=o((1+E)x_0/H_0)$ by (K6).
+Since $r(x+x')\gg xx'/u$, averaging over the mixtures proves (K10).
+
+\paragraph{Information shared by two observations.}
+Draw one uniform shift from $T$ and add two fresh independent
+uniform points of $Y$ to it. Call the joint law of the results
+$\pi$. Each marginal is $\nu$. Write
+\[
+  e_T=\mathsf h(\nu)-\log|Y|=\mathbb E_\nu Z,\qquad
+  I_T=\sum_{s,t}\pi(s,t)\log\frac{\pi(s,t)}{\nu(s)\nu(t)}.
+\]
+Zero summands are omitted. We prove
+\[
+ I_T\ \ge\ c_6\frac{1+E}{H_0u}\,(e_T-3x_0)_+^2.                  \tag{K11}
+\]
+Let $Z_0=\min(Z,2H_0)1_{\{Z\ge x_0\}}$.
+Since $|V_{z'}|\le e^{H_0}|Y|$, the probability of $Z>t$
+is at most $e^{H_0-t}$ and
+$\mathbb E_\nu Z_0\ge e_T-x_0-e^{-H_0}$.
+Use the statistic
+\[
+  B(s,t)=\frac{c_4(1+E)}{8H_0u}Z_0(s)Z_0(t)1_{\mathcal S}(s,t).
+\]
+Under independent draws $\mathbb E_{\nu\otimes\nu}e^B\le 2$.
+In fact split the positive values of $Z_0$ into intervals
+$[x,2x)$ with $x=2^i x_0$ for $i\ge0$. On each pair of
+intervals (K10) bounds the integral of $e^B$ on $\mathcal S$
+by $\exp(-c_4(1+E)xx'/(2H_0u))$. There are $O(p^2)$ pairs
+by (K5) and their sum is $o(1)$ by (K6).
+
+Under $\pi$ the expected product $Z_0(s)Z_0(t)$ is at least
+$(\mathbb E_\nu Z_0)^2$, by conditioning on the shift and
+applying Jensen. By (K9) the loss in this product from imposing
+$\mathcal S$ is at most $32H_0^2 e^{-p^2}=o(x_0^2)$.
+Finally $I_T\ge\mathbb E_\pi B-\log\mathbb E_{\nu\otimes\nu}e^B$
+by Jensen applied to the likelihood ratio as in the proof of (U111).
+For $e_T\ge3x_0$ the constant loss $\log2$ is absorbed by
+(K6). Otherwise nonnegativity of relative entropy suffices.
+This proves (K11).
+
+\paragraph{Conditioning on the past.}
+Take $t$ uniform on $W$ and observe $s_i=t+y_i$ for independent
+uniform $y_i\in Y$. Given the first $i$ observations, the law of
+$t$ is uniform on the nonempty set
+$T_i=W\cap\bigcap_{j'=1}^i(s_{j'}-Y)$, since every consistent
+shift has the same likelihood. Write
+\[
+   e_i=\mathbb E e_{T_i},\qquad K_i=\mathbb E\log(|W|/|T_i|).
+\]
+Condition on the past and use the entropy chain rule. Then
+\[
+   e_i-e_{i+1}=\mathbb E I_{T_i},\qquad
+   K_{i+1}-K_i=e_i.                                               \tag{K12}
+\]
+Indeed the next two observations have joint law $\pi$ for $T_i$.
+Revealing the first reduces the entropy of the second in expectation
+by their mutual information. For the second equality the entropy of
+the next observation given the shift is $\log|Y|$. Its excess entropy
+given only the past equals the information gained about the shift.
+These identities also follow by expanding the finite entropy sums.
+
+By (K11) and convexity, $e_i-e_{i+1}\ge
+c_6(1+E)(e_i-3x_0)_+^2/(H_0u)$. We have $0\le e_i\le H_0$
+by the support bound. While the positive part stays positive,
+its reciprocal increases by at least $c_6(1+E)/(H_0u)$ per step.
+Thus for $i\ge1$,
+\[
+    e_i\le 3x_0+\min\{H_0,H_0u/(c_6(1+E)i)\}.
+\]
+Set $n=\lceil C H_0 u/x_0\rceil$ for a sufficiently large
+absolute $C$. Then $e_n\le4x_0$ and
+\[
+ \begin{aligned}
+ K_{2n}&=\sum_{i<2n}e_i
+ \ll H_0u+\frac{H_0u}{1+E}\log(2n/u)\\
+ &\ll
+ \begin{cases}
+  H_0u\log p,& E\le p,\\
+  H_0u,& E>p .
+ \end{cases}
+ \end{aligned}                                                     \tag{K13}
+\]
+For the first line take the trivial bound up to $\lceil u\rceil$
+and sum the reciprocal bound thereafter, using $nx_0\ll H_0u$.
+For the second use (K5), which gives $\log(2n/u)=O(\log p)$
+in the first row and $O(p)$ in the second.
+
+Choose $i$ uniformly from $n,\ldots,2n-1$ and draw the past.
+By (K12) the expectation of $I_{T_i}$ is at most
+$4x_0/n\le4x_0^2/(C H_0u)\le\epsilon q/100$ by (K6),
+increasing $C$ if needed. Thus some realized $T=T_i$ has
+\[
+ I_T\le\epsilon q/10,\qquad
+             \log(|W|/|T|)\le 4(K_{2n}+1) .                       \tag{K14}
+\]
+This follows from Markov's inequality applied to both costs.
+
+\paragraph{Recovering the energy.}
+The first line of (K9) shows that the event
+$Z_F(s-t)\ge be^{-v/q}$ has probability $\alpha\ge1-\epsilon$
+under $\pi$. Write $\gamma$ for its probability under
+$\nu\otimes\nu$. Grouping the entropy sum on the event and its
+complement gives $I_T\ge\alpha\log(1/\gamma)-\log2$,
+by concavity of the logarithm and the entropy bound for a bit.
+Consequently $\gamma\ge e^{-\epsilon q/2}$ by (K6) and (K14).
+Use the labels $I=Y\times T$ at their sum positions. Then
+\[
+  B_q(F,I)^q\ge b^q e^{-v-\epsilon q/2}.
+\]
+The labelled form of (J6), with the strengthened error above,
+gives $I'\subseteq I$ satisfying (J14). Here
+$2e^{-2qu}=o(\epsilon)$ since in the first row $q\gg L/p^6$
+and in the second $u\ge E>p$.
+
+Use the fibers of $I'$ exactly as in (J14)--(J15).
+For clarity, each retained $Y_t$ has $D(Y_t)\le D+9T_0$.
+The score bound at order one after (K8), together with (K7),
+bounds both $B_1(F,Y_t)$ and $B_1(F,Y)$ by $be^\epsilon$.
+The cross term is at least $(1-2\epsilon)b$ by (K9),
+and the discarded mass still costs $o(\epsilon)$ in norm.
+Hence for $Q=F*\mu_Y/(d\sqrt\beta)$ and the shift density
+$U(t)=M\sigma(t)$ from those fibers,
+\[
+ \begin{gathered}
+ \|Q\|_2^2\ge (1-2\epsilon)b,\qquad
+ \sum_\xi (1-|\widehat U(\xi)|^2)|\widehat Q(\xi)|^2
+                       \le28\epsilon b,\\
+ K(U)\le \log(|W|/|T|)+3T_0+\log2\ll K_{2n}+1+T_0 .
+ \end{gathered}                                                     \tag{K15}
+\]
+
+\paragraph{Two spectral thresholds.}
+Use (U124) with $m=\lceil100/\epsilon\rceil$. For $E\le p$
+take $\theta=1-p^{-2}$ and degree parameter $\lfloor\sqrt p\rfloor$.
+The proof of (U125)--(U126) with $p$ in place of $L$ at this
+selection marks at most $O((1+K(U))/\log p)$ axes. In fact the
+probability of a bad phase in the product argument is at most
+$32\lfloor\sqrt p\rfloor^2/p^2$, and the expected log of a
+factor is at least $\tfrac12\log\lfloor\sqrt p\rfloor$.
+For $E>p$ take $\theta=1/2$ and degree parameter one, marking
+everything. By (K13)--(K15) the regular set $J'$ in either case
+uses $O(H_0u p)$ new axes of which $O(H_0u)$ are marked.
+All width ratios and relation parameters satisfy the same polynomial
+bounds in the initial parameter $2X$ as in (J16). Indeed
+$1/(z'-z)$, $m$ and the degree are polynomial in $L$, and
+$1/\lambda$ is polynomial in $2X$ by the rank cap below. The inherited widths are at most $\lambda v_1/8$.
+
+The energy lost below the threshold is at most
+$28\epsilon b/(1-\theta)$ by (K15).
+Put $F'=\varphi*\mu_{J'}^{*2}$. By (U124) and
+$|\widehat\varphi|\ge|\widehat F|$ we obtain
+\[
+ B_1(F',Y)\ge
+ (1-20\varepsilon/m^3)
+   (1-2\epsilon-28\epsilon/(1-\theta))b .
+\]
+Since $Y\subseteq A$ and $G_c'=\min(G_c,R_c)$, we have
+\[
+ \Pi_{j+1}(D(Y))\le P+\epsilon/10-(1-e^{-1})B_c.
+\]
+Indeed the decrease $G_c(w)-G_c(w-1)$ is nondecreasing
+and at least $(1-e^{-1})\min(G_c(w),R_c)$, including across
+the join. Now use (K7) and $D(Y)\ge D$.
+The loss in log energy plus $\epsilon/10$ is at most
+$100\epsilon p^2$ in the first row of (K5) and $100\epsilon$
+in the second. In the latter case $B_c\ge p$ absorbs this
+loss. Thus
+\[
+ \mathcal M_{j+1}(F',z_{j+1})
+                 \ge\mathcal M_j(F,z_j)-10^{-6}/p^2.              \tag{K16}
+\]
+If $\|\varphi*\mu_{J'}\|_\infty>de^{u_{j+1}}$ we have log gain
+at least $u/4$ as in (J16), giving (K2). Otherwise we pass to
+$F'$ at the next stage, discarding all earlier temporary lists.
+
+\paragraph{The last stage and the volume bound.}
+The sum of the losses in (K16) is $o(1)$, so every stage
+reached has score above $0.05$. At the last stage take a maximizer
+$A$. Here $F\le e^{10}d$ and
+$\int(F*\mu_A)^2\ge e^{0.05}d^2\beta$.
+Use only the truncated test (U127), with $Y$ replaced by $A$,
+$u=10$ and $t=e^{10}$. Its tail is empty. Its proof uses only
+$1\le u\le L$, the support conditions and the deficit
+$D(A)<H_0$ as in the argument before (J4). It costs $O(H_0)$
+axes, all marked. Dividing the resulting squared norm by
+$d\beta$ gives density at least $0.997 e^{0.05}d>1.04a$.
+This completes (K2), with the earlier bounded cost arguments
+for direct tests and for bounded $L$.
+
+Write $X=\log(4M/r_3(N))$, $p_X=\log(2X)$. Summing (K2)
+over the gains gives $O(X^3p_X)$ additions, of which $O(X^3)$
+are marked. A sufficiently large constant times $X^3p_X$
+also allows all prospective tests. In the volume bound following
+(U128), over $O(X)$ steps to any candidate $B_1$, this gives
+\[
+      \log(1/\beta)\ll X^3p_X^2+X^4p_X\ll X^4p_X .                \tag{K17}
+\]
+If $\log M$ exceeded a sufficiently large
+multiple of $X^4p_X$, every candidate would pass its size test
+and iteration would force density greater than one. Thus
+$\log M\ll X^4p_X$. Taking fourth roots as after (J17) proves
+(K1).

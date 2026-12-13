@@ -1,0 +1,143 @@
+\section{A two-interval construction for four-term progressions}
+\label{sec:official142-four-term-block}
+
+On the circle $\mathbb T=\mathbb R/\mathbb Z$ retain the two half-open
+intervals
+\[
+ A=[0,1/3),\qquad B=[5/9,7/9),\qquad H=A\cup B,\qquad |H|=5/9.
+\]
+For $x\in H$ take its representative in $[0,1)$, set
+$y(x)=x-\tfrac12{\bf1}_B(x)$ and $F(x)=y(x)^2+{\bf1}_B(x)$.
+For every four-term circle progression $x_j=x_0+jh\in H$, one has
+\[
+ F(x_0)+F(x_3)-F(x_1)-F(x_2)\ge\|2h\|_{\mathbb T}^{\,2}.            \tag{F1}
+\]
+Consequently the unrestricted four-term extremum satisfies
+\[
+ r_4(N)\gg N(\log N)^{1/4}
+       \exp\{-2\sqrt{2\log(9/5)\log N}\}.                             \tag{F2}
+\]
+The leading coefficient in the logarithmic loss is smaller than the
+three-term coefficient in (T12). Indeed
+$(1-b)\log(1/(1-b))\le b-b^2/2$ by its power series, giving
+$4g(b)\le1+b-5b^2/4\le6/5$. Thus $g_*\le3/10<(5/9)^2$.
+
+\paragraph{The four-point defect.}
+Both sides of (F1) are unchanged by reversing the four positions.
+Measure lengths temporarily in units of $1/18$, and take the oriented
+step $t$ in $[0,9]$. The arcs are $[0,6)$ and $[10,14)$ on a circle
+of circumference $18$, separated by two gaps of length four.
+For $0\le t\le4$ consecutive points cannot cross a gap: its starting
+arc omits the right endpoint. All four points lie in the same arc and
+the original $y(x_j)$ form an ordinary progression of step $t/18$.
+
+For $4<t\le6$, points two slots apart have circular separation
+$\min(2t,18-2t)\ge6$. They cannot share either arc, including at
+equality because the arcs are half-open. Consecutive points cannot
+both lie in $B$, whose length is four in these units. The only
+possible label sequence is $B,A,A,B$: the labels two apart must
+differ, leaving two copies of each label, and the other three
+sequences with that property have adjacent $B$ labels.
+The indicator part of the defect is now two. All $y(x)$ lie in
+$[0,1/3)$, so the defect exceeds $2-2/9>\|2h\|_{\mathbb T}^2$.
+
+For $6<t\le9$ consecutive points cannot belong to the same arc. On
+each transition $A$ to $B$ the physical representatives increase by
+$t$ units. On each $B$ to $A$ they change by $t-18$ units. Subtracting
+nine units on $B$ gives an ordinary progression of $y$ values of
+step $(t-9)/18$ in the original coordinates. This step is zero when
+$t=9$. For either ordinary progression just described, the indicator
+has zero four-point defect, since its labels are constant or alternate.
+The square of a real progression with step $v$ has four-point defect
+$4v^2$. As $2v\equiv 2h\pmod1$ in the chosen orientation, this proves
+(F1), including $h=0$ and steps of order two.
+
+\paragraph{A single slab and a short-return bound.}
+Write $L=\log N$ and take $d$ nearest to $\sqrt{2L/\log(9/5)}$.
+Set $W=dN^{-2/d}/(8\pi e)$. There is a rotation
+$\theta\in\mathbb T^d$ with $\|2h\theta\|_{\mathbb T,2}^2>2W$
+for every integer $1\le h\le N$. For uniform $\theta$ each
+$2h\theta$ is uniform, and the probability of squared norm at most
+$2W$ is at most the Euclidean ball volume $(4\pi eW/d)^{d/2}$.
+Summing over $h$ gives at most $2^{-d/2}$.
+
+On $H^d$ with its conditional uniform law the sum of the $d$ functions
+$F$ has variance $O(d)$ by independence and boundedness. An interval
+of length $O(\sqrt d)$ contains at least half its mass by Chebyshev's
+inequality. For large $N$ we have $W<1$. Partitioning the interval
+into slabs of width at most $W$ gives one of Haar mass
+$\gg (5/9)^dW/\sqrt d$. If the four points of a nonconstant integer
+progression, mapped by $a\mapsto x+a\theta$, all fell in this slab,
+their total four-point defect would be at most $2W$. On summing (F1)
+over the coordinates it exceeds $2W$ by the choice of $\theta$.
+Averaging the initial point $x$ therefore produces a four-term-free
+set of at least a constant times $N(5/9)^d\sqrt d\,N^{-2/d}$ sites.
+Rounding $d$ changes $d\log(9/5)+2L/d$ by $O(1)$, proving (F2).
+
+\paragraph{First lift for every $k\ge4$.}
+The two intervals also improve the first stage of the polynomial
+recurrence. Set $n=\lceil\log_2k\rceil$, $D_*=2^{n-1}$, and suppose
+$\log(T/R_{k,D_*}(T))\le(\sigma+o(1))\log T$ with $0<\sigma\le1$.
+Then
+\[
+ \limsup_{N\to\infty}\frac{\log(N/r_k(N))}{(\log N)^{1/n}}
+ \le c_n\left(\frac{\sigma\log(9/5)}{\log2}\right)^{1/n}.            \tag{F3}
+\]
+At $k=2^n\ge8$, (P3) permits $\sigma=1/2$ and the leading term
+times $(\log N)^{1/n}$ has additive error $O_k((\log N)^{1/(2n)})$
+as an upper bound on the logarithmic loss.
+
+Indeed use the distinct odd primes $q_i\in[P,16P]$ and shifted grids
+from (T7), with $P=N^{1/d}$. A single coordinate has retained
+probability $5/9+O(1/P)$ by counting sites in the two intervals.
+Keep one width-$1/4$ slab of $\sum F$ at a logarithmic cost
+$O(\log d)$ by its bounded range per coordinate. Within any
+consecutive quartet the total defect is at most $1/2$. All block
+defects are nonnegative and the word $B,A,A,B$ costs more than one.
+Thus every coordinate in every quartet has ordinary affine $y$ values.
+For a full $k$-tuple this gives an ordinary progression of integer
+digits $2q_i y(x_i)$ in each coordinate. If all were constant, all
+$q_i$ would divide the integer step because $2q_i y(x_i)$ reduces
+modulo $q_i$ to twice the original residue. Their product is at
+least $N$. Selecting a translate of a degree-two-free radius set
+as in (T7) now excludes the tuple, with radius range $T$ satisfying
+$\log T=2L/d+O_k(\log L)$.
+The cost before this radius loss is $d\log(9/5)+O(\log d+d/P)$.
+Substituting this linear coefficient and the terminal loss $\sigma$
+in the recurrence following (P2) proves (F3). The error at powers
+of two follows from the calculation after (P3).
+
+\paragraph{Optimal circle mass for the four-point defect.}
+Let $U\subseteq\mathbb T$ be measurable. Suppose a real function on $U$
+has strictly positive endpoint-minus-middle defect on every retained
+four-term progression of nonzero step in $\tfrac19\mathbb Z/\mathbb Z$.
+Then
+\[
+                               |U|\le 5/9.                            \tag{F5}
+\]
+The two intervals in (F1) attain equality because multiplication by
+two kills no nonzero step of this nine-point group.
+
+Consider any translate of the nine-point grid and write $S$ for its
+retained residues in $\mathbb Z/9\mathbb Z$. If $S$ contains a coset
+of $\{0,3,6\}$, take the three quartets of step $3$ starting at its
+three points. The sum of their defects is zero. Otherwise each class
+modulo three contributes at most two points, so $|S|\ge6$ would give
+exactly six points and exactly one missing point in each class.
+Write $u,v,w$ for the three missing residues and take integer
+representatives. Their sum is divisible by three. Exactly one missing
+residue $m$ satisfies $m\equiv(u+v+w)/3\pmod3$. Hence $3m=u+v+w$
+modulo nine, and the other two missing residues have midpoint $m$.
+Their progression step is a unit, as the three classes are distinct.
+An affine automorphism therefore sends the missing triple to
+$\{4,6,8\}$ and the retained set to $S_0=\{0,1,2,3,5,7\}$.
+The three quartets
+\[
+       (0,1,2,3),\qquad(1,3,5,7),\qquad(5,7,0,2)
+\]
+in $S_0$ have six endpoints and six middle sites with identical
+multiplicities. Their defects again sum to zero. Both alternatives
+contradict strict positivity, and every grid translate retains at
+most five points. Translation averaging proves (F5). This finite
+argument bounds the Haar mass of a one-dimensional template;
+the unrestricted cardinality in (F2) has no such prescribed template.

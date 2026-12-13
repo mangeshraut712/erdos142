@@ -1,0 +1,213 @@
+\section{A parabola alphabet at length twice the terminal degree}
+\label{sec:official142-parabola-digits}
+
+Write $[m]=\{0,\ldots,m-1\}$. For every fixed integer $D\ge3$, the polynomial-pattern extremum of
+Section~\ref{sec:official142-products} satisfies
+\[
+ R_{2D,D}(N)\ge \sqrt N\exp\{-O_D(\sqrt{\log(2N)})\}.                \tag{P3}
+\]
+Consequently, if $k=2^n$ with $n\ge3$, the lower construction for the
+unrestricted extremum satisfies
+\[
+ \log(N/r_k(N))
+ \le c_n\left(\frac{\log(1/g_*)}{4\log2}\right)^{1/n}(\log N)^{1/n}
+               +O_k((\log N)^{1/(2n)}).                             \tag{P4}
+\]
+This replaces the finite-alphabet terminal losses displayed for $k=8,16$
+by $1/2$. The proof imposes two polynomial conditions on the same sequence
+of field elements, using a digit for $x$ and a digit for $x^2\bmod p$.
+
+\paragraph{The exceptional shape.}
+Put $W(t)=\prod_{j=0}^{2D-1}(t-j)$. There is a unique monic
+$H\in\mathbb Q[t]$ of degree $D$ with $H(0)=0$ and
+$\deg(H^2-W)\le D$. Match coefficients from $t^{2D-1}$ down to
+$t^{D+1}$. At each stage the next unknown coefficient of $H$ appears
+with multiplier two. The construction therefore also works in every
+odd characteristic after reducing $H$.
+
+Over a prime field of characteristic $p>2D$, suppose $P,Q$ have
+degree at most $D$ and $P(j)^2=Q(j)$ for $0\le j<2D$. Then either
+\[
+ \deg P\le\lfloor D/2\rfloor,\qquad\text{or}\qquad
+ P=aH+b\quad(a\ne0).                                                  \tag{P5}
+\]
+Indeed $W$ divides $P^2-Q$. If this difference vanishes, the first
+case holds, including for a constant $P$. Otherwise its degree is
+exactly $2D$, so $P$ has degree $D$. With $a$ its leading coefficient
+we have $P^2-Q=a^2W$. Matching the same coefficients now fixes
+all nonconstant terms of $P/a$.
+
+At least three rational numbers occur among the $H(j)$ on these slots.
+A single value would contradict the degree bound. If two values $u,v$
+occurred, the fibers $I,J$ would each have size $D$, and their monic
+root polynomials would be $H-u,H-v$. Their coefficients agree except
+at the constant term, so their power sums up to degree $D-1$ agree
+by Newton's identities. Give $I$ sign $+1$ and $J$ sign $-1$.
+The signed sum of $\binom{j}{D-1}$ vanishes. The final weight
+$\binom{2D-1}{D-1}$ equals the sum $\binom{2D-1}{D}$ of the earlier
+weights. Thus all the positive weights at $D-1,\ldots,2D-2$ have the
+sign opposite the final one. Testing $\binom{2D-1-j}{D-1}$ gives the
+same conclusion on $1,\ldots,D$ relative to the initial sign.
+The two inner ranges intersect, so all $2D-2>D$ interior slots have
+one sign. This contradicts the fiber sizes. When $D=2$ the shape
+$H=t^2-3t$ takes only the values $0,-2$. The two-value obstruction
+in Section~\ref{sec:official142-threesheets} applies at $k=4$.
+
+\paragraph{Preparing the first digit.}
+Choose slots $i,j,\ell$ with $H(i)<H(j)<H(\ell)$. Fix positive
+integers $a,b$ with $aH(i)+bH(\ell)=(a+b)H(j)$. Choose a constant
+$C_D>\max(2^{\lfloor D/2\rfloor},a+b)$ and $M=\lfloor p/C_D\rfloor$.
+There is a set $A\subseteq[M]$ of size
+\[
+                  |A|\ge M\exp(-O_D(\sqrt{\log M}))
+\]
+which avoids nonconstant degree-$\lfloor D/2\rfloor$ tuples of length
+$2D$ and nonconstant solutions of $ax+bz=(a+b)y$.
+For the first restriction apply (P1) once with degree
+$h=\lfloor D/2\rfloor$, a singleton radius set, and
+$s=\lfloor\sqrt{\log M}\rfloor$ digit coordinates in radix
+$\lfloor M^{1/s}\rfloor$. The usable digit count is a fixed fraction
+of the radix and the squared norm has $\exp(O_D(\sqrt{\log M}))$
+possible values. For the second restriction use the same $s$ and
+radix, and digits in $[m]$ with $(a+b)(m-1)$ below the radix and
+$m$ a fixed fraction of it. On one squared-norm level the weighted
+equation holds coordinatewise by absence of carries. Strict convexity
+of the squared norm forces all three vectors to coincide.
+Both sets have size $M\exp(-O_D(\sqrt{\log M}))$. Intersect the
+first set with a translate of the second, averaging over their
+$2M-1$ possible differences. This gives the asserted $A$.
+
+\paragraph{Encoding and lifting.}
+Take all sufficiently large primes $p$, so that $H(i),H(j),H(\ell)$
+remain distinct modulo $p$. With $B=2^D p+1$ form the integer alphabet
+\[
+        \mathcal A_p=\{x+B[x^2]_p:x\in A\}\subseteq[Bp],
+\]
+where $[x^2]_p\in[p]$ represents the square modulo $p$. In a polynomial
+tuple from this alphabet, the $(D+1)$st forward differences vanish.
+Thus $B$ divides each such difference of the low digits, whose absolute
+value is at most $2^D(M-1)<B$; the differences vanish for the high
+digits as well. Reducing both digit sequences modulo $p$ and interpolating
+the first $D+1$ slots gives polynomials $P,Q$ of degree at most $D$ on
+all slots. Indeed their $(D+1)$st differences determine each successive
+value uniquely. They satisfy the hypotheses of (P5).
+
+In its first case the $(h+1)$st differences of the low digits vanish
+modulo $p$; their absolute values are at most $2^h(M-1)<p$, so they
+vanish over the integers. The defining property of $A$ forces a constant
+low digit. In the second case the three selected low digits satisfy the
+weighted relation modulo $p$, with mutually distinct values. Its two
+sides belong to $[0,(a+b)(M-1)]$ and hence agree as integers, contradicting
+the other property of $A$. A constant low digit gives a constant encoded
+tuple because the high digit is its uniquely determined square residue.
+
+Take $P=\sqrt N/(64\cdot2^D)$. For every sufficiently large $N$ the
+prime count used at (T7) supplies a prime $p\in[P,16P]$. Then
+$Bp=2^Dp^2+p\le N$ and $|\mathcal A_p|=|A|\ge
+\sqrt N\exp\{-O_D(\sqrt{\log N})\}$. Enlarging the constant for
+bounded $N$ proves (P3).
+
+\paragraph{Accumulated error in the digit recurrence.}
+For (P4) start the recurrence for (P2) at $D=2^{n-1}$ with loss
+$\tfrac12 L+O_k(\sqrt L)$ from (P3), where $L=\log N$.
+At a stage with $s\ge1$ lifts remaining take $d$ nearest to the
+optimizing $tL^{1/(s+1)}$ in (P2). For an ordinary digit lift
+$\log T=2L/d+O_k(\log L)$ and the log cost before the radius loss
+is $D(\log2)d+O_k(1)$. The integer radix rounds
+$\exp(L/d)$ down by less than one, contributing $o(1)$ to this cost.
+If the preceding bound has error $O_k((\log T)^{1/(2s)})$, the
+propagated error is $O_k(L^{1/(2(s+1))})$. Replacing $\log T$ by
+$2L/d$ in its leading $1/s$ power costs $O_k(\log L)$, and rounding
+$d$ costs $O_k(1)$ in the two leading terms. Both errors fit the
+same bound.
+
+At the first lift from the integer progression, take $d$ nearest even
+to the corresponding optimum and $\eta=d^{-1/2}$ in (T13).
+The guarded curve is shifted by $\eta/x$ with $x\ge1-b$; its slope
+is bounded uniformly for this choice of $\eta$. The grid error per
+block is therefore $O(1/P')$ for the primes in $[P',16P']$,
+$P'=\exp(L/d)$, and $\log T=2L/d+O_k(\log L)$ as before.
+The guarded block mass differs from $g_*$ by $O(\eta)$, whereas the
+width-$1/4$ slab for $\sum F$ costs $O(\log d+\log(2+K_\eta))$
+in log density. The bound $\log(2+K_\eta)=O(1/\eta)$ proved at (T12)
+shows that the cost before the radius loss is
+\[
+        \tfrac12\log(1/g_*)d+O(d\eta+d/P'+\log d+1/\eta)
+          =\tfrac12\log(1/g_*)d+O(\sqrt d).
+\]
+Since $d\asymp_k L^{1/n}$, this preserves the error in (P4).
+Multiplying the recurrence constants as in (P2) gives the stated
+coefficient: the terminal loss is $1/2$ and the first-stage linear
+cost is $\log(1/g_*)/2$ per coordinate.
+
+\paragraph{The width of a single interval of digits.}
+The intermediate cost $D\log 2$ in (P1) uses a consecutive alphabet.
+It cannot be reduced simply by testing more consecutive differences
+before converting the modular word to an ordinary polynomial.
+For fixed $D\ge1$ and $k\ge D+2$, let $m_q$ be the largest length
+of an interval of residues (using their consecutive integer lifts)
+on which every length-$k$ word with $\Delta^{D+1}x\equiv0\pmod q$
+satisfies $\Delta^{D+1}x=0$ over the integers. Then
+\[
+                            m_q=q/2^D+O_{k,D}(1).                    \tag{P7}
+\]
+Indeed (P1)'s difference bound gives $m_q\ge1+\lfloor(q-1)/2^D\rfloor$.
+For the converse put $w_i=0,1,0,1,\ldots$ on the slots beginning at
+$i=0$. For $h\ge1$ its initial Newton difference is
+$\Delta^h w_0=(-2)^{h-1}$. The real word $q w_i/2^D$ has
+all initial differences of orders $h\ge D+1$ divisible by $q$.
+Round its initial differences of orders $1,\ldots,D$ to the nearest
+integers by adding a polynomial in $i$ of degree at most $D$.
+In the Newton basis $\binom ih$ the added coefficients have absolute
+value at most $1/2$, so the correction on the slots is bounded by
+$\tfrac12\sum_{h=1}^D\binom{k-1}h$. All initial differences are
+now integers, hence the resulting word is integral by Newton
+interpolation. Its consecutive differences of order $D+1$ still
+alternate between $q$ and $-q$, and its diameter is at most
+$q/2^D+\sum_{h=1}^D\binom{k-1}h$. Translating gives a witness in
+every sufficiently wide digit interval, proving (P7). When
+$2^D\mid q$ the alternating word needs no rounding and $m_q=q/2^D$.
+
+\paragraph{A rank bound for other terminal lengths.}
+Suppose $1\le D<k$ and no nonconstant word in $\{0,1\}^k$ is the
+value sequence of a polynomial of degree at most $D$. Define
+\[
+ \beta_{k,D}=\min_{3\le s\le k}
+ \frac{\max\{1,\lceil s(k-D)/k\rceil-1\}}{s-1}.
+\]
+Then there is a constant $c_{k,D}>0$ such that
+\[
+                       R_{k,D}(N)\ge c_{k,D}N^{\beta_{k,D}}.         \tag{P6}
+\]
+To prove the estimate, partition the slots of a prohibited tuple into
+its $s$ classes of equal values. The binary hypothesis excludes $s=2$
+by an affine rescaling. For a fixed partition form the matrix of the
+$(D+1)$st forward differences acting on the $s$ class values. Its rank
+$\rho$ over $\mathbb Q$ is at most $s-1$, since constants are in its
+kernel. Also $\rho\ge1$, since a zero matrix would put the indicator
+of any one class in the kernel. Any $\rho+1$ columns are dependent.
+This gives a nonzero kernel vector supported on those classes, hence
+a nonzero polynomial of degree at most $D$ vanishing on every other
+slot. The selected classes therefore cover at least $k-D$ slots.
+Averaging the total sizes of $\rho+1$ classes gives
+$(\rho+1)k/s\ge k-D$.
+
+There are at most $N^{s-\rho}$ assignments of class values in $[N]$
+for this partition: specifying the values at the free columns
+determines the pivot values. Select sites independently with
+probability $\delta=cN^{\beta_{k,D}-1}$ for a fixed small $c>0$.
+Since an exact partition uses $s$ distinct sites, the expected number
+of surviving tuples for that partition is at most
+$\delta^sN^{s-\rho}\le c^sN^{\beta_{k,D}}$.
+Only finitely many partitions occur for fixed $k$. Choose $c$ so
+their total expected count is at most half the expected population,
+and delete one point from each surviving tuple. This proves (P6).
+
+For $5D/3<k\le2D$, the formula gives $\beta_{k,D}=1/3$. Indeed
+the numerator is at least $\lfloor2s/5\rfloor$, which is at least
+$(s-1)/3$ for $s\ge7$ since $\lfloor2s/5\rfloor\ge(2s-4)/5$.
+The cases $3\le s\le6$ follow directly, and $s=4$ gives equality.
+At $D=16$ and $27\le k\le31$ the prime $19$ excludes binary words by
+the test in (T14). Here (P6) improves the earlier binary-digit
+exponent $\log_{19}2$ to $1/3$ and gives terminal loss coefficient
+$2/3$ in the recurrence for (P2).

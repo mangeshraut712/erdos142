@@ -1,0 +1,188 @@
+\section{Disjoint midpoint errors in a near-extremizer}
+\label{sec:official142-folded-offsets}
+
+Fix $k\ge3$. Let $A\subset[0,N)$ be $k$-term-progression-free,
+$m=|A|$, and $e=m-r_k(\lfloor N/2\rfloor)$. Assume $e>0$ and $N\ge96$.
+For a positive integer $d$ write $\nu_A(d)$ for the maximum number
+of vertex-disjoint triples of distinct elements of $A$ with
+$|a+c-2b|=d$. Then
+\[
+ \#\{d:N/3\le d<2N,\ \nu_A(d)\ge e/(10k)\}
+ \ \ge\ \tfrac12\left(\#I_N-2m(m-1)/e\right),\qquad
+ I_N=[\lceil N/3\rceil,\lfloor N/2\rfloor]\cap\mathbb Z .        \tag{G2}
+\]
+For an extremizer, (D3) gives $e\ge m/7$, and $m=o(N)$ by
+(R1). Thus at least $(1/12-o(1))N$ different offsets have at
+least $m/(70k)$ disjoint triples apiece, or $m/210$ when $k=3$.
+Deleting any $h$ sites from
+$A$ destroys at most $h$ members of each such matching, even if the
+deleted set is chosen after the offsets are known. The conclusion
+with $e/(10k)$ holds when $m\ge(6/7+\epsilon)r_k(N)$ for a fixed
+$\epsilon>0$, since $e\ge\epsilon r_k(N)$.
+
+\paragraph{Reduction modulo many integers.}
+For $q\in I_N$ send $x\in A$ to its residue in $[0,q)$. Write
+$c_q=m-|A\bmod q|$. This is at most the number of unordered pairs
+of distinct sites in a common residue class. Each pair can collide
+for at most two $q\in I_N$, since its positive difference is less
+than $N$ and can only equal $q$ or $2q$. Hence $\sum_q c_q\le m(m-1)$.
+For all but at most $2m(m-1)/e$ moduli we have $c_q\le e/2$.
+The image then has at least $r_k(q)+e/2$ sites. A maximal family
+of disjoint nonconstant ordinary $k$-term progressions on these
+residues has at least $e/(2k)$ members, since deleting its vertices leaves an
+admissible subset of $[0,q)$.
+
+Lift using one fixed representative from $A$ for every occupied
+residue. Each lifted $k$-tuple has distinct sites. Some consecutive
+triple in this order has nonzero integer defect $a+c-2b$; otherwise
+the lifts form a nonconstant ordinary $k$-term progression in $A$,
+possibly in reverse order. Choose one such triple per tuple.
+Each defect is divisible by $q$. Its magnitude is
+less than $2N$, so it equals $tq$ in magnitude for
+$1\le t\le5$. One of these five offsets has a matching of size at
+least $e/(10k)$. For a fixed $d<2N$ the candidate integers $t=d/q$
+belong to $[2d/N,3d/N]$ of length $d/N<2$, so at most two moduli
+can yield that offset. This proves (G2).
+
+\paragraph{Two sumsets of positive density.}
+Write $A\mathbin{\dot+}A=\{a+c:a,c\in A,\ a\ne c\}$,
+$2\cdot A=\{2b:b\in A\}$, and $U=\{2b-a:a,b\in A,\ a\ne b\}$.
+Each of the two sumsets $A\mathbin{\dot+}A$ and $U$ has size at least
+\[
+           \frac1k\left(\frac{e}{m}\big(67N/480+O(1)\big)-m+1\right).
+                                                                    \tag{G5}
+\]
+In particular both have at least $(67/(3360k)-o(1))N$ sites at every
+extremizer, yielding $67/10080$ for the limiting lower coefficient
+at $k=3$.
+
+For a matching at absolute offset $d$, the middle vertices are all
+distinct. For its triples of a given sign $\sigma=\pm1$, the sums
+$a+c=2b+\sigma d$ are therefore distinct. Consequently
+\[
+ \nu_A(d)\le\sum_{\sigma=\pm1}
+           |(A\mathbin{\dot+}A)\cap(2\cdot A+\sigma d)|.
+\]
+Using the distinct vertices $c$ gives the same bound with
+$U\cap(A-\sigma d)$, since $2b-a=c-\sigma d$. Summing over
+positive $d$ shows $\sum_{d>0}\nu_A(d)\le m\min(|A\mathbin{\dot+}A|,|U|)$.
+
+To avoid charging the same offset twice retain moduli $N/3<q\le N/2$,
+omitting $q\le3N/8$ divisible by three and $q\le2N/5$ divisible
+by four. Call the resulting set $Q$. A common offset for two
+different moduli would give a ratio $4/3$ or $5/4$ between them:
+these are the only ratios strictly between one and $3/2$ using
+numerator and denominator at most five. In the first case the
+smaller modulus must be a multiple of three at most $3N/8$; in the
+second it must be a multiple of four at most $2N/5$. Both are excluded.
+Inclusion-exclusion, with the double omissions divisible by twelve,
+gives
+\[
+ |Q|/N=1/6-1/72-1/60+1/288+O(1/N)=67/480+O(1/N).
+\]
+For each $q\in Q$, even when $c_q>e/2$, the residue matching
+has size at least $(e-c_q)/k$. Its selected triples can be counted
+in $\sum_d\nu_A(d)$, since the possible offsets for different
+moduli in $Q$ are disjoint. Thus $\sum_d\nu_A(d)\ge
+(e|Q|-m(m-1))/k$, proving (G5). Using only the moduli with
+$c_q\le e/2$ also improves the count in (G2) to
+$|Q|-2m(m-1)/e$.
+
+\paragraph{A Fourier restriction at every modulus.}
+Set $\ell=60$, $z(x)=\exp(2\pi i\theta x)$ and
+$\phi_A(\theta)=m^{-1}\sum_{x\in A}z(x)$. Every real frequency
+$\theta$ and every $q\in I_N$ satisfy
+\[
+ (m-r_k(q))\,|1-z(\ell q)|^2
+          \le12k\ell^2m(1-|\phi_A(\theta)|).                      \tag{G3}
+\]
+For this estimate allow collision pairs as well as $k$-tuples having
+distinct residues in ordinary progression. A subset containing
+no such pair or tuple projects injectively to an admissible subset
+of $[0,q)$. A maximal matching of these pairs and triples therefore
+has size at least $(m-r_k(q))/k$, for every $q$.
+
+Choose a unit number $w$ such that
+$\sum_{x\in A}|z(x)-w|^2=2m(1-|\phi_A(\theta)|)$.
+For a $k$-tuple use a consecutive triple of nonzero defect $d=a+c-2b$,
+and for a collision pair put
+$d=a-b$. In both cases $d$ is nonzero, $q\mid d$ and $|d|/q$
+divides $\ell$. On a triple, telescoping around the common phase $w$
+gives $|1-z(d)|\le |z(a)-w|+2|z(b)-w|+|z(c)-w|$; the pair uses
+the two endpoint errors. In either case
+$|1-z(\ell q)|^2\le6\ell^2\sum_{x\text{ in the edge}}|z(x)-w|^2$.
+Adding over the disjoint edges proves (G3).
+
+In particular, on any sequence of such sets with $N\to\infty$,
+$m\to\infty$ and $e/m\ge\kappa>0$, one has for arbitrary real $\theta_N$
+\[
+       |\phi_A(\theta_N)|\longrightarrow1
+       \quad\Longleftrightarrow\quad
+       N\|\theta_N\|_{\mathbb T}\longrightarrow0.                 \tag{G4}
+\]
+To make the implication quantitative put $\delta=1-|\phi_A(\theta)|$
+and $s=\tfrac12\ell\sqrt{3k\delta/\kappa}$. Equation (G3) and
+$|1-e^{2\pi i t}|\ge4\|t\|_{\mathbb T}$ give
+$\|\ell q\theta\|_{\mathbb T}\le s$ on all of $I_N$. When $s<1/8$,
+take the representatives in $[-s,s]$. Every consecutive difference
+is the same representative of $\ell\theta$ in $[-2s,2s]$, so
+$(\#I_N-1)\|\ell\theta\|_{\mathbb T}\le2s$. Since
+$\#I_N-1\ge N/8$, some integer $v$ satisfies
+\[
+                   N|\theta-v/\ell|\le8\sqrt{3k\delta/\kappa}.
+\]
+If $v/\ell$ has reduced denominator $p>1$, any one residue class
+modulo $p$ contains at most $r_k(\lceil N/p\rceil)\le m-e+1$ sites
+of $A$. At most one of the $p$ unit roots makes an angle strictly
+smaller than $\pi/\ell$ with the direction of their weighted mean.
+Hence $1-|\phi_A(v/\ell)|\ge(e-1)(1-\cos(\pi/\ell))/m$.
+The difference of the two Fourier means is at most
+$2\pi N|\theta-v/\ell|$. Thus $\delta\to0$ forces $v/\ell$ to be
+an integer eventually and yields the forward implication. The same
+Lipschitz bound at frequency zero proves the reverse implication.
+The size hypothesis matters. At $N=2n$ the doubled image of an
+extremizer in $[0,n)$ has $e=0$ and Fourier modulus one at $1/2$
+for every $n$. Collision pairs are likewise necessary for the $k=3$
+all-moduli argument. For $N=18$, the progression-free set consisting
+of $\{0,1,3,4\}$ and its translate by nine has eight sites, while
+its image modulo nine is just the original four-site progression-free set.
+
+\paragraph{Repeated sums in the cyclic embedding.}
+For $e/m\ge\kappa>0$ at all sufficiently large $N$, every residue
+of $G=\mathbb Z/(2N+1)\mathbb Z$ is a sum of $t$ members of $A$
+(allowing repetitions) as soon as
+$t\ge C_{k,\kappa}\log((2N+1)/m)$. Indeed (G3)--(G4) give a
+uniform $\epsilon_{k,\kappa}>0$ for which
+$|\phi_A(\xi/(2N+1))|\le1-\epsilon_{k,\kappa}$ at all nonzero
+group frequencies, since $N\|\xi/(2N+1)\|_{\mathbb T}\ge1/3$.
+Here $m\to\infty$ follows from $e>0$ and (P2).
+For the uniform probability density $\mu_A$ in normalized counting
+measure, Parseval and Fourier inversion give, for $t\ge2$,
+\[
+ \|\mu_A^{*t}-1\|_\infty
+ \le (1-\epsilon_{k,\kappa})^{t-2}\big((2N+1)/m-1\big).
+                                                                    \tag{G6}
+\]
+The right side is at most $1/2$ at the indicated threshold with a
+sufficiently large constant. Thus all representation counts are at
+least half their common mean $m^t/(2N+1)$.
+
+For coverage alone a bounded number of summands suffices. Take
+$S=A\mathbin{\dot+}A\subset G$. Reduction preserves its cardinality
+since all its ordinary sums belong to $[0,2N-2]$. Thus (G5) gives
+$|S|/|G|\ge c_{k,\kappa}>0$ for sufficiently large $N$, using
+$m=o(N)$ from (R1). At every integer $t\ge1$,
+\[
+ \|\mu_S*\mu_S*\mu_A^{*t}-1\|_\infty
+ \le (1-\epsilon_{k,\kappa})^t\big(|G|/|S|-1\big).                \tag{G7}
+\]
+Indeed the absolute value of the multiplier of the first two factors
+is $|\widehat\mu_S|^2$, and Parseval controls its sum off zero.
+Choose a fixed $t=t(k,\kappa)$ making the right side at most $1/2$.
+Each residue then has at least $|S|^2m^t/(2|G|)$ ordered
+representations with two entries from $S$ and $t$ from $A$. Choosing
+one ordered pair of distinct sites of $A$ for each element of $S$
+injects these representations into the ordered representations with
+$t+4$ entries from $A$. These conclusions hold independently of any
+density drop at $2N$ and leave open the comparison of $r_k(N)$ with
+$r_k(2N)/2$.

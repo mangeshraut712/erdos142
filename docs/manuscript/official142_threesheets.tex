@@ -1,0 +1,348 @@
+\section{Three sheets on a slanted block}
+\label{sec:official142-threesheets}
+
+The torus block can include part of a third sheet. With $L=\log N$
+and $k\ge3$ fixed, the resulting unrestricted three-term construction
+satisfies
+\[
+ \log(N/r_k(N))\le 2\sqrt{\log(17/5)L}+O(L^{1/4}).                 \tag{T9}
+\]
+The implied constant is absolute. A separate use of this block in the
+polynomial digit lift gives the smaller power in (P2) for $k\ge5$.
+
+\paragraph{Area of the block.}
+Use $z=(u+s)/2$ on the two-torus as in Section~\ref{sec:official142-torus},
+and write $x=u_1$, $y=u_2$, $S=x+y$ and $J=2x+y$. Fix
+$a=5/17$, $b=6/17$, so $a+2b=1$. For $0<\eta<1/100$ put
+\[
+ T=\{a\le J\le3-b\},\quad E=T\cap\{J>2+\eta\},\quad
+ R=T\cap\{S+J>5-2b+\eta\}.
+\]
+All three sets are taken inside $[0,1)^2$. Include the sheet $(0,0)$
+over $T$, the sheet $(1,1)$ over $E$, and the sheet $(1,0)$ over $R$.
+Call the resulting set $G_\eta$ and put $\gamma_\eta=\mu(G_\eta)$.
+We have
+\[
+             \gamma_\eta=\gamma+O(\eta),\qquad \gamma=5/17 .        \tag{T10}
+\]
+To compute the limit, note that $J<a$ and $J>3-b$ have areas
+$a^2/4$ and $b^2/4$. The second sheet adds $1/4-b^2/4$ in the
+limit. In the reflected coordinates $p=1-x$, $q=1-y$, the third
+sheet occupies $3p+2q<2b$, $2p+q\ge b$ in the limit. Its area is
+$b^2/3-b^2/4=b^2/12$, since $2p+q<b$ implies $3p+2q<2b$.
+These triangles lie in the unit square, and the lower $J$ constraint
+is automatic on both added regions. Moving either linear boundary
+by $\eta$ costs $O(\eta)$ in area. The sum of the limiting areas is
+$5/4-a^2/4-5b^2/12=20/17$, which is divided by four on the torus.
+The choice of $a,b$ maximizes this expression subject to $a+2b=1$
+since the derivative of $(1-2b)^2/4+5b^2/12$ vanishes at $b=6/17$.
+
+\paragraph{Triples across sheets.}
+For a torus progression use $D f=f_0+f_2-2f_1$, and let $\delta=Du$.
+Its coordinates lie in $\{-1,0,1\}$, and are odd exactly where the
+endpoint sheet labels differ. An equal endpoint label gives
+$\delta=0$. All midpoint projections belong to $T$, whatever
+the label of the midpoint.
+For endpoints on sheets $(0,0),(1,1)$, the value $(-1,-1)$ would
+force $2J_1>2+a+3=2(3-b)$. For $\delta=(-1,1)$ let $e$ be the
+endpoint on $E$ and $v$ the other. Then
+$x_e>2+\eta-S_e$, $x_v>S_v-1$ and $x_e+x_v=2x_1-1<1$.
+These inequalities give $S_e-S_v>\eta$.
+
+For endpoints on $(1,0),(0,0)$ only the first coordinate wraps.
+If $\delta=(-1,0)$, let $e\in R$ and $v\in T$ be their projections.
+The upper bound on the middle $J$ gives
+\[
+ J_v=2J_1-J_e-2\le4-2b-J_e,\qquad
+ S_e-S_v\ge S_e-J_v>1+\eta .
+\]
+For endpoints on $(1,0),(1,1)$ only the second coordinate wraps.
+A value $\delta=(0,-1)$ would give $2J_1=J_e+J_v+1$ with
+$J_v>2+\eta$ and $J_e>3-2b+\eta$, because $e\in R$ and $S_e<2$.
+The resulting $J_1>3-b$ contradicts membership in $T$.
+
+\paragraph{A common separating function.}
+Put $\lambda=2\log(4)/\eta$ and use
+\[
+                    F=16e^{\lambda S}+8x+x^2+y^2 .
+\]
+Its range lies in an interval of length $K_\eta\ll e^{2\lambda}$.
+If $\delta=0$, convexity gives $DF\ge\|u_0-u_2\|_2^2/2$.
+We claim $DF>1$ for differing endpoint labels. The last three terms
+can lose at most 20. If $DS>0$, convexity bounds the exponential
+defect from below by $2e^{\lambda S_1}(e^{\lambda/2}-1)$ before
+multiplication by 16. When $\delta=(-1,0)$, the endpoint in $R$ has
+$S_e>S_1+\eta/2$ by the preceding inequality, so its exponential
+alone exceeds $4e^{\lambda S_1}$. For $\delta=(-1,1)$ one has
+$DS=0$ and $|S_0-S_2|>\eta$. The exponential defect before
+multiplication by 16 is then at least $2(\cosh(\log4)-1)>2$.
+The only remaining value is $(1,-1)$. Here the exponential defect is
+nonnegative and $8Dx=8$ exceeds the loss of at most four in the
+squared norm. This proves the claim.
+
+Take $r$ nearest to $\sqrt{L/\log(1/\gamma)}$ and $\eta=r^{-1/2}$
+for sufficiently large $N$. As in the short-return argument for (T6),
+some rotation $\theta$ in $2r$ coordinates has
+$\|4h\theta\|_{\mathbb T,2}^2>4W$ for every $1\le h\le N$,
+with $W=rN^{-1/r}/(8\pi e)$. This follows directly by the ball bound
+$(4\pi eW/r)^r$ and the union bound. A width-$W$ slab of $\sum F$
+on $G_\eta^r$ has mass $\gg \gamma_\eta^r W/(K_\eta\sqrt r)$
+by variance and Chebyshev. Any three-term progression in the
+resulting slab would have total defect at most $2W<1$, so each block
+would have equal endpoint labels. Its endpoint separations would then
+contradict the short-return property. Averaging the translation of
+the rotation places at least $N$ times the slab mass integers in this
+three-term-free set. Since $\log K_\eta=O(1/\eta)$ and
+$r\log(1/\gamma_\eta)=r\log(1/\gamma)+O(r\eta)$, the loss beyond
+$r\log(1/\gamma)+L/r$ is $O(\sqrt r)$. This proves (T9).
+
+\paragraph{Polynomial radii at longer lengths.}
+For every fixed $k\ge3$, set $n=\lceil\log_2 k\rceil$ and use $c_n$
+from (P2). Then
+\[
+ \limsup_{N\to\infty}\frac{\log(N/r_k(N))}{(\log N)^{1/n}}
+ \le c_n\left(\frac{\log(17/5)}{2\log2}\right)^{1/n}.            \tag{T11}
+\]
+Here use $\eta$ fixed while sending $N$ to infinity. Take the
+distinct odd-prime grids, $d=2r$, $P=N^{1/d}$ and integer orbit from
+the proof of (T7). Each two-coordinate product grid assigns
+$G_\eta$ mass $\gamma_\eta+O(1/P)$ by the same polygon boundary
+count. Partition $\sum F$ into intervals of width $1/4$. The range
+has length $O_\eta(r)$, so one interval keeps grid mass
+$\gg_\eta \gamma_\eta^r/r$. Every consecutive triple in a
+progression in the interval has defect at most $1/2$. The separating
+inequality forces zero projected coordinate carries at every slot.
+Now retain a translate of a polynomial-free radius set, at relative
+factor $R_{k,2}(T_0)/(2T_0-1)$ with $T_0=1+\sum_i(q_i-1)^2$,
+and average the initial grid shifts exactly as for (T7). Some digit
+must vary on a nonconstant progression since $\prod q_i\ge N$ and
+the $q_i$ are odd and coprime. The radius would be a nonconstant
+integer-valued quadratic on its slots. This contradicts the radius
+constraint. The first cost in the recurrence for (P2) is therefore
+$d\log(1/\gamma_\eta)/2+O_\eta(\log d)$ with
+$\log T_0\sim2L/d$. Optimizing the same recurrence and then taking
+$\eta\downarrow0$ gives (T11).
+
+\subsection{A larger third sheet separated by convex hinges}
+
+A family of convex piecewise-linear functions permits a curved lower
+boundary for the third sheet. For $1/3\le b\le2/5$ put $a=1-2b$ and
+\[
+  g(b)=\tfrac14\left(1-\tfrac34b^2+
+                         (1-b)\log\tfrac1{1-b}\right),\qquad
+  g_*=\max_{1/3\le b\le2/5}g(b).
+\]
+Then $g_*>5/17$. The proof below gives
+\[
+ \log(N/r_3(N))\le 2\sqrt{\log(1/g_*)L}
+                 +O(L^{1/4}),                  \tag{T12}
+\]
+and the factor $\log(17/5)$ in (T11) can likewise be replaced by
+$\log(1/g_*)$ at every fixed $k$. The maximizing $b$ is the unique
+root of $1+\log(1-b)-3b/2=0$ in this interval; the derivative of
+$4g$ decreases strictly and changes sign there.
+
+Use the sets $T,E$ above with these $a,b$. Replace $R$ by
+\[
+ R_\eta=\left\{u\in T:x>1-b,\quad
+       xJ>1+(x-1/2)(4-2b)+\eta\right\}.                             \tag{T13}
+\]
+At zero guard its lower bound on $J$ is
+$G(x)=4-2b-(1-b)/x$. On $1-b<x<1$, one has $G(x)>3-2b$ by
+monotonicity and $G(1-b)=3-2b$. Also $G(x)<3-b$ and
+$G(x)<2x+1$, the latter following from
+$(2x-1)(x-(1-b))>0$. Finally $G(x)-x\ge2-b$, by concavity of
+$4-2b-(1-b)/x-x$ and its equal values at the endpoints. In particular
+every point $e\in R_\eta$ satisfies $J_e>3-2b$ and $S_e>2-b$.
+The limiting area of this third sheet is
+\[
+ \int_{1-b}^{1}\big(1+2x-G(x)\big)\,dx
+      -\int_{1-b/2}^{1}(2x-2+b)\,dx
+     =(1-b)\log\tfrac1{1-b}-b+\tfrac34b^2 .
+\]
+This integrates the length between $y=G(x)-2x$ and the lesser of
+$1$ and $3-b-2x$. Its lower endpoint is positive since
+$G(x)-x\ge2-b$ and $x<1$. Adding the two older sheets and dividing
+by four gives $g(b)$. The guard in (T13) costs $O(\eta)$ in area,
+since $x>1-b$. To see the strict gain, at $b=6/17$ the old straight
+cut $S+J>5-2b$ requires $J>(5-2b+x)/2$. Its excess over $G(x)$ is
+$(1-x)(2-2b-x)/(2x)>0$ in the interior. A neighborhood of
+$x=1-b$ within $(1-b,1)$ therefore has strictly larger retained area
+in (T13) at zero guard. Denote the mass of the new guarded template
+by $g_\eta=g(b)+O(\eta)$.
+
+\paragraph{The angular separation.}
+The case distinction above still excludes every $\delta=(0,-1)$
+between the two added sheets, because $J_e>3-2b$ on $R_\eta$.
+For $\delta=(-1,0)$ between the new sheet and the base write $e,v$
+for their endpoints and $m$ for their midpoint. Then
+$x_m=(x_e+x_v+1)/2$, $S_m=(S_e+S_v+1)/2$ and
+$J_v\le4-2b-J_e$. Define
+\[
+             u_*=(S-3/2)/(x-1/2)\qquad(x>1/2).
+\]
+Both denominators at $e,m$ are positive. More precisely
+$x_e-1/2>1/2-b$ and $x_m-1/2=(x_e+x_v)/2>(1-b)/2$.
+Clearing the denominators in $u_*(e)-u_*(m)$ gives
+\[
+\begin{aligned}
+ &(x_e-1/2)(x_e+x_v)\,[u_*(e)-u_*(m)]\\
+ &\quad=J_e/2-1-(x_e-1/2)J_v+(J_e-2)x_v\\
+ &\quad\ge x_eJ_e-1-(x_e-1/2)(4-2b)>\eta .
+\end{aligned}
+\]
+The factor on the left is at most one. Since $S_e>2-b$ and $y_e<1$,
+one has $1-2b<u_*(e)<1$. Thus for all sufficiently small $\eta$ the
+interval between $\max(0,u_*(m))$ and $u_*(e)$ has length greater
+than $\eta$.
+
+For $0\le t\le1$ put $h_t(u)=[S-3/2-t(x-1/2)]_+$, the positive
+part. These bounded convex functions vanish when $S\le3/2$:
+for $x\ge1/2$ this follows from the formula, and for $x<1/2$ use
+$S<1+x$ and $t\le1$. When $\delta$ has opposite signs, one
+coordinate has a negative carry, so the two endpoint values in this
+coordinate sum to less than one. The other two values sum to less
+than two. Hence $S_m=(S_e+S_v)/2<3/2$ and $D h_t\ge0$.
+When $DS>0$, the underlying affine function has defect
+$DS-tDx\ge0$, and taking the increasing convex positive part gives
+$D h_t\ge0$. Equal endpoint sheets give the ordinary convexity
+inequality.
+
+Let $\lambda=10/\eta$ and use the positive mixture
+\[
+                   H(u)=\int_0^1 e^{\lambda t}h_t(u)\,dt .
+\]
+All preceding nonnegative-defect cases give $D H\ge0$. For a point
+with $x>1/2$ and $v=u_*(u)$, one has $v<1$ since $y<1$. If $v\le0$
+then $H=0$, and otherwise direct integration gives
+\[
+          H=(x-1/2)\,(e^{\lambda v}-1-\lambda v)/\lambda^2 .
+\]
+In the negative single-carry case $v_e>1-2b\ge1/5$. Hence for
+sufficiently small $\eta$ we have
+$H(e)\ge(1/2-b)e^{\lambda v_e}/(2\lambda^2)>2$.
+If $H(m)>0$ then $H(m)\le e^{\lambda v_m}/(2\lambda^2)$ and
+$v_e-v_m>\eta$. Thus $H(e)/H(m)\ge(1/2-b)e^{10}>4$.
+Together with $H(v)\ge0$ at the other endpoint, this gives $D H>1$.
+
+Put $C=32/\eta^2$ and $F_0=(10C+20)S+C S^2+8x+x^2+y^2$. For
+$DS>0$ the linear term dominates any negative defect of the
+remaining terms. For $\delta=(1,-1)$ the $8x$ term contributes eight
+and $D(S^2)\ge0$. For $\delta=(-1,1)$ we again have
+$|S_e-S_v|>\eta$ on the original two sheets, giving
+$C D(S^2)>16$, enough to dominate the other losses. Thus $DF_0>1$
+for these three types, and $DF_0\ge\|u_0-u_2\|_2^2/2$ for equal
+endpoint sheets. Its range length is at most $K_0=24C+50$.
+Consequently $F=F_0+(2K_0+2)H$ has $DF>1$ for differing endpoint
+sheets and the same quadratic lower bound for equal endpoint sheets.
+Its range length $K_\eta$ obeys $\log(2+K_\eta)=O(1/\eta)$.
+
+Use this function in the short-return and slab argument for (T9).
+With $r$ nearest to $\sqrt{L/\log(1/g(b))}$ take
+$\eta=r^{-1/2}$. The combined error
+$O(r\eta+\log(2+K_\eta)+\log(2r))$ is
+$O(\sqrt r)$, proving (T12) at the maximizing $b$.
+For the longer progression lift, fix $\eta$ and use a single
+width-$1/4$ slab of $\sum F$ as for (T11). The one curved boundary
+in (T13) is a graph with bounded derivative on $[1-b,1]$, hence
+also meets only $O(q_i+q_j)$ rectangles of the two-prime grid.
+The rest of the coprime-grid argument carries through with
+$g_\eta$ in place of $\gamma_\eta$. Taking $\eta\downarrow0$ gives
+the asserted all-length constant.
+
+\subsection{An improved terminal estimate from binary digits}
+
+Let $d_*=2^{n-1}$ with $n=\lceil\log_2k\rceil$. For an integer
+$q\ge2$, assume the only binary words $w\in\{0,1\}^k$ with all
+consecutive differences $\Delta^{d_*+1}w$ divisible by $q$ are the
+constant words. Then
+\[
+ \limsup_{N\to\infty}\frac{\log(N/r_k(N))}{(\log N)^{1/n}}
+ \le c_n\left[
+  \frac{\log(1/g_*)}{2\log2}
+  \left(1-\frac{\log2}{\log q}\right)\right]^{1/n}.             \tag{T14}
+\]
+The hypothesis always holds for a prime $d_*+2\le q\le k$.
+For this claim use the Newton expansion modulo $q$ on the slots.
+The initial $d_*+1$ values and the vanishing next differences express
+the word as the values of a polynomial of degree at most $d_*$ over
+$\mathbb F_q$, since all factorials up to $d_*$ are invertible.
+The sum of this polynomial over $\mathbb F_q$ is zero: for every
+$1\le j\le q-2$ there is a nonzero $u$ with $u^j\ne1$ by the
+root bound, and multiplying the arguments by $u$ preserves the sum
+of their $j$th powers. The constant monomial also has zero sum.
+Thus the number of ones in the first $q$ slots is divisible by $q$.
+Those slots are constant, and periodicity gives the claim for all
+$k$ slots.
+
+For any modulus satisfying the binary-word condition, take the numbers
+in $[0,q^h)$ with each base-$q$ digit zero or one. On a prohibited
+polynomial tuple their lowest digits have differences divisible by
+$q$ and hence all agree. Subtract that common digit and divide by $q$;
+the resulting tuple still has degree at most $d_*$. Iterating proves
+that every digit agrees. Translating into $[N]$ and taking
+$h=\lfloor\log_q N\rfloor$ gives
+$R_{k,d_*}(N)\gg_q N^{\log_q 2}$. Thus the terminal loss coefficient
+$C_{d_*,0}$ in (P2) is at most $1-\log_q2$. The displayed power
+recurrence following (P2) shows that this scales the final coefficient
+by $(1-\log_q2)^{1/n}$, also after the first-stage substitution in
+(T12). This proves (T14).
+
+The binary-word condition admits an exact finite check for each fixed
+$k$. For one word from each complementary nonconstant pair compute
+the gcd of the absolute consecutive $(d_*+1)$st differences, taking
+the gcd of an empty list as zero. A safe modulus divides none of the
+gcds. If any gcd is zero then the word itself is a nonconstant
+polynomial tuple over the integers. An affine change of its two values
+then shows $R_{k,d_*}(N)=1$ for every $N\ge1$. Conversely, in the
+absence of a zero gcd, the bound $|\Delta^{d_*+1}w|\le2^{d_*}$
+shows that $2^{d_*}+1$ is a safe modulus. Exhaustive enumeration gives
+the following least safe moduli through length sixteen, with a dash
+denoting the singleton case:
+\[
+\begin{array}{c|rrrrrrrrrrrrrr}
+k&3&4&5&6&7&8&9&10&11&12&13&14&15&16\\\hline
+q&-&-&-&-&7&6&-&-&11&11&11&10&10&10
+\end{array}
+\]
+
+For a general digit alphabet $A\subseteq\{0,\ldots,q-1\}$ the
+same argument replaces $\log_q2$ in (T14) by $\log_q|A|$ whenever
+all length-$k$ words over $A$ with vanishing modular differences of
+order $d_*+1$ are constant. For example, at $k=8$ take $q=26$ and
+$A=\{0,1,3,24\}$. Begin with the $4^5$ words of length five and
+extend a suffix $(a,b,c,d,e)$ by the residue
+$a-5b+10c-10d+5e\pmod {26}$ if it belongs to $A$. The counts after
+one, two and three extensions are respectively $164,14,4$, with
+only the four constant words remaining. This gives the terminal
+exponent $\log_{26}4>\log_6 2$. The table gives this example and
+four further alphabets that improve their respective binary exponents.
+The last two columns count the surviving words at each stated length,
+using the extension uniquely prescribed by $\Delta^{d_*+1}=0\pmod q$.
+Since all constant words survive, the final counts certify the alphabets.
+\[
+\begin{array}{c|r|c|r|r}
+k&q&A&\text{length } k-1&\text{length } k\\\hline
+8&26&\{0,1,3,24\}&14&4\\
+13&36&\{0,1,2\}&21&3\\
+14&49&\{0,1,2,3\}&12&4\\
+15&23&\{0,1,4,20\}&42&4\\
+16&23&\{0,1,3,4\}&12&4
+\end{array}
+\]
+
+The terminal dichotomy can also be decided for every $3\le k\le256$
+without enumerating words of length $k$. Write $D=d_*$, so
+$D<k\le2D$. The terminal maximum is one precisely for $k\le D+2$,
+with the two additional singleton cases $(D,k)=(32,35),(32,36)$.
+Indeed any binary word on $D+1$ slots has degree at most $D$.
+On $D+2$ slots any palindrome has zero difference of odd order $D+1$
+by cancellation between reflected positions. In both cases one may
+choose a nonconstant word. For $D=32$ the word on slots $0,\ldots,35$
+whose ones occupy $S=\{14,15,20,21\}$ has degree at most 32:
+for $j=0,1,2$ its difference is
+$\sum_{h\in S}(-1)^{33-h+j}\binom{33}{h-j}=0$.
+Restriction gives a witness on 35 slots as well. For all other lengths
+in the stated range the prime test applies: for
+$D=2,4,8,16,32,64,128$ use respectively
+$5,7,11,19,37,67,131$ as soon as $k$ reaches that prime.

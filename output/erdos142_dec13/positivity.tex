@@ -1,0 +1,488 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\setlength{\emergencystretch}{3em}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\G}{\mathcal G}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\ind}{\mathrm{1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Positive moments at every fixed order\\for the three-term progression constraints}
+\author{Working paper on Erd\H{o}s problem 142}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each prescribed order $d$ we construct translation-invariant inclusion moments on the integers. Every request containing a nonconstant three-term arithmetic progression has value zero. The order-$d$ moment matrix on any finite set is positive semidefinite, although the singleton density can be $(100d)^{-70d}$ independently of the length. This gives a lower bound on the degree needed in one class of upper-bound proofs. A second construction shows that positivity at any prescribed order still permits persistent doubling losses in a model that matches the leading logarithmic loss of the integer problem. Neither construction gives a dense progression-free set of integers.
+\end{abstract}
+
+\section{The separation}
+Let $\G=\Z$ or $\F_\ell^m$ for any odd prime $\ell$. A set is free if it contains no three distinct elements $a,b,c$ with $a+c=2b$. An array $\nu$ on finite subsets has moment matrix
+\[
+ M_d(B)=(\nu(S\cup T))_{S,T\subseteq B,\ |S|,|T|\le d}
+\]
+on a finite set $B$. In the Boolean algebra $X_i^2=X_i$ this tests nonnegativity on squares of polynomials of degree at most $d$, by sending $\prod_{i\in S}X_i$ to $\nu(S)$.
+
+\begin{theorem}\label{thm:pos}
+Let $d\ge2$ be an integer, $R=100d$, and $0<p\le R^{-70d}$. There is a translation-invariant array with $\nu(\varnothing)=1$, $\nu(\{i\})=p$, zero on nonfree sets, and
+\[
+ (p/2)^{|S|}\le\nu(S)\le (2p)^{|S|}\qquad(S\ {\rm free}).
+\]
+For every finite $B$, $M_d(B)$ is positive semidefinite and its principal submatrix on free sets is positive definite. On each $H$ with $|H|\le 1/(8p)$ all the moments on $H$ are the inclusion probabilities of one random free subset of $H$.
+\end{theorem}
+
+In particular no bound $o(N)$ for $r_3(N)$ can follow from the linear optimization over just these constraints with fixed order and a fixed number of sites per local law. For $k>3$, forbidding $k$-term progressions alone imposes even fewer zero requests on the integers.
+
+\paragraph{Why a correction is needed.}
+Setting $\nu(S)=p^{|S|}$ on free requests treats all distinct pairs as independent. The missing triples create coherent interactions of a singleton with every pair that it completes. For example, take $B=[-n,n]\cap\Z$ and center the variables by $Y_j=X_j-p$. Then $Y_0$ has inner product $-p^3$ with each $Y_{-j}Y_j$, $1\le j\le n$. The positive kernel below makes room for these interactions at arbitrary fixed order. The field used to define it has no dependence on the size of $B$.
+
+\section{A finite distribution on integer matrices}
+A matrix $V$ has $d$ rows and $d$ columns with entries in $\{-2,-1,0,1,2\}$. Define the following list $\mathcal T$ of operations on these matrices.
+\begin{enumerate}
+\item Choose $0\le s\le d$. Make $s$ columns by taking zeros or signed copies of columns of $V$, with repetitions. Call the result $C$.
+\item For each of $d$ output rows choose either a row of $C$ or an arbitrary row of length $s$ with at most two nonzero entries in the same alphabet. Append $d-s$ zero columns to obtain the output matrix.
+\end{enumerate}
+Use a separate operation for each list of choices. There are at most
+\[
+ |\mathcal T|\le (d+1)(2d+1)^d\big(d+(4d+1)^2\big)^d\le R^{5d}.
+\]
+Choose a stationary distribution $\pi$ for a uniform random operation. It exists by taking a subsequential limit of Ces\`aro averages of the successive laws from the zero matrix. The difference between an average and its one-step image tends to zero by telescoping. For every nonnegative function $h$ and every choice of an operation $\tau_V$ depending on $V$,
+\begin{equation}\label{stationary}
+ \E_{V\sim\pi} h(\tau_V(V))\le|\mathcal T|\,\E_{V\sim\pi} h(V).
+\end{equation}
+Indeed sum over all operations instead of choosing just one. This accounts for arbitrary collisions between output matrices.
+
+\section{The auxiliary field}
+Draw $V\sim\pi$ and independent characters $\theta_1,\ldots,\theta_d$ of $\G$, independently of $V$. On $\Z$ use $\theta_j(x)=\exp(2\pi i t_j' x)$ for a uniform $t_j'\in[0,1)$. On $\F_\ell^m$ use $\exp(2\pi i b\cdot x/\ell)$ for uniform $b\in\F_\ell^m$ independently for each character. In both cases $\E\theta_j(x)=\ind_{x=0}$ by integration or a finite geometric sum. Also draw independent uniform unit complex numbers $\eta_l$, independently of everything else.
+
+Independently draw $a_0,a_1,b_1,\ldots,a_d,b_d$ uniformly and independently from $\{-1+2j/d:0\le j\le d\}$. Set
+\[
+ t_0=1+a_0/4,\qquad t_{\pm j}=(a_j\pm i b_j)/(16d)\quad(1\le j\le d).
+\]
+Here and below the $t_{\pm j}$ denote coefficients, separate from the random character parameters. Use the real field
+\[
+ F_x=\sum_{j=-d}^d t_j\prod_{l=1}^d(\eta_l\theta_l(x))^{(V_j)_l},\qquad
+ V_0=0,\quad V_{-j}=-V_j ,
+\]
+where $V_j$ for $j>0$ is the $j$th column of $V$. Thus $1/2\le F_x\le 3/2$ since the nonconstant terms have total modulus at most $\sqrt2/8$, and $\E F_x=1$. Translating $x$ just rotates the independent phases conditional on the characters, so the field is stationary. Write $F_S=\prod_{x\in S}F_x$.
+
+The expansion will use the $t_j$ as formal complex indeterminates. The following simple interpolation estimate controls a coefficient by the actual evaluations, even though $t_{-j}=\overline{t_j}$ on the grid.
+\begin{lemma}\label{interp}
+For any polynomial $P$ of total degree at most $d$ in these indeterminates and any monomial $m$,
+\[
+ |[m]P|^2\le R^{10d}\E_{\rm grid}|P(t)|^2 .
+\]
+\end{lemma}
+\begin{proof}
+Introduce $2d+1$ variables $u_i$ on $\{0,1/d,\ldots,1\}$ by writing each real parameter as $2u_i-1$. Expand the resulting polynomial in the basis $\prod_i\binom{d u_i}{\alpha_i}$ for $|\alpha|\le d$. The coefficients are the corresponding forward differences at zero with step $1/d$, by the binomial difference identity. They have modulus at most $2^d\max_{\rm grid}|P|$. There are at most $2^{3d+1}$ terms.
+
+The inverse affine substitution expresses each $u_i$ in the $t_j$ with sum of absolute coefficients at most $9d$, using $a_j=8d(t_j+t_{-j})$ and $b_j=-8di(t_j-t_{-j})$ for $j>0$. Each basis polynomial after substitution therefore has sum of absolute coefficients at most $(10d^2)^d$. The maximum on the grid is at most $(d+1)^{(2d+1)/2}$ times the root mean square. The product of these four bounds is at most $R^{5d}$ times the root mean square. Invertibility over the complex numbers justifies coefficient extraction in independent indeterminates.
+\end{proof}
+
+\section{Keeping track of linear restrictions}
+Fix finite $B\subseteq\G$ and arbitrary complex numbers $z_S$ for $S\subseteq B$, $|S|\le d$. Put
+\[
+ \cN(z)=\E\left|\sum_S z_S F_S\right|^2 .
+\]
+Use $B^{\underline{s}}$ for the ordered $s$-tuples of distinct sites and $[x]$ for the set of entries of a tuple. Let $K$ have $s\le d$ columns and any finite number of rows, each with at most two nonzero entries in $\{-2,-1,1,2\}$. Define
+\[
+ \Phi_{K,y}(z)=\sum_{\substack{x\in B^{\underline s}\\Kx=y}} z_{[x]}F_{[x]},
+ \qquad
+ T_J(z)=\sum_v\left|\sum_{\substack{x\in B^{\underline s}\\Jx=v}}z_{[x]}\right|^2 .
+\]
+Here $J$ can be any integer matrix with $s$ columns, and the sums over labels are over the finite images. In the field case the matrices act modulo $\ell$ on each vector coordinate.
+
+\begin{lemma}\label{tag}
+Uniformly in $B$, $s$ and $K$,
+\[
+             \E\sum_y|\Phi_{K,y}(z)|^2\le R^{20d}\cN(z).
+\]
+\end{lemma}
+\begin{proof}
+First fix $V$ and look at $P=\sum_S z_S F_S$ as a polynomial in the $t_j$. The coefficient of $\prod_{j=1}^s t_j$ is
+\[
+ \left(\prod_{l=1}^d\eta_l^{\sum_{j=1}^s V_{lj}}\right)
+ \sum_{x\in B^{\underline s}}z_{[x]}\prod_{l=1}^d\theta_l((V_{:s}x)_l)
+\]
+where $V_{:s}$ denotes the first $s$ columns. Assigning the $s$ distinct formal variables gives exactly the orderings in this formula, even for coincident columns. Terms of other degrees do not contribute. By orthogonality, the mean squared modulus over the characters equals $T_{V_{:s}}(z)$. Lemma~\ref{interp} gives
+\begin{equation}\label{lower}
+                   \E_\pi T_{V_{:s}}(z)\le R^{10d}\cN(z).
+\end{equation}
+
+Next expand $F_{[x]}$ in $\Phi_{K,y}$. For each list $j_1,\ldots,j_s$ of indices in $[-d,d]$, let $C$ have columns $V_{j_1},\ldots,V_{j_s}$. The corresponding character product has a constant unit phase independent of $x$ times $\prod_l\theta_l((Cx)_l)$. Cauchy--Schwarz over the lists, $|t_j|\le2$, and orthogonality give, conditional on $V$,
+\[
+ \E\left[\sum_y|\Phi_{K,y}(z)|^2\mid V\right]
+   \le (2d+1)^s4^s \sum_{j_1,\ldots,j_s}
+                  T_{\left(\begin{smallmatrix}C\\K\end{smallmatrix}\right)}(z).
+\]
+For each stack choose a basis of its rows from among the rows themselves, over $\mathbb Q$ for integer sites and over $\F_\ell$ otherwise. Two tuples have equal images under the stack precisely when they have equal images under these at most $d$ rows. Over the integers this follows by viewing the equalities over $\mathbb Q$. Append zero rows and then columns. This is exactly an allowed operation $\tau_V$. Since $T$ depends only on the partition into fibers, \eqref{stationary} and \eqref{lower} bound each expected term by $R^{15d}\cN(z)$. Finally $(2d+1)^{2s}4^s\le R^{2d}$. This proves the stated bound with room to spare.
+\end{proof}
+
+\section{Deleting every nonfree request}
+Define
+\begin{equation}\label{array}
+            \nu(S)=\ind_{\{S\ {\rm free}\}}\,p^{|S|}\E F_S .
+\end{equation}
+The pointwise and translation claims are immediate. If $|H|\le 1/(8p)$, inclusion-exclusion gives the proposed mass of the configuration $S\subseteq H$ as
+\[
+             \sum_{T\subseteq H\setminus S}(-1)^{|T|}\nu(S\cup T).
+\]
+It vanishes for a nonfree $S$. Otherwise the absolute sum of all terms after the first is at most $\nu(S)(\exp(2p|H|)-1)<\nu(S)$, using $F_x\le2$ pointwise. Summing over supersets recovers all requested moments by cancellation, including total mass one.
+
+For positivity we need only consider rows and columns that are free, since all other entries are zero. Write $z_S$ for the original test coefficient multiplied by $p^{|S|}$ and extend by zero on nonfree sets. For $D\subseteq B$ write
+\[
+ z^D_S=z_S\ind_{D\subseteq S},\quad
+ W_D=\prod_{i\in D}\big((pF_i)^{-1}-1\big),\quad
+ H=\sum_{|D|\le d}p^{-|D|}\cN(z^D).
+\]
+Before imposing the zero on the union of two free requests, the quadratic form is
+\begin{equation}\label{base}
+ \cB=\sum_{|D|\le d}\E W_D\left|\sum_S z^D_S F_S\right|^2\ge 4^{-d}H.
+\end{equation}
+Indeed the sum of $W_D$ for $D\subseteq S\cap T$ cancels exactly the repeated factors $pF_i$. Each $W_D$ lies between $(4p)^{-|D|}$ and $(2/p)^{|D|}$. For a nonzero test supported on free sets, an inclusion-maximal $S$ with $z_S\ne0$ gives a strictly positive term in $H$ at $D=S$.
+
+\paragraph{Writing the forbidden pairs of requests as equations.}
+Fix sizes $s,t\le d$. Write each side in all orders $x\in B^{\underline s}$ and $x'\in B^{\underline t}$, dividing by $s!t!$. For a pair of free sets a nonfree union is equivalent to at least one equation $a+c=2b$ involving two distinct positions from one side and one position from the other. The singleton cannot coincide in value with either of the two distinct entries, since multiplication by two is injective. Conversely, every forbidden triple can be assigned in this way because neither side by itself contains it.
+
+There are at most $24d^3$ such equations. Expand the indicator that none holds by scanning the equations, starting with the empty system. If the next row on the $s+t$ positions belongs to the span of the rows already imposed on a term, that term vanishes after multiplying by the next avoidance factor. Otherwise keep the term and subtract the same term with the new row imposed. Use the same field of scalars as in Lemma~\ref{tag}. There is one empty term, and at most
+\[
+                \sum_{j=0}^{2d}\binom{24d^3}{j}\le R^{8d}
+\]
+surviving terms in all, since at most $s+t$ independent rows can be imposed. Each has coefficient $1$ or $-1$ before collecting identical contributions. The empty terms summed over the sizes give \eqref{base}.
+
+\paragraph{Using a singleton as an extra common site.}
+Fix one nonempty term, written $Kx=Lx'$. Exchange the sides if needed to put the singleton of the first row on the right. Thus $(Lx')_1=cj$ for a specified entry $j$ of $x'$ and $c\in\{1,-1,2,-2\}$. Any label $y$ with $y_1=cj$ determines $j$ uniquely. If $j\in D$ the left request would contain the full triple, so this part vanishes. Otherwise the right request contributing to this label necessarily contains $D\cup\{j\}$. The term, before the factorial division and sign, therefore equals
+\[
+ \sum_D\E W_D\sum_{j\in B\setminus D}\ \sum_{y:y_1=cj}
+       \Phi_{K,y}(z^D)\overline{\Phi_{L,y}(z^{D\cup\{j\}})} .
+\]
+Take absolute values and use Cauchy--Schwarz over $D,j,y$ and the random field with weight $p^{-|D|}$. On the left, the labels for distinct $j$ are disjoint. On the right, extend the sum over labels separately for each $j$. By Lemma~\ref{tag} the result is at most
+\[
+ 2^d R^{20d} H^{1/2}
+ \left(\sum_D\sum_{j\notin D} p^{-|D|}\cN(z^{D\cup\{j\}})\right)^{1/2}
+ \le 2^d R^{20d}\sqrt{dp}\,H .
+\]
+The inequality uses that every new site set $D'$ occurs $|D'|$ times, and no set larger than $d$ contributes. This is the source of the small factor, even when many equations are imposed.
+
+Writing $Q$ for the original quadratic form with the zeros imposed, summing the errors over the systems and size pairs and using \eqref{base} gives
+\[
+  |Q-\cB|
+  \le (d+1)^2 R^{8d}8^d R^{20d}\sqrt{dp}\,\cB
+  \le R^{31d}\sqrt p\,\cB\le R^{-4d}\cB .
+\]
+This completes the proof of Theorem~\ref{thm:pos}.
+
+\section{What the degree bound says}
+Suppose a certificate bounds $\sum_{i\in B}X_i$ above by $b$ by writing $b-\sum_{i\in B}X_i$ as a sum of squares of polynomials of degrees at most $d$ modulo the Boolean relations and the monomials of forbidden triples. Reduce repeated variables before evaluating. The array kills the forbidden ideal and is nonnegative on all these squares, so
+\begin{equation}\label{degree}
+ b\ \ge\ |B|(100d)^{-70d}.
+\end{equation}
+For $B=[0,N)\cap\Z$, a bound $b\le A r_3(N)$ would imply
+\[
+            70d\log(100d)\ge\log(N/r_3(N))-\log A .
+\]
+The order refers to the polynomials being squared. No fixed-cardinality equation is imposed. In particular this does not analyze all relaxations for counting progressions at a specified cardinality, such as those studied by E.~Sj\"oland, \emph{Enumeration of three term arithmetic progressions in fixed density sets}, arXiv:1408.1063, Theorem~2.3.
+
+\paragraph{An independent check of the scale in a field.}
+In $\F_3^m$ the same estimate implies $d\log(100d)\gg m$ for a constant-factor certificate. Here is the short polynomial argument for the input bound, following the slice-rank method for cap sets. On a free set $A$ the polynomial
+\[
+        \prod_{i=1}^m(1-(x_i+y_i+z_i)^2)
+\]
+is the tensor of the diagonal of $A^3$ over $\F_3$. Each monomial has some variable group of degree at most $2m/3$. Group by one such group and its monomial. We obtain a sum of at most $3T$ products of a one-variable function with a function of the other two variables, where $T$ counts the monomials of degree $\le2m/3$ and individual exponents at most two. The diagonal needs at least $|A|$ products. Indeed if there are $a,b,c$ products distinguished by $x,y,z$, annihilate the $a$ singleton functions of $x$ by a vector supported on at least $|A|-a$ entries, possible by prescribing ones on free variables in row reduction. Contracting in $x$ leaves a diagonal matrix of rank at least $|A|-a$ and a sum of $b+c$ matrices of rank at most one. Finally
+\[
+        |A|\le3T\le3(2^{2/3}(1+1/2+1/4))^m
+\]
+by weighting the monomials at $1/2$, and the base is strictly below three. This comparison concerns the certificate in \eqref{degree}. A proof over a finite field can use operations outside that class.
+
+\section{Intervals and record lengths}
+We now return to $\Z$. All interval endpoints for counting are integers. Put $r(n)=r_3(n)$, $\rho(n)=r(n)/n$, and $L(n)=\log(1/\rho(n))$. We use only
+\begin{equation}\label{coarse}
+             L(n)\longrightarrow\infty,\qquad
+             L(n)\ll \sqrt{\log(2n)} .
+\end{equation}
+For completeness we give the two elementary arguments.
+
+\paragraph{Vanishing density.}
+Let $\alpha=\limsup_n\rho(n)>0$ for contradiction, and take extremizers $A\subseteq I=[0,n)$ along a sequence with $\rho(n)\to\alpha$. On the cyclic group of order $2n+1$ extend $f=1_A-\rho(n)1_I$ by zero. Every unnormalized Fourier coefficient is $o(n)$ uniformly. Indeed, for any given frequency $\xi$ choose $1\le q\le\lfloor\sqrt n\rfloor$ with $\|q\xi/(2n+1)\|_{\R/\Z}\le1/\lfloor\sqrt n\rfloor$ by pigeonholing. Split each residue class modulo $q$ in $I$ into progressions of length $h=\lfloor n^{1/4}\rfloor$, leaving fewer than $qh$ sites. On each piece the sum of $f$ has positive part at most $h(\rho(h)-\rho(n))_+=o(h)$. The total sum is zero, so the sum of the absolute piece sums is $o(n)$. The phase variation on each full piece is $O(h/\sqrt n)$.
+
+Character orthogonality counts ordered progressions with factors $g_1,g_2,g_3$ by
+\[ (2n+1)^{-1}\sum_\xi\widehat g_1(\xi)\widehat g_2(-2\xi)\widehat g_3(\xi). \]
+Replacing $1_A$ by $\rho(n)1_I$ one factor at a time costs $o(n^2)$ by the bound for $f$, Parseval and Cauchy--Schwarz. There is no wrap on $I$. At least $n^2/2$ ordered pairs of endpoints have the same parity, whereas $A$ contributes only $|A|$ diagonal triples. This is a contradiction.
+
+\paragraph{A coarse construction.}
+For large $n$ choose $a=\lceil\sqrt{\log n}\rceil$, $b=\lfloor n^{1/a}/2\rfloor$. Of the $b^a$ vectors with entries in $[0,b)$ at least $b^a/(1+ab^2)$ have the same squared Euclidean norm. Read these as digits in base $2b$. Progressions lift without carries, and the midpoint identity for squared norms forces equality. This proves the second bound in \eqref{coarse}.
+
+\paragraph{A simultaneous estimate.}
+Call $N$ a record here if
+\begin{equation}\label{record}
+ \frac{L(M)}{(\log(2M))^{3/4}}\le
+ \frac{L(N)}{(\log(2N))^{3/4}}\qquad\text{for all }M\ge N .
+\end{equation}
+Arbitrarily late records exist since the quotient is eventually positive and tends to zero, so every late tail attains its maximum. Concavity gives
+\begin{equation}\label{forward}
+       L(M)-L(N)\le \frac{3 L(N)}{4\log(2N)}\log(M/N)
+                  \qquad(M\ge N).
+\end{equation}
+In particular $\rho(2N)/\rho(N)\to1$ along records by splitting in half. One can cover every point of $[0,N)$ by a random free set with a common probability $\beta_N=(1-o(1))\rho(N)$ at records. Take an extremizer in $[0,M)$, $M=N\lceil\log(2N)\rceil$, translate uniformly by one of the $M+N-1$ shifts whose ambient intervals meet $[0,N)$, and intersect with $[0,N)$. The probability is $r(M)/(M+N-1)$ by counting. Use \eqref{forward} and \eqref{coarse} for the lower bound, and the maximum size in $[0,N)$ for the upper bound.
+
+\section{Ordered substitutions}
+A family of arrays on $\Z$ will be compact and convex and contain the inclusion arrays of all free sets. We also close it under the following rule. Choose any $E\subseteq\Z$ and finitely many maps $f_i:E\to\Z$. On every triple $x<y<z$ in $E$ with $x+z=2y$ require
+\[
+ f_i(x)+f_i(z)=2f_i(y)\quad\text{for every }i,\qquad
+ f_i(x)\ne f_i(z)\quad\text{for at least one }i .
+\]
+For source arrays $\nu_i$ put $\nu(S)=0$ if $S\not\subseteq E$ and otherwise $\nu(S)=\prod_i \nu_i(f_i(S))$. Repeated values in an image count once. With no sources the domain must be free. This rule includes masks, translations, dilations by nonzero integers and the usual two digits of $a+2Mb$ with $0\le a<M$. The digit assertion follows since a first-digit defect divisible by $2M$ must vanish.
+
+For each selected record $N_i$ take as a generator the restriction of \eqref{array} with parameter $p_i$ to $[0,N_i)$, setting requests outside the block to zero. Use any finite list of generators with repetitions in one substitution, then take the closed convex hull of these outputs in the product topology. A domain may always be trimmed so that all images are inside their blocks. On this domain the profile $u(x)=\nu(\{x\})$ is the constant $\prod_i p_i$, and off the domain it vanishes. Here products over a list include all repetitions.
+
+Substitutions compose on trimming domains. A nonconstant image of a triple has a nonconstant image at the next stage, and constant images stay constant. The rule is continuous and affine separately in each source, so the closed convex hull is stable. Compactness follows by diagonal subsequences. For any finite output set the matrix from a source is pulled back along $S\mapsto f_i(S)$, since this commutes with unions and never increases size. Tensor products of Gram vectors, with zero vectors for masked requests, prove positivity at every common order of the generators. Taking independent samples from the source laws on the image sets gives a genuine local law up to every common site bound. Forbidding nonfree requests follows from the nonconstant image condition. All properties pass to the closed convex hull, using finite inclusion-exclusion for local laws.
+
+Write $R_{\mathcal A}(m)=\max_{\nu\in\mathcal A}\sum_{x=0}^{m-1}u(x)$ for the resulting family $\mathcal A$. Linear upper bounds can be checked on the direct outputs. We next establish two estimates for them.
+
+\begin{lemma}\label{products}
+Use records large enough that $\tfrac34 L(N_i)\log 2/\log(2N_i)\le1$. Write $p_i=\lambda_i\rho(N_i)$ where $1\le\lambda_i\le\exp(L(N_i)/8)$. A nonempty list with largest record $N_t$ has total profile on an $m$-interval at most $6\lambda_t r(m)$. With a single generator type $N$ and fixed $\lambda$, any list of length at least two has total at most $r(m)$ once $N$ is sufficiently large.
+\end{lemma}
+\begin{proof}
+Put $M=\prod_i(2N_i)$ over the list. Pack the images into one integer in $[0,M)$ with these successive radices. Distinct tuples give distinct integers. A triple in the domain maps to a genuine progression since the digit equations are linear and some digit varies. The pullback of a uniformly translated extremizer of length $M$, using the $2M-1$ shifts meeting this ambient interval, is free and covers each site of the domain with probability at least $\rho(M)/2$. Hence the profile total is at most
+\[
+                2r(m)\exp\left(L(M)-\sum_i L(N_i)
+                                      +\sum_i\log\lambda_i\right).
+\]
+Distinguish one occurrence of the largest record. For every other occurrence, \eqref{record} gives $L(N_t)/\log(2N_t)\le L(N_i)/\log(2N_i)$. In \eqref{forward} use $\log(M/N_t)=\log 2+\sum_{i\ne t}\log(2N_i)$ to obtain
+\[
+ L(M)\le L(N_t)+1+\tfrac34\sum_{i\ne t}L(N_i).
+\]
+The bound becomes $2e\lambda_t r(m)\exp(-\sum_{i\ne t}L(N_i)/8)$. Both conclusions follow.
+\end{proof}
+
+\begin{lemma}\label{rigid}
+If $E\subseteq[0,M)$ omits $b$ sites with $M>6b+6$, any midpoint-preserving map $f:E\to\Z$ is affine with integral slope. In particular for one generator of length $N$ its domain in $[0,2N)$ has size at most $5(2N)/6+1$ for all sufficiently large $N$.
+\end{lemma}
+\begin{proof}
+For two starts $i,i'$ of pairs of consecutive occupied sites with the same parity of start, choose a start $j$ of the opposite parity with both $(i+j+1)/2,(i'+j+1)/2\in E$. Among at least $\lfloor(M-1)/2\rfloor$ choices, at most $b$ fail the start condition by parity, and at most $2b$ fail the midpoint conditions. Comparing the pairs $(i,j+1)$ and $(i+1,j)$ with common midpoint gives equal increments. The argument also works for coincident endpoints in a pair. Thus increments agree on each parity, and the same comparison joins the two parities. There is a common integer increment $c$.
+
+Induct on the distance $a\ge2$ of two occupied sites $i,i+a$. Any interior occupied site allows splitting. Otherwise all $a-1$ interior sites are missing. Let $r$ be the parity of $i$ and $b_r,b_{\bar r}$ the two hole counts. Seek $j$ of parity $i+a$ in $[0,M-a)$ with $j,j+1,j+a,(i+j+a)/2$ all occupied. At most $b+b_r$ choices fail the first three tests, since the endpoint parities and the next-to-start parity consist of both parities and one extra $r$. At most $b$ fail the last. Since $b_{\bar r}\ge\lfloor a/2\rfloor$,
+\[
+ \lfloor(M-a)/2\rfloor-2b-b_r\ge M/2-3b-2>0.
+\]
+The increment from $j$ to $j+a$ is $ac$ by splitting at $j+1$. The same common-midpoint comparison transfers it to $i$. This proves affinity.
+
+If more than $5(2N)/6+1$ sites occur, the affine conclusion applies. There is an occupied triple by grouping consecutive disjoint triples. Its image must vary, so the slope is nonzero. Then more than $N$ values would lie in a block of length $N$.
+\end{proof}
+
+\section{A sharp loss with a prescribed relative error}
+
+\begin{theorem}\label{one}
+Fix $0<\delta<1/5$. For arbitrarily large $N$ there is a family $\mathcal A_N$ as above, satisfying for \emph{every} $m\ge1$
+\[
+ r(m)\le R_{\mathcal A_N}(m)\le (1+\delta)r(m).
+\]
+It has genuine laws on any $\lfloor 1/(8p)\rfloor$ sites and positive moment matrices on all finite sets through order $d_N$, where
+\[
+ p=(1+\delta)\beta_N,\qquad
+ d_N=\left\lfloor\frac{L(N)}{200\log(100+L(N))}\right\rfloor .
+\]
+Yet $R_{\mathcal A_N}(N)=Np$ and $R_{\mathcal A_N}(2N)=r(2N)$. In particular
+\[
+ \frac{R_{\mathcal A_N}(2N)}{2R_{\mathcal A_N}(N)}
+             \longrightarrow\frac{1}{1+\delta},
+ \qquad \frac{r(2N)}{2r(N)}\longrightarrow1 .
+\]
+\end{theorem}
+\begin{proof}
+Take sufficiently late records and the single generator of length $N$. Here $d_N\to\infty$ and $70d_N\log(100d_N)\le (70/200)L(N)$ for all sufficiently large $N$, so Theorem~\ref{thm:pos} applies. We have $p/\rho(N)\to1+\delta$. The second part of Lemma~\ref{products} holds uniformly for $\lambda\le2$, by its proof. Thus lists of length at least two are dominated by $r(m)$. For a single copy, pull back the covering law of probability $\beta_N$ from Section 7. The total is at most $p r(m)/\beta_N$. The empty list gives precisely free indicators. This proves the two-sided estimate.
+
+At $N$ the whole block attains $Np>r(N)$ and no list can do better. At $2N$ Lemma~\ref{rigid} bounds the single-copy value by $(5(2N)/6+1)p$, strictly below $r(2N)$ eventually because $(5/6)(1+\delta)<1$. The claimed limits follow. The loss is sharp under the two-sided estimate at these lengths, which already implies the lower ratio bound $r(2N)/(2(1+\delta)r(N))$.
+\end{proof}
+
+The family depends on the test length. This matters if a proposed argument allows its threshold to depend on the entire family. We next give one family with infinitely many losses.
+
+\section{One family and an arbitrarily slow allowance}
+\begin{theorem}\label{many}
+Fix $d\ge2$, a site count $C\ge3$, and any function $A(m)\ge1$ tending to infinity. There is a single family $\mathcal A$ with positivity of order $d$ and genuine laws on any $C$ sites, containing all free indicators and closed under the ordered substitutions, with
+\[
+ \begin{gathered}
+     r(m)\le R_{\mathcal A}(m)\le A(m)r(m)\qquad(m\ge1),\\
+     \log(m/R_{\mathcal A}(m))\sim L(m),\qquad
+     \liminf_m \frac{R_{\mathcal A}(2m)}{2R_{\mathcal A}(m)}\le\frac56 .
+ \end{gathered}
+\]
+\end{theorem}
+\begin{proof}
+Decrease $A(m)$ if necessary to $\min(A(m),\exp(\sqrt{L(m)}))$, which still tends to infinity. Set $\lambda_i=16^i$ for $i\ge1$. Choose $m_i$ so $A(m)\ge6\lambda_i$ for all $m\ge m_i$. Then recursively choose increasingly late records $N_i\ge m_i$ with the bounds of Lemma~\ref{products}, and
+\[
+ p_i=\lambda_i\rho(N_i)\le
+ \min\big((100d)^{-70d},1/(8C),\min_{1\le m\le m_i}\rho(m)\big),
+ \qquad p_i\le p_{i-1}/10\quad(i>1).
+\]
+These choices follow from \eqref{coarse}. For a nonempty list with largest index $t$, use the pointwise bound $p_t$ for $m<m_t$, then Lemma~\ref{products} for $m\ge m_t$. This proves the global estimate and therefore the logarithmic equivalent.
+
+At $N_i$ a whole block gives $N_ip_i$. At $2N_i$, older lists give at most $6\lambda_{i-1}r(2N_i)\le(6/16)2N_ip_i$ for $i>1$, including the empty list. A later label gives pointwise at most $p_i/10$. A list containing $i$ and at least one other occurrence has value at most $p_i p_1$ pointwise. The remaining single copy is controlled by Lemma~\ref{rigid}. This proves the limit inferior.
+\end{proof}
+
+\paragraph{The two-draw test.}
+Set $w_t(j)=t/((t+j)(t+j+1))$ on $j\ge0$ and let $V(t),U(t)$ be the largest expectations of a profile at one draw and at the sum of two independent draws, respectively. Compactness and uniformly summable tails at fixed $t$ give maxima. Translation closure makes $b_i(u)=1-\sum_j w_t(j)u(i+j)/V(t)$ nonnegative. At $N=N_i$, eventually $R_{\mathcal A}(2N)\le(1-\epsilon)2Np_i$ for $\epsilon=1/8$, while $V(t)\ge p_iN/(t+N)$. Hence for $0<t\le\epsilon N/4$,
+\[
+ 1-U(t)/V(t)=\min_u\sum_i w_t(i)b_i(u)
+ \ge w_t(2N)(2N-R_{\mathcal A}(2N)/V(t))
+ \ge \epsilon t/(8N).
+\]
+Indeed sum $b_i$ over $1\le i\le2N$ and apply the interval bound for each $j$. The bracket is at least $\epsilon N$, and $(t+2N)(t+2N+1)\le8N^2$ for large $N$. Every fixed window ratio $K>1$ thus has late windows $[\epsilon N/(4K),\epsilon N/4]$ with gap at least $\epsilon^2/(32K)$ throughout.
+
+\paragraph{Scope.}
+The results rule out a deduction using only the listed axioms, even with the quantitative comparisons specified above. The use of $r$ in choosing the models is deliberate. They are counterexamples to implications between properties, and provide no formula for $r$. The question of exceptional losses for actual extremizers remains open.
+
+
+\section{Imposing an exact cardinality}
+A natural strengthening is to ask for a formal solution with an exact cardinality. It is possible to impose all consequences of that equation through the tested degree. The next result concerns a finite ambient set $B$ in either group of Theorem~\ref{thm:pos}. Write $T=\sum_{x\in B}X_x$ and $N=|B|$. Products are reduced by $X_x^2=X_x$ throughout.
+
+\begin{theorem}\label{slice}
+Fix $d\ge2$, $D=2d+2$, $R=100D$ and $p=R^{-70D}$. Assume $N\ge R^{120D}$. For every integer $m$ with $2d\le m\le pN/128$ there is an array with expectation functional $\mathcal L$ such that
+\[
+ \begin{aligned}
+  \mathcal L(1)&=1,&
+  \mathcal L(X_S)&=0 &&(S\ {\rm nonfree}),\\
+  \mathcal L(|g|^2)&\ge0 &&&(\deg g\le d),\\
+  \mathcal L((T-m)g)&=0 &&&(\deg g\le2d-1).
+ \end{aligned}
+\]
+It has genuine free laws on any $\lfloor N/(16m)\rfloor$ or fewer sites. When $B$ is the full vector space it is translation invariant and each singleton has value $m/N$.
+\end{theorem}
+
+\paragraph{The issue.}
+A lower bound on the expectation of $T$ alone does not imply positivity after imposing the equation $T=m$. We first prove a lower bound on $T$ against squares. We then use sampling without replacement, defined algebraically, to obtain the cardinality equation.
+
+\begin{lemma}\label{weighted}
+Let $\mathcal E$ be the functional of Theorem~\ref{thm:pos} at order $D$ and parameter $p$ as in Theorem~\ref{slice}. For $\deg g\le D-1$,
+\[
+            \mathcal E(T|g|^2)\ \ge\ (pN/64)\mathcal E(|g|^2).
+\]
+\end{lemma}
+\begin{proof}
+We may discard nonfree monomials of $g$, since all their multiples are killed. Write $B_0(g)$ for the true mean square before erasing nonfree requests. It samples the field in Section 3 and then, conditionally, independent Boolean variables with means $q_i=pF_i$. For a polynomial supported on free monomials of degree at most $D$, the comparison at the end of Section 5 gives
+\begin{equation}\label{compare}
+       \tfrac12 B_0(g)\le\mathcal E(|g|^2)\le2B_0(g).
+\end{equation}
+
+\paragraph{Conditionally independent variables.}
+Condition on $F$. In the orthonormal product basis of the centered variables $(X_i-q_i)/\sqrt{q_i(1-q_i)}$ write $g$ with coefficients $a_S$. Only sizes at most $D-1$ occur. Multiplication by $X_i$ has diagonal entries $q_i,1-q_i$ and off-diagonal entries $\sqrt{q_i(1-q_i)}$ in the two one-site basis elements. Hence the conditional quadratic form of $T$ has diagonal part at least $Q\sum_S|a_S|^2$ for $Q=\sum_i q_i$. The magnitude of the off-diagonal part is at most
+\[
+ 2\sum_{S,i\notin S}\sqrt{q_i}\,|a_S a_{S\cup\{i\}}|
+       \le2\sqrt{QD}\sum_S|a_S|^2 .
+\]
+Each larger set is counted at most $D$ times. Since $Q\ge pN/2\ge16D$, averaging gives
+\[
+              \sum_x B_0(X_xg)\ge(pN/4)B_0(g).
+\]
+
+\paragraph{Removing incompatible terms.}
+Let $g_x$ consist of just those terms of $g$ for which $S\cup\{x\}$ is nonfree. We claim
+\begin{equation}\label{removal}
+                \sum_x B_0(g_x)\le R^{32D}B_0(g).
+\end{equation}
+For each size $s\le D-1$ order the $s$ sites, with weight $1/s!$. Incompatibility is the union of at most $3D^2$ equations in these sites and $x$, each involving two different positions and having coefficient $\pm1$ or $\pm2$ at $x$. Equality forces three distinct values, by injectivity of doubling. Apply the independent-row expansion of Section 5 on $s+1$ variables and subtract the avoidance indicator from one. Across all sizes at most
+\[
+              (D+1)\sum_{j=0}^D\binom{3D^2}{j}\le R^{4D}
+\]
+nonempty terms remain. For each, the required labels of the ordered sites have the form $y=(c_i x)_i$ with the first coefficient nonzero and injective on $\G$. Thus summing over $x$ is bounded by summing over all labels.
+
+Explicitly, take $z_S$ to be the coefficient of $X_S$ in $g$ times $p^{|S|}$, and $z_x$ its restriction to the monomials of $g_x$. For each common set $A$, $\sum_S (z_x)^A_S F_S$ is a signed sum of the $\Phi_{K,y}(z^A)$ just described, with factorial divisors. Cauchy--Schwarz on the at most $R^{4D}$ terms and Lemma~\ref{tag} at order $D$ give
+\[
+              \sum_x \cN((z_x)^A)\le R^{28D}\cN(z^A).
+\]
+Use \eqref{base} for $B_0$ with $W_A$ between $(4p)^{-|A|}$ and $(2/p)^{|A|}$. The cost at most $8^D$ is covered by \eqref{removal}.
+
+Now $X_x(g-g_x)$ has only free monomials and degree at most $D$. Boolean reduction and erasure give
+\[
+\begin{aligned}
+ \mathcal E(T|g|^2)
+ &=\sum_x\mathcal E(|X_x(g-g_x)|^2)\\
+ &\ge\tfrac12\sum_x B_0(X_x(g-g_x))\\
+ &\ge\tfrac14\sum_x B_0(X_xg)-\tfrac12\sum_x B_0(g_x)\\
+ &\ge (pN/32) B_0(g)\ge(pN/64)\mathcal E(|g|^2).
+\end{aligned}
+\]
+Here the third line uses $|u-v|^2\ge |u|^2/2-|v|^2$ and $|X_x|\le1$ under the true law. The last uses $pN\ge R^{50D}$.
+\end{proof}
+
+\section{Sampling identities and the proof of Theorem~\ref{slice}}
+Use $(a)_j=a(a-1)\cdots(a-j+1)$ for a falling factorial and $a^{\overline j}$ for a rising factorial. Empty products are one. Put $k=2d$ in this section, let $Z=\mathcal E((T)_k)$, and define
+\begin{equation}\label{slicef}
+ \mathcal L(X_S)=\frac{(m)_s}{Z}
+        \mathcal E\big[X_S(T-s)_{k-s}\big]\qquad(s=|S|\le k).
+\end{equation}
+For larger requests set the value to zero. There is no cardinality condition beyond the stated degree.
+
+\paragraph{Counting completions.}
+In the Boolean algebra $X_S(T-s)_{k-s}$ is a sum of monomials for ordered choices of $k-s$ additional distinct sites outside $S$. One may check this at each Boolean assignment or multiply successively by the number of remaining occupied sites. In particular $Z>0$, since there exist free $k$-sets. To see existence and a useful uniform estimate, condition on the field and draw the remaining sites independently with probabilities $F_i/\sum_j F_j\le 3/N$. At each step, given success so far, at most $k+3\binom{k}{2}$ sites would cause repetitions or triples. Thus for every free initial $S$, the probability of a valid completion is at least $1-3k(k+3\binom{k}{2})/N>1/2$.
+
+The expectation in \eqref{slicef} sums weights $p^k\E F_U$ of valid completions $U$ with their orderings. For $s<k$, the ratio of the analogous completion sums starting with $S\cup\{i\}$ and $S$, for $i\notin S$, is the probability that the next site is $i$ under these weights. Conditional on the field it is at most $6/N$ by the preceding estimate. This bound survives averaging with the denominator weights. Consequently
+\[
+            \mathcal L(X_{S\cup\{i\}})\le (6m/N)\mathcal L(X_S)
+\]
+including the cases of zero requests and $s\ge k$. On at most $N/(16m)$ sites inclusion-exclusion as in Section 5 is valid since $\exp(6/16)<2$. In the full vector space translation invariance of \eqref{slicef} is immediate.
+
+\paragraph{Cardinality and homogenization.}
+Summing over the next site outside $S$ in \eqref{slicef} gives
+\[
+          \sum_{i\notin S}\mathcal L(X_{S\cup\{i\}})
+                           =(m-s)\mathcal L(X_S)\qquad(s<k).
+\]
+This proves the cardinality identities and the singleton assertion in the transitive case. For $s<d$, replace $X_S$ by
+$(m-s)^{-1}\sum_{i\notin S}X_{S\cup\{i\}}$. The difference is a multiple of $T-m$ with multiplier of degree at most $d-1$, so it has zero inner product with every polynomial of degree at most $d$ under $\mathcal L$. Repeating, it suffices to test homogeneous multilinear polynomials with all terms of size $d$.
+
+\paragraph{Positivity.}
+For two such sets $S,S'$ put $h=|S\cap S'|$. Then
+\[
+ \mathcal L(X_S X_{S'})
+ =\frac{(m)_{2d}}Z\mathcal E\left[
+ X_S X_{S'}\,\frac{(T-2d+1)^{\overline h}}{(m-2d+1)^{\overline h}}\right].
+\]
+For $b=m-2d+1>0$ the needed polynomial identity is
+\begin{equation}\label{newton}
+ \frac{(b+x)^{\overline h}}{b^{\overline h}}
+       =\sum_{j=0}^h\binom hj\,\frac{(x)_j}{b^{\overline j}} .
+\end{equation}
+Indeed the $j$th forward difference of $(b+x)^{\overline h}$ at $x=0$ is $(h)_j(b+j)^{\overline{h-j}}$, by telescoping the product one step at a time. Use the binomial polynomial basis.
+
+Let $g=\sum_{|S|=d}a_S X_S$, $g_A=\sum_{S\supseteq A}a_S X_S$. Counting $j$-subsets of the intersection and using \eqref{newton} at $x=T-m$ gives
+\[
+ \mathcal L(|g|^2)=\frac{(m)_{2d}}Z
+       \sum_{j=0}^d\frac{1}{b^{\overline j}}
+       \sum_{|A|=j}\mathcal E\big[(T-m)_j |g_A|^2\big].
+\]
+Put $u=pN/64$. Each factor $T-m-i$ here equals $(T-u)+(u-m-i)$ with $u-m-i\ge0$ since $0\le i<d$ and $2d\le m\le u/2$. Expand. For an even power $2a$ of $T-u$ use positivity on the square of $(T-u)^a g_A$. For an odd power $2a+1$ use Lemma~\ref{weighted} on the same polynomial. Its degree is at most $d+\lfloor d/2\rfloor\le D-1$. All summands are nonnegative. This proves Theorem~\ref{slice}.
+
+\section{A generator with an exact size and an exceptional scale}
+We can impose the cardinality identities on the generator in Theorem~\ref{one}, with rounding. We give the details because the comparisons of densities use actual integer lengths.
+
+Take arbitrarily late records $n$ and set $Y=\lceil n\log(2n)\rceil$. There is a prime $N$ between $Y$ and $2M$ for $M=\lceil Y(\log Y)^2\rceil$, at all sufficiently large $Y$. Indeed the exponent of any prime $q$ in $\binom{2M}{M}$ is a sum of differences $\lfloor2M/q^i\rfloor-2\lfloor M/q^i\rfloor$ each at most one, so its prime-power contribution is at most $2M$. If all primes were at most $Y$, this would give
+\[
+              4^M/(2M+1)\le\binom{2M}{M}\le(2M)^Y ,
+\]
+impossible by taking logarithms.
+
+For $N\le h\le N\lceil\log(2N)\rceil$, \eqref{forward} at $n$ and \eqref{coarse} imply $L(h)\le L(n)+o(1)$ uniformly. Conversely splitting into blocks of length $n$ gives $\rho(h)\le(1+n/h)\rho(n)$. Thus $L(h)=L(n)+o(1)$ and the same translated-interval probability $\beta_N$ satisfies $\beta_N/\rho(N)\to1$. Also for any $M'\ge N$,
+\[
+      L(M')\le L(n)+\frac{3L(n)}{4\log(2n)}
+                                \big(\log(N/n)+\log(M'/N)\big).
+\]
+Applied to $M'=(2N)^a$ for $a\ge2$, the constant and linear terms yield
+\[
+      L((2N)^a)\le L(N)+1+\tfrac45(a-1)L(N)
+\]
+uniformly in $a$ for sufficiently late records. In fact $\log(N/n)=O(\log\log n)$, $L(N)/L(n)\to1$ and $\log(2N)/\log(2n)\to1$. This is enough for the repeated-copy part of Lemma~\ref{products}, since $2e(1+\delta)^a\exp(-(a-1)L(N)/5)\to0$ uniformly over $a\ge2$.
+
+Set $m=\lfloor(1+\delta)\beta_N N\rfloor$ and use Theorem~\ref{slice} on $\F_N$ at order $d=d_N$ of Theorem~\ref{one}. Indeed $D=2d_N+2$ gives $70D\log(100D)\le0.8L(N)$ eventually and $120D\log(100D)=O(L(N))=o(\log N)$. These imply the hypotheses, including $2d_N\le m\le pN/128$. Read the sites in their integer order in $[0,N)$. Every ordinary progression there is a modular one. Use this block as the sole generator. It has constant singleton value $m/N$, genuine laws up to $\lfloor N/(16m)\rfloor$ sites and the cardinality identities through degree $2d_N$. All the interval conclusions of Theorem~\ref{one} hold with $Np$ there replaced by $m$. In particular $R_{\mathcal A_N}(N)=m$ and $R_{\mathcal A_N}(2N)=r(2N)$. No assertion of a common cardinality for unrelated substituted arrays is needed.
+
+\paragraph{Interpretation.}
+The fixed-size array can be constrained to satisfy the progression equations on a prime cyclic group and still overestimate the interval maximum by a fixed relative amount. Its entries are expectations in a truncated algebra. The argument does not furnish a distribution on free sets of size $m$, which would contradict the definition of the interval maximum at the chosen lengths.
+\end{document}

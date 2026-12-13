@@ -1,0 +1,752 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\title{A three-term progression bound by posterior sampling}
+\author{Offline research on Erd\H{o}s problem 142}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that the maximum density of a set in the first $N$ positive integers
+without a nonconstant three-term arithmetic progression is at most
+$\exp[-c(\log N/\log\log N)^{1/5}]$ for all sufficiently large $N$.
+The main lemma smooths a convolution by repeatedly estimating a common
+shift from independent noisy observations. The entropy gain of one
+summand controls the error. That of the other controls how much
+information is needed in later stages. A pair of truncation levels
+allows the logarithmic factor in the sampling cost to be absorbed
+by a larger density increment.
+\end{abstract}
+
+\section{Statement and local framework}
+Let $r_3(N)$ be the maximum cardinality of a subset of
+$\{0,\ldots,N-1\}$ with no triple $x,x+d,x+2d$ for $d>0$.
+All logarithms are natural.
+
+\paragraph{Theorem.}
+There is an absolute $c_*>0$ such that for all sufficiently large $N$,
+\[
+ r_3(N)\le N\exp\!\left(-c_*
+            \left(\frac{\log N}{\log\log N}\right)^{1/5}\right).     \tag{1}
+\]
+This is the one-sided estimate (U110) in the longer manuscript.
+We give the argument here from first principles. Determining the
+asymptotic size to relative precision remains open.
+
+Write $M=2N+1$, $G=\mathbb Z/M\mathbb Z$ and embed an extremizer
+$A$ in $G$. Every second difference of three elements of $A$
+has absolute value less than $M$, so a modular triple in $A$ is
+constant. We write $\int f=M^{-1}\sum_{x\in G}f(x)$,
+$\chi_\xi(x)=e^{2\pi i\xi x/M}$,
+$\widehat f(\xi)=\int f\overline{\chi_\xi}$, and
+$(f*g)(x)=\int f(y)g(x-y)\,dy$.
+Here $dy$ denotes normalized counting measure, and $f^{*m}$ denotes
+an $m$-fold convolution. For real functions put
+$(f\circ g)(h)=\int f(x)g(x+h)\,dx$.
+Summing the finite geometric series gives
+$\int\chi_\xi\overline{\chi_\gamma}=1_{\xi=\gamma}$.
+The $M$ characters therefore form an orthonormal basis.
+In particular Parseval holds, convolution multiplies coefficients,
+and $\widehat{f\circ g}=\overline{\widehat f}\,\widehat g$.
+
+\paragraph{Intervals in several characters.}
+Write $\|t\|$ for distance to the nearest integer. For a list
+$\Gamma$ of $r\ge1$ frequencies let
+\[
+ B(\Gamma,v)=\{x:\|\xi x/M\|\le v\text{ for all }\xi\in\Gamma\}.
+\]
+Write $\mu_S=1_S/(|S|/M)$ for nonempty $S$, and use normalized
+convolution. For $0<v\le1/8$ the mass of $B(\Gamma,v)$ is at least
+$(v/2)^r$. To see this, partition all the character circles into $\lceil1/v\rceil$
+equal intervals and take differences within a largest joint cell.
+Also $|B(\Gamma,2v)|\le 9^r |B(\Gamma,v/2)|$ by subdividing the $r$
+coordinate intervals of the larger set into pieces of length at most
+$v/2$ and applying the same difference argument within each cell.
+
+Given $0<\varepsilon<1/100$, a rank cap $R\ge r$ and any $0<v_0\le1/8$,
+one can choose $v\in[v_0/2,v_0]$ such that, for
+$\lambda=\varepsilon/(100R)$,
+\[
+ |B(\Gamma,(1+\lambda)v)\setminus B(\Gamma,(1-\lambda)v)|
+                        \le \varepsilon |B(\Gamma,v)|.              \tag{2}
+\]
+For the proof average the logarithm of the outer/inner size ratio over
+$\log v\in[\log(v_0/2),\log v_0]$. Equivalently integrate the increments
+of the nondecreasing function $t\mapsto\log |B(\Gamma,e^t)|$. Each
+positive jump contributes on a set of length at most
+$\log((1+\lambda)/(1-\lambda))\le3\lambda$. The total variation on
+this enlarged range is at most $2r\log9$, by the factor-four comparison
+twice (or the same subdivision at the two endpoints). Division by
+$\log 2$ bounds the average by $20r\lambda$. At a point where the log ratio is no larger than
+this bound, exponentiating gives (2). In particular a displacement
+with all coordinates at most $\lambda v$ changes $\mu_B$ by at most
+$2\varepsilon$ in normalized $L^1$. We need this one prescribed
+relative displacement scale only.
+
+
+Call such a width regular. Throughout use $\varepsilon=10^{-9}$
+and the same rank cap $R$ unless a smaller error is specified for
+an auxiliary set. Write $B^+=B(\Gamma,(1+\lambda)v)$.
+We call $B(\Gamma,v)$ a Bohr set. For an invertible scalar $k$ the dilate $kB$ of $B=B(\Gamma,v)$ has
+the same width with frequencies divided by $k$, so it inherits
+regularity. The rank is the length of the frequency list.
+
+\paragraph{The local test.}
+Let the points of $A$ in a translate of a regular parent $B(\Gamma,v)$
+have indicator $I$ on $G$ and relative density $a>0$ on this translate.
+Write $L=\log(4/a)$, $c=10^{-7}$, $U=(1+c)a$. Choose $B_0$ on
+$\Gamma$ by (2) with initial width $\lambda v/8$, put
+$B_1=2B_0=B(\Delta,v_1)$ with $\Delta=\Gamma/2$, and write
+$\beta=|B_1|/M$. Choose $V=B(\Delta,w)$ by (2) with initial width
+$\lambda v_1/8$. We assume $|B_1|\ge100/a^3$.
+If any translate of $B_0,B_1,V$ or $V/2$ has $I$-density above $U$,
+we have an increment at unchanged rank. Otherwise let
+$K=\mu_V\circ\mu_V$ and, for a center $z$ in the parent translate, put
+\[
+  \begin{gathered}
+   f(s)=1_{B_1}(s)I(z+s),\quad
+   g(s)=1_{B_1}(s)I(z+s/2),\\
+   x_z=\beta^{-1}\int f,\qquad y_z=\beta^{-1}\int g,\qquad
+   b_z=\int K(h)I(z+h)\,dh .
+  \end{gathered}
+\]
+All three quantities are at most $U$, using the test on $V$ twice
+by averaging translates for the last quantity.
+The local translate tests also control the occupied part of each boundary. In fact
+$I*\mu_{L'}\le U$ for a tested symmetric set $L'$ gives
+$\int_E I\le U|E+L'|/M$ for every $E$, since every contribution from
+$I1_E$ to its convolution with $\mu_{L'}$ remains in $E+L'$.
+All displacements defining $x_z,y_z,b_z$ have original $\Gamma$
+coordinates at most $\lambda v/4$. For $B_1=2B_0$ this uses the
+width of $B_0$ being at most $\lambda v/8$, and for $V+V$ the
+$\Gamma$ coordinates are at most twice the $\Gamma/2$ coordinates.
+The resulting lost points of the parent translate belong to its
+inner boundary strip of width $\lambda v/4$. Adding $L'=B_0$ keeps
+that strip inside the shell in (2), whose relative size is at most
+$\varepsilon$. Hence each local average has mean at least
+$a-U\varepsilon$ over parent centers. Since all three are at most
+$U$, choose a common $z$ where each shortfall is at most
+$3(ca+U\varepsilon)<10^{-6}a$. Dropping the subscripts, we have
+$0.999a\le x,y,b\le U$, and
+\[
+ b=\int K(h)I(z+h),\qquad
+ \int K(h)I(z+h)(f\circ g)(h)\le1/M .
+\]
+Indeed any contributing $s$ gives a triple $z+s,z+(s+h)/2,z+h$,
+forcing $s=h$. The $\Delta=\Gamma/2$ coordinates of $h\in V+V$ have
+magnitude at most $\lambda v_1/4$, where $v_1$ is the width of $B_1$.
+The part of $B_1$ lost on shifting by $h$ lies in an inner strip
+that still lies inside the (2) shell after adding $V$. Both functions
+$s\mapsto I(z+s)$ and $s\mapsto I(z+s/2)$ have average at most $U$
+on every translate of $V$, the second by the direct test on $V/2$.
+Thus the lost mass of $f$ or $g$ is at most $U\varepsilon\beta$.
+Putting
+$f_0=f-x1_{B_1}$ and $g_0=g-y1_{B_1}$, we have
+\[
+    f_0\circ g_0(h)=f\circ g(h)-xy\beta+O(a^2\varepsilon\beta)
+                 \quad (h\in V+V).
+\]
+Indeed the two mixed terms before multiplication by $x$ or $y$ are
+$x\beta+O(U\varepsilon\beta)$ and $y\beta+O(U\varepsilon\beta)$,
+and $1_{B_1}\circ1_{B_1}=\beta+O(\varepsilon\beta)$ there.
+Together these errors cost at most $3U^2\varepsilon\beta$.
+Under the probability measure with density $K(h)I(z+h)/b$, the mean of
+$|f_0\circ g_0|$ is at least $0.9a^2\beta$. Here $1/(bM)\le0.011a^2\beta$ by our size assumption.
+Thus for every even
+$p\ge 1000\log(4/a)$, Jensen gives
+\[
+              \|f_0\circ g_0\|_{L^p(K)}
+                    \ge b^{1/p}\,0.9a^2\beta\ge0.8a^2\beta.        \tag{3}
+\]
+
+Expand the $p$th moment into ordered frequency tuples. Its weight at
+$(\xi_1,\ldots,\xi_p)$ is $\widehat K(-\sum_i\xi_i)\ge0$, since
+$K=\mu_V*\mu_V$ with $V=-V$. Cauchy--Schwarz on these tuples gives
+\[
+ \|f_0\circ g_0\|_{L^p(K)}^2
+       \le\|f_0\circ f_0\|_{L^p(K)}\,\|g_0\circ g_0\|_{L^p(K)} .
+\]
+Choose $\varphi=f$ or $g$ with the larger autocorrelation norm above, write $d=x$ or $y$, and set
+$X=(\varphi_0\circ\varphi_0)/(d^2\beta)$ with
+$\varphi_0=\varphi-d1_{B_1}$. Then $\|X\|_{L^p(K)}\ge1/3$.
+Each integer moment $\int K X^j$ is nonnegative, including for odd
+$j$, by the same Fourier expansion, since $\widehat X\ge0$.
+Take the least even $p\ge1000\log(4/a)$ and $q_*=32p$. In the binomial
+expansion of $\int K(1+X)^{q_*}$ retain the term of degree $p$. Since
+$\binom{q_*}p\ge(q_*/p)^p$, this yields
+$\|1+X\|_{L^{q_*}(K)}\ge(32/3)^{1/32}>1.07$. As with the mixed
+correlation, on the support of $K$ we have
+$|(\varphi\circ\varphi)/(d^2\beta)-(1+X)|\ll\varepsilon$.
+Consequently
+\[
+          \|\varphi\circ\varphi\|_{L^{q_*}(K)}\ge1.06d^2\beta .         \tag{4}
+\]
+
+\paragraph{Concentrating a tilted moment.}
+Put $L=\log(4/a)$, $Z=(\varphi\circ\varphi)/(d^2\beta)$,
+$M_q=\int K Z^q$, and $\psi(q)=\log M_q$ for positive $q$.
+The function $\psi$ is convex by H\"older. Set $p_0=10000$ and
+$q_j=q_*+jp_0$ for $j\ge0$. For $j\ge1$ define
+$s_j=(\psi(q_j)-\psi(q_{j-1}))/p_0$. Convexity and $M_0=1$
+(with $Z^0=1$) imply $s_j\ge\psi(q_*)/q_*\ge\log(1.06)$
+by (4). Also $Z\le 1/d$ so $s_j\le\log(1/d)\le L$.
+The $s_j$ are nondecreasing. Thus for some $1\le j\le\lceil L+2\rceil$
+one has $s_{j+1}-s_j\le1$, by telescoping. Fix this index,
+write $q=q_j=O(L)$ and $b_*=e^{s_j}$. With respect to the tilted
+probability measure $d\nu=KZ^q/M_q$ in normalized counting measure,
+\[
+ \Pr_\nu(Z<b_*/1.005)\le1.005^{-p_0},\qquad
+ \mathbb E_\nu Z\le e b_* .
+\]
+Indeed, the $Z^{q}$-mass of the lower tail is at most
+$(b_*/1.005)^{p_0}M_{q-p_0}$, and
+$M_q/M_{q-p_0}=b_*^{p_0}$. Convexity gives
+$\psi(q+1)-\psi(q)\le s_{j+1}\le s_j+1$ for the second assertion.
+
+\paragraph{Selecting many pairs with a common difference condition.}
+Fix this $q$, let $S=\{Z\ge b_*/1.005\}$ and put
+$\beta_+=|B_1+V|/M\le(1+\varepsilon)\beta$. Take independent
+$s_1,\ldots,s_q$ uniform on $B_1+V$, and keep
+\[
+             Y=\{v\in V:\varphi(s_i+v)=1\text{ for every }i\}.
+\]
+For $v,v'\in V$ the probability that both survive is exactly
+$(\varphi\circ\varphi(v'-v)/\beta_+)^q$. Every contributing $s_i$
+automatically lies in $B_1-v\subset B_1+V$. Write $D_Y=|Y|/|V|$.
+The distribution of $v'-v$ for uniform independent $v,v'\in V$ is $K$.
+Thus $A_*=\mathbb E D_Y^2=(d^2\beta/\beta_+)^q M_q>0$.
+Give each draw of $Y$ weight $D_Y^2/A_*$ times its original
+probability. Under this new law $Y$ is nonempty almost surely. For
+every nonnegative function $g$, its expected mean $g(y-y')$ over
+independent $y,y'\in Y$ is exactly $\int K Z^q g/M_q$, by the pair
+survival formula. For $g=1_{S^c}$ and $g=Z$ these quantities are
+bounded by the two tilted estimates above. Further, the new probability of
+$D_Y^2<A_*/4$ is at most $1/4$, by its defining weight. Markov's
+inequality twice and $1000\cdot1.005^{-p_0}<1/4$ now give a common draw
+with $D_Y^2\ge A_*/4$, at most $0.001$ of pair differences outside
+$S$, and pair mean of $Z$ at most $4e b_*$. In particular,
+with $\delta=D_Y$ and $B_0'=\mathbb E_{y,y'\in Y}
+(\varphi\circ\varphi)(y-y')$, we have
+\[
+ \log(4/\delta)\ll q L\ll L^2,\qquad
+ \mathbb P_{y,y'\in Y}(y-y'\in S)\ge0.999,\qquad
+ B_0'\le4e b_*d^2\beta.                                    \tag{5}
+\]
+
+\section{Reusing the conditional distribution of a shift}
+\label{sec:official142-posterior-sampling}
+
+We now prove the sampling lemma. During an
+initial sequence of steps we smooth both summands. The growth in
+entropy of the first summand controls the change in the law of
+their sum. The growth in entropy of the second pays for the
+information needed to choose the next distribution of the shift.
+Only the final step contributes a frequency list. We first prove
+the estimate for general probability laws.
+
+\paragraph{One observation scheme.}
+Use normalized counting measure for densities on the finite
+abelian group, and write $\mathsf h(p)$ for the entropy of the point
+probabilities of a law of density $p$. Thus
+$\mathsf h(p)=-\sum_x(p(x)/M)\log(p(x)/M)$, with $0\log0=0$.
+For random variables use the entropy of their laws. Conditional
+entropy means the average entropy of the conditional law.
+Writing a joint probability as a marginal times a conditional
+probability gives the chain rule
+$\mathsf h(X,Y)=\mathsf h(X)+\mathsf h(Y\mid X)$.
+By concavity of $-t\log t$, conditioning can only decrease
+entropy on average, and uniform probabilities maximize entropy
+on a fixed support. Thus entropy is subadditive and bounded by
+the log support size. Mutual information is
+$\mathsf h(X)-\mathsf h(X\mid Y)$, symmetric by the chain rule.
+Use $\|p-q\|_{\rm TV}
+=\tfrac12\int|p-q|$, equivalently the supremum of changes in
+event probabilities. Convolution by any probability density
+contracts this distance by averaging translates.
+
+Fix a nonempty set $W$. For a prior density $\sigma$ on $W$ and
+a noise density $b$ on the group put
+\[
+   K(\sigma)=\log|W|-\mathsf h(\sigma),\qquad
+   e_b(\sigma)=\mathsf h(b*\sigma)-\mathsf h(b).
+\]
+Both quantities are nonnegative. Draw a shift $v$ of law $\sigma$
+and observe $v+y_1,\ldots,v+y_\ell$ with independent noise
+points of law $b$, independent of $v$. Let $U$ be the random
+conditional density of $v$ given these observations. Use the
+deterministic probability kernel $H=\mathbb E(U\circ U)$.
+Then for any probability densities $p,b$,
+\[
+ \begin{aligned}
+   \mathbb E K(U)&\le K(\sigma)+\ell e_b(\sigma),\\
+   \mathbb E e_b(U)&\le\mathsf h(b*H)-\mathsf h(b),\\
+   2\ell\,\|p*b-p*b*H\|_{\rm TV}^2
+            &\le\mathsf h(p*H)-\mathsf h(p).
+ \end{aligned}                                                       \tag{6}
+\]
+The first inequality expands the difference as the information
+in the tuple about $v$. The entropy of the tuple is at most the
+sum $\ell\mathsf h(b*\sigma)$ of its marginal entropies. Given
+$v$ it equals $\ell\mathsf h(b)$. For the second inequality,
+write $\widetilde U(x)=U(-x)$. Concavity of entropy gives
+\[
+   \mathsf h(b*H)\ge\mathbb E\mathsf h(b*U*\widetilde U)
+                          \ge\mathbb E\mathsf h(b*U),
+\]
+since an extra convolution averages translates. For the third,
+resample $v'$ independently from the posterior. The new noise
+tuple $(v+y_i-v')_i$ again has the original product law.
+We give the one-step proof in detail.
+
+Take a random $S_i$ of law $p$, independent of the experiment, and
+put $S_{i+1}=S_i+v'-v$. Write $\boldsymbol y'=\boldsymbol y+v-v'$.
+Fix any event $T$ and put $D=1_T$,
+$g(x)=\mathbb E_{y\sim b}D(x+y)$. For a tuple $\boldsymbol y$, define
+$g_{\boldsymbol y}(x)=\ell^{-1}\sum_j D(x+y_j)$.
+Pointwise we have
+$g_{\boldsymbol y}(S_i)=g_{\boldsymbol y'}(S_{i+1})$.
+The mean on the left is $\mathbb E g(S_i)$. The argument and
+tuple on the right may be dependent, but their mutual information
+is at most
+\[
+ \begin{aligned}
+ I_i&=\mathsf h(S_{i+1})-\mathsf h(S_{i+1}\mid\boldsymbol y')\\
+    &\le\mathsf h(S_{i+1})-\mathsf h(S_i).
+ \end{aligned}
+\]
+Indeed conditioning further on $v,v'$ leaves a translate of the
+law of $S_i$. Conditioning decreases entropy by concavity of
+$-x\log x$, which also gives the entropy bound by log support size.
+
+For clarity, temporarily let $p$ be the joint probability of
+$(S_{i+1},\boldsymbol y')$ and $q$ the product of its marginals.
+Then $\sum p\log(p/q)=I_i$ by expansion. For any real statistic $D'$
+and $a_1>0$, Jensen's inequality for the logarithm gives
+$a_1\mathbb E_pD'\le I_i+\log\mathbb E_q e^{a_1D'}$, by averaging
+$\log(e^{a_1D'}q/p)$ on the support of $p$. Under $q$ the statistic
+$D'=g_{\boldsymbol y'}(S_{i+1})-g(S_{i+1})$ has log moment
+generating function at most $a_1^2/(8\ell)$ conditional on $S_{i+1}$.
+Indeed the log moment generating function of a centered variable
+of range length one has zero value and slope at zero. Its second
+derivative is a variance under exponential weights, at most $1/4$
+by comparison with the midpoint of the range. Integrate twice and
+use independence of the $\ell$ terms under the product law. The same holds for $-D'$. Optimizing in $a_1$ gives
+\[
+        |\mathbb E g(S_i)-\mathbb E g(S_{i+1})|
+                              \le\sqrt{I_i/(2\ell)} .
+\]
+Both means are event probabilities for the respective sum laws in
+(6). Taking the supremum over $T$ proves its last line.
+
+For any further probability density $D$ we have
+\[
+                       e_{b*D}(\sigma)\le e_b(\sigma).              \tag{7}
+\]
+Indeed $e_b(\sigma)$ is the information that one noisy
+observation gives about $v$. Adding independent noise of law
+$D$ makes the new posterior a conditional average of the old
+one, so its mean entropy can only increase by concavity.
+
+\paragraph{Sampling over successive stages.}
+Fix an integer $m\ge2$, initial densities $p_0,b_0$ and
+$0<\delta_0<1$. Suppose $\mathcal A,\mathcal C$ contain the
+supports of $p_0,b_0$, respectively, translated by every sum
+of at most $3m$ members of $W-W$, including the empty sum. Set
+\[
+    D_A=1+\log|\mathcal A|-\mathsf h(p_0),\qquad
+    D_B=1+\log|\mathcal C|-\mathsf h(b_0).
+\]
+We claim that there are probability densities $p_*,b_*$,
+each obtained from the corresponding input by convolution with
+a probability law, and a final kernel $H=\mathbb E(U\circ U)$
+from an observation scheme on $W$, with
+\[
+ \begin{aligned}
+   \|p_0*b_0-p_* * b_* * H^{*m}\|_{\rm TV}&\le\delta_0,\\
+   \mathbb E K(U)&\ll_{\delta_0} D_A D_B\log(2m).
+ \end{aligned}                                                       \tag{8}
+\]
+The asterisks in subscripts here indicate the two final densities.
+
+Put $J_0=\lceil\log_2 m\rceil$, $n_j=2^j$ and
+\[
+       \ell_0=\left\lceil 32\delta_0^{-2}D_A(J_0+1)\right\rceil,
+       \qquad \ell_j=n_j\ell_0\quad(0\le j\le J_0).
+\]
+Start with $\sigma_0=\mu_W$. Stage $j<J_0$ consists of $n_j$
+updates. Throughout it use the same prior $\sigma_j$ and
+$\ell_j$ samples. At each update use the current second
+density $b$ for the noise. Form $H_i=\mathbb E(U_i\circ U_i)$
+as above and replace the two current densities by
+\[
+                       p'=p*H_i,\qquad b'=b*H_i .                  \tag{9}
+\]
+These are deterministic updates using the full average over
+observations. An individual posterior will be chosen only
+for use as the prior of the next stage.
+
+Write $b^{[j]}$ for the second density at the start of stage $j$
+and $b^{[j+1]}$ for its value at the end. Define
+\[
+       P_j=K(\sigma_j)+\ell_j e_{b^{[j]}}(\sigma_j).
+\]
+At each update $i$ in stage $j$, equations (6)--(7) give
+\[
+  \mathbb E K(U_i)\le P_j,\qquad
+  \mathbb E e_{b^{[j+1]}}(U_i)
+      \le\mathbb E e_b(U_i)\le\mathsf h(b')-\mathsf h(b).
+\]
+For the first comparison $b$ is a convolution of $b^{[j]}$ with
+a probability law. For the second, $b^{[j+1]}$ is likewise a
+convolution of $b$. The intervening kernels are fixed once
+$\sigma_j,b^{[j]}$ are fixed. Choose the update uniformly in
+the stage and then take its random posterior. The mean cost of
+using that posterior as the next prior is at most
+\[
+    P_j+\frac{\ell_{j+1}}{n_j}
+       \big(\mathsf h(b^{[j+1]})-\mathsf h(b^{[j]})\big).
+\]
+Some choice therefore gives a prior $\sigma_{j+1}$ satisfying
+\[
+     P_{j+1}\le P_j+2\ell_0
+           \big(\mathsf h(b^{[j+1]})-\mathsf h(b^{[j]})\big).       \tag{10}
+\]
+For $P_0$ we need $b_0*\mu_W$ supported on a set of size at most
+$|\mathcal C|$. Subtracting any fixed member of $W$ from the
+support puts it in $\mathcal C$. Thus $P_0\le\ell_0D_B$.
+There are $n_{J_0}-1<2m$ updates, so the shifted support
+bounds apply throughout. Entropy differences in (10) telescope
+to at most $D_B$, giving $P_{J_0}\le3\ell_0D_B$.
+
+Let $p_*,b_*$ be the final densities. At index $J_0$ perform
+just the observation scheme with $\sigma_{J_0}$, $b_*$ and
+$\ell_{J_0}$ samples to obtain $H$. The first line of (6)
+proves the second line of (8). For the first line, an update
+(9) changes the sum law by at most
+\[
+  2\|p*b-p*b*H_i\|_{\rm TV}
+       \le \sqrt{2(\mathsf h(p')-\mathsf h(p))/\ell_j}
+\]
+by the triangle inequality and contraction under $H_i$.
+For the final $m$ steps hold $b_*$ fixed and convolve only
+the first density with $H$ each time. The same bound applies
+with $\ell_{J_0}$ by (6), since $H$ does not depend on
+the first density. The support bound on $\mathcal A$ holds
+even after these steps. The first entropy differences therefore
+sum to at most $D_A$. Cauchy--Schwarz bounds the total change by
+\[
+  \sqrt{2D_A\left(\sum_{j<J_0}\frac{n_j}{\ell_j}
+                  +\frac{m}{\ell_{J_0}}\right)}
+      \le\sqrt{2D_A(J_0+1)/\ell_0}\le\delta_0 .
+\]
+This proves (8). The two entropy sums are distinct. In
+particular we do not multiply the cost of the final posterior
+by the number of updates that led to it.
+
+\section{A frequency list from the final posterior}
+Assume $W=B(\Delta,w_W)$ is regular. For any observation scheme
+above with posterior $U$ and kernel $H=\mathbb E(U\circ U)$,
+write $n=\lceil32(1+\mathbb E K(U))\rceil$. Assume room in the
+rank cap for $n$ further frequencies. We have
+$\widehat H=\mathbb E|\widehat U|^2\in[0,1]$. For $m\ge2$ we
+can choose a regular $J'$ on $\Delta$ with at most $n$ new
+frequencies and width between $\lambda^2 w_W/(128nm^3)$ and
+$\lambda w_W/8$ such that
+\[
+       |\widehat{\mu_{J'}}(\xi)|^2\ge1-10\varepsilon/m^3
+                    \quad\text{if }\widehat H(\xi)\ge1/2.           \tag{11}
+\]
+Choose a Bohr set $B'$ on $\Delta$ of initial width
+$\lambda w_W/(4n)$ using (2) with error
+$\varepsilon'=\varepsilon/m^3$ and $\lambda'=\lambda/m^3$.
+Let $D'=\{\xi:|\widehat{\mu_{B'}}(\xi)|\ge1/2\}$.
+Select members of $\{\widehat H\ge1/2\}$ greedily, each outside
+$D'$ plus the sums of previously selected frequencies with
+coefficients in $\{-1,0,1\}$. Each nonempty signed sum of distinct
+selected terms avoids $D'$ by considering its last term and using
+$D'=-D'$.
+
+Suppose we reach a list $\Lambda$ of length $n$.
+For each posterior $U$ choose unit phases $\omega_\xi$
+so the real parts of $\omega_\xi\chi_\xi$ have mean
+$|\widehat{U}(\xi)|$ on $U$,
+and put
+\[
+   P_*=\prod_{\xi\in\Lambda}(1+\tfrac14\Re(\omega_\xi\chi_\xi)).
+\]
+The pointwise bound
+$\mu_W\le(1+\varepsilon)\mu_{W^+}*\mu_{B'}^{*2n}$
+holds since subtracting any sum of $2n$ points of $B'$ from a
+point of $W$ stays inside $W^+$. The probability density on the
+right before the scalar factor has Fourier coefficients of magnitude
+at most $2^{-2n}$ off $D'$. The product has constant coefficient
+one and all other terms outside $D'$ with total absolute coefficients
+at most $2^n$. Thus
+$\mathbb E_W P_*\le(1+\varepsilon)(1+2^{-n})\le2$.
+By positivity, Jensen's inequality and
+$\log(1+x)\ge x-x^2$ for $|x|\le1/4$ we get
+\[
+ \log 2+K(U)\ge\int U\log P_*
+     \ge\tfrac14\sum_{\xi\in\Lambda}
+          |\widehat{U}(\xi)|-n/16 .
+\]
+Indeed averaging $\log(P_*\mu_W/U)$ under $U$ on its support
+gives at most $\log\mathbb E_W P_*$ by Jensen.
+Averaging, each absolute value contributes at least its mean square,
+namely $\widehat H(\xi)\ge1/2$. This would imply
+$n/16\le\log 2+\mathbb E K(U)$, a contradiction.
+
+Choose $J'$ on $\Delta\cup\Lambda$ with initial width
+$\lambda'w_{B'}/8$ and regularize with the original error
+$\varepsilon$. Translation of $\mu_{B'}$ by members
+of $J'$ changes it in $L^1$ by at most $2\varepsilon'$ by (2).
+Taking Fourier coefficients bounds the character errors on $D'$
+by $4\varepsilon'$. The signed sums add at most
+$2\pi n\lambda'w_{B'}/8\le\varepsilon'$. Because the greedy
+selection stopped, the inclusion gives
+\[
+ z_\xi=|\widehat{\mu_{J'}}(\xi)|^2
+          \ge1-10\varepsilon'\ge1-1/(100m^3)
+                   \quad(\widehat H(\xi)\ge1/2).
+\]
+
+The width bounds follow from the stated initial widths and
+the factor of at most two in each regularization.
+
+\section{Two thresholds for three-term progressions}
+\label{sec:official142-two-thresholds}
+
+Use the local data from (4)--(5), assuming no direct test
+succeeds. Put $\mathcal B=b_*d^2\beta$, where $b_*$ again
+denotes the tilt height, and $P=\varphi*\mu_Y$. Then
+\[
+   b_*\ge1.06,\quad
+   (0.999/1.005)\mathcal B\le\int P^2\le4e\mathcal B,\quad
+   \log(4/\delta)\ll L^2 .                                        \tag{12}
+\]
+Indeed $\int P^2=\mathbb E_{y,y'\in Y}(\varphi\circ\varphi)(y-y')=B_0'$,
+so the pair condition in (5) gives the lower bound.
+We use $c=10^{-7}$ and $\varepsilon=10^{-9}$ for the local
+tests. Write $w_V$ for the width of $V$. For any of our symmetric
+Bohr sets $J$, a bound $\|\varphi*\mu_J\|_\infty\ge a'$ gives an
+$I$-density of at least $a'$ on a translate of $J$ or $J/2$,
+according as $\varphi=f$ or $g$. This follows from their definitions,
+and the full set $A$ has at least this density there.
+
+\paragraph{A truncated average.}
+Let $F=\varphi$ or $F=\varphi*\mu_J*\mu_J$ with $J$ as
+constructed below, and put $Q=F*\mu_Y$. In either case
+$\int F=d\beta$, $0\le F\le1$, $\int Q^2\le4e\mathcal B$.
+Suppose $t\ge1$ and $\int_{\{Q>td\}}Q^2\le0.001\mathcal B$.
+Take $m=20$, $W$ regular on $\Gamma/2$ of initial width
+$\lambda w_V/(8m)$, and use the single observation scheme
+with uniform prior on $W$, noise $\mu_Y$ and
+$\ell=\lceil C t^2 L\rceil$ for a sufficiently large absolute $C$.
+Since $Y+W\subseteq V^+$, (6) gives $\mathbb E K(U)\ll t^2L^3$.
+Use its last inequality $m$ times on the first density starting
+from $F/(d\beta)$ with the second fixed. The first density
+has point probabilities at most $1/(d|B_1|)$ and stays in
+$B_1^+$. Indeed each shift costs at most $2\,\mathrm{width}(W)$
+in the inherited coordinates and each copy of $J$ costs at most
+$\lambda v_1/8$ by the choice after (11). Cauchy--Schwarz
+bounds the total variation change by
+$\sqrt{m\log((1+\varepsilon)/d)/(2\ell)}\le0.001/t$.
+This controls the change of every test in $[0,1]$ by integrating
+the indicators of its level sets. Testing against $D=\min(Q/(td),1)$ gives
+\[
+ \int Q(Q*H^{*m})\ge td\int Q(D*H^{*m})
+              \ge\int Q^2-0.002\mathcal B .
+\]
+Here we used symmetry of $H$, the tail bound, and
+$\int Q=d\beta$. In the Fourier sum the cost of discarding
+$\widehat H<1/2$ is at most $4e\,2^{-20}\mathcal B$.
+Apply (11) to this single scheme, calling the set $J_t$.
+Using $|\widehat P|\ge|\widehat Q|$ gives
+\[
+  \int|P*\mu_{J_t}*\mu_{J_t}|^2\ge\int Q^2-0.003\mathcal B,
+           \qquad \text{extra frequencies}\ll t^2L^3 .           \tag{13}
+\]
+The margin suffices since $4e(2^{-20}+2/(100\cdot20^3))<0.001$.
+
+\paragraph{The high event.}
+Suppose instead that $\int_E Q^2>0.001\mathcal B$ for
+$E=\{Q>td\}$ and $F\le sd$, with $s=e^u$, $1\ll u\le L$
+and $u$ tending to infinity.
+Recall $V=B(\Delta,w_V)$ with $\Delta=\Gamma/2$, and
+$V^+=B(\Delta,(1+\lambda)w_V)$. For $h\in G$ put
+\[
+ \begin{gathered}
+   T_h=Y\cap(Y+h),\qquad Z_h=V^+\cap(V^++h),\qquad
+   p_h=|T_h|/|Y|^2,\\
+   X_h(x)=F(x)F(x+h),\qquad R_h=X_h*\mu_{T_h}\quad(p_h>0).
+ \end{gathered}
+\]
+The $p_h$ sum to one. We have
+\[
+       \sum_{h:p_h>0} p_hR_h(x)=Q(x)^2,\qquad
+                      \sum_{h\in G}|Z_h|=|V^+|^2 .                      \tag{14a}
+\]
+The first identity groups the ordered pairs $(y,y')$ in the
+square according to $h=y-y'$, so $x-y'=x-y+h$. The second
+counts all pairs in the enlarged set, including differences
+that never occur in $Y$.
+Using $Z_h$ as the ambient set for $T_h$ avoids any dependence
+on the size of $V-V$ compared with $V$.
+
+Use $R$ temporarily for the selected convolution.
+Put $\rho=10^{-5}$. Some $h$ with $p_h>0$ satisfies, on dropping
+the subscript $h$ and writing $\chi=\int X=\int R$,
+\[
+        |T|/|Z|\ge\delta^2/s^2,\qquad
+        \chi\ge\rho d^2\beta,\qquad \int_E R\ge\rho\chi .         \tag{14b}
+\]
+Indeed the weight violating the first inequality is at most
+$(1+\varepsilon)^2/s^2$ by (14a). For every $h$,
+$\int X_h\le sd^2\beta$, so their contribution to the integral on $E$
+is at most $2d^2\beta/s$. Failure of the second inequality
+costs at most $\rho d^2\beta$, and failure of the third at most
+$\rho\int Q^2\le4e\rho\mathcal B$. Since $\mathcal B\ge d^2\beta$ and $s$ is large,
+these costs sum to less than $0.001\mathcal B$.
+
+Take $m=\lceil40\log(2s)\rceil$, $W$ regular on $\Gamma/2$
+of initial width $\lambda w_V/(16m)$, and apply (8) with
+\[
+       p_0=X/\chi,\quad b_0=\mu_T,\quad
+       \mathcal A=B_1^+,\quad\mathcal C=Z,\quad\delta_0=\rho/2 .
+\]
+Each sum of up to $3m$ differences from $W-W$ has coordinates
+at most $3\lambda w_V/8$. Hence both shifted supports are
+contained as required, using $T\subseteq V\cap(V+h)$ and the
+bound on $J$ above. As $X\le s^2d^2$ we have
+$D_A\le1+\log((1+\varepsilon)s^2/\rho)\ll u$ and
+$D_B\le1+2\log(s/\delta)\ll L^2$. Write $R_*$ for $\chi$
+times the convolution of the two final densities in (8).
+Then
+\[
+   \int R_*(Q*H^{*m})\ge \rho t d\chi/2,\qquad
+     \text{extra frequencies in (11)}\ll L^2u\log(2u).            \tag{15}
+\]
+For the first inequality the final sum law after all $m$ shifts
+gives $E$ mass at least $\rho/2$ by (14b) and (8).
+The density $R_*$ is a convolution of $X*\mu_T$ with a probability
+law. It has integral $\chi\le sd^2\beta$, and $R_*\le s^2d^2$.
+Put $\mathcal D=\{\xi:\widehat H(\xi)\ge1/2\}$ and
+$z_\xi=|\widehat{\mu_{J'}}(\xi)|^2$.
+\paragraph{Controlling signed Fourier terms by interpolation.}
+The integral in (15) need not have nonnegative Fourier
+summands. A fixed small error in its multiplier could cost more
+than the entire desired increment. To get exponential accuracy
+from polynomial precision, define
+\[
+  b_j=\prod_{\substack{1\le i\le m\\i\ne j}}
+               \frac{i^4}{i^4-j^4},\qquad
+  p(z)=\sum_{j=1}^m b_j z^{j^4}.
+\]
+Then
+\[
+   \sum_j|b_j|\le4,\qquad |1-p(z)|\le40^{-m}
+                         \quad(1-1/(100m^3)\le z\le1).             \tag{16}
+\]
+Indeed factoring $i^4-j^4$ gives
+\[
+ |b_j|=\frac{2(m!)^2}{(m-j)!(m+j)!}
+                 \prod_{i\ne j}\frac{1}{1+j^2/i^2}
+             \le 2\cdot2^{-(j-1)} ,
+\]
+by multiplying the factors $|i-j|$ and $i+j$ separately.
+The weights evaluate at zero the polynomial of degree at most
+$m-1$ interpolating $x\mapsto z^x$ at $j^4$. Subtract this
+polynomial and then a multiple of $\prod_j(x-j^4)$ so the
+difference also vanishes at zero. Applying Rolle's theorem $m$
+times on $[0,m^4]$ shows
+\[
+       |1-p(z)|\le|\log z|^m(m!)^4/m!\le(1/50)^m ,
+\]
+since $|\log z|\le1/(50m^3)$ on the specified range.
+
+Let $K'=\sum_{j=1}^m b_j\mu_{J'}^{*2j^4}$, whose multiplier is
+$p(z_\xi)$ by symmetry. Since $R_*\le s^2d^2$, $\int R_*=\chi\le sd^2\beta$
+and $Q\le sd$ with integral $d\beta$, Parseval gives
+\[
+  \sum_\xi|\widehat{R_*}(\xi)\widehat Q(\xi)|
+               \le\|R_*\|_2\|Q\|_2\le s^2d^3\beta .
+\]
+On $\mathcal D$ use (11) and (16), and off $\mathcal D$ use
+$\widehat H^m\le2^{-m}$ and $|1-p(z_\xi)|\le5$. Therefore
+\[
+ \left|\int R_*(Q*H^{*m})-\int R_*(Q*H^{*m}*K')\right|
+         \le (40^{-m}+5\cdot2^{-m})s^2d^3\beta
+         \le \rho t d\chi/8
+\]
+for sufficiently large $L$, by (14b) and the choice of $m$.
+In each term of $K'$ at least one copy of $\mu_{J'}$ acts on
+$\varphi$ and all other convolution factors are probability
+densities. Thus (15) and (16) imply
+\[
+    \rho t d\chi/8
+       \le\int R_*(Q*H^{*m}*K')
+       \le4\chi\|\varphi*\mu_{J'}\|_\infty .
+\]
+The final host uses only the inherited frequencies and $\Lambda$.
+By the translate observation above, a translate of $J'$ or $J'/2$ has occupied density
+at least $\rho t d/32$. No intersection with $J$ is required.
+
+\paragraph{Choosing the thresholds.}
+For large $L$ start with $F=\varphi$, $u=L$, $t=L^{1/4}$,
+so $sd\ge1$. If the high event occurs, (15) costs
+$O(L^3\log L)$ for log gain at least $(\log L)/8$.
+Otherwise (13) with $J=J_t$ gives
+$\int |P*\mu_J*\mu_J|^2\ge0.99\mathcal B$ by (12).
+If $\|\varphi*\mu_J\|_\infty>e^{\sqrt L}d$, take this gain
+at cost $O(L^{7/2})$. In the remaining case take
+$F=\varphi*\mu_J*\mu_J$, $u=\sqrt L$, $t=10^9$.
+Then $F\le e^u d$ and $\int Q^2\ge0.99\mathcal B$.
+The high event now costs $O(L^{5/2}\log L)$ for a density
+of at least $\rho t d/32>1.04a$. The other case costs $O(L^3)$
+by (13), giving density at least
+$0.987\mathcal B/(d\beta)\ge1.04a$ by division by the integral
+and averaging. In both cases the initial $J$ can be discarded.
+
+\paragraph{Iteration.}
+For bounded $L$, the truncated test with $F=\varphi$ and
+$t=1/d$ suffices at bounded cost, since the high event is empty.
+Direct tests give fixed log gain at unchanged rank. Thus at every
+step with new density $a'$ we have
+\[
+     \log(a'/a)\gg1,\qquad
+     \text{number of extra frequencies}\ll L^3\log(a'/a).        \tag{17}
+\]
+Start from the embedded extremizer of density $a_0=r_3(N)/M$
+on the full group of order $M=2N+1$ with the zero frequency
+and width $1/8$. Put $L_0=\log(4/a_0)$. Total log gain is
+at most $L_0$, and $L\le L_0$. Take the rank cap to be a
+sufficiently large constant times $L_0^4$, rounded up. This
+includes the ranks already used and any prospective test above.
+All inverse relative widths are polynomial in $2L_0$, since
+all new frequencies enter only in the final spectral selection
+of each test, and $m,n,1/\lambda$ are polynomially bounded.
+After $O(L_0)$ steps every candidate $B_1$ therefore satisfies
+\[
+                     \log(1/\beta)\ll L_0^5\log(2L_0).
+\]
+Indeed the log inverse width is $O(L_0\log(2L_0))$ and the
+volume bound preceding (2) applies. If $\log M$ exceeded a
+sufficiently large multiple of $L_0^5\log(2L_0)$, all candidates
+would have $|B_1|\ge100/a_0^3$, so the iteration would force a
+density greater than one. Hence $\log M\ll L_0^5\log(2L_0)$.
+Since $r_3(N)\ge1$, $\log(2L_0)\ll\log\log M$.
+Taking fifth roots and absorbing the fixed embedding factor
+proves (1).
+
+\paragraph{Scope and attribution.}
+The proof uses only the finite group, probability and calculus
+arguments given here. It leaves the asymptotic size in the
+unrestricted problem undetermined. Mangesh Raut directed the
+offline investigation. Codex and its model workers developed
+and checked the argument. Historical priority has not been assessed.
+\end{document}

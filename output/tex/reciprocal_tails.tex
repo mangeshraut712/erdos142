@@ -1,0 +1,225 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\title{One progression-free set for all reciprocal tails}
+\author{Offline research note on the Erd\H{o}s progression questions}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each progression length $k$ we construct one set that attains at least a
+$1-O(1/k)$ fraction of the optimal reciprocal sum beyond every cutoff
+simultaneously. The comparison uses no quantitative progression theorem.
+We identify the additional input needed to deduce the logarithmic bound
+and explain what the three-term estimates imply for weighted sums.
+\end{abstract}
+
+\section{The two questions}
+Fix $k\ge3$. Write $r(n)=r_k(n)$ for the largest size of a subset of
+$[1,n]$ avoiding every arithmetic progression of length $k$ with positive
+integer difference. Call such sets free. For $M\ge1$ put
+\[
+ S(M)=\sum_{n\ge M}\frac{r(n)}{n(n+1)},\qquad
+ H_A(M)=\sum_{\substack{a\in A\\a\ge M}}\frac1a,\qquad
+ T(M)=\sup_{A\ {\rm free}}H_A(M).                         \tag{1}
+\]
+All sets consist of positive integers. All sums of nonnegative terms may
+be infinite. All logarithms are natural.
+
+\paragraph{Theorem.}
+There is a free set $A_k$ and a constant $0<\theta_k\le1$ such that
+\[
+ \theta_k S(M)\le H_{A_k}(M)\le T(M)\le S(M)
+ \quad(M\ge1),\qquad 1-\theta_k=O(1/k).                     \tag{2}
+\]
+In particular, if all free sets have convergent reciprocal sum,
+then $S(1)<\infty$. Conversely, finiteness of $S(1)$ suffices.
+When finite, the ratio $H_{A_k}(M)/T(M)$ tends to one uniformly
+in $M$ as $k$ grows.
+
+\paragraph{Why this implies the logarithmic bound given convergence.}
+Write $\rho(n)=r(n)/n$. Splitting $[1,N]$ into intervals of length
+at most $n$ gives $\rho(n)\ge\rho(N)/2$ for $1\le n\le N$.
+Consequently
+\[
+ S(\lceil\sqrt N\rceil)
+ \ge \frac{\rho(N)}{2}\sum_{n=\lceil\sqrt N\rceil}^{N}\frac1{n+1}
+ \ge \frac{\rho(N)}2\log\frac{N+2}{\lceil\sqrt N\rceil+1}.   \tag{3}
+\]
+A finite series has vanishing tails. Thus $r_k(N)=o_k(N/\log N)$.
+The rate alone would not justify the convergence step by comparison.
+For example $1/(j\log j)=o(1/j)$ on geometric scales but has divergent
+sum for $j\ge2$. Determining an asymptotic equivalent for $r_k(N)$
+is the separate goal in problem 142.
+
+\section{A construction that works at every cutoff}
+For any free $A$, expand $1/a=\sum_{n\ge a}1/(n(n+1))$ and interchange
+nonnegative sums. The resulting numerator at $n\ge M$ is
+$|A\cap[M,n]|\le r(n)$, proving the upper bound in (2).
+
+\paragraph{An estimate for moving the cutoff.}
+Choose a prime $3\le p\le k$ and put $\eta=1-1/p$.
+From an extremizer $B\subseteq[1,n]$ form the set of
+$p(b-1)+u$ with $b\in B$ and $1\le u<p$. If a progression has
+difference prime to $p$, the first $p$ terms visit every residue,
+including the omitted zero. If its difference is divisible by $p$,
+all low digits coincide and the high digits give a forbidden progression
+in $B$. Thus $r(pn)\ge(p-1)r(n)$. Grouping indices from $pn$ through
+$p(n+1)-1$ gives
+\[
+ S(pM)\ge\sum_{n\ge M}(p-1)r(n)
+       \left(\frac1{pn}-\frac1{p(n+1)}\right)=\eta S(M).      \tag{4}
+\]
+
+\paragraph{Keeping progressions inside one interval.}
+Put $h=\min(1,3/(k-1))$. For $L=1,3,9,\ldots$ retain only
+$I_L=[L+g,3L)$, where $g=\lfloor hL\rfloor$.
+If a progression ends in $I_L$ and crosses from an earlier interval,
+its step is at least $g+1$. For $k\ge4$ its span exceeds $3L$, which
+is impossible. For $k=3$ the step exceeds $L$. Two terms in $[1,L)$
+or two in $[2L,3L)$ cannot be this far apart. This proves separation.
+For example, reducing $g$ to $L-1$ at every scale for $k=3$ would
+permit $2,5,8$.
+
+\paragraph{Averaging the translations.}
+Fix a positive integer $R$. Choose $n\in[RL,3RL)$ maximizing
+$\rho(n)$ there and take an extremizer in $[1,n]$. Intersect its
+translates with $I_L$, using all shifts from $L+g-n$ to $3L-2$.
+Each retained location occurs $r(n)$ times across $n+2L-g-1$
+shifts. The best intersection $A_L$ therefore satisfies
+\[
+ \sum_{a\in A_L}\frac1a
+ \ge\frac{r(n)}{n+2L-g-1}\sum_{a=L+g}^{3L-1}\frac1a
+ \ge\frac{\rho(n)}{1+2/R}\log\frac3{1+h}.                   \tag{5}
+\]
+The last step integrates $1/x$ from $L+g$ to $3L$.
+The sum of $r(i)/(i(i+1))$ on $[RL,3RL)$ is at most
+$\rho(n)\log 3$, by integration of $1/x$ over the same index range.
+For $A=\bigcup_L A_L$ take the least power of three $L_0\ge M$.
+All intervals starting at $L_0$ or later contribute to $H_A(M)$, so
+\[
+ H_A(M)\ge B_R S(RL_0)\ge B_R S(3RM),\qquad
+ B_R=\frac{\log(3/(1+h))}{(1+2/R)\log 3}.                    \tag{6}
+\]
+Take $R=p$ and use $3p\le p^2$. Equations (4) and (6) give (2)
+with $\theta_k=B_p\eta^2$, apart from the growth estimate proved next.
+
+\section{Dependence on the progression length}
+\paragraph{A sufficiently large prime.}
+We give a short elementary argument to avoid an assumption on gaps
+between primes. Write $P(m)$ for the product of primes at most $m$.
+For $m\ge3$, each prime $q$ with $\lceil m/2\rceil<q\le m$ divides $\binom m{\lfloor m/2\rfloor}$.
+Induction from $m=1,2$ therefore gives
+\[
+ P(m)\le 2^m P(\lceil m/2\rceil)\le 8^m .
+\]
+In the central binomial coefficient of order $k$, the exponent of a
+prime $q$ is at most $\lfloor\log_q k\rfloor$. Indeed the factorial
+formula counts multiples of each power of $q$, and the difference
+of the three floors is zero or one at each power.
+If every prime up to $k$ were at most $k/4$, the primes up to $\sqrt k$
+would each contribute at most $k$, and the remaining primes at most
+one copy each. Hence
+\[
+ \frac{2^k}{k+1}\le\binom{k}{\lfloor k/2\rfloor}
+           \le k^{\sqrt k}8^{k/4}.                             \tag{7}
+\]
+The left inequality follows by taking the largest term in the binomial
+sum. Taking logarithms contradicts (7) for large $k$.
+With $p$ the largest prime at most $k$ we therefore have
+$p>k/4$ eventually, and $p\ge3$ always. Since
+$1-B_p\le 2/p+h/\log 3$, this proves (2).
+
+\paragraph{A sharper choice of the translation scale.}
+Suppose $S(1)<\infty$. The loss from moving the cutoff by a small
+factor can be controlled separately. For an integer $a\ge1$ put
+$D_a(M)=S(M)-S(aM)$. Splitting into intervals of length $M$
+gives $\rho(n)\le2\rho(M)$ for $n\ge M$. For $M\le n<pM$,
+splitting in the opposite direction gives
+$\rho(n)\ge\rho(pM)/2\ge\eta\rho(M)/2$. Consequently
+\[
+ D_a(M)\le2\rho(M)\log a,\qquad
+ \frac{\eta\rho(M)}2\log(p/2)\le D_p(M)\le\frac{S(M)}p .
+\]
+Here $\sum_{n=M}^{pM-1}1/(n+1)\ge\log((pM+1)/(M+1))$.
+In (6) take $R=p\ell$, $\ell=\lceil\log p\rceil$.
+Using (4) at $3\ell M$ now gives
+\[
+ \frac{H_A(M)}{S(M)}
+ \ge B_{p\ell}\eta
+ \left(1-\frac{4\log(3\ell)}{(p-1)\log(p/2)}\right).          \tag{8}
+\]
+This alternative construction has relative loss at most
+$1/p+3/((k-1)\log3)+o(1/k)$ uniformly in $M$.
+The basic construction in (6) gives a positive guarantee for every
+$k$, even when the expression in parentheses in (8) is negative.
+
+\section{Weighted sums and the three-term problem}
+Let $w$ be any nonnegative, nondecreasing, finite-valued weight on
+the positive integers. Express it as the sum of $w(1)$ and the
+successive increments $w(M)-w(M-1)$ multiplied by the indicators of
+$[M,\infty)$. Multiply (2) by these coefficients and sum. Every
+term is nonnegative. For the same set $A_k$ and every free $B$,
+\[
+ \theta_k\sum_{n\ge1}\frac{w(n)r(n)}{n(n+1)}
+ \le\sum_{a\in A_k}\frac{w(a)}a,\qquad
+ \sum_{b\in B}\frac{w(b)}b\le\sum_{n\ge1}\frac{w(n)r(n)}{n(n+1)}. \tag{9}
+\]
+Thus a single set detects convergence for every such weight.
+
+\paragraph{An exact threshold.}
+Let $u(n)>0$ be nondecreasing with $u(n)/\log\log n\to\infty$.
+For $w(n)=\exp(cu(n))$, the supremum of $c>0$ for which all free
+sets give convergent weighted sums, with zero adjoined, is
+\[
+ \lambda_k(u)=\liminf_{n\to\infty}
+                   \frac{\log(n/r_k(n))}{u(n)}.                  \tag{10}
+\]
+For $0<c<\lambda_k(u)$, the comparison series in (9) is eventually
+bounded termwise by $e^{-\delta u(n)}/n$ for some $\delta>0$,
+hence by $1/(n\log^2 n)$. If $c>\lambda_k(u)$, along a subsequence
+$w(n)r(n)/n\ge e^{\delta u(n)}$ for some $\delta>0$. The sum of the
+comparison series on $[n,2n)$ is at least $w(n)r(n)/(2n)$ by
+monotonicity and telescoping. It diverges, and (9) forces divergence
+on $A_k$. No conclusion at equality is needed.
+
+\paragraph{Application to the local bounds.}
+For $u(n)=(\log n)^\alpha$, $\alpha>0$, modify finitely many
+initial values to ensure positivity. The three-term upper bound
+(K1) gives convergence for all $c>0$ when $\alpha<1/4$.
+The construction (T71) gives divergence on the same $A_3$ for
+every $c>0$ when $\alpha>1/2$, and for $c>2.2022129624$ when
+$\alpha=1/2$. The gap between these exponents persists.
+
+\paragraph{How much information about $r_k(M)$ survives?}
+Assume the bound $\rho(n)\le C\exp(-b(\log n)^\delta)$ for some
+$C\ge1$ and $b,\delta>0$ depending on $k$. Write $D=\log(1/\rho(M))$.
+For $n\ge M$ we also have $\rho(n)\le2e^{-D}$ by splitting.
+For $X=(2(D+\log C+1)/b)^{1/\delta}$, sum this latter bound up to
+$e^X$, at cost at most $2e^{-D}(1+X)$ in $S(M)$. Above $e^X$
+use $\rho(n)\le e^{-D}\exp(-b(\log n)^\delta/2)$.
+The latter exponential divided by $n+1$ is summable, since it is
+eventually at most $1/(n\log^2 n)$. Since $S(M)\ge r(M)/M$
+by monotonicity, (2) yields
+\[
+ \log(1/H_{A_k}(M))=D+O_k(\log(2+D)).                           \tag{11}
+\]
+The same holds for $T(M)$. This error is $O_k(\log\log M)$ for
+large $M$, since $r(M)\ge1$. To recover a relative equivalent by
+exponentiation one needs a known correction with residual $o(1)$.
+
+\paragraph{Proof dependencies.}
+Equations (1)--(10) use only the elementary arguments above.
+The three-term application uses the project's separate December
+manuscript. For (11) one may use (K1) with $\delta=1/5$ at $k=3$.
+For general $k$ the local audit of 11 December attributes the assumed
+bound to Theorem 1.1 and reciprocal convergence to Corollary 1.2 of OpenAI's September 2026
+preprint, \emph{Quasipolynomial Bounds for Arithmetic Progressions}.
+Taking this as input proves the little-o estimate by (2)--(3).
+The separate Lean file checks the conditional implication with
+base-four blocks. Neither that file nor the present comparison proves
+the external convergence theorem independently.
+\end{document}

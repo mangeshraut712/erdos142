@@ -1,0 +1,486 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt}
+\setlength{\emergencystretch}{2.5em}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\supp}{\mathop{\rm supp}}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\ind}{\mathrm{1}}
+\newcommand{\ee}{\mathrm e}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{An exponential bound for positive moments\\with forbidden progressions}
+\author{Working paper on Erd\H{o}s problem 142}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a lower bound on the degree needed by the sum of squares relaxation for arithmetic progression constraints. On any finite set in the integers or a finite abelian group of odd order, the constraints at order $d$ still admit a density at least $\exp(-C d)$ with an absolute $C$. One can impose an exact cardinality as well. In consequence the order required for even a constant-factor estimate on intervals grows at least as the logarithm of the reciprocal of the true density. The proof constructs a bounded random field. The main estimate represents the event that some pair completes a given site, summing over all possible sites in a squared norm. A binary tree separates multiple witnesses to this event without a factorial loss.
+\end{abstract}
+
+\section{The result and its meaning}
+
+Let $G$ be $\Z$ or any finite abelian group of odd order, in additive notation. A set is free if it has no three distinct elements $a,b,c$ satisfying $a+c=2b$. Put $X_S=\prod_{x\in S}X_x$ and use the Boolean relations $X_x^2=X_x$. An array $\nu(S)$ on finite sets specifies the values of a linear functional on the $X_S$. Positivity at order $d$ means that the matrix with entries $\nu(S\cup T)$, indexed by sets of size at most $d$ inside any finite ambient set, is positive semidefinite.
+
+\begin{theorem}\label{main}
+There is an absolute constant $C$ with the following properties for $d\ge2$.
+\begin{enumerate}
+\item There are translation-invariant moments on $G$, of mass one, zero on nonfree sets, positive at order $d$, with
+\[
+                (p/2)^{|S|}\le\nu(S)\le p^{|S|}
+   \quad(S\ \mathrm{free}),\qquad p=\exp(-Cd).
+\]
+The principal matrix on free sets is positive definite. On any set of at most $1/(4p)$ sites, all its moments come from a single distribution on free subsets of those sites.
+\item For a finite $B\subseteq G$, $N=|B|\ge\exp(Cd)$, and any integer
+\[
+                2d\le m\le N\exp(-Cd)
+\]
+there are moments on $B$ of mass one, positive at order $d$, zero on nonfree sets, with the additional identities
+\[
+ \cL\big((\sum_{x\in B}X_x-m)X_S\big)=0
+                    \quad (|S|\le2d-1).
+\]
+They have genuine laws on up to $N/(16m)$ sites. When $B=G$ finite, all singleton values can equal $m/N$.
+\end{enumerate}
+\end{theorem}
+
+The constant can be enlarged and $p$ decreased. We make no claim to a practical numerical value. The event in part 1 on any prescribed number of sites is a statement about the restriction of the array. The distributions need not extend jointly to larger sets.
+
+On the first $N$ integers write $r(N)=r_3(N)$ and $L(N)=\log(N/r(N))$. If
+$b-\sum X_x$ is a sum of squares of degree-at-most-$d$ polynomials modulo the Boolean relations and the forbidden monomials, then
+\[
+                  b\ge \tfrac12 N\exp(-Cd).
+\]
+Indeed all products of a forbidden monomial vanish under the functional, and each square is nonnegative under it. To certify $b\le K r(N)$ requires
+\begin{equation}\label{req}
+                         Cd\ge L(N)-\log(2K).
+\end{equation}
+In particular this applies to any fixed progression length at least three, with $r_k$ in place of $r_3$, since those monomials are killed too. This is a restriction on a proof system. It does not imply a construction of a set with density $\exp(-Cd)$.
+
+In the companion note \emph{Positive moments at every fixed order}, abbreviated PM, the corresponding left side is $70d\log(100d)$, up to a constant. That proof bounds the cost of general stacks of linear conditions. Here we bound one particular operation more closely, then use it repeatedly. Everything through the proof of Theorem~\ref{main} below is independent of PM.
+
+\section{How one site can be completed}
+
+In all estimates $C_0,C_1,\ldots$ or an unspecified constant in $O(\cdot)$ are absolute. Write $e(t)=\exp(2\pi i t)$ on $\T=\R/\Z$ and use its uniform probability. Let $\theta$ be a random homomorphism $G\to\T$ such that
+\[
+                   \E e(\theta x)=\ind_{x=0}.
+\]
+For $\Z$ use a uniform image of 1. On a finite abelian group take independent uniform characters of its cyclic factors. Orthogonality follows by summing finite geometric series. We use additive notation for the arguments of the characters.
+
+Consider complex coefficient lists $z=(z_S)$ on subsets of size at most $d$ of any finite set $B\subset G$, and write $z f$ for multiplication by a function $f(S)$. Define
+\[
+   \cC(S)=\{j\in G\setminus S:\ \text{some two sites of }S
+                    \text{ complete a progression with }j\}.
+\]
+Only triples involving $j$ enter the definition, also when $S$ is already nonfree. We seek a random real field $1/2\le F_x\le1$ on $G$ such that, for $F_S=\prod_{x\in S}F_x$ and
+$\cN(z)=\E|\sum_S z_S F_S|^2$,
+\begin{equation}\label{key}
+       \sum_j \cN(z\,\ind_{j\in\cC(S)})\ \le\ C_0^d\cN(z).
+\end{equation}
+The sum can be restricted to the finitely many possible completions. The field law can depend on $d$, and will work for every $B$ simultaneously.
+
+Our two ordered equations will be
+\[
+                a x-b y=cj,\qquad
+       (a,b,c)\in\{(1,-1,2),(2,1,1)\}.
+\]
+For each $S$ and each choice of equation let $n_j(S)$ count the pairs $(x,y)\in S^2$ solving it. Both projections of the set of solutions to a single site are injective since multiplication by two is injective. A solution with $x=y$, or with either point equal to $j$, has $x=y=j$. In particular $n_j(S)\le |S|$.
+
+For fixed $1\le k\le d$ we will estimate the operation
+\[
+               z\ \longmapsto\
+             \left(z_S\binom{n_j(S)}{k}\right)_{j,S}.
+\]
+Summation with signs over $k$ gives the indicator that $n_j(S)>0$. For large $k$, estimating each ordered list of $k$ equations one at a time is expensive. Our representation first separates $k$ actual pairs by the values of $a x$. The second coordinate can use the same separation if the phase corresponding to $cj$ is supplied. We will estimate the price of supplying that phase by orthogonality.
+
+\section{Two choices at a vertex}\label{split}
+
+We construct functions for separating a list of $r\ge2$ distinct values in $G$. A small absolute parameter $\epsilon>0$ will be fixed below. Constants may depend on this final absolute choice. Use the two half-circles $I_0=[0,1/2)$, $I_1=[1/2,1)$.
+
+\paragraph{Functions on the second coordinate.}
+We need real trigonometric polynomials $b_0,b_1$ of degree at most $Q_r\le C_1r$ satisfying
+\begin{equation}\label{poly}
+ \begin{gathered}
+ b_i\ge0,\qquad b_0+b_1=1,\qquad b_i(t)\ge 1/3\quad(t\in I_i),\\
+      h=\ind_{I_0}b_0+\ind_{I_1}b_1,\qquad
+                      -\int_{\T}\log h\le\epsilon/(4r).
+ \end{gathered}
+\end{equation}
+Take $b_i$ to be the convolution of $\ind_{I_i}$ with the normalized kernel $|1+e(t)+\dots+e((q-1)t)|^4$ for $q=\lceil C_2 r/\epsilon\rceil$. Its integral before normalization is $\gg q^3$ by taking $|t|\le1/(10q)$, with $|t|$ the distance to zero. The geometric sum has modulus at most $\min(q,1/(2|t|))$, so the first absolute moment after normalization is $O(1/q)$ by integration on either side of $1/q$. Evenness and the mass on $[-1/4,1/4]$ give the lower bound $1/3$ since from each point of its half-circle one direction has at least $1/4$ left. The mean of $1-h$ is $O(1/q)$ by the length of the region changing sides under a translation. This proves \eqref{poly} since $-\log h\le3(1-h)$, with a large enough $C_2$. The end values from both sides at each boundary agree by symmetry.
+
+\paragraph{A series with only nonnegative frequencies.}
+Write $\widehat f(n)=\int f(t)e(-nt)\,dt$. Put $f=\log h$ and define
+\[
+    W(t)=\exp\left(2\sum_{n\ge1}\widehat f(n)e(nt)\right).
+\]
+The series is absolutely convergent since $f$ is continuous and piecewise smooth with one-sided derivatives of all orders, giving $O_r(n^{-2})$ by integration by parts. The exponential has an absolutely convergent Fourier series by expanding its powers. Since $f$ is real,
+\begin{equation}\label{wnonneg}
+  |W|=h\exp(-\widehat f(0)),\quad
+  \widehat W(0)=1,\quad \widehat W(-n)=0,\quad
+  |\widehat W(n)|\le\epsilon/r\qquad(n\ge1).
+\end{equation}
+For the last bound, $\exp(\epsilon/(4r))-\Re W\ge0$ has mean at most $\epsilon/(2r)$ for $0<\epsilon<1$. Its $n$th Fourier coefficient at $n>0$ equals $-\widehat W(n)/2$. The identity for the modulus uses Fourier inversion, which follows here also by averaging the Fourier partial sums with the nonnegative kernels $|1+\dots+e((l-1)t)|^2/l$. These have mass one and mass tending to zero outside every neighborhood of zero by the geometric sum bound.
+
+\paragraph{Two marked entries.}
+Choose real nonnegative functions $u_i$ supported in the interiors of $I_i$ of mean one, with
+\begin{equation}\label{bump}
+ \|u_i\|_\infty\le3,\quad
+ |\widehat u_i(n)|\le C_3\exp(-c_3\sqrt{|n|}),\quad
+                   \sum_{|n|\ge3}|\widehat u_i(n)|^2\le 1/3.
+\end{equation}
+For instance start with the normalized indicator of the half-circle shortened equally at each end by a small fixed $\eta>0$. Convolve with the law of a sum of independent variables, the $j$th uniform on $[-\eta/(10j^2),\eta/(10j^2)]$, $j\ge1$. This converges absolutely since $\sum j^{-2}\le2$ and gives the required support. Each of the first $\lfloor c\sqrt{\eta |n|}\rfloor$ factors in the Fourier transform has modulus at most $1/2$ for an absolute small $c>0$, by integrating the exponential over the interval. This gives the decay, hence a continuous representative. The last bound follows for small enough $\eta$ by convergence in squared norm to $2\ind_{I_i}$. In fact the limiting squared norm is two, the constant contributes one, and the two frequencies $\pm1$ together contribute $8/\pi^2$, leaving less than $1/3$. Bessel's inequality on finite frequency lists suffices here.
+
+\paragraph{Functions on the first coordinate.}
+Use
+\[
+    a_i(t)=\ind_{I_i}(t) W(t)/h(t),\qquad
+    a_i^*(t)=u_i(t)/h(t).
+\]
+They vanish off $I_i$. Their moduli are at most $\exp(\epsilon/(4r))$ and $9$, respectively. For matching arguments the products satisfy
+\begin{equation}\label{gates}
+     a_i b_i=\ind_{I_i}W,\qquad
+     a_i^* b_i=u_i,\qquad a_0 b_0+a_1 b_1=W.
+\end{equation}
+The first coordinate can thus encode a sharp choice while the second coordinate needs only $O(r)$ Fourier modes.
+
+\section{A correction with bounded cost}\label{corr}
+
+Say a function of $r$ entries on the domain of distinct tuples has a representation of cost $K$ if on that domain it equals
+\[
+                   K\,\E\prod_{l=1}^r f_l(x_l),\qquad |f_l|\le1 .
+\]
+The random functions can be dependent, are defined on all of $G$, and do not depend on the input tuple. Scalar complex phases may be absorbed in one function. Costs add for absolutely summable series by selecting one term at random with probability proportional to its bound. Costs multiply for products using independent choices. A representation on distinct tuples may take any values on tuples with repetitions.
+
+For distinct $x_1,\ldots,x_r$ put $s_i=\phi+\theta x_i$ with $\phi$ uniform on $\T$ independent of the character. For an ordered pair of different indices $a,b$ put
+\[
+   Z_{ab}(x)=\E_{\phi,\theta}
+         u_0(s_a)u_1(s_b)\prod_{i\ne a,b}W(s_i),\qquad
+   Z_r(x)=\frac1{r(r-1)}\sum_{a\ne b}Z_{ab}(x).
+\]
+The notation $Z_r$ is symmetric, with the functions in Section~\ref{split} evaluated at $r$. We claim
+\begin{equation}\label{bounded}
+          Z_r-1\ \text{has cost at most }1/2,\qquad
+          Z_r^{-1}\ \text{has cost at most }2 .
+\end{equation}
+
+First replace every $W$ by one. In the product of the two remaining Fourier series, the integral in $\phi$ requires the two frequencies to sum to zero. The constant contribution is one. At opposite nonzero frequencies $n,-n$, the character expectation requires $n(x_a-x_b)=0$. For $|n|=1,2$ this is impossible on the domain. The remaining terms have total cost at most $1/3$ by \eqref{bump} and Cauchy--Schwarz, since $\E_\theta e(n\theta x_a)e(-n\theta x_b)$ has cost one.
+
+Now allow positive frequencies on $m\ge1$ other entries, with total $l>0$. The indices for those entries and their frequencies have at most
+$\binom{r-2}{m}\binom{l-1}{m-1}$ choices. Their coefficient products have magnitude at most $(\epsilon/r)^m$. The two marked frequencies must sum to $-l$. By \eqref{bump} the sum of absolute products of the two corresponding coefficients is at most
+$C_4\exp(-c_4\sqrt l)$. Indeed at least one frequency has modulus at least $l/2$, and in the other factor one can sum the absolute coefficients. The remaining character expectation, including all entries, costs at most one. For each $l$ the first set of costs sums to at most
+\[
+ \sum_{m=1}^l \frac{\epsilon^m l^{m-1}}{m!(m-1)!}
+       \le\epsilon\left(\sum_{j\ge0}
+                    \frac{(\sqrt{\epsilon l})^j}{j!}\right)^2
+       =\epsilon\exp(2\sqrt{\epsilon l}).
+\]
+Choose $\epsilon$ sufficiently small, first making $2\sqrt\epsilon<c_4/2$, then making the sum in $l\ge1$ of this bound times $C_4\exp(-c_4\sqrt l)$ at most $1/6$. This single choice works for every $r$. We obtain the first bound in \eqref{bounded} by averaging over the pair. For the second, use $\sum_{j\ge0}(1-Z_r)^j$. One can randomize the representation of the inverse by a uniform permutation of the entries so its law is symmetric.
+
+\section{Separating all the witnesses}\label{tree}
+
+Fix $k$ distinct values $x_1,\ldots,x_k$ in $G$. We give an identity by summing over ordered full binary trees with $k$ leaves. Each leaf is assigned one of these values, bijectively. At each nonleaf vertex $v$ with $r$ leaves below it, mark one leaf in its left child and one in its right child. This marking is specific to $v$, and a leaf can be marked at several vertices. Use a new independent $\phi_v,\theta_v$ and the functions of Section~\ref{split} with this $r$ at the vertex.
+
+At $v$ multiply the following factors, evaluated on the list $x$ of values under $v$.
+\begin{enumerate}
+\item Use $Z_r(x)^{-1}/(r(r-1))$.
+\item Each leaf below $v$ uses $a_i b_i$ on its argument $\phi_v+\theta_v x_l$, replacing $a_i$ by $a_i^*$ when marked there. Here $i=0$ for a left descendant and $i=1$ for a right descendant.
+\end{enumerate}
+
+The sum over the trees, markings and bijections of the expectations of the products over vertices is exactly one. For $k=1$ the product is empty. Inductively group the terms according to the ordered pair of values marked at the root and the allocation of every other value to a side. The two sums inside the children equal one. This use of the induction hypothesis is unchanged by the marks at the parent, since the marked leaf in each child is determined by its assigned value. Sum over the allocations. Equation~\eqref{gates} gives a factor $W$ for each unmarked value and $u_0,u_1$ on the marked pair. Averaging over that pair and the root variables gives $Z_k$ which cancels its inverse. This proves the identity.
+
+We need a bound on the number and sizes of the numerical coefficients once leaf assignments have been taken care of. If the child sizes at a vertex are $r_0,r_1$ with $r=r_0+r_1$, then for each shape
+\begin{equation}\label{treesum}
+        \prod_v\left(\frac{r_0r_1}{r(r-1)}\,r\right)\le C_5^k ,
+\end{equation}
+where products run over nonleaves. Indeed $r_0 r_1/(r-1)\le2\min(r_0,r_1)$. To bound the sum of the logarithms of $\min(r_0,r_1)$, distribute the log of the smaller size $m$ equally over the $m$ leaves in the smaller child, breaking ties arbitrarily. For each leaf, sizes charged to it at least double as one goes up the tree. Hence its total charge is bounded by $\sum_{j\ge0}(j+1)\log(2)\,2^{-j}$, by grouping into dyadic intervals. This proves \eqref{treesum}. There are at most $4^k$ shapes as the preorder list of leaf and nonleaf indicators determines the tree.
+
+\section{A bounded field for extracting the counts}\label{equations}
+
+Fix one ordered equation, a tree shape $T$ with $k$ leaves and a choice of the marks. Call this data $A$. We construct a complex random field $M$ with $|M(x)|\le4$ and complex tests $H_j$ so that for every finite $S\subset G$
+\begin{equation}\label{extract}
+      \binom{n_j(S)}k=\sum_{A} c_A \E H_j M_S,
+                \qquad M_S=\prod_{x\in S} M(x),
+\end{equation}
+where $c_A>0$, and the fields and tests on the right depend on $A$. The $H_j$ for each $A$ are pairwise orthogonal and have equal positive norm $L_A$ in the space of square-integrable functions of the randomness. We will have
+\begin{equation}\label{weight}
+                                \sum_A c_A L_A\le C_6^k .
+\end{equation}
+In this section the sums over $A$ use the fixed $k$ and equation.
+
+\paragraph{The factors along a path.}
+Use the same $\phi_v,\theta_v$ as in Section~\ref{tree}, with an additional independent uniform phase $\delta_v\in\T$ at each nonleaf. Draw the product representation of $Z_r^{-1}$ from \eqref{bounded} independently at each such $v$, assigning the $r$ univariate functions $f_{v,l}$ in that representation to its descendant leaves. Thus $2\E\prod_l f_{v,l}(x_l)=Z_r(x)^{-1}$ on any distinct inputs in the indicated order.
+
+For a leaf $l$ define the two functions $A_l(x)$ and $B_l(y)$ by the following products over its nonleaf ancestors $v$. As before $i$ depends on the branch to $l$ at $v$ and $r$ is the number of leaves under $v$. In $A_l(x)$ use
+\[
+  f_{v,l}(a x)
+   \begin{cases}
+    e^{-\epsilon/(4r)}a_i(\phi_v+\theta_v(a x))&\text{if unmarked at }v,\\
+    9^{-1} a_i^*(\phi_v+\theta_v(a x))&\text{if marked at }v .
+   \end{cases}
+\]
+In $B_l(y)$ use $b_i(\phi_v+\theta_v(b y)+\delta_v)$. Consequently at each argument
+\begin{equation}\label{onepath}
+              \sum_l |A_l(x)|\le1,\qquad \sum_l |B_l(y)|=1 .
+\end{equation}
+On the first side at most one path is possible by the disjoint supports, and on the second side the two quantities at each branching sum to one. If $a x-b y=cj$, the assignment $\delta_v=\theta_v(cj)$ makes the two arguments at $v$ identical.
+
+\paragraph{Selecting one pair per leaf.}
+Use independent uniform complex numbers $\omega_l,\eta_l$ of modulus one and independent random characters $\psi_l$ for the leaves, independent of everything above. Put
+\[
+ M(x)=
+    \left(1+\sum_l\omega_l A_l(x)e(\psi_l(a x))\right)
+    \left(1+\sum_l\eta_l B_l(x)e(-\psi_l(b x))\right).
+\]
+The modulus bound follows from \eqref{onepath}. Use $D_q(t)=\sum_{n=-q}^{q}e(nt)$ and define
+\[
+ H_j=\left(\prod_l\overline{\omega_l\eta_l}\,e(-\psi_l(cj))\right)
+        \prod_v D_{r Q_r}(\delta_v-\theta_v(cj)).
+\]
+The first leaf and injectivity of $j\mapsto cj$ give orthogonality in $j$. Also
+\[
+                L_A=\prod_v(2r Q_r+1)^{1/2}\le\prod_v C_7 r
+\]
+by integration over the $\delta_v$. The product over $v$ is one for $k=1$.
+
+In $\E H_j M_S$, integrate first over $\omega_l,\eta_l$. Each leaf now uses exactly one site from $S$ on the first side and one on the second side. Sites on a given side are distinct because each factor is linear in that side's variables. A site can occur on both sides. Integration in $\psi_l$ leaves precisely $a x-b y=cj$ for that leaf. The surviving terms correspond to an unordered set of $k$ distinct solution pairs and a bijection onto the leaves. Conversely every such assignment is allowed because of injectivity of each projection of the solution pairs.
+
+Only after this selection, the degree in $\delta_v$ of the product being tested against $D_{r Q_r}$ is at most $rQ_r$, since only $r$ leaves below $v$ use that phase. Integrating against this kernel evaluates the product at $\delta_v=\theta_v(cj)$ exactly. Thus the identity of Section~\ref{tree} applies with the distinct values $a x$ of the selected pairs. To restore the normalizations in it use
+\[
+           c_A=\prod_v \frac{2\cdot 9^2
+                    \exp((r-2)\epsilon/(4r))}{r(r-1)} .
+\]
+The factor two at a vertex restores the cost of the inverse. Counting all choices of the unordered set of pairs proves \eqref{extract}. There is no remaining factorial, since the bijections were already summed in the identity. There are $r_0r_1$ choices of the two marks at a vertex. Inserting the bound for $L_A$ and using \eqref{treesum} and the shape count proves \eqref{weight}.
+
+We also need the operation $\ind_{j\in S}$. It has the same representation with a single field and unit test norms. Take $M(x)=1+\omega e(\psi x)$, $H_j=\bar\omega e(-\psi j)$ and $c_A=1$. Integration gives this indicator exactly.
+
+\section{A field stable under the tests}\label{stable}
+
+For either ordered equation and $1\le k\le d$, choose $A$ in \eqref{extract} with probability proportional to $c_A L_A$ and sample the corresponding $M$. Include also the single-site field just given. Use the uniform mixture over these $2d+1$ options as one distribution of fields $M$. We will build $F$ using this mixture.
+
+For real $b_*,u,v$ uniform independently on the respective $d+1$ equally spaced nodes, including endpoints, of
+\[
+       [2/3,5/6],\qquad [-1/64,1/64],\qquad[-1/64,1/64],
+\]
+apply the same random coordinatewise map at every site,
+\[
+      F'_x=b_*+u\Re(F_x M(x))+v\Im(F_x M(x)).
+\]
+Here $M$ and the three parameters are independent of $F$. This maps the interval $[1/2,1]$ into itself and is a contraction of ratio at most $1/8$, since $|M(x)|\le4$. There exists a law on fields for which $F'$ has the same distribution as $F$. In fact compose independent copies of the map, placing later maps on the inside, starting from the constant $3/4$. The resulting fields converge uniformly by the contraction estimate, and deleting the outer map gives a field with the same law independent of that map. Use this law in $\cN$.
+
+For any fixed $F,M$ the polynomial $\sum_S z_S F'_S$ has degree at most $d$ in each of the three parameters. Evaluation at $(0,1,i)$ gives $\sum_S z_S F_S M_S$. The squared modulus at this point is at most $C_8^d$ times the average squared modulus on the nodes. Indeed on a given interval of length $l$, the Lagrange coefficient at a point at distance at most $3$ from every node has modulus at most
+\[
+                (3d/l)^d/(j!(d-j)!)
+\]
+for node $j$. Summing and using $d!\ge(d/e)^d$, from integration of $\log x$, gives an exponential bound. Multiply the three bounds and compare the maximum to the mean square using the number of nodes. Averaging over $F,M$ therefore gives
+\begin{equation}\label{station}
+            \E_{F,M}\left|\sum_S z_S F_S M_S\right|^2
+                         \le C_8^d\cN(z).
+\end{equation}
+
+Fix one of the $2d+1$ operations $g_j(S)$, either a binomial count or the single-site indicator. For each fixed $F$ apply Bessel's inequality to the orthogonal functions $\overline H_j$ in each term of \eqref{extract}. The triangle inequality for the norm over $j,F$ gives
+\[
+ \left(\sum_j\cN(z g_j)\right)^{1/2}
+ \le\sum_A c_A L_A
+       \left(\E_{F,M\mid A}\left|\sum_S z_S F_S M_S\right|^2\right)^{1/2}
+ \le C_9^d\cN(z)^{1/2}.
+\]
+For the last step use Cauchy--Schwarz with weights $c_A L_A$, \eqref{weight}, and \eqref{station} with the factor $2d+1$ to condition the mixture. All sums over $j$ can first be taken finite.
+
+For the two equations let $U_j,V_j$ be the indicators of a positive count. Each has the same bound, increasing the absolute constant if needed, by the alternating binomial identity. The product $U_j V_j$ does also, since
+\[
+     \sum_j\cN(z U_j V_j)
+          \le \sum_{j,k}\cN(z U_j V_k)\le C_{10}^d\cN(z)
+\]
+by applying the bounds successively. Now
+$\ind_{j\in\cC(S)}=U_j+V_j-U_jV_j-\ind_{j\in S}$, giving \eqref{key}. Coincident solutions are the reason for the last subtraction.
+
+\section{Imposing all the zero requests}
+
+For the first part of Theorem~\ref{main} let $0<p\le\exp(-C_{11}d)$, with a sufficiently large absolute $C_{11}$. Use the field above and put
+\[
+           \nu(S)=p^{|S|}\E F_S\ind_{S\ {\rm free}} .
+\]
+Without the last factor these are the moments of conditionally independent Bernoulli variables of means $pF_x$. On free requests the stated size bounds are immediate. In addition each extension by one new site has moment at most $p$ times the preceding moment. On $l$ sites, the mass assigned by inclusion-exclusion to a subset $S$ differs from $\nu(S)$ by at most $(\exp(lp)-1)\nu(S)$. Indeed sum the absolute values of all terms involving extra sites. Thus for $l\le1/(4p)$ these masses are nonnegative, zero on nonfree subsets, and have total one and the prescribed moments by cancellation.
+
+Write $\mathcal E$ for the functional given by the array. Fix a polynomial $g=\sum_S w_S X_S$ supported on free monomials, of degree at most $d$. This restriction loses nothing in evaluating $\mathcal E(|g|^2)$ since all multiples of nonfree monomials vanish. Let $B_0(g)$ be the true mean square before imposing the zeros. Write
+\[
+  z_S=w_S p^{|S|},\quad z^D_S=z_S\ind_{D\subseteq S},\quad
+  W_D=\prod_{x\in D}((pF_x)^{-1}-1),\quad
+  H=\sum_D p^{-|D|}\cN(z^D).
+\]
+Then
+\begin{equation}\label{sumD}
+  B_0(g)=\sum_D\E W_D\left|\sum_S z^D_S F_S\right|^2,\qquad
+                     2^{-d}H\le B_0(g)\le2^d H.
+\end{equation}
+Indeed summing $W_D$ over $D\subseteq S\cap T$ removes exactly one copy of the factors at repeated sites. Each factor in $W_D$ is between $1/(2p)$ and $2/p$. Also $H>0$ for a nonzero coefficient list by taking $D$ inclusion-maximal in the support.
+
+For free $S,T$ the union is free if and only if both $\cC(S)\cap T$ and $\cC(T)\cap S$ are empty. A forbidden triple in the union can be split as two sites on one side and a third on the other, and the third cannot belong to the first side by freeness. To impose these two avoidance conditions in \eqref{sumD}, expand their indicators by inclusion-exclusion. For $J\subseteq\cC(S)\cap T$ and $K\subseteq\cC(T)\cap S$, use the coefficient $(-1)^{|J|+|K|}$. Here $D,J,K$ are disjoint. In particular even multiple completions of a single site have only one index for that site.
+
+Write $P_J(S)=\ind_{J\subseteq\cC(S)}$. Fix $l=|J|,m=|K|$. The sum before multiplying by its sign is
+\[
+  \sum_{D,J,K}\E W_D
+     \left(\sum_S z^{D\cup K}_S P_J(S)F_S\right)
+      \overline{\left(\sum_T z^{D\cup J}_T P_K(T)F_T\right)} .
+\]
+By Cauchy--Schwarz and the upper bound on $W_D$, its absolute value is at most $2^d$ times the geometric mean of
+\[
+          \sum_{D,J,K}p^{-|D|}\cN(z^{D\cup K}P_J)
+       \qquad\text{and the sum with }J,K\text{ interchanged}.
+\]
+For the first, with $D,K$ fixed, sum over $J$ using \eqref{key} $l$ times. Summing over all ordered choices including repetitions only increases the bound. Then $D\cup K$ of size at most $d$ occurs at most $2^d$ times, so the first sum is at most $C_0^{dl} 2^d p^m H$. The other is at most $C_0^{dm} 2^d p^l H$. The term for $(l,m)=(0,0)$ is exactly $B_0(g)$. Consequently
+\[
+ \big|\mathcal E(|g|^2)-B_0(g)\big|
+  \le 8^d B_0(g)
+   \sum_{\substack{0\le l,m\le d\\ l+m>0}}
+                      (C_0^d p)^{(l+m)/2}
+  \le \tfrac12 B_0(g)
+\]
+by taking $C_{11}$ large enough. This gives the positive definiteness on the free principal submatrix.
+
+Translation invariance can be imposed at the end by averaging translates, uniformly on a finite group and along intervals $[-n,n]$ followed by a diagonal subsequence on $\Z$. In the latter case the bounds and identities pass to the limit for each fixed finite collection of sites. Strict positivity on free coefficients persists since a fixed inclusion-maximal nonzero $w_D$ in \eqref{sumD} gives a positive lower bound independent of translation, using $F_D\ge2^{-|D|}$. As in the proof above, $\mathcal E$ can be used before symmetrization in the following argument.
+
+\section{An exact size}
+
+We give the size argument for completeness. Put $D=2d+2$ and in this section use the unsymmetrized construction at order $D$ with $p=\exp(-C_{11}D)$. Take $N\ge\exp(Cd)$ with $C$ sufficiently large, so $pN$ exceeds any of the absolute exponential thresholds in $D$ required below. For $T=\sum_{x\in B} X_x$ we have
+\begin{equation}\label{weighted}
+        \mathcal E(T|g|^2)\ge u\,\mathcal E(|g|^2),\qquad
+             u=pN/64,\quad\deg g\le D-1 .
+\end{equation}
+To see this, discard the nonfree monomials of $g$ and condition first on $F$ in the true mean square. For the product law with means $q_i=pF_i$, use the orthonormal basis of products of $(X_i-q_i)/\sqrt{q_i(1-q_i)}$. Write $g$ with coefficients $a_S$ in this basis. Multiplication by $X_i$ has diagonal entries $q_i,1-q_i$ and off-diagonal entries $\sqrt{q_i(1-q_i)}$ in its two basis elements. Thus $T$ has diagonal part at least $Q=\sum q_i$ and the off-diagonal part in the quadratic form has modulus at most
+\[
+   2\sum_{S,i\notin S}\sqrt{q_i}\,|a_S a_{S\cup\{i\}}|
+                     \le 2\sqrt{QD}\sum_S|a_S|^2 .
+\]
+Each larger set contributes at most $D$ times, since the expansion uses only sizes below $D$. We have $Q\ge pN/2\ge16D$. Integrating gives $\sum_x B_0(X_xg)\ge(pN/4) B_0(g)$.
+
+Let $g_x$ consist of the monomials of $g$ whose sets $S$ satisfy $x\in\cC(S)$. By \eqref{sumD} and \eqref{key} at order $D$, summing the latter for each fixed common subset,
+$\sum_x B_0(g_x)\le (4C_0)^D B_0(g)$. Since $X_x(g-g_x)$ has only free monomials, we obtain
+\[
+\begin{aligned}
+ \mathcal E(T|g|^2)&=\sum_x\mathcal E(|X_x(g-g_x)|^2)\\
+ &\ge\tfrac14\sum_x B_0(X_x g)-\tfrac12\sum_x B_0(g_x)
+   \ge (pN/32)B_0(g)\ge u\,\mathcal E(|g|^2).
+\end{aligned}
+\]
+This uses $|a-b|^2\ge |a|^2/2-|b|^2$, $X_x^2=X_x\le1$ in the true law, and $pN\ge16(4C_0)^D$. It proves \eqref{weighted}.
+
+Use $(x)_j$ for a falling factorial and $x^{\overline{j}}$ for a rising one, with empty products one. For $2d\le m\le N\exp(-Cd)\le u/2$, put $k=2d$, $Z=\mathcal E((T)_k)$ and define
+\begin{equation}\label{sample}
+    \cL(X_S)=\frac{(m)_s}Z\mathcal E\big[X_S(T-s)_{k-s}\big],
+         \qquad s=|S|\le k,
+\end{equation}
+setting higher moments zero. The denominator is positive. In detail, at a fixed $F$, start with any free $S$ and draw $k-s$ sites independently with probabilities proportional to $F_i$, each at most $2/N$. With probability at least $1/2$ they are distinct, new and extend the free set. Indeed each draw after previous success has at most $k+3\binom{k}{2}$ invalid choices, and $2k(k+3\binom{k}{2})/N<1/2$. The expectation in \eqref{sample} sums the products of the $pF_i$ for such valid extensions, counting the new sites in order, before averaging over $F$. For $s<k$ the ratio of extension weights from $S\cup\{x\}$ and $S$, for $x\notin S$, is therefore at most $4/N$ since it is the conditional probability that the next draw is $x$. This passes to averages with the denominator weights. Consequently the moments in \eqref{sample} increase by a factor at most $4m/N$ per new site, in the sense of the corresponding upper inequality, giving the genuine laws as in the first part.
+
+The normalization and zeros are immediate. Summing the weights for the next site gives
+\[
+     \sum_{x\notin S}\cL(X_{S\cup\{x\}})=(m-s)\cL(X_S)
+                          \qquad (s\le2d-1).
+\]
+This proves the size identities. In the full finite group, averaging the completed array over translations gives all singleton values equal to $m/N$.
+
+To prove positivity we can replace each monomial of size $s<d$ by $(m-s)^{-1}\sum_{x\notin S} X_{S\cup\{x\}}$. The difference pairs to zero with every polynomial of degree at most $d$ by the size identities. Repeating leaves only sets of size $d$. For two such sets $S,S'$ put $h=|S\cap S'|$, $b=m-2d+1>0$. Then
+\[
+ \cL(X_S X_{S'})=\frac{(m)_{2d}}Z
+  \mathcal E\left[X_S X_{S'}\frac{(b+T-m)^{\overline h}}{b^{\overline h}}\right],
+ \qquad
+ \frac{(b+x)^{\overline h}}{b^{\overline h}}=
+    \sum_{j=0}^{h}\binom hj\frac{(x)_j}{b^{\overline j}} .
+\]
+The second identity follows by taking forward differences at zero, since the $j$th difference of the numerator there is $(h)_j(b+j)^{\overline{h-j}}$.
+
+For $g=\sum_{|S|=d}a_S X_S$ put $g_A=\sum_{S\supseteq A}a_S X_S$. Counting $j$-subsets of the intersection gives
+\[
+ \cL(|g|^2)=\frac{(m)_{2d}}Z
+      \sum_{j=0}^d\frac{1}{b^{\overline j}}
+        \sum_{|A|=j}\mathcal E\big[(T-m)_j |g_A|^2\big].
+\]
+Expand each factor $T-m-i=(T-u)+(u-m-i)$ with nonnegative constant term since $i<d\le m/2$ and $m\le u/2$. For an even power $2a$ of $T-u$ use positivity on the square of $(T-u)^a g_A$, and for an odd power $2a+1$ use \eqref{weighted} on that polynomial. Its degree is at most $d+\lfloor d/2\rfloor\le D-1$. This proves Theorem~\ref{main}.
+
+\section{One choice of constants}
+
+We record explicit sizes to make the order estimate reproducible. The constants are deliberately loose. In part 1 of Theorem~\ref{main} we can use $p=10^{-120d}$, so that \eqref{req} holds with $C=120\log 10$. In part 2 it suffices that $N\ge10^{710d}$ and $2d\le m\le N\,10^{-362d}$. In particular $710\log 10$ suffices as a common $C$ in the statement of that theorem.
+
+\paragraph{Smoothing and the correction.}
+Take $\eta=1/1000$ in \eqref{bump}. The squared norm before smoothing is $1/(1/2-2\eta)<2.01$ and the modulus of the coefficient at one after smoothing is at least
+\[
+    \frac{\cos(2\pi\eta)}{\pi(1/2-2\eta)}
+                 \cos(2\pi\eta/5)>0.63 .
+\]
+Indeed the shifts have magnitude at most $\eta/5$ and we may use $\pi<22/7$ and $\cos t\ge 1-t^2/2$. This proves the last inequality in \eqref{bump}. For $j\le\sqrt{|n|}/100$ the argument of the corresponding sine in the uniform Fourier factor is at least $2\pi$ in absolute value. Thus
+\[
+    |\widehat u_i(n)|\le 2^{-\lfloor\sqrt{|n|}/100\rfloor}
+                       \le2\exp(-0.005\sqrt{|n|}).
+\]
+Using $\sum_{n\ge1}\exp(-b\sqrt n)\le2/b^2$ by integration bounds the sum of absolute coefficients by $320002$. In Section~\ref{corr} we can take $C_4=2\cdot10^6$ and $c_4=0.0025$ by splitting according to which index has magnitude at least $l/2$. With $\epsilon=10^{-16}$ the total cost for the positive frequencies of the unmarked entries is at most
+\[
+             2\cdot10^6\epsilon\cdot 2/(0.002)^2 <1/6 .
+\]
+For \eqref{poly} take $q=10^{22}r$. Before normalization the mass of the kernel is at least $q^3/80$ since on the stated small arc every summand has real part at least $1/2$. Its unnormalized first absolute moment is at most $2q^2$ by integrating the two bounds for the geometric sum. Thus $-\int\log h\le 960/q<\epsilon/(4r)$, and the mass within distance $1/4$ of zero exceeds $2/3$, as required.
+
+\paragraph{The price of the tree.}
+With $Q_r\le 2q$ each factor in $L_A$ is at most $3\cdot10^{11}r$. In $c_A$ the numerator at each vertex is at most $200$. One can take $C_5=32$ since $\sum_{j\ge0}(j+1)2^{-j}=4$. Together with $4^k$ shapes this gives $C_6=10^{16}$. In Section~\ref{stable} each of the three sums of Lagrange coefficient bounds is at most $(192 e)^d\le600^d$ since $l\ge1/32$. Thus $C_8=10^{18}$ suffices by $8\cdot600^6<10^{18}$. We can take $C_9=10^{26}$ by $2d+1\le3^d$. Each of $U_j,V_j$ as an operation then costs at most $10^{27d}$ in the square root of the summed squared norms. Their product costs at most $10^{54d}$. Adding and subtracting as in Section~\ref{stable} gives $C_0=10^{110}$ for \eqref{key} after squaring.
+
+\paragraph{The moment comparisons.}
+For $p\le10^{-120d}$ the error relative to $B_0(g)$ is at most $8^d\cdot4\cdot10^{-5d}$ by a geometric series. At order $D=2d+2\le3d$, take $p=10^{-120D}$. If $N\ge10^{710d}$, then $pN\ge10^{350d}\ge16(4C_0)^D$ and $pN/2\ge16D$. The polynomial threshold for completing $k=2d$ sites holds as well, and $N\,10^{-362d}\le pN/128$. This proves the claimed explicit choices.
+
+\section{False density drops at growing order}
+
+Here we apply Theorem~\ref{main} to the actual interval question. We use PM, Sections 7--9, for its two elementary estimates on $L$ and its affinity lemma, and state all the inputs. The estimates are
+\[
+                     L(n)\to\infty,\qquad L(n)=O(\sqrt{\log(2n)}).
+\]
+They also follow from the interval estimates in the accompanying upper and lower bound notes. The affinity lemma says that for an integer interval of length $M$ with $b$ sites removed and $M>6b+6$, any integer-valued map on the remaining sites preserving all midpoints in its domain is affine with integral slope.
+
+For clarity we specify the closure operations. An array on the integers has a singleton profile $\nu(\{x\})$. On a domain $E\subseteq\Z$ take finitely many maps $f_i:E\to\Z$, each preserving all progressions of three terms as possibly constant progressions in the same order. Require each nonconstant progression to have some nonconstant image. For arrays $\nu_i$ take the product $\prod_i\nu_i(f_i(S))$ on $S\subseteq E$ and zero otherwise. The empty list gives the indicator moments of a free domain. Also allow convex combinations and pointwise limits. For a family $\mathcal A$ let $R_{\mathcal A}(h)$ be the largest total of the profile on $[0,h)$.
+
+\begin{corollary}\label{drop}
+Fix $0<\delta<1/5$. For arbitrarily large odd $N$ there is a family $\mathcal A_N$ containing all indicator moments of free sets and closed under the preceding operations, with
+\[
+ r(h)\le R_{\mathcal A_N}(h)\le(1+\delta)r(h)\quad(h\ge1),\qquad
+ \frac{R_{\mathcal A_N}(2N)}{2 R_{\mathcal A_N}(N)}\to\frac{1}{1+\delta},
+ \qquad \frac{r(2N)}{2r(N)}\to1.
+\]
+For an absolute $c>0$ it has positivity at order $d=\lfloor cL(N)\rfloor$ and genuine laws on any $\lfloor N/(16m)\rfloor$ sites, where $m=R_{\mathcal A_N}(N)\sim(1+\delta)r(N)$ is an integer. A generator attaining this $m$ satisfies the cardinality identities of Theorem~\ref{main} on the block, with constant singleton density there.
+\end{corollary}
+\begin{proof}
+Take arbitrarily late records $n$ of $L(n)/(\log(2n))^{3/4}$, meaning that this ratio is at least all later ratios. They exist since it is eventually positive and tends to zero. As in PM, concavity gives
+\[
+       L(H)\le L(n)+\lambda_n\log(H/n)\quad (H\ge n),
+             \qquad\lambda_n=\frac{3L(n)}{4\log(2n)}.
+\]
+Take $N=n$ or $n+1$ odd. Then $L(N)=L(n)+o(1)$ since $r$ increases by at most one in one step and tends to infinity. We have $L(2N)=L(N)+o(1)$ by the displayed inequality and the splitting bound $r(2N)\le2r(N)$. Set $H=N\lceil\log(2N)\rceil$. Uniformly translate an extremizer of length $H$ by one of the $H+N-1$ shifts whose ambient intervals meet $[0,N)$, and intersect with this block. Every site has inclusion probability
+\[
+            \beta_N=\frac{r(H)}{H+N-1}\sim r(N)/N .
+\]
+Indeed $\lambda_n\log(H/n)=o(1)$, and $\beta_N\le r(N)/N$ by taking the expected cardinality. Put $m=\lfloor(1+\delta)N\beta_N\rfloor$. Taking $c$ small enough in terms of $C$, we have $2d\le m\le N\exp(-Cd)$ and $N\ge\exp(Cd)$ for late records. Use part 2 of Theorem~\ref{main} on $\Z/N\Z$ and read the sites in $[0,N)$, setting moments involving outside sites to zero. Ordinary progressions there are modular ones.
+
+Take the closed convex hull of all products of this generator on domains as above, with repetitions allowed. The operations compose on trimming the domain to valid images. They are continuous and affine separately in each array, so the hull is closed under them. A moment matrix pulls back under the map of sets because unions are preserved and set sizes do not increase. Tensor products of Gram vectors, with zero vectors outside the domain, give the stated order. Independent samples from genuine laws on the image sets give the local laws. Every nonfree request has value zero. These conclusions pass to the closure by positivity and finite inclusion-exclusion. The maxima exist by diagonal extraction from bounded arrays.
+
+It suffices to bound the profile totals of the products. The empty list gives the true maximum. For one copy the profile is $p_*=m/N$ on its domain and zero outside. Pulling back the preceding covering law gives the upper bound $p_* r(h)/\beta_N\le(1+\delta)r(h)$. At $N$ the whole block realizes $m>r(N)$ for $N$ large. At $2N$ the domain has at most $5(2N)/6+1$ sites there. In fact any larger domain would satisfy the affinity lemma and contain a progression by splitting into disjoint triples of consecutive sites. Hence the slope would be nonzero and there would be more than $N$ distinct images. The one-copy total at $2N$ is therefore eventually below $r(2N)$ because $(5/6)(1+\delta)<1$.
+
+For $b\ge2$ copies, pack their images as digits in base $2N$ in $[0,M)$, $M=(2N)^b$. The resulting map preserves progressions and has a nonconstant image on each nonconstant progression. A uniformly translated extremizer, as above with both intervals of length $M$, pulls back to a free subset covering each point of the domain with probability at least $r(M)/(2M)$. The product profile total is at most $2p_*^b\exp(L(M))r(h)$. Uniformly for $b\ge2$,
+\[
+ L(M)\le L(N)+o(1)+\lambda_n (b-1)\log(2N)
+                    \le L(N)+o(1)+\tfrac45(b-1)L(N).
+\]
+Consequently the multiplier is at most
+$2(1+\delta)^b\exp(o(1)-(b-1)L(N)/5)$, tending uniformly to zero. This proves all size and ratio claims.
+\end{proof}
+
+\paragraph{Scope.}
+The families in Corollary~\ref{drop} depend on the exceptional length. The cardinality identities apply to the specified generator. The order is proportional to the loss of the true set density in natural logarithms. In particular, using the accompanying upper bound note, one can take at least a constant times $(\log N/\log\log N)^{1/4}$ levels at the selected lengths. Positive moments at this order and the stated closure properties still permit the wrong answer to a constant-factor comparison of neighboring scales. No loss for an actual extremizer has been demonstrated.
+
+\paragraph{Context.}
+The Boolean moment formulation is standard. For a related relaxation for progression counts at prescribed size see E.~Sj\"oland, \emph{Enumeration of three term arithmetic progressions in fixed density sets}, arXiv:1408.1063, Theorem~2.3. The comparison and size transformation here develop the local PM note. The tree representation and estimates have not received external review.
+
+\end{document}

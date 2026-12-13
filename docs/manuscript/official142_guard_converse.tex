@@ -1,0 +1,353 @@
+\section{A lower limit on the cost of guarding the third sheet}
+\label{sec:official142-guard-converse}
+
+There is a converse to the order of the remainder in (T44) for
+the polygonal support used there. We allow arbitrary nonnegative
+vertical guards on the third sheet, bounded convex
+separators on the indicated charts and a midpoint-dependent
+curvature test. The choice of support, guards and separator may
+vary independently between blocks. Within each block use the same
+separator on all three labels.
+
+Take the limiting support of (T41) or its modification in (T45),
+with corresponding mass $g$. Keep the entire base. On $E$ raise
+the bottom by any measurable guard between zero and $0.05$, so
+at $x=1/2+d$ every base site with $d>0$ and $2x+y>2-e(d)+0.05$
+is still included on $E$. On $R$ raise the bottom by any measurable
+$\eta(d)\ge0$, allowing the fiber to disappear. Denote the
+guarded block by $G$, of mass $g_G$. Let $F$ be a bounded
+continuous function of the projected pair on the interior of the
+base. Assume convexity on each segment there and $C^2$ regularity
+off a finite union of lines. Assume the midpoint inequality
+$F(u)+F(v)\ge2F(m)$ whenever $u,v,m$ project a retained torus
+progression with projected sites in this interior.
+Boundary values do not enter the proof.
+
+Write $\kappa$ for the smaller eigenvalue of the Hessian of $F$
+where defined. Add index $i$ for each of the $r$ blocks, and
+put $A_0=r^{-1}\sum_i\log(1/g_i)$ using the unguarded masses.
+Let $S$ be any measurable subset of $\prod_i G_i$ on which
+$\sum_i F_i(u_i)$ is in a single interval of width $W>0$.
+Assume for a fixed $K>0$ that almost everywhere on $S$,
+\[
+             \prod_{i=1}^r\kappa_i(u_i)
+                  \ge N\left(\frac{W}{Kr}\right)^r.                  \tag{T46}
+\]
+Then for $L=\log N$ and all sufficiently large $N$,
+\[
+    \log(1/\mu(S))\ \ge\ 2\sqrt{A_0 L}+c L^{1/4}                      \tag{T47}
+\]
+for a positive constant $c$ independent of the number of blocks,
+the guards, separators and slab width. Here $\mu$ denotes product
+Haar probability and constants may depend on $K$ and the two
+fixed limiting profiles. This bounds the mass certified by
+this method. It gives no unrestricted upper
+bound on $r_3(N)$.
+
+The construction proving (T44) uses precisely this type of support.
+Its guard $\lambda^{-2}$ on $E$ is below $0.05$ for all large
+$N$, and the guard on $R$ is measurable, including the changes
+near corners. The additional restrictions after taking the
+product are allowed in the choice of $S$.
+Condition (T46) includes its curvature test. Indeed there
+$D_2F\gg e^{\lambda w_\lambda}\|u-v\|^2$ in a short
+ordinary triple, with a uniform implied constant. Let the two
+endpoints tend to an interior midpoint in the base along any
+direction, using the same projected function as on the other
+labels. This gives $\kappa\ge c_0 e^{\lambda w_\lambda}$
+almost everywhere with a fixed $c_0>0$. The weight condition
+$\sum_iw_{\lambda,i}\ge r\mu_0$ and slab width
+$W=c' r N^{-1/r}e^{\lambda\mu_0}$ therefore imply (T46)
+for $K\ge c'/c_0$. The separators in (T44) are convex and piecewise
+$C^2$ as required. To see the latter assertion, on each affine
+piece of $p$ the hinge argument is affine in the integration
+variable. The sign choices at the piece ends are separated by
+finitely many lines in the projected coordinates. Off these and
+the lines where the slope of the argument vanishes, the integrals
+are smooth by splitting at the moving zero when present.
+A uniform return condition as in (T15) with a uniform lower
+quadratic curvature bound also gives (T46) by the pigeonhole
+estimate there.
+
+\paragraph{A nested family of polygons.}
+Use $a=f(0)$, taking the modified $f$ in the second case, and
+$Y=1-a$. Both choices have $0.0467<a<0.0468$ and $p(s)=a$
+for $s\ge0.59$ in the slope range, by the node estimate in (T45).
+For $0.33\le d\le0.355$ set
+\[
+ x_d=0.63+d,\qquad c_d=2(d-a)/x_d,\qquad
+             P_d=((1+x_d)/2,1-d).
+\]
+We have $0.59\le c_d<0.64$ and $c_d'>1$.
+Indeed $c_d'=2(0.63+a)/x_d^2$. Here $T(d)=d$, so (T40)
+gives the third-sheet bottom before guarding as
+\[
+         y_d=Y-c_d(x_d-1/2)=1-d+(1-x_d)c_d/2.
+\]
+The base top at $x_d$ is $1-d+(1-x_d)$, leaving a difference
+above $0.01$ because $1-x_d\ge0.015$.
+Let $D_d$ be the open convex polygon with vertices in order
+\[
+   (0,0.3),\ (1,0.3),\ (1,0.63),\ P_d,\ (1/2,Y),\ (0,Y).
+\]
+Its upper boundary is the minimum of $Y$, $Y-c_d(x-1/2)$ and
+$2.63-2x$. Thus the polygons decrease with $d$. They lie in
+the interior of the base. On the left the lower bound of the
+base is at most $0.26$ and its top is at least $Y$.
+On the right the true top is $1-T(2x-1-0.63)$. It is $1$
+before the cut, then decreases with slopes at most $-1$
+and agrees with $2.63-2x$ from $P_d$ to the right.
+Thus the cap ending at $P_d$ lies below it.
+
+Put $o=(1/2,1/2)$, subtract $F(o)$ from $F$, and write
+$M_d=\sup_{D_d}F\ge0$. With
+\[
+       I=[0.335,0.355],\qquad
+       \ell=\int_I\min(10^{-4},\eta(d))\,dd
+\]
+we have $g_G\le g-\ell/4$ from the computed thickness.
+For $0<t<10^{-4}$ call $d\in I$ good if $\eta(d)\le t$.
+
+We prove the following two assertions with a fixed compact set
+$K_1\subset D_{0.33}$, containing $o$, and a constant $0<q<1$.
+With $M_+=\max_{K_1} F$,
+\[
+ \begin{aligned}
+ M_{d'}&\le M_+ &&\text{for every good }d',\\
+ M_{d'}&\le q M_d
+     &&\text{for every good }d'\ge d+10t,\quad d\in I .
+ \end{aligned}                                                       \tag{T48}
+\]
+We use limits of interior witnesses for the vertices, so no
+midpoint inequality on a boundary is needed.
+
+\paragraph{Witnesses for the fixed vertices.}
+In these tests $u,v$ denote projected endpoints, $m$ the projected
+midpoint and $\delta=u+v-2m$. Always take the base label at $m$.
+As in (T38), the parity of $\delta$ is the difference of the
+endpoint labels. This condition suffices for the indicated
+representatives to form a torus progression.
+
+Use endpoint labels $E$ and base, respectively. The following
+limiting pairs give the indicated midpoints:
+\[
+\begin{array}{c|c|c|c}
+u&v&\delta&m\\\hline
+ (0.72,0.70)&(0.28,0.90)&(1,1)&(0,0.3)\\
+ (0.72,0.70)&(0.28,0.90)&(-1,1)&(1,0.3)\\
+ (0.78,0.54)&(0.22,2Y-1-0.54)&(1,-1)&(0,Y).
+\end{array}
+\]
+The endpoint pairs lie strictly inside $D_{0.355}$ and the
+first endpoint has $2x+y\ge2.1$. For each sufficiently small
+$\epsilon>0$, shift both endpoints by $(\epsilon,\epsilon)$,
+$(-\epsilon,\epsilon)$ and $(\epsilon,-\epsilon)$, respectively.
+All the shifted midpoints lie inside $D_{d'}$.
+
+For a good $d'$ use
+\[
+          u=(x_{d'},y_{d'}+2t)
+\]
+with label $R$. The thickness bound puts it on that sheet.
+It lies in a fixed compact subset of $D_{0.33}$, since
+$c_{d'}-c_{0.33}\ge0.005$ and $x_{d'}-1/2\ge0.465$.
+It also lies in $D_d$ when $d'\ge d+10t$ by the same comparison.
+Use the carry $(-1,0)$ with the other endpoint on the base.
+For $m=(1-\epsilon,0.63-\epsilon)$ take
+\[
+ v=(1-x_{d'}-2\epsilon,1.26-y_{d'}-2t-2\epsilon).
+\]
+This lies in a fixed compact subset of $D_{0.355}$ for all small
+$\epsilon$, since in the limit $0.015\le v_x\le0.035$ and
+$0.58<v_y<0.62$. These witnesses handle the upper right vertex.
+
+To approach $(1/2,Y)$ use both endpoints at
+$(1-\epsilon,Y-1/2-\epsilon)$, with labels $E$ and base and
+carry $(1,-1)$. The midpoint is $(1/2-\epsilon,Y-\epsilon)$.
+The endpoint value is bounded by the larger of the values at
+$(1-\epsilon,0.3+\epsilon)$ and $(1-\epsilon,0.63-\epsilon)$
+by ordinary convexity. These two sites were handled above.
+
+\paragraph{The moving vertex and contraction.}
+With the same $R$ endpoint $u$ and carry $(-1,0)$ take
+\[
+ v=(\epsilon,2(1-d')-4\epsilon-y_{d'}-2t),\qquad
+ m=((1+x_{d'})/2+\epsilon/2,1-d'-2\epsilon).
+\]
+The midpoint lies inside $D_{d'}$. The second endpoint lies
+between $(\epsilon,0.3+\epsilon)$ and $(\epsilon,Y-\epsilon)$
+on the left vertical segment, where both end values are already
+bounded by the first tests. Indeed its limiting height belongs to
+$(0.63,0.67)$.
+
+For explicit compact sets take $K_0$ to be the union of the closed
+$10^{-3}$ coordinate boxes about the four sites in the first and
+third rows of the table and the rectangle
+$[0.012,0.038]\times[0.57,0.63]$. This is contained in $D_{0.355}$.
+Adjoin $o$ and all $(x_s,y_s+2t)$ for $s\in I$,
+$0\le t\le10^{-4}$ to obtain $K_1\subset D_{0.33}$.
+Every test uses only values bounded above by $M_+$ or by
+earlier tests, which proves the first assertion of (T48).
+For the second, ordinary convexity gives $F\le(1-\rho) M_d$
+on $K_0$ for some fixed $\rho>0$. Indeed the segments from $o$
+through $K_0$ can be extended by a common factor greater than one
+inside $D_{0.355}$. The $R$ endpoint has $F(u)\le M_d$.
+Thus the first three tests give the factor $1-\rho$, and the two
+tests with $R$ give at most $1-\rho/2$. The interpolation used
+for $(1/2,Y)$ preserves this bound. In either assertion every
+interior point lies in the convex hull of the six approximating
+midpoints for all sufficiently small $\epsilon$, by strict interior
+membership and convergence of the vertices. Taking the supremum
+gives (T48) with $q=1-\rho/2$. For example a common extension factor
+$1.01$ works by checking the corners of the boxes and rectangle
+in $K_0$ against the defining inequalities. Thus
+$\rho=1/101$ and $q=201/202$ suffice.
+
+For $0<\ell<5\cdot10^{-7}$ take $t=200\ell$. The good set has length
+at least $0.015$ by the integral defining $\ell$. A maximal family
+of good points separated by at least $10t$ has size at least
+$0.015/(20t)$, by coverage. Iterating (T48) in increasing order
+and putting $M_-=M_{0.355}$ gives
+\[
+                 M_-\le C_1\exp(-c_1/\ell)\,M_+.                       \tag{T49}
+\]
+For instance $C_1=1/q$ and $c_1=(1-q)0.015/4000$ work by
+$\log q\le-(1-q)$. If $\ell=0$ take arbitrarily small $t>0$,
+giving $M_-=0$.
+This argument uses no differentiability of the guards.
+
+\paragraph{Two area estimates.}
+Use normalized Haar measure on the guarded block, conditional
+on membership in $G$, and denote it by $\nu$. Projected area
+bounds imply the corresponding $\nu$ bounds up to fixed factors,
+since all three labels use the same projected support or subsets,
+the base is retained, and the projection scales area by four.
+For every interval $J$ of width $W$ and $R>0$,
+\[
+                  \nu(F\in J,\ \kappa\ge R)\ll W/R.                  \tag{T50}
+\]
+To see this, partition the fixed base into finitely many open
+convex polygons up to null sets. On each, at points of positive
+definite Hessian with nonzero gradient, use the map
+$u\mapsto(F(u),\arg\nabla F(u))$.
+The absolute Jacobian is the tangential second derivative
+$v^{\mathsf T}(\nabla^2 F)v$ for a unit vector $v$ perpendicular
+to the gradient. Indeed differentiating the angle in the direction
+$v$ gives this quantity up to sign divided by $|\nabla F|$.
+The map is injective there within the polygon. For two distinct
+points at the same level, convexity and the positive definite
+Hessian at each point give a strictly negative scalar product
+of each gradient with the direction toward the other point.
+The gradients cannot have the same direction. There is at most
+one point with zero gradient and positive definite Hessian in a
+polygon, again by strictness on segments through such a point.
+Applying change of variables on the smooth pieces, with angles
+on the circle, gives the bound $2\pi W/R$ per polygon.
+The images of the pieces are disjoint by the same injectivity.
+Thus the constant is independent of the number of lines excluded
+from smoothness.
+
+A square of coordinate radius $h=0.02$ about $o$ lies inside
+$D_{0.355}$ together with its concentric triple. On that larger square $|F|\le M_-$ by
+reflection about $o$ and convexity. Hence horizontal derivatives
+on the smaller square have magnitude at most $M_-/h$, by secant bounds.
+Integrating the horizontal second derivative on horizontal lines
+in the smaller square gives $O(M_-)$, since the first derivative
+is nondecreasing and any jumps are nonnegative. The finitely
+many excluded lines are harmless by integration along almost
+every horizontal line. Since the Hessian is positive semidefinite
+where defined, we obtain a set $B_-$ of $\nu$-measure at least
+a fixed $b_0>0$ on which
+\[
+                             \kappa\le C_2 M_- .
+\]
+In fact the integral over the square is at most $4M_-$, so
+$C_2=2/h^2$ keeps at least half its area. This also holds for
+$M_-=0$.
+
+If $M_+>0$, there is a second set $B_+$ with $\nu(B_+)\ge b_0$,
+reducing $b_0$ if necessary, and
+\[
+                    \nu(B_+\cap\{F\in J\})\ll W/M_+.                 \tag{T51}
+\]
+In fact a fixed-radius ball centered at a maximizer on $K_1$
+lies in $D_{0.33}$ by compactness. Radius $10^{-3}$ works,
+by the same vertex checks on $K_0$ and the margins for the $R$
+endpoint in (T48). At least half its area has
+$F\ge M_+$ by the midpoint inequality for reflected points.
+Take this part for $B_+$. On each ray from $o$ the portion in
+$D_{0.33}$ with $F\ge M_+$ and $F\in J$ has radial length at
+most $\operatorname{diam}(D_{0.33})W/M_+$, by convexity and
+$F(o)=0$. Integration over rays proves (T51).
+
+\paragraph{Counting certified midpoints in a mixed product.}
+Restore indices and write $\nu=\prod_i\nu_i$ for the product of
+the normalized block laws. A common $b_0>0$ works in both area
+estimates, for instance $10^{-7}$ by the base label alone.
+Put $Z=N^{1/r}W/(Kr)$. By (T46), some coordinate must have
+$\kappa_i\ge Z$. Conditioning on all other coordinates and using
+(T50) gives the general bound
+\[
+                    \nu(S)\ll r W/Z = K r^2 N^{-1/r}.                \tag{T52}
+\]
+The conditioning is under the product law, before restriction to
+$S$, and leaves a width-$W$ interval for $F_i$.
+
+Let $\bar \ell=r^{-1}\sum_i \ell_i$ be the mean clipped loss.
+The general bound suffices when $\bar \ell\ge2.5\cdot10^{-7}$ by
+$g_{G_i}\le g_i-\ell_i/4$. Otherwise put
+\[
+      \Lambda=\frac{c_1}{4}\min(r,1/\bar \ell),
+      \qquad 1/\bar \ell=\infty\text{ if }\bar \ell=0.
+\]
+At least $r/2$ indices have $\ell_i\le2\bar \ell$. For each such
+index (T49) gives
+$M_{-,i}\le C_1\exp(-2\Lambda)M_{+,i}$, also when $\ell_i=0$.
+
+If at least $r/4$ of these indices have
+$M_{+,i}\ge Z\exp(\Lambda)$, take this group. Words with a
+$B_{+,i}$ occurrence there contribute
+$O(r(W/Z)\exp(-\Lambda))$ to $\nu(S)$ by (T51) and conditioning.
+To bound the rest, use (T52). For each possible coordinate of
+large curvature in that argument, the other coordinates must
+avoid $B_{+,i}$ on at least $r/4-1$ independent sites. This
+gives the extra factor $(1-b_0)^{r/4-1}$.
+
+In the remaining case take a group of at least $r/4$ indices with
+$M_{+,i}< Z\exp(\Lambda)$ among those of small clipped loss.
+On $B_{-,i}$ in this group we have
+$\kappa_i\le C_1 C_2 Z\exp(-\Lambda)$.
+Put $\xi=b_0/16$. If at least $\xi r$ of the indicated events
+occur, (T46) forces
+\[
+       \max_i\kappa_i\ge
+       Z\left(\frac{\exp(\Lambda)}{C_1 C_2}\right)^{\xi/(1-\xi)} .
+\]
+Indeed one can bound the product from above using the given
+small-curvature bound on a proportion $\xi$ and the maximum
+on the rest. If $\xi r$ is nonintegral use a fractional power
+of one factor. This estimate and (T50) save a factor
+$O(\exp(-\xi\Lambda/(1-\xi)))$ relative to (T52).
+For fewer than $\xi r$ occurrences use (T52) directly. On
+the other coordinates there are at least $r/4-1$ independent
+trials with probabilities at least $b_0$. Markov's inequality
+on the exponential of minus their count gives the extra factor
+\[
+       \exp(\xi r)(1-b_0(1-\exp(-1)))^{r/4-1}
+                          \ll \exp(-c_2r)
+\]
+for some fixed $c_2>0$.
+
+Since $\mu(S)=\nu(S)\prod_i g_{G_i}$, the estimates together give
+\[
+ \log(1/\mu(S))\ge A_0r+L/r+
+      c_3\big(r\bar \ell+\min(r,1/\bar \ell)\big)-O(\log(2+r)).
+\]
+Here $\log(g_i/g_{G_i})\ge \ell_i/(4g_i)\ge \ell_i/4$ and one may
+reduce $c_3>0$ to cover the fixed-loss range of $\bar \ell$.
+The bracket is at least $\sqrt r$ for $r\ge1$.
+For $r$ between half and twice $\sqrt{L/A_0}$ this proves
+(T47) by arithmetic-geometric mean. Outside that interval,
+$A_0r+L/r$ already exceeds $2\sqrt{A_0L}$ by a constant times
+$\sqrt L+r$, since $A_0$ ranges over a compact subinterval of
+$(0,\infty)$. This completes the proof.

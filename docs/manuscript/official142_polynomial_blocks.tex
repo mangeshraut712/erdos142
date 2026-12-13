@@ -1,0 +1,185 @@
+\section{Unwrapping polynomial sequences at intermediate digit stages}
+\label{sec:official142-polynomial-blocks}
+
+Let $D\ge1$ be fixed. For every $0<\delta<1/4$ there are positive
+integers $M=M(D,\delta)$ and $k_0=k_0(D,\delta)$ with the following
+property. For $k\ge k_0$ there is a finite union $H$ of intervals on
+the circle, of measure at least $(1-\delta)^2$, and a number $b$
+such that every circle polynomial sequence $x_j=P(j)\pmod1$ of degree
+at most $D$ whose $k$ slots lie in $H$ satisfies
+\[
+       (\{Mx_j+b\})_{j=0}^{k-1}\ \text{is an ordinary real
+       polynomial sequence of degree at most }D.                    \tag{L4}
+\]
+Here $\{t\}\in[0,1)$ denotes fractional part. The integer multiplier
+can depend on the desired retained measure. This permits the cost
+per digit at every fixed intermediate degree to tend to zero as the
+number of slots grows.
+
+\paragraph{An infinite sequence missing an arc.}
+Write $e(t)=\exp(2\pi i t)$. If $P(t)=\sum_{j=0}^D a_jt^j$ and
+$\{P(m)\}$ avoids a fixed open arc of length $\delta$ for every
+integer $m\ge0$, the denominators of all $a_1,\ldots,a_D$ divide one
+integer depending only on $D,\delta$. We prove this claim by induction.
+Center the function
+\[
+        J_H(t)=H^{-1}\left|\sum_{j=0}^{H-1}e(jt)\right|^2
+\]
+on the omitted arc. Take $H\ge2/\sin^2(\pi\delta/2)$. Outside the
+arc the geometric sum gives $J_H\le1/2$. Its constant Fourier
+coefficient is one, and its other coefficients have modulus at most
+one and occur at $0<|s|<H$. Thus for some $1\le s<H$ the mean of
+$e(sP(m))$ over $0\le m<T$ has modulus at least $1/(4H)$ along
+an unbounded sequence of $T$. We used finiteness of the frequency
+set to keep $s$ fixed. For $D=1$ the geometric sum forces $sa_1$
+to be integral, which proves the claim in that case.
+
+For $D\ge2$ put $l=D-1$ and $c=1/(4H)$. For each $J\ge1$ the
+large mean implies
+\[
+        c^{2^l}\le
+        \Pr\{sD!a_D h_1\cdots h_l\in\mathbb Z\},
+\]
+where each $h_i$ is independently the difference of two uniform
+integers of $[0,J)$. Indeed replace the mean of a bounded phase by
+the average of its translates by these $J$ possible shifts, at cost
+$O(J/T)$. By Cauchy--Schwarz, the square of its modulus is at most
+the average of the absolute means of the phases differenced at
+two such shifts, up to $O(J/T)$. Iterate $l$ times, squaring the
+averages by Jensen's inequality. The final phases are linear in $m$
+with coefficient $sD!a_D\prod h_i$. For fixed $J$ their means have
+limiting modulus zero or one by the geometric sum. This gives the claim.
+
+If $a_D$ were irrational, the probability would be at most $l/J$.
+If $sD!a_D$ has denominator $q$, let $p^a$ be any prime power
+dividing $q$. As $J\to\infty$ each difference becomes uniform modulo
+$p^a$. For $p^a$ to divide the product some factor is divisible by
+$p^{\lceil a/l\rceil}$. Thus
+$c^{2^l}\le l(p^a)^{-1/l}$. In particular every prime power
+dividing $q$ is bounded in terms of $D,\delta$. The denominators of
+$a_D$ all divide a common integer $B$, obtained by multiplying
+the least common multiple up to that bound by $D!$ and the least
+common multiple up to $H$. On the slots $m=Bn$ the leading term
+is integral, and the remaining polynomial still avoids the arc.
+Induction bounds the denominators of $a_i B^i$ for $1\le i<D$,
+which gives a common denominator $M$ for all nonconstant
+coefficients. This proof also covers vanishing leading coefficients.
+
+\paragraph{Finite windows.}
+Let $I=[0,1-\delta]\pmod1$. For every $w>0$ there is a finite $K$
+such that any polynomial circle sequence with its first $K$ slots in
+$I$ has $\|M(P(1)-P(0))\|_{\mathbb T}<w$. Otherwise take longer
+and longer counterexamples. The vectors of monomial coefficients
+modulo one lie in a fixed compact torus. A convergent subsequence
+gives a limiting polynomial all of whose nonnegative slots lie in
+the closed arc $I$, by continuity of evaluation at each fixed
+integer. The limiting first increment still has norm at least $w$
+after multiplication by $M$, contradicting the denominator bound.
+For $k\ge2K$, apply the result in a forward window starting at $j$
+or in a reversed window starting at $j+1$. This covers every
+adjacent pair in a retained sequence.
+
+Take $w=\min(\delta,2^{-D-1})$. Keep $x\in I$ only when
+$\{Mx+b\}\in[0,1-w)$. Averaging $b$ gives some choice retaining
+measure at least $(1-\delta)(1-w)$. Consecutive folded values now
+differ by less than $w$ as real numbers, since a transition of
+circle length less than $w$ cannot cross the omitted gap. Each
+ordinary $(D+1)$st difference is integral by the original polynomial
+congruence. As a $D$th difference of consecutive increments its
+modulus is less than $2^D w<1$. It vanishes, proving (L4).
+The finite threshold can also be found by an exhaustive rational
+polytope test: for rational $w,\delta$ and fixed $M$, enumerate the
+possible integer parts of the first $K$ evaluations with coefficient
+representatives in $[0,1]$, and test the closed failure inequalities.
+Increasing $K$ terminates by the compactness argument.
+
+\paragraph{A quantitative construction from one extra difference.}
+Set $B_D=\binom{D+1}{\lfloor(D+1)/2\rfloor}$, $a=1/B_D$ and
+$M=2^D$. For $k\ge 64(D+1)^3$ the same conclusion about ordinary
+polynomial coordinates holds on a circle set of measure at least
+\[
+ a\left(1-\frac{64(D+1)^3 M a}{k}\right)                         \tag{L5}
+\]
+whenever the subtracted fraction is less than $1/2$.
+For example $B_2=3$ whereas the ordinary degree-two digit restriction
+keeps only one quarter of the circle.
+
+Use $x_j\in[0,a)$ for the real representatives and write $E$ for
+the shift in the slot index. The coefficients of
+$(z+1)(z-1)^{D+1}$ have positive sum $B_D$ and negative sum
+$-B_D$. In fact their absolute values are successive absolute
+differences of the binomial coefficients of order $D+1$, with a
+zero appended at either end. Their sum is twice the maximum.
+Hence $(E+1)(E-1)^{D+1}x$ is an integer of modulus strictly below
+one at each available slot. In particular $(E-1)^{D+1}x_j=c(-1)^j$
+for some integer $c$. Subtract $c(-2)^{-D-1}(-1)^j$ from $x_j$;
+the resulting sequence equals a real polynomial $P(j)$ of degree at
+most $D$. At the even slots the values of $P$ lie in an interval of
+length $a$. This holds on the odd slots as well, with a different
+interval. Moreover $Mx_j-MP(j)$ has a fixed fractional part
+independent of $j$, since the difference of its two possible values
+is the integer $\pm c$.
+
+Here is an elementary derivative bound using either parity grid.
+For a polynomial $Q$ of degree $D$ on an interval of length $h$,
+\[
+      \sup |Q'|\le 4(D+1)^3 h^{-1}\sup |Q|.
+\]
+To see this, rescale to $[-1,1]$ and expand $Q(\cos t)$ as a
+cosine polynomial whose coefficients have magnitude at most
+$2\sup|Q|$ by orthogonality. The derivative of
+$\cos(j\arccos x)$ has magnitude at most $j^2$, since
+$|\sin jt|\le j|\sin t|$. Rescaling and summing gives the bound.
+On $[0,2\lfloor(k-1)/2\rfloor]$ center $P$ by the midpoint of
+its range on the even nodes. Every point is within one of an even
+node, so $S=\sup|P-\text{center}|\le a/2+4(D+1)^3 S/(k-2)$.
+The assumed lower bound on $k$ gives $S\le a$.
+Apply the same argument from the other end with nodes
+$k-1,k-3,\ldots$. The two intervals cover $[0,k-1]$, and
+$\sup|P'|\le 8(D+1)^3 a/k$. With $w=64(D+1)^3 M a/k$ the true
+increments of $MP$ have magnitude less than $w$. Intersect the
+first arc with $\{Mx+b\}\in[0,1-w)$ as above. Its real folded
+increments equal those of $MP$, so the entire folded word equals
+$MP$ plus one constant. This proves (L5).
+
+\paragraph{Using a different circle constraint at each degree.}
+For $n=\lceil\log_2 k\rceil$, take successive degrees
+$D=1,2,\ldots,2^{n-2}$, doubling each time. At each such degree
+choose a construction of circle mass $\gamma_{k,D}$ as above, or
+the standard digit interval of mass $2^{-D}$. One may use (L1),
+(L2) or (F1) at degree one, with the extra slab of (F1) when it is
+needed. Write $b_D=\log(1/\gamma_{k,D})$ and
+assume a terminal logarithmic loss at degree $2^{n-1}$ of at most
+$(\sigma+o(1))\log T$, as in (F3). Then
+\[
+ \limsup_{N\to\infty}
+ \frac{\log(N/r_k(N))}{(\log N)^{1/n}}
+ \le n\left(2^{n-1}\sigma\prod_{i=0}^{n-2} b_{2^i}\right)^{1/n}.
+                                                                        \tag{L6}
+\]
+For clarity, at degree $D$ use $d$ distinct primes
+$q_i\in[P,16P]$, $P=N^{1/d}$, as in (T7). For the optimizing
+$d$ all primes can be chosen coprime to the fixed $M$.
+Send $x\in[0,N)$ to the residues $x+u_i\bmod q_i$, shifted
+independently and uniformly, and divide by $q_i$. Any integer
+polynomial tuple of degree at most $D$ maps to circle polynomial
+tuples. In each retained coordinate the digit
+$\lfloor q_i\{M(x+u_i)/q_i+b\}\rfloor$ is an integer-valued
+ordinary polynomial in the slots, because the discarded fractional
+part of $q_i\{M(x+u_i)/q_i+b\}$ is constant. This digit
+recovers the original residue by invertibility of $M$ modulo $q_i$.
+Their product is at least $N$, so a nonconstant tuple varies in at
+least one coordinate. The sum of squared digits is then a nonconstant
+polynomial of degree at most $2D<k$ and takes values in $[0,T)$,
+$T=1+\sum_i q_i^2$. Independent shifts give expected retained
+population $N\prod_i(\gamma_{k,D}+O_k(1/P))$ because there are
+finitely many component intervals. As in (P1), select a translate
+of an optimal $R_{k,2D}(T)$-set of squared radii. This costs a
+factor at most $(2T-1)/R_{k,2D}(T)$ in population. Thus the
+logarithmic digit cost before the radius selection is
+$b_D d+O_k(1+\log d+d/P)$, and $\log T=2\log N/d+O_k(\log\log N)$.
+The optional first slab in (F1) accounts for the logarithmic term.
+The minimization in (P2) with $b_D$ in place of $D\log2$
+gives (L6). With the quantitative terminal estimate (P3) the
+same propagation gives additive error $O_k((\log N)^{1/(2n)})$
+in the upper estimate for logarithmic loss when $k=2^n\ge8$.

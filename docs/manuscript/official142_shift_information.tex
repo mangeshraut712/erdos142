@@ -1,0 +1,204 @@
+\section{How many observations determine a common shift?}
+\label{sec:official142-shift-information}
+
+We refine the local test (U88) in two directions. The observation
+used for prediction can contain much more information about each
+summand than about their sum. Independently of prediction, the
+failure of the increment forces expansion under addition for every
+one of the intersections in (U90). The proof charges the information
+in the entire sample about its common shift. This may be smaller
+than the sum of the costs of separate observations.
+
+\paragraph{The experiment.}
+Use the hypotheses and parameters of (U85)--(U90) in the case
+where the initial and truncated tests have failed. Let
+$D=L^{3+\gamma}=W_*\log L=L^2uw$. Fix $0<\theta<1/2$ and
+a constant $C_0\ge10$. For this section allow new independent
+summands $A,B$ with sum $X$ of probability density $r$. Write
+$\mathsf h$ for entropy of point probabilities in nats and
+$\mathsf D$ for relative entropy, with infinite cost for positive
+mass outside the reference support. Assume
+\[
+ \begin{gathered}
+ \operatorname{supp}A\subseteq B_1+J+J,\qquad
+ \mathsf h(A)\ge\log |B_1|-C_0u,\\
+ \Pr(X\notin E)\le\theta/4,\qquad
+ \Pr(|\log(\beta r(X))-z|\le v)\ge\theta
+ \end{gathered}                                                       \tag{U97}
+\]
+for some real $z$ and $1\le v\le C_0u$. There is no support
+condition on $B$. Choose
+\[
+   m=\lceil 40v+10\log(100/\theta)\rceil,\qquad
+   \ell=\lceil C_1 m u\rceil
+\]
+with $C_1$ sufficiently large depending on $C_0,\theta$.
+Let $W$ be regular on $\Gamma/2$ with initial width
+$\lambda\,\mathrm{width}(V)/(8m)$, as in (U37).
+Let $S$ have any law $\sigma$ supported on $W$. Observe
+$Y_i=S+B_i$ for $1\le i\le\ell$, with $B_i$ independent
+copies of $B$, independent of $S$.
+
+For each fixed $K>0$ the following implication holds for all
+sufficiently large $L$, with constants in (U86) allowed to
+depend on the fixed parameters.
+\[
+ \mathsf D(\sigma\Vert\mu_W)+I(S;Y_1,\ldots,Y_\ell)
+       \le KD\quad\Longrightarrow\quad\text{(U86)}.                \tag{U98}
+\]
+In particular, the same increment follows from
+\[
+ \mathsf D(\sigma\Vert\mu_W)
+       +\ell\big(\mathsf h(S+B)-\mathsf h(B)\big)\le KD,           \tag{U99}
+\]
+where $S,B$ are independent. This uses subadditivity of entropy
+and the conditional independence of the observations given $S$.
+
+\paragraph{Proof of the implication.}
+Draw $S'$ independently from the posterior given the observations
+and write $H$ for the probability density of $S'-S$.
+If $U$ denotes that random posterior, then
+\[
+ H=\mathbb E(U\circ U),\qquad
+ \mathbb E\mathsf D(U\Vert\mu_W)
+    =\mathsf D(\sigma\Vert\mu_W)+I(S;Y_1,\ldots,Y_\ell).
+\]
+Indeed split the logarithm of the posterior density relative to
+$\mu_W$ at the prior density and average. In particular the
+spectrum argument of (U92) uses $O_K(1+D)$ frequencies under
+(U98). The tuple $(Y_i-S')_i$ has the original product law,
+since $(S',\boldsymbol Y)$ has the same law as
+$(S,\boldsymbol Y)$. The argument of (U38) therefore works
+with this prior and this law of $B$. After $m$ steps from $A$
+the walk is in $B_1^+$ by the support calculation before (U37).
+Its entropy gain is at most $C_0u+\log(1+\varepsilon)$, whence
+for every set $T$,
+\[
+ \left|\int r(1_T*H^{*m})-\int_T r\right|
+   \le \sqrt{m(C_0u+\log(1+\varepsilon))/(2\ell)}
+   \le \theta/8 .
+\]
+No maximum point probability for $A$ has been used.
+
+Take $T=E\cap\{\beta r\ge e^{z-v}\}$ and
+$r_0=r1_{\{\beta r\le e^{z+v}\}}$. As in (U91), subtract
+the entire upper tail from the integral. The tail inside $E$
+cancels, giving
+\[
+ \int r_0(1_T*H^{*m})\ge\theta-\theta/4-\theta/8,
+       \qquad \|r_0\|_2\|1_T\|_2\le e^v .
+\]
+Thus the insertion in (U40) costs at most
+$(40^{-m}+5\cdot2^{-m})e^v<\theta/8$. Since
+$1_T\le Q/(\tau d)$, the argument following (U92) gives a
+translate of density at least $\theta\tau d/8$.
+Its log gain is $\gg_\gamma\log L$ and $D=W_*\log L$, proving
+(U86). Here $D\le L^4$, $m=O_{C_0,\theta}(u)$, and (U39) with
+the posterior entropy above gives the same polynomial bound on
+inverse relative width. This proves (U98).
+
+\paragraph{Expansion forced on the triple intersections.}
+Return to each $h$ satisfying (U90), using the original summands
+of (U87). With $v=5u$, $z=0$, and $\theta=1/4$, condition
+(U97) holds for large $L$. Indeed $\beta r\le e^{4u}$ and
+$\Pr(\beta r(X)<e^{-5u})\le(1+\varepsilon)e^{-5u}$ by the
+support bound. Take $K=1$. In the absence of (U86), every
+nonempty $C\subset W$ satisfies
+\[
+       \log\frac{|W|}{|C|}
+          +\ell\log\frac{|C+T_h|}{|T_h|}> D .                     \tag{U100}
+\]
+This is (U99) for uniform $S$ on $C$. In particular
+$|C|\ge e^{-D/2}|W|$ forces
+\[
+      |C+T_h|>|T_h|\exp\!\left(
+           c\frac{L^{1+3\gamma}}{(\log L)^2}\right)
+\]
+for some $c>0$, since $\ell\ll u^2$. For $\gamma=1/4$ the
+power here is $7/4$. The same conclusion holds with any subset
+of $T_h$ of relative size at least a fixed positive constant
+in place of $T_h$, since the failure probability for $E$ in
+(U90) increases by at most the reciprocal of that constant.
+
+There is also a version involving the exact intersection sizes.
+Take the uniform shift on $W$. Put
+$U_j=W\cap\bigcap_{i=1}^j(Y_i-T_h)$. The posterior is uniform on
+$U_j$ and in the absence of the gain,
+\[
+           \mathbb E\log\frac{|W|}{|U_j|}>jD/\ell
+                   \qquad(1\le j\le\ell).                        \tag{U101}
+\]
+Indeed the left side is the information in the first $j$
+observations. Its successive differences
+$\mathsf h(Y_j\mid Y_1,\ldots,Y_{j-1})-\mathsf h(B)$ are
+nonincreasing by conditioning and exchangeability. Now use
+(U98) at $j=\ell$.
+
+For a probability law $p$ on the group write $b_s$ for the law
+of $B+s$. The following bound, valid for every $p$, gives a
+distributional version of (U100).
+\[
+       \mathbb E_{s\in W}\exp\{-\ell\mathsf D(b_s\Vert p)\}
+                                                    <e^{-D}.       \tag{U102}
+\]
+If the left side $Z$ is positive, use the prior proportional to
+the displayed exponential on $W$. Its entropy relative to $\mu_W$
+plus $\ell\mathbb E_{s\sim\sigma}\mathsf D(b_s\Vert p)$ equals
+$-\log Z$. The latter mean divergence is
+$I(S;S+B)+\mathsf D(\operatorname{law}(S+B)\Vert p)$
+by splitting the log ratio at the mixture. This proves (U102)
+from (U99). For a uniform reference on a set $P$, the left
+side is exactly the fraction of $s\in W$ with $s+T_h\subseteq P$
+times $(|T_h|/|P|)^\ell$.
+
+\paragraph{Information about the output only.}
+Fix any $h$ as in (U90) and again use the original $A,B$,
+$X=A+B$, $r=R_h$. Suppose a finite observation $C$ makes
+$A,B$ independent conditionally on $C$ and satisfies
+\[
+  I(C;A)\le u,\qquad I(C;B)\le L^2,\qquad I(C;X)\le w .            \tag{U103}
+\]
+For any fixed $0<\alpha<1/2$, if
+\[
+   \Pr\big(|\log(\beta r(X))-g(C)|\le w\big)\ge\alpha             \tag{U104}
+\]
+for some real function $g$, then (U86) holds with constants
+depending on $\gamma,\alpha$. The larger separate budgets permit
+observations which reveal much more about the input pair than
+about its sum. For example, for independent uniform summands
+on a common subgroup one whole summand is independent of the sum.
+This example illustrates only the distinction between the budgets.
+
+To prove the assertion write $r_C$ for the conditional density of
+$X$ and put $M_0=100/\alpha$. For all but at most $2/M_0$ of the
+observations the conditional laws of $A,B$ have divergences
+from their respective marginals at most $M_0u,M_0L^2$ by Markov.
+The first implies conditional entropy at least
+$\log |B_1|-(4+M_0)u$, since the original point probabilities
+are at most $e^{4u}/|B_1|$. The second implies entropy at least
+$\log |T_h|-M_0L^2$ by uniformity. Also
+\[
+ \Pr\left(\left|\log\frac{r_C(X)}{r(X)}\right|>M_0w\right)
+          \le\frac{w+2/e}{M_0 w}.
+\]
+Indeed the expectation of the signed logarithm equals $I(C;X)$,
+and its negative part has expectation at most $1/e$ as in (U91).
+Discard the observations with conditional probability of $E^c$
+above $\alpha/16$, costing $o(1)$ by (U90). After these deletions
+and the log-ratio test, some retained observation gives conditional
+probability at least $\alpha/2$ to the joint success in (U104)
+and the log-ratio test. Use its product law in (U97), with
+$z=g(C)$, $v=(M_0+1)w$, $\theta=\alpha/2$ and $C_0=10+M_0$.
+In particular $v\le C_0u$ eventually. With the uniform shift on
+$W$, the sum of the shift and the conditional second summand is
+in $Z_h$ by (U90) and the inherited widths. Its entropy increase
+over the second summand alone is at most
+$\log(|Z_h|/|T_h|)+M_0L^2=O_\alpha(L^2)$.
+Now $\ell=O_\alpha(uw)$, so (U99) applies with a fixed $K$.
+
+At each necessary large-$L$ stage, a single violation of (U100),
+(U101) or (U102), or a successful prediction under (U103),
+would suffice for the iteration giving (U84), with uniform
+constants. The stronger unconditional proof of (U110) below uses a
+sequence of posteriors. The implication here does not establish
+the existence of a predictor.

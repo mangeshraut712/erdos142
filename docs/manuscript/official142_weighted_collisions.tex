@@ -1,0 +1,127 @@
+\section{A power saving for exceptional steps}
+\label{sec:official142-weighted-collisions}
+
+Keep $k,d,c_*,N,r,m,\rho,A,\eta$ as in (D101)--(D103).
+Fix $C>c_*$ and choose a real $\beta$ such that
+\[
+                    1<\beta\le2,\qquad \beta c_*<C .
+\]
+There is a single exceptional set $\mathcal B$ of positive
+integers with
+\[
+                   |\mathcal B|\le m\rho^{(\beta-1)/3-o(1)}         \tag{D116}
+\]
+as $N\to\infty$. For every $q\notin\mathcal B$, every integer
+$L\ge L_0$ with $qL\le N$, and every $A'\subseteq A$ with
+$|A'|\ge\eta m/2$, some vector $\mathbf j\in[0,L)^k$ of integers
+gives at least $m\exp((\log L/C)^d)$ solutions of (D101) in $A'$.
+The distinct-residue and distinct modular progression conclusions
+for $q\ge N/(2L)$ hold as well. Here $L_0$ may depend on the
+fixed parameters and the chosen density estimate.
+
+In particular the exceptional proportion among $q\le N/L$
+tends to zero uniformly for
+\[
+              L_0\le L\le\rho^{-1-\kappa},
+                 \qquad 0\le\kappa<(\beta-1)/3.                    \tag{D117}
+\]
+Indeed the proportion is at most
+$2L\rho^{1+(\beta-1)/3-o(1)}$ when $1\le L\le N$.
+The displayed range lies below $N$ for large $N$ by (P2).
+When $C>2c_*$ one may take $\beta=2$.
+
+The point is that (D105) still suffices when the number of
+usable sources decreases by a small power of $L$. This allows
+us to test higher moments of the representation counts instead
+of their sum. A decreasing weight makes the test work for every
+$L$ with $qL\le N$.
+
+\paragraph{A weighted divisor estimate.}
+Choose $0<\delta<1-\beta c_*/C$ and set
+$\sigma=1-(1-\delta)/\beta$. For a positive integer $h$ put
+$D_\delta(h)=\sum_{j\mid h}j^{-\delta}$, with positive divisors.
+For every integer $u\ge1$,
+\[
+          \sum_{h=1}^N D_\delta(h)^u
+                 \le N(1+1/\delta)^{2^u-1}.                        \tag{D118}
+\]
+In the expansion a tuple of $u$ divisors with least common
+multiple $v$ occurs at most $N/v$ times. Its weight is at most
+$v^{-\delta}$ since the product of its entries is divisible
+by $v$. The injection of (D106) sends these tuples to ordered
+factorizations of $v$ into $2^u-1$ positive integers. Summing
+$v^{-1-\delta}$ over those factorizations, then over $v$, gives
+at most $(\sum_{i\ge1}i^{-1-\delta})^{2^u-1}$, proving (D118).
+
+\paragraph{The exceptional set.}
+Let $R_A(h)$ be the number of ordered pairs in $A^2$ with difference
+$h$, and put $\alpha=E(A)/m^3$. Define
+\[
+        V(q)=\sum_{j\ge1}j^{-\delta}R_A(jq)^\beta,\qquad
+        \mathcal B=\{q\ge1:V(q)>m^\beta\}.
+\]
+Only terms $jq<N$ can contribute. By interpolation between the
+first and second moments,
+\[
+ \sum_{h=1}^N R_A(h)^\beta
+     \le (m^2)^{2-\beta}E(A)^{\beta-1}
+     =m^{\beta+1}\alpha^{\beta-1}.
+\]
+Thus for every integer $u\ge2$, H\"older's inequality followed by
+(D118) gives
+\[
+ \begin{aligned}
+    m^\beta|\mathcal B|
+       &\le\sum_{h=1}^N R_A(h)^\beta D_\delta(h)\\
+       &\le \left(\sum_{h=1}^N R_A(h)^\beta\right)^{1-1/u}
+             \left(m^\beta\sum_{h=1}^N D_\delta(h)^u\right)^{1/u},\\
+    |\mathcal B|
+       &\le m\,\alpha^{(\beta-1)(1-1/u)}
+              \rho^{-1/u}(1+1/\delta)^{(2^u-1)/u}.
+ \end{aligned}                                                   \tag{D119}
+\]
+Here we used $R_A(h)\le m$ and $N=m/\rho$. Since
+$\eta m\le |A|\le m$, (E18) gives
+$\alpha\le\rho^{1/3}\exp(O_{k,\eta}(H^{1/d}))$ with
+$H=\log(1/\rho)$. For large $N$ take
+$u=\lfloor(\log_2 H)/2\rfloor$. Then $u\to\infty$,
+$2^u\le\sqrt H$ and all the losses in (D119) contribute
+$e^{o(H)}$. This proves (D116).
+
+\paragraph{Selecting the usable sources.}
+Fix $q\notin\mathcal B$ and $A',L$ as in the statement.
+Join two distinct sites of $A'$ when their absolute difference
+is $jq$ with $1\le j\le2L$. By H\"older the number $e$ of
+unordered edges satisfies
+\[
+ \begin{aligned}
+    e&\le\sum_{j\le2L}R_A(jq)\\
+     &\le V(q)^{1/\beta}
+           \left(\sum_{j\le2L} j^{\delta/(\beta-1)}\right)^{1-1/\beta}
+       \le m(2L)^\sigma .
+ \end{aligned}
+\]
+Order the sites uniformly at random and retain each that precedes
+all its neighbors. This gives an independent set of expected
+size $\sum_{x\in A'}1/(1+\deg x)$. By Cauchy--Schwarz some
+such set $B$ has size
+\[
+           b\ge\frac{|A'|^2}{|A'|+2e}
+                \ge\frac{\eta^2 m}{20L^\sigma}.                    \tag{D120}
+\]
+
+Choose $c_* /(1-\sigma)<C'<C$, possible by our choice of $\delta$,
+and let $s=\lfloor\exp((\log L/C')^d)\rfloor$.
+For sufficiently large $L$, $s\ge3L+1$ and the retention probability
+$p$ from (D104) satisfies $p\ge\rho(s)/4\ge L^{-c_*/C'+o(1)}/4$.
+Consequently $pLb\ge4m$ by (D120), since
+$1-\sigma-c_*/C'>0$. Apply (D105) to $B$ with
+$M=N+(L-1)q\le2N$. Its bracket is at least $s$, so the count for
+a single vector is at least
+\[
+           \frac{(k-1)\eta^2 m s}{20L^{k-1+\sigma}}
+                       \ge m\exp((\log L/C)^d)
+\]
+for sufficiently large $L$ because $C'<C$ and $d\ge2$.
+The modular conclusion follows from the same application of (D105).
+This finishes the proof.

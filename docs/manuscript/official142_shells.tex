@@ -1,0 +1,271 @@
+\section{A sharp equivalent within a family of quadratic digit shells}
+\label{sec:official142-shells}
+
+For $m\ge2$ and $d\ge1$, let $H(m,d)$ be the largest number of points in
+$\{0,\ldots,m-1\}^d$ on any surface
+\[
+                  \sum_{i=1}^d\lambda_i (x_i-c_i)^2=t,
+ \qquad \lambda_i>0,\quad c_i,t\in\mathbb R .
+\]
+Put $q=2m-1$. The encoding $x\mapsto\sum_{i=1}^d x_i q^{i-1}$
+puts the entire digit cube in $[0,(q^d-1)/2]\cap\mathbb Z$. Any three
+encoded points in arithmetic progression form an arithmetic progression
+in each coordinate, since each low-digit second difference has
+magnitude $\le 2m-2<q$. Strict convexity of the displayed quadratic
+on a nonconstant line excludes these three points from the same shell.
+Thus the extremum
+\[
+ S(N)=\max_{\substack{m\ge2,\ d\ge1\\(2m-1)^d\le2N-1}}H(m,d)
+\]
+is a lower bound for every $r_k(N)$, $k\ge3$, when $N\ge2$.
+Its definition charges the span of the whole digit cube. It permits
+different real centers and different positive weights in every coordinate.
+
+\paragraph{Shell theorem.}
+As $N\to\infty$, with natural logarithms,
+\[
+ S(N)\sim 16\sqrt{\frac{180}{2\pi}}
+       \left(\frac{\log 2}{2}\right)^{1/4}
+       \frac{N}{(\log N)^{1/4}}
+       \exp\{-2\sqrt{2(\log 2)\log N}\}.                         \tag{S1}
+\]
+The upper estimate here applies to one separable quadratic level in
+the specified cube. Other constructions and unions of levels lie outside
+this optimization.
+
+\subsection*{The lattice of the first two digit moments}
+
+Let $X$ be uniform on $\{0,\ldots,m-1\}$, $V=(X,X^2)$, and let
+$Z=\sum_{i=1}^d\epsilon_i V_i$ for independent copies $V_i$ and
+arbitrary fixed signs $\epsilon_i\in\{-1,1\}$. Write $e(y)=e^{2\pi i y}$.
+The support of $Z$ lies on $\mathcal L=\{(s,u)\in\mathbb Z^2:u\equiv s
+\pmod2\}$. The covariance matrix of $(X/m,X^2/m^2)$ tends, by
+Riemann sums, to
+\[
+ \Sigma=\begin{pmatrix}1/12&1/12\\1/12&4/45\end{pmatrix},
+ \qquad \det\Sigma=1/2160 .
+\]
+Denote the centered Gaussian density of this covariance by $G$. Suppose
+$m,d\to\infty$ and $\log\log(3m)=o(d)$. For $(s,u)\in\mathcal L$ put
+\[
+ z_1=(s-\mathbb E Z_1)/(m\sqrt d),\qquad
+ z_2=(u-\mathbb E Z_2)/(m^2\sqrt d).
+\]
+Uniformly in the signs and lattice points we have
+\[
+ \mathbb P(Z=(s,u))
+       =\frac{2}{m^3 d}\{G(z_1,z_2)+o(1)\},\qquad
+ \mathbb P(Z=(s,u))
+       \le\frac{C}{m^3d}\min_{j=1,2}\exp(-c z_j^2).                \tag{S2}
+\]
+
+We give the details because the lattice factor and uniformity affect
+the prefactor in (S1). Put $g(\alpha,\beta)=\mathbb E e(\alpha X+\beta X^2)$.
+Integration on the unit two-torus gives
+\[
+                        \int |g|^6\ll \log(2m)/m^3.                \tag{S3}
+\]
+Indeed multiply by $m^6$ and expand. The count equates both the sums and
+the squared sums of two triples. Their coordinate differences are
+$h_1,h_2,-h_1-h_2$. The zero differences contribute $m^3$.
+Fix the difference vector and the third digit on one side. The
+remaining two digits solve one affine equation with coefficients
+$h_1,h_2$. If $g_0=\gcd(|h_1|,|h_2|)>0$ and
+$M=\max(|h_1|,|h_2|)/g_0$, the solutions per choice of third digit
+are at most $1+2m/M$, since their integer direction is the primitive
+vector $(h_2,-h_1)/g_0$. There are $O(M)$ primitive directions of
+height $M$, each with at most $m/M$ positive multiples. Summation for
+$1\le M\le m$ gives $O(m^3\log(2m))$ choices in total.
+
+Fix a small $v>0$. Outside the neighborhoods
+\[
+ m\|\alpha-j/2\|\le v,\qquad m^2\|\beta-j/2\|\le v
+ \quad(j=0,1)
+\]
+the supremum of $|g|$ is at most $\rho_v<1$ for all sufficiently
+large $m$, where $\|\cdot\|$ denotes distance to the nearest integer.
+To see this, take $0<\delta<1/100$ and suppose $|g|>1-\eta$.
+All but $2\eta m/\delta^2$ of the phases $e(\alpha x+\beta x^2)$ lie
+within distance $\delta$ of $g/|g|$, by the squared chord distance.
+Choose $\eta$ so that the exceptional set has size less than $m/10$.
+For each $1\le h\le H=\lfloor m/4\rfloor$ there is a triple
+$x,x+h,x+2h$ of good digits. Multiplying their phases in the second
+difference gives $\|2\beta h^2\|\ll\delta$. Let $n_h$ be the nearest
+integer to $2\beta h^2$, and put $n_0=0$. For $\delta$ sufficiently
+small, $|\Delta^2 n_h-2n_1|<1$, as both integers differ from
+$4\beta$ by $O(\delta)$. It follows that $n_h=n_1h^2$, whence
+$|2\beta-n_1|\ll\delta/m^2$. Since $x^2\equiv x\pmod2$, the
+original phases differ by $O(\delta)$ from $e((\alpha+n_1/2)x)$.
+The modulus of this linear average exceeds $1-O(\delta+\eta)$.
+For such an average at frequency $t$, the geometric sum first gives
+$m\|t\|\le1$ for small $\delta,\eta$. The identity
+$1-|\mathbb E e(tX)|^2=\mathbb E(1-\cos(2\pi t(X-X')))$ for an
+independent copy $X'$ then gives $m\|t\|\ll\sqrt{\delta+\eta}$,
+using $m/4\le |X-X'|\le m/2$. Choose $\delta$ and then $\eta$
+small enough in terms of $v$ to prove the asserted gap.
+
+On the first neighborhood write $u=m\alpha$, $v'=m^2\beta$. After
+removing its linear mean phase, $g$ has expansion
+$1-2\pi^2 (u,v')\Sigma_m (u,v')^{\mathsf T}
+  +O((|u|+|v'|)^3)$, where $\Sigma_m$ is the digit covariance
+converging to $\Sigma$. The remainder is uniform because both normalized
+digit coordinates lie in $[0,1]$. At a sufficiently small fixed radius
+this implies $|g|\le\exp(-c(u^2+v'^2))$. At $(u,v')=\xi/\sqrt d$
+the product of the centered signed factors therefore converges to
+$\exp(-2\pi^2\xi^{\mathsf T}\Sigma\xi)$, with convergence in $L^1$
+on the expanding rescaled neighborhood by Gaussian domination.
+The inverse Fourier transform of this Gaussian is $G$. The $L^1$
+error bounds the inversion error uniformly in $(z_1,z_2)$.
+Translation of both torus coordinates by $1/2$ gives the same integral
+for $(s,u)\in\mathcal L$. Outside the two neighborhoods the contribution
+is at most $\rho_v^{d-6}\int |g|^6=o(1/(dm^3))$ by (S3).
+This proves the first part of (S2).
+
+Split the summands into two groups whose sizes differ by at most one.
+The largest atom of either sum is $O(1/(dm^3))$ by the first part.
+For any specified total, in each fixed coordinate at least one group
+has deviation from its own mean at least half the total deviation.
+Bound the probability of that group event and use the atom bound for
+the other group's prescribed remaining value. For each centered
+variable from an interval of length one,
+$\log\mathbb E e^{t(Y-\mathbb EY)}\le t^2/8$, since its second
+derivative is a variance under exponential weights and is at most $1/4$.
+Multiplication for independent variables and minimization over $t$
+give a tail $2\exp(-c z_j^2)$ for the group event, after dividing
+the given coordinate by $m$ or $m^2$. This proves (S2).
+
+\subsection*{Projecting the lattice and optimizing the center}
+
+For $b\in\mathbb R$, consider the scalar $Z_2-bZ_1$. An irrational
+$b$ allows at most one lattice point per value. If $b=p/q'$ is in lowest
+terms with $q'>0$, the spacings along a nonempty level line of this
+scalar in $\mathcal L$ are $q'j_0$ horizontally and $|p|j_0$
+vertically, with $j_0=1$ for $p,q'$ both odd and $j_0=2$ otherwise.
+Summing the tail bound (S2) on horizontal coordinates gives a bound
+$C(1+m\sqrt d/q')/(m^3d)$ for every atom on a line. The corresponding
+vertical bound is $C(1+m^2\sqrt d/|p|)/(m^3d)$ for $p\ne0$.
+In particular if $q'\to\infty$, or if $q'$ stays bounded and
+$|p|/m\to\infty$, every scalar atom is $o(1/(m^2\sqrt d))$.
+
+In the remaining case pass to a subsequence with $q',j_0$ fixed,
+$b/m\to b_*$ finite. For the target scalar value $t$ define
+$\tau=(t-\mathbb EZ_2+b\mathbb EZ_1)/(m^2\sqrt d)$.
+If $|\tau|\to\infty$, the Gaussian on every bounded horizontal
+range tends to zero there, and (S2) bounds the tails. If
+$\tau\to\tau_*$ is finite and the level meets $\mathcal L$, summing
+the first estimate of (S2) on $|z_1|\le K$ is a Riemann sum. The
+horizontal mesh is $q'j_0/(m\sqrt d)$ and $z_2=(b/m)z_1+\tau$.
+The second bound controls the omitted tails uniformly as $K\to\infty$.
+Consequently the scalar atom, multiplied by $m^2\sqrt d$, tends to
+\[
+                \frac{2}{q'j_0}
+                \int_{\mathbb R}G(z,b_*z+\tau_*)\,dz .             \tag{S4}
+\]
+The integral is a Gaussian density of variance
+$4/45-b_*/6+b_*^2/12=1/180+(b_*-1)^2/12$. It is at most
+$\sqrt{180/(2\pi)}$. Subsequence selection proves the uniform atom
+upper bound $(C_*+o(1))/(m^2\sqrt d)$ with
+$C_*=2\sqrt{180/(2\pi)}$ for all signs, slopes and levels.
+To attain the constant asymptotically with all signs positive, take $b$ an odd integer nearest $m$, and $t$ the even integer nearest
+$\mathbb E Z_2-b\mathbb E Z_1$. Then the line meets $\mathcal L$,
+$b/m\to1$, $q'j_0=1$ and $\tau\to0$.
+
+For arbitrary weights and centers put
+$\psi_i(y)=\mathbb E e(y\lambda_i(X^2-2c_iX))$.
+The atom at $t$ of a sum of these independent variables is
+$\lim_{T\to\infty}(2T)^{-1}\int_{-T}^T e(-ty)\prod_i\psi_i(y)\,dy$,
+by direct integration of the finite exponential sum. H\"older bounds
+its modulus by the geometric mean of the $d$ mean values of
+$|\psi_i|^d$ after integration, i.e.\ the product of their $d$-th
+roots. For $l=2\lfloor d/2\rfloor$ use $|\psi_i|^d\le |\psi_i|^l$.
+The limiting mean of the latter is the probability that a scalar
+signed sum with $l/2$ copies of each sign is zero. Multiplication by
+$\lambda_i>0$ leaves that probability invariant. The scalar upper
+bound at $l\sim d$, and the preceding single-slope example, prove
+\[
+                   H(m,d)=(C_*+o(1))m^{d-2}/\sqrt d                 \tag{S5}
+\]
+whenever $m,d\to\infty$ and $\log\log(3m)=o(d)$.
+
+\subsection*{The integer choice of dimension}
+
+For all $d\ge4$, a coarse bound
+$H(m,d)\ll m^{d-2}\log(2m)$ follows by the same H\"older argument
+using the fourth power instead. For each $b$ its fourth mean counts,
+after multiplication by $m^4$, two pairs of digits with equal sums
+of $x^2-bx$. Fix the two differences $h_1,h_2$ between the pairs.
+Their being zero gives $m^2$ possibilities. Otherwise the two
+subtracted digits satisfy one affine equation of direction
+$(h_2,-h_1)/\gcd(|h_1|,|h_2|)$. The primitive-direction summation
+from (S3) gives $O(m^2\log(2m))$ possibilities, also for real $b$.
+
+Write $X_0=2N-1$, $L=\log X_0$. For any fixed $d$, enlarging the digit
+cube preserves all points of a given shell, so we take the largest
+feasible $m=\lfloor(X_0^{1/d}+1)/2\rfloor$. Dimensions $d\le3$ give
+at most $2m^{d-1}$, by fixing all but one coordinate. Dimensions
+$4\le d\le c\sqrt L$ with sufficiently small absolute $c$ give
+$O(L X_0\exp(-2L/d))$ by the coarse bound and $m\le X_0^{1/d}$.
+For $d\ge C\sqrt L$ with sufficiently large absolute $C$, the trivial
+bound $m^d\le X_0(2/3)^d$ follows from $m/(2m-1)\le2/3$.
+All of these contributions are negligible compared with (S1).
+
+Thus $d\asymp\sqrt L$ suffices, where $\log m\asymp\sqrt L$ and
+(S5) applies uniformly by its sequential formulation. Rounding $m$
+here has relative cost $1+o(1)$ even after taking a $d$-th power.
+Consequently the remaining maximum equals
+\[
+ (4C_*+o(1))X_0\max_{d\asymp\sqrt L}
+                  d^{-1/2}\exp(-d\log2-2L/d).
+\]
+The exponent cost has its minimum $2\sqrt{2L\log2}$ at
+$d_0=\sqrt{2L/\log2}$. For $t=d/d_0$ its excess is
+$\sqrt{2L\log2}(t-1)^2/t$. Outside any fixed neighborhood of $1$
+this exponential loss dominates the prefactor. Thus the largest
+prefactor consistent with attaining the maximum is
+$(1+o(1))/\sqrt{d_0}$, and rounding $d_0$ to the nearest integer
+changes the cost by $o(1)$. Finally $X_0\sim2N$ and
+$\log X_0=\log N+O(1)$, giving (S1).
+
+\subsection*{Allowing different radices in every coordinate}
+
+Let $\widetilde S(N)$ allow $m_i\ge2$, $q_i=2m_i-1$, and encode $x_i$
+with place value $\prod_{j<i}q_j$. The span of the entire cube is
+$(\prod_iq_i-1)/2$ by telescoping, so impose $\prod_iq_i\le X_0=2N-1$.
+All weights and centers may vary. Then
+\[
+                            \widetilde S(N)\sim S(N).                \tag{S6}
+\]
+
+Equal radices give the lower estimate. For the reverse direction
+only consider layers of size at least $X_0\exp(-C\sqrt L)$, with
+$C>2\sqrt{2\log2}$ fixed and $L=\log X_0$. Smaller layers are
+negligible by (S1). Write $P=\prod_i m_i$. Since $P\le X_0(2/3)^d$,
+the number of coordinates is $O(\sqrt L)$. Fixing all but coordinate
+$i$ allows at most two choices there, hence the layer has size at most
+$2P/m_i$ and $\max_i\log m_i=O(\sqrt L)$.
+
+Call coordinate $i$ large when $\log m_i\ge L^{1/4}$. The sum of the
+remaining log sizes is $O(L^{3/4})$, whereas $\log P\ge L-O(\sqrt L)$.
+It follows that the number $v$ of large coordinates is bounded above
+and below by positive constants times $\sqrt L$. Write $P_s,Q_s$ for
+the products of $m_i,q_i$ on the small coordinates and $P_b,Q_b$
+for those on the large ones. On every large coordinate $m_i\to\infty$
+and $\log\log(3m_i)=o(v)$ uniformly. Apply the H\"older estimate
+leading to (S5) to these $v$ coordinates, now using the corresponding
+scalar bound at $m_i$ in the $i$th factor. Uniformity follows by
+choosing any sequence of individual large coordinates in (S2)--(S4).
+After fixing the small coordinates and multiplying by their number of
+choices, the size of the layer is at most
+\[
+                \frac{C_*+o(1)}{\sqrt v}\,P_sP_b^{1-2/v}.
+\]
+Since $\sum_{i\ {\rm large}}1/q_i=o(1)$, we have
+$P_b=(1+o(1))Q_b/2^v$. Substituting $Q_b\le X_0/Q_s$ in the last
+bound gives at most the equal-radix upper expression
+\[
+        \frac{4C_*+o(1)}{\sqrt v}\,X_0\exp(-v\log2-2L/v)
+\]
+times $P_s Q_s^{-1+2/v}$. Each factor in this multiplier is at most
+$(2/3)\exp(O(L^{1/4}/v))<1$ for sufficiently large $N$.
+The same real-variable minimization and nearest-integer argument that
+proved (S1) finish (S6).

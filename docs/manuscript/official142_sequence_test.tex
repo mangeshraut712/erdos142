@@ -1,0 +1,440 @@
+\section{A likelihood test for the whole sequence}
+\label{sec:official142-sequence-test}
+
+Retain the hypotheses and order $n$ of (H14)--(H26).
+After smoothing, the successive conditional distributions
+of the hidden point can be chosen with much smaller maximum
+densities than those supplied by intersections of the original
+rows. This allows a higher moment in a single test of all rows.
+
+Put
+\[
+ p=\left\lfloor\frac{L^{1-3\eta/2}}{(\log L)^{7/2}}\right\rfloor,
+       \qquad \tau=10^{-4},\qquad S=B_1+V .
+\]
+For each usable $h$ take the neighborhood $D_h$ constructed
+for (H37). Throughout this section take $\epsilon_1=\delta_0=
+\alpha/10^6$ in (H25)--(H37), changing only the fixed constants
+in the costs. On unused differences use a dummy value. Then
+\[
+     I_{\mathbb P_n}(h;\boldsymbol s)
+        \ \ge\ I_{\mathbb P_n}(D_h;\boldsymbol s)
+        \ \gg_\eta np .                                          \tag{H45}
+\]
+In particular $np\asymp L^{2-3\eta/2}/(\log L)^{7/2}$.
+For some constant $c_2>0$ the conclusion of (H15) holds with
+$\exp(c_2 np)$ in place of $\exp(c_1 nk)$. In (H33) one can
+use $\exp(c_2 p)$ on the right for a set of differences of
+probability $1-o(1)$. These are necessary conditions under
+failure of (H1).
+
+\paragraph{Weighted averages.}
+For a probability law $\nu$ on $V$ write
+$Q(x)=\sum_y\nu(y)F(x-y)$, using point masses $\nu(y)$.
+We claim the following bounds.
+\[
+\begin{aligned}
+  &F=\varphi*\mu_D^{*i},\quad i=1,2,\quad
+       \max_y\nu(y)\le e^{2nw}/|V|
+       &&\Longrightarrow\quad
+     \int Q^p<\beta(1.008d)^p,\\
+  &F=\varphi,\qquad
+       \max_y\nu(y)\le e^{10^7L^2}/|V|
+       &&\Longrightarrow\quad
+     \int Q^3<\beta(e^v d)^3 .
+\end{aligned}                                                       \tag{H46}
+\]
+Here $D$ can be any allowed neighborhood with the width
+bounds in (H33). Write $r=p,3$, $u=w,L$ and $b_0=2nw,10^7L^2$
+in the two cases. Then $F\le d e^u$, $\int F=d\beta$.
+Suppose the asserted bound fails. Use $E=\{Q>c_0d\}$,
+$c_0=1.006,e^{v/2}$ respectively. The integral of $Q^r$ off
+$E$ is at most $\beta d^r c_0^{r-1}=o(\int Q^r)$.
+
+Group $r$ independent draws from $\nu$ by their differences
+$a_i=y_0-y_i$ as in (H3), with $a_0=0$. Write $\pi_{\mathbf a}$
+for the probability of this vector and $\nu_{\mathbf a}$ for
+the conditional law of $y_0$. Write $Z_{\mathbf a}=\bigcap_i(V^++a_i)$,
+$X_{\mathbf a}=\prod_i F(\cdot+a_i)$ and $\chi_{\mathbf a}=\int X_{\mathbf a}$.
+Thus $Q^r=\sum_{\mathbf a}\pi_{\mathbf a} X_{\mathbf a}*\nu_{\mathbf a}$ with
+convolution interpreted as translation averaging.
+Some positive-weight choice satisfies
+\[
+ \begin{gathered}
+  \max_y\nu_{\mathbf a}(y)\le e^{r(b_0+3u)}/|Z_{\mathbf a}|,\qquad
+  \chi_{\mathbf a}\ge\beta d^r,\\
+  \int_E X_{\mathbf a}*\nu_{\mathbf a}\ge(1-10^{-5})\chi_{\mathbf a} .
+ \end{gathered}                                                     \tag{H47}
+\]
+Indeed $\pi_{\mathbf a}\nu_{\mathbf a}(y)\le e^{rb_0}/|V|^r$ and
+$\sum_{\mathbf a}|Z_{\mathbf a}|=|V^+|^r$, so the weight failing the
+first bound is at most $e^{-3ru}(1+\varepsilon)^r$. Since
+$\chi_{\mathbf a}\le\beta d^r e^{(r-1)u}$, this and failure of the
+second bound together cost $o(\int Q^r)$. The last failure
+costs at most $10^5\int_{E^c}Q^r$ in the weighted integral.
+
+Use (U113) on $X_{\mathbf a}/\chi_{\mathbf a},\nu_{\mathbf a}$ with error
+$10^{-5}$ and $W,m$ as in (U120). The shifted supports fit
+in $B_1^+$ and $Z_{\mathbf a}$. In the first support the two
+copies of $D$ cost at most $\lambda w_V/64$ in each inherited
+coordinate. For the second, shifting $y_0$ by up to $3m$
+differences from $W-W$ keeps all $y_i$ in $V^+$. Thus
+\[
+    D_A\ll ru,\qquad D_B\ll r(b_0+u),\qquad
+    \mathbb E K(U)\ll r^2u(b_0+u)\log L .                         \tag{H48}
+\]
+Insert the signed kernel of absolute coefficient sum below
+$1.001$ from the proof of (H34), using (U124) and (U126) at
+threshold $1-L^{-2}$, degree $\lfloor\sqrt L\rfloor$ and
+precision parameter $100m$. The error for $1_E$ is at most
+$(40^{-m}+5e^{-L^2})e^{ru/2}=o(1)$ by the maximum of the
+first input and $\int1_E\le\beta$. An occupied translate on
+the new list, with the usual possible division by two, has
+density at least $(1-3\cdot10^{-5})c_0d/1.001$. Indeed use
+$1_E\le Q/(c_0d)$ in each term after taking absolute coefficients.
+For $c_0=1.006$ this exceeds $1.002a$ since $d\ge0.999a$.
+
+In the first case (H48) is $O(p^2nw^2\log L)=O(L^{3-\eta})$,
+and in the second it is $O(L^3\log L)$ for log gain $\gg v$.
+The marked counts are smaller by a factor $\log L$ by (U126),
+and widths and relations are as in (U128). This contradicts
+failure of (H1), proving (H46).
+
+\paragraph{A test independent of the actual difference.}
+For $m'\le n$ define
+\[
+     Z_{F,m'}(\boldsymbol s)=\mathbb E_{y\in V}
+          \prod_{i=1}^{m'}(\tau+F(s_i-y)/d).
+\]
+For either smoothed $F$ in (H46), if the entries are independent
+uniform points of $S$ or independent uniform points of $B_1^+$,
+then
+\[
+     \mathbb E Z_{F,m'}^p\le(1.0081)^{m'p}.                       \tag{H49}
+\]
+Indeed the ratio after appending a row is $\tau+Q(s_{m'})/d$
+where $\nu$ is the preceding product normalized on $V$.
+Its largest point probability is at most
+$(1+e^w/\tau)^n/|V|\le e^{2nw}/|V|$. The floor $\tau$ controls
+this normalization on every history. By (H46) and the triangle
+inequality in $L^p$ the conditional $p$th norm of the ratio
+is at most $1.0081$, since both comparison sets have size
+at least $\beta M$. Iterating proves (H49).
+
+For the actual row marginal of $\mathbb P_n$ let $A$ be
+the event $D_n\ge e^{-10^7L^2}$. We have $\mathbb P_n(A)=1-o(1)$
+by (H22). Its restricted row measure has density $R$ relative
+to the uniform product law on $S^n$ satisfying
+\[
+     \mathbb E_{S^n} R^{3/2}\le \exp(O(nv)).                      \tag{H50}
+\]
+Indeed with $\beta_+=|S|/M$, formula (H23) gives
+$R=1_A M_n^{-1}(\beta_+/\beta)^n\prod_{j<n}(P_j(s_{j+1})/d)^2$.
+On $A$ all prefixes meet the size cutoff. Insert this cutoff
+at each prefix and integrate backwards, applying the second
+line of (H46) to the uniform measure on each surviving $Y_j$.
+Use $\beta_+\le(1+\varepsilon)\beta$ and $M_n\ge1$.
+By (H49), Markov and H\"older, for some fixed $c_3>0$,
+\[
+ \mathbb P_n\{A,\ Z_{F,n}\ge e^{0.012n}\}\le e^{-c_3 np},         \tag{H51}
+\]
+since $\log(1.0081)<0.012$ and $v=o(p)$.
+
+\paragraph{The conditional success probability.}
+For each $h$ passing the conditional deletion estimate in (H35)
+take $F=\varphi*\mu_{D_h}^{*2}$. The coupling of
+(H37) gives probability at least $0.98$ of a good subsequence
+of length $l=n-b$ under the shifted marginal. Indeed the
+original failure probability is at most $0.01$, and in this
+coupling the probability of more than $b$ changes is at most
+$0.0026+o(1)$. This success event depends only on the shifted
+tuple. We can therefore generate that marginal afresh by
+sampling the original rows and then adding two independent
+shifts from $D_h$ to each row, independently over rows.
+On success $Z_{\varphi,n}$ of the shifted sequence is at least
+$\tau^b e^{ns/3}$ by retaining only that subsequence in the
+product expansion and using (H35). Here $s=\log(M_n)/n$.
+Given the original rows the mean of $Z_{\varphi,n}$ after
+shifting is exactly $Z_{F,n}$ before shifting.
+With conditional probability at least $0.96$ over the original
+rows the success probability of the shifts is at least $1/2$.
+On those rows
+\[
+                  Z_{F,n}\ge\tfrac12\tau^b e^{ns/3}
+                                      \ge e^{0.012n}              \tag{H52}
+\]
+for large $L$, since $s\ge\log1.06$ and $b=o(n)$.
+
+The event in (H51), with $D_h$ chosen by the difference,
+has joint probability at least $0.95$. With independent
+marginals of $D_h$ and the rows it has probability at most
+$e^{-c_3np}$ by (H51), making the event empty for the dummy
+value. Grouping relative entropy by this event proves (H45).
+For any fixed family of $R_0$ candidate neighborhoods the
+probability of a difference admitting one of the choices
+above from this family is at most $0.05+R_0e^{-c_3np}$,
+by selecting such a choice whenever possible.
+
+For each tuple let $\mathcal H$ consist of the differences
+on which this event holds. We have
+$\mathbb E_n\nu_{Y_n}(\mathcal H)\ge0.95$ and
+$\mathbb E_n\nu_{V^+}(\mathcal H)\le e^{-c_3np}$, by the same
+fixed-test bound for every assigned difference.
+Except for probability $0.2+e^{-c_3np/2}$ the former random
+mass is at least $3/4$ and the latter at most $e^{-c_3np/2}$.
+As in (H15), the part where the first point probabilities
+are less than $e^{c_3np/4}$ times the second costs at most
+$e^{-c_3np/4}$ of the former mass. This proves the claimed
+improvement after accounting for $|V^+|/|V|\le1+\varepsilon$.
+
+\paragraph{Smoothed autocorrelations.}
+For the two stages of (H39), the probability that the first
+$l$ second-stage entries form a good sequence is at least
+$0.9/\binom nb=e^{-o(n)}$. Hence with probability at least
+$0.45/\binom nb$ over the first-stage entries, the conditional
+probability of success is at least that same quantity.
+For these entries $Z_{\varphi*\mu_{D_h},l}\ge e^{0.012 n}$
+by conditional averaging and (H35). In the comparison law on
+$(B_1^+)^l$ this event has probability at most $e^{-c_4np}$
+for some $c_4>0$ by (H49). Cauchy--Schwarz on the first-stage
+likelihood ratio in (H39) now gives
+\[
+  \left(\mathbb E_{y,y'\in V_h}
+         [\beta(f_h\circ f_h)(y-y')]^l\right)^{1/l}
+                   \ge e^{c_2 p}                                 \tag{H53}
+\]
+with $c_2>0$ sufficiently small. No estimate excluding (H45)
+or (H53) for a progression-free input is asserted here.
+
+\section{A single exceptional set for many translations}
+\label{sec:official142-translation-test}
+
+We give two restrictions involving all small translations of a
+predictive distribution. In the first, the set of translations
+can be quite arbitrary. In the second, the exceptional set is
+defined by a positive average of translates of the original
+indicator.
+
+Keep the assumptions and constants of (H45). Besides usability
+and the conditional deletion estimate, we may impose
+\[
+          Z(h)\le e^{3v},\qquad |V_h|\ge e^{-5nv}|Z_h| .          \tag{H54}
+\]
+Indeed $\mathbb E_n Z(h)=b_n\le e^{2v}$ by the proof of (H20).
+After the first restriction, the cost of imposing the second
+is at most $(1+\varepsilon)^2e^{-2nv}/M_n$, by summing $|Z_h|$.
+Thus the following conclusions hold on a set of differences of
+probability $1-o(1)$.
+
+Fix such an $h$. Write $D=D_h$, $\mathcal X=\{x:X_h(x)=1\}$.
+Given $h$ and the other $n-1$ original rows let $r_*$ be the
+predictive density of the remaining row as in (H37).
+Let $\mathcal P$ contain exactly those $a'$ whose inherited
+coordinates are bounded by $\lambda w_V/32$ and for which
+\[
+  \mathbb E_n\big(\|r_*(\cdot-a')-r_*\|_{\rm TV}\mid h\big)
+                         \le\alpha/2000 .
+\]
+Then $D\subseteq\mathcal P$. Indeed for one fixed shift from $D$
+the proof of (H37) works with the difference of an event and
+its translate as test, with $8\epsilon_1$ in place of
+$16\epsilon_1$. Set
+\[
+        u_* = L^{1-\eta/2}/\log L,\qquad \gamma=\alpha/1000 .
+\]
+
+\paragraph{Concentration under arbitrary mixing.}
+For every law $\sigma$ on $\mathcal P$, let $g=p_h*\sigma$,
+where convolution averages translates using this law. Then
+\[
+   \int_{\{\beta g>e^{u_*}\}}g>\gamma,\qquad
+   \beta\int g^2>\gamma e^{u_*},\qquad
+   |\mathcal P|<|B_1|e^{-u_*}.                                    \tag{H55}
+\]
+The second bound follows from the first. For the third take
+the uniform law on $\mathcal P$ and use $g\le M/|\mathcal P|$.
+The second bound applies in particular to $f_h$ itself.
+
+Suppose the first bound fails. Condition $g$ on the complementary
+set to obtain $g'$ with $\beta g'\le2e^{u_*}$ and
+$\|g-g'\|_{\rm TV}\le\gamma$. Sample $y$ uniformly on $V_h$
+and take conditionally independent rows of density $g'(\cdot-y)$.
+By the coordinate coupling of (H37) with shift law $\sigma$,
+the rows with $g$ in place of $g'$ can be coupled to the
+original rows with at most $\gamma n/2$ changes in expectation.
+Indeed the one-coordinate cost is bounded by convexity and
+the definition of $\mathcal P$. Resample the latent point
+from its posterior given the intermediate tuple and next
+couple conditionally on it, with additional cost at most
+$\gamma n$. Markov's inequality and the deletion estimate
+give a good subsequence of length $l$ with probability at
+least $0.8$ for large $L$. By exchangeability
+\[
+          \Pr(\text{the first }l\text{ rows are good})
+                          \ge 0.8/\tbinom nb .                    \tag{H56}
+\]
+
+On the other hand, all rows lie in $B_1^+$. For each prefix of
+length $j<l$, let $R_j$ be its likelihood relative to independent
+uniform points of $B_1^+$. Except with probability $e^{-nu_*}$
+we have $R_j\ge e^{-nu_*}$, simply by integration over the
+exceptional prefixes. For every history passing this test
+the posterior $\nu$ of $y$ has
+\[
+   \max_y\nu(y)\le
+   \frac{e^{nu_*}(2(1+\varepsilon)e^{u_*})^j}{|V_h|}
+                      \le\frac{e^{4nu_*}}{|Z_h|} .                \tag{H57}
+\]
+Here we used (H54) and $v=o(u_*)$.
+
+For any such history, the next row has probability below
+$\alpha^2$ of lying in $E_j=\{P_j>td\}$, where $P_j$ is
+computed from the indicator $\varphi$ as before. Otherwise use
+the relative form of (U113) proved after (H42) with sources
+$g',\nu$, test $1_{E_j}$, $W,m$ as in (U120) and
+$\ell_0=\lceil10^4\alpha^{-2}D_A(J_0+1)\rceil$.
+The shifted supports fit in $B_1^+,Z_h$ by the inherited
+width bound on $\mathcal P$ and $\operatorname{supp}\nu\subseteq V_h$.
+By the two pointwise bounds,
+\[
+   D_A=O(u_*),\quad D_B=O(nu_*),\quad
+   \mathbb E K(U)\ll\alpha^{-2}nu_*^2\log L
+                          \ll L^{3-\eta}\log L .                  \tag{H58}
+\]
+The final test mean is at least $\alpha^2/2$. Insert the signed
+kernel of (U40) as in the proof of (H3). The error is at most
+$(40^{-m}+5e^{-L^2})\sqrt{2e^{u_*}}=o(\alpha^2)$ by the cap on
+$g'$ and $\int 1_{E_j}\le\beta$. Using $1_{E_j}\le P_j/(td)$
+and the coefficient sum bound four, we obtain occupied density
+at least $\alpha^2td/12$ on a child. Its log gain is
+$\gg_\eta\log L$. The total cost in (H58) and the marked
+cost smaller by a factor $\log L$ from (U126) give (H1),
+a contradiction.
+
+Consequently with $a_*=\lceil\alpha n\rceil$ the probability
+in (H56) is at most
+\[
+    l e^{-nu_*}+\binom{l}{a_*}\alpha^{2a_*}
+       \le l e^{-nu_*}+(e\alpha)^{a_*}
+                       =o(1/\tbinom nb).
+\]
+Use a union bound on exceptional prefixes and condition
+successively at specified hit positions on the event of
+a passing history there. The last comparison uses
+$b\le\alpha n/100$ and $\log(1/\alpha)\to\infty$.
+This proves (H55).
+
+\paragraph{A consequence of finite separation.}
+There is a single set $A_h$ satisfying
+\[
+ |A_h|\le 2\gamma^{-1}|B_1|e^{-u_*},\qquad
+ \min_{a'\in\mathcal P}\Pr_{x\in\mathcal X}(x+a'\in A_h)
+                         \ge\gamma/2 .                            \tag{H59}
+\]
+We give the finite minimax argument for use twice. Suppose for
+every probability mixture of finitely many inputs, one of finitely
+many tests has mean at least $c$. Then some mixture of the tests
+has mean at least $c$ on every input. Indeed, let $v$ in the
+convex hull of test vectors minimize its squared distance to the
+orthant $[c,\infty)^m$ in $m$ input coordinates. If that distance
+is positive, set $q_i=(c-v_i)_+$. Differentiating along every
+segment from $v$ to a test vector $v'$ gives
+$q\cdot v'\le q\cdot v<c\sum_i q_i$, contradicting the hypothesis
+for the input probabilities proportional to $q$.
+
+Apply this with inputs uniform on $\mathcal X+a'$ and tests
+indicators of sets of size at most $|B_1|e^{-u_*}$. The first
+part of (H55) supplies a test since $g$ has integral one.
+Threshold the resulting mixture at $\gamma/2$. Its sum is
+at most $|B_1|e^{-u_*}$, and its mean on each input is at least
+$\gamma$, proving (H59).
+
+\paragraph{Tests coming from the indicator.}
+There is a second way to obtain a common set, now with control
+of the original indicator on it. Use the finite family of triples
+$(y,j,B)$ from (H34), requiring only $y\in V_h$, integer
+$0\le j\le w_0$, $B\subseteq y-V$ and
+$|B|\ge |V|e^{-2n(1+j)}$. Define
+\[
+   G_{j,B}(x)=\frac{1}{e^j d}\mathbb E_{z\in B}F(x+z),\qquad
+   F=\varphi*\mu_D^{*2}.
+\]
+Let $G^{\rm tail}_{j,B}$ denote the same average with $F$
+replaced by $F1_{\{F>e^jTd\}}$. There is a probability law on
+the triples giving respective averages $G,G^{\rm tail}$ with
+\[
+ \begin{aligned}
+   \Pr_{x\in\mathcal X}\{G(x+a')\ge1.009\}&\ge\gamma,\\
+   \Pr_{x\in\mathcal X}\{G^{\rm tail}(x+a')\ge0.001\}&\ge\gamma
+                   &&(a'\in\mathcal P).
+ \end{aligned}                                                     \tag{H60}
+\]
+Moreover $A'_h=\{G\ge1.009\}$ satisfies
+\[
+  \frac{|A'_h|}{|B_1|}\le (1.008/1.009)^p,\qquad
+  \frac{\int_{A'_h}\varphi}{\int\varphi}
+                   \le e^w(1.008/1.009)^p .                       \tag{H61}
+\]
+Both right sides are exponentially small in $p$ since $w=o(p)$.
+
+Allow a deletion of a fraction $\gamma$ of each uniform input
+$\mathcal X+a'$ before renormalizing, with fractional deletion
+permitted. These distributions are convex combinations of
+finitely many choices, those with at most one partial deletion.
+Indeed when two entries are partial, transfer weight between
+them in either direction until one reaches an endpoint and
+interpolate. Let $\widetilde p$ be any mixture of the resulting
+densities. It is bounded by $2/\chi_h$, and is within total
+variation $\gamma$ of $p_h*\sigma$ for the corresponding
+translation mixture.
+
+Generate the rows using $\widetilde p*\mu_D^{*2}$ and hidden
+$y$ uniform on $V_h$. The coupling for (H56) applies again,
+with an additional $(26\delta_0+o(\delta_0))n$ expected changes.
+Indeed for the untrimmed input one uses (H37) and the coupling
+for $\sigma$ in succession, contracting the second total
+variation estimate under the already applied convolutions.
+Then resample $y$ given the intermediate tuple as for (H56)
+and couple the trimmed input conditionally on $y$.
+The total expected changes are at most
+$(1.5\gamma+26\delta_0+o(\delta_0))n$, so (H56) still holds.
+
+Repeat (H40)--(H41) with $\widetilde p$ in place of $p_h$
+and $0.8$ in place of $0.9$. For (H40) this uses only (H56)
+and conditional independence. In (H41) the lower bound by
+Jensen becomes $(\chi_h/2)(e^u d)^{\lceil8L/u\rceil}$,
+still sufficient for the same conclusion. Hence some triple
+has $\int \widetilde p\, G_{j,B}\ge1.01$. For every triple
+and every such input the proof after (H42) gives
+\[
+      \int\widetilde p\,(G_{j,B}-G^{\rm tail}_{j,B})\le1.008 .
+\]
+Indeed the truncated average divided by $e^j d$ there dominates this
+difference, the first deficit remains $O(L)$ by the cap
+$2/\chi_h$, and the extra translations of its support fit
+in $B_1^+$ after the shifts from $W-W$.
+
+Use finite separation for the full tests $G_{j,B}$ on all
+extreme trimmed inputs. The resulting mixture gives
+$\int\widetilde p\,G\ge1.01$ and hence
+$\int\widetilde p\,G^{\rm tail}\ge0.002$ for every trimmed
+input. If either probability in (H60) were smaller than
+$\gamma$, deleting all its successes and completing the
+deletion arbitrarily would contradict the corresponding
+integral bound. The two deletions can be tested separately.
+
+For each triple the law of $y-z$ for uniform $z\in B$
+satisfies the first cap of (H46), since $1+w_0\le w$ for
+large $L$. Apply (H46) up to translation, then Jensen, to
+get $\int G^p\le\beta(1.008)^p$. The same proof applies to
+$G_1$ obtained using just one copy of $\mu_D$, with the same
+mixture. As $G=G_1*\mu_D$ and $D$ is symmetric,
+\[
+  \int\varphi G^p\le\int(\varphi*\mu_D)G_1^p
+                 \le d e^w\beta(1.008)^p .
+\]
+This proves (H61). The conclusions force concentration for
+a typical difference under the tilted law. In particular
+$\mathcal X$ depends on $h$ and can itself be very sparse.
+We have no contradiction between (H60) and (H61) for
+progression-free sets.

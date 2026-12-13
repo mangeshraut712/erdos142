@@ -1,0 +1,246 @@
+\section{How many frequencies can carry most of the squared mass?}
+\label{sec:official142-spectral-dispersion}
+
+Fix $k\ge3$. For a periodic binary word $w$ of period $P$ with mean
+$a>0$, take the normalized Fourier transform on $\mathbb Z/P\mathbb Z$.
+Suppose that the word avoids every $k$-term progression of steps
+$1,\ldots,X$, where $X\ge1$. These hypotheses include periodic graph
+maximizers at cutoff $X$. They also apply to any ordinary admissible
+subset of $[0,X)$ extended by zeros to period $2X+1$: a modular
+progression there lifts to an ordinary one since every second
+difference of representatives in the interval has magnitude less
+than $2X+1$. Write $\rho_k(m)=r_k(m)/m$ and
+\[
+ \nu(t)=|\widehat w(t)|^2/a,\qquad
+ S_m(u)=\left|m^{-1}\sum_{j=0}^{m-1} e^{2\pi iju}\right|.
+\]
+Parseval makes $\nu$ a probability distribution. For integers $m,h\ge1$,
+\[
+       mh\le X\quad\Longrightarrow\quad
+       \sum_t\nu(t)S_m(ht/P-z)^2\le\rho_k(m)\quad(z\in\mathbb T).                         \tag{B5}
+\]
+Indeed the average of $w$ on each such progression is at most
+$\rho_k(m)$, since the index word avoids all nonconstant progressions.
+Modulating the summands at index $j$ by $e^{-2\pi ijz}$ preserves
+the bound in absolute value. The mean absolute value over starting
+points is at most $a$ by the triangle inequality. The mean square is
+therefore at most $a\rho_k(m)$, giving (B5) by Parseval.
+For a cyclically admissible set of prime period $P$ the inequality
+holds for every $1\le m\le P$ and every $h\ne0\pmod P$ by invertibility.
+
+\paragraph{Packing in a metric given by the observed spectrum.}
+Let $F$ be a set of frequencies of positive $\nu$-mass. Suppose that for
+a vector $\theta\in\mathbb T^r$, $r\ge1$, a common translate
+$\omega\in\mathbb T$ and integer vectors $n_t\in\mathbb Z^r$ one has
+\[
+ \|t/P-\omega-n_t\cdot\theta\|_{\mathbb T}\le 1/(100mH)\quad(t\in F).
+\]
+Here $m,H$ are positive integers. Write $\bar n$ for the mean of
+$n_t$ under $\nu$ conditioned on $F$. Let $C$ be the covariance
+matrix under this law with positive eigenvalues $\lambda_1,\ldots,
+\lambda_d$, counted with multiplicity. Then
+\[
+  \prod_{i=1}^d\sqrt{2(1+625m^2 r\lambda_i)}\le H,\qquad mH\le X
+   \quad\Longrightarrow\quad \nu(F)\le 2\rho_k(m).                \tag{B6}
+\]
+Use the representatives in $[0,1)^r$ of $j\theta$, $0\le j\le H$.
+Subtract the center of the cube and apply $C^{1/2}$. In its image
+the resulting points lie in the ellipsoid with semiaxes
+$R_i=\sqrt{r\lambda_i}/2$. Place a ball of radius $u=1/(50m)$ at
+each point. They all lie in the ellipsoid with semiaxes
+$\sqrt{2(R_i^2+u^2)}$: in each eigendirection use
+$(v_i+w_i)^2/(R_i^2+u^2)\le v_i^2/R_i^2+w_i^2/u^2$ and sum.
+The enclosing volume divided by one ball volume is the product
+in (B6), so two balls intersect. Subtract the corresponding
+original representatives with the later index first to obtain a
+lift $x$ of $h\theta$, $1\le h\le H$, with
+$(x^{\mathsf T}Cx)^{1/2}\le1/(25m)$. If $d=0$ the product is one
+and any pair suffices. With $z=h\omega+\bar n\cdot x$ the root
+mean square of $\|ht/P-z\|_{\mathbb T}$ under the conditional law is
+at most $(x^{\mathsf T}Cx)^{1/2}+1/(100m)\le1/(20m)$.
+The integer coefficients ensure that the choice of lift causes no
+phase error. Expanding the squared average and using
+$\cos u\ge1-u^2/2$ gives $S_m(v)^2\ge1-2\pi^2m^2\|v\|_{\mathbb T}^2$.
+Its conditional average is therefore larger than $1/2$. Now use (B5).
+
+In particular, for any list of $r$ frequencies let $F$ be their signed
+span or any translate of it, with coefficients in $\{-1,0,1\}$.
+Choose one representation per frequency. Then $\operatorname{tr}C\le r$,
+so the product in (B6) is at most $(36m\sqrt r)^r$ by adjoining
+zero eigenvalues and applying the arithmetic-geometric mean inequality.
+For each fixed $0<\epsilon<2$, uniformly over all the lists,
+\[
+ r\le(2-\epsilon)\frac{\log X}{\log\log X}
+   \quad\Longrightarrow\quad
+ \sum_{t\in F}|\widehat w(t)|^2=o(a)\qquad(X\to\infty).             \tag{B7}
+\]
+Indeed take $m=\lfloor (\log X)^{\epsilon/8}\rfloor$,
+$H=\lfloor X/m\rfloor$. The logarithm of the left side of the
+first condition in (B6) is at most
+$((2-\epsilon)(1/2+\epsilon/8)+o(1))\log X$, and (R1) gives
+$\rho_k(m)\to0$. For $k=3$ the fraction of the squared mass is at
+most $\exp(-c_\epsilon(\log\log X)^{1/6})$ by (U24).
+More precisely the $o(a)$ conclusion holds as soon as
+$2\log X/r-\log r\to\infty$: then one may choose $m\to\infty$
+slowly enough that $m(36m\sqrt r)^r\le X$.
+Unlike (D40), this conclusion needs no comparison of the densities
+at two lengths. It controls squared mass, whereas the cubic midpoint
+identity can be sensitive to a much smaller collection of frequencies.
+
+\paragraph{A limit on the use of progression averages alone.}
+The coefficient two in (B7) is sharp for the following relaxation,
+even with the scalar three-term counting equation included.
+For every $\epsilon>0$ and all large primes $P$ there are real symmetric
+coefficients $c_t=c_{-t}$ supported on a signed span of at most
+$(2+\epsilon)\log P/\log\log P$ generators, satisfying
+\[
+ \begin{gathered}
+ c_0=a,\qquad \sum_t c_t^2=a,\qquad \sum_t c_t^2 c_{-2t}=a/P,
+ \qquad \max_{t\ne0}|c_t|=o(a),\\
+ \nu(t)=c_t^2/a,\qquad
+ \sum_t\nu(t)e^{2\pi iht/P}\ge0\quad\text{for every }h,\\
+ \sum_t\nu(t)S_m(ht/P)^2\le\rho_3(m)
+ \quad(1\le m\le P,\ h\ne0\bmod P).
+ \end{gathered}                                                    \tag{B8}
+\]
+We can take $a=\lfloor P\exp(-C_0\sqrt{\log P})\rfloor/P$ for a
+sufficiently large absolute $C_0$. These are Fourier constraints on
+numbers. The construction does not give an indicator. In particular
+it leaves the pointwise identity $w^2=w$ outside the relaxation.
+
+In fact we construct the example with $2\log P/r-\log r=O(1)$,
+where adding $O(\sqrt{\log P})$ further generators affects this
+difference by $o(1)$. Take $r$ least with
+$r(\log r-C_1)\ge2\log P$ for a sufficiently large fixed $C_1$.
+Thus $r\sim 2\log P/\log\log P$. Choose
+independent uniform $\xi_1,\ldots,\xi_r$ modulo $P$. Given the list,
+let $\sigma$ be the distribution of $\sum_i (b_i-b'_i)\xi_i$,
+where all $2r$ bits are independent and fair. Then
+\[
+    \widehat\sigma(h)=\prod_i\cos^2(\pi h\xi_i/P)
+           \le \exp\left(-4\sum_i\|h\xi_i/P\|_{\mathbb T}^2\right).
+\]
+For probability laws the hat here means the expectation of the
+character. We verify three properties holding simultaneously with
+probability tending to one over the list.
+
+First, write $R(h)^2=\sum_i\|h\xi_i/P\|_{\mathbb T}^2$.
+For every nonzero $h$ we can require $R(h)>R_0$, for a sufficiently
+large fixed $R_0$ chosen below. We can also require
+\[
+ \max(R(uh),R(vh))>\min(v,r^{1/4})
+ \quad(1\le u<v\le r^{10},\ \gcd(u,v)=1).
+\]
+For the first assertion the phase vector is uniform on the grid of mesh
+$1/P$. Surround the points in the radius-$R_0$ ball by their cubes of
+side $1/P$ in centered real representatives. The union lies in a ball
+of radius $R_0+\sqrt r/P$. The volume of a ball of radius $R$ is
+at most $(2\pi eR^2/r)^{r/2}$ by integrating
+$\exp(-r\|x\|_2^2/(2R^2))$. Thus the probability of failure at a
+fixed $h$ is at most $(C/\sqrt r)^r$.
+
+For the second assertion, let $Z$ be one uniform grid coordinate.
+If $\|uZ\|,\|vZ\|\le y\le1/2$, then $Z$ is within $y/v$ of some
+$j/v$ with $\|uj/v\|\le2y$. There are at most $4vy+1$ such residues
+$j$ by coprimality. Each arc has at most $2yP/v+1$ grid points, so
+the probability is at most $8y^2+2y/v+3v/P$, also valid for larger
+$y$. Integrating this bound against $2tye^{-ty^2}\,dy$ on
+$[0,\infty)$ gives
+\[
+ \mathbb E e^{-t(\|uZ\|^2+\|vZ\|^2)}
+       \le 8/t+\sqrt\pi/(v\sqrt t)+3v/P.
+\]
+Indeed the event that the sum of squares is at most $y^2$ implies
+both individual conditions. For $B=\min(v,r^{1/4})$ take $t=r/B^2$.
+Independence and Markov's inequality bound the probability of
+both radii being at most $B$ by
+$e^{2r}(8B^2/r+\sqrt\pi B/(v\sqrt r)+3v/P)^r\le(C/\sqrt r)^r$.
+Summing both types of failure over at most $2Pr^{20}$ tests gives
+$o(1)$ for $C_1$ sufficiently large.
+
+Second, for each $r^{10}\le m\le P$ and nonzero $h$, there is a
+sublist of
+$k_0=\min(\lfloor(\log m)/10\rfloor,\lfloor r/2\rfloor)$
+members whose subset sums after multiplication by $h/P$ are separated
+on the circle by at least $m^{-1/2}$. Scan the list and append a member
+if separation is preserved. Until the desired size is reached,
+rejection requires membership in at most $3^{k_0}$ arcs of length
+$2m^{-1/2}$, by subtracting two old subset sums. Conditional on the
+past this costs probability at most $3^{k_0+1}m^{-1/2}$. Failure
+requires at least $r-k_0$ rejections, so has probability at most
+\[
+ 2^r(3^{k_0+1}m^{-1/2})^{r-k_0}
+       \le \exp\big(O(r)-0.19r\log m\big).
+\]
+This is $o(P^{-2})$ uniformly in the range, allowing the union bound
+over both parameters. Conditional on all bits except the $b_i$ of this
+sublist, at most one choice has $\|ht/P\|_{\mathbb T}<1/(3\sqrt m)$.
+Elsewhere $S_m^2\le9/(4m)$ by the geometric sum. Thus
+$\sum_t\sigma(t) S_m(ht/P)^2\le2^{-k_0}+9/(4m)$, which is
+$o(\rho_3(m))$ uniformly in this range, since
+$\rho_3(m)\ge\exp(-C_3\sqrt{\log(2m)})$ by (P2) and
+$\min(\log m,r)/\sqrt{\log m}\to\infty$ there.
+
+For $2\le m<r^{10}$, consider the indices $1\le i<m$ for which
+$R(ih)\le\sqrt{\log m}$. For any two such indices, divide by their
+greatest common divisor, absorbing this divisor into $h$.
+The first property forces the larger of the two resulting coprime
+numbers to be below $\sqrt{\log m}$, since $\sqrt{\log m}<r^{1/4}$.
+Fixing one index therefore leaves $O(1+\log m)$ possibilities.
+All other indices have $\widehat\sigma(ih)\le m^{-4}$.
+Expanding the square shows that the test average is
+$O((1+\log m)/m)$, which is at most $\rho_3(m)/2$ for every
+$m$ above a fixed threshold by (P2). The constant in this estimate
+is independent of $R_0$. Below that threshold the first property
+bounds the average by $1/m+e^{-4R_0^2}$. Choose $R_0$ so the latter
+is at most $3/(2m)$ throughout this finite range.
+
+Third, let $J=\lfloor\exp(\sqrt{\log P})\rfloor$.
+No nonzero vector of coefficients from $\{-3,\ldots,3\}^r$ has
+$\sum_i n_i\xi_i$ in $[-2J,2J]$ modulo $P$. Indeed the failure
+probability is at most $7^r(4J+1)/P=o(1)$. In particular all signed
+sums are distinct, $\sigma(0)=2^{-r}$, and no nonzero signed sum
+doubles to another signed sum. Neither direction of doubling joins
+a nonzero signed sum to the added interval $[-J,J]$.
+
+Fix a list with these three properties. For $|j|\le J$ put
+$v_j=1-|j|/(J+1)$ and put $v_j=0$ outside this interval. Define
+\[
+    D_J=\sum_{0<|j|\le J/2}v_j\sqrt{v_{2j}}\asymp J,\qquad
+    \lambda=\left(\frac{1-1/(Pa^2)}{D_J}\right)^{2/3}.
+\]
+Use $c_0=a$ and $c_j=-a\sqrt{\lambda v_j}$ for $0<|j|\le J$.
+Place the remaining probability $1-a-a\lambda J$ of $\nu$ on
+$\sigma$ conditioned to be nonzero, taking $c_t=\sqrt{a\nu(t)}$
+there. This is possible for large $C_0$ as $\lambda\asymp J^{-2/3}$.
+The third property makes the cubic sum exactly
+$a^3(1-\lambda^{3/2}D_J)=a/P$. The maximum condition follows from
+$\lambda=o(1)$ and $2^{-r}=o(a)$, since the largest atom of $\sigma$
+is $2^{-r}$. Powers of two up to $J$ provide the additional
+$O(\log J)=o(r)$ generators of the signed span.
+
+The transform of $v$ is nonnegative by the identity
+$\sum_j v_j e^{2\pi ijx}=(J+1)S_{J+1}(x)^2$. Hence the contribution
+of $[-J,J]$ to the transform of $\nu$ is at least $a(1-\lambda)$.
+Removing the zero atom of $\sigma$ costs at most $2^{-r}/(1-2^{-r})$,
+proving nonnegativity. The same interval contributes at most
+$a(1+\lambda J)=o(\rho_3(m))$ to every squared multiplier test,
+uniformly by (P2) for $C_0>C_3+2$. For $2\le m<r^{10}$ the preceding bounds
+for $\sigma$ are at most $3\rho_3(m)/4$ since $r_3(m)\ge2$.
+Conditioning away from zero increases any of these upper bounds
+by a factor at most $1/(1-2^{-r})$. This proves the required
+inequality in both ranges. At $m=1$ equality holds. Nonnegativity of
+the transform also makes the unmodulated test the largest, by the
+triangle inequality in the expansion of the square. Thus (B8)
+satisfies even the modulated constraints in (B5).
+
+One can locate a specific missing positivity requirement. If the
+$c_t$ came from a nonnegative function, pairing that function with
+the nonnegative kernel $(J+1)S_{J+1}(x/P)^2$ on the group would give
+$\sum_j v_j c_j\ge0$. In this example the sum is
+\[
+    a\left(1-\sqrt\lambda\sum_{0<|j|\le J}v_j^{3/2}\right)<0
+\]
+for large $P$, because the sum grows linearly in $J$. Thus the
+nonnegative autocorrelations in (B8) leave a gap even before one
+imposes the pointwise binary constraint.

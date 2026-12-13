@@ -1,0 +1,152 @@
+\section{A multiplicative comparison from a grid of short shifts}
+\label{sec:official142-multiplicative-scales}
+
+Let $\rho(E)=r_3(E)/E$, $\alpha=\delta_3(D)$ and $L=\log(4/\alpha)$.
+There are absolute constants $C,D_0$ such that for all integers
+$D\ge D_0$, $E\ge1$ and all real $\log L\le T\le L$,
+\[
+ \log E\ \ge\ C L^4\left(\frac{\log D}{\log L}+T^2\right)
+ \quad\Longrightarrow\quad
+ \delta_3(E)\le\rho(E)\le\alpha e^{-T}.                            \tag{U26}
+\]
+Here $L\to\infty$ and $L^2\ll\log D$ by (D1), (R1) and (P2).
+In particular, with an absolute $C'$,
+\[
+ E\ge D^{C'L^4/\log L}
+ \quad\Longrightarrow\quad
+ \frac{E}{r_3(E)}\ge
+ \frac{1}{\alpha}\exp\!\left(\frac{L}{\sqrt{\log L}}\right)
+ \qquad(D\ge D_0).                                                \tag{U27}
+\]
+Indeed take $T=L/\sqrt{\log L}$ and enlarge $D_0$ if necessary.
+
+\paragraph{Testing a Bohr translate by an integer digit expansion.}
+In the cyclic group of order $M$ let $A$ contain no nonconstant
+modular triple, and let $B=B(\Gamma,v)$ of rank $r$ satisfy (U2)
+with parameters $\varepsilon,\lambda$. For integers $m\ge2$, $t\ge1$
+with $m^t\ge D$, one has
+\[
+ M\left(\frac{\lambda v}{2tm}\right)^r>m(2m-1)^t
+ \quad\Longrightarrow\quad
+ \max_z\frac{|A\cap(z+B)|}{|B|}
+       \le(1+\varepsilon)(2^t+1)\alpha .                          \tag{U28}
+\]
+In fact let $H=B(\Gamma,\lambda v/(tm))$. Its size is at least the
+left side of the strict inequality, by the volume bound preceding
+(U2). Choose $h_1,\ldots,h_t$ in $H$ such that no relation
+$\sum_i c_i h_i=0\bmod M$ with integers $|c_i|<m$ holds except for
+the zero vector. Given the first $i-1$ choices, each possible
+coefficient vector of length $i$ with $c_i\ne0$ excludes at most
+$\gcd(M,c_i)\le m$ choices for $h_i$. There are at most $(2m-1)^i$
+vectors, so induction is possible even for composite $M$.
+
+For $x\in\{0,\ldots,m-1\}^t$ put
+\[
+        p(x)=\sum_{i=1}^t x_i h_i\bmod M,\qquad
+        n(x)=\sum_{i=1}^t x_i(2m)^{i-1}.
+\]
+Both maps are injective, the first by the excluded relations. Fix
+any $y$ in the group. The codes $n(x)$ for which $y+p(x)\in A$
+form an ordinary progression-free subset of $[0,(2m)^t)$.
+Indeed in a three-term progression of codes the second difference
+of the first digits is divisible by $2m$ and of magnitude at most
+$2m-2$, hence zero. Subtract the first digits, divide by $2m$ and
+repeat. A nonconstant progression would thus give three distinct
+occupied points in modular progression, even if the shifts wrap.
+By (D16) the number of selected codes is at most
+$\alpha((2m)^t+D)\le\alpha(2^t+1)m^t$.
+
+Every $p(x)$ lies in $B(\Gamma,\lambda v)$ by the triangle inequality.
+For a point of $A\cap(z+B)$, subtracting each $p(x)$ gives a center
+$y$ in $z+B(\Gamma,(1+\lambda)v)$. Count the pairs $(y,x)$ with
+$y$ in this enlarged translate and $y+p(x)\in A$. The lower bound
+is $m^t|A\cap(z+B)|$. The upper bound is
+$(1+\varepsilon)|B|\alpha(2^t+1)m^t$ by (U2) and the code count,
+proving (U28).
+
+\paragraph{Stopping the local increments at a prescribed gain.}
+Assume the size condition in (U26), and suppose $\rho(E)>\alpha e^{-T}$.
+Embed an interval extremizer $A$ in the cyclic group of order $M=2E+1$.
+Its ordinary second differences have absolute value below $M$, so it
+has no nonconstant modular triple. Start with the full group, using
+the zero character of width $1/8$. Its density is $a_0=|A|/M$.
+For large $D$ the size condition gives $E\ge D$, so by (D1),
+\[
+       \alpha e^{-T}/3<a_0\le\alpha,\qquad
+       L\le L_0=\log(4/a_0)\le L+T+\log 3\le3L.
+\]
+At each step retain the original set on the chosen translate.
+Apply the local alternatives in the proof of (U24), taking
+$c=\varepsilon=10^{-7}$ and $\theta^2=1/(1000L_0)$.
+For clarity, these choices make the three shortfalls at the common
+center in (U12) at most $3(c+(1+c)\varepsilon)a<10^{-6}a$.
+The two mixed boundary terms and the constant term in the centered
+correlation cost at most $3(1+c)^2\varepsilon a^2\beta$ together.
+The diagonal after division by $b$ costs at most $0.011a^2\beta$
+when $M\beta\ge100/a_0^3$. This gives the stated $0.9$ margin in
+(U12), and the analogous autocorrelation error divided by $d^2\beta$
+is below $10^{-6}$ in (U13). The character error $5\varepsilon$
+also suffices for the $0.99$ retention in (U24).
+Provided the candidate $B_1$ has at least $100/a_0^3$ points, one
+has a step of one of the following two types, for an absolute $C_1>0$.
+\begin{itemize}
+\item The density increases by a factor at least $1+c$, using at
+most $C_1 L^3$ extra frequencies. This includes the direct tests.
+\item The density increases by a factor at least $2L$, using at
+most $C_1 L^4$ extra frequencies.
+\end{itemize}
+The estimates in (U11)--(U19) and (U24)--(U25) use the rank cap
+only through (U2) and the width losses. The inherited list is
+unchanged or divided by two modulo $M$ before adjoining the extra
+frequencies. In particular the initial zero character is preserved.
+An invertible dilation of a host preserves regularity, and (U28)
+does not require a distinguished nonzero character.
+
+Stop as soon as the current density $a$ satisfies
+$\log(a/a_0)\ge4T$. Up to and including a prospective next step there
+are at most $1+4T/\log(1+c)$ steps of the first type and at most
+$1+4T/\log(2L)$ of the second. Thus an adequate rank cap is
+\[
+     R=\left\lceil C_2 L^4 T/\log L\right\rceil,\qquad
+     \lambda=\varepsilon/(100R)
+\]
+with $C_2$ sufficiently large, since $T\ge\log L$. There are $O(T)$
+steps in total. Each loses at most a factor
+$C_3(1+L^4)\lambda^{-5}$ in width, including the intermediate
+candidate $B_1$, by the regular scale choices in the proof of (U24).
+Thus throughout the construction $\log(1/v)\ll T\log L$, since
+$R\ll L^5$. The volume estimate gives
+$\log(M/|B_1|)\ll R T\log L\ll L^4 T^2$ at every attempted step.
+With $C$ sufficiently large this is at most $(\log E)/2$, and
+$\sqrt E>100/a_0^3$ follows from $L_0\le3L$. Consequently the
+process must reach the stopping condition or already contradict
+the density bound of one.
+
+\paragraph{The final comparison.}
+Use $t=\lceil T\rceil$, $m=\lceil D^{1/t}\rceil$ in (U28).
+At the stopping point,
+\[
+ r\log\left(\frac{2tm}{\lambda v}\right)
+ \ll R\left(\frac{\log D}{T}+T\log L\right)
+ \ll L^4\left(\frac{\log D}{\log L}+T^2\right).
+\]
+By increasing $C$, the left side is at most $(\log E)/2$.
+Also $\log(m(2m-1)^t)\ll\log D+t=o(\log E)$ uniformly, since
+$t\le L+1$ and $L^2\ll\log D$. These estimates verify the strict
+inequality of (U28). It follows that
+\[
+       \alpha e^{3T}/3 < a_0 e^{4T}\le a
+             \le(1+\varepsilon)(2^{\lceil T\rceil}+1)\alpha,
+\]
+which is impossible for $T\ge\log L\to\infty$. This proves (U26).
+
+At the threshold $\log E\asymp L^4\log D/\log L$ the number of
+additive reciprocal gains allowed by the size hypothesis of (D32)
+is at most $O(L^4/\log L)$. Equation (U27) instead multiplies the
+initial reciprocal by a growing factor. If $\log D\asymp L^2$,
+the absolute estimate (U24) alone at that threshold gives a lower
+bound on $\log(1/\rho(E))$ of order $L/(\log L)^{1/6}$, below the
+starting loss $L-\log 4$. Such a relation between $D$ and $L$ is
+allowed by the present bounds, but its occurrence is unknown.
+The comparison neither determines $\alpha$ nor improves the
+unrestricted absolute exponent in (U24).

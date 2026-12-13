@@ -1,0 +1,340 @@
+\section{Information about a difference from the next row}
+\label{sec:official142-row-information}
+
+This section gives a conditional improvement to (U33) and a
+necessary concentration property if the cheaper local increment is
+unavailable. In the experiment of (U52) with two observed points,
+write $h$ for their difference and $x$ for the next row. We measure
+how much the prediction of $x$ changes on learning $h$ in addition
+to the preceding rows. A useful feature is that large values of the
+marginal density of $x$ can pay for their own contribution to the
+frequency count. The information bound itself remains open.
+
+\paragraph{The two distributions of the difference.}
+Use the local hypotheses of (U29), and take the order $q=O(L)$
+and height $b_*\ge1.06$ chosen in its proof. Put
+$M_j=\int K Z^j$, $Z=(\varphi\circ\varphi)/(d^2\beta)$ and
+$b=M_{q+1}/M_q$. Thus $b_*\le b\le(1+\eta)b_*$,
+$\eta=10^{-6}$. Use the two-point law $\mathbb E_j$ of (U52)
+with $j$ rows, which does not require the extra regularity used
+for the increment there. In that law the rows $\boldsymbol t$
+are weighted by $(|Y|/|V|)^2$ before normalization, where
+\[
+      Y=\{y\in V:\varphi(t_i+y)=1\ \text{for all }i\}.
+\]
+The points $y,y'$ are then independent uniform in $Y$.
+For a nonempty $Y$ write $\nu_Y$ for the probability mass function
+of $h=y-y'$ and use the plus sign
+$P(x)=\mathbb E_{y\in Y}\varphi(x+y)$. Thus
+$P=\varphi*\mu_{-Y}$, and (U29)--(U31) apply with $-Y$ in place of
+$Y$ because $V=-V$ and $Z$ is even.
+Put
+\[
+ \begin{gathered}
+   T_h=Y\cap(Y+h),\qquad \nu_Y(h)=|T_h|/|Y|^2,\qquad
+   X_h(x)=\varphi(x)\varphi(x-h),\\
+   \chi_h=\int X_h=d^2\beta Z(h),\qquad
+   R_h=X_h*\mu_{-T_h},\qquad \sigma_h=R_h/\chi_h,\\
+   C_{\boldsymbol t}=\frac{\int P^2}{d^2\beta}
+                     =\sum_h \nu_Y(h) Z(h).
+ \end{gathered}
+\]
+Use $R_h$ only for nonempty $T_h$, and $\sigma_h$ only when
+also $\chi_h>0$. Grouping the pairs gives
+$\sum_h \nu_Y(h)R_h=P^2$ as in (U35).
+
+In $\mathbb E_{q+1}$ let $\boldsymbol t$ denote just the first
+$q$ rows and $x$ the last one. Then
+\[
+ \begin{aligned}
+  \operatorname{law}(\boldsymbol t)
+      &= (C_{\boldsymbol t}/b)\operatorname{law}_{q}(\boldsymbol t),\\
+  \Pr(h\mid\boldsymbol t)&=\pi_{\boldsymbol t}(h)
+                   :=\nu_Y(h)Z(h)/C_{\boldsymbol t},\\
+  \operatorname{density}(x\mid\boldsymbol t,h)&=\sigma_h(x),\qquad
+  \operatorname{density}(x\mid\boldsymbol t)=\Pi(x)
+                   :=P(x)^2/(d^2\beta C_{\boldsymbol t}),\\
+  \frac{\sigma_h(x)}{\Pi(x)}
+      &=\frac{\nu_{Y(\boldsymbol t,x)}(h)}{\pi_{\boldsymbol t}(h)}
+               \quad\text{on the joint support}.
+ \end{aligned}                                                     \tag{U75}
+\]
+Here $Y(\boldsymbol t,x)$ includes the extra row.
+Indeed in the joint law the two denominators from the observed
+points cancel the squared size of the intersection. Adding a row
+multiplies the weight of the pair by
+$\varphi(x+y)\varphi(x+y')$, of integral $\chi_h$.
+Averaging over the first point given $h$ gives $R_h(x)$.
+This proves the first three lines, using
+$\mathbb E_q C_{\boldsymbol t}=b$, and the last is Bayes' rule.
+Densities on $G$ use normalized counting measure and probabilities
+of individual differences use ordinary point masses.
+
+\paragraph{A local alternative.}
+Fix $0<\gamma\le1/3$. Set
+\[
+  w=L^\gamma,\qquad t_0=w/\log L,\qquad
+  J_0=\lceil2/\gamma\rceil+1,\qquad
+  \rho=10^{-5},\qquad
+  \kappa=\rho\,8^{-J_0}/16,\qquad
+  \varepsilon_\gamma=10^{-7}\kappa .
+\]
+All estimates below hold for sufficiently large $L$ depending
+on $\gamma$. Allow $O_\gamma(L^4)$ prospective extra frequencies,
+as in (U29) with a possibly larger constant.
+
+We allow random translations of the next row. Given
+$\boldsymbol t,h$, choose any probability density $D_{\boldsymbol t,h}$
+on $G$ and replace $x$ by $x+z$ for $z$ of that density,
+independent of $x$ conditionally on $\boldsymbol t,h$. Write
+\[
+   \widetilde\sigma_h=\sigma_h*D_{\boldsymbol t,h},\qquad
+   \widetilde\Pi=\sum_h\pi_{\boldsymbol t}(h)\widetilde\sigma_h .
+\]
+The point mass at zero is always permitted. Use
+$\mathbb E^\sim,\Pr^\sim$ for the modified law of
+$\boldsymbol t,h,x$, calling the observed row $x$ again.
+Suppose for some choice we have
+\[
+  \mathbb E^\sim\!\int|\widetilde\Pi-\Pi|
+        \le\varepsilon_\gamma,\qquad
+  \Pr^\sim\!\left(
+      \log\frac{\widetilde\sigma_h(x)}{\widetilde\Pi(x)}>w
+           \right)\le\varepsilon_\gamma .                          \tag{U76}
+\]
+Then one of the local increments with log gain
+$\Delta=\log(a'/a)$ satisfies
+\[
+   \Delta\gg_\gamma1,\qquad
+   \text{extra frequencies}\ll_\gamma
+           \Delta\, L^{3+\gamma}/\log L .                          \tag{U77}
+\]
+The inverse relative width is polynomial in $L$ and the rank cap.
+The translations in (U76) require no extra frequencies.
+For the unmodified row the first condition is automatic.
+One sufficient condition for the second is
+\[
+ \mathcal I_q:=\mathbb E_{q+1}\log\frac{\sigma_h(x)}{\Pi(x)}
+                 \le\tfrac12\varepsilon_\gamma L^\gamma .          \tag{U78}
+\]
+In fact the likelihood ratio is the density of the joint law
+relative to the law making $h$ and $x$ independent given
+$\boldsymbol t$ with the same conditional marginals.
+The negative part of its logarithm has joint expectation at most
+$1/e$, since $-z\log z\le1/e$ on $[0,1]$. Thus (U78) suffices
+by Markov's inequality on the positive part for large $L$.
+The same sufficient condition applies with the modified ratio
+if the first condition in (U76) holds.
+
+\paragraph{Selecting one intersection and one difference.}
+Call $x$ exceptional for $\boldsymbol t,h$ when
+$\widetilde\sigma_h(x)>e^w\widetilde\Pi(x)$ or
+$\widetilde\Pi(x)>2\Pi(x)$. Under (U76) the total probability
+of this event is at most $3\varepsilon_\gamma$, since
+$\widetilde\Pi\le2|\widetilde\Pi-\Pi|$ on the second event.
+Let $e_h$ denote its probability under $\widetilde\sigma_h$.
+By (U75) the expectation under $\mathbb E_q$ of
+\[
+       C_{\boldsymbol t}\left(
+          \int|\widetilde\Pi-\Pi|+\sum_h\pi_{\boldsymbol t}(h)e_h
+                         \right)
+\]
+is at most $4\varepsilon_\gamma b$.
+The three tests yielding (U29) have total failure probability
+at most $1/2+\eta^2$. We can thus keep all of them and require
+the last display to be at most $16\varepsilon_\gamma b$.
+Fix these rows. In particular
+$(1-\eta)b_*\le C_{\boldsymbol t}\le(1+12\eta)b_*$ and
+$\log(4/\delta)\ll L^2$ for $\delta=|Y|/|V|$.
+
+If $\int_{\{P>t_0d\}}P^2\le10^{-3} b_*d^2\beta$, take (U31).
+Its rank cost $O(t_0 L^3)$ proves (U77). Otherwise the probability
+of $P>t_0d$ under $\widetilde\Pi$ exceeds $9\cdot10^{-4}$.
+Use $V^+$ from (U35), $Z_h^+=V^+\cap(V^++h)$.
+There is some $h$ with
+\[
+ \begin{gathered}
+    |T_h|/|Z_h^+|\ge\delta^2 d^2,\qquad
+    \chi_h\ge\rho d^2\beta,\qquad e_h\le\kappa,\qquad
+    \int_{\{P>t_0d\}}\widetilde\sigma_h\ge\rho .
+ \end{gathered}                                                     \tag{U79}
+\]
+Indeed $\sum_h|Z_h^+|=|V^+|^2$, so the $\nu_Y$-mass failing
+the first test is at most $(1+\varepsilon)^2d^2$.
+Its $\pi_{\boldsymbol t}$-mass is at most
+$(1+\varepsilon)^2 d/C_{\boldsymbol t}=o(1)$ by $Z\le1/d$.
+The second and third failures cost at most
+$\rho/C_{\boldsymbol t}$ and
+$16\varepsilon_\gamma b/(\kappa C_{\boldsymbol t})$, respectively.
+The remaining contribution from failure of the last test
+is at most $\rho$. This proves (U79).
+
+\paragraph{Balancing the row height and the number of steps.}
+For this $h$ put $v_j=\min(L,L^{j\gamma/2}\log t_0)$,
+$0\le j\le J_0$, and write
+$p_j=\int_{\{P>e^{v_j}d\}}\widetilde\sigma_h$.
+Then $p_0\ge\rho$, while $p_{J_0}=0$ since
+$v_{J_0}=L$ and $1/d\le e^L$.
+Take the first $j$ with $p_{j+1}\le p_j/8$. Thus
+$p_j\ge\rho 8^{-J_0}=16\kappa$.
+Put $E=\{P>e^{v_j}d\}$. Remove from $\widetilde\sigma_h$
+the exceptional rows and those with $P>e^{v_{j+1}}d$, writing
+$R^\flat$ for the remaining density, without renormalization.
+Since $C_{\boldsymbol t}\ge1$, we have
+\[
+ \begin{gathered}
+  0\le R^\flat\le 2e^{w+2v_{j+1}}/\beta,\qquad
+  \int(\widetilde\sigma_h-R^\flat)\le 3p_j/16,\qquad
+  \int 1_E\le\beta .
+ \end{gathered}                                                     \tag{U80}
+\]
+The pointwise bound follows from
+$\widetilde\sigma_h\le2 e^w\Pi$ on the retained set.
+The last estimate uses $\int P=d\beta$.
+
+Choose
+\[
+       m=\lceil40(1+w+2v_{j+1})\rceil,\qquad
+       \ell=\lceil C_\gamma m L\rceil
+\]
+for a sufficiently large constant $C_\gamma$.
+Use the experiment of (U37) with $T=-T_h$, $Z=-Z_h^+$ and
+the same choice of $W$ at this $m$. We have $T+W\subseteq Z$
+and $\log(|Z|/|T|)\ll L^2$ by (U79).
+Write $H$ for its shift density. For the walk starting with
+$X_h/\chi_h$, the sum of the mutual informations in the proof
+of (U38) is at most
+\[
+             \log((1+\varepsilon)\beta/\chi_h)\ll L .
+\]
+Indeed $X_h\le1$, its support lies in $B_1$, and all final
+positions are in $B_1^+$ as in that proof. Apply the same
+empirical estimate to $1_E(\cdot+z)$ separately for each fixed
+$z\in G$. Neither $H$ nor the walk depends on this test function,
+and the error is at most
+$\sqrt{m\log((1+\varepsilon)\beta/\chi_h)/(2\ell)}
+ \le p_j/8$. Averaging in $z$ under $D_{\boldsymbol t,h}$ yields
+\[
+       \int \widetilde\sigma_h(1_E*H^{*m})\ge 7p_j/8,\qquad
+       \int R^\flat(1_E*H^{*m})\ge 11p_j/16 .                     \tag{U81}
+\]
+The last step uses (U80) after the walk, so the clipped density
+does not have to factor as a convolution.
+
+Use (U39)--(U40) with this $H$ and $m$.
+The number of extra frequencies of $J'$ is
+$O(1+\ell\log(|Z|/|T|))=O_\gamma(mL^3)$.
+For $K'=\sum_{i=1}^m b_i\mu_{J'}^{*2i^4}$ from (U40),
+Parseval and Cauchy--Schwarz bound the error of inserting $K'$
+in the second integral in (U81) by
+\[
+  (40^{-m}+5\cdot2^{-m})\|R^\flat\|_2\|1_E\|_2
+     \le(40^{-m}+5\cdot2^{-m})\sqrt{2e^{w+2v_{j+1}}}
+     <p_j/8
+\]
+for large $L$. The integral after insertion is therefore at least
+$p_j/2$. In each term use $1_E\le e^{-v_j}P/d$ and
+$\int R^\flat\le1$ to bound the absolute value before multiplication
+by $b_i$ by $e^{-v_j}\|\varphi*\mu_{J'}\|_\infty/d$.
+Since $\sum_i|b_i|\le4$, we obtain
+\[
+      \|\varphi*\mu_{J'}\|_\infty\ge p_j e^{v_j}d/8,\qquad
+      \frac{m}{v_j}\ll_\gamma
+          \frac{L^\gamma}{\log L}+L^{\gamma/2}
+          \ll_\gamma \frac{L^\gamma}{\log L}.                     \tag{U82}
+\]
+Here $v_j\ge\log t_0\gg_\gamma\log L$ and
+$v_{j+1}\le L^{\gamma/2}v_j$. In particular the original occupied
+density increases by at least $v_j/2$ on the logarithmic scale,
+using the translate of $J'$ or $J'/2$ as in (U19).
+This proves (U77). Since all $v_i\le L$, we have $m=O(L)$ and the
+prospective cost is $O_\gamma(L^4)$.
+All choices of widths in (U39) and after it then cost at most
+polynomial inverse relative width.
+
+\paragraph{Information from the earlier rows.}
+There is an exact formula for (U78) in terms of a process
+with one hidden point once the difference is fixed.
+Put $\beta_+=|B_1^+|/|G|$ and
+$\mathcal H(f)=\int f\log(\beta_+ f)$ for probability densities
+supported in $B_1^+$. Use $0\log0=0$.
+Under $\mathbb E_{q+1}$ the difference has density
+$K Z^{q+1}/M_{q+1}$. For any $h$ with positive weight the hidden
+first point $y$ is uniform in $V\cap(V+h)$, and conditionally on it
+all the rows are independent with density $X_h(\cdot+y)/\chi_h$,
+by the cancellation in (U75).
+Let $H_j(h)$ be the expected $\mathcal H$ of the predictive
+density after $j$ rows in this process. It is $\sigma_h$
+with the first $j$ rows in place of the original $q$ rows,
+because the hidden point remains uniform on the corresponding
+$T_h$. This includes $j=0$ with $Y=V$.
+
+For the first $i-1$ rows let $T$ be this current intersection
+$T_h$, and set
+\[
+ \begin{aligned}
+  r_i(s)&=\mathbb E_{y\in T}X_h(s+y),\\
+  \mathcal T_i^{(h)}&=
+       \frac{\mathbb E_{y\in T}X_h(t_i+y)X_h(t_{i+1}+y)}
+            {r_i(t_i)r_i(t_{i+1})}.
+ \end{aligned}
+\]
+The ratios are positive on the support of the conditional law.
+Writing $\mathbb E_h$ for expectation under that law, we have
+\[
+ \begin{aligned}
+ H_q(h)&=H_0(h)+\sum_{i=1}^q
+                     \mathbb E_h\log\mathcal T_i^{(h)},\\
+ \mathcal I_q&=
+      \int \frac{K Z^{q+1}}{M_{q+1}}(h)\,H_q(h)\,dh
+       -\mathbb E_{q+1}\mathcal H(\Pi).
+ \end{aligned}                                                     \tag{U83}
+\]
+Indeed $\mathcal T_i^{(h)}$ is the ratio of the predictive
+densities of $t_{i+1}$ after and before $t_i$ is observed.
+The expected logarithm is $H_i(h)-H_{i-1}(h)$ by conditional
+exchangeability. It is nonnegative by convexity of $z\log z$.
+The second equality expands (U78) by conditioning on the rows
+and the difference in the numerator and just the rows in the
+denominator. In particular the first term alone is an upper
+bound on $\mathcal I_q$, since $\mathcal H(\Pi)\ge0$ by Jensen.
+
+\paragraph{Global consequence and the remaining condition.}
+Assume that whenever needed on local maximizers in the iteration
+of (U33), for sufficiently large $L$ and failure of the direct tests,
+the order in (U29) and translations can be chosen to give (U76).
+Then for some $c_\gamma>0$ and all sufficiently large $N$,
+\[
+        r_3(N)\le N\exp\{-c_\gamma(\log N)^{1/(5+\gamma)}\}.
+                                                                    \tag{U84}
+\]
+For instance $\gamma=1/4$ would give exponent $4/21$.
+At $\gamma=1/3$ this would remove the logarithmic denominator
+in (U33).
+
+Indeed use the initial $M,a_0,L_0$ of (U33), and replace each
+occupied set by a maximizer on its current host. Bounded $L$ uses
+the bounded-cost step after (U41). Since the total log gain is
+at most $L_0$, (U77) gives a rank cap of order
+$L_0^{4+\gamma}/\log(2L_0)$, including a prospective
+$O_\gamma(L_0^4)$ frequencies.
+Each of $O_\gamma(L_0)$ steps costs a polynomial factor in inverse
+width. Thus all candidate $B_1$ have
+$\log(1/\beta)\ll_\gamma L_0^{5+\gamma}$ by the volume estimate
+before (U2). If $\log M$ exceeded a sufficiently large multiple
+of this quantity the required sizes $|B_1|\ge100/a_0^3$
+would hold throughout, contradicting continued density growth.
+Inversion proves (U84).
+
+For the unmodified law there is also a concrete consequence of
+failure. If (U76) fails with the zero translation, with probability
+at least $\varepsilon_\gamma/2$ under the tilted row law $\mathbb E_{q+1}$ the final
+difference law $\nu_{Y(\boldsymbol t,x)}$ assigns mass at least
+$\varepsilon_\gamma/2$ to a set of differences of
+$\pi_{\boldsymbol t}$-mass at most $\exp(-L^\gamma)$.
+Indeed the set where the last ratio of (U75) exceeds $e^w$ has
+this small prior mass for every row tuple and has expected final
+mass greater than $\varepsilon_\gamma$. The same reasoning applies
+to the posterior law of the difference given any modified row
+when the first condition in (U76) holds but the second fails.
+We have not ruled out this concentration for progression-free sets.

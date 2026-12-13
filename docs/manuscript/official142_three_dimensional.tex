@@ -1,0 +1,157 @@
+\section{A restriction on three-dimensional sum masks}
+\label{sec:official142-three-dimensional}
+
+Consider a measurable block $H\subseteq\mathbb T^3$ and write
+$z=(u+\sigma)/2$ with $u\in[0,1)^3$ and $\sigma\in\{0,1\}^3$.
+Write $s=u_1+u_2+u_3$. Assume that at almost every fixed $s$ the
+retained labels have a common parity $\sum_i\sigma_i\bmod 2$.
+The parity may depend on $s$. Parameterize the projected slice by
+$(u_1,u_2)$ with $u_3=s-u_1-u_2\in[0,1)$, and denote its full area by
+$w(s)$. Let $P(s)$ be the sum over labels of the retained areas in
+these parameters. We assume there are measurable masks
+$E\subseteq T\subseteq[0,3]$ satisfying
+\[
+ P=0\text{ off }T,\qquad P\le w\text{ on }T\setminus E,\qquad
+                  ((E+T+2)/2)\cap T=\varnothing .
+\]
+The area bounds need only hold almost everywhere. The final disjointness
+is a set condition on the masks themselves. It excludes the projected
+sum defect $-2$ by the sums alone when one endpoint lies over $E$.
+The masks and the individual slices may be disconnected.
+
+Let $H_s\subseteq\mathbb T^2$ be the set of physical pairs $(z_1,z_2)$
+retained at this projected sum. Put
+$\gamma=\operatorname*{ess\,sup}_{0\le s\le3}\mu_2(H_s)$, with
+$\mu_j$ denoting Haar probability on $\mathbb T^j$. Then
+\[
+ 8\mu_3(H)\le \frac{164879}{128000}
+                   \max\{1,4\gamma/1.19\},\qquad
+ \mu_3(H)^{1/3}<\max\{g_\ddagger^{1/2},\gamma^{1/2}\}.        \tag{T25}
+\]
+In particular, if the block beats the area per coordinate in (T24),
+some two-dimensional slice has even larger area per coordinate.
+This restriction uses the scalar exclusion above. A construction
+that rules out negative carries using additional coordinates need
+not satisfy that exclusion.
+
+\paragraph{Slice weights.}
+At a fixed $s$ with common parity $\epsilon$, the physical points lie
+on $z_1+z_2+z_3=(s+\epsilon)/2\pmod1$.
+Thus $(z_1,z_2)$ determines $z_3$. The projected regions on different
+labels have disjoint images in these two physical coordinates since
+the representation by $u,\sigma$ is unique. The measure of $H_s$
+is $P(s)/4$. The change from $(u_1,u_2,u_3)$ to $(u_1,u_2,s)$
+has unit Jacobian, so $8\mu_3(H)=\int_0^3P(s)\,ds$.
+These formulas hold on the measurable slices given by Fubini and do
+not require that different sums lie on different physical planes.
+
+For $v=\min(s,3-s)$ one has
+\[
+        w(s)=\frac{v^2-3(v-1)_+^2}{2},\qquad 0\le v\le3/2 .
+\]
+Indeed, up to null boundaries, reflection gives the symmetry about
+$3/2$. The simplex of sums at most $v$ has volume $v^3/6$ before
+the upper coordinate cuts. For $v\le3/2$ the three regions with a
+coordinate exceeding one are disjoint and each has volume
+$(v-1)_+^3/6$. Differentiation gives the formula, continuous at one.
+The weight increases with $v$ up to $3/2$ and never exceeds $3/4$.
+There are at most four labels on each slice, so
+$P\le\min(4w,4\gamma)$ almost everywhere.
+With $K=1.19$ and $R=\max(1,4\gamma/K)$, this gives
+\[
+ P(s)\le R\big[w(s)\mathbf 1_T(s)
+     +(\min(4w(s),K)-w(s))\mathbf 1_E(s)\big]
+\]
+almost everywhere. The factor $R$ accounts for either ordering
+of $4\gamma$ and $K$.
+
+\paragraph{A finite calculation for arbitrary masks.}
+For $0\le\theta<1$ use the thirty sites $s_i=(i+\theta)/10$,
+$0\le i<30$. Denote membership in $T,E$ by the index sets $U,V$,
+respectively. Then $V\subseteq U$ and
+\[
+             i\in V,\quad j,p\in U\quad\Longrightarrow\quad
+                            i\ne2j-p-20 .
+\]
+This follows from $(s_i+s_p+2)/2=s_j$ at equality. Coincident
+indices are included. No assumption about sums between different
+translates of the grid is needed.
+
+On the quarter $k/4\le\theta<(k+1)/4$ for $k=0,1,2,3$, define
+\[
+ z_i=\min(4i+k+1,120-4i-k),\qquad
+ W_i=z_i^2-3(z_i-40)_+^2,\qquad B_i=\min(4W_i,3808)-W_i .
+\]
+Each interval for $s_i$ lies on one side of $3/2$, possibly
+touching it at an endpoint. Thus $z_i/40$ is the supremum of $v$
+on that interval. The weight $w$ is bounded by $W_i/3200$, while
+$\min(4w,K)$ is bounded by $(W_i+B_i)/3200$. We use this latter
+bound on $V$, without any monotonicity assumption on the bonus
+$\min(4w,K)-w$ separately.
+
+The following table gives the maxima of
+$\sum_{i\in U}W_i+\sum_{i\in V}B_i$ under the finite restrictions,
+one maximizing pair for each quarter, and the number of nodes
+retained in the enumeration below. The index ranges are inclusive.
+\[
+\begin{array}{c|r|c|c|r}
+ k&\text{maximum}&U&V&\text{nodes}\\ \hline
+ 0&41222&10\text{--}23&17\text{--}23&45660\\
+ 1&41192&10\text{--}23&17\text{--}23&46964\\
+ 2&41231& 9\text{--}22&16\text{--}22&46650\\
+ 3&41234& 9\text{--}22&16\text{--}22&46749
+\end{array}
+\]
+Here is a reproducible recursion using only integer operations.
+Decide membership in $U$ in descending order from $29$ to $0$.
+Let $A$ be the indices already included and $D$ the undecided
+indices. Form
+\[
+  Z(A,D)=(A\cup D)\setminus\{2j-p-20:j,p\in A\},\qquad
+  Q(A,D)=\sum_{i\in A\cup D} W_i+\sum_{i\in Z(A,D)} B_i .
+\]
+All $W_i,B_i$ are nonnegative. Every completion has $U\subseteq
+A\cup D$ and $V\subseteq Z(A,D)$, so $Q$ is an upper bound.
+When $D$ is empty the pair $U=A$, $V=Z(A,\varnothing)$ attains
+this bound. Start the best value at zero, with $A$ empty and all
+sites in $D$. Discard a node if $Q$ is at most the best value.
+Otherwise count the node. If $D$ is empty, replace the best value
+by $Q$ and return. In every other case let $j=\max D$, remove it
+from $D$, and visit first the child including $j$ in $A$ and
+then the child excluding it. This covers every subset except those
+already bounded by the recorded maximum. On inclusion the only
+new exclusions from $Z$ are $2j-p-20$ and $2p-j-20$ for
+$p\in A\cup\{j\}$, including $p=j$. Indices outside the grid
+contribute nothing.
+
+Integration over the common translate satisfies
+$\int_0^3P(s)\,ds=\tfrac1{10}\int_0^1\sum_iP(s_i)\,d\theta$.
+Exceptional slices affect only a null set of translates. The four
+maxima sum to $164879$, so division by $10\cdot4\cdot3200$
+proves the first bound in (T25). Writing $B=164879/128000$, direct
+squaring gives $B^2<(4\cdot0.297354)^3<K^3$. If $4\gamma\le K$
+we have $B<(4g_\ddagger)^{3/2}$ by (T24). Otherwise
+$B(4\gamma/K)<(4\gamma)^{3/2}$. This proves the strict comparison.
+
+\paragraph{Inheritance of a quadratic defect.}
+Suppose also that a bounded measurable function $F$ on $H$ obeys
+\[
+ F(z-h)+F(z+h)-2F(z)\ge c\|m h\|_{\mathbb T,2}^2
+\]
+on every retained triple, for fixed $c>0$ and nonzero integer $m$.
+On almost every slice its restriction through
+$(z_1,z_2)\mapsto(z_1,z_2,(s+\epsilon)/2-z_1-z_2)$ is measurable.
+A step $(h_1,h_2)$ lifts to $(h_1,h_2,-h_1-h_2)$, so the
+two-dimensional defect bound follows by dropping the last squared
+distance. If $\mu_3(H)^{1/3}>g_\ddagger^{1/2}$, (T25) gives a
+positive measure set of slices with mass greater than
+$\mu_3(H)^{2/3}$. One can therefore choose such a slice with the
+inherited function. For a fixed block of dimension $d$ and mass
+$\alpha>0$ satisfying this defect condition, the rotation and
+variance argument of (T22) in $dr$ dimensions uses width a small
+constant times $rN^{-2/(dr)}$. Its leading logarithmic loss is
+$r\log(1/\alpha)+2L/(dr)$, optimized at coefficient
+$2\sqrt{(2/d)\log(1/\alpha)}$ of $\sqrt L$. The chosen slice gives
+a strictly smaller coefficient than this three-dimensional block.
+No comparison of arbitrary progression-free sets follows from the
+mask condition.

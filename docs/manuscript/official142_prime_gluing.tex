@@ -1,0 +1,144 @@
+\section{Prime interleaving and uniform enlargement errors}
+\label{sec:official142-prime-gluing}
+
+Let $R$ be the linear interpolation of $r_k$ with $R(0)=0$.
+For $k\ge4$, $1\le j\le k-1$ integral and $u=1+1/j$,
+we sharpen (D74) to
+\[
+  1-\frac{k}{(k-1)(k-3)}
+       \le \inf_{x>0}\frac{R(ux)}{uR(x)}\le 1-\frac1k .            \tag{D90}
+\]
+In particular the error is $O(k^{-2})$ uniformly in $j$.
+For $\inf_{N\ge1} r_k(\lceil uN\rceil)/(u r_k(N))$ with integer
+inputs, the same lower bound holds by monotonicity. The example
+in (D74) gives $1-1/k+O_j(k^{-2})$ for this infimum at fixed $j$.
+
+\paragraph{Two ways to change length.}
+For a prime $p\le k$, real $x>0$ and $t>0$ we have
+\[
+ \begin{aligned}
+   R(px)&\ge (p-1)R(x),\\
+   R(tx)&\ge \frac{t}{1+t/(k-1)}R(x),\\
+   R(tx)&\ge C_p(t)R(x),\qquad
+           C_p(t)=\frac{(p-1)t}{p+t/(k-1)} .
+ \end{aligned}                                                     \tag{D91}
+\]
+For the first take the sites of a unit lattice in a half-open
+interval of length $px$ and separate their integer indices into
+classes modulo $p$. In each class take an extremizer in the order
+of its sites. Delete one class chosen uniformly. A progression whose
+step is divisible by $p$ would lie within one class, which is
+impossible. Any other step visits the deleted class in the first
+$p$ terms. For a common uniform lattice shift over one unit, the
+total number of sites has the two adjacent integer values with mean
+$px$. The sizes of the classes differ by at most one and each is
+$\lfloor x\rfloor$ or $\lceil x\rceil$. Thus the expected sum of
+their extremal sizes is $pR(x)$, and the expected size after
+deletion is $(p-1)R(x)$, at most $R(px)$.
+
+For the second inequality use the periodic placement in (D75)
+with occupied length $x$, gap $tx/(k-1)$ and window length $tx$.
+It works also for windows shorter than the occupied interval.
+The gap still exceeds every possible step of a $k$-term progression in the window.
+The independent lattice and period shifts give mean count
+$txR(x)/(x+tx/(k-1))$, at most $R(tx)$. Combining the first
+two inequalities at length $tx/p$ gives the last.
+
+\paragraph{An elementary prime estimate.}
+For each positive integer $n$ there is a prime satisfying
+\[
+          n<p\le2n,\qquad (p-n)^2(2n+1)>n^2 .                     \tag{D92}
+\]
+For $1\le n<2048$ the accompanying check sieves through $4096$
+by striking multiples from $d^2$ onwards for each unstruck
+$2\le d\le64$. It tests the largest remaining prime at most $2n$
+for each $n$. For $n\ge2048$ we show that there are more than
+$\sqrt n$ primes in $(n,2n]$, which suffices by distinctness.
+
+The product of primes at most $m$ is at most $4^m$ by induction.
+For even $m>2$ use the preceding integer. For $m=2a+1\ge3$
+the primes above $a+1$ through $m$ divide $\binom{2a+1}{a}$
+whose value is at most $2^{2a}$ by the two equal central terms.
+This gives $4^{a+1}2^{2a}=4^m$, and the cases $m=1,2$ are immediate.
+In $\binom{2n}{n}$ each prime $p$ contributes a factor at most
+$2n$, since the exponent is the sum of
+$\lfloor 2n/p^i\rfloor-2\lfloor n/p^i\rfloor$ over $i\ge1$.
+Primes above $\sqrt{2n}$ have exponent at most one, and those
+in $(2n/3,n]$ have exponent zero. Thus if there were at most
+$\sqrt n$ primes in $(n,2n]$ we would have
+\[
+    \frac{4^n}{2n+1}\le\binom{2n}{n}
+       \le (2n)^{\sqrt{2n}+\sqrt n}4^{2n/3}.
+\]
+This fails at $2048$, since $12(64+46)+13<2\cdot2048/3$.
+It keeps failing because $\log(2n)/\sqrt n$ and
+$\log(2n+1)/n$ are decreasing there. This proves (D92).
+
+\paragraph{Proof of the uniform estimate.}
+Take $n=\lfloor k/2\rfloor$ in (D92), so $k/2<p\le k$.
+For $0\le t\le p$ we have $C_p(t)\ge t(1-3/k)$ by
+$(p-1)/p\ge1-2/k$ and $(1+1/(k-1))^{-1}=1-1/k$.
+For $1\le j\le k-2$ put $v=(j+1)/(k-1)$ and $t=(1-v)/v<p$.
+As in (D74), packing with gap $ux/(k-1)$ gives
+$R(ux)\ge R(x)+R((1-v)x/j)$, also at $v=1$ by monotonicity.
+By splitting and (D91),
+\[
+ R((1-v)x/j)\ge\frac{C_p(t)}{1+C_p(t)} R(x/j)
+              \ge\frac{C_p(t)}{1+C_p(t)}\frac{R(x)}j .
+\]
+The case $t=0$ uses $C_p(0)=0$. The loss fraction is at most
+$1/((j+1)(1+C_p(t)))\le k/((k-1)(k-3))$.
+For $j=k-1$ monotonicity alone gives $1/u=1-1/k$.
+Taking $x=k/u$ gives the upper bound in (D90).
+
+\paragraph{A strict comparison near powers of two.}
+Let $q$ be the largest power of two at most $k\ge3$. We have
+\[
+   \inf_{x>0}\frac{R(2x)}{R(x)}>2-2/q
+     \quad\text{if } k\ge q+2
+        \text{ or if } k=q+1 \text{ is prime}.                     \tag{D93}
+\]
+The power-of-two case itself is sharp in (G1).
+For $k\ge q+2$ put $n=q/2$, choose $p$ by (D92) at this $n$,
+and write $\delta=p-n$. Since $\delta^2(k-1)>n^2$ we have
+$Y=C_p(n/\delta)>(n-1)/\delta$. Use (D91) to compare
+$R(nx/p)$ to $R(\delta x/p)$ and split at these two lengths.
+This gives
+\[
+ R(nx)\ge (p-1)R(nx/p)\ge aR(x),\qquad
+               a=\frac{(p-1)Y}{1+Y}>n-1 .
+\]
+Indeed the asserted bound on $Y$ follows on clearing denominators.
+The lengths $x,nx/(n+1)$ with gap $x/(n+1)$ satisfy (D51)
+because $(n+1)+n\le k-1$. Splitting $x$ then yields
+$R(2x)\ge (2-1/(1+a))R(x)$, proving the first case.
+
+For prime $k=q+1$ put $m=k-1$ and
+$D(x)=R(mx)-(m-1)R(x)$. Writing $g=\inf_{x>0}R(mx)/R(x)\ge1$,
+we have
+\[
+ R(mx)\ge m R(mx/k),\qquad R(x)\le R(mx/k)+R(x/k)
+                 \le(1+1/g)R(mx/k).
+\]
+Thus $g\ge mg/(1+g)$ and $D\ge0$. The same inequalities give
+\[
+           D(x)\ge D(x/k),\qquad
+           mR(x/k)\ge R(x)-D(x).                                   \tag{D94}
+\]
+For the first subtract $(m-1)(R(mx/k)+R(x/k))$ from $mR(mx/k)$.
+For the second use $R(mx/k)\le R(mx)/m$ in the splitting bound.
+Iterating gives
+\[
+        m^l R(x/k^l)\ge R(x)-D(x)\sum_{i=0}^{l-1}m^i .
+\]
+Choose $l$ large enough that $s=\lfloor k^l/2\rfloor$ satisfies
+$r_3(s)>m^l$, possible by (P2) since $m<k$. The product in
+(D46) gives $R(x)\ge r_3(s)R(x/k^l)$, so
+$D(x)/R(x)\ge (1-m^l/r_3(s))/\sum_{i=0}^{l-1}m^i>0$.
+Hence $g>m-1$. Finally pack two copies of length $mx/k$
+with gap $2x/k$ by (D51), using $m/2$ on each side.
+This gives $R(2x)\ge 2R(mx/k)\ge 2g R(x)/(1+g)$ as required.
+
+These bounds do not address strict improvement in (G1) when
+$k=q+1$ is composite. Nor do the uniform comparisons determine
+the limiting doubling ratio for fixed $k$.

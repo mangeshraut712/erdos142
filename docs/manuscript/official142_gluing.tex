@@ -1,0 +1,138 @@
+\section{Arithmetic restrictions at a dyadic density drop}
+\label{sec:official142-gluing}
+Fix $k\ge3$, write $r=r_k(N)$ with $r_k(0)=0$, and put
+$\Delta=2r-r_k(2N)$. For any two $k$-term-progression-free sets
+$E,F\subseteq[0,N)$ write $u=r-|E|$ and $v=r-|F|$. For every
+integer $0\le T\le N$ one has
+\[
+ (T+1)\big(\Delta-u-v-r_k(T)\big)_+
+ \le \max(|E|,|F|)\,\min(|E+F|,|E-F|).                         \tag{D11}
+\]
+Thus a persistent dyadic loss would force both ordinary sumsets and
+difference sets to occupy a positive fraction of the ambient length,
+uniformly for every pair of near-extremizers at the affected scales.
+
+\paragraph{Deleting the middle terms of crossing triples.}
+Take $p=N,\ldots,N+T$. The disjoint copies $E$ and $p+F$ lie in
+$[0,2N+T)$. In any progression meeting both copies, three consecutive
+terms cross between them, and the endpoints of that triple are in
+different copies. Its middle site is either $c\in E$ with
+$2c-p\in E+F$, or $p+c$ with $c\in F$ and $2c+p\in E+F$.
+Remove all middle sites passing either test. If $m(p)$ is their
+number, the remaining union is $k$-term-progression-free.
+The whole union before deletion has size $2r-u-v$. By subadditivity,
+\[
+                  m(p)\ge (\Delta-u-v-r_k(T))_+ .
+\]
+To sum these counts, fix $s\in E+F$. In the first test one has
+$s=2c-p\le N-2$, and in the second $s=2c+p\ge N$.
+Thus a fixed $s$ contributes to only one test, at most once for
+each $c$ in the corresponding set. This proves (D11) for $E+F$.
+Replace $F$ by $N-1-F$ to obtain the difference-set assertion.
+
+At each individual offset $p$ there are at least
+$(\Delta-u-v-r_k(T))_+/k$ vertex-disjoint crossing $k$-term
+progressions. In fact a maximal family of disjoint progressions
+meets every progression in the union. Removing its vertices leaves
+at most $r_k(2N)+r_k(T)$ sites. In particular the lower bounds
+persist after taking subsets of either near-extremizer, at the exact
+cost of the two deficits $u,v$.
+
+For $k=3$ there is an exact criterion in terms of the two tests at
+the single offset $p=N$. The consecutive dyadic densities have ratio
+tending to one if and only if for every dyadic $N\to\infty$ one can
+choose three-term-progression-free $E,F\subseteq[0,N)$ of sizes
+$(1-o(1))r_3(N)$ with
+\[
+ |(E+F)\cap(2\cdot E-N)|+|(E+F)\cap(2\cdot F+N)|=o(r_3(N)).
+\]
+Here $2\cdot E=\{2e:e\in E\}$. The sum counts exactly the occupied
+middle sites of all mixed triples, counting a site once. Its removal
+gives sufficiency. Conversely, split an extremizer of $[0,2N)$ into
+its two halves and translate the second down by $N$. Under the
+dyadic ratio condition each half has the asserted size, since each
+is bounded above by $r_3(N)$. The two intersections are empty:
+any contributing sum supplies one endpoint in each copy and the
+designated midpoint between them.
+
+\paragraph{A sharper sumset test for identical copies.}
+Allowing the copies of $E$ to overlap gives
+\[
+ r_k(2N)\ge
+  2|E|-\frac{|E|(|E|-1)}{2N}-\frac{2|E|\,|E+E|}{N}.              \tag{D12}
+\]
+For $1\le p\le N$ use $E$ and $E+p$, now inside $[0,2N)$.
+Mark occurrences in the first copy with $2c-p$ or $2c-2p$ in $E+E$,
+and occurrences in the second copy with $2c+p$ or $2c+2p$ in $E+E$;
+$c$ denotes the unshifted index in either case. Keep the union of
+the unmarked occurrences. To see that it is admissible, label each
+term of a proposed progression by any unmarked copy containing it.
+A constant label would put the progression inside $E$ up to
+translation. Otherwise some consecutive triple has nonconstant
+binary labels. Their second difference is $1,-1,2$, or $-2$, and
+the displayed tests mark the middle occurrence, a contradiction.
+For each pair $(s,c)\in(E+E)\times E$, its nonzero $|s-2c|$ can
+equal $p$ or $2p$ for at most two offsets in total. The sign fixes
+the copy of the marked occurrence. The total number of marks over
+all offsets is therefore at most $2|E+E||E|$. The sum of the
+overlaps $|E\cap(E+p)|$ over all offsets equals $\binom{|E|}{2}$.
+Subtracting overlaps and marks from the total sizes of the two
+copies and averaging over $p$ proves (D12).
+
+\paragraph{Exterior continuations of longer progressions.}
+Let $h=\lceil k/2\rceil$, and form the following set of integers
+outside the interval:
+\[
+ X_h^+(E)=\{a+hd\ge N: d\ge1,\ a,a+d,\ldots,a+(h-1)d\in E\}.
+\]
+Define $X_h^-(E)$ by reversal, as
+$N-1-X_h^+(N-1-E)$. Both sets satisfy
+\[
+ (T+1)\big(\Delta-2u-r_k(T)\big)_+
+        \le 2|E|\min(|X_h^+(E)|,|X_h^-(E)|).                     \tag{D13}
+\]
+Indeed set $F=N-1-E$ in the separated construction. A crossing
+progression has an initial run in $E$ and a final run in $p+F$.
+One run has at least $h$ terms. If the initial run does, the first
+term in the second copy lies in $X_h^+(E)$. If the final run does,
+reflection about $(p+N-1)/2$ interchanges the copies and shows that
+the reflection of the last term of the first copy lies in $X_h^+(E)$.
+Delete all these candidate sites. There are exactly
+$2|(p+F)\cap X_h^+(E)|$ of them before any deletions. Summing over
+$p$ gives at most $2|E||X_h^+(E)|$. Reflect $E$ to obtain (D13).
+
+For example, along scales with $\Delta\ge\varepsilon r$, suppose
+$u+v\le\varepsilon r/2$. Fix an integer $q$ with
+$r_k(q)\ge4/\varepsilon$, which exists by (P2). Put
+$T=\lfloor N/(2q)\rfloor$. The digit product gives
+$r_k(T)\le r/r_k(q)\le\varepsilon r/4$ for $T\ge1$.
+Thus (D11) forces both $|E+F|$ and $|E-F|$ to be at least
+$\varepsilon N/(8q)$. With $u\le\varepsilon r/4$, (D13)
+forces each exterior continuation set to have at least
+$\varepsilon N/(16q)$ sites. In (D12), (R1) gives the stronger
+ordinary sumset bound $|E+E|\ge (\varepsilon/4-o(1))N$ under the
+same condition on $u$. In particular, finding a near-extremizing
+pair with $\min(|E+F|,|E-F|)=o(N)$ at every large dyadic scale
+would imply the slow variation required in Section~\ref{sec:official142-transfer}.
+The argument leaves open whether such pairs exist.
+
+\paragraph{An interleaving bound sharp at powers of two.}
+Let $q$ be the largest power of two at most $k$. For every $N\ge1$,
+\[
+                 r_k(2N)\ge (2-2/q)r_k(N).                          \tag{G1}
+\]
+To see this, take an extremizer $E\subseteq[0,N)$ and let $F$ be
+what remains after deleting a least populated residue class of $E$
+modulo $q/2$. The union of $2\cdot E$ and $2\cdot F+1$ avoids
+$k$ terms. An even step stays within one parity, where dividing
+the step by two gives a progression in $E$ or $F$. An odd step is
+invertible modulo $q$ and therefore visits every residue in its first
+$q$ terms, including the absent odd residue. At most $2|E|/q$ sites
+were deleted, proving (G1). In particular the bound is $7/4$ for
+$8\le k<16$. If $k=2^j\ge4$, then
+\[
+                   \inf_{N\ge1}\frac{r_k(2N)}{r_k(N)}
+                       =2-\frac{2}{k}.
+\]
+Indeed $N=k/2$ gives $r_k(N)=N$ and $r_k(k)=k-1$. This finite
+equality leaves the limiting growth on large scales open.

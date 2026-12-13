@@ -1,0 +1,199 @@
+\section{Overlapping translates and short representations}
+\label{sec:official142-overlap-windows}
+
+Let $k\ge3$, $r=r_k$, $m=r(N)$, and let $A\subset[0,N)$ avoid
+nonconstant $k$-term progressions. Write $a=|A|$. We show that the
+alternative between defects $q$ and $2q$ in (D95) holds throughout
+every fixed fraction of the interval at near-extremizers, without
+assuming a density loss at doubling. We also reduce the number of
+terms in (G9). Write $hA$ for the sums of $h$ elements, allowing
+repetitions, and $h\cdot A$ for a dilation.
+
+\paragraph{A comparison on every window.}
+For $q\ge1$ let $\mu_A(q)$ be the maximum number of triples from $A$
+with $|x+y-2z|\in\{q,2q\}$ whose sets of sites are pairwise
+disjoint. Repetitions within a triple are allowed. For integers
+$M\ge N$ and $1\le q<M$ set
+\[
+        w=\min(N,M-q),\qquad J=\lceil N/w\rceil .
+\]
+Then
+\[
+                 r(M)\ge(1+1/J)(a-3\mu_A(q)).                       \tag{D121}
+\]
+Delete every site in a maximum family of triples. The remainder
+$B$ has neither defect. Thus $B$ and $B+q$ are disjoint, since
+a pair at distance $q$ gives a triple of defect $q$.
+Their union is progression-free. Indeed a mixed progression would
+contain a mixed consecutive triple, and subtracting the translations
+from its terms gives a defect of $q$ or $2q$ in $B$.
+
+For each $0\le t\le N-w$ the interval $[t,t+M)$ contains the
+unshifted suffix $B\cap[t,N)$ and the translated prefix
+$q+(B\cap[0,t+w))$. The two counts sum to
+$|B|+|B\cap[t,t+w)|$. Cover $[0,N)$ by $J$ such source windows
+of length $w$, using the final window ending at $N$ if necessary.
+The largest count is at least $|B|/J$, proving (D121).
+
+In particular for $0<\lambda<1$ and every $q\le(1-\lambda)N$,
+taking $M=N$ gives
+\[
+             3\mu_A(q)\ge
+                    \frac{m}{1+\lceil1/\lambda\rceil}-(m-a).       \tag{D122}
+\]
+This is a linear number of disjoint representations throughout
+the indicated range when $a\sim m$. If triples with three distinct
+sites are required, at most $R_A(q)+R_A(2q)+R_A(q/2)$ in a family
+can have repetitions, taking $R_A(q/2)=0$ for odd $q$. Here $R_A$
+counts ordered pairs at the specified positive difference.
+Indeed repeating an endpoint twice gives twice a pair difference,
+and repeating a midpoint gives a pair difference. The sum over
+$q$ of the squares of these bounds is at most $9E(A)$.
+By (E18) only $O_\lambda(E(A)/m^2)\le m\rho^{1/3-o(1)}$
+offsets need be excluded to retain a linear number of disjoint
+triples with three distinct sites, where $\rho=m/N$ and $k$ is fixed.
+
+\paragraph{Four summands on each side.}
+For every $N$ we have
+\[
+  a>\max\{4m/5,r(\lceil N/2\rceil)\}
+       \quad\Longrightarrow\quad [-N,N]\cap\mathbb Z\subseteq4A-4A .
+                                                                    \tag{D123}
+\]
+To prove this put $V=\{\pm(x+y-2z):x,y,z\in A\}$. By (D122),
+for each positive $q\le3N/4$ either $q$ or $2q$ belongs to $V$.
+Also $0\in V$ under the hypothesis. Therefore every even integer
+of absolute value at most $N$ is in $V+V\subseteq4A-4A$.
+
+We need an odd difference $h\in A-A$ with $0<h\le N/2$.
+Both parities occur by the size hypothesis. If all cross-parity
+distances exceed $N/2$ then each half of the interval has a
+single parity, with the two parities different. Let $l,r'$ be
+the spans in the two halves and $g$ the distance from the last
+site of the first to the first site of the second.
+Thus $l+r'+g\le N-1$, $g>N/2$, and $l,r'$ are even.
+After translation and division by two the two parts fit lengths
+$i=l/2+1$ and $j=r'/2+1$. By the two-interval packing in (D82)
+their total count is at most $r(i+j+\max(i,j)-1)$. But
+\[
+       i+j+\max(i,j)-1\le l+r'+2\le N+1-g\le\lceil N/2\rceil ,
+\]
+a contradiction.
+
+For odd $z$ with $|z|\le N$, put $q_\pm=(z\pm h)/2$.
+Both are integers of absolute value at most $3N/4$.
+If either $2q_\pm\in V$, then $z\in V+(A-A)\subseteq3A-3A$.
+Otherwise $q_+,q_-\in V$ and their sum is $z$, proving (D123).
+By (D83), $r(\lceil N/2\rceil)\le104m/123+1$.
+Consequently for any fixed $\epsilon>0$, $a\ge(104/123+\epsilon)m$
+gives $\gg_\epsilon m$ representations as in (G9) with $h=4$
+for every $|z|\le N$ at large $N$. Indeed each representation
+uses at most eight sites. Delete them and reapply (D123) while
+the size hypothesis holds.
+
+\paragraph{Three summands on each side.}
+For $N\ge4096$ and $a\ge(1-10^{-5})m$ we have
+\[
+   z\in 3A-3A \quad\text{if}\quad
+     |z|\le N/2\quad\text{or}\quad
+     (2\mid z\ \text{and}\ |z|\le 2N/3),\qquad z\in\mathbb Z .      \tag{D124}
+\]
+Again for $a\sim m$ one obtains $\gg m$ representations with
+disjoint sets of sites in this range, by deleting at most six
+sites at a time.
+
+Write $\Delta=m-a$. For an integer $u$ with $2u\notin2A-2A$
+define $P_u$ to consist of the sites with a negative coefficient
+in some expression for $u$ of either form
+\[
+                       x+y-2b,\qquad 2b-x-y
+                            \qquad(x,y,b\in A).
+\]
+Here membership refers to a negative term in the displayed
+expression even if the same site also occurs positively. Then
+\[
+       |\{x\in A:x+u\in[0,N),\ x\notin P_u\}|\le\Delta.           \tag{D125}
+\]
+Indeed add all these images to $A$. No image collides with $A$
+since $u\in A-A$ would imply $2u\in2A-2A$. In a mixed triple
+with both endpoints from the same copy one would have
+$2u\in2A-2A$, which is excluded. If the endpoints come from
+different copies and the midpoint is unshifted, then
+$u=2b-x-y$ with a shifted endpoint among the negative terms.
+If the midpoint is shifted, $u=x+y-2b$ with that midpoint
+negative. These possibilities were removed. The resulting
+progression-free set has size at most $m$, proving (D125).
+
+Suppose that $z>0$ is missing from $3A-3A$. If $t-s=z$ and
+$2t,2s\notin2A-2A$, then $P_t$ and $P_s$ are disjoint. A common
+site would cancel at least one term from each side on subtracting
+the expressions for $t$ and $s$, giving $z\in3A-3A$ after padding
+with equal summands if needed. Thus
+\[
+       |\{x\in A:x+t,x+s\in[0,N)\}|\le 2\Delta.                   \tag{D126}
+\]
+For $x,y\in A$ with $x+y\equiv z\bmod 2$ put
+$t=(y-x+z)/2$, $s=(y-x-z)/2$. Then $t-s=z$ and neither
+$2t$ nor $2s$ belongs to $2A-2A$, since $y-x\in A-A$ and
+$z\notin3A-3A$.
+
+\paragraph{A gap in the pair sums.}
+Put $n=N-1$, $B=\lceil N/4096\rceil$ and $v=z+2B$.
+Partition $[0,N)$ into at most $4096$ consecutive intervals of
+length at most $B$ and discard those containing at most $2\Delta$
+sites of $A$. Let $A_0$ be the remaining sites. We have
+\[
+  |A_0|\ge m-8193\Delta>0.918m,\qquad
+  x,y\in A_0,\ x+y\equiv z\bmod 2
+      \quad\Longrightarrow\quad x+y\notin[v,2n-v].                 \tag{D127}
+\]
+Indeed if the sum lies in this interval then
+$x+t=(x+y+z)/2$ and $x+s=(x+y-z)/2$ belong to $[B,n-B]$.
+Every site in the interval of the partition containing $x$ still
+lands inside $[0,N)$ under both shifts. This contradicts (D126).
+
+For the numerical comparisons, $r(256)\ge32$ using five ternary
+digits in $\{0,1\}$. These avoid triples since the midpoint
+equation has no carries. Seven such digits give $m\ge128$ since $3^7\le4096$. Also
+$2048B\le N$ gives $r(4B)\le m/32$ by (D2). We will use
+\[
+              r(\lceil N/2\rceil)+r(4B)
+                    \le (104/123+2/32)m<0.91m.                    \tag{D128}
+\]
+In particular both parities occur in $A_0$.
+
+Suppose first that $z\le N/2$ is odd. By (D127) every sum
+between different parities is either below $v$ or above $2n-v$.
+If they are all below $v$ then $A_0\subset[0,v)$, impossible
+by (D128) and splitting since $v\le\lceil N/2\rceil+2B$.
+Reflection handles the case that all are above $2n-v$.
+
+Otherwise some site $x$ has opposite-parity partners $y,y'$
+with $x+y<v$, $x+y'>2n-v$. Indeed two cross-parity pairs of
+different kinds can be linked by a pair sharing a site with each.
+Then $y'-y>2n-2v$, so $y<2v-n$ and $y'>2n-2v$.
+Here $3v<2n$ since $v\le N/2+2B$ and $N\ge4096$.
+For every $x'$ of the parity of $x$ in $A_0$ we have
+$x'+y<2v<2n-v$ and $x'+y'>v$.
+Thus $x'+y<v$ and $x'+y'>2n-v$ by (D127). It follows that
+$n-v<x'<v$, containing at most $2v-N\le4B$ integer sites.
+The opposite parity contains at most $r(\lceil N/2\rceil)$
+sites by restriction to a progression. This contradicts (D128).
+
+Finally suppose $z\le2N/3$ is even. The pairs $x=y$ in (D127)
+place $A_0$ in the two end intervals of length $z/2+B$.
+Shorten these intervals if necessary to
+$R=\lfloor N/3\rfloor-2B$, discarding at most $r(3B)$ sites
+from each end. Any pair across the shortened ends has sum at
+least $N-R\ge v$ and at most $2n-v$ by reflection.
+Thus if both ends are occupied, each has just one parity and the
+parities differ. Each part then fits after compression into
+$i=\lceil R/2\rceil$ sites and the two lengths pack into
+$3i-1\le\lceil N/2\rceil$. If only one end is occupied the
+same upper bound on the count holds. We obtain
+\[
+      |A_0|\le r(\lceil N/2\rceil)+2r(3B)
+           \le (104/123+1/128+2/32)m<0.918m.
+\]
+This contradicts (D127). The case $z=0$ is immediate and negative
+$z$ follow by symmetry, proving (D124).

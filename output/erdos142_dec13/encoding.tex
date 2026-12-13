@@ -1,0 +1,365 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\D}{\Delta}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Encoding repeated values of a polynomial sequence\\on a product of circles}
+\author{Working paper on Erd\H{o}s problem 142}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+To build a set without long progressions we select boxes in many dimensions and control polynomial sequences that visit them. Independent thinning is much less costly when one counts only sequences with a prescribed repetition pattern. We encode several scalar sequences by a single polynomial with random integer weights. Many visits to one box constrain each of the two smaller groups of sequences when we split the original group in half. This gives a stage cost of order at most $(D^2/k)(\log k)^2$ for degree $D$ and length $k$. Its geometric mean over successive doubled degrees removes every fixed positive power of $k$ from the resulting bound on the leading coefficient.
+\end{abstract}
+
+\section{Statement}
+
+Let $r_k(N)$ be the largest cardinality of a subset of $[0,N)\cap\Z$ with no arithmetic progression of $k$ terms and positive step. The maximum is unchanged by translation to $\{1,\ldots,N\}$. For $k\ge3$ put
+\[
+ n=\lceil\log_2 k\rceil,\qquad
+ B_k=\limsup_{N\to\infty}\frac{\log(N/r_k(N))}{(\log N)^{1/n}}.
+\]
+Unmarked logarithms are natural. All absolute constants below are independent of $k$.
+\begin{theorem}\label{main}
+There exists an absolute constant $C$ such that
+\[
+                         B_k\le C (\log k)^3 \qquad(k\ge3).
+\]
+\end{theorem}
+
+We first let $N$ grow with $k$ fixed. In particular the threshold in $N$ need not be uniform in $k$. The result is a lower bound on $r_k(N)$. It leaves the exponent $1/n$ of the logarithm unchanged, and the constant here is much too large to be useful for $k=3$.
+
+The construction follows the usual procedure of passing from polynomials of degree $D$ to sums of squares of degree at most $2D$. To make that passage inexpensive we first work modulo one. A word of length $k$ in $\T^d$, with $\T=\R/\Z$, has coordinates
+\[
+      x_i(t)=\{U_i(t)\},\quad 0\le t<k,\quad \deg U_i\le D ,
+\]
+where the times are integers, the polynomials are real, and braces select representatives in $[0,1)$. Its box labels have entries $\lfloor Qx_i(t)\rfloor$ for a large fixed integer $Q$.
+
+We will select boxes so that every word in the selection visits one box at least $4D+1$ times. The cost of selecting the boxes is the main issue. Sections 2--5 give the counting argument. Sections 6--7 establish what these visits imply. The last two sections pass to integers and iterate. All estimates in the proof are analytic. The large finite grids are defined for the existence argument and need not be generated.
+
+\section{Integer weights for recovering a scalar observation}
+
+Write $\|x\|$ for distance to the nearest integer. We use large constants so that the precision estimates can be checked separately. Let $k\ge16$, $r\ge2$, $s=128r\le k$. Set
+\[
+ \begin{array}{lll}
+ H=k^{1000000r},&V=k^{501000r},& R=k^{1041000r},\\
+ \tau=k^{-40000r},& B=k^{41000r},& \sigma=k^{-130000r}.
+ \end{array}
+\]
+\begin{lemma}\label{weight}
+There are $r$ integer polynomials $W_j(t)$ of degrees $<s$, with coefficients in $[0,H)$, with the following simultaneous property. Write $W(t)$ for their vector. For any $s$ distinct times $T\subset[0,k)$, any $z\in\T^r$ and any $0<\eta\le\tau$, suppose
+\[
+                   \|W(t)\cdot z\|\le\eta\quad(t\in T).
+\]
+For every $v\in\Z^r$ with $\|v\|_\infty\le V$ there is a fraction $a/b$ with $1\le b\le B$ for which
+\[
+                        \|v\cdot z-a/b\|\le4\eta .
+\]
+The fraction may depend on $v$.
+\end{lemma}
+\begin{proof}
+Choose the $s$ coefficient vectors independently, each uniform in $\{0,\ldots,H-1\}^r$. Fix $z$ and $v$ for which
+\[
+                 \|q v\cdot z\|>\sigma\qquad(1\le q\le B).
+                                                             \tag{1}
+\]
+For each such $q$ there is a $j$ with $\|qz_j\|>\sigma/(rV)$ by the triangle inequality. For the scalar product $Y$ of a random coefficient vector with $z$, the finite geometric sum therefore gives
+\[
+       |\mathbb E\exp(2\pi\mathrm i qY)|\le rV/(2H\sigma)\le1/(2B).
+\]
+In the first estimate we used $|\sin\pi x|\ge2\|x\|$ and the trivial bound one on all other factors.
+
+The kernel $B^{-1}|\sum_{\ell=0}^{B-1}\exp(2\pi\mathrm i\ell x)|^2$ has constant Fourier coefficient one and all coefficients between zero and one. At $\|x\|\le1/(8B)$ it is at least $B/4$ by taking real parts. Its expectation under any translate of $Y$ is at most two by the previous bound. Consequently every arc of radius $1/(8B)$ has probability at most $8/B$. Adding independent uniform noise in $[-1/(8B),1/(8B)]$ gives a density bounded by $32$ relative to uniform measure on the circle.
+
+Do this independently for the $s$ coefficients. The joint density is bounded by $32^s$. The map evaluating the resulting scalar polynomial on $T$ is the integer Vandermonde matrix and sends uniform measure on $\T^s$ to uniform measure. Indeed it has a real inverse, hence the induced map of tori is onto. Its pushforward of uniform probability is translation invariant by lifting every translation. Such a probability agrees with volume on half-open rational grid cubes by translation and subdivision, hence on all boxes. The bound on the density is thus preserved. Each evaluation changes by at most $s k^{s}/(8B)\le\tau$. It follows that
+\[
+       \Pr\big(\|W(t)\cdot z\|\le2\tau\ \text{for all }t\in T\big)
+                \le (192\tau)^s .                                  \tag{2}
+\]
+
+Take a grid of denominator $R$ in each coordinate of $z$. A union bound over all choices on this grid, vectors $v$ in range and time sets satisfying the hypotheses, using (2) only for pairs satisfying (1), costs at most
+\[
+                R^r(2V+1)^r k^s(192\tau)^s<1 .
+\]
+For example $2V+1\le k^{501002r}$ and $192\le k^{4r}$. The exponent of $k$ in the resulting upper estimate is at most
+$(1041000+501002)r^2+128r-39996\cdot128 r^2<0$.
+Fix weights avoiding all these events.
+
+We have $\|W(t)\|_\infty\le s k^s H\le k^{1000200r}$. Moving any $z$ to the grid by at most $1/R$ per coordinate changes the evaluations by at most $r k^{1000200r}/R<\tau$, and the tests $qv\cdot z$ by at most $BrV/R<\sigma$. Thus for an arbitrary $z$ with evaluations within $\tau$ of zero, some $1\le q\le B$ gives $\|qv\cdot z\|\le2\sigma$.
+
+Finally let $M=\lfloor\tau/\eta\rfloor$. For $j=1,\ldots,M$ use the last fact on $jz$ to choose fractions $f_j$ modulo one, of denominators at most $B$, within $2\sigma$ of $jv\cdot z$. Put $f_0=0$. Each $f_{j+1}-f_j-f_1$ has distance at most $6\sigma<B^{-3}$ from zero and denominator at most $B^3$. It vanishes modulo one. The representatives in $[-2\sigma,2\sigma]$ of the errors therefore increase by the first error at every step, since the discrepancy is an integer of magnitude at most $6\sigma$. The first error has magnitude at most $2\sigma/M\le4\sigma\eta/\tau\le4\eta$. This proves the assertion.
+\end{proof}
+
+\section{Counting from partial information}
+From now through Section 7 suppose $k\ge16D$ and $D\ge1$. Set
+\[
+         Q=k^{2000000D},\qquad p=2D,\quad h=p+1,\quad I=[0,k)\cap\Z .
+\]
+A scalar recording of a polynomial $P$ on $I$ is the list $(\lfloor Q\{P(t)\}\rfloor)_{t\in I}$. The next lemma estimates the number of such lists when each of most entries has a short list of possible values. It allows the less restricted sites to be concentrated at either end of $I$.
+
+\begin{lemma}\label{anchor}
+Let $\mathcal L$ be a family of scalar recordings of polynomials of degree at most $p$. On a common set of $k-b$ sites suppose each site has at most $K$ possible entries, $K\ge1$. At the remaining $b$ sites allow all $Q$ choices. Then
+\[
+            \log |\mathcal L|
+           \le C_0\left(D\log(kK)+\frac{D^2 b}{k}\log k\right)
+                                                                    \tag{3}
+\]
+if the family is nonempty, with an absolute constant $C_0$.
+\end{lemma}
+\begin{proof}
+Call the restricted sites good. We give the proof for $b\le k/2$. Taking every site to be good with the full bound $K=Q$ proves an unconditional estimate $O(D^2\log k)$, sufficient also when $b> k/2$.
+
+\paragraph{A determinant estimate.}
+For $A\subset I$ of size at least $h$ put
+\[
+   \Delta(A)=\max_{t_1<\cdots<t_h,\ t_i\in A}
+                             \prod_{i<j}(t_j-t_i).
+\]
+Write $\Delta_l$ for this value on $l$ consecutive sites. If $G$ is the set of all good sites, selecting its elements in increasing order can only increase the gaps relative to the same indices in a consecutive list. Thus $\Delta(G)\ge\Delta_{k-b}$. Moreover
+\[
+            \log\frac{\Delta(I)}{\Delta(G)}
+                              \ll D^2 b/k .                         \tag{4}
+\]
+Indeed for $k-b<l\le k$ start with $h$ maximizing sites among $l$ consecutive ones. Delete a uniformly chosen unselected position and close the gap by shifting all subsequent sites down by one. A selected pair at distance $d\ge2$ incurs expected loss in log distance at most
+\[
+            \frac{d-1}{l-h}\log\frac{d}{d-1}
+                    \le\frac1{l-h}.
+\]
+A pair at distance one incurs no loss. There is a deletion with total loss at most $\binom h2/(l-h)$. Hence $\log(\Delta_l/\Delta_{l-1})$ is at most this much. Here $l-h\ge k/4$, proving (4) by summation.
+
+\paragraph{Controlling integer parts.}
+Choose $h$ consecutive sites with at most $2hb/k$ nongood sites, by partitioning the initial $h\lfloor k/h\rfloor$ times into disjoint blocks of length $h$ and averaging. Record the $h$ entries on this block and on a maximizing list of $h$ good sites. There are at most $K^{2h}Q^{2hb/k}$ choices altogether. Fix one such choice and a realizing polynomial $P_0$.
+
+For any other realization $P$ subtract from $P-P_0$ an integer-valued polynomial of degree at most $p$ making the new polynomial $E$ have magnitude at most $1/Q$ on the consecutive sites. This is possible because arbitrary integer values there extend by Newton's formula with basis $\binom{t-a}j$ at the first site $a$. These binomial polynomials take integer values at negative integers as well. At all times the recording of $P$ equals that of $P_0+E$. Interpolation from the consecutive sites gives $|E(t)|\le hk^p/Q<1/2$ throughout $I$, since Lagrange denominators are nonzero integers. On the maximizing good sites, $\|E(t)\|\le1/Q$, hence $|E(t)|\le1/Q$.
+
+\paragraph{Counting the remaining real perturbations.}
+Let $u$ be the vector of values of $QE$ on a maximizing list of $h$ sites of $I$ and $v$ its vector on the maximizing good list. The linear map $v=Lu$ has determinant of absolute value $\Delta(G)/\Delta(I)$ by the Vandermonde formula. Its entries have magnitude at most one. Indeed the Lagrange basis polynomial for a maximizing list of $I$ has magnitude at most one at every site by the determinant formula replacing one row. The same bound applies when evaluating $QE$ on all of $I$ from $u$.
+
+Partition $\R^h$ into translates of $[0,1)^h$ by integer vectors. Every unit cube meeting $\{u:\|Lu\|_\infty\le1\}$ is contained in $\{u:\|Lu\|_\infty\le1+h\}$, by the entry bound. Counting the volumes of disjoint cubes, there are at most
+\[
+                   (2+2h)^h\Delta(I)/\Delta(G)
+\]
+such cubes. Within one cube every $QP_0(t)+QE(t)$ varies over a length at most $h$. Its floor modulo $Q$ determines the desired entry. Enlarging the cube by one on each side, at most $(3h+3)k$ relevant hyperplanes occur in the $h$ real variables. Values on boundaries can also be realized off all these hyperplanes in the enlarged cube, by increasing $QE$ by a sufficiently small positive constant.
+
+An arrangement of $m$ hyperplanes in dimension $h$ has at most $\sum_{j=0}^h\binom mj\le(m+1)^h$ open regions. The sum bound follows by adjoining one hyperplane and counting the regions cut out on it by its predecessors. For the second inequality encode each subset by its increasing list padded by zeros. Each cube therefore contributes at most $k^{O(D)}$ recordings. Combining (4), the site choices and $\log Q=2000000D\log k$ proves (3).
+\end{proof}
+
+\section{Counting for a prescribed pattern}
+
+Let $\pi$ be a partition of $I$ into $m$ classes, each of size at most $4D$. We require a scalar recording of a polynomial of degree at most $D$ to be constant on each class. Values on different classes may coincide. Write $K(\pi)$ for the number of such recordings. For $t\in I$ write $n(t)$ for the size of its class. We claim
+\[
+                    \log K(\pi)\le C_1(m-1)\,
+                               \frac{D^2(\log k)^2}{k}.             \tag{5}
+\]
+
+\paragraph{Several recordings at once.}
+Take $R_0$ equal to the largest power of two at most $\max(1,D/256)$. Thus $R_0>D/512$ and for $R_0\ge2$ we have $128R_0\le D/2$. Choose one polynomial for each recording counted by $K(\pi)$. Place $R_0$ independent choices with repetition at the leaves of a complete binary tree, in order. There are exactly $K(\pi)^{R_0}$ possible ordered lists of leaf recordings.
+
+At each node with $r\ge2$ leaves below it, write $P_1,\ldots,P_r$ for their chosen polynomials. Store the scalar recording on $I$ of
+\[
+                        \sum_{j=1}^r W_j(t)P_j(t),
+\]
+with the weights of Lemma~\ref{weight} for this $r$, fixed in advance. At a leaf just store its scalar recording. All recorded polynomials have degree at most $2D$. Every internal node uses the original leaf polynomials directly. The number of possibilities at the root has logarithm to base $k$ at most $C_2 D^2$, by the unrestricted case of Lemma~\ref{anchor}.
+
+\paragraph{The conditional count.}
+Fix a node of size $r\ge2$ and any one of its possible recordings. Compare two lists of $r$ input polynomials giving that recording. At a site $t_0\in I$ with $n(t_0)\ge128r$, put $z$ equal, coordinate by coordinate, to the differences of their leaf values at $t_0$ modulo one. For every time $t$ of that class the corresponding differences are within $2/Q$ of $z$ in each coordinate. This uses the constancy of each of the two leaf recordings on the class. The two node recordings agree at every such $t$. The coefficients multiplying the leaf values are integers. Therefore
+\[
+   \|W(t)\cdot z\|\le (1+2r k^{1000200r})/Q=:\eta_r\le k^{-40000r}.
+                                                                   \tag{6}
+\]
+The last bound follows even for $r\le D$. Use $128r$ members of this class in Lemma~\ref{weight}.
+
+The value at $t_0$ in either child is given by integer weights $v$ on the original $r$ leaves, padded by zeros. Their magnitudes are at most $k^{1000200r/2}\le k^{501000r}$, also at a leaf. Thus the difference of the child values at $t_0$ is within $4\eta_r$ of a fraction of denominator at most $k^{41000r}$. Fixing a single reference list for the given node recording, the number of choices of the child label there is at most
+\[
+                k^{82000r}(8Q\eta_r+3)\le k^{C_3r}
+\]
+for an absolute $C_3$. Indeed the number of fractions modulo one is bounded by the square of the denominator cutoff. A circular arc of length $8\eta_r$ meets at most $8Q\eta_r+3$ cells. This is where recovery at the original fine resolution is used.
+
+At each remaining site allow all $Q$ entries. With
+\[
+                    b_r=|\{t\in I:n(t)<128r\}|,
+\]
+Lemma~\ref{anchor} shows that the logarithm of the number of possibilities for either child's entire recording, given the parent's recording, is at most
+\[
+                     C_4\left(Dr+\frac{D^2 b_r}{k}\right)\log k .
+\]
+This is an upper bound on each projection of a fiber. Multiplying the two bounds is legitimate without independence.
+
+\paragraph{Adding the costs.}
+There are $R_0/r$ nodes of size $r$. The list of all stored recordings determines the leaf recordings. We can therefore bound the number of possibilities by multiplying the root bound and the conditional bounds down the tree. After taking logarithms and dividing by $R_0$ the cost is at most
+\[
+ C_5\log k\left(\frac{D^2}{R_0}
+        +\sum_{r=2,4,\ldots,R_0}
+                   \left(D+\frac{D^2 b_r}{kr}\right)\right).
+\]
+These sums are over successive powers of two and are empty for $R_0=1$. The contribution of a site with $n(t)=l$ to $\sum_r b_r/r$ is bounded by $\sum_{r>l/128}1/r\le256/l$ on the same powers. Since $\sum_{t\in I}1/n(t)=m$, we obtain
+\[
+             \log K(\pi)\le C_6\log k\left(D\log k+D^2 m/k\right).
+\]
+Every class has size at most $4D$, so $m\ge k/(4D)\ge4$. This gives (5).
+
+\section{Selecting the boxes}
+
+There are $Q^d$ boxes in the unit cube of dimension $d$ with side subdivision $1/Q$. Retain each box independently with probability
+\[
+             \omega=\exp(-a_D d),\qquad
+             a_D=(C_1+1)D^2(\log k)^2/k .
+\]
+For each partition of the $k$ times with all classes of size at most $4D$, consider vector labels whose equality pattern is precisely that partition. Every coordinate must be constant within each class if these labels come from a modular polynomial word. There are therefore at most $K(\pi)^d$ possible such lists of labels for the partition. Each uses exactly $m$ distinct boxes. Delete one box of each such list if all its boxes were retained.
+
+The expected number of deletions charged to a partition is at most
+\[
+       \omega^m K(\pi)^d
+          \le \omega\exp\big(-d D^2(\log k)^2/k\big).
+\]
+The number of partitions is fixed as $d\to\infty$. For all sufficiently large $d$ the expected number remaining is at least $\omega Q^d/2$. A choice attaining at least this many leaves no modular polynomial word whose boxes all occur at most $4D$ times. Otherwise that word gives the partition and the forbidden list which was removed. This proves the desired selection.
+
+\section{A common denominator on repeated visits}
+
+A modular polynomial word is a sequence $x(t)\in[0,1)^d$, $0\le t<k$, such that $x_i(t)=\{U_i(t)\}$, where $\{u\}=u-\lfloor u\rfloor$ and $\deg U_i\le D$. Reducing each coefficient modulo one preserves these values. Thus take $U_i$ with coefficients in $[0,1)$ and write $y_i(t)=U_i(t)-x_i(t)$. Each $y_i$ is an integer vector on the time set and has entries between zero and $(D+1)k^D$.
+
+Use the grid from Section 3, with $Q\ge k^{10D}$. Divide the unit cube into $Q^d$ half-open boxes of side $1/Q$ using the same grid in every coordinate.
+\begin{lemma}\label{den}
+Suppose $s=4D+1$ distinct times in a set $S$ visit one box. There are rational polynomials $B,A_1,\ldots,A_d$ such that
+\[
+  B\ne0,\qquad \deg B\le D,\qquad \deg A_i\le2D,\qquad
+                 B(t)y_i(t)=A_i(t)\quad(t\in S).                  \tag{7}
+\]
+For fixed $k,D$, all these polynomials can be chosen from a finite list independent of $d$. Zeros of $B$ on $S$ are allowed.
+\end{lemma}
+\begin{proof}
+In $\R^S$ write $V_a$ for the evaluations of polynomials of degree at most $a$, and $T$ for multiplication by the time variable. Use coordinatewise products to form
+\[
+             W_b=V_{D+b}+\sum_{i=1}^d y_i V_b,\qquad b\ge0 .
+\]
+Using $x_i$ instead gives the same spaces since $U_i V_b\subset V_{D+b}$.
+
+\emph{Integral minors.}
+We claim $\dim W_D\le3D+1$. Otherwise we could extend the $2D+1$ independent columns $1,t,\ldots,t^{2D}$ by $D+1$ columns $t^a y_i$, $0\le a\le D$, and find a nonzero $(3D+2)$-row minor. It is integral. On $S$ replace each added column by $t^a(c_i-x_i)$ with $c_i$ the lower endpoint of the common box in coordinate $i$. The change is a linear combination of the initial columns, so the determinant stays the same. Its absolute value is at most
+\[
+    (3D+2)!\, k^{D(2D+1)+D(D+1)}Q^{-(D+1)}<1.
+\]
+Indeed $3D+2\le k$ and $3D+2+D(2D+1)+D(D+1)<10D(D+1)$. This contradicts integrality.
+
+\emph{Growth under the shift in degree.}
+We have $W_{b+1}=W_b+T W_b$. For $b\ge1$ multiplication by $T$ maps $W_b/W_{b-1}$ onto $W_{b+1}/W_b$. Thus the dimension increments are nonincreasing. If $W_0=V_D$, the increments are at most one. Otherwise $\dim W_0\ge D+2$, so the first $D$ increments total at most $2D-1$. The last of these increments is at most one. In both cases,
+\[
+                   \dim W_{2D-1}\le3D+1+(D-1)=4D<s.
+\]
+All the generating columns using $y_i$ are rational. Take a nonzero rational vector $(c_t)_{t\in S}$ orthogonal to $W_{2D-1}$.
+
+\emph{Interpolation.}
+Put $L(z)=\prod_{t\in S}(z-t)$. For $0\le a\le s-2$ the vectors orthogonal to $V_a$ are exactly
+\[
+            (P(t)/L'(t))_{t\in S},\qquad \deg P\le s-a-2.
+\]
+Indeed the leading coefficient in interpolation of $z^jP(z)$ on $S$ vanishes for $j\le a$, and the dimensions agree. For rational vectors one may interpolate over $\Q$. Apply this first to $c$ with $a=3D-1$ and then to $(c_t y_i(t))$ with $a=2D-1$. The results give $B,A_i$ in (7). There are only finitely many possible $S$ and finitely many vectors $y_i|_S$. Choose one $c$ for each $S$ and each \emph{subset} of these vectors, ignoring repetitions. This proves the uniform finiteness.
+\end{proof}
+
+\section{From one box to the entire word}
+
+Put $\delta_d=\exp(-d^{3/4})$. Require the $k$ values of $\|x(t)\|^2$ to lie in one interval of width $\delta_d$. Below we use the following elementary observation. If polynomials $P_i$ have fixed bounded degree and satisfy $|P_i(z)|\ll_k\sqrt d$ on $[L,2L]$ for $L\gg_k d^{3/4}$, then
+\[
+                  |P_i(t+1)-P_i(t)|\ll_k d^{-1/4}
+                           \quad(0\le t<k-1).                      \tag{8}
+\]
+Interpolate $P_i(Lu)$ at equally spaced points in $[1,2]$. The coefficient and derivative bounds on $[0,2]$ are $O_k(\sqrt d)$ by the Lagrange formula. This proof works also for integer samples if the scaled points have a fixed positive minimum separation.
+
+\begin{lemma}\label{project}
+In the situation of Lemma~\ref{den}, under the restriction on squared norms, there is an integer $M\ge1$ depending only on $k,D$ such that
+\[
+ Mx_i(t)\equiv M P_i(t)\pmod1 \qquad(0\le t<k)
+\]
+for polynomials $P_i$ of degree at most $2D$ satisfying (8).
+\end{lemma}
+\begin{proof}
+Let $F_i=BU_i-A_i$. For $t\in S$, $F_i(t)=B(t)x_i(t)$. With $b=\|x(t_0)\|^2$ at any $t_0\in S$, the polynomial
+\[
+                    E(z)=\sum_i F_i(z)^2-b B(z)^2
+\]
+has degree at most $4D$. At the $4D+1$ sites of $S$ it has magnitude $O_k(\delta_d)$ by (7), including possible zeros of $B$. Interpolation bounds every coefficient by $O_k(\delta_d)$. In particular $|E(z)|\le1$ on $[d,2d]$ for all large $d$.
+
+The finite list of nonzero $B$ is bounded away from zero on $[d,2d]$ for large $d$. Since $b\le d$, each $|F_i(z)/B(z)|$ is $O_k(\sqrt d)$ there. Divide $A_i=B H_i+J_i$ over $\Q$ with $\deg J_i<\deg B$ or $J_i=0$. Every $J_i/B$ is bounded there, uniformly by finiteness. Thus $P_i=U_i-H_i=F_i/B+J_i/B$ satisfies (8). Clear all coefficient denominators of the finite list of $H_i$ with one $M$. At \emph{all} integer times $Mx_i(t)\equiv M U_i(t)\equiv M P_i(t)\pmod1$. No division at a time in $S$ was used.
+\end{proof}
+
+\paragraph{Removing wraps.}
+Exclude $x$ in which some coordinate is within $d^{-1/8}$ of a multiple of $1/M$. The bound (8) ensures consecutive values of $M P_i(t)$ have the same integer part for all sufficiently large $d$. Consequently $\{M x_i(t)\}$ has consecutive differences $O_k(d^{-1/4})$. Its $(D+1)$st differences are integers since it agrees with $M U_i$ modulo one. Their absolute values are at most $2^D$ times the largest consecutive difference, hence they vanish. Newton interpolation makes each folded coordinate an ordinary polynomial of degree at most $D$.
+
+\section{An integer construction for every sufficiently large length}
+Define $R_{k,D}(N)$ as the maximum size of a subset of $[0,N)\cap\Z$ containing no nonconstant word of $k$ integers given by a polynomial of degree at most $D$ on the times $0,\ldots,k-1$. Repeated terms are allowed in a word. We have $R_{k,1}=r_k$ by reversal of order.
+
+Assume here only $2D<k$. For $k\ge16D$ use the selected boxes and $M$ from the preceding sections. For $2D<k<16D$ take instead the single box $[0,2^{-D})^d$, the cost $a_D=D\log 2$, and $M=1$. In this case a coordinate of a modular polynomial word has integral differences of order $D+1$ and these have magnitude below one since each sign in the difference has coefficient mass $2^D$. Hence each coordinate is already a polynomial of degree at most $D$ on the given times. Both cases have a cost satisfying
+\[
+              a_D\le C_8\frac{D^2(\log k)^2}{k}.                   \tag{9}
+\]
+Use the same gaps and $\delta_d=\exp(-d^{3/4})$ norm restriction in both cases. When $M=1$ these extra restrictions are harmless.
+
+Write $L=\log N$ and $d=\lfloor t L^\gamma\rfloor$ for fixed $t>0$, $0<\gamma<1$. Let $P=N^{1/d}$ and choose distinct primes $q_1,\ldots,q_d$ in $[P,16P]$, all larger than the fixed $M$. Such a choice is possible for all large $N$.
+
+\paragraph{Prime count.}
+For completeness, let $\theta(x)=\sum_{p\le x}\log p$ over primes. Every prime in $(m,2m]$ divides $\binom{2m}m\le4^m$. Summing at dyadic $m$ and rounding up to the next power of two gives $\theta(x)\le4x\log 2$ for $x\ge1$. Conversely the same binomial coefficient is at least $4^m/(2m+1)$. In the factorial formula each prime power contributes at most one copy of its prime to the valuation. Prime powers of exponent at least two contribute at most $\sqrt{2m}\log(2m)$ in log mass since each base contributes at most $\log(2m)$. Taking $m=\lfloor8P\rfloor$ gives $\theta(16P)-\theta(P)\gg P$. Hence the number of available primes is $\gg P/\log P$, more than $d$.
+
+\paragraph{The first selection.}
+For $a=0,\ldots,N-1$ take
+\[
+                   x_i(a)=\frac{(a+b_i)\bmod q_i}{q_i}
+\]
+with independent uniform shifts $b_i\bmod q_i$. Apply the appropriate choice of boxes. Delete the gaps around multiples of $1/M$. In each fixed one-dimensional cell of length $l>0$ used in either choice, the probability in that coordinate after the gaps is at least
+$l(1-O_k(d^{-1/8}+1/P))$. Indeed there are at most $M+1$ gap centers and the grid of mesh $1/q_i$ gives a counting error of at most two mesh lengths per interval. All cell lengths, however small, are fixed before $d$ grows. Independence, disjointness and the retained volume give a probability at least $\exp(-a_D d-o(d))$, where $a_D$ denotes the chosen cost. Some shifts attain at least this fraction of the $N$ integers. Finally keep a fullest interval of width $\delta_d$ for $\|x\|^2$ in $[0,d]$. The extra logarithmic loss is $O(\log d+d^{3/4})=o(d)$.
+
+\paragraph{Folding and the second selection.}
+Use
+\[
+       z_i(a)=q_i\{M x_i(a)\},\quad R(a)=\sum_i z_i(a)^2,
+       \qquad T=1+d\lceil16P\rceil^2 .
+\]
+Each $z_i(a)$ is an integer congruent to $M(a+b_i)$ modulo $q_i$. For a polynomial word of degree at most $D$ among the remaining integers, its images form a modular polynomial word. By the folding argument, each $z_i$ is an ordinary polynomial of degree at most $D$ on the $k$ times. If all these polynomials are constant, each difference of the original integers is divisible by $\prod_i q_i\ge N$, since the primes do not divide $M$. The word is then constant.
+
+Otherwise $R$ is a nonconstant polynomial of degree at most $2D$. Its top coefficient is a positive sum of squares, and $k>2D$ ensures the values cannot all coincide. They lie in $[0,T)$. Translate an extremal set for $R_{k,2D}(T)$ by the $2T-1$ possible shifts from $1-T$ to $T-1$. Each radius lies in exactly $R_{k,2D}(T)$ such translates. Restricting to the best translate therefore eliminates every forbidden nonconstant word and gives
+\[
+ \log\frac{N}{R_{k,D}(N)}
+   \le a_Dd+o(d)+\log\frac{T}{R_{k,2D}(T)},\qquad
+       \log T=2L/d+O_k(\log L).                                    \tag{10}
+\]
+Here the extra loss of at most $\log 2$ is included in $o(d)$.
+
+\section{Optimization and the dependence on $k$}
+For $j=0,\ldots,n-2$ take $D=2^j$, so $2D<k$. Write $c_j=a_{2^j}$ with the choice in Section 8. At degree $2^{n-1}$ use the singleton bound $R_{k,2^{n-1}}(N)\ge1$.
+
+If $s=n-1-j$ and the next stage has coefficient $B>0$ with power $1/s$ of $\log T$, choose $\gamma=1/(s+1)$ in (10). Rounding $d$ and adding $O_k(\log L)$ to $2L/d$ do not change the leading coefficient. Since $T\to\infty$, the resulting coefficient for power $1/(s+1)$ is at most
+\[
+                    \min_{t>0}\big(c_jt+B(2/t)^{1/s}\big).
+\]
+Differentiation gives the $(s+1)$st power of this minimum as
+$(s+1)^{s+1}2c_j B^s/s^s$. Multiplication from the terminal coefficient one yields the explicit bound
+\[
+            B_k\le n\left(2^{n-1}\prod_{j=0}^{n-2} c_j\right)^{1/n}.       \tag{11}
+\]
+
+\paragraph{The cancellation in the exponent.}
+By (9),
+\[
+ \begin{aligned}
+ 2^{n-1}\prod_{j=0}^{n-2}c_j
+ &\le (C_8(\log k)^2)^{n-1}
+          \frac{2^{n-1+2\sum_{j=0}^{n-2}j}}{k^{n-1}}\\
+ &= (C_8(\log k)^2)^{n-1}
+          \left(\frac{2^{n-1}}{k}\right)^{n-1}
+ \le (C_8(\log k)^2)^{n-1}.
+ \end{aligned}
+\]
+Since $n\ll\log k$, (11) proves Theorem~\ref{main}.
+
+\paragraph{Attribution and scope.}
+The squared-radius construction is in the tradition of Behrend and Rankin. The preceding companion note on repeated boxes used the total number of scalar recordings and obtained $O(k^{1/5}(\log k)^2)$ for $B_k$. Its common-denominator and folding proofs are included here. The new ingredients are the simultaneous recovery estimate of Section 2, the determinant estimate in Section 3 and the conditional count in Section 4. The estimates are derived here without relying on an external bound on $r_k$ or on a numerical search. Priority and external review have not been established.
+
+This bound still allows very different values of $r_k(N)$ at fixed $k$. An equivalent as requested in problem 142 needs control of $\log(N/r_k(N))$ up to additive $o(1)$. No such control follows from the argument.
+\end{document}

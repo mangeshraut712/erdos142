@@ -1,0 +1,537 @@
+\section{The optimal coupled cuts by transport of the contact points}
+\label{sec:official142-contact-transport}
+
+Let $g_{\rm opt}$ be the supremum of the masses in the entire class
+of (T42), including its measurable profiles. The supremum is
+attained, and the four optimizing profiles are unique up to null sets.
+We give integral equations for an optimizer, a matching integral
+inequality for every competitor, and directed numerical bounds.
+With $K(g)=2\sqrt{\log(1/g)}$ and $L=\log N$, we obtain
+\[
+\begin{gathered}
+ 0.29747190873< g_{\rm opt}<0.29747190883,\\
+ 2.2022129620<K(g_{\rm opt})<2.2022129624,\\
+ \log(N/r_3(N))\le K(g_{\rm opt})\sqrt L+O(L^{1/4}),\\
+ \log(N/r_3(N))\le 2.2022129624\sqrt L+
+                  O\big(L^{1/6}(\log L)^{2/3}\big).
+\end{gathered}                                                     \tag{T71}
+\]
+Both lower bounds on cardinality are unrestricted. The optimality
+assertion concerns only the limiting mass in (T42).
+In particular it gives no upper bound on $r_3(N)$.
+
+\paragraph{An integral inequality.}
+Use $b=1/2$ in this section, $x=b+w$, and denote the four profiles
+of (T42) by $l,f,e,U$. The two inequalities to be combined are
+\[
+ l(z)+2U(z+d)\ge 2d+e(d),\qquad
+ (x+2v)c_*(w)\ge 2U(w)-2f(v).
+\]
+The domains are $d,z\ge0$, $z+d\le b$ and $w,v\in[0,b]$.
+As in (T42), first replace $e(d)$ by the larger of its value
+and $U(2d-b)-2d$, extending $U$ by zero to negative arguments.
+This gives zero length where the second interval would be empty,
+preserving the constraints and mass bound. We have $4g\le 5/4-I$, where
+\[
+ I=\int_0^b\big(l+f-e+U/2+(b-w)c_*/2\big)\,dw .
+\]
+Choose $a\in(0,b)$ and a continuous $\beta$ on $[a,b]$ with
+$0<\beta<1/2$ on $[a,b)$ and $\beta(b)=0$. Write
+\[
+ \begin{gathered}
+ q=1/4+\beta/2,\qquad R(w)=\int_w^b\beta,\qquad
+ Q(w)=\int_w^b q,\\
+ Z=Q(a),\qquad y(w)=Z-R(w).
+ \end{gathered}
+\]
+Assume $0<y(a)<a<Z$. Use the increasing inverse of $t+2Q(t)$
+and the decreasing inverse of $Q(t)$ on $[a,b]$, clamping to
+the nearest endpoint outside their ranges. Define
+\[
+ \begin{gathered}
+ A(t)=t+2Q(t),\qquad u(w)=Q^{-1}(y(w)),\qquad
+ m(w)=A^{-1}(2Z+y(w)),\\
+ z(w)=\begin{cases} y(w),&y(w)\le a,\\
+                (y(w)+m(w))/2,&y(w)>a,\end{cases}
+ \qquad v(w)=\max\{R(w),u(w)-z(w)\}.
+ \end{gathered}
+\]
+Thus $u$ decreases and $m$ increases weakly from $a$. Their
+unique crossing $w_*$ is interior, with $m(w_*)>a$ and
+$u(w_*)+y(w_*)=2Z$. Hence $z(w_*)=Z$ and
+$v(w_*)=R(w_*)=u(w_*)-Z$. Up to this crossing $v=u-z$,
+and afterwards $v=R$, since $u'=-\beta/q(u)$ and $z'\ge0$.
+All the displayed maps are Lipschitz. We claim
+\[
+ I\ \ge\ 2\int_a^b wq(w)\,dw-Z^2-
+        \int_a^b\left|\beta(w)-\frac{b-w}{x+2v(w)}\right|dw .
+                                                                    \tag{T72}
+\]
+
+To prove this construct a positive measure $\lambda$ on $(d,z)$,
+specifying its three parts by their parameters and differentials.
+\[
+\begin{array}{c|c|c|c}
+ \text{parameter}& d & z & \text{differential}\\ \hline
+ a\le w\le w_* & u(w)-z(w)&z(w)&\beta(w)\,dw\\
+ a<y(w)\le y(w_*) & m(w)-z(w)&z(w)&d(m(w)-z(w))\\
+ u(a)\le t\le b & t-Q(t)&Q(t)&q(t)\,dt
+\end{array}
+\]
+On the middle part $m-z=Z-Q(m)$, increasing from zero to $v(w_*)$.
+Also $z=y+(m-z)$ there, and $z=y$ before it starts. Thus the
+$z$ marginal of the first two parts is Lebesgue measure on
+$[y(a),Z]$ and the last part fills $[0,y(a)]$. The marginal of
+$d+z$ is $q(t)\,dt$ on $[a,b]$. Indeed the first two parts cover
+$[u(w_*),u(a)]$ and $[a,u(w_*)]$ respectively. The $d$ marginal
+has density at most one. The middle part has density one up to
+$v(w_*)$, the first has density $\beta/|v'|\le1$ from there to
+$v(a)$, and the last has density $q/(1+q)$ from $v(a)$ to $b$.
+Moreover this marginal agrees up to $v(a)$ with the image of
+$\beta(w)\,dw$ under $v$, using $v=R$ on $[w_*,b]$.
+
+Apply the second inequality for $c_*$ with this $v(w)$ on
+$[a,b]$, using $0\le U,f\le1$ to replace $(b-w)/(x+2v)$
+by $\beta$ at the cost in (T72). The resulting coefficient
+of $U$ on that interval is $2q$. Integrate the first inequality
+against $\lambda$, dropping the unused nonnegative terms in $l,U$.
+The remaining terms in $f,e$ are nonnegative by $f\ge e$, $f\ge0$
+and the marginal comparisons. In detail, if $t$ is the $d$
+marginal density and $p_0$ the density of the image of
+$\beta(w)\,dw$ under $v$, these terms are
+$\int_0^b((1-t)(f-e)+(t-p_0)f)\,dd$. Finally
+$2\int d\,d\lambda=2\int_a^b wq(w)\,dw-Z^2$.
+This proves (T72) without any regularity assumption on the competitor
+beyond the hypotheses of (T42).
+
+\paragraph{The equations for equality.}
+Set $D(w)=b+w+2v(w)$ and let
+\[
+ \tau(t)=y^{-1}\!\left(\min\{Q(t),t+2Q(t)-2Z\}\right)
+                      \qquad(a\le t\le b)
+\]
+with the same inverse convention. This is the inverse of the
+increasing branch $m$ from $a$ to $u(w_*)$, using the right end of
+its initial constant interval at $a$. It is the inverse of $u$
+from $u(w_*)$ to $u(a)$ and equals $a$ beyond $u(a)$.
+We solve for $a,\beta$ and a slope $s$ with $s(a)=0$ by
+\[
+ \begin{aligned}
+ \beta(w)&=(b-w)/D(w),\qquad
+ s'(w)=(2-s(w)-s(\tau(w)))/D(w),\\
+ 0&=\mathcal R:=
+ \int_a^b [v(w)+Z-m(w)]_+s'(w)\,dw-2(Z-a).
+ \end{aligned}                                                       \tag{T73}
+\]
+The positive part in the last integral vanishes precisely from
+$w_*$ onwards. The residual enforces agreement of the corner
+profiles at the end of the lower cut.
+
+Here are details proving existence. Parameterize $w=a+(b-a)t$
+by $t\in[0,1]$, writing $h=b-a$. On this fixed interval use the
+closed convex set defined by
+\[
+ .110\le a\le.111,\qquad
+ .19(1-t)\le\beta(w)\le .46,\qquad
+ s(a)=0,\quad 0\le\frac{ds}{dt}\le1
+\]
+where $\beta$ is continuous with $\beta(b)=0$ and $s$ is
+Lipschitz. The bounds imply $0<y(a)<a<Z$ since
+$.095h\le R(a)\le.46h$. Define the new $\beta$ by the right side
+of (T73) capped at $.46$ and the new $s$ by integrating the
+right side for $ds/dt$ capped at one, starting at zero.
+Use this new derivative in $\mathcal R$ and send $a$ to
+$a-\mathcal R$ clipped to $[.110,.111]$.
+The lower bound for $\beta$ is preserved since $D\le2$.
+The map is continuous in the uniform norm, including the
+inverses. In fact $y$ increases by at least $.19h\delta^2/2$
+on each normalized interval of length $\delta$, and the other
+two inverse derivatives in absolute value are bounded by $25$.
+The image is uniformly bounded and equicontinuous since
+$u,m,z,v$ have common Lipschitz bounds. Thus there is a fixed
+point. For example, compose the map with linear interpolation
+on successively finer uniform meshes for the two functions.
+Each finite-dimensional compact convex set of interpolants
+is preserved and Brouwer's fixed point theorem applies.
+The interpolation errors on the full image tend uniformly to
+zero, so a uniformly convergent subsequence gives the fixed point.
+
+For every such fixed point the integer checks below give
+\[
+\begin{gathered}
+ .13< Z <.14,\quad .30<u(a)<.32,\quad
+ \max\beta<.36,\quad \min D>.8,\quad v(a)<.26,\\
+ .64<s(b)<.66,\qquad s(w_*)<.4,\qquad
+ \int_a^b v(w)s'(w)\,dw<.05,\\
+ a=.110\ \Longrightarrow\ \mathcal R<-.001,\qquad
+ a=.111\ \Longrightarrow\ \mathcal R>.001 .
+\end{gathered}                                                       \tag{T74}
+\]
+For the last two implications only fixedness of the functions
+is used. Hence $a$ is interior, neither function cap is active,
+and all of (T73) holds. In particular $s'>0$ by the bounds on $s$.
+
+\paragraph{Constructing the optimizing profiles.}
+Put $\sigma(t)=s(\tau(t))$ and
+\[
+ V(t)=\int_t^b\sigma(r)\,dr\quad(t\ge a),\qquad
+ \gamma=2a+V(a),\qquad V(t)=\gamma-2t\quad(t<a).
+\]
+Set $B=0$ through $y(a)$ and integrate $B'(z(w))=s(w)$
+from there to $Z$ using $a\le w\le w_*$. On this interval
+$z$ is strictly increasing. By integration in order of slope,
+\[
+ V(a)+B(Z)=\int_a^{w_*}\big(u(w)-m(w)+Z-z(w)\big)s'(w)\,dw
+          =2(Z-a).
+\]
+Indeed the superlevel intervals at slope $s(w)$ have lengths
+$u(w)-m(w)$ for $\sigma$ and $Z-z(w)$ for $B'$.
+Consequently $B$ extends continuously by $2z-\gamma$ above $Z$.
+Set
+\[
+ l(z)=\gamma+B(z)-2z,\qquad
+ U(t)=t+(V(t)-\gamma)/2,\qquad
+ e(d)=\min_{0\le z\le b-d}\big(B(z)+V(z+d)\big).
+\]
+Here $.22\le\gamma\le2Z<.28$. The bottom $l$ decreases to zero
+at $Z$, while $U$ vanishes up to $a$, then has slopes between
+$.8$ and one. In particular $B,V,l,U$ are nonnegative.
+
+We check the contact points for the minimum. Before $y(a)$
+the minimized function is nonincreasing in $z$ and after $Z$
+it is nondecreasing. At $z=z(w)$ in the intervening interval
+its derivative is $s(w)+V'(z+d)$. This is nonpositive for
+$z+d<a$. For $z+d\ge a$ it is nonpositive precisely between
+$m(w)$ and $u(w)$, allowing equality at an endpoint, away from
+the finitely many transition sites. While $y(w)\le a$, the
+only upper threshold for $d$ is $u(w)-z(w)$.
+Thereafter the lower threshold $m(w)-z(w)$ increases from zero
+to $v(w_*)$, and the upper threshold decreases to the same
+value. It follows that a minimizer for $0\le d\le v(a)$ is
+given by the first or second part of the table, according as
+$d\ge v(w_*)$ or $d\le v(w_*)$. Indeed the derivative is
+nonpositive up to the indicated site and nonnegative afterwards.
+For larger $d$ the third part gives zero. This also proves
+$e'(v(w))=-s(w)$ for $a<w<w_*$ by differentiating on the
+upper branch, and $e'(m(w)-z(w))=-s(w)$ on the lower branch.
+The one-sided formulas suffice at transitions. These profiles
+are Lipschitz, as the two inverse parametrizations on these
+ranges have bounded derivatives on their smooth pieces.
+
+Define $f$ to vanish for $d\ge v(a)$, with
+$f'(v(w))=-s(w)$ for $a<w<b$. Then $f$ is convex and decreasing,
+$f=e$ from $v(w_*)$ onwards and $f\ge e$ before it by the
+derivatives just calculated. Also $f(0)=\int_a^b v s'<.05$.
+Writing $p(c)=\min_{0\le d\le b}(f(d)+cd)$ we have
+$p'(s(w))=v(w)$ in the interior. Equation (T73) gives
+\[
+ \frac{d}{dw}\big(p(s(w))+xs(w)/2\big)=1-\sigma(w)/2=U'(w).
+\]
+Both sides before differentiation vanish at $a$. Hence
+$c_*(w)=s(w)$ on $[a,b]$ and $c_*=0$ to the left.
+The second inequality used in (T72) is an equality along $v$.
+The first is an equality throughout the table. All the unused
+terms vanish, since $l$ is zero above $Z$, $U=c_*=0$ below $a$,
+$f=e$ above $v(w_*)$ and $f=0$ above $v(a)$. Thus
+\[
+ 4g_{\rm opt}=\frac54-2\int_a^b wq(w)\,dw+Z^2 .                      \tag{T75}
+\]
+The verification that the full lengths are attained is given next.
+The identity holds for every solution obtained above.
+
+\paragraph{The supports and carry tests.}
+At $x\le b$ the base lies between $l(x)$ and $1-f(b-x)$.
+At $x=b+w>b$ its top is $1-U(2w-b)$, extending $U$ by zero
+to the left. The two other sheets have the same top and bottoms
+$1-2w-e(w)$ and $1-H_*(w)$, respectively, with
+$H_*=U-(b-w)c_*/2$. Omit the third sheet through $w=a$.
+The following checks also apply to the polygonal profiles in
+the numerical lower bound below, with $U'\ge1/2$ above $a$
+and $c_*(b)<.75$ there. For both constructions
+$e\le f<.05$, $e=f=0$ above $.26$ and $l\le.28$. Thus the
+left base has positive length and the second bottom is nonnegative.
+Where $2w-b>a$ we have $w>.305$, so the second bottom is below
+$.39$ while the top is at least $b+\gamma/2\ge.61$.
+For $w>a$ we have $H_*=p(c_*)+wc_*>0$. When $2w-b\ge a$,
+\[
+ H_*(w)-U(2w-b)\ge (b-w)(1-c_*(w))/2.
+\]
+Thus every full vertical length is attained up to boundaries of
+zero area, proving the area identity in (T75).
+
+Use the construction of (T38) with the present $p$, raising both
+bottoms by $2/\lambda$ and using the same hinges for
+$0\le s\le.8$. Here the variable $w$ on the third sheet replaces
+$d+\gamma/2$ in (T40), and $U(w)$ replaces $T(d)$.
+For clarity the exclusion of $(-1,-1)$ is exactly the first
+inequality preceding (T72). The gap for $(-1,1)$ follows from
+$e\le f$ and monotonicity of $t+f(t)$. For the third against the
+second sheet, $(0,-1)$ cannot occur when the second endpoint has
+$x\le.76$ since its height then exceeds $.43$ and the third
+height exceeds $.61$. For larger $x$ on the second sheet
+$2x+y>2$, so the argument of (T38) with the nonincreasing $V$
+still excludes that carry. In detail, put
+$h=5/2+\gamma/2-J$, $t=w+x_v-1$, extending $V(t)=\gamma-2t$
+for negative $t$. The top cut gives $2h_m\ge V(t)$, whereas
+\[
+  2h_m<\gamma-2w+U(w)=V(w)-U(w)<V(w)\le V(t).
+\] In the remaining negative case
+$(-1,0)$ the midpoint hinge is bounded by
+$[p(s)+xs/2-U(w)]_+$ since $U'\ge1/2$ above $a$.
+It vanishes through $c_*(w)$ and is at most $(s-c_*)_+$
+thereafter, since $p$ is $.26$-Lipschitz. At the third endpoint
+the hinge at $c_*$ exceeds $2/\lambda$ and its Lipschitz bound is
+one. Since the hinge at zero vanishes, $c_*>2/\lambda$.
+The weighted endpoint integral on $[c_*-1/\lambda,c_*]$
+alone is at least
+$(2\mathrm e-3)\exp(\lambda(.8-c_*))/\lambda^2$
+if one uses the linear lower bound $2/\lambda-(c_*-s)$.
+More explicitly, its coefficient is
+$\int_0^1(2-t)\exp(t)\,dt=2\mathrm e-3>2$.
+This exceeds twice the midpoint bound in the same units.
+The other carries use the unchanged convexity and vanishing tests
+of (T38), since $p(s)+s/2<.45$ and the retained left hinges
+vanish. The interval and rotation proof with $\lambda=\sqrt r$
+therefore yields the first cardinality assertion of (T71).
+All these boundaries are Lipschitz on finitely many intervals,
+so the fixed-guard polynomial lift after (T41) also permits
+$g_{\rm opt}$.
+
+\paragraph{Uniqueness up to null sets.}
+Fix the solution of (T73) just used to prove (T75). Suppose
+another admissible quadruple $\bar l,\bar f,\bar e,\bar U$
+attains the same mass, and let $c$ denote its $c_*$.
+Equality in (T72) forces $\bar U=0$ through $a$ by continuity,
+$\bar l=0$ almost everywhere above $Z$, $\bar f=0$ almost
+everywhere above $v(a)$ and $\bar e=\bar f$ almost everywhere
+above $v(w_*)$. The last two conclusions use the strictly
+positive density of the last part of the table in $d$ and
+the density strictly below one in the first and last parts.
+The first constraint is tight $\lambda$-almost everywhere.
+The second is tight at $v(w)$ for almost every $w\in[a,b]$.
+
+In particular $\bar f$ agrees almost everywhere on $[0,v(a)]$
+with the continuous function $F$ given by
+\[
+ F(v(w))=\bar U(w)-(x/2+v(w))c(w).
+\]
+Indeed $v$ is a strictly decreasing Lipschitz bijection onto
+that interval, and $c$ is Lipschitz by (T43).
+Also $F(v(a))=0$. Passing from the dense set of contacts to
+limits in the second constraint shows that
+$F(d)\ge F(v(w))-c(w)(d-v(w))$ throughout this interval.
+Secant bounds from both ends now give $F'(v(w))=-c(w)$
+in the interior, since $c$ and the inverse of $v$ are continuous.
+
+For almost every $a<w<w_*$ hold $z=z(w)$ fixed and vary $d$
+in the first constraint near $v(w)$. There $\bar e=F$ almost
+everywhere, so continuity gives the constraint with $F$ in
+place of $\bar e$ and equality at $v(w)$. Differentiating at
+this contact gives $2\bar U'(u(w))=2-c(w)$. On the middle
+part of the table we also have
+$\bar U'(m(w))=\bar U'(u(w))$. To see this, keep each of the
+two values of $d$ fixed in turn and vary $z$ at the common
+contact $z(w)$. Both derivatives in the first constraint must
+vanish there, giving twice each of these derivatives of $\bar U$
+equal to $-\bar l'(z(w))$. These differentiations hold almost
+everywhere since $\bar l$ is monotone, $\bar U$ is Lipschitz,
+and the active $u,m,z$ maps on the indicated open ranges are
+locally bi-Lipschitz, with both parameter densities positive.
+Finally on the last part of the table $\bar e=0$ almost
+everywhere nearby, so varying $d$ gives $\bar U'=1$ almost
+everywhere on $[u(a),b]$.
+
+Thus $2\bar U'=2-c(\tau)$ almost everywhere on $[a,b]$, using
+$c(a)=0$. Differentiating the formula for $F(v(w))$ gives
+$Dc'=2-c-c(\tau)$. Subtracting (T73) and integrating shows
+\[
+ \|c-s\|_\infty\le\frac{2(b-a)}{.8}\|c-s\|_\infty,
+\]
+where the factor is strictly below one. Consequently $c=s$,
+$\bar U=U$ and $\bar f=f$ almost everywhere. Equality on the
+first and last parts of the table then fixes $\bar l$ almost
+everywhere on $[0,Z]$, since the first part alone covers
+$[y(a),Z]$ with positive density. The middle part fixes
+$\bar e$ on the remaining interval in $d$ almost everywhere.
+The initial replacement of $e$ cannot hide a different optimizer
+on a set of positive measure. Every changed value for $d>0$
+becomes strictly negative, whereas the optimizer has $e\ge0$.
+This proves the asserted uniqueness.
+
+\paragraph{Directed checks for (T74).}
+Here and below the arithmetic is implemented by
+\texttt{official142\_contact\_transport.py}. The existence check
+uses $n=4000$ normalized cells in $t$. Start with $[0,.46]$ for
+the range of $\beta$ on each cell, $[0,i/n]$ for $s$ on the
+$i$th node. Apply the following enclosure step fourteen times.
+All ordinary bounds are rounded outwards to multiples of
+$1/P$, $P=10^{14}$. The normalized integrals below are computed
+by summing whole-cell bounds in units $1/(2nP)$.
+For a node $t=i/n$ put
+\[
+ F(t)=\int_0^t\beta(a+hr)\,dr,\quad
+ G(t)=\int_t^1\beta(a+hr)\,dr,\quad
+ d(t)=1/4+(F(t)-G(t))/2.
+\]
+Thus $y=hd$, $R=hG$ and $Z=h(1/4+F(1)/2)$.
+The normalized coordinates of $u,m$ solve respectively
+\[
+ r/4+F(r)/2=G(t),\qquad r/2-F(r)=d(t)-a/h
+\]
+with clamping. Bound each by the last node where the upper
+left side is at most the lower right side, and the first node
+where the lower left side is at least the upper right side,
+using the outer endpoints if necessary. The subtracted $a/h$
+is rounded outwards in the normalized integral units.
+Pass to the $w$ coordinates. Bound $z$ by its two endpoint
+formulas using the lower data for the lower bound and the upper
+data for the upper bound. Use $z=y$ for an inverse index zero
+and $(y+m)/2$ otherwise. This works across the switch since
+$z\ge y$ and $m\ge y$ on both branches. Bound $v$ by its
+maximum formula.
+
+On each cell use monotonicity of $v$ and of $w$ separately
+to bound $D$. Bound $\tau$ by taking the minimum of the inverses
+of $m$ and $u$, clamped as above, over the cell. For the
+increasing inverse use the last node with upper image strictly
+below the lower target and the first with lower image strictly
+above the upper target. For $u$ reverse the list and reflect
+the inverse. Strict comparisons cover the initial plateau of $m$.
+Insert these bounds in the capped right sides for $\beta$ and
+$ds/dt$, using the old node bounds on $s$. Cumulative sums of
+the derivative bounds give the new node bounds on $s$.
+Use cell bounds for the two integrals in (T73)--(T74), and use
+the first node with upper $u$ at most lower $m$ for the upper
+bound on $s(w_*)$.
+
+For $a\in[.110,.111]$ the last pass gives
+$Z\in(.13630,.13706)$, $\max\beta<.35239$,
+$\min D>.8511$, $v(a)<.25276$, $s(b)\in(.64408,.65384)$,
+$s(w_*)<.35839$ and $\int v s'<.04770$.
+With $a$ fixed at the left and right endpoints respectively,
+the upper residual in the first case and lower residual in the
+second, in units $1/P$, are $-150308372986$ and $115705952648$.
+These checks enclose every possible fixed point. They do not
+rely on convergence of a numerical iteration to a solution.
+
+\paragraph{A separate check of the mass.}
+For precision we construct two finite certificates independently
+of the fixed-point enclosures. The functions \texttt{candidates}
+and \texttt{primal\_data} produce tentative integer lists from
+numerical iterations of (T73) with $a=.11055455$.
+Only the resulting integers, checked afresh below, enter the bounds.
+The polygonal area $g_{\rm grid}$ and the upper estimate from
+(T72) give
+\[
+ .29747190873<g_{\rm grid}\le g_{\rm opt}<.29747190883 .
+                                                                    \tag{T76}
+\]
+
+For the lower certificate take mesh $1/n$ with $n=64000$ on
+$[0,b]$, and units $1/P$ with $P=10^{16}$. Use the output $k$,
+$\gamma$ and lists $B,V,f$ of \texttt{primal\_data}, interpreting
+heights in these units. Set $a=k/n$. Check $.11<a\le.12$,
+$.25<\gamma<.27$, $B(0)=V(b)=0$, $B(b)=1-\gamma$,
+$0\le B'\le2$, $V(t)=\gamma-2t$ through $a$ and
+$-1\le V'\le0$ above $a$, with $V(.33)=0$.
+Form $l,U$ by the same formulas as for (T75).
+For $d=i/n<.26$ take the minimum defining $e$ over the grid,
+and set $e=0$ at the remaining nodes. In the minimum one need
+only use $z$ from the last zero of $B$ through the first zero
+of $l$, which is at most $.14$, by monotonicity on either side.
+Take the maximum of $f$ and $e$ at every node, then interpolate
+all lists linearly. The inequality for $e$ holds throughout
+by the grid triangles of (T39). Check $f(.26)=f(b)=0$,
+$f(0)<.05$, $-.67\le f'\le0$ and
+\[
+ f(0)-f(t)< (1-\gamma-2f(0))t\qquad(t>0)
+\]
+at the nodes. Check also $-f'\le C=1-\gamma-2f(0)$ on each cell.
+Thus the graph of $p$ on $[0,C]$, with $C<.75$, has a nontrivial
+final contact interval with $p=f(0)$. The root of
+$p(c_*)+xc_*/2=U(w)$ increases to $C$ since
+$U'\ge1/2$ above $a$. This verifies the support and carry
+hypotheses used above.
+
+Integrate $l,U,f,e$ by exact trapezoids. For $H_*$ use the
+trapezoidal rule from $a$ to $b$ with mesh $1/(4n)$ and round
+each height down in units $1/(8P)$. The quotient maximum for
+$c_*$ can be scanned along the lower convex hull of $f$ in
+decreasing order of contact abscissa, since minimizing
+$f(t)+ct$ moves in that order and $c_*$ increases. The chord
+error calculation of (T55) still gives a lower integral bound
+after subtracting $1/(4(4n)^2)$, using $x>.61$, $0\le U'\le1$
+and $f<.05$. The resulting lower bound for the mass is
+\[
+ \frac{24368898763566152338453}{81920000000000000000000}.
+\]
+This polygonal instance also permits the moving cuts of
+(T68)--(T70). In that proof use $p$ on $[0,C]$, including the
+final constant interval just verified. Its midpoint $t_*$ has
+$C-t_*>0$ fixed, so replace $.004$ in the argument of (T69) by
+$(C-t_*)/2$ and increase the two absolute constants $1000,10^4$
+by a common sufficiently large fixed factor. The contacts have
+abscissa at most $.26$, the new $p_\lambda$ is $1/2$-Lipschitz, and
+$C<.75$ still leaves a fixed gap to $.8$. The remaining
+estimates of (T70) and the carry tests above apply unchanged.
+This gives the last line of (T71) even with $K(g_{\rm grid})$
+as the coefficient.
+
+\paragraph{The upper certificate.}
+Take $a=.11055455$, $n=65536$, $h=(b-a)/n$, and interpolate the
+first list returned by \texttt{candidates} after rounding each
+value to units $10^{-15}$. This is now a polygonal $\beta$ for
+(T72). The node checks give $0<\beta\le.36$ before $b$,
+$\beta(b)=0$, $|\beta'|\le3$, $\operatorname{Var}(\beta)<.5$,
+and $0<y(a)<a<Z$. Here and below $\operatorname{Var}$ denotes
+total variation. Integrate $R,Q$ at the nodes exactly.
+The first moment of $q$ equals $aZ+\int_a^b Q$, and the integral
+of $Q$ is its trapezoid sum minus
+$(\beta(a)-\beta(b))h^2/24$, by exact quadratic integration.
+
+At each node compute $u,m$ by inverting the linear interpolants
+of $Q$ and $t+2Q(t)$ with clamping, then $z,v,D$ as before.
+Round the two inverses and the average in $z$ down in units
+$1/(4n\cdot10^{30})$. The computed $D$ exceeds $.84$ at every
+node. The second derivatives of the interpolated functions
+before interpolation have absolute bounds $1.5,3$ on each cell.
+Their absolute first derivatives are at least $.25,.14$
+respectively. Hence each inverse error before rounding is at
+most $1.5h^2/(8\cdot.25)$ and $3h^2/(8\cdot.14)$ respectively.
+The node error in $v$ is below $2.2h^2$, including rounding.
+Moreover $D>.8$ throughout by the nodal bound and monotonicity
+of $v$. Thus the node error in $B_1=(b-w)/D$ is at most $3h^2$.
+The trapezoid sum of the computed $|\beta-B_1|$, rounding each
+up to units $10^{-15}$, is below $10^{-14}$.
+
+To control interpolation between nodes write $v'=-\beta J$,
+where $J=1$ above $w_*$ and, below it,
+\[
+ J=1/q(u)+
+ \begin{cases}
+ 1,&y\le a,\\
+ (1-q(m))/(1-2q(m)),& y>a.
+ \end{cases}
+\]
+The bounds $.25\le q\le.43$, $\operatorname{Var}(q)\le.25$
+give $J\le8.1$ and $\operatorname{Var}(J)<28$.
+Indeed the variations of the two nonconstant terms are at most
+$4$ and $.25/.14^2$, and the jumps are at most $3.1$ and $7.1$.
+Consequently $|D'|<5$ and $\operatorname{Var}(D')<29$.
+The computed value of $v(a)$ is below $.29$, hence $v(a)<.3$
+even allowing the inverse errors, so $\operatorname{Var}(D)<1.1$.
+For $G=(b-w)/D^2$ we have $G<.61$ and
+$\operatorname{Var}(G)\le.39/.8^2+2\cdot.39\cdot1.1/.8^3<2.29$.
+Since $B_1'=-1/D-GD'$, this gives
+$\operatorname{Var}(B_1')\le1.1/.8^2+5\cdot2.29+.61\cdot29<32$.
+The integral absolute error from linear interpolation is at
+most $32h^2/8$. Indeed on each cell
+write a function with derivative of bounded variation as an affine
+function plus an integral of $(w-t)_+$ against its distributional
+second derivative. The integrated chord excess of each such hinge
+is at most $h^2/8$.
+
+The last integral of (T72) is therefore at most the computed
+trapezoid sum plus $7h^2$. Substitution gives the upper bound
+of (T76). The two comparisons for $K$ in (T71) follow by
+the degree-$22$ exponential comparison after (T67).

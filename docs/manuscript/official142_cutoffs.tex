@@ -1,0 +1,311 @@
+\section{What shorter differences detect}
+\label{sec:cutoffs}
+Let $B_k(N,D)$ be the largest subset of $[0,N)$ avoiding $k$-term
+progressions of integer steps $1,\ldots,D$. Let $\delta_k(D)$ denote
+the largest density of a periodic binary sequence on $\mathbb Z$
+satisfying the same restrictions. A finite directed graph computes this
+rational number independently of $r_k(N)$. Use admissible words of length
+$(k-1)D$ as states and append a bit whenever doing so creates no forbidden
+progression. The weight of the edge is the new bit. A periodic word gives
+a closed walk. Decomposing any closed walk into simple cycles bounds its
+mean weight by a largest simple-cycle mean, and repeating the cycle attains
+it. Set $\delta_k(0)=1$.
+
+\paragraph{Finite comparison.}
+For $D\ge1$, $1\le m\le(k-1)(D+1)$, and $N\ge1$,
+\[
+ \frac{r_k(N)}{N+D}\le\frac{B_k(N,D)}{N+D}\le\delta_k(D)
+ \le\frac{r_k(m)}m,\qquad N\delta_k(D)\le B_k(N,D).              \tag{D1}
+\]
+Repeat a maximizing $N$-word after appending $D$ zeros. A step of length
+at most $D$ cannot cross the gap. Conversely, the mean population of
+an $N$-window of a periodic maximizer is $N\delta_k(D)$. Every
+$m$-window there avoids all nonconstant progressions since their steps
+are at most $D$. This proves all four comparisons, including the floor
+at the last allowed step.
+
+\paragraph{A growing range of differences suffices at typical scales.}
+Put $s=\lceil\log_2 k\rceil$. Fix $0<\gamma<1-1/s$ and let
+$h_j=\lfloor j^\gamma\rfloor$, $D_j=2^{j-h_j}$. Outside a set of dyadic
+exponents $j$ of natural density zero, uniformly for $2^j\le N<2^{j+1}$,
+\[
+ r_k(N)=(1+o(1))N\delta_k(D_j)=(1+o(1)) B_k(N,D_j).             \tag{D2}
+\]
+Here the independent computation of $\delta_k(D_j)$ can require a graph
+of exponential size in $D_j$. This is a typical-scale comparison to
+another unknown density.
+
+To prove it, set $b_i=\log_2(2^i/r_k(2^i))$. Interval splitting shows
+$b_i$ is nondecreasing. For $L\ge1$,
+$0\le b_{i+L}-b_i\le1+b_{L-1}$. Indeed if $E\subset[0,u)$ and
+$G\subset[0,v)$ avoid $k$ terms, then $E+2uG\subset[0,2uv)$ does too.
+Every second difference of the low digits is divisible by $2u$ and
+has magnitude $<2u$, hence is zero. A progression would have constant
+low digits and then constant high digits. Take $u=2^i$, $v=2^{L-1}$.
+Estimate (P2) gives $1+b_{L-1}=O_k(1+L^{1/s})$.
+
+For fixed $h\ge1$ and $j\ge h$ put $e_j=b_{j+1}-b_{j-h}$,
+$m=2^{j-h}$ and $T=2^{j+1}$. Splitting the complement of an initial
+$N$-interval in $[0,T)$ into at most $(T-N)/m+1$ intervals gives
+\[
+ \frac{r_k(N)}{N r_k(m)/m}
+ \ge 1-\frac{T}{N}(1-2^{-e_j})-\frac mN .
+\]
+Apply (D1) with $D=m$. For every $N$ in the octave, the absolute
+distance of $r_k(N)/(N\delta_k(m))$ from one is at most
+$2(\log 2)e_j+2^{-h}$. For $J\ge h$, two ways of telescoping give
+\[
+ \sum_{j=J}^{J+L-1}e_j
+ =\sum_{t=0}^{h}(b_{J-h+t+L}-b_{J-h+t})
+ \le(h+1)(1+b_{L-1}).
+\]
+On $J\le j<2J$ bound the errors for the varying $h_j$ by using the
+largest $h_j$ in $e_j$ and the smallest in $2^{-h_j}$. Choose
+$0<\xi<1-1/s-\gamma$. The number of $j$ in this block with
+$e_j>J^{-\xi}$ is $O_k(J^{\gamma+1/s+\xi})$. Summing this bound on
+dyadic blocks of exponents proves the natural-density assertion.
+The bounds $1\le B_k(N,D_j)/(N\delta_k(D_j))\le1+D_j/N$
+give the other equivalent.
+
+\paragraph{Long progressions invisible at a prescribed resolution.}
+Fix any $D=o(N)$, $D\ge1$, and take $m=\lceil\sqrt{ND}\rceil$,
+$P=m+D$, $l=\lfloor N/P\rfloor$. Repeat an extremizer for $r_k(m)$ in
+the first $m$ sites of each of $l$ disjoint $P$-blocks; leave the rest
+empty. This word passes every test of step at most $D$ and has size
+$l r_k(m)\ge (1-O(\sqrt{D/N})) r_k(N)$. Indeed
+$r_k(N)\le\lceil N/m\rceil r_k(m)$. At every site of the small
+extremizer the $l$ copies form a progression of step $P>D$.
+For each of these columns at least $l-r_k(l)$ deletions are needed to
+eliminate all long progressions. Even just partitioning it into
+disjoint $k$-tuples requires $\lfloor l/k\rfloor$ deletions. Hence
+a positive fraction of this near-extremal population must be deleted
+for unrestricted admissibility. A relative approximation to the extremal
+\emph{size} by short steps can coexist with this failure of approximation
+for individual sets.
+
+\paragraph{Finite exact cutoff.}
+Define $D^*_k(N)$ to be the least nonnegative $D$ for which
+$B_k(N,D)=r_k(N)$. The accompanying enumeration tests a sharper finite
+question than (D2), which allows a relative error. It searches for a set
+of a specified size in increasing coordinate order. On including a
+vertex it excludes any remaining vertex that would complete a forbidden
+edge. The two branches are exhaustive. On a suffix the solver uses a
+partition into intervals of length at most $(k-1)(D+1)$ with previously
+certified extrema, and an independent subset maximum on each 12-site
+block with its current holes. Each bound omits constraints between
+blocks and therefore bounds attainable size from above. The unrestricted
+maximum increases by at most one on adding a site. Once its value is
+known, binary search locates the first cutoff, retaining a witness of
+size $r_k(N)+1$ at $D^*_k(N)-1$ whenever $D^*_k(N)>0$.
+
+Selected exact values are shown here. Each entry is $(r_k(N),D_k^*(N))$.
+\[
+\begin{array}{c|ccc}
+ N & k=3 & k=4 & k=5\\ \hline
+ 24 &(10,10)&(14,7)&(17,5)\\
+ 48 &(16,20)&(25,12)&(32,9)\\
+ 72 &(21,30)&(34,22)&(48,7)\\
+ 84 &(24,37)&(39,22)&(56,7)
+\end{array}
+\]
+For example at $k=3$, $N=84$, forbidding steps through 37 already
+forces the full maximum of 24. At step cutoff 36 there is a set of
+25 sites. The data file retains both the full-step extremizer and this
+obstruction. These integers certify individual intervals; the growing
+cutoffs in (D2) come from the asymptotic argument above.
+
+\subsection{Growth on every doubling of the interval}
+For every integer $N\ge1$ and $k\ge3$ one has the finite bound
+\[
+                   r_k(2N)\ge \tfrac76 r_k(N).                     \tag{D3}
+\]
+For three terms, this gives a lower growth factor even on the
+exceptional scales in (D2). For $k\ge4$ the two-block four-term
+argument gives the larger factor $3/2$: take intervals of lengths $N$
+and $\lceil N/2\rceil$ separated by $\lfloor N/2\rfloor$ empty sites.
+Any crossing step then exceeds $N/2$, so at most two points lie in the
+first interval and at most one lies in the second.
+
+To prove (D3) set $r_k(0)=0$ and linearly interpolate $r_k$ between
+integer arguments to obtain $R$. A real half-open interval of length
+$t$ meets a random translate of the integer lattice in $\lfloor t\rfloor$
+or $\lceil t\rceil$ consecutive sites, with expected maximum $R(t)$.
+Thus partitioning an interval still gives subadditivity for $R$.
+Conversely suppose a collection of intervals lies inside a host and
+every three-term real progression in their union stays in one interval.
+For each lattice shift independently place an extremizer on each
+interval. Their union avoids $k$ terms, since consecutive triples of
+a crossing progression could not all belong to one interval. Averaging
+over the shift bounds the sum of the $R$-values of the lengths by $R$
+of the host length. The same lifting works after any common real dilation.
+
+Put $m=N/12$ and abbreviate $R_j=R(jm)$. Consider these four collections
+of half-open intervals in the host $[0,24)$, with coordinates to be
+multiplied by $m$:
+\[
+\begin{array}{ll}
+ [0,2),[4,6),[15,24)  & 2R_2+R_9\le R_{24},\\
+ [0,2),[5,8),[16,24)  & R_2+R_3+R_8\le R_{24},\\
+ [0,4),[14,24)        & R_4+R_{10}\le R_{24},\\
+ [0,8),[16,24)        & 2R_8\le R_{24}.
+\end{array}
+\]
+In each row the gap between neighbors is at least as long as each adjacent
+interval. In the first two rows the sum of the two outside left endpoints
+is at least twice the middle right endpoint. These facts exclude every
+three-term progression crossing intervals. Sum the four inequalities
+with respective weights $1,1,3,1$. The result, with subadditivity,
+is
+\[
+ 6R_{24}\ge
+ 3(R_2+R_{10})+(R_3+R_9)+3(R_4+R_8)\ge7R_{12}.
+\]
+This proves (D3) at every integer $N$ including those indivisible by 12.
+
+For large $k$ a different estimate is stronger:
+\[
+ r_k(2N)\ge\left(2-\frac{3}{k-1}\right)r_k(N).                    \tag{D4}
+\]
+Write $D=\lfloor(2N-1)/(k-1)\rfloor$ and $d=\lfloor(N-1)/(k-1)\rfloor$.
+A gap of $D$ empty sites separates unrestricted extremizers on lengths
+$N$ and $N-D$ inside $2N$. Every crossing step would exceed the
+maximum possible step $D$. Thus $r_k(2N)\ge2r_k(N)-r_k(D)$ by
+subadditivity. If $D>0$, periodically repeat a $D$-site extremizer
+with $d$ empty sites between copies. Every $N$-window is unrestrictedly
+admissible, hence $r_k(D)\le(D+d)r_k(N)/N$ by averaging. The same
+inequality is immediate for $D=0$. The bound $D+d\le3N/(k-1)$
+proves (D4).
+
+Some uniform growth also persists below doubling. If $q\ge1$ and
+$0<t\le N/(2q)$ are integers, the digit product gives
+$r_k(t)\le r_k(N)/r_k(q)$. Combining this with (D3) and subadditivity
+yields $r_k(2N-t)\ge(7/6-1/r_k(q))r_k(N)$. This accounts for a
+fixed relative decrease in the enlarged interval once $q$ is fixed.
+
+\subsection{A limitation of certificates on bounded numbers of sites}
+There is a different sense in which local tests can miss the true
+extremal density. Fix $k\ge3$ and $t\ge5k$. Suppose one assigns a
+probability law for zero-one occupancies on each set of at most $t$
+sites of $[N]$, requiring agreement under every restriction, the
+correct Boolean identities, and probability zero of selecting a full
+$k$-term progression. An actual random progression-free set supplies
+such laws. The reverse passage can fail even when all marginals of at
+most $k-1$ different sites are exactly independent.
+
+Indeed these constraints admit the common one-site density
+\[
+                          a=1/(t-k+2) .                              \tag{D5}
+\]
+Set the probability that all sites of a specified $j$-tuple are
+occupied to $a^j$ for $0\le j<k$ and to zero for $k\le j\le t$,
+regardless of their positions. On a fixed list of $t$ sites, inversion
+of these inclusion probabilities assigns each configuration of $s<k$
+specified occupied sites and $t-s$ empty ones the mass
+\[
+       a^s\sum_{i=0}^{k-1-s}(-a)^i\binom{t-s}{i}.
+\]
+Configurations of larger size receive mass zero. To verify
+nonnegativity put $m=t-k+2$, $r=k-1-s$ and $n=m+r-1$. For $r=0$ the
+sum equals one and for $r=1$ it equals zero. For $r\ge2$ one has
+$1\le n/m\le5/4$ and $n(n-1)\ge m^2$. The first two terms sum to
+at least $-1/4$. The quadratic term, even after subtracting the cubic
+term when it is present, contributes at least
+$(1/2)(1-5/12)>1/4$. Subsequent terms, started at the even index
+four, have nonnegative partial sums because their magnitudes decrease.
+This proves nonnegativity. Inversion also shows normalization and
+recovers every prescribed inclusion probability. Restricting these
+exchangeable laws to any smaller list gives consistent laws there.
+All monomials of degree at most $k-1$ in distinct occupancies have
+the same expectations as independent Bernoulli variables. Thus every
+global square of a polynomial of degree at most
+$\lfloor(k-1)/2\rfloor$ also has nonnegative expectation under these
+moments, using the Boolean identities.
+
+Among exchangeable laws with this independence and with at most
+$k-1$ successes, (D5) is sharp: the probability of a fixed exact
+configuration with $k-2$ successes is
+$a^{k-2}(1-(t-k+2)a)$. The exhibit gives a lower bound on what the
+specified local consistency relaxation can certify for the actual
+interval problem. In particular, if the relaxation is to approximate
+$r_k(N)$ within a factor $1+o(1)$, its order must satisfy
+$t\ge (1-o(1))N/r_k(N)$ as $N\to\infty$. This conclusion concerns
+the stated family of constraints. The Fourier and removal proofs use
+additional global structure.
+
+\subsection{Exact deletion cost near the last possible difference}
+Define $P_k(N,D)$ to be the maximum, over all subsets of $[0,N)$ passing
+the tests for differences $1,\ldots,D$, of the minimum number of points
+one must delete to obtain an unrestricted progression-free subset.
+Write $p=D+1$ and $w=(N-(k-1)p)_+$. Whenever $2w\le p+1$ one has the
+exact identity
+\[
+                            P_k(N,D)=r_k(w).                         \tag{D6}
+\]
+For $w=0$ all steps were already tested. For $w>0$, every progression
+of step at least $p$ begins among the first $w$ sites. The occupied
+part of those sites already avoids every progression since
+$w\le(k-1)p$. Deleting it therefore costs at most $r_k(w)$.
+
+For equality take a $k$-term-progression-free extremizer $E$ on those
+$w$ sites and use the $k$ copies $jp+E$, $0\le j<k$. They fit exactly
+within the host bound. A step crossing between two blocks has length
+at least $p-w+1\ge w$. Thus a crossing progression has at most one
+point per block, and a progression of length $k$ must use all the
+blocks in their order. Subtracting $jp$ from its $j$th term gives a
+progression in $E$. Its step must be zero, so every crossing progression
+is one of the $|E|$ disjoint columns of step $p$. This proves the lower
+bound and exhibits a set whose only progressions are those columns.
+
+More generally $P_k(N,D)\ge r_k(\lceil w/k\rceil)$ whenever $w>0$.
+For this use $k$ identical blocks of length $t=\lceil w/k\rceil$
+separated by $D$ empty sites. Their total length
+$kt+(k-1)D$ is at most $N$. They pass all short tests, and their
+columns again require at least $r_k(t)$ deletions. In particular, for
+any sequence of integer cutoffs $D=D(N)\ge0$ as $N\to\infty$,
+\[
+             P_k(N,D)=o(r_k(N))\quad\Longleftrightarrow\quad
+                            (N-(k-1)(D+1))_+=o(N).                  \tag{D7}
+\]
+If $w=o(N)$, (D6) applies eventually and
+$r_k(w)/r_k(N)\to0$ by the product inequality
+$r_k(N)\ge r_k(w)r_k(\lfloor N/(2w)\rfloor)$ when $w>0$.
+The last factor diverges by (P2). If $w\ge cN$ on a subsequence
+with fixed $c>0$, then $t\ge cN/k$. Partitioning $[0,N)$ into at
+most $\lceil k/c\rceil$ intervals of length $t$ gives the converse.
+Thus the relative approximation for the maximum cardinality at
+typical scales in (D2) has a different cutoff from uniform repair
+with a vanishing deletion cost.
+
+\paragraph{A relative equivalent for the worst deletion cost at sublinear cutoff.}
+For every fixed $k$ and every sequence of integers $0\le D=o(N)$,
+\[
+             P_k(N,D)=(1+o(1))B_k(N,D)=(1+o(1))N\delta_k(D).       \tag{D8}
+\]
+Thus one can pass all the short tests with population asymptotic to
+their maximum, yet lose almost the entire population when enforcing
+the omitted progressions.
+
+To prove this, choose $m=\lceil\sqrt{N(D+1)}\rceil$,
+$l=\lfloor N/(m+D)\rfloor$, and let $E$ attain $B_k(m,D)$.
+Repeat the same $E$ in the first $m$ sites of each of $l$ blocks of
+length $m+D$. The gap of $D$ empty sites between occupied blocks
+excludes every crossing progression with step at most $D$.
+Within each column the copies form a progression of length $l$, so
+an unrestricted progression-free subset uses at most $r_k(l)$ of them.
+Any $N$-word passing the short tests splits into at most
+$\lceil N/m\rceil$ subwords, each of population at most $|E|$.
+Consequently
+\[
+  1\ \ge\ \frac{P_k(N,D)}{B_k(N,D)}
+     \ \ge\ \frac{l-r_k(l)}{\lceil N/m\rceil}.
+\]
+Here $l\to\infty$, $l/\lceil N/m\rceil\to1$, and (R1) gives
+$r_k(l)/l\to0$. The last equivalent follows from (D1), with the
+empty set of short tests interpreted directly for $D=0$.
+
+One may also impose cardinality $(1-o(1))r_k(N)$ on such an example.
+Keep exactly $\lfloor\min(l|E|,r_k(N))/l\rfloor$ full columns.
+Their population is at most $r_k(N)$ and is asymptotic to it, since
+$l|E|\ge(1-o(1))B_k(N,D)\ge(1-o(1))r_k(N)$ and
+$l\le\sqrt N=o(r_k(N))$ by (P2). Every globally admissible subset
+still has relative size at most $r_k(l)/l=o(1)$.

@@ -1,0 +1,264 @@
+\section{Cyclic periods and wrapped triples at closer scales}
+\label{sec:official142-period-spectrum}
+Write $\alpha=\delta_3(D)$ and let $a_P$ be the maximum density of a
+set $A\subset\mathbb Z/P\mathbb Z$ avoiding every triple with nonzero
+step. For even $P$ this forbids an antipodal pair, which would give
+a nonconstant triple with repeated endpoints. If $P\ge2$ and $t$
+is a nonzero frequency of additive order $q$, put $g=P/q$.
+For every cyclically admissible $A$ of density $a$, with normalized
+Fourier coefficients, one has
+\[
+ \begin{aligned}
+ a+|\widehat{1_A}(t)|&\le\alpha &&(g>D),\\
+ a+\frac{|\sin(\pi m/q)|}{m\sin(\pi/q)}|\widehat{1_A}(t)|
+            &\le\alpha(1+D/m) &&(1\le m\le P).
+ \end{aligned}                                                       \tag{D33}
+\]
+The first inequality holds for the periodic graph itself even without
+global cyclic admissibility if its maximizing word of density $a$
+has cutoff $E$ and $qD\le E$. In that case every periodic orbit
+of physical step $q$ is $D$-legal as an index word.
+
+To prove (D33), the average over $0,q,\ldots,(g-1)q$ retains
+the coefficient at $t$ exactly. Each translate gives the mean of
+a periodic $g$-word. When $g>D$, every index step from $1$ to $D$
+has nonzero product with $q$ modulo $P$, hence the word is $D$-legal.
+For the second comparison choose a unit $h$ with $th\equiv g\pmod P$.
+Indeed $t/g$ is invertible modulo $q$. Lift its inverse to an integer
+coprime to all the primes dividing $P$ but not $q$ by prescribing a
+nonzero residue at each of those primes. A translate of the first
+$m$ multiples of $h$ has an unrestrictedly admissible index word,
+since any positive step in an index triple is less than $P$.
+Its density is at most $\alpha(1+D/m)$ by (D16). The Fourier
+multiplier has the magnitude displayed in (D33) by the geometric
+sum. Both conclusions use $\max f-\int f\ge|\widehat f(t)|$ for
+the smoothed indicator $f$, obtained by taking the nonzero coefficient
+of $\max f-f$.
+
+At some nonzero frequency one has
+\[
+                       |\widehat{1_A}(t)|\ge a^2-1/P .               \tag{D34}
+\]
+The normalized count of cyclic triples is $a/P$, equal by Fourier
+inversion to $\sum_s\widehat{1_A}(s)^2\widehat{1_A}(-2s)$.
+The contribution from $s=0$ is $a^3$. When $P$ is even, the
+additional term with $-2s=0$ equals $a\widehat{1_A}(P/2)^2\ge0$
+since this coefficient is real. The absolute sum over the remaining
+indices is bounded by $a\max_{t\ne0}|\widehat{1_A}(t)|$ by
+Parseval. This proves (D34) for $a>0$, and $a=0$ is immediate.
+
+\paragraph{Periods admitting a gain at a smaller separation of scales.}
+Let $D\to\infty$ and $P\alpha/D\to\infty$. Suppose every divisor
+$q\ge2$ of $P$ has either $P/q>D$ or $q\ge Q$, where
+$Q\alpha/D\to\infty$. Then
+\[
+                      \liminf(1/a_P-1/\alpha)\ge1.                  \tag{D35}
+\]
+For example this holds whenever $P$ has a prime divisor $s$ with
+$s\alpha/D\to\infty$, since $s$ divides $q$ or $P/q$.
+To prove (D35), use a cyclic extremizer and the frequency in (D34).
+If the first case in (D33) applies, the coefficient is retained
+exactly. Otherwise take $m=\lfloor\sqrt{qD/\alpha}\rfloor$.
+Then $m=o(q)$, $D/m=o(\alpha)$, and the sine multiplier tends to
+one, uniformly for $q\ge Q$. Also $1/P=o(\alpha^2)$ since
+$D\alpha\to\infty$ by (D1) and (P2). On any subsequence where the
+reciprocal gap is bounded above, $a_P\sim\alpha$ by these upper
+bounds and the reciprocal lower constraint on $a_P$. Thus
+$a_P\le\alpha-(1-o(1))\alpha^2$, proving (D35).
+
+Suppose now that a maximizing periodic word for $\delta_3(E)$ has
+period $P\le2E+1$. Its positive density forces $P>E$, since
+step $P$ would otherwise repeat an occupied site. Every nonzero
+residue modulo $P$ has a signed representative of magnitude at
+most $E$. Thus the word is cyclically admissible, and
+$\delta_3(E)\le a_P$. In particular (D35) applies to such graph
+maximizers with the divisor hypothesis, even for $E=D^{1+\gamma}$
+up to rounding with $0<\gamma<1$.
+More precisely, if $E\alpha/D\to\infty$ and
+$1/\delta_3(E)-1/\alpha\le1-\eta$ for a fixed $0<\eta<1$, every
+short maximizing period $P\le2E+1$ has a frequency satisfying
+(D34) whose order obeys
+\[
+                 P/D\le q\ll_\eta D/\alpha .                        \tag{D36}
+\]
+In fact this holds for every frequency satisfying (D34). Its
+coefficient is at least $(1-o(1))\alpha^2$, since $\delta_3(E)\le
+\alpha$ by monotonicity and the assumed reciprocal gap is bounded.
+The first case of (D33) is impossible, so $P/q\le D$. In the second
+inequality use $m=\lfloor c_\eta q\rfloor$ with a small fixed
+$c_\eta>0$ to retain a factor at least $1-\eta/4$ for $q$ large.
+Here $q\ge P/D\to\infty$, and $\alpha-\delta_3(E)\le(1-\eta)\alpha^2$.
+Comparison with (D33) gives the stated upper bound. Every prime
+divisor of $P$ is therefore $O_\eta(D/\alpha)$.
+
+There is also an obstruction for a maximizing word of arbitrary
+period. For any periodic $E$-legal word $w$ of density $a$, for each
+integer $2\le P\le2E+1$, averaging over a period of $w$ gives
+\[
+ \mathbb E_x w(x)w(x+P)\le a_P,\qquad
+ \mathbb P_x(w(x)\ne w(x+P))\ge 2(a-a_P).                        \tag{D39}
+\]
+In fact, in any $P$-window take the residues of the sites $x$ with
+$w(x)=w(x+P)=1$. Each selected residue occurs in both corresponding
+consecutive copies. Any nonconstant cyclic triple of these residues
+can be written in one of its two orders with positive step
+$h\le\lfloor P/2\rfloor$. Lift its first site to the first copy.
+Its next two sites occur no later than the end of the second copy,
+so all three are occupied, contradicting $E$-legality. This also
+handles $2h=P$. The common population in every such window is
+therefore at most $P a_P$, giving (D39) by averaging. In particular
+under the failed-gain hypothesis of (D36), every graph maximizer,
+regardless of period, has translate distance at least
+$(2\eta-o(1))\alpha^2$ at each $P\le2E+1$ satisfying (D35).
+
+\paragraph{A necessary alternative for unrestricted interval extremizers.}
+For all integer sequences $N,D\to\infty$ with $N\alpha/D\to\infty$
+there exist odd integers $P\le N$, $P/N\to1$, to which (D35) applies.
+For completeness, for all large real $x$ there is a prime in
+$(x,16x]$. Write $\Theta(y)=\sum_{p\le y}\log p$ and
+$\Psi(y)=\sum_{p^k\le y}\log p$, summing over $k\ge1$. The central
+binomial coefficient is at least $4^n/(2n+1)$, and the exponent
+of a prime $p$ in it is at most the number of its powers up to $2n$,
+by the factorial valuation formula. This gives
+$\Psi(y)\ge(y-O(1))\log2-O(\log y)$. Prime powers with $k\ge2$
+contribute $O(\sqrt y\log^2 y)$. Also
+$\Theta(2n)-\Theta(n)\le2n\log2$ since those primes divide
+$\binom{2n}n$. Summing on dyadic integer endpoints and rounding
+up gives $\Theta(y)\le4y\log2$. Thus
+$\Theta(16x)>\Theta(x)$ eventually. Apply this with
+$x=\sqrt{ND/\alpha}$, choose such a prime $s$, and let $P$ be
+the largest odd multiple of $s$ at most $N$. Then $s\alpha/D\to\infty$
+and $0\le N-P<2s=o(N)$.
+
+Let $A\subset[0,N)$ be any unrestricted three-term extremizer. In
+each ordinary $P$-window $S$ let $M_S$ be the largest number of
+vertex-disjoint triples of occupied sites with
+$x+z-2y\in\{-P,P\}$. The three sites are distinct since $P$ is odd.
+Then, uniformly in these windows,
+\[
+ \frac{3M_S}{P\alpha^2}\ \ge\ 1-o(1)
+           -\frac{N}{P}\frac{\alpha-r_3(N)/N}{\alpha^2}.            \tag{D37}
+\]
+A maximal disjoint family meets every wrapped triple, so deleting
+its sites leaves at most $P a_P$ occupied sites in $S$. All ordinary
+triples there were already excluded. The two complement intervals
+have total occupancy at most $\alpha(N-P+2D)$ by (D16). Hence
+$3M_S\ge r_3(N)-\alpha(N-P+2D)-P a_P$. Equation (D35) gives
+$a_P\le\alpha-(1-o(1))\alpha^2$, and $D/(P\alpha)\to0$, proving
+(D37). In particular, if
+$N/r_3(N)-1/\alpha\le1-\eta$ for fixed $0<\eta<1$, then
+every such window of every extremizer contains at least
+$(\eta-o(1))P\alpha^2/3$ disjoint wrapped triples. Under this
+assumption $r_3(N)/N\sim\alpha$ by (D1) and hence
+$(\alpha-r_3(N)/N)/\alpha^2\le1-\eta+o(1)$.
+This conclusion gives a physical restriction on an extremizer if
+the reciprocal gain falls short. It does not exclude that alternative.
+
+For a shorter shift $2\le P\le N$, the same two-copy argument gives
+$|A\cap(A-P)|\le N a_P$ for every unrestrictedly admissible
+$A\subset[0,N)$. Partition the indices $[0,N-P)$ into full
+$P$-blocks followed by a possible partial block. The total number
+of nonempty blocks is at most $\lfloor N/P\rfloor$, and a partial
+block is covered by the same cyclic argument after padding with
+zeros. Thus the number of sites $0\le x<N-P$ with $x\in A$ and
+$x+P\notin A$ is at least
+$|A|-N a_P-\alpha(P+D)$, using (D16) on the last $P$ sites.
+If $N\alpha^2/D\to\infty$, take a prime $P$ between
+$\sqrt{ND}$ and $16\sqrt{ND}$ by the elementary estimate above.
+Then $D/\alpha\ll P\ll N\alpha$ with both ratios tending to
+infinity in the indicated direction. Under the failed-gain
+hypothesis for $r_3(N)$, at least $(\eta-o(1))N\alpha^2$ interior
+occupied sites have a missing translate. The condition
+$N\alpha^2/D\to\infty$ holds for $N=\lfloor D^{1+\gamma}\rfloor$
+with any fixed $\gamma>0$ by (D1) and (P2).
+
+\paragraph{Affine images preserving exact cyclic optimality.}
+For primes $p\to\infty$ let $A$ be a cyclic extremizer of density
+$a=a_p$. For each fixed $\gamma>0$ and integer
+$p^{1/2+\gamma}\le d\le p$ there is an affine image of $A$ for which,
+outside $o(1)$ of the physical steps $1\le h\le(p-1)/(d-1)$, every
+ordinary progression of that step, length at least $d$, contained
+in $[0,p)$ has occupied density $a+o(a^2)$. If
+$d\ge p^{2/3+\gamma}$ then no exceptional steps are needed.
+The error is uniform over the progressions under consideration.
+The image has the exact maximum cyclic cardinality and retains
+the nonzero Fourier coefficient guaranteed by (D34).
+
+Indeed $a\ge p^{-o(1)}$ by the half-interval embedding in (D17).
+Put $t=a^2/\log p$, $l=\lfloor td/4\rfloor$, and take a random
+invertible affine image. Use the full $l$-blocks in each physical
+residue class for each eligible $h$, leaving the last remainder
+alone, as in (D17). The occupancy of each full block has mean
+$al$ and variance at most $al$ by affine two-transitivity. Thus
+the probability of a discrepancy greater than $tl$ is at most
+$a/(t^2l)$. There are at most $2p^2/(dl)$ full blocks across all
+steps, so some affine image has at most
+\[
+                    O\big(ap^2/(t^4d^3)\big)                        \tag{D38}
+\]
+bad blocks and hence at most this many exceptional steps. Relative
+to the number of eligible steps this is $O(ap/(t^4d^2))=o(1)$,
+and for $d\ge p^{2/3+\gamma}$ the absolute bound is $o(1)$.
+For a remaining step, all complete blocks in any eligible window
+are accurate, and its two endpoint pieces have total length at most
+$2l$. Their absolute contribution to the discrepancy divided by
+the window length is at most $2l/d\le t/2$. This proves both
+assertions without removing any occupied sites.
+
+\paragraph{Fourier mass outside signed spans for graph and interval maximizers.}
+Suppose $D\to\infty$, $X\alpha/D\to\infty$, and
+$1/a-1/\alpha\le1-\eta$ for some fixed $0<\eta<1$. Take either
+a periodic maximizing word $w$ of density $a=\delta_3(X)$, or the
+indicator $w$ of an unrestricted extremizer of density $a=r_3(X)/X$.
+In the first case work on the cyclic group of its period and set $c=1$.
+In the second case extend the indicator by zero to
+$G=\mathbb Z/(2X+1)\mathbb Z$ and set $c=X/(2X+1)$.
+Thus normalized Fourier coefficients on the respective group give
+$\widehat w(0)=ca$. Choose any prime $\ell$ with
+$\ell\alpha/D\to\infty$ and $\ell/X\to0$, and set
+$H=\lfloor X/\ell\rfloor$. For any list $\Gamma$ of $r\ge1$
+frequencies write $S(\Gamma)=\{\sum_{t\in\Gamma} e_t t:
+e_t\in\{-1,0,1\}\}$, allowing an independent sign or zero at each
+position of the list. For all sufficiently large $D$, uniformly in
+these lists,
+\[
+ \left\lceil\frac{4\pi r}{\sqrt{\eta\alpha}}\right\rceil^{r}\le H
+ \quad\Longrightarrow\quad
+ \sum_{t\notin S(\Gamma)} |\widehat w(t)|^2
+          \ge \frac{c\eta}{4}\alpha^2\ge\frac{\eta}{12}\alpha^2 .
+                                                                    \tag{D40}
+\]
+Indeed $a\sim\alpha$ by the reciprocal hypothesis and (D1), and
+$a\ge\alpha-(1-\eta+o(1))\alpha^2$. Every $P=k\ell$, $1\le k\le H$,
+has $a_P\le\alpha-(1-o(1))\alpha^2$ uniformly by (D35), since a
+sequence of exceptions would still have $\ell\alpha/D\to\infty$.
+By (D39) in the periodic case, or the ordinary overlap bound following
+(D37) in the interval case, all these shifts satisfy
+\[
+ \|w(\cdot+P)-w\|_2^2
+       \ge 2c(a-a_P)\ge(2c\eta-o(1))\alpha^2 .
+\]
+For the interval, $P\le X$ ensures that reduction modulo $2X+1$
+introduces no additional pairs. Put $Q=\lceil4\pi r/\sqrt{\eta\alpha}\rceil$.
+Evaluate the $r$ characters on $0,\ell,\ldots,Q^r\ell$ and divide
+each phase circle into $Q$ equal intervals. Two evaluations lie in
+the same box, so some difference $P=k\ell$, $1\le k\le Q^r$,
+moves each phase by distance at most $1/Q$ modulo one, and every
+phase in $S(\Gamma)$ by at most $r/Q$. Parseval therefore gives
+\[
+ \|w(\cdot+P)-w\|_2^2
+ \le 4\pi^2(r/Q)^2 ca
+              +4\sum_{t\notin S(\Gamma)}|\widehat w(t)|^2.
+\]
+Here $\sum_t|\widehat w(t)|^2=ca$ since $w$ is an indicator; the
+first term is at most $(c\eta/4+o(1))\alpha^2$. Combining the two
+bounds proves (D40).
+
+For $X=\lfloor D^{1+\gamma}\rfloor$ with any fixed $\gamma>0$, choose
+$D^{1+\gamma/2}<\ell\le16D^{1+\gamma/2}$ by the elementary prime
+estimate above. Then $\ell\alpha/D\to\infty$ by (D1) and (P2).
+In particular the hypothesis on $r$ is met whenever
+$r\log(8\pi r/\sqrt{\eta\alpha})\le(\gamma/3)\log D$ for all large
+$D$. This restriction on the spectrum under the reciprocal hypothesis
+applies to every interval extremizer and to periodic graph maximizers
+of any period.
