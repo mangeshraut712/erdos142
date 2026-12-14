@@ -45,8 +45,13 @@ def update_checkpoint(add_files: list[str] | None = None, check_only: bool = Fal
 
     if add_files:
         for f in add_files:
-            rel = Path(f).resolve().relative_to(ROOT).as_posix()
-            if ROOT / rel == latest_cp_path:
+            try:
+                path = (ROOT / f).resolve()
+                rel = path.relative_to(ROOT.resolve()).as_posix()
+            except (ValueError, OSError, RuntimeError):
+                sys.stderr.write(f"Additional path must resolve inside the repository: {f}\n")
+                return 1
+            if path == latest_cp_path.resolve():
                 sys.stderr.write("The checkpoint cannot contain its own digest.\n")
                 return 1
             if rel not in file_hashes:

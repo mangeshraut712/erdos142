@@ -26,5 +26,67 @@ class TestCheckpointTooling(unittest.TestCase):
         self.assertIn(ret, (0, 1))
 
 
+class TestAddedCheckpointPaths(unittest.TestCase):
+    def test_relative_add_is_root_relative_from_another_working_directory(self):
+        import os
+        import tempfile
+        from unittest.mock import patch
+        from verification import update_checkpoint_hashes as updater
+        with tempfile.TemporaryDirectory() as directory, tempfile.TemporaryDirectory() as elsewhere:
+            root = Path(directory).resolve()
+            (root / 'checkpoints').mkdir()
+            manifest = root / 'checkpoints/AUTONOMOUS_CHECKPOINT_test.json'
+            manifest.write_text(json.dumps({'file_sha256': {}}))
+            (root / 'docs').mkdir()
+            target = root / 'docs/new.txt'
+            target.write_text('new evidence\n')
+            previous = Path.cwd()
+            try:
+                os.chdir(elsewhere)
+                with patch.object(updater, 'ROOT', root):
+                    self.assertEqual(updater.update_checkpoint(add_files=['docs/new.txt']), 0)
+            finally:
+                os.chdir(previous)
+            self.assertEqual(json.loads(manifest.read_text())['file_sha256'], {'docs/new.txt': compute_sha256(target)})
+
+    def test_outside_paths_and_self_digest_are_refused_without_writing(self):
+        import tempfile
+        from unittest.mock import patch
+        from verification import update_checkpoint_hashes as updater
+        with tempfile.TemporaryDirectory() as directory, tempfile.TemporaryDirectory() as elsewhere:
+            root = Path(directory).resolve()
+            (root / 'checkpoints').mkdir()
+            manifest = root / 'checkpoints/AUTONOMOUS_CHECKPOINT_test.json'
+            original = json.dumps({'file_sha256': {}})
+            manifest.write_text(original)
+            outside = Path(elsewhere) / 'outside.txt'; outside.write_text('external\n')
+            (root / 'escape').symlink_to(outside)
+            with patch.object(updater, 'ROOT', root), patch('sys.stderr'):
+                for name in [str(outside), '../outside.txt', 'escape', str(manifest), 'checkpoints/AUTONOMOUS_CHECKPOINT_test.json']:
+                    with self.subTest(name=name):
+                        self.assertEqual(updater.update_checkpoint(add_files=[name]), 1)
+                        self.assertEqual(manifest.read_text(), original)
+
+    def test_absolute_inside_path_and_check_only_preserve_the_manifest(self):
+        import tempfile
+        from unittest.mock import patch
+        from verification import update_checkpoint_hashes as updater
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            (root / "checkpoints").mkdir()
+            manifest = root / "checkpoints/AUTONOMOUS_CHECKPOINT_test.json"
+            original = json.dumps({"file_sha256": {}})
+            manifest.write_text(original)
+            target = root / "evidence.txt"; target.write_text("evidence\n")
+            with patch.object(updater, "ROOT", root):
+                self.assertEqual(updater.update_checkpoint(add_files=[str(target)], check_only=True), 1)
+                self.assertEqual(manifest.read_text(), original)
+                self.assertEqual(updater.update_checkpoint(add_files=[str(target)]), 0)
+                stored = manifest.read_text()
+                self.assertEqual(json.loads(stored)["file_sha256"], {"evidence.txt": compute_sha256(target)})
+                self.assertEqual(updater.update_checkpoint(add_files=["missing.txt"]), 1)
+                self.assertEqual(manifest.read_text(), stored)
+
+
 if __name__ == "__main__":
     unittest.main()

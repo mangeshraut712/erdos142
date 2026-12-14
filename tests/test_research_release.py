@@ -66,3 +66,22 @@ class TestResearchRelease(unittest.TestCase):
                 for check_only in (True, False):
                     self.assertEqual(updater.update_checkpoint(check_only=check_only), 1)
                     self.assertEqual(manifest.read_text(), original)
+
+
+class TestEvidenceCountAliases(unittest.TestCase):
+    def test_invalid_count_aliases_do_not_hide_later_counts(self):
+        cases = [
+            ({'total_checks': None, 'checks': 17}, 17),
+            ({'total_checks': True, 'checks': 17}, 17),
+            ({'total_checks': '17', 'reported_checks': 19}, 19),
+            ({'total_checks': [], 'counts': {'a': 2, 'b': 3, 'c': True}}, 5),
+            ({'total_checks': 0, 'checks': 17}, 0),
+            ({'total_checks': {'a': 0}, 'checks': 17}, 0),
+            ({'total_checks': False}, None),
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'DATA_20261214.json'
+            for data, expected in cases:
+                with self.subTest(data=data):
+                    path.write_text(json.dumps(data))
+                    self.assertEqual(read_evidence(path)['checks'], expected)
