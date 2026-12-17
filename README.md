@@ -10,7 +10,7 @@
 
 [Where the proof stopped](NEXT_AUTONOMOUS_ACTION.md) · [Visit the project website](https://mangeshraut712.github.io/erdos142/) · [Try the nine-number experiment](https://mangeshraut712.github.io/erdos142/#example-title) · [Read the research journal](https://mangeshraut712.github.io/erdos142/#journal)
 
-[Open research archive](research/README.md) · [All-moduli draft](research/continuation/paper17/AllModuli.pdf) · [Data and dated snapshots](https://github.com/mangeshraut712/erdos142/releases/tag/open-notebook-2026-12-18)
+[Study guide](docs/STUDY.md) · [Peer review guide](docs/PEER_REVIEW_GUIDE.md) · [Open research archive](research/README.md) · [All-moduli draft](research/continuation/paper17/AllModuli.pdf) · [Data and dated snapshots](https://github.com/mangeshraut712/erdos142/releases/tag/open-notebook-2026-12-18)
 
 The archive includes unfinished arguments and failed attempts. The all-moduli draft concerns a separate group problem. Its [Lean theorem](research/continuation/lean_blocks/certificates/panels/lower/StaticPanels.lean) still has five hypotheses. No solution of #142 or priority claim is made.
 
