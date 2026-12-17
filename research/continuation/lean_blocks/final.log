@@ -1,0 +1,21 @@
+checking Final
+'Signed.Profiles.integral_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Profiles.all_margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Profiles.cell_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.high_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.low_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.offset_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.signed_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.negative_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Scalar.ordinary_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.from_slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.RightCost.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.concreteScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.combine_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.GateCost.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.RightCost.bound' depends on axioms: [propext]
+'Signed.Cost.allBills' depends on axioms: [propext, Quot.sound]
+'Signed.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Signed.conditional : Remaining →
+  ∀ (m : ℕ), 2 ≤ m → ∀ᶠ (n : ℕ) in atTop, ∃ A, Good A ∧ (562123 / 1000000 * ↑m) ^ n ≤ ↑A.card :=
+fun cert m hm => one_block cert m hm

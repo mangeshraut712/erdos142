@@ -1,0 +1,421 @@
+\section{A volume obstruction from dyadic grids}
+\label{geom:dyadicsec}
+
+This section concerns a limitation of the geometric method in
+arbitrary dimension. The prime-order test in (T16) of the earlier
+offline report gives the upper bound $B^d$, with
+\[
+ B=\inf_{u>0}e^{u/3}\frac{1-e^{-u}}{u}>0.84142 .
+\]
+For blocks with a midpoint potential as in CE~(2), the repeated
+lifts in a dyadic grid give a smaller base. We make use of the
+condition on equal endpoints.
+
+\begin{theorem}\label{geom:dyadic}
+For $d\ge1$, let $H\subseteq(\mathbb R/\mathbb Z)^d$ be measurable.
+For an unbounded set of powers of two $q$, suppose $H$ has
+a real function $f$, possibly depending on $q$, such that
+\[
+ f(x)+f(z)\ge 2f(y)
+\]
+whenever $x,z,y\in H$, $x+z=2y$, and $x-y$ belongs to
+the subgroup killed by $q$. Require strict inequality if
+$x\ne z$. Then
+\[
+                        |H|\le(0.833845)^d.
+\]
+\end{theorem}
+
+In particular this applies to all admissible blocks of the
+geometric construction, after rescaling the circles.
+The coefficient $\sqrt{8\log(1/\lambda)}$ computed from a
+volume rate $\lambda\le |H|^{1/d}$ therefore exceeds $1.205679$.
+This is a constraint on a specific construction method. It
+gives no upper estimate on $r_3(N)$.
+
+\subsection{A grid and an equal-multiplicity power}
+
+Put $q=2^k$ with $k\ge2$. Intersect $H$ with a translate
+of the $q$-grid. Write $S\subseteq(\mathbb Z/q\mathbb Z)^d$
+for the resulting set in grid coordinates. Suppose $S$
+is nonempty. Denote reduction modulo $q/2$ by $\pi$.
+Let $m_b$ be the number of lifts in $S$ of $b\in\pi S$ and put
+\[
+   a=\frac{\sum_b m_b\log m_b}{d|S|}\in[0,\log 2],
+   \qquad \rho=\frac{|S|^{1/d}}q.
+\]
+The values of $f$ on each lift class agree. Indeed two
+points of that class give a triple with either point as
+the repeated endpoint and the other as the center.
+
+For a multiple $l$ of $|S|$, let $W$ consist of the words
+in $S^l$ using $b$ exactly $lm_b/|S|$ times after reduction.
+Put $n=ld$ and $Y=\pi W$. Every point of $Y$ has exactly
+\[
+                       h=\prod_b m_b^{lm_b/|S|}=e^{an}
+\]
+lifts in $W$. The multinomial coefficient for $|Y|$ gives
+\[
+        |W|=h|Y|,\qquad
+        \lim_{l\to\infty}|W|^{1/n}=|S|^{1/d}
+\]
+by Stirling's formula at fixed $S$. On $W$ the sum of
+the $l$ values of $f$ is constant. Consequently for
+$x,z\in W$ and $y\in Y$, writing $2y$ for the double of
+any lift,
+\begin{equation}\label{geom:repeated}
+   x+z=2y\quad\Longleftrightarrow\quad x=z,\quad \pi x=y .
+\end{equation}
+Indeed a distinct endpoint in any coordinate block would
+give a strictly positive term in the sum of nonnegative
+defects. This power keeps the actual lift multiplicity,
+including when the original $m_b$ vary.
+
+\subsection{The high-multiplicity case}
+
+Write $H_2(t)=-t\log t-(1-t)\log(1-t)$, with natural
+logarithms and continuous endpoint values.
+For an integer $j$ put
+$M_2(n,j)=\sum_{0\le i\le j}\binom ni$.
+For $0\le j\le n/2$,
+$M_2(n,j)\le e^{nH_2(j/n)}$ by the binomial formula with
+weight $j/(n-j)$, using a limit if $j=0$.
+
+\begin{lemma}\label{geom:localrank}
+For $0<\theta<1/2$, if $a>H_2((1-\theta)/2)$, then
+\[
+              \rho\le \tfrac14 e^{a+H_2(\theta)} .
+\]
+\end{lemma}
+\begin{proof}
+Fix the residue $b$ of a point of $Y$ modulo $q/4$, with
+representatives in $[0,q/4)$. In this fiber write the
+elements of $Y$ as $b+(q/4)c$ with $c\in C\subseteq
+\mathbb F_2^n$. The lifts of each such element have the form
+\[
+          b+(q/4)c+(q/2)w,\qquad w\in A_c\subseteq
+                   \mathbb F_2^n,\qquad |A_c|=h .
+\]
+Equation~\eqref{geom:repeated} implies that for
+$w,w'\in A_c$ with $w\ne w'$ we have
+$c+w+w'\notin C$, where this addition is binary.
+
+Put $j=\lceil(1-\theta)n\rceil$. If
+$|C|>M_2(n,n-j-1)$, there is a nonzero multilinear
+polynomial $g$ over $\mathbb F_2$ of degree at most $j$
+supported on $C$. Indeed the squarefree monomials are a
+basis for the functions on the binary cube, by evaluation
+on subsets in increasing order of size. The $M_2(n,j)$
+available monomials outnumber the conditions off $C$.
+Choose $c$ with $g(c)=1$. The matrix
+\[
+              \big(g(c+w+w')\big)_{w,w'\in A_c}
+\]
+is the identity. Each monomial after expansion has degree
+at most $\lfloor j/2\rfloor$ in at least one of $w,w'$.
+Collect terms by that monomial on the chosen side, breaking
+ties arbitrarily. Thus
+\[
+            e^{an}=h\le 2M_2(n,\lfloor j/2\rfloor).
+\]
+The hypothesis on $a$ excludes this for large $l$.
+Consequently each fiber contains at most
+$M_2(n,n-j-1)\le e^{nH_2(\theta)}$ centers. There are
+$(q/4)^n$ fibers. Multiplying by $h$ and taking $n$th roots
+proves the claim.
+\end{proof}
+
+\subsection{The low-multiplicity case}
+
+\begin{lemma}\label{geom:slices}
+Suppose a tensor indexed by $x,z\in W$, $y\in Y$ is
+$1$ when $x=z$ and $\pi x=y$, and $0$ elsewhere, where
+every fiber of $\pi$ has size $h$. Over any field,
+suppose it is a sum of $p$ terms of the form
+$F(x)G(y,z)$ or $F(z)G(x,y)$, and $b$ terms of the
+form $F(y)G(x,z)$. Then
+\[
+                           |W|\le p+h b .
+\]
+\end{lemma}
+\begin{proof}
+Form $v_y$ out of the $b$ values of $F(y)$. Express
+$\sum_y v_y$ in a basis chosen from these vectors. Subtracting
+these coefficients from the all-ones vector gives weights
+$c_y$ with $\sum_y c_yv_y=0$, equal to one outside at most
+$b$ indices. Contract in $y$ against these weights.
+The matrix on the left is diagonal with at least $|W|-hb$
+ones. The right side has rank at most $p$.
+\end{proof}
+
+For a positive integer $u$ let $M_u(n,r)$ count vectors
+in $\{0,\ldots,u-1\}^n$ of sum at most $r$.
+We use the binary expansions of the $q$-grid and a single
+polynomial test at the full grid modulus.
+
+\begin{lemma}\label{geom:globalrank}
+For every $0<\alpha<1/2$ and $s,t>0$,
+\begin{align}
+ \rho\le\max\Bigg\{&
+ e^{s\alpha}\frac{1-e^{-s}}{q(1-e^{-s/q})},\nonumber\\
+ &\frac{e^a}{2}\,e^{t(1-2\alpha)}
+           \frac{1-e^{-t}}{(q/2)(1-e^{-2t/q})}\Bigg\}.
+ \label{geom:globalrankineq}
+\end{align}
+\end{lemma}
+\begin{proof}
+For one coordinate $X,Z\in[0,q)$, $Y_0\in[0,q/2)$ of
+the respective integer representatives, take the coefficient
+of $T^{q-1}$ in
+\[
+            (1+T)^{q-1+X+Z-2Y_0}
+              \quad\text{in }\mathbb F_2[T]/(T^q).
+\]
+Since $(1+T)^q=1$ in this ring, the coefficient is precisely
+the indicator that $X+Z\equiv2Y_0\pmod q$.
+For each bit $X_i$ the factor of the expansion is
+$1+X_i T^{2^i}$, and similarly for $Z_i$. For a bit
+$(Y_0)_i$ the factor is
+\[
+            1+(Y_0)_i\sum_{j\ge1}T^{j2^{i+1}},
+\]
+truncated at degree $q-1$. This follows by inverting
+$1+T^{2^{i+1}}$ when the bit is one.
+Assign weight $2^i$ to an endpoint bit and $2^{i+1}$
+to a center bit. Every multilinear monomial of the
+coefficient function has weighted degree at most $q-1$.
+
+Multiply over the $n$ coordinates. The result on $W,Y,W$
+is exactly the tensor of Lemma~\ref{geom:slices} by
+\eqref{geom:repeated}. A monomial has weight at most
+$\alpha qn$ on one of the endpoints, or at most
+$(1-2\alpha)qn$ on the center. On each coordinate the
+subsets of bits of the endpoints have all weights from
+$0$ to $q-1$, each once. The center weights are twice
+the corresponding integers for $q/2$.
+Collecting by the chosen factor and using
+Lemma~\ref{geom:slices} gives
+\[
+ |W|\le 2M_q(n,\alpha qn)+
+         hM_{q/2}(n,(1-2\alpha)(q/2)n).
+\]
+For $u\ge2$, $c>0$, $v>0$ use the generating polynomial
+at $e^{-v/u}$ to obtain
+\[
+      M_u(n,cun)\le
+             \left(e^{cv}\frac{1-e^{-v}}{1-e^{-v/u}}\right)^n.
+\]
+Take $n$th roots and let $l$ tend to infinity. Division by
+$q$ gives \eqref{geom:globalrankineq}.
+\end{proof}
+
+\subsection{Combining the two bounds}
+
+\begin{proof}[Proof of Theorem~\ref{geom:dyadic}]
+Set $x=0.228825$, $a_0=H_2((1-x)/2)$. If $a>a_0$,
+choose $0\le\theta_0<x$ with
+$a=H_2((1-\theta_0)/2)$ and let $\theta\downarrow\theta_0$
+in Lemma~\ref{geom:localrank}. The function
+$H_2(\theta)+H_2((1-\theta)/2)$ increases on $[0,x]$,
+since $H_2'$ is positive and decreasing on $(0,1/2)$ and
+$\theta<(1-\theta)/2$. Hence $\rho\le e^{a_0+H_2(x)}/4$.
+Otherwise use Lemma~\ref{geom:globalrank} with $a_0$ in
+place of $a$. Average the resulting common bound for
+$|S|/q^d$ over the translates, including empty samples,
+and let the allowed $q$ grow. This gives
+\[
+  |H|^{1/d}\le\max\left\{
+   \frac{e^{a_0+H_2(x)}}4,\quad
+   e^{s\alpha}\frac{1-e^{-s}}s,\quad
+   \frac{e^{a_0}}2 e^{t(1-2\alpha)}\frac{1-e^{-t}}t
+       \right\}.
+\]
+At $\alpha=0.3291773$, $s=2.211411$, $t=2.026691$, integer
+upper bounds on the three terms times $10^{10}$ are
+$8338445013$, $8338445612$ and $8338446448$. All are
+strictly below $8338450000$.
+\end{proof}
+
+\paragraph{Exact arithmetic and scope.}
+Start with
+$10^{14}e^{H_2(x)}\le171232598825450$ and
+$10^{14}e^{a_0}\le194786391601673$. For $p=A/B$ check
+each bound by using
+$e^{BH_2(p)}=B^B/(A^A(B-A)^{B-A})$.
+For $0\le u\le4$ the sums of the series of $e^{-u}$
+through degrees $33$ and $32$ give lower and upper bounds,
+respectively. The same bounds give
+$1.205679<\sqrt{8\log(1/0.833845)}<1.205680$.
+For the earlier constant, the function
+$f(u)=\int_0^1e^{(1/3-v)u}\,dv$ is convex and
+$f'(2.14)<0<f'(2.15)<0.000051$,
+$f(2.15)>0.84143$. The tangent at $2.15$ on the interval
+containing the minimum proves $B>0.84142$.
+
+The script \texttt{verify\_dyadic.sh} compares these integer
+calculations with a separate computation using rational
+logarithm intervals. It also checks the binary polynomial
+weight bound by truth tables for $4\le q\le64$ of dyadic
+order and tests the matrix rank bound on all nonzero binary
+functions through dimension four.
+Lemma~\ref{geom:slices} is proved in
+\texttt{DyadicRank.lean}. The passage to powers, both
+polynomial expansions and the asymptotic inequalities are
+written arguments. No bound for arbitrary progression-free
+sets is deduced from this restriction.
+
+\subsection{Almost-everywhere inequalities and exceptional triples}
+
+The same method covers measurable potentials with no continuity
+assumption. For $q=2^k$, $k\ge2$, let $B_q$ be the maximum
+of $e^{a_0+H_2(x)}/4$ and the two terms of
+\eqref{geom:globalrankineq}, using $a_0$ in place of $a$
+and the parameters of the proof above.
+Write $d_\infty$ for the largest of the shortest circle
+distances between corresponding coordinates.
+
+\begin{corollary}\label{geom:noisyrank}
+Let $H$ be measurable and let $f$ be a measurable finite
+real function on $H$. Let $\psi:[0,1/2]\to[0,\infty)$
+be nondecreasing, positive on $(0,1/2]$.
+Write $\delta$ for the probability, at independent uniform
+$y,h$ on the torus, that $y,y-h,y+h\in H$ and
+\[
+ f(y-h)+f(y+h)-2f(y)<\psi\big(d_\infty(y-h,y+h)\big).
+\]
+For $0<r\le1/(2q)$ let $U$ be uniform on $[-r,r]^d$,
+independent of the uniform site $z$, and set
+$\epsilon=\psi(1/q)/10$.
+Let $\xi$ be the probability that $z\in H$ and either
+$z+U\notin H$ or $z+U\in H$ with
+$|f(z+U)-f(z)|>\epsilon$. Then
+\begin{equation}\label{geom:noise}
+                  |H|\le B_q^d+4\xi+\frac{2\delta}{(2r)^d}.
+\end{equation}
+If $\delta=0$, then $|H|\le(0.833845)^d$.
+\end{corollary}
+\begin{proof}
+Work with Borel representatives, which change none of the
+probabilities. Remove the sites where the conditional probability
+defining $\xi$ exceeds $1/4$, and the midpoints where the
+conditional probability defining $\delta$ is at least
+$(2r)^d/2$. The total mass removed is at most the two error
+terms in \eqref{geom:noise} by Markov's inequality.
+
+Consider any remaining triple $x=y-h_0$, $z=y+h_0$ with
+$qh_0=0$. Replace $h_0$ by $h_0+U$, keeping the midpoint
+fixed. Each endpoint stays in the original set with its
+function value changed by at most $\epsilon$, except with
+probability at most $1/4$. The perturbed triple belongs to
+the bad event with probability strictly below $1/2$, by
+the density bound $(2r)^{-d}$ for the perturbed step.
+There is therefore a good perturbation. If $x\ne z$ then
+$d_\infty(x,z)\ge2/q$, so the perturbed endpoints are
+separated by at least $1/q$. The original defect is then
+at least $8\epsilon$. For $x=z$ it is at least $-2\epsilon$.
+
+In each remaining grid sample two occupied lifts of one
+class are thus within $\epsilon$ in function value, by the
+two choices of repeated endpoint. Replace each class's values
+by a single value from that class. This changes any defect
+by at most $4\epsilon$, and gives nonnegative defect for
+equal endpoints. We now have the exact grid hypothesis and
+hence the upper bound $B_q^d$ by translation averaging.
+No common choice of the modified potential across distinct
+grid samples is needed.
+
+For $\delta=0$ fix $q$ and let $r\to0$. Then $\xi\to0$ by
+translation continuity in measure. To see this, apply
+$L^1$ continuity of translation first to the indicator of
+$H$ and to bounded truncations of the zero extension of
+$f$, then let the truncation level grow. Finally let
+$q\to\infty$ along powers of two.
+\end{proof}
+
+\subsection{A consequence for the first-moment test with odd folding}
+
+Here we use (T27)--(T31) of the offline report, including its
+geometric argument for correcting three levels of a strongly
+convex function. To specify the setting, write
+$z=(j+y)/m$ in the torus with $y\in[0,1)^d$ and
+$j\in\{0,\ldots,m-1\}^d$. Let $H$ be the support and $H_j$
+its sets of chart coordinates. Suppose $f(y)-\|y\|_2^2/d$ is
+convex and $f$ is $\Lambda$-Lipschitz for the sup norm,
+$\Lambda\ge1$. Write $S=H\cap\{f(y)\in I\}$ for an interval
+$I$ and let $Q(S)$ be the probability of a triple in $S$
+with uniform independent midpoint and step.
+Let $\beta$ be the mass of a measurable collection of sites
+in $S$ with measurably assigned radii $0<r_i\le1$ satisfying
+\[
+ y+\prod_i[-r_i,r_i]\subseteq H_j,\qquad
+ \prod_i r_i\ge e^{-Dd},\qquad D\ge1 .
+\]
+
+\begin{corollary}\label{geom:dyadicfirst}
+Suppose $m$ is odd. If $d(D+\log(m\Lambda))=o(\log N)$
+and $Q(S)\le N^{-1+o(1)}$, then
+\[
+     \liminf_{N\to\infty}\frac{\log(1/\beta)}{\sqrt{\log N}}
+        \ge \sqrt{8\log(1/0.833845)}>1.205679 .
+\]
+\end{corollary}
+
+\begin{proof}
+On the subsequences of interest, the initial reduction in the
+proof of (T30) gives $d\asymp\sqrt{\log N}$ and
+$D+\log(m\Lambda)=o(d)$. In particular that reduction can
+still use the odd primes of the report. The only change needed
+in the rest of that proof is to obtain (T31) with
+$b_*=\log(1/0.833845)$. We give the replacement step.
+
+As in (T31) take
+$\delta=(D/d)^{1/4}$, $n=\lfloor(1-\delta)d\rfloor$,
+$k=\lfloor(1-2\delta)d\rfloor$. On one fixed set of $n$
+coordinates all the chosen radii exceed or equal
+$s=e^{-(D+2)/\delta}$ for an $\exp(-o(d))$ fraction of
+the points in question. Choose a binary $n$-by-$k$ matrix
+whose nonzero inputs have outputs of Hamming weight
+at least $\sqrt d$. A uniform matrix fails this test with
+probability at most
+\[
+      2^{k-n}\sum_{0\le i<\sqrt d}\binom ni=o(1)
+\]
+since $n-k\gg d^{3/4}$. View the same zero-one entries as
+a matrix modulo a power of two $q\in[d,2d]$.
+Every nonzero vector modulo $q$ has some maximal common
+power of two dividing its entries. Divide by that power
+and reduce modulo two. The corresponding nonzero binary
+output shows that the original output has at least
+$\sqrt d$ nonzero coordinates. In particular this matrix
+embeds the entire $k$-dimensional grid.
+
+If the mass in (T31) exceeded $e^{(-b_*+\epsilon)d}$
+on a subsequence with fixed $\epsilon>0$, the retained mass
+on those $n$ coordinates would exceed $B_q^k$ for large
+$d$, since $k=d-o(d)$ and $\limsup B_q<0.833845$.
+Average over translates of the embedded grid, extended by
+zero off the chosen coordinates. Some sample contains a
+progression with distinct endpoints. Otherwise the zero
+function on each sample would satisfy the finite hypothesis
+of Theorem~\ref{geom:dyadic}. The step and twice the step
+are both nonzero in the grid. Since $m$ is odd, multiplication
+by $m$ preserves their nonzero entries. Consequently each
+pair of projected points has squared distance divided by
+$d$ at least $1/(q^2\sqrt d)$.
+
+This is exactly the input of the three-level correction in
+(T31), with $q$ in place of $p$. In particular use
+$b_0=1/(192q^2\sqrt d)$. The correction and volume estimate
+(T28)--(T29) give $Q(S)\ge\exp(-o(d^2))$ on that subsequence,
+a contradiction. The two subsequent steps in (T30), removing
+a neighborhood of the ends of $I$ and counting tangential
+steps in the remaining chart, use (T31) with its chosen
+$b_*$ and no further group property. They give
+\[
+ \log(1/\beta)\ge (b_*-\epsilon)d+
+              2(\log N)/d-o(d)
+\]
+for every $0<\epsilon<b_*$. The corollary follows. The oddness
+assumption matters here because the projected points can
+coincide when the fold kills the doubled step.
+\end{proof}

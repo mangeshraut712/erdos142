@@ -1,0 +1,65 @@
+checking RightIntegral
+[diag] Diagnostics
+  [reduction] unfolded reducible declarations (max: 74, num: 1):
+    [reduction] outParam ↦ 74
+  [type_class] used instances (max: 21, num: 1):
+    [type_class] Lean.Grind.CommRing.OfCommSemiring.instOfNatQ ↦ 21
+  use `set_option diagnostics.threshold <num>` to control threshold for reporting counters
+[diag] Diagnostics
+  [reduction] unfolded declarations (max: 103408, num: 30):
+    [reduction] Int.rec ↦ 103408
+    [reduction] HAdd.hAdd ↦ 45474
+    [reduction] Add.add ↦ 43905
+    [reduction] HMul.hMul ↦ 42435
+    [reduction] Mul.mul ↦ 42309
+    [reduction] HSub.hSub ↦ 30095
+    [reduction] Sub.sub ↦ 29784
+    [reduction] Nat.rec ↦ 20658
+    [reduction] max ↦ 17412
+    [reduction] List.rec ↦ 10232
+    [reduction] List.foldl ↦ 9984
+    [reduction] Decidable.rec ↦ 9796
+    [reduction] Neg.neg ↦ 9362
+    [reduction] Vec.dot ↦ 1016
+    [reduction] m3 ↦ 762
+    [reduction] Point.base ↦ 692
+    [reduction] NatCast.natCast ↦ 624
+    [reduction] Point.h ↦ 468
+    [reduction] OfNat.ofNat ↦ 453
+    [reduction] Vec.sum ↦ 410
+    [reduction] m2 ↦ 381
+    [reduction] Div.div ↦ 312
+    [reduction] HDiv.hDiv ↦ 312
+    [reduction] edge ↦ 312
+    [reduction] triangle ↦ 156
+    [reduction] Bool.rec ↦ 155
+    [reduction] moment ↦ 127
+    [reduction] List.foldr ↦ 81
+    [reduction] tile ↦ 78
+    [reduction] List.range.loop ↦ 57
+  [reduction] unfolded reducible declarations (max: 103436, num: 18):
+    [reduction] Int.casesOn ↦ 103436
+    [reduction] Nat.casesOn ↦ 20658
+    [reduction] List.casesOn ↦ 10225
+    [reduction] Decidable.casesOn ↦ 9807
+    [reduction] Nat.cast ↦ 624
+    [reduction] Vec.x ↦ 410
+    [reduction] Vec.y ↦ 410
+    [reduction] Vec.z ↦ 410
+    [reduction] Prod.fst ↦ 316
+    [reduction] Point.a ↦ 312
+    [reduction] Point.r ↦ 312
+    [reduction] Prod.snd ↦ 241
+    [reduction] Bool.casesOn ↦ 156
+    [reduction] Nat.decEq ↦ 156
+    [reduction] outParam ↦ 74
+    [reduction] Row.A ↦ 26
+    [reduction] Row.B ↦ 26
+    [reduction] Row.C ↦ 26
+  [type_class] used instances (max: 21, num: 1):
+    [type_class] Lean.Grind.CommRing.OfCommSemiring.instOfNatQ ↦ 21
+  use `set_option diagnostics.threshold <num>` to control threshold for reporting counters
+RightIntegral.lean:25:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (50000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+'Signed.RightCost.right' does not depend on any axioms

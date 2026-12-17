@@ -1,0 +1,167 @@
+% Private fragment following intercept_entropy.tex.
+\section{A variance bound giving the full logarithmic doubling cost}
+\label{sec:variance-growth}
+
+There is a sharper route to the intercept conclusion, using
+the law of a sum itself. Keeping the hypotheses of
+\eqref{ie:doubling}, one has
+\begin{equation}\label{vg:sharp}
+   \min(|T+T|,|T-T|)\gg |T|\log n.
+\end{equation}
+This has the same order as the selected example of
+Section~\ref{sec:step-sharpness}. The estimate also holds in
+the simultaneous matching version of \eqref{ie:power}.
+We give an elementary entropy estimate on abelian groups
+which will imply it.
+
+\paragraph{Entropy of repeated sums.}
+All variables below have finite support. For $z\ge0$ set
+\[
+ B_t(z)=\sum_{j=1}^t \log(1+z/j),\qquad B_0(z)=0 .
+\]
+Let $X$ have support contained in a nonempty finite set $T$
+in an abelian group, and let $U$ be independent uniform
+on a nonempty finite set $V$. Take any one sign $\sigma=\pm1$.
+With $X_i,U_i$ independent copies of the two variables, write
+$S_t(X)=\sum_{i=1}^t X_i$, and similarly for $U$. Then
+\begin{equation}\label{vg:compare}
+ H(S_t(X))\le H(S_t(U))+
+          B_t\left(\frac{|T+\sigma V|}{|V|}-1\right).
+\end{equation}
+Moreover
+\begin{equation}\label{vg:uniform}
+ H(S_t(U))\le\log|V|+B_t(K-1)+B_{t-1}(K-1),
+      \qquad K=\frac{\min(|V+V|,|V-V|)}{|V|}.
+\end{equation}
+Taking $V=T$ and using the better sign gives for \emph{any}
+law carried by $T$
+\begin{equation}\label{vg:basic}
+ H(S_t(X))\le\log|T|+
+      3 B_t\left(\frac{\min(|T+T|,|T-T|)}{|T|}-1\right).
+\end{equation}
+These bounds concern independent samples. They do not give the
+same upper bound on $\log|tT|$.
+
+\paragraph{The variance comparison.}
+For finite random variables $X,Z$, put
+\[
+    \mathcal V(X;Z)=
+    \sum_{x:\,p_x>0}
+         \frac{\mathrm{Var}(\mathbb P(X=x\mid Z))}{p_x},
+             \qquad p_x=\mathbb P(X=x).
+\]
+This is the chi-squared divergence between the joint law and
+the product of the marginals. By Jensen,
+\begin{equation}\label{vg:jensen}
+   I(X;Z)\le \log(1+\mathcal V(X;Z)).
+\end{equation}
+Indeed mutual information averages the logarithm of the ratio
+of the joint mass to the product mass under the joint law.
+The mean of that ratio is $1+\mathcal V(X;Z)$.
+
+For iid pairs $(X_i,Z_i)$ with $Z_i$ in an abelian group,
+\begin{equation}\label{vg:drop}
+        \mathcal V(X_1;S_j(Z))\le\mathcal V(X;Z)/j .
+\end{equation}
+For each $x$, the conditional probability of $X_1=x$ given
+$S_j(Z)$ is the conditional expectation, given that sum, of
+\[
+          \frac1j\sum_{i=1}^j \mathbb P(X_i=x\mid Z_i).
+\]
+This follows by exchangeability and independence of the pairs.
+The variance of the average is $1/j$ times the variance of one
+summand, and conditioning only reduces this variance of the
+conditional expectation. This proves \eqref{vg:drop}.
+The exchangeability argument is related to the familiar
+maximal-correlation bound for partial sums of iid variables
+(see Dembo, Kagan and Shepp, \emph{Remarks on the maximum
+correlation coefficient}, 2001). Here we sum the variance
+bounds for the conditional masses of individual values.
+
+For $Z=X+\sigma U$, with uniform $U$ as above, the cost has
+the simple expression
+\begin{equation}\label{vg:chi}
+       1+\mathcal V(X;Z)=
+           \frac{|\operatorname{supp} X+\sigma V|}{|V|}.
+\end{equation}
+In fact at a pair of positive joint mass the ratio in
+\eqref{vg:jensen} is $1/(|V|\mathbb P(Z=z))$. Averaging gives
+\eqref{vg:chi}. This does not require uniformity of $X$.
+
+\paragraph{Adding and removing uniform noise.}
+Write $Z_i=X_i+\sigma U_i$.
+Entropy cannot decrease on adding independent noise, by
+conditioning on the noise. In the other direction, the chain
+rule gives
+\[
+ \begin{aligned}
+ H(S_t(X))&\le H(S_t(Z))\\
+   &=H(S_t(U))+\sum_{i=1}^t
+          I(X_i; S_t(Z)\mid X_1,\ldots,X_{i-1}).
+ \end{aligned}
+\]
+After conditioning, subtract the known shifts. For the $i$-th
+term this leaves $\sum_{j=i}^t Z_j$ with additional independent
+noise from the preceding $U_j$. By data processing the term
+is at most $I(X_i;\sum_{j=i}^t Z_j)$. Apply
+\eqref{vg:jensen}--\eqref{vg:chi} and sum over $i$ to get
+\eqref{vg:compare}.
+
+For \eqref{vg:uniform} let $\sigma$ realize $K$, take another
+independent uniform sequence $U_i'$ on $V$, and put
+$W_i=U_i+\sigma U_i'$. At each $j$ the increment of $H(S_j(W))$
+over the preceding value is
+\[
+   I(U_1; S_j(W)) + I(U_1'; S_j(W)\mid U_1),
+\]
+by conditioning on both members of the first pair.
+The first term is at most $\log(1+(K-1)/j)$.
+At $j=1$ the second term is $\log |V|$. For $j\ge2$ subtract
+the known $U_1$ and write the remaining sum as
+\[
+    (U_2+\sigma U_1')+
+       \sum_{i=3}^j (U_i+\sigma U_i')+\sigma U_2'.
+\]
+Drop the independent last noise by data processing. The other
+$j-1$ pairs are independent with the same law, with $U_1'$
+participating in the first. Formula \eqref{vg:chi} still gives
+cost $K$ if the members of that pair are exchanged, since
+multiplication by $\sigma$ preserves cardinality.
+Thus the second term is at most $\log(1+(K-1)/(j-1))$
+for $j\ge2$. Summing and using $H(S_t(U))\le H(S_t(W))$
+proves \eqref{vg:uniform}.
+
+\paragraph{Application to the intercepts.}
+For $z>0$, comparison with the integral of the decreasing
+function from zero to $t$ gives
+\[
+        B_t(z)\le
+             t\log(1+z/t)+z\log(1+t/z).
+\]
+In particular $B_t(z)=o(t)$ if $z=o(t)$, also for $z=0$.
+
+As in \eqref{ie:support} take $t=\lceil(\log n)/c\rceil$.
+Let $X$ have law $\nu$ conditioned to lie in $T$. Pointwise
+$\mathbb P(S_t(X)=x)\le\nu^{*t}(x)/\nu(T)^t$. Hence by Jensen
+and \eqref{ie:power},
+\[
+ H(S_t(X))\ge -\log\|\nu^{*t}\|_2^2+2t\log\nu(T)
+                 \ge 2c_1\log n
+\]
+with the same choices of $\epsilon_1,c_1$ used to prove
+\eqref{ie:support}. At $\log |T|\le c_1\log n$,
+\eqref{vg:basic} forces the smaller doubling ratio to be
+$\gg t$, proving \eqref{vg:sharp}.
+
+There is also an asymmetric version. For any nonempty
+$V\subseteq\mathbb F_P$ with $|V|\le n^{c_1}$ and
+$\min(|V+V|,|V-V|)\le c_2 |V|\log n$ for sufficiently small
+fixed $c_2>0$, one has
+\[
+      \min(|T+V|,|T-V|)\gg |V|\log n .
+\]
+Indeed \eqref{vg:uniform} makes $H(S_t(U))\le(3c_1/2)\log n$
+for such a choice. Apply \eqref{vg:compare} with each sign.
+Here $T$ still captures the indicated fraction of $\nu$, but
+requires no cardinality restriction.
+

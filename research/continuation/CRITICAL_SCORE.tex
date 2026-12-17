@@ -1,0 +1,287 @@
+\section{A first-contact test on actual intervals}\label{cs:sec}
+
+The following reductions are specific to the proposed linear test.
+They do not establish that the test holds. Their purpose is to
+retain some near-optimality, even in a putative example whose
+number of progressions is very small compared with the allowed
+budget. A uniform additive estimate in terms of the ambient
+free number will be essential here.
+
+Fix $k\ge3$, let $h=k-1$, and on the integer interval $[0,N)$
+write
+\[
+ r=r_k(N),\qquad b=\lceil\log_2(2N)\rceil,\qquad
+ G=b^{4h},\qquad H=2^kG .
+\]
+Write $e(B)=e_k(B)$, counting each increasing nonconstant
+progression once, and use the score
+\[
+ C_t(N)=\max_{B\subseteq[0,N)}\left(|B|-e(B)/t\right)
+                  \qquad(t>0).
+\]
+This score serves both as a comparison and as a device for
+choosing a possible obstruction.
+
+\subsection{A finite comparison and a numerical control}
+
+We have, at every length,
+\begin{equation}\label{cs:chain}
+       r\le D_G\le C_H(N)\le D_H .
+\end{equation}
+Here $D$ is the uncapped quadratic estimator
+of \eqref{qt:D}. A free indicator is feasible. Given any
+feasible nonnegative vector $z$ of mass $s$ at $G$, let
+$p_x=\min(1,2z_x)$. Since $p_x\ge 2z_x-z_x^2$, independent
+selection leaves expected size at least $s+q(z)$, and the
+expected number of edges is at most
+$2^k\mathcal P(z)\le H q(z)$. Its expected score at $H$ is
+at least $s$. This proves the middle comparison, including
+vectors with entries larger than one. Conversely, for
+$m=|B|>0$ and $u=e(B)/(Hm)<1$, the vector
+$(1-u){\bf1}_B$ is feasible at $H$, since
+$(1-u)^k e(B)\le (1-u)u Hm$. Nonpositive scores need no test.
+The finite middle comparison has a separate Lean proof
+in \texttt{FlatBridge.lean}, using deterministic pinning.
+
+For every fixed $k$, along any prescribed sequence of lengths,
+the target
+\begin{equation}\label{cs:target}
+ \liminf_{N\to\infty}
+       \min_{|B|=\lceil(1+\eta)r\rceil}\frac{e(B)}{rG}
+            \ \ge\ 2^k\eta\qquad (0<\eta\le1)
+\end{equation}
+is equivalent to $C_H(N)/r\to1$. Empty minima are infinite.
+Here is a direct reason that only $0<\eta\le 1/h$ is needed.
+If $C_H(N)\le(1+o(1))r$, evaluate the score at each tested set.
+In the other direction, if $C_H(N)\ge(1+\epsilon)r$ for a fixed
+$\epsilon>0$ infinitely often, take a maximizing set of size $m$
+and pass to a limit $y=\lim m/r\in[1+\epsilon,\infty]$.
+For any fixed $0<\eta<y-1$, a uniform sample of size
+$n=\lceil(1+\eta)r\rceil$ is available eventually. Each edge
+survives with probability $(n)_k/(m)_k\le(n/m)^k$, where
+$(n)_k$ is the falling factorial. Consequently the liminf in
+\eqref{cs:target} is at most
+\[
+   2^k(1+\eta)^k\lim_{N\to\infty}
+                \frac{m/r-1-\epsilon}{(m/r)^k}.
+\]
+The limit is zero at $y=\infty$. Otherwise it is strictly below
+$(y-1)/y^k$. The function $(u-1)/u^k$ increases up to $u=k/h$
+and decreases thereafter. Choose $1+\eta=k/h$ if $y>k/h$, and
+otherwise take $1+\eta$ sufficiently close to $y$ from below.
+This gives a violation for one fixed excess. The argument uses
+only $r\to\infty$ for the rounding. It is the linear score
+criterion at denominator $H$.
+
+In particular \eqref{cs:target} would give $r_k(N)\sim Z_{b^4}([N])$
+by Theorem~\ref{so:algorithm}. That rational statistic does not
+call $r_k$ at any length. These steps do not give the analogous
+claim about the first crossing.
+
+\paragraph{Finite controls.}
+The computations \texttt{interval\_profile.cpp} and
+\texttt{interval\_profile.py} agree at all cardinalities for
+$k=3,4,5$ and $1\le N\le26$. One enumerates increasing lists,
+charging each progression at its last element. The other puts a
+unit at each mask representing a progression and applies the
+subset zeta transform, adding the two halves in each bit
+direction. Each accumulated entry is at most the total edge
+count, at most $156$, so eight unsigned bits suffice for
+the transform. For example,
+\[
+\begin{array}{c|rrrrrrrr}
+ k=3,\ N=26,\ |B|&11&12&13&14&15&16&17&22\\ \hline
+ \min e(B)&0&2&5&8&12&16&23&74
+\end{array}
+\]
+For $\eta=1/2$ this uses $r=11$, $b=6$ and $n=17$. In
+one-based notation a minimizing set is
+$\{1,2,3,4,5,7,8,9,10,18,19,20,21,23,24,25,26\}$.
+Its normalized count is $23/18475776$, below $4$.
+This is a finite failure only. Indeed at any length with
+$\Delta([N])<H$ the entire interval uniquely maximizes the
+linear score, since each added vertex increases it. That
+regime is irrelevant for sufficiently large $N$ at fixed $k$.
+
+\subsection{A first contact with nonnegligible edge mass}
+
+For $t\ge1$ put
+\[
+ A(t)=(1+\log t)\big(1+\log(1+\log t)\big)^2,\qquad
+ W(t)=2-\frac1{1+\log(1+\log t)} .
+\]
+Then $W(1)=1$, $W(t)<2$ and $dW/d\log t=1/A(t)$.
+
+\begin{theorem}\label{cs:first}
+If \eqref{cs:target} fails, then on an unbounded sequence there
+are a fixed $\delta>0$, numbers $1<t\le H$ and sets $B\subseteq[0,N)$
+with $m=|B|$, $e=e(B)$, satisfying all of
+\begin{align}
+ C_u(N)&<(1+\delta W(u))r\qquad (1\le u<t),\label{cs:past}\\
+ m-e/t&=C_t(N)=(1+\delta W(t))r,\label{cs:now}\\
+ \frac{\delta}{A(t)}&\le \frac{e}{tr}
+       \le\frac{1+\delta W(t)}{h},\qquad
+ (1+\delta)r<m\le \frac{k}{h}(1+2\delta)r.\label{cs:window}
+\end{align}
+For each $x\in B$ its internal degree is strictly below $t$,
+and every $x\in[0,N)\setminus B$ completes at least $t$
+edges with the other $k-1$ sites in $B$. More generally,
+if $S\subseteq B$, $X\subseteq[0,N)\setminus B$, then the number of
+edges in $(B\setminus S)\cup X$ meeting $X$ is at least
+\begin{equation}\label{cs:exchange}
+            t(|X|-|S|)+e(B)-e(B\setminus S).
+\end{equation}
+Conversely \eqref{cs:now} on such a sequence, even without
+maximality or \eqref{cs:past}, suffices to refute
+\eqref{cs:target} when the score of $B$ is at least
+$(1+\delta)r$ at some $t\le H$.
+\end{theorem}
+
+\begin{proof}
+By the equivalence we can take $C_H(N)\ge (1+2\delta)r$
+on the sequence. Since deleting at most one site per edge
+gives $C_1(N)=r$ and the maximum of finitely many continuous
+functions is continuous, the first equality of $C_t(N)$ and
+$(1+\delta W(t))r$ occurs in $(1,H]$. Take any
+inclusion-minimal maximizing $B$ there.
+For $1\le u<t$,
+\[
+ m-e/u\le C_u(N)<(1+\delta W(u))r,
+ \qquad
+ \frac{e}{tr}>\delta\,\frac{W(t)-W(u)}{t/u-1}.
+\]
+Send $u$ upwards to $t$ from the left. This proves the
+lower bound for $e/(tr)$, with no differentiability
+assumption on the maximum. Optimality proves
+\eqref{cs:exchange} by comparing the two scores. Deleting a
+vertex of degree at least $t$ cannot decrease the score,
+contradicting optimality or the choice of $B$.
+Thus $ke<tm$ and $m-e/t>hm/k$. The remaining assertions follow
+from \eqref{cs:now} and monotonicity in $t$.
+\end{proof}
+
+This choice has a useful consequence for any attack using
+induced configurations. There is always a matching of size
+at least $(m-r)/k>\delta r/k$ since the union of a maximal
+matching meets every edge. Put $c=\binom{k}{2}^2$. For all sufficiently large lengths
+in this sequence one can also select $\lceil kt/(2c)\rceil$
+matchings, each of size at least $\delta r/(2k A(t))$, with no
+unordered pair of vertices reused in any of them.
+In fact while at least $e/2$ edges remain, a maximal matching
+contains at least $e/(2kt)$ members, by charging each edge
+to an intersecting member. Select exactly $\lceil e/(2kt)\rceil$
+members in a round. This is at most $e/(kt)$ eventually,
+since $e/(2kt)\ge\delta r/(2k A(H))\to\infty$ by the elementary
+digit bound. Delete all edges that reuse a selected pair,
+including the selected edges themselves. Each member costs at most
+$c$ deletions since two distinct integer sites determine at
+most $\binom{k}{2}$ progression edges. Thus each specified
+round starts with at least $e/2$ edges, including when the
+round count is rounded upwards. A vertex may be reused in
+different rounds.
+
+\subsection{Dispersion without thinning the high-degree set}
+
+Let $B$ be any inclusion-minimal maximizer of $C_t(N)$, with
+$t\ge1$ arbitrary, and let $d_B(x)$ be the internal degree
+at $x$. Define
+\[
+    w(x)=1-d_B(x)/(kt),\qquad
+    \nu(x)=w(x)/C_t(N)\quad (x\in B).
+\]
+Then $h/k<w(x)\le1$, $\nu$ is a probability, and for every
+$T\subseteq B$
+\begin{equation}\label{cs:share}
+            |T|-e(T)/t\ \ge\sum_{x\in T}w(x).
+\end{equation}
+Indeed the sum of the induced degrees in $B$ over $T$ counts
+every edge of $T$ exactly $k$ times as well as possible
+crossings.
+
+\begin{theorem}\label{cs:projection}
+For all such maximizers and nonempty $T\subseteq B$, writing
+$u=\nu(T)$ and $\gamma=1/\lceil\log_2 k\rceil$, we have
+\begin{equation}\label{cs:sum}
+        |T+T|\ge N u
+               \exp\big(-C_k(1+\log(1/u))^\gamma\big).
+\end{equation}
+The constant is independent of $t$. The same statement holds
+on cyclic groups of order at least $2N-1$.
+\end{theorem}
+
+\begin{proof}
+Let $D=|T+T|$. The projection in \eqref{pf:project} applies
+also when $T$ contains progressions. For clarity use $5D$ bins,
+marking a potential center for each sum $v$ different from
+twice that center. The expected loss from the markings and the
+excess sites in each bin is at most
+\[
+   \frac{2D |T|+\binom{|T|}2}{5D}\le |T|/2.
+\]
+In a progression of distinct retained bins every consecutive
+triple now has zero original second difference. Thus any new
+edge has a source edge, and different bin edges have different
+source edges. In fact we can take account of the varying charges.
+For $x\in T$ the probability of a mark or a collision is at most
+$(2D+|T|-1)/(5D)\le3/5$. Sum the retained $w$ and use
+\eqref{cs:share} on the retained subset. This gives
+\begin{equation}\label{cs:transfer}
+             C_t(5D)\ge(2/5)u C_t(N).
+\end{equation}
+
+For integers $a,b'\ge1$ we have
+$C_t(2ab')\ge C_t(a)r_k(b')$. Indeed take a maximizing
+low digit and free high digits in base $2a$. Vanishing of the
+low second differences modulo the base implies that they vanish
+over the integers. The high word is a progression or constant,
+so it is constant. Thus both the size and the edge count are
+multiplied by $r_k(b')$. For $q=\lfloor N/(10D)\rfloor\ge1$
+we obtain $r_k(q)\le 5/(2u)$. By \eqref{pf:sphere} this
+first gives $\log q\ll_k 1+\log(1/u)$, then
+$\log q\le\log(1/u)+O_k((1+\log(1/u))^\gamma)$.
+Since $N/(10D)<q+1$, this proves \eqref{cs:sum}, which is
+immediate after changing the constant when $q=0$. Ordinary
+sums do not collide upon reduction in the stated cyclic range.
+\end{proof}
+
+
+\paragraph{Consequences for the spatial laws.}
+Write $L=\log(N/r)$, let $a\ge1$ and let $\mu$ be a
+probability on $B$ with largest atom at most $a/C_t(N)$.
+Then $\mu\le(ka/h)\nu$. If $\mu(S)\ge e^{-v}/2$,
+\eqref{cs:sum} applied to $T=S\cap B$ gives
+$|S+S|\ge N\exp(-C_k(1+\log a+v))$. Parseval gives
+$\log(N\|\mu\|_2^2)\le L+\log a$.
+Thus one can use $J=1+\log a$ in the paired spectral
+bound \eqref{ps:spec}. Indeed these are exactly the
+physical set estimate \eqref{se:physical} used to prove
+\eqref{se:weighted} and the starting estimate on the second
+moment used in Theorem~\ref{ps:main}. For primes $P\in[2N,8N]$
+and $\log a=o(\log N)$, the nontrivial character gap is
+at least $\exp(-C_k J)$. To see it, an arc of length $\epsilon$
+capturing half the mass would force the sumset of its preimage
+in the support to have size at most $2\epsilon P+1$, since
+a nontrivial character permutes the roots of unity.
+Apply the same set estimate at $v=0$ and take the arc about
+the argument of the Fourier coefficient. This also proves the
+hypothesis for pointwise inversion following \eqref{ps:mom}.
+
+In Theorem~\ref{cs:first} take the law of any fixed coordinate of
+a uniform edge in increasing order. Its largest atom is at most
+$t/e\le A(t)/(\delta r)$, so $a=(1+2\delta)A(t)/\delta$
+suffices. Thus, writing $\kappa=\log 2/\log(4/3)$, for any
+independent draws from such coordinate laws, and nonzero
+coefficients modulo the prime, the sum is uniform up to
+relative error at most $\exp(-s/(C A(t)^C))$ as soon as
+\[
+             s\ge C\left((\log(2+L))^\kappa + A(t)^C\right).
+\]
+Here $C$ may depend on $k,\delta$. In particular some fixed
+power of $\log\log(3N)$ suffices, since $t\le H$.
+For a uniform draw from $B$, or from any coordinate of a fixed
+matching of size at least $\delta r/k$, $a$ can be taken
+bounded in terms of $k,\delta$ alone. Neither operation replaces
+the dependent draws \emph{within} an edge by independent draws.
+No inference from this estimate to the required short count
+is known here.
+

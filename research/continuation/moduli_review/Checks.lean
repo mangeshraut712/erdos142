@@ -1,0 +1,16 @@
+import Mathlib
+#check Fintype.exists_le_card_fiber_of_mul_le_card
+#check Fintype.card_fun
+#check Fintype.card_congr
+#check Finset.sum_fiberwise
+#check Finset.sum_fiberwise_of_maps_to
+#check Finset.sum_fiberwise_of_maps_to'
+#check Finset.sum_lt_sum
+#check Finset.card_filter_le
+#check Nat.mul_div_le
+#check Finset.card_univ
+#check Finset.sum_eq_card_nsmul
+#check Finset.sum_const
+#check Fintype.sum_fiberwise
+#check Finset.sum_fiberwise'
+#check Fintype.card_coe

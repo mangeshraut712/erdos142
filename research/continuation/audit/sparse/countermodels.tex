@@ -1,0 +1,201 @@
+% Fragment for private use. Requires amsmath and amssymb.
+\section{Two hypergraph obstructions to converses}\label{sec:abstract-countermodels}
+
+The following constructions are \emph{not} progressions on an interval.
+They test which implications could be deduced using only pair degrees,
+coarse density bounds and the control of the degree relaxation from the
+small-set paper. In particular they give no counterexample to a statement
+quantified over actual subsets of $[N]$ with its arithmetic progressions.
+
+\paragraph{Proposition.}
+Fix $k\ge3$, put $d=\lceil\log_2 k\rceil$, $\gamma=1/d$ and
+$g=\lceil\log_2(2N)\rceil^4$. For each of the two alternatives below
+there is a sequence of simple $k$-uniform hypergraphs, with $N$ tending
+to infinity, having the following properties. Here $r$ denotes the
+independence number of the given hypergraph, $e(B)$ its edge count on
+a vertex subset $B$, $M_D$ its maximum induced size at degree at most
+$D$, and $F_g$ is the same stopping statistic applied to its independent
+sets.
+\begin{enumerate}
+\item All pair degrees are at most two,
+$\log(N/r)=\Theta_k((\log N)^\gamma)$, and, uniformly for integers
+$D'\ge D\ge0$,
+\[
+ \log(M_{D'}/M_D)\ll_k (1+\log((D'+1)/(D+1)))^\gamma.
+\]
+\item For every $D=o(g^{k-1})$ we have $M_D/r\to1$. For every fixed
+$0<\eta<1$ we have
+\[
+ 0<\liminf \min_{|B|=\lceil(1+\eta)r\rceil}
+    \frac{e(B)}{r g^{k-1}}
+ \ \le\ \limsup \min_{|B|=\lceil(1+\eta)r\rceil}
+    \frac{e(B)}{r g^{k-1}}<\infty .
+\]
+\item The first alternative has $F_g/r\to1$. The second has
+$\liminf F_g/r\ge 3/2$.
+\end{enumerate}
+Thus the condition involving all $o(g^{k-1})$ degrees is insufficient
+in this class, while divergence at the critical scale is unnecessary in
+the same class.
+
+\paragraph{Construction.}
+Let $n$ tend to infinity, set
+\[
+ L=(\log n)^{3/4},\qquad
+ J=\lfloor((\log n)/16)^\gamma\rfloor,\qquad
+ N=(2^{J+1}+1)n .
+\]
+Use disjoint sets $A,B_0,C_1,\ldots,C_J$ of sizes respectively $n,2n$
+and $m_i=2^i n$. All edges are chosen independently. On $A\cup B_0$
+take each $k$-subset of $B_0$ with probability $p_0$ and each $k$-set
+with one vertex of $B_0$ and $k-1$ of $A$ with probability $p_1$, where
+\[
+ p_0=K g^{k-1}/n^{k-1},\qquad p_1=g^{2(k-1)}/n^{k-1}.
+\]
+The positive constant $K$ depends only on $k$ and on the desired
+alternative. Each $k$-set in $C_i$ is chosen with probability
+$D_i/m_i^{k-1}$, where $D_i=\exp(L+i^d)$. There are no other edges.
+These are probabilities in $[0,1]$ eventually since
+$\max_i D_i\le n^{1/8}$ for sufficiently large $n$.
+We give estimates holding with probability tending to one. This suffices
+to select deterministic examples for each large $n$.
+
+For every fixed pair of vertices the expected codegree is at most
+$O_k(n^{-7/8})$, since $g^{2(k-1)}=n^{o(1)}$. By independence the
+chance of at least three edges through that pair is at most the cube
+of this bound, by summing over triples of edges. A union bound over
+$N^2=n^{2+o(1)}$ pairs gives the asserted codegree bound.
+
+\paragraph{Uniform estimates on the blocks.}
+For each block $C_i$ and each subset $S$ of size $m$ let $\mu_S$ be
+the expected edge count. If $m\ge2k$ then
+\[
+ \mu_S \ge c_k\, m D_i(m/m_i)^{k-1},\qquad c_k=1/(2^k k!).
+\]
+For an independent Bernoulli sum $X$ of mean $\mu$ the exponential
+moment at $-1$ gives
+$\Pr(X<\mu/2)\le\exp(-(1/2-e^{-1})\mu)\le e^{-\mu/8}$.
+Whenever $\mu_S\ge32m\log N$ we therefore have $e(S)\ge\mu_S/2$
+simultaneously with probability tending to one, by summing at most
+$J N^m$ choices at each $m\ge1$. The same assertion holds for subsets
+of $B_0$. Also $\Pr(X>2\mu)\le e^{-(2\log 2-1)\mu}$ by using the
+moment at $\log 2$. Consequently $e(C_i)\le2D_i m_i/k!$
+simultaneously, and $e(B_0)\le 2K 2^k n g^{k-1}/k!$, with the same
+probability qualification. In the latter estimates the means grow
+at least as a fixed positive multiple of the indicated quantities.
+
+If the induced maximum degree on $S\subseteq C_i$ is at most $D$, then
+$k e(S)\le mD$. Either $\mu_S<32m\log N$ or $\mu_S\le2mD/k$.
+For $m\ge2k$ the preceding bound therefore yields
+\[
+ M_D(C_i)\ll_k m_i\min\left(1,
+          \left(\frac{D+\log N}{D_i}\right)^{1/(k-1)}\right)
+ \ll_k m_i\min\left(1,
+          \left(\frac{D+1}{D_i}\right)^{1/(2(k-1))}\right).
+\]
+For the last inequality use $\log N\le\sqrt{D_i}$ and
+$D\le D_i$ in the nontrivial range. The bounds also cover $m<2k$,
+since $m_i\ge n$ and $D_i\le n^{1/8}$. Conversely if
+$D\ge 4 D_i$ then deleting vertices of degree greater than $D$ leaves
+at least $m_i/2$ vertices, by the total edge bound.
+For every subset of $B_0$ of size at least $\delta n$ with $\delta>0$
+fixed, the lower bound on the mean is $\gg_{k,\delta,K} n g^{k-1}$.
+Thus it has that many edges up to a positive constant. The simultaneous
+event already imposed above implies this conclusion for each fixed
+$\delta$ eventually, since $g^{k-1}/\log N\to\infty$.
+
+\paragraph{Degree dilation and the independence number.}
+Let
+\[
+ y(D)=\min\!\left(J,\big(\max(0,\log(D+1)-L)\big)^\gamma\right).
+\]
+We claim $M_D\asymp_k n 2^{y(D)}$, uniformly in $D\ge0$.
+The part $A\cup B_0$ costs at most $3n$ and contributes at least
+$n$ by taking $A$. The blocks with $i\le y(D)$ have total size
+at most $2n 2^{y(D)}$. For $i>y(D)$, writing $\beta=1/(2(k-1))$,
+their total contribution divided by $n2^{y(D)}$ is bounded by a
+constant times
+\[
+ \sum_{i> y(D)}2^{i-y(D)}
+       \exp\big(-\beta(i^d-y(D)^d)\big) \ll_k 1.
+\]
+Indeed $i^d-y^d\ge(i-y)^d$ for $i\ge y\ge0$ and $d\ge2$.
+For a lower bound, if $y(D)\ge3$ take
+$i=\lfloor y(D)\rfloor-2\ge1$. Then
+$D+1\ge \exp(L+y(D)^d)\ge e^4 D_i$, hence $D\ge4D_i$.
+This one block suffices up to an absolute factor, and for smaller
+$y(D)$ the set $A$ suffices. Taking ratios proves the claimed dilation
+since $y(D')-y(D)\le(\log((D'+1)/(D+1)))^\gamma$ by subadditivity
+of the power $\gamma$ and contraction under truncation.
+
+For every choice $D=o(g^{k-1})$ all $C_i$ together contribute at most
+$O_k(N((D+1)e^{-L})^\beta)=o(n)$, using $J=O((\log n)^{1/2})$.
+The earlier lower edge bound on subsets of $B_0$ also limits their
+contribution to $o(n)$. Therefore $n\le r\le M_D\le n+o(n)$ and
+the density assertion follows. Any set of size $\lceil(1+\eta)r\rceil$
+with $0<\eta<1$ either contains at least $\eta n/2$ vertices of $B_0$
+or at least that many vertices from the $C_i$. The first case gives
+the required edge lower bound. In the second case if the edge count
+were at most $n g^{k-1}$, deleting vertices of degree larger than
+$4k g^{k-1}/\eta$ would leave at least $\eta n/4$ vertices from the
+$C_i$ with bounded degree, contrary to the displayed block estimate
+(which gives $o(n)$ also for $D=O_{k,\eta}(g^{k-1})$).
+For the matching upper bound take a subset of $B_0$ of the required
+size. This is possible eventually since $\eta<1$.
+
+\paragraph{Large $K$.}
+Write $Z_U=\sum_I g^{-|I|}$ over independent subsets of $U$.
+Since the independence number in the union of all $C_i$ is at most
+$O_k(N e^{-\beta L})=o(n/(g\log N))$, counting all subsets up to
+that size gives $\sum_i\log Z_{C_i}=o(n/g)$.
+
+For $U=A\cup B_0$, put $c=1/100$. A set using $a$ sites of $A$ and
+$b$ of $B_0$ is independent with probability exactly
+\[
+ (1-p_0)^{\binom b k}(1-p_1)^{b\binom a{k-1}} .
+\]
+Split the weighted expectation according to three possibilities.
+\begin{enumerate}
+\item If $b\ge cn/g$, the first factor is at most
+$\exp(-K c^k n/(2^k k! g))$ for large $n$.
+Choose $K$ with $K c^k/(2^k k!)\ge4$.
+The full unrestricted weight is at most $\exp(3n/g)$.
+\item If $b<cn/g$ and $a<cn/g$, the total contribution is at most
+\[
+ (n+1)(2n+1)\exp\left(2c\log(2e/c)\frac n g\right).
+\]
+This follows from $\binom m j g^{-j}\le (em/(gj))^j$ for $j>0$
+and monotonicity of $x\log(2en/(gx))$ up to $cn/g$.
+Here $2c\log(2e/c)<1/2$.
+\item If $a\ge cn/g$, the second factor is at most
+$\exp(-c'_k g^{k-1}b)$, where $c'_k=(c/2)^{k-1}/(k-1)!$.
+Summing now gives at most
+$(1+1/g)^n(1+e^{-c'_k g^{k-1}}/g)^{2n}$.
+\end{enumerate}
+The first and third ranges may overlap. All contributions are
+nonnegative, so this only enlarges the upper bound. Therefore
+$\log\mathbb E Z_U\le(1+o(1))n/g$. Markov's inequality with
+multiplier $\exp(\sqrt{n/g})$ gives $\log Z_U\le(1+o(1))n/g$
+with probability tending to one. Since there are no edges between
+the component blocks, $\log Z_V\le(1+o(1))n/g$ on the intersection
+of all good events.
+
+By minimality at the first crossing $t$, for $j=t-1\ge1$ we have
+$\log Z_V\ge j\log j-\log(j!)\ge j-1-\log j$.
+Thus $F_g\le(g+1)(\log Z_V+2+\log N)\le(1+o(1))n$, including
+the immediate case $t=1$. The reverse estimate follows from $r\ge n$.
+
+\paragraph{Small $K$.}
+Choose a fixed $K>0$ with $k 2^{k+1}K/k!\le1/2$.
+The finite extension estimate applied to $B_0$ gives
+\[
+ F_g\ge 2n+1-k e(B_0)/g^{k-1}\ge 3n/2 .
+\]
+All prior simultaneous estimates for the blocks still hold at this
+fixed positive $K$. Since $r\sim n$, this proves the second alternative.
+
+\paragraph{Scope.}
+The construction has a planted region and unrelated random edges.
+It does not preserve the affine relations, integer ordering or common
+progression steps of the original problem. Its function is to exclude
+proofs of the converse using only the stated abstract hypotheses.

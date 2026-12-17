@@ -1,0 +1,42 @@
+MeasureTheory.volume_preserving_piFinSuccAbove.{u} {n : ℕ} (α : Fin (n + 1) → Type u)
+  [(i : Fin (n + 1)) → MeasureSpace (α i)] [∀ (i : Fin (n + 1)), SigmaFinite volume] (i : Fin (n + 1)) :
+  MeasurePreserving (⇑(MeasurableEquiv.piFinSuccAbove α i)) volume volume
+MeasureTheory.MeasurePreserving.symm.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  (e : α ≃ᵐ β) {μa : Measure α} {μb : Measure β} (h : MeasurePreserving (⇑e) μa μb) : MeasurePreserving (⇑e.symm) μb μa
+MeasureTheory.MeasurePreserving.measure_preimage.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α]
+  [MeasurableSpace β] {μa : Measure α} {μb : Measure β} {f : α → β} (hf : MeasurePreserving f μa μb) {s : Set β}
+  (hs : NullMeasurableSet s μb) : μa (f ⁻¹' s) = μb s
+MeasureTheory.integral_prod.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {E : Type u_3} [MeasurableSpace α]
+  [MeasurableSpace β] {μ : Measure α} {ν : Measure β} [NormedAddCommGroup E] [SFinite ν] [NormedSpace ℝ E] [SFinite μ]
+  (f : α × β → E) (hf : Integrable f (μ.prod ν)) : ∫ (z : α × β), f z ∂μ.prod ν = ∫ (x : α), ∫ (y : β), f (x, y) ∂ν ∂μ
+P.lean:8:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.integral_prod_right`
+MeasureTheory.integral_indicator_one.{u_1} {X : Type u_1} {mX : MeasurableSpace X} {μ : Measure X} ⦃s : Set X⦄
+  (hs : MeasurableSet s) : ∫ (x : X), s.indicator 1 x ∂μ = μ.real s
+MeasureTheory.integral_indicator.{u_1, u_3} {X : Type u_1} {E : Type u_3} {mX : MeasurableSpace X}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] {f : X → E} {s : Set X} {μ : Measure X} (hs : MeasurableSet s) :
+  ∫ (x : X), s.indicator f x ∂μ = ∫ (x : X) in s, f x ∂μ
+MeasureTheory.integral_prod_swap.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {E : Type u_3} [MeasurableSpace α]
+  [MeasurableSpace β] {μ : Measure α} {ν : Measure β} [NormedAddCommGroup E] [SFinite ν] [NormedSpace ℝ E] [SFinite μ]
+  (f : α × β → E) : ∫ (z : β × α), f z.swap ∂ν.prod μ = ∫ (z : α × β), f z ∂μ.prod ν
+UnitAddCircle.integral_preimage.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] (t : ℝ)
+  (f : UnitAddCircle → E) : ∫ (a : ℝ) in Set.Ioc t (t + 1), f ↑a = ∫ (b : UnitAddCircle), f b
+P.lean:13:7: error(lean.unknownIdentifier): Unknown constant `UnitAddCircle.integral_eq_integral_Ioc_of_periodic`
+MeasurableEquiv.piFinSuccAbove.{u_8} {n : ℕ} (α : Fin (n + 1) → Type u_8) [(i : Fin (n + 1)) → MeasurableSpace (α i)]
+  (i : Fin (n + 1)) : ((j : Fin (n + 1)) → α j) ≃ᵐ α i × ((j : Fin n) → α (i.succAbove j))
+MeasurableEquiv.piFinSuccAbove_symm_apply.{u_8} {n : ℕ} (α : Fin (n + 1) → Type u_8)
+  [(i : Fin (n + 1)) → MeasurableSpace (α i)] (i : Fin (n + 1)) :
+  ⇑(MeasurableEquiv.piFinSuccAbove α i).symm = ⇑(Fin.insertNthEquiv α i)
+MeasureTheory.Measure.prod_apply.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {μ : Measure α} {ν : Measure β} [SFinite ν] {s : Set (α × β)} (hs : MeasurableSet s) :
+  (μ.prod ν) s = ∫⁻ (x : α), ν (Prod.mk x ⁻¹' s) ∂μ
+MeasureTheory.Measure.real_def.{u_5} {α : Type u_5} {m : MeasurableSpace α} (μ : Measure α) (s : Set α) :
+  μ.real s = (μ s).toReal
+MeasureTheory.integral_toReal.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {f : α → ENNReal}
+  (hfm : AEMeasurable f μ) (hf : ∀ᵐ (x : α) ∂μ, f x < ⊤) : ∫ (a : α), (f a).toReal ∂μ = (∫⁻ (a : α), f a ∂μ).toReal
+P.lean:19:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.measurable_measure_prodMk_left`
+P.lean:20:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.measurable_measure_prodMk_right`
+MeasureTheory.Measure.pi_pi.{u_1, u_3} {ι : Type u_1} {α : ι → Type u_3} [Fintype ι] [(i : ι) → MeasurableSpace (α i)]
+  (μ : (i : ι) → Measure (α i)) [∀ (i : ι), SigmaFinite (μ i)] (s : (i : ι) → Set (α i)) :
+  (Measure.pi μ) (Set.univ.pi s) = ∏ i, (μ i) (s i)
+P.lean:22:7: error(lean.unknownIdentifier): Unknown constant `AddCircle.isOpenMap_coe`
+Real.volume_Ioo {a b : ℝ} : volume (Set.Ioo a b) = ENNReal.ofReal (b - a)

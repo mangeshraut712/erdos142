@@ -1,0 +1,124 @@
+           Exterior completions can be abundant at all three residues
+                        Private working proof · abundance17 · obstruction
+
+Use [n] = {0, . . . , n − 1} and let r(n) denote the maximum size of a set with no increasing three-
+term arithmetic progression. An induced matching is a family of disjoint triples with no other
+progressions on their union U . For n = 3b, empty one row i modulo three and delete one arbitrary
+site of every internal label in the other rows. Let Fi (S) be the sites of row i outside U that form a
+triple with two remaining sites after S is also erased.
+
+Claim. For arbitrarily large n there are induced matchings of size s with all labels internal, equal
+label counts in the three rows, and
+
+                                   c r(n) ≤ s,        2s/r(n) ≤ 3/8
+
+for an absolute c > 0. For every target row and every choice of initial deletions, uniformly for
+|S| ≤ n1/30 ,
+                              |Fi (S)|/b ≥ 296/840 − o(1) > 1/3.                             (1)
+Yet an additional deletion of o(s) sites suﬀices to make |Fi (S)|/b ≤ 27/840 for each target. Thus
+the numerical one-third threshold alone, even with balanced rows and the right order of growth,
+cannot rule out induced matchings. This does not meet the near-equality requirement of transfer17.
+
+High coordinates. Take m even tending to infinity, L = (3m − 1)/2, q = 2520, n = q(L + 1). Let
+C consist of the numbers with m ternary digits from {0, 1}. This set of size 2m is free by reduction
+modulo three and induction. For all but o(L) integers 1 ≤ t < L, t = 2u − v has at least 2m/16
+representations with u, v ∈ C, u 6= v. Indeed among the m/2 disjoint consecutive digit pairs of a
+uniform integer in [3m ], the number with lower digit 2 and upper digit 0 or 1 has mean m/9 and
+variance O(m). Chebyshev’s inequality gives the assertion about at least m/16 such pairs except
+on o(L) integers. For each such pair independently one can replace 2 by −1 and increment the
+upper digit. Each digit in {−1, 0, 1, 2} has a unique form 2e − f with e, f ∈ {0, 1}. This gives
+distinct representations. Exclude t ∈ C as well, costing o(L).
+
+
+
+
+                                                  1
+Labels and separation
+For each u ∈ C choose an integer du from [594]. Place one label at qu + du + 3{0, 1, 2}. For
+each good t from page 1 we require every ordered pair (d, e) ∈ [594]2 to occur as (du , dv ) on at
+least 2m/16 /(6 · 5942 ) disjoint representations of t. Such choices exist for all large m. Indeed
+the representation graph for each t has at most one edge entering and one leaving each vertex.
+Greedily choose at least 2m/16 /3 disjoint edges. Independent uniform choices give binomial counts
+with mean at least 2m/16 /(3 · 5942 ). The probability of falling below half this lower bound is at
+most exp(−2m/16 /(24 · 5942 )) by the binomial lower tail bound. The union bound over L · 5942
+trials tends to zero. Moreover 2m/16 /n1/30 → ∞ since 230 > 316 .
+
+Adding size and balancing. Let Z = {1200, 1201, 1205}, one tag per residue modulo three. In
+high coordinates take a maximum free set A in [b(L + 1)/5c]. The triples 5a + {0, 1, 2} for a ∈ A
+form an induced matching, since low second differences have magnitude below 5. At each tag z one
+may use any subset of those labels mapped by x 7→ qx + z. Writing M = |A|, choose enough to
+reach M labels in each residue including its first family. This is possible since 2m = o(M ). See the
+size estimates on page 4.
+    All sites fit in [n]. The first family has low digits in [600]. In any triple the low second difference is
+a multiple of q of magnitude at most 2410 < q, hence zero. Two digits below 600 cannot extrapolate
+beyond 1198. Two tags cannot extrapolate below 1195. Taking a midpoint between the two ranges
+cannot give a low digit below 600 or a tag. Thus the ranges do not mix. The tags are free, so a
+triple on them stays at one tag. A triple in the first family has high second difference zero, hence
+equal high coordinates and is the single label there. Disjointness is immediate from the coordinates.
+
+
+
+
+                                                      2
+Completion count after arbitrary deletions
+Fix target i, and write j, l for the other two residues in either fixed order. Take a good t and any
+d = 3x+j, e = 3y +l for 0 ≤ x, y ≤ 197. Even after the extra deletions some disjoint representation
+from page 2 with these starts has both labels unaffected by the extra deletions. Each erased point
+can spoil at most one representation in this disjoint list. After the initial deletions those labels
+retain two indices each, say A′ , B ′ ⊆ {0, 1, 2}. Taking a retained center from the first and an
+endpoint from the second yields the other endpoint
+
+                       qt + 2j − l + 3(2x − y + 2a − c),         a ∈ A′ ,    c ∈ B′.
+
+The original two sites are distinct by their residues, so each completion is nonconstant. This
+endpoint has residue i. For each z = 2x − y in the full integer interval [−197, 394] the available
+indices thus contain z − 2 + P where
+
+                           P = {2a − c + 2 : a ∈ A′ , c ∈ B ′ } ⊆ {0, . . . , 6}.
+
+The interval is full since the intervals [2x − 197, 2x] overlap. The two retained sets can depend
+arbitrarily on the representation.
+    Every eight consecutive indices within [−199, 398] contain at least four available indices. Indeed
+the first and last seven each contain one of the prescribed patterns relative to their own left endpoint.
+Each pattern has at least three entries, and a three-entry pattern must be {0, 2, 4} or {2, 4, 6}: a
+collision of the four choices requires A′ consecutive and B ′ = {0, 2}. Two such patterns offset by
+one have opposite parity. Partitioning into 74 disjoint blocks of eight, ignoring six leftover indices,
+gives at least 296 distinct sites per good t.
+    These sites are inside [n] since 1 ≤ t < L and their offsets are between −599 and 1198. Different
+t give disjoint ranges. Any completed endpoint in U would make an original crossing, which is
+impossible. Consequently |Fi (S)| ≥ 296(L − o(L)), and b = 840(L + 1) gives (1).
+
+
+
+
+                                                     3
+Size and the additional deletion test
+Put B = b(L + 1)/5c. For completeness, r(B) grows faster than 2m . Take D = bB 1/8 /2c and
+use eight digits in [D] in base 2D. They fit in [B] and there are no carries in sums of two points.
+A largest class of fixed squared norm has size at least D8 /(1 + 8D2 )  B 3/4 . It is free since a
+midpoint of two distinct vectors of the same norm has strictly smaller norm. As 33 > 24 this proves
+M = r(B)  B 3/4  2m with 2m /M → 0.
+    For all large m, n ≤ 6qB, so partition gives r(n) ≤ 6qM . Conversely take all 16 ternary numbers
+with four digits in {0, 1} as low digits, and high digits in A in base q. Both sets are free and low
+second differences are below q in magnitude, giving r(n) ≥ 16M . With s = 3M this yields
+                                           1      s    3
+                                              ≤      ≤ .
+                                           2q   r(n)  16
+
+    Now erase the surviving sites of the entire first family. This costs at most 2 · 2m = o(s) after the
+initial deletions. The remaining sites have low digits in Z. Each ordered pair of low digits allows
+at most one residue for an extrapolated endpoint 2y − z modulo q and at most two for a midpoint
+since gcd(2, q) = 2. Thus at most 27 residues suﬀice, even before restricting the target. This proves
+the stated upper bound of 27/840.
+
+Scope. If a balanced internal matching at the hypothetical cutoff satisfied s ∼ r(b), transfer17
+(3) would require a fraction at least 1/3 − o(1) even after every extra deletion of o(s) sites. The
+present example fails that stronger requirement. Its construction separates numerical abundance
+from persistence at the necessary scale. No contradiction for near-saturated matchings, unrestricted
+fixed-factor gap or exclusion of isolated exceptions follows.
+
+
+
+
+                                                   4
+

@@ -1,0 +1,35 @@
+TypeTransfer.lean:4:0: warning: 
+'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic
+TypeTransfer.lean:48:10: error: Application type mismatch: The argument
+  {x | counts x = c}
+has type
+  Set (Fin q → ↥B)
+but is expected to have type
+  Finset (Fin q → ↥B)
+in the application
+  Exists.intro {x | counts x = c}
+TypeTransfer.lean:40:72: error: unsolved goals
+d m : ℕ
+B : Finset (Fin d → ZMod m)
+q : ℕ
+f : ↥B → ℝ
+weak : ∀ (x y z : ↥B), ↑x + ↑z = ↑y + ↑y → f y + f y ≤ f x + f z
+strict : ∀ (x y z : ↥B), ↑x + ↑z = ↑y + ↑y → x ≠ z → f y + f y < f x + f z
+hc : Fintype.card (↥B → Fin (q + 1)) * (#B ^ q / (q + 1) ^ #B) ≤ Fintype.card (Fin q → ↥B)
+c : ↥B → Fin (q + 1)
+hc' : #B ^ q / (q + 1) ^ #B ≤ #{x | counts x = c}
+x : Fin q → ↥B
+hx : x ∈ sorry
+y : Fin q → ↥B
+hy : y ∈ sorry
+z : Fin q → ↥B
+hz : z ∈ sorry
+h : ∀ (i : Fin q), ↑(x i) + ↑(z i) = ↑(y i) + ↑(y i)
+he : ∀ w ∈ {v | counts v = c}, ∑ i, f (w i) = ∑ b, ↑↑(c b) * f b
+i : Fin q
+hi : ¬x i = z i
+hh : ∑ x, f (y x) + ∑ x, f (y x) < ∑ x_1, f (x x_1) + ∑ x, f (z x)
+⊢ False
+'TypeTransfer.typeTransfer' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

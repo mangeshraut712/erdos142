@@ -1,0 +1,199 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\begin{center}
+{\Large A barrier to cheap deletions on long progressions}\\[4pt]
+Private proof for review $\cdot$ cost17 $\cdot$ triples only
+\end{center}
+In $[n]=\{0,\ldots,n-1\}$, $n=3b$, consider $s\to\infty$ disjoint
+increasing triples in arithmetic progression, with no others on
+their union $U$. All labels lie within individual residues modulo
+three. Empty a target row $i$ and remove one arbitrary site per
+label in the other rows. For $X$ in row $i$ outside $U$, let $c(X)$
+be the minimum number of additional deletions destroying all
+triples with one site in $X$ and two retained sites, optimizing
+the initial deletions.
+
+\paragraph{Assumption.}
+After every initial choice, for either retained row $j$, any
+fixed integer $q\ge1$, $d\equiv j\bmod 3$ and interval
+$I\subseteq[0,1)$, the surviving sites $y$ satisfy
+\[
+ \#\{y:y/n\in I,\ y\equiv d\bmod 3q\}
+ =\frac{2s}{3q}|I|+o(s). \tag{1}
+\]
+Errors are uniform over intervals, residues and choices at fixed
+$q$. It suffices to check fixed intervals by subdivision.
+Page 4 derives this for a selected matching under the
+isolated-cutoff hypothesis. It is not assumed for every matching.
+
+\paragraph{Conclusion.}
+Suppose $X$ contains all but $O(s)$ sites of a progression of
+length $\ge\epsilon n$ in row $i$, with $\epsilon>0$ fixed. Then
+\[
+ \boxed{\quad c(X)\ge (4/9-o(1))s.\quad} \tag{2}
+\]
+The trivial upper bound from deleting a retained row is
+$(2/3+o(1))s$. The estimate holds even for a progression at one
+end. In particular these targets cannot give a fixed shortfall
+below $s(|X|/b-2/3)$, whose maximum is $s/3$.
+
+\paragraph{Subsequence convention.}
+If (2) fails by a fixed amount, pass to a subsequence. The
+progression step is bounded and divisible by three, so fix it
+as $3q$, and fix its residue $d$ modulo $3q$. Its normalized
+endpoints have distinct limits. Choose $x$ at their midpoint.
+There is a fixed $\tau>0$ such that every integer in
+$n(x-\tau,x+\tau)$ congruent to $d$ lies in the progression for
+large $n$. The exceptional set of missing sites may depend on $n$.
+\newpage
+\section*{A small sumset obstruction}
+We use the qualitative triangle removal lemma as a standard input.
+A graph on $v$ vertices with $o(v^3)$ triangles can be made
+triangle-free by removing $o(v^2)$ edges. The following consequence
+uses the usual small sumset argument, included for clarity.
+
+If $A,B$ are finite integer sets of sizes between $\alpha s$
+and $Cs$ for fixed positive constants and $A$ has no nonconstant
+triple, then
+\[
+ |A+B|/s\longrightarrow\infty. \tag{3}
+\]
+Otherwise take a subsequence with $|A+B|=O(s)$. Choose nonempty
+$Y\subseteq B$ minimizing $K=|Y+A|/|Y|$, so $K=O(1)$ and
+$|Y|\ge |A|/K\gg s$. For any finite $D$ one has
+$|Y+D+A|\le K|Y+D|$. Indeed add translates $Y+d$ successively.
+If $P\subseteq Y$ consists of points already covered after
+translation by $d$, the new contribution on the sumset side
+is at most $|Y+A|-|P+A|\le K(|Y|-|P|)$, since $P+d+A$ is
+already covered. This works also for $P$ empty.
+Taking $D=A$ gives $|Y+A+A|\le K^2|Y|$.
+
+Use separate vertex parts $Y,Y+A,Y+A+A$ and insert the triangles
+$(y,y+a,y+2a)$ for $y\in Y$, $a\in A$. Each edge determines its
+generating pair, so these triangles are edge disjoint.
+Any triangle has successive differences $a_1,a_2\in A$ and
+total difference $2a_3$ for $a_3\in A$. Thus $a_1=a_2=a_3$
+by freedom. There are exactly $|Y||A|=\Theta(s^2)$ triangles on
+$\Theta(s)$ vertices, contradicting removal. This proves (3).
+
+\paragraph{Application to one pair of cells.}
+Suppose a center cell and an endpoint cell in different retained
+rows have the property that every pair $y,z$ from them gives
+$2y-z$ in the target progression. After any successful erasures,
+at least one of the two surviving cell counts is $o(s)$, in the
+sense that their minimum is $o(s)$. Otherwise use (3) on twice
+the surviving center set and the negatives of the surviving
+endpoints. The former is free because the initial deletions
+destroyed all original labels. Their sumset lies among the $O(s)$
+missing sites, a contradiction. The residue classes ensure all
+witnesses are nonconstant.
+\newpage
+\section*{Doubling distances from the target}
+Use the $x,\tau,d,q$ on page 1. On each side of $x$ separately
+let $L$ be the distance from $x$ to the boundary of $[0,1]$.
+For a fixed integer $J>0$ and $j=0,\ldots,J-1$ take center
+distances in the open interval
+\[
+ (L/4^{j+1},\,2L/4^{j+1})
+\]
+and endpoint distances in twice this interval on the same side.
+All these ranges are disjoint. Subdivide each center interval
+into a fixed finite number of open intervals of width less than
+$\tau/2$, discarding cut points. For a piece of width $w$, use
+exactly its double as the corresponding endpoint piece.
+Every center $y$ and endpoint $z$ in these pieces satisfies
+$|(2y-z)/n-x|<2w<\tau$ by cancellation of the left endpoints
+in distance coordinates.
+
+Use both assignments of the retained rows to center and endpoint.
+Within each center piece split its assigned row by residues
+$u\bmod 3q$. Pair that cell with the sites in its endpoint piece
+of residue
+\[
+ 2u-d\bmod 6q,
+\]
+using a fixed representative of $d$. These are distinct endpoint
+residues as $u$ varies, always in the opposite retained row.
+Indeed $2u-d$ is the remaining residue modulo three. The doubled
+modulus compensates exactly for the doubled interval length.
+Each of the two cells has initial retained count
+$(2s/3)w/q+o(s)$ by (1). Each pair produces an endpoint in the
+target progression, so page 2 charges at least $(2s/3)w/q-o(s)$
+extra erasures. No cell is used twice, including when the
+assignments are reversed.
+
+Summing over $q$ residues per orientation and both orientations,
+the cost is at least
+\[
+ \frac{4s}{3}\,(x+1-x)\sum_{j=0}^{J-1}4^{-j-1}-o(s)
+ =\frac{4s}{9}(1-4^{-J})-o(s).
+\]
+Here $J$ is fixed before taking limits. Letting $J$ increase
+proves (2). This covers moving target progressions by the
+subsequence argument, with no regularity required of the holes.
+\paragraph{Fixed length improvement.}
+In fact take $J$ minimal with $u=4^{-J}\le\epsilon$.
+The unused interval $(x-ux,x+u(1-x))$ has length $u$.
+It lies strictly within the limiting progression span as that
+span has length at least $3\epsilon$. Pair residue classes
+$v\bmod 6q$ of one retained row inside this interval with
+$2d-v\bmod 6q$ of the other, bijectively.
+All pairwise midpoints are integral, in the progression for
+large $n$, and congruent to $d$ modulo $3q$. By (3) applied
+to the two survivor sets, their smaller size is $o(s)$ in each
+pair. Thus the extra charge is $(2/3)us-o(s)$ by (1).
+Since $u>\epsilon/4$, the cost divided by $s$ is at least
+$4/9+2u/9-o(1)\ge4/9+\epsilon/18-o(1)$.
+\newpage
+\section*{Application at a hypothetical isolated cutoff}
+Assume exactly the joint17 cutoff for $k=3$. Put $a=N/T$,
+$\delta=m/N$, $f=2/3$. The inputs from joint17 and shelf17 are
+\[
+ r(t)=(1+o(1))f\delta t,\quad
+ 2M(t)=(1+o(1))r(t)
+\]
+for $t/a$ in fixed compact intervals above $1/f$, where $r$ is
+the free number and $M$ the maximum induced matching size.
+The matching assertion follows from joint17 (lines 185--207), using
+denominator-two score saturation and the deletion argument there.
+Also $r(b)\sim\delta b$ for $a/2\le b\le a$.
+
+Fix any such integer $b$, set $n=3b$, and first fix $Q\ge1$.
+Choose $P$ divisible by every $3q$ with $q\le Q$. Work in
+$[5Pn]$ with a maximum induced matching. For each $p=3q$ in
+the list, cut the rows modulo $p$ at a common physical position
+$z\in[2Pn,(2P+1)n]$. Every normalized piece has length at
+least $2n-O(1)$ and at most $5Pn$. Their rank sum is
+$f\delta(5Pn)+o(\delta n)$ uniformly at fixed $P$.
+Deleting one per internal label leaves each piece free. If $g$
+labels cross pieces, the retained total is twice the matching
+size plus $g$. Hence $g=o(\delta n)$ and every retained count
+equals its piece rank up to $o(\delta n)$. There are consequently
+$f\delta z/(2p)+o(\delta n)$ whole labels in each prefix row.
+
+Keep just labels wholly within $[2Pn,(2P+1)n)$ lying in one
+residue modulo $P$. The loss from the last requirement is
+$o(\delta n)$ by the same cut with $p=P$. Subtracting the prefix
+counts shows that in each residue mod $p$ the whole labels within
+any subinterval of that block of length $l$ number
+$f\delta l/(2p)+o(\delta n)$, since labels straddling a boundary
+are negligible. Translate to $[n]$. Thus $s\sim\delta n/3\sim r(b)$,
+and keeping any two sites per label gives (1).
+A diagonal choice letting $Q$ grow sufficiently slowly gives a
+single sequence satisfying all fixed moduli. This uses no
+neighboring exceptional length.
+
+\paragraph{Remaining gap.}
+For this sequence any deletion plan costing at most $s/3$
+must leave $\omega(s)$ exterior completions in every progression
+of length at least $\epsilon n$ in the target row. Indeed apply
+(2) to all unblocked exterior sites, counting $O(s)$ original
+sites as additional holes. This allows a vanishing fraction of
+the progression. A sufficiently irregular target could still
+give a cheap cut. No fixed-factor gap or exclusion of the cutoff
+follows.
+\newpage
+\input{sharp}
+\end{document}

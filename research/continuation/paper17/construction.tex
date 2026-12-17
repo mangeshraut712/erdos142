@@ -1,0 +1,291 @@
+\section{Recursive construction}\label{construction}
+Represent coordinates by real numbers, reduced modulo four only when
+forming torus points or testing midpoint equations. Write $x_+=\max(x,0)$.
+All terminating decimals in the construction are exact rationals.
+If $B$ is a block, its slice at $t$ consists of the remaining coordinates
+when the outermost coordinate equals $t$. An input at $t$ uses that
+slice, replacing the outer coordinate by its specified lift.
+For each recurrent family $B_j(v)$, $-1\le v\le1$, we will exclude
+the following configuration. Take $x,y,z$ at respective indices with
+$v_x+v_z=2v_y$ over the reals and with $x+z=2y$ on the torus.
+A \emph{positive wrap} is the equality
+$w_x+w_z=4+2w_y$ on their outer representatives. The exclusion
+applies also to coincident endpoints.
+
+List coordinates from outside to inside, starting with the
+last. Our three cuts are
+\[
+ W(v,w)=0.510+1.5w-0.1v,\qquad V(w)=0.564+1.414w,\qquad
+ U(w)=0.676+1.169w .
+\]
+Put $e=10^{-18}$, $\gamma=10^{-9}$, $C=1.886$.
+We use three recurrent families $T_j,P_j,Z_j$. They have
+outer representatives $0\le w<3$ except that $P_j$ also
+allows $-0.41<w<0$. The notation for an input at $t$ means
+the slice on that representative of its last coordinate.
+
+\paragraph{Initial dimensions.}
+Let $F_0$ be a singleton, $F_j=[0,2)^j$ for $1\le j\le4$,
+and $T_1(v)=P_1(v)=Z_1(v)=[0,2)$. For $j=2$ use cut
+$c(v,r)=0.5+r$ for all three families. For $j=3$ use $W$ for
+$T_3=P_3$ and $V$ for $Z_3$, ignoring the first argument for $V$.
+With remaining coordinates $u$ after $w,t$, use the following two parts.
+\begin{itemize}
+\item For $1+e\le w<3$, require $(t,u)\in T_{j-1}(w-2)$ in
+outer-first order, with $t\ge c(v,w-2)$.
+\item For $0\le w<1$, put $b=\min(2,c(v,w))$ and take
+$\max(0,b-1)\le\tau<b$, $|\tau-1|\ge e$.
+Use both $t=\tau$ and $t=\tau+2$. When $\tau<1$ require
+$(\tau,u)\in T_{j-1}(w)$, and otherwise require $u\in F_{j-2}$.
+\end{itemize}
+There are no negative representatives in these dimensions.
+\paragraph{Recurrent families in dimension $j\ge4$.}
+Write $w,t,s,a,b$ for the successive coordinates when present.
+Use cut $c=W$ for $T_j,P_j$ and $c=V$ for $Z_j$, suppressing
+the first argument of $V$. The high part of each family has
+$1+e\le w<3$. All remaining coordinates together belong
+to $P_{j-1}(w-2)$, with $t\ge c(v,w-2)$.
+
+At $0\le w<1$ put $h=2-c(v,w)$. Use lifts
+$t\equiv\tau$ or $\tau+2\pmod4$ and require $|\tau-1|\ge e$.
+For $Z_j$, and for the other two families at $h\ge0.114$,
+use
+\begin{equation}\label{geom:mainwindow}
+         c(v,w)-1\le\tau<c(v,w)
+\end{equation}
+on both lifts. Only from $j=10$ are $\tau<0$ allowed,
+and then require $\tau\le-e$. For $T_j,P_j$ at $h<0.114$
+use instead
+\begin{equation}\label{geom:mainoffset}
+ \begin{aligned}
+ t&=\tau,   &0.772+h+\gamma&\le\tau<C,\\
+ t&=2+\tau, &1-h&\le\tau<C.
+ \end{aligned}
+\end{equation}
+Divide $[-0.110,0.114)$ into intervals of length $\gamma$.
+For $T_j,P_j$ discard the low slices where $h$ lies within
+$10^{-22}$ of a dividing point, including the outside ends
+and both sides of each dividing point. At fixed $v,w$
+the window determines the real $\tau$ and the lift uniquely.
+
+For $\tau<0$ take the input $P_{j-1}(w)$ at $\tau$, and for
+$0\le\tau<1$ take $T_{j-1}(w)$ at $\tau$. At $\tau>1$ use
+the free input $F_{j-2}$ in $T_j,Z_j$. In $P_j$ use $F_{j-2}$
+on the upper lift and its subset $F_{j-2}^{(\tau)}$ defined
+below on the lower lift. On both of these free lifts in $P_j$
+translate the last coordinate $s_0$ of the input to
+$s\equiv s_0+d(\tau)\pmod4$, where
+\begin{equation}\label{geom:maind}
+     d(t)=1.5(t-C)+0.410,\quad A(t)=2.15t-2.9185,\quad
+     \delta_0(t)=(d(t)-0.140)_+ .
+\end{equation}
+
+In $P_j(v)$ only, also allow $w<0$ with
+$0\le\tau<W(v,w)$, the same two lifts, and the input
+$T_{j-1}(w)$ at $\tau$. Necessarily $w>-0.41$ and
+$\tau<0.610$. Use the whole part $\tau\ge0.443$.
+Starting at $j=9$ include $\tau<0.443$ subject to the
+following conditions on the residues $\sigma,\eta,\phi$
+of $s,a,b$ in $[0,2)$. Put
+\[
+      \psi_*(y)=\max\left(0.444+1.5 y,\frac{1423+4300y}{3000}\right).
+\]
+Require
+\begin{equation}\label{geom:mainnegative}
+ \begin{aligned}
+ 0.070&\le\sigma<\min(1,0.4955+1.5\tau),&
+ \eta&<W(\tau,\sigma),\\
+ \phi&<\min(W(\sigma,\eta),\psi_*(\eta))&&\text{if }\eta<1 .
+ \end{aligned}
+\end{equation}
+Only the last inequality is conditional. These projections
+use ordinary nonnegative representatives. Indeed a negative
+representative $t'$ in \eqref{geom:mainwindow} has residue
+$t'+2\ge c+1$ for its cut $c$, exceeding both $c$ and one.
+
+\paragraph{The unrestricted set in dimension $j\ge5$.}
+For this construction alone use $w,t,s$ as outer coordinates
+and $r,a,\sigma$ for their low projections. Write
+$D(a)=(V(a)-1)_+$, $\nu=10^{-6}$. In the high part $H$
+take $w=2+b$, $1+e\le w<3$ and the input $Z_{j-1}(b)$
+at $v=t\ge U(b)$. When $v<1$ write $\sigma$ for its real
+projected coordinate of $s$ in \eqref{geom:mainwindow}.
+If also $b\ge-1/2$, retain only
+\begin{equation}\label{geom:maingate}
+ \sigma\ge D(v)+J(b,v),\qquad
+ J(b,v)=\big(0.055-0.65D(v)-0.28(v-U(b))\big)_+ .
+\end{equation}
+This excludes all negative $\sigma$ there.
+
+The other part $Y$ has $0\le r<1$ and uses
+\[
+  U(r)-1\le a<U(r),\qquad a\ge0,\qquad |a-1|\ge e .
+\]
+At $a>1$ take the input $F_{j-2}$. At $a<1$ use $Z_{j-1}(r)$
+at $a$ with its real projection $\sigma$ of $s$. Allow the
+nonnegative projections and precisely the following signed
+interval among negative ones,
+\begin{equation}\label{geom:mainterminal}
+     \ell(a)\le\sigma<-2\nu,\qquad
+     \ell(a)=\max(-0.218,V(a)-1+2\nu).
+\end{equation}
+There is no signed input here before $j=11$.
+Put $h_0=1+a-U(r)$ and, for $a<1$, $q=V(a)-\sigma$.
+The knots $(y,z)$ for a function $g$ are
+\[
+\begin{array}{c|rrrrrr}
+1000y&500&505&520&535&540&555\\
+1000z&159&151&130&111&105&88\\ \hline
+1000y&565&580&600&620&640&645\\
+1000z&77&61&41&22&4&0
+\end{array}
+\]
+Interpolate $g$ linearly and extend by zero on the right.
+For $r<1/2$ put $B(r)=\min_{(y,z)}(y-r+2rz)/(y+r)$.
+For deletion use the 31 forms $A_0+B_0r+C_0a$ in Appendix~\ref{old}.
+Set
+\[
+ H_0(r,a)=\max(0,\max(A_0+B_0r+C_0a-D(a))).
+\]
+For additions use Table~\ref{cl:planes}. At its knots $p$
+put $R_p(r,a)=\max(A_0+B_0r+C_0a)$ over its rows and
+$E_p=\max(D,R_p)$. Interpolate the values $E_p$ linearly
+in $p$, keeping convexity in $(r,a)$.
+
+The four parts of $Y$ are as follows.
+\begin{itemize}
+\item In $L$ take $w=r$, $t=a$ or $2+a$. At $r\ge1/2$
+require $h_0\ge g(r)$ and, when $a<1$,
+$\sigma\ge D(a)+H_0(r,a)$.
+\item In $Q$ take $w=2+r$, $r<1/2$, $t=a<1$ and
+$h_0\le B(r)-e$.
+\item In $Q_+,Q'$ take $w=2+r$, $r,a<1/2$, $\sigma<1$.
+In $Q_+$ use $t=a$, $h_0\ge B(r)$, $E_0(r,a)\ge\sigma+\nu$.
+In $Q'$ use $t=2+a$, $s\equiv\sigma\pmod4$ and require
+$E_p(r,a)\ge\sigma+\nu$, $p\ge q/2+\nu$ for some
+$p\in[0,1/2]$.
+\end{itemize}
+Keep both lifts of $s$ where available except in $Q'$.
+The pieces are disjoint. At $w=2+r$, $t=a$ lies below the
+high threshold, and $t=2+a$ in $Q'$ would in $H$ require
+$V(a)\le s<3$, incompatible with the indicated lift.
+The feasibility condition in $Q'$ is piecewise affine in
+one parameter and gives a Borel set.
+
+Define $F_j=H\cup Y$. For $1<t<C$ let $F_j^{(t)}$ be the
+subset obtained by the following restrictions. Drop
+$Q_+,Q'$. Write $s_0,a_x$ for the first two outer
+coordinates of $F_j$, before the translation
+\eqref{geom:maind}. Require
+\begin{equation}\label{geom:mainclip}
+\begin{aligned}
+    s_0&<1-\delta_0(t) &&\text{in }L,\\
+    s_0&<3-\delta_0(t) &&\text{in }H,\\
+    a_x&\ge A(t)+1.5(s_0-2) &&\text{in }H,Q .
+\end{aligned}
+\end{equation}
+The two edges removed have width at most $0.270$.
+For $j\le4$ set $F_j^{(t)}=F_j$.
+
+All choices are Borel jointly in the real parameters. For the
+existential test defining $Q'$, intersect each closed knot interval
+with $[q/2+\nu,1/2]$ and test its endpoints whenever nonempty.
+The two lifts differ by two modulo four, and each projected window
+spans less than two. Thus the lift and projection can be recovered
+from the point once its outer coordinates and branch are known.
+The restricted and unrestricted inputs at a common projection
+use the same translation.
+
+\section{Excluding a positive wrap}\label{wrap}
+We use a simple observation. If $u,v<3$, $y\ge0$ and
+$u+v>2y$ with $u+v\equiv2y\pmod4$, then
+\begin{equation}\label{geom:maincarry}
+             u+v=4+2y,\qquad u,v>1,\qquad y<1.
+\end{equation}
+
+The seed interval $[0,2)$ admits no positive wrap. In dimensions
+two and three such a wrap would require two high endpoints and
+a low center. Affinity of the raw cut gives
+$t_x+t_z\ge2c(v_y,w_y)>2\tau_y$, since the upper cut at
+the center is at most the raw cut. Apply \eqref{geom:maincarry}
+to get $\tau_y<1$ and a positive wrap in the preceding family
+at indices $w_x-2,w_y,w_z-2$. These have the required real
+midpoint. This is impossible by induction.
+\begin{lemma}\label{geom:mainwrap}
+The recurrent families exclude positive wraps, assuming
+this property in earlier dimensions.
+\end{lemma}
+\begin{proof}
+In such a wrap the center is low. With two high endpoints
+the indices $w_x-2,w_y,w_z-2$ have real midpoint $w_y$,
+and affinity gives
+\[
+   2\tau_y<2c(v_y,w_y)\le t_x+t_z<6<8+2\tau_y .
+\]
+Hence $t_x+t_z=4+2\tau_y$. If $\tau_y<0$, the endpoints
+and projected center lie in $P_{j-1}$, violating its
+exclusion. For $\tau_y\ge0$ use \eqref{geom:maincarry}.
+Both endpoint coordinates exceed one, where $P_{j-1}$
+and $T_{j-1}$ agree. Now use $T_{j-1}$ at the center.
+Two low endpoints have sum below two, too small for a wrap.
+
+Let $x$ be low and $z$ high. A positive wrap requires
+$w_y<0$, hence the family is $P_j$. Abbreviate the
+projections at $y$ by $\tau,\sigma,\eta,\phi$.
+We have
+\[
+ W(v_x,w_x)+W(v_z,w_z-2)=2W(v_y,w_y)+3 .
+\]
+On the upper lift $W(v_x,w_x)+1\le t_x<C+2$, so
+$4+2\tau<t_x+t_z<8+2\tau$, impossible.
+On the lower lift $W(v_x,w_x)-1.45\le t_x<C$ even
+in \eqref{geom:mainoffset}. Thus \eqref{geom:maincarry}
+forces
+\[
+ t_x+t_z=4+2\tau,\qquad
+ 1+2\tau<t_x<C,\qquad \tau<0.443.
+\]
+In particular $j\ge9$ and we have
+\eqref{geom:mainnegative}. The input at $x$ is the
+translation of $F_{j-2}^{(t_x)}$.
+
+Write $t=t_x$ and
+$u=\sigma-d(t)/2$, so $2u\ge-\delta_0(t)$.
+Undoing the translation gives $s_0+s_z\equiv2u\pmod4$.
+Since $t_z>1$ its high input gives
+\[
+ s_z\ge W(w_z-2,t_z-2)>0.581+3\tau+1.5(C-t)>2u .
+\]
+Hence $2u<s_0+s_z<6<8+2u$, forcing $s_0+s_z=4+2u$.
+In particular $s_0>1-\delta_0(t)$, so $L$ is excluded.
+Now $1<s_0<3-\delta_0(t)$ by \eqref{geom:mainclip}
+and $s_0<2.5$ in $Q$. Therefore $s_z>1$ as well.
+Only $H,Q$ remain at $x$. By \eqref{geom:mainclip},
+\begin{align*}
+ a_x+a_z
+ &\ge A(t)+1.5(s_0-2)+W(t_z-2,s_z-2)\\
+ &=A(t)+3u+0.510-0.1(t_z-2)
+   =2W(\tau,\sigma)>2\eta .
+\end{align*}
+This cancellation explains the choice of plane. Now
+$a_x+a_z=4+2\eta$ with $a_x,a_z>1$, $\eta<1$, so
+$Q$ is impossible. Write $R_0=a_x-2$ and $Q_0=s_z-2$. Both are
+less than one. Since $a_z\ge W(t_z-2,Q_0)>0.410+1.5Q_0$,
+we also have $R_0+1.5Q_0<1.590+2\eta$. Thus
+\begin{align*}
+ b_x+b_z&\ge V(R_0)+W(Q_0,a_z-2)\\
+ &=1.074+3\eta-0.086R_0-0.1Q_0\ge2\psi_*(\eta)>2\phi .
+\end{align*}
+For the two branches of $\psi_*$, first use $R_0,Q_0<1$,
+then decompose $0.086R_0+0.1Q_0$ as
+$(0.086-1/15)R_0+(R_0+1.5Q_0)/15$.
+Consequently
+$b_x+b_z=4+2\phi$, $b_x,b_z>1$, $\phi<1$.
+The endpoints are now in the high slices of $P_{j-4}$
+at indices $a_x-2,a_z-2$. The projected center is in
+$T_{j-4}(\eta)$ by \eqref{geom:mainnegative}, following
+the three ordinary projections in order. The high slices
+agree with those of $T_{j-4}$, whose exclusion contradicts
+this last wrap.
+\end{proof}
+

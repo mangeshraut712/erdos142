@@ -1,0 +1,576 @@
+% Private fragment. Depends on the two-type construction in profile_obstruction.tex.
+\section{Sharpness on induced sets at the prescribed bit scale}
+\label{sec:profile-lift}
+
+We now take $g$ to be exactly the fourth power of the bit parameter.
+The examples will be much larger relative to the extremal number
+of the containing interval. They still have vanishing relative size.
+
+\paragraph{Theorem.}
+For each $0<\delta<1$, $K\ge0$ fixed, there are lengths $N\to\infty$
+and sets $V\subseteq[N]$ such that, writing $r=\alpha(V)$,
+$b=\lceil\log_2(2N)\rceil$, $g=b^4$, one has
+\begin{align}
+ \frac{|V|}{r_3(N)},\quad\frac{r}{r_3(N)}
+   &=\exp\big(-\Theta(\sqrt{\log\log N})\big),\label{pl:size}\\
+ \liminf F_g(V)/r&>1,\label{pl:failure}\\
+ \liminf\min_{\substack{B\subseteq V\\ |B|=\lceil(1+\eta)r\rceil}}
+      \frac{e(B)}{rb^8}
+   &\ge (1-\delta)\eta\log^2(1/\eta)+K\eta\qquad(0<\eta\le1).
+   \label{pl:profile}
+\end{align}
+All tested sizes occur, and at some fixed positive excess the
+normalized minima have finite limsup.
+The statement concerns stopping, freedom and edge counts
+\emph{inside $V$}. In particular it does not contradict divergence
+at positive excess over $r_3(N)$ on the interval.
+
+There are two different tasks in passing to this scale.
+For the edges that determine the entropy cost, we need a nearly
+regular increase in the number of representations of a midpoint.
+For edges between the two endpoint classes we must prevent a
+choice of disjoint dense sets of labels from destroying the
+interaction. We use different midpoint labels for the two tasks.
+
+\subsection{Consequences of the residue construction}
+
+Use the construction in Section~\ref{sec:profile-obstruction} through
+the deletion of extra relations, with the same $n,n_0,n_1,D,D'$.
+Write $h$ for a high base label.
+Each base edge has two low endpoints $i,j$ and one high midpoint $h$.
+Call the edges on two sites of $X_1$ class one, and the crossing
+edges class two. There are at most $D$ and $D'$ edges of the
+respective classes per $h$. The total counts are at most
+$(1+o(1))cnD$ and $(1+o(1))cnD'$. In this application we strengthen
+the first inequality of \eqref{po:choices} to
+$c\epsilon^2/8>2\log(e/(\epsilon a))$.
+
+Assign weights $x_i,y_i\in[0,1]$ to $X_1,X_0$, respectively,
+zero on deleted indices. Write $\beta,\alpha$ for the averages
+over the original index sets, and
+\[
+ s_h(x)=\sum_{\text{class one }(i,h,j)}(x_i+x_j).
+\]
+We may choose the base with the following estimates uniform in
+the weights, where $B_0=1-2\epsilon$ and $\beta_P\to0$:
+\begin{align}
+ \sum_{\text{class one }(i,h,j)}x_i x_j
+    &\ge B_0 cnD(\beta-\epsilon a)_+^2-o(nD),\label{pl:baseone}\\
+ \sum_{\text{class two }(i,h,j)}x_i y_j
+    &\ge B_0 cnD'(\beta-\beta_P)_+(\alpha-\epsilon)_+
+                      -o(nD'),\label{pl:basetwo}\\
+ \sum_h(s_h(x)-2D\beta)_+&=o(nD).\label{pl:basedeg}
+\end{align}
+Indeed the good-candidate sampling proof now works for every
+$\beta\ge\epsilon a$ in class one by the strengthened union bound.
+For indicator weights it gives \eqref{pl:baseone} and
+\eqref{pl:basetwo} before deleting high labels. Deleting $o(n)$
+of them costs only the indicated errors.
+Independent rounding of the weights and Jensen's inequality
+give the same estimates on $[0,1]$. In the crossing case the two
+rounded sizes are independent.
+
+For \eqref{pl:basedeg} first take $x={\bf1}_S$.
+For every fixed $\nu>0$, \eqref{po:incidence} shows that at most
+$o(M)$ candidate sums have
+$d_{v,1}(S)>2D(\beta+\nu)$, uniformly in $S$, where $M$ here is
+the number of candidates. For a given $S$ the mean number of
+these retained is $o(n)$, so the probability of retaining at
+least $\nu n$ is $\exp(-\omega(n))$ by the binomial upper tail
+$\Pr(X\ge j)\le(e\mathbb EX/j)^j$.
+Sum over $2^n$ choices. Each of the two integer lifts of a sum
+has no more incidences than the whole sum.
+The finitely many deletions per edge can only reduce the positive
+parts. Sending $\nu$ to zero sufficiently slowly proves the claim
+for indicators, and convexity with independent rounding gives
+\eqref{pl:basedeg} for arbitrary weights.
+No new assumption is imposed on the original sequence of random
+labels.
+
+\subsection{A norm estimate for independent blocks}
+
+The following elementary estimate will be used twice.
+Suppose $R_j$ are zero-one matrices of common size $n_1\times n_2$,
+each having at most one nonzero per row and per column.
+Suppose the sum of the $R_j$ has row and column sums at most $H\ge1$.
+Let $L_j$ be independent random matrices of common size $m_1\times m_2$,
+mean zero entrywise and norm at most $A$.
+Writing $n_*=n_1m_1+n_2m_2$, one has with probability tending to
+one as $n_*\to\infty$,
+\begin{equation}\label{pl:matrix}
+ \left\|\sum_j R_j\otimes L_j\right\|
+      \ll A\sqrt H\log n_* .
+\end{equation}
+Indeed use the symmetric matrix with the displayed sum and its
+transpose in the two off-diagonal blocks. Expand the trace of its
+$2s$th power, $s=\lceil\log n_*\rceil$. A block index $j$ occurring
+just once gives zero expectation by independence. Surviving words
+therefore use at most $s$ distinct indices. There are at most
+$(2s)^{2s}$ ways to specify their equality pattern. Starting at
+a given outer site, each first occurrence allows at most $H$ choices,
+and an already specified index forces the next outer site whenever
+it exists. Each inner trace has magnitude at most the starting
+inner dimension times $A^{2s}$. Thus the expected trace is bounded
+by $n_*(2s)^{2s}H^s A^{2s}$, which proves \eqref{pl:matrix}
+by Markov's inequality. For matrices with bounded absolute row
+and column sums, we also use the elementary bound on operator norm
+by the geometric mean of the two maxima, from Cauchy--Schwarz.
+
+
+\subsection{A small alphabet with uniform pair and incidence counts}
+
+Take primes $p\equiv3\pmod4$ and $q$ tending to infinity, and a
+three-term-free set $A\subseteq[0,q/4)\cap\mathbb Z$ of size $m$.
+It is free also in $\mathbb F_q$ by the range of its representatives.
+Put
+\[
+ \rho=m/q,\qquad L=p^2m,\qquad d=(p+1)m^2/q.
+\]
+We require
+\begin{equation}\label{pl:firstparam}
+ \log(2p^2q)=o(\rho\sqrt p).
+\end{equation}
+Write $Q_0(x)=x_1^2+x_2^2$ on $\mathbb F_p^2$, an anisotropic form
+since $-1$ is a nonsquare. Let
+$A_x,B_t$ be independently chosen uniformly random invertible affine
+images of $A$ in $\mathbb F_q$, one for each $x,t\in\mathbb F_p^2$.
+Define the endpoint and midpoint alphabets
+\[
+ \mathcal L=\{(x,a):a\in A_x\},\qquad
+ \mathcal H=\{(t,h):h\in B_t\},
+\]
+both of size $L$. In these alphabets we use the ordered relations
+\begin{equation}\label{pl:relation}
+ (x,a),\ (t,h),\ (y,b)
+ \quad\text{with}\quad
+ t=(x+y)/2,\quad Q_0(x-y)=4,\qquad h=(a+b)/2.
+\end{equation}
+Here the first and third symbols lie in $\mathcal L$, the middle
+one in $\mathcal H$. Any two symbols in given positions determine
+the third. For a fixed middle symbol the endpoint pairs thus
+form a partial matching between two copies of $\mathcal L$.
+Each endpoint belongs to at most $(p+1)m=d/\rho$ such pairs
+in a fixed endpoint role.
+
+There exist choices of the alphabets for which, uniformly in
+$S,T\subseteq\mathcal L$, $R\subseteq\mathcal H$, the counts
+of \eqref{pl:relation} obey
+\begin{align}
+ \#(S,\mathcal H,T)&= Ld\left(\frac{|S||T|}{L^2}+o(1)\right),
+          \label{pl:pair}\\
+ \#(S,R,\mathcal L)&= Ld\left(\frac{|S||R|}{L^2}+o(1)\right).
+          \label{pl:inc}
+\end{align}
+In particular if $k_h$ denotes the number of ordered realizations of
+a fixed middle symbol $h\in\mathcal H$ (using $h$ now for the full
+symbol), then
+\begin{equation}\label{pl:positive}
+ \sum_{h\in\mathcal H}(k_h-d)_+=o(Ld)
+\end{equation}
+by taking $S=\mathcal L$ and $R=\{h:k_h>d\}$.
+The estimates in \eqref{pl:pair} and \eqref{pl:inc} hold also for
+tests by weights in $[0,1]$ on the two displayed subsets, replacing
+the two cardinalities by their total weights. This follows by
+integrating the two independent level-set thresholds.
+
+\paragraph{The two field circles.}
+For $a=1,4$, the set $C_a=\{x:Q_0(x)=a\}$ has size $p+1$
+for odd $p\equiv3\bmod4$.
+For $C_1$ the usual parametrization
+$((1-z^2)/(1+z^2),2z/(1+z^2))$ gives all points except $(-1,0)$
+as $z$ ranges over $\mathbb F_p$, with inverse $z=x_2/(1+x_1)$.
+Scale by two to obtain $C_4$.
+For any nonzero $v$, the number of representations of $v$
+as a sum of two points of $C_a$ is at most two. Subtracting the
+two quadratic equations gives a line, and the restriction of
+$Q_0$ to it has nonzero quadratic coefficient by anisotropy.
+At zero the count is $p+1$. Thus the sum of squared representation
+counts is at most $3(p+1)^2$.
+By character orthogonality this yields
+\[
+ \sum_{\xi\in\mathbb F_p^2}
+   \left|\sum_{v\in C_a} e^{2\pi i \xi\cdot v/p}\right|^4
+ \le 3p^2(p+1)^2 .
+\]
+The rotations with first column $(s,t)\in C_1$ and second column
+$(-t,s)$ preserve both circles. Every nonzero frequency has
+$p+1$ distinct images under these rotations since its squared
+norm is nonzero. Hence every nonconstant eigenvalue of the
+matrix $\mathbf1_{Q_0(x-y)=a}$ is $O(p^{3/4})$, using the additive
+characters as an eigenbasis.
+
+
+\paragraph{Pair estimates.}
+First allow the inner coordinates $a,b$ to range over all
+of $\mathbb F_q$. For each $t$ use the matching
+$y=2t-x$, $Q_0(x-t)=1$ on the outer coordinates.
+For the inner matrix use
+$\mathbf1_{(a+b)/2\in B_t}$. Its mean is $\rho$ entrywise
+and every row and column sums to $m$.
+In \eqref{pl:matrix} take $H=p+1$, $A=2m$ after centering.
+The error in norm is $O(m\sqrt p\log(2p^2q))=o(d)$
+by \eqref{pl:firstparam}. The mean matrix is
+$\mathbf1_{Q_0(x-y)=4}$ tensored with the all-$\rho$ matrix.
+Restricting the rows and columns to the sampled alphabets
+does not increase the norm of the error, so this works also for
+tests chosen after all the samples. For the mean matrix, the
+vectors of counts by outer coordinate have entries at most $m$
+and Euclidean norms at most $pm$. The nonconstant eigenvalues
+therefore cost at most $O(\rho p^{3/4}p^2m^2)=o(Ld)$.
+The constant eigenvalue gives the main term of \eqref{pl:pair}.
+
+For \eqref{pl:inc} take the matching between the outer coordinates
+$x,t$ given by fixing $y=2t-x$ and requiring $Q_0(x-t)=1$.
+The inner matrix at fixed $y$ is $\mathbf1_{2h-a\in A_y}$,
+now with row index $a$ and column index $h$.
+Its mean and row and column sums are the same, and these matrices
+are independent over $y$. Apply the identical norm argument with
+the outer circle $C_1$. Both events hold simultaneously with
+probability tending to one. Fix such a realization.
+
+\subsection{A large alphabet for crossing edges}
+
+Take an integer $M$ and a prime $Q\in[4M,40M]$.
+Here $M$ is a new length unrelated to the number of candidate sums.
+Take a three-term-free set $F\subseteq[0,M)\cap\mathbb Z$
+of size $f=r_3(M)$ and view it in $\mathbb F_Q$.
+Put $\mu=f^2/Q$ and assume
+\begin{equation}\label{pl:secondparam}
+ \mu\to\infty,\qquad \log(2Lf)=o(\sqrt{d\rho}).
+\end{equation}
+A uniformly random invertible affine image of $F$ includes each
+residue with probability $f/Q$ and has nonpositively correlated
+indicators at any two different residues. Indeed the affine group
+is transitive on ordered pairs of distinct points.
+Thus its intersection size with any fixed set of $f$ residues
+has mean $\mu$ and variance at most $\mu$.
+
+Choose an affine image $U$ of $F$ such that
+\begin{equation}\label{pl:thirdcap}
+ a_v=|\{u\in U:2v-u\in F\}|,\qquad
+ \sum_{v:a_v>2\mu}a_v\le2Q .
+\end{equation}
+This is possible by taking expectations, since
+$X{\bf1}_{X>2\mu}\le 2(X-\mu)^2/\mu$ for nonnegative $X$.
+For every $h\in\mathcal H$ independently take a random affine
+image $W_h$ of $F$. For each pair of small endpoint symbols whose
+middle symbol is $h$, allow pairs $(u,v)\in U\times F$ when
+$(u+v)/2\in W_h$. We claim a uniform lower bound for these
+crossing relations after removal of selected middle symbols.
+
+More precisely let $S\subseteq\mathcal L\times U$ and
+$T\subseteq\mathcal L\times F$ have relative sizes $\alpha,\beta$.
+The set of middle labels is
+$\mathcal W=\{(h,w):h\in\mathcal H,\ w\in W_h\}$.
+For some choices of all alphabets, after removing any $R\subseteq
+\mathcal W$ the number of allowed ordered pairs in $S\times T$
+with retained middle label is at least
+\begin{equation}\label{pl:crossfiber}
+ Lf d\mu\left(\alpha\beta-\frac{2|R|}{Lf}-o(1)\right)
+\end{equation}
+uniformly in $S,T,R$.
+
+To prove it, start with the matrix $C_h$ on $U\times F$ of the
+allowance condition $(u+v)/2\in W_h$. Its entrywise mean is $f/Q$.
+Every row and column count has mean $\mu$ and variance at most
+$\mu$. Zero out all rows or columns of count above $2\mu$
+and all entries with midpoint $w$ satisfying $a_w>2\mu$.
+The resulting matrix $\widetilde C_h$ has norm at most $2\mu$,
+and the expected loss of entries is at most $6f$.
+For rows and columns this uses the variance estimate for each
+of the $2f$ counts, and for the midpoint restriction it uses
+\eqref{pl:thirdcap} times $f/Q$.
+
+For each $h$ take the partial matching $R_h$ of the small
+endpoint symbols at middle symbol $h$. Apply \eqref{pl:matrix}
+with $H=d/\rho$ to the centered $\widetilde C_h$ of norm after
+centering at most $4\mu$. The norm error for the full matrix is
+\[
+ O\!\left(\mu\sqrt{d/\rho}\log(2Lf)\right)=o(d\mu).
+\]
+Thus every tested pair of subsets has error $o(Lf d\mu)$.
+Replacing the expectations by those of the untrimmed matrices
+costs at most $6f\sum_h k_h=O(Ldf)=o(Lf d\mu)$.
+The latter mean gives
+$Lf d\mu(\alpha\beta+o(1))$ by \eqref{pl:pair} applied to the
+fractions of $U,F$ used at each small endpoint symbol.
+This proves the required bound before deleting $R$.
+
+Each removed $(h,w)$ destroys at most $2\mu k_h$ pairs of the
+trimmed relation. Thus by \eqref{pl:positive} the total lost is at most
+$2\mu(d|R|+f o(Ld))$. Keeping the resulting lower bound also for
+the full relation proves \eqref{pl:crossfiber}.
+
+
+\subsection{All integer labels and their progressions}
+
+To distinguish base and small midpoint symbols use $h$ for a
+high base label and $s$ for a member of $\mathcal H$.
+Choose integer representatives starting at zero.
+For a residue $v$ modulo $j$ let a \emph{double lift} mean either
+representative of $2v$ in $[0,2j)$. Use all such lifts wherever
+indicated. In each low label below, doubling a representative
+means ordinary multiplication by two.
+
+Our integer labels are formed from the following ordered digits:
+the original base label in $[0,2P)$, a type in $\{0,1,2\}$,
+four small digits and one large digit. Use the original base
+labels before the optional final translation. For each low base
+site use every $(x,a)\in\mathcal L$ and take the small digits
+\[
+      2x_1,\quad 2x_2,\quad 2Q_0(x),\quad 2a
+\]
+with field values first represented as integers.
+The type and large digit are $0,2v$ for $i\in X_1$ with $v\in F$,
+and $2,2u$ for $i\in X_0$ with $u\in U$.
+Thus each surviving low base site gives $Lf$ labels.
+
+For each high base site take two versions. In both versions for
+each $s=(t,h')\in\mathcal H$ take independently all double lifts
+of the four small digits
+\[
+    t_1,\quad t_2,\quad Q_0(t)+1,\quad h'
+    \qquad\text{modulo }p,p,p,q .
+\]
+In the first version use type $0$ and large digit $2v$, $v\in F$.
+In the second use type $1$ and all double lifts modulo $Q$ of
+$w\in W_s$. There are $16Lf$ and $32Lf$ labels per high base
+site, respectively.
+
+Encode these digit strings in mixed radix, with the initial
+base label most significant, using successive multipliers
+$5,4p,4p,4p,4q,4Q$, and add one. The set $V_0$ thus lies in
+$[N_0]$ for
+\begin{equation}\label{pl:length}
+ N_0=2P\cdot5\cdot(4p)^3\cdot4q\cdot4Q .
+\end{equation}
+All labels are distinct. A midpoint relation holds exactly when
+it holds in every position. This follows by successive reduction
+and division since each digit second difference has magnitude
+strictly below the corresponding radix.
+
+There are no nonconstant progressions with a single base label.
+Indeed the one or two available type digits must be constant.
+In each type, reduction modulo $p$ of the first three small
+digit relations implies $x+y=2t$ and
+$Q_0(x)+Q_0(y)=2Q_0(t)$, with any common height shift canceling.
+Anisotropy gives $x=y=t$. Now the fourth small digit uses a single
+cyclically free set $A_x$ or $B_t$, and the large digit uses one
+of $F,U,W_s$, also cyclically free. A triple reducing to a single
+residue in a double lift has at most two possible values and must
+therefore be constant.
+
+The other progressions have exactly a designated base triple.
+By the type digits, class one forces a high label of the first
+version and class two one of the second version.
+The small digits then require exactly \eqref{pl:relation} because
+\[
+ Q_0(x)+Q_0(y)-2Q_0((x+y)/2)=Q_0(x-y)/2 .
+\]
+For each compatible endpoint pair the actual middle digits are
+unique lifts, namely the sums of the undoubled integer representatives.
+The large digits in class one all coincide by freeness of $F$.
+In class two the precise condition is the one in
+\eqref{pl:crossfiber}, with a unique lift of the midpoint.
+Thus all allowed pairs counted in these arguments give genuine
+integer progressions. An unordered base edge is used in just one
+endpoint order when counting the pairs.
+
+\subsection{Uniform bounds after arbitrary omissions}
+
+Write $Z=nLf$ and $L_0=96c$. The entire high part has
+$(L_0+o(1))Z$ labels, and the two low parts have
+$(a+o(1))Z$ and $(1+o(1))Z$ labels.
+Consider any set in $V_0$ of size at least
+$(L_0+a-o(1))Z$. Denote its fractions of the two low parts,
+using the original denominators $n_0Lf,n_1Lf$, by
+$\alpha,\beta$, respectively. The number of missing high labels
+is at most $(\beta+o(1))Z$.
+
+For a fixed base high site $h$, project its missing labels of
+the second version to pairs $(s,w)\in\mathcal W$ and write $R_h$
+for the set of projections. A missing lift is counted as a missing
+projection even if other lifts remain. This only decreases a lower
+bound. Apply \eqref{pl:crossfiber} on each crossing base edge and
+use \eqref{pl:basetwo} on the fractions retained over each low base
+site. Since each $h$ has at most $D'$ crossing edges and
+$\sum_h|R_h|\le(\beta+o(1))Z$, the number of class two edges is
+at least
+\begin{equation}\label{pl:crossall}
+ Z D'd\mu\left(
+ B_0 c(\beta-\beta_P)_+(\alpha-\epsilon)_+-2\beta-o(1)\right).
+\end{equation}
+The $o(1)$ errors on individual base edges are uniform, so
+summing at most $(1+o(1))cnD'$ errors has the indicated order.
+
+For class one fix the common large symbol $v\in F$.
+Let $x_i$ be the retained fraction of the $L$ small symbols at
+site $i\in X_1$ for this $v$, and let $z=n^{-1}\sum_i x_i$.
+For each high base label $h$, project its missing labels of the
+first version at $v$ to $\mathcal H$. Write $r_h$ for the fraction
+of the $L$ symbols in this projection and $w=n^{-1}\sum_h r_h$.
+On the class one base edge $(i,h,j)$, \eqref{pl:pair} gives
+$Ld(x_i x_j+o(1))$ pairs before the middle omission.
+By \eqref{pl:inc} the omitted pairs are at most
+$Ld(r_h\min(x_i,x_j)+o(1))$ using either endpoint.
+Thus the total number at this $v$ is at least
+\begin{align*}
+ Ld\left(
+  \sum_{\text{class one }(i,h,j)} x_i x_j
+       -\tfrac12\sum_h r_h s_h(x)-o(nD)\right)
+ &\ge Ld\,cnD\left(
+ B_0(z-\epsilon a)_+^2-zw/c-o(1)\right).
+\end{align*}
+Here we used \eqref{pl:baseone} and \eqref{pl:basedeg}.
+For $z,w\ge0$ one has
+\[
+ \big[B_0(z-\epsilon a)_+^2-zw/c\big]_+
+ \ge B_0\left(z-2\epsilon a-\frac{w}{B_0 c}\right)_+^2 .
+\]
+Indeed if the right side is positive, expansion of the left
+expression before truncation gives
+$B_0 z(z-2\epsilon a-w/(B_0 c))+B_0(\epsilon a)^2$.
+Otherwise nonnegativity suffices. The edge count is nonnegative,
+so the positive part costs no more than the existing error.
+
+Averaged over $v$, $z$ has mean $\beta$ and $w$ has mean at most
+$\beta+o(1)$ by the total number of missing high labels.
+Jensen's inequality now gives at least
+\begin{equation}\label{pl:withinall}
+ Z cD d\left(
+ B_0\big((1-\epsilon)\beta-2\epsilon a\big)_+^2-o(1)\right)
+\end{equation}
+class one edges, using $1/(B_0 c)\le\epsilon$ by \eqref{po:choices}.
+In the other direction the total number of class one edges in
+$V_0$ is at most $(1+o(1))Z cD d$ by \eqref{pl:pair}.
+
+
+\subsection{The scales, the profile and the relative density}
+
+As before take $\epsilon=\delta/100$, $\tau=e^{-u}$ and $c=u^4$
+for a large fixed $u$. This time put
+\[
+ a=L_0\tau,\qquad
+ d_*=\frac{(1-\delta/4)u^2}{4cL_0\tau}.
+\]
+Here $L_0=96c$. All the preceding fixed-constant requirements,
+including the strengthened \eqref{po:choices} and $a<1$,
+hold for large $u$.
+
+Take a sequence of primes $p\equiv3\bmod4$ tending to infinity.
+Infinitely many exist since four times any product of such primes
+minus one has a new prime factor congruent to three modulo four.
+Fix a large absolute constant $C_*$, and choose the prime $q$
+between $X=\exp((\log p/C_*)^2)$ and $10X$, and the prime $P$
+between $\log p$ and $10\log p$.
+The fixed-ratio prime intervals here and below follow for example
+from the elementary central binomial coefficient estimates.
+Use a digit-sphere set for $A$ with
+$m/q\ge\exp(-C_0\sqrt{\log q})$ for a fixed absolute $C_0$.
+Taking $C_*>2C_0+2$ ensures \eqref{pl:firstparam}.
+Now put
+\[
+ x=(Dd/d_*)^{1/8},\qquad M=\lfloor2^x\rfloor,
+\]
+and take $Q$ and the large alphabets as specified above.
+We have $\log p=(C_*+o(1))\sqrt{\log q}$,
+$d=q^{1+o(1)}$, $x=q^{1/8+o(1)}$.
+The elementary digit bound gives $f\ge M\exp(-O(\sqrt{\log M}))$,
+so $\mu=M^{1-o(1)}$. Since $\log(2Lf)=O(x+\log q)$ and
+$d\rho=q^{1+o(1)}$, \eqref{pl:secondparam} follows.
+
+We give $V_0$ an auxiliary disjoint interval to ensure every test
+size is available. Use
+\[
+ V=V_0\ \cup\ (4N_0+[2|V_0|]),\qquad N=6N_0 .
+\]
+The gap between the two parts excludes any crossing progression.
+By \eqref{pl:length}, $\log_2 N=x+O(\log q)$, so with the prescribed
+integer $g=b^4$ we have
+\begin{equation}\label{pl:ratios}
+ G=g^2=b^8,\qquad
+ Dd/G\longrightarrow d_*,\qquad D'd\mu/G\longrightarrow\infty .
+\end{equation}
+In particular $G=o(Z)$ and $g\to\infty$.
+
+Every set of $O(ZG)$ edges takes only $o(Z)$ sites from the
+auxiliary interval, whose length is $\Theta(Z)$.
+For completeness, Roth's theorem $r_3(n)=o(n)$ implies that
+a fixed positive density $\theta$ in an interval of length $Y$
+gives $\gg_\theta Y^2$ edges. Choose $j$ fixed with
+$r_3(j)<\theta j/4$. For each step
+$1\le t\le \theta Y/(4j)$, the total number of incidences with
+the given set over all $j$-term progressions of this step is at
+least $j(\theta Y-(j-1)t)$. Thus at least $\theta Y/2$ such
+progressions contain an edge, and each edge occurs at most $j^2$
+times by specifying the positions of its first two sites.
+This proves the assertion. One can omit the auxiliary interval
+entirely if empty minima are allowed.
+
+All high sites and the sites of $X_0$ give a free set in $V_0$.
+Conversely if a set in $V$ has size at least
+$(L_0+a+\xi)Z$ for some fixed $\xi>0$ and is free, we have
+$\beta\ge\xi/2$ eventually. By \eqref{pl:crossall} it must
+have $\alpha<2\epsilon$, since $B_0 c\epsilon>2$.
+Consequently $\beta\ge(1-2\epsilon)a-o(1)$ and
+\eqref{pl:withinall} contradicts freeness. Hence
+\begin{equation}\label{pl:r}
+ r=(L_0(1+\tau)+o(1)) Z .
+\end{equation}
+All sizes up to $\lceil 2r\rceil$ occur eventually since
+$|V|=3|V_0|$ and $r\le |V_0|+o(Z)$.
+
+For any fixed $\eta>0$ a tested set of $O(rG)$ edges again has
+$\beta$ bounded away from zero and must have $\alpha<2\epsilon$
+by \eqref{pl:crossall} and \eqref{pl:ratios}. Thus
+\[
+ \beta\ge L_0((1-2\epsilon)\tau+(1+\tau)\eta)-o(1).
+\]
+In \eqref{pl:withinall} this gives the lower bound for the liminf
+in \eqref{pl:profile}
+\[
+ \frac{B_0(1-5\epsilon)^2(1-\delta/4)}{1+\tau}
+     \ \frac{u^2(\tau+\eta)^2}{4\tau}.
+\]
+The same comparison with $x'=\eta/\tau$ as in the proof of
+\eqref{po:profile} proves \eqref{pl:profile}, since
+$(1-2\epsilon)(1-5\epsilon)^2(1-\delta/4)>1-\delta$.
+At $\eta=\tau$ there are enough high and $X_1$ sites by
+$L_0((1+\tau)^2-1)<1$, and they contain only class one
+edges. The total upper estimate following \eqref{pl:withinall}
+proves the finite-limsup assertion.
+
+For the entropy test put weight $z_H=1+(1+\epsilon)\tau$ on high
+sites, weight $z_1=2L_0\tau/u$ on the sites from $X_1$, and zero
+elsewhere. The entropy divided by $L_0 Z$ is
+\[
+ -z_H\log z_H+\frac{z_1}{L_0}\log(1/z_1)+o(1)
+ =\big(1-\epsilon+O(\log u/u)\big)\tau+o(1).
+\]
+The edge cost divided by $G L_0 Z$ is at most
+\[
+ (1+o(1))\frac{c Dd}{L_0 G}z_H z_1^2
+ =\big((1-\delta/4)z_H+o(1)\big)\tau .
+\]
+For sufficiently large fixed $u$ the weights are feasible eventually.
+Their mass is at least $(z_H-o(1))L_0 Z$,
+so \eqref{pl:r} and the stopping lower estimate from the entropy
+budget give \eqref{pl:failure}.
+
+Finally $\log\log N\sim(\log q)/8$.
+By covering $[N]$ by intervals of length $M$,
+$r_3(N)\le\lceil N/M\rceil f\ll P p^3 q f$.
+Since $Z=np^2 m f$, this gives
+$r/r_3(N)\ge\exp(-O(\sqrt{\log q}))$.
+For the reverse comparison put $j=\lfloor N/(2M)\rfloor$,
+so $j\asymp Pp^3q$ and $\log j\sim\log q$.
+The product of the large alphabet $F$ and a digit-sphere set at
+length $j$, in radix $2M$, gives
+\[
+ r_3(N)\ge f j\exp(-C_1\sqrt{\log j})
+\]
+for an absolute $C_1$. Since $n\le P$, $m\le q$ and
+$|V|\ll Z$, increasing the fixed $C_*$ above $C_1+2$ proves
+$|V|/r_3(N)\le\exp(-\Omega(\sqrt{\log q}))$.
+This proves \eqref{pl:size} and completes the construction.
+

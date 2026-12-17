@@ -1,0 +1,114 @@
+% Fragment. Requires amsmath and amssymb. The typography is independent of the host's theorem counters.
+\section{A finite necessary bound from forbidden extensions}\label{sec:forbidden-extensions}
+
+Let $H$ be a simple $k$-uniform hypergraph on a finite vertex set $V$,
+where $k\ge 2$. For $B\subseteq V$ write $e(B)$ for the number of edges
+inside $B$, $M=|B|$, and $A_i(B)$ for the number of ordered $i$-tuples
+of distinct vertices in $B$ spanning no edge. Put $A_0(B)=1$.
+For $g\ge1$ choose \emph{any} integer $t\ge1$ with
+$A_t(V)\le(gt)^t$. Write $F=(g+1)t$ and define
+$(i)_j=i(i-1)\cdots(i-j+1)$, with value zero for $j>i$.
+Whenever $(i)_{k-1}=0$ a term involving $A_{i-k+1}$ is interpreted
+as zero. No bounded-degree hypothesis is used.
+
+\paragraph{Ordered extension inequality.}
+For each $0\le i\le M$,
+\begin{equation}\label{eq:extrec}
+ A_{i+1}(B)\ \ge\ (M-i)A_i(B)
+              - k e(B)(i)_{k-1}A_{i-k+1}(B).
+\end{equation}
+To see this, append a fresh vertex to an independent ordered $i$-tuple.
+There are $(M-i)A_i$ attempts. A rejected attempt specifies at least
+one new edge, the appended vertex in that edge, and the positions in
+the previous tuple of its $k-1$ other vertices. There are at most
+$e(B)k(i)_{k-1}$ such choices. The remaining entries in their original
+order form an independent tuple of length $i-k+1$. Each such description
+determines at most one rejected attempt. Overcounting rejections has
+the required sign.
+
+\paragraph{A linear bound.}
+For every $B\subseteq V$,
+\begin{equation}\label{eq:extlinear}
+ F\ \ge\ M+1-\frac{k e(B)(t-1)_{k-1}}{(gt)^{k-1}}
+     \ \ge\ M+1-\frac{k e(B)}{g^{k-1}} .
+\end{equation}
+In fact failure of the first inequality gives $M\ge t$. Induct on
+$i<t$ to obtain $A_{i+1}>gt A_i>0$. The previous inequalities give
+$A_{i-k+1}/A_i\le(gt)^{1-k}$ when $i\ge k-1$, so
+\eqref{eq:extrec} gives the next one using $i\le t-1$.
+This contradicts $A_t(B)\le A_t(V)\le(gt)^t$. In particular
+$F\ge1+(1-D/g^{k-1})M_D$ whenever $M_D$ is the largest size with
+maximum induced degree at most $D$.
+
+\paragraph{A nonlinear bound.}
+Put $C=(M-t+1)/(gt)$ and suppose $C>1$. On $0\le q\le 1/(k-1)$ set
+\[
+ H_k(q)=\log(1+q)-\frac{k-1}{k}q,\qquad P_k(q)=\frac q{(1+q)^k}.
+\]
+Both functions increase strictly on this interval, as seen by
+differentiation. Define $q(C)$ to be the largest $q$ in this interval
+with $H_k(q)\le \log C$. Then
+\begin{equation}\label{eq:extphi}
+ \frac{e(B)}{g^k t}>\Phi_k(C),\qquad
+ \Phi_k(C)=\frac{C^k}{k}P_k(q(C)).
+\end{equation}
+In particular when $C\ge\frac{k}{k-1}\exp(-1/k)$ the right-hand
+side is $C^k(k-1)^{k-1}/k^{k+1}$. When $k=3$ the coefficient is
+$4/81$.
+
+To prove \eqref{eq:extphi}, abbreviate $q=q(C)>0$. For $0\le s\le1$
+there is a unique $q_s\in[0,q]$ with
+$P_k(q_s)=s^{k-1}P_k(q)$. The positive, strictly decreasing function
+$\lambda(s)=C/(1+q_s)$ satisfies
+\[
+ \lambda(s)^{k-1}\big(C-\lambda(s)\big)
+       =C^k P_k(q)s^{k-1}.
+\]
+If the claimed bound fails, we show for each $0\le i<t$ that
+$A_{i+1}/(gt A_i)\ge\lambda(i/t)$. The earlier ratios are at least
+$\lambda(i/t)$ since $\lambda$ decreases. For $i\ge k-1$ we thus have
+$A_{i-k+1}/A_i\le(gt\lambda(i/t))^{1-k}$. Upon division by $gt A_i$,
+the loss in \eqref{eq:extrec} is at most
+\[
+ \frac{k e(B)}{g^k t}\frac{(i/t)^{k-1}}{\lambda(i/t)^{k-1}}
+ \ \le\ C-\lambda(i/t).
+\]
+The same bound holds for the zero loss when $i<k-1$, and the main
+term is at least $C$. This proves the induction starting at $A_0=1$.
+
+To evaluate the integral, substitute $s=(P_k(v)/P_k(q))^{1/(k-1)}$
+and integrate by parts. The substitution is absolutely continuous
+on $[0,q]$, including the endpoint where its derivative can vanish.
+The singularity at zero when $k>2$ is integrable. One gets
+\begin{align*}
+ \int_0^1\log\lambda(s)\,ds
+ &=\log C-\log(1+q)
+   +P_k(q)^{-1/(k-1)}
+        \int_0^q\frac{v^{1/(k-1)}}{(1+v)^{1+k/(k-1)}}\,dv\\
+ &=\log C-\log(1+q)+\frac{k-1}{k}q\ \ge\ 0 .
+\end{align*}
+The last antiderivative is
+$\frac{k-1}{k}(v/(1+v))^{k/(k-1)}$.
+The left Riemann sum divided by $t$ is strictly larger than the
+integral by strict decrease. Multiplying the ratio estimates now gives
+$A_t(B)>(gt)^t$, the required contradiction.
+
+\paragraph{Consequence for progressions.}
+For fixed $k\ge3$ let $r=r_k(N)$, let $g=g(N)\to\infty$, and suppose
+the first-crossing statistic satisfies $F_g/r\to1$ along a sequence.
+For $\eta>0$ fixed and $M=\lceil(1+\eta)r\rceil\le N$, we have
+$C\to1+\eta$ and $gt/r\to1$. The continuity of $\Phi_k$ on $(1,\infty)$
+and \eqref{eq:extphi} imply
+\[
+ \liminf \ \min_{|B|=M}\frac{e_k(B)}{r g^{k-1}}
+ \ \ge\ \Phi_k(1+\eta).
+\]
+Near $\eta=0$, $q=k\eta+k(k^2-1)\eta^2/2+O_k(\eta^3)$ follows from
+$H_k(q)=\log(1+\eta)$ and $H_k'(0)=1/k$. Consequently
+\[
+ \Phi_k(1+\eta)
+   = \frac{q}{k}\exp(-(k-1)q)
+   =\eta-\tfrac12(k-1)^2\eta^2+O_k(\eta^3).
+\]
+These are necessary finite-coefficient lower bounds. They do not imply
+divergence after normalization.

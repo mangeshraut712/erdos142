@@ -1,0 +1,113 @@
+\section{A midpoint bound for every small-shift law}\label{ph:arbit}
+
+The midpoint argument gives a stronger uniform conclusion if the
+middle term is allowed to move over a slightly wider set. The law of
+the small shifts is entirely arbitrary, including laws chosen after
+the input is fixed. We record an explicit price improvement as well.
+
+\subsection{A direct correlation inequality}
+
+As before let $B$ be regular on $\Gamma$ at widths $v$, using
+regularity parameter $\tau$ and tolerance $\varepsilon=10^{-12}$.
+Take a regular neighborhood $M_0$ on the same list at widths
+$w_0\le \tau v/8$. With $\mathcal M\subset M_0$ suppose
+\[
+ \gamma=\frac{|\mathcal M|}{|M_0^+|}>0,\qquad
+        x,y\in A,\quad x+y\in\mathcal M\ \Longrightarrow\ x=y,
+        \qquad A\subset B^- .
+\]
+Work on an odd cyclic group. Let $\psi$ be supported on $A$ with
+$0\le\psi\le e^L$, $[\psi]=1$, and set $d=e^{2L}/|B|<1$.
+For any law $P$ supported on $B(\Gamma,\tau w_0/4)$ and any
+positive odd integer $q$,
+\begin{equation}\label{ph:alllaws}
+     b_q(P;\psi)^q
+           \ge 1-\gamma+\frac{\gamma}{2}
+                    \big((2-d)^q+d^q\big).
+\end{equation}
+
+Indeed let $P_0=P*\widetilde P$. There is a translate parameter
+$t\in M_0^+$ for which $P_0(\mathcal M-t)\ge\gamma$. For every
+$h$ in the support of $P_0$ we have $\mathcal M-h\subset M_0^+$,
+so averaging over $t$ proves this assertion. Also $h$ and $t+h$
+use at most $\tau$ of the old widths of $B$. With $f=\psi-1_B$
+take
+\[
+   X_t(h)=[f(x)f(t+h-x)]_x,\qquad
+           Z(h)=[f(x)f(x+h)]_x .
+\]
+As before $X_t(h)\le -1+d$ whenever $t+h\in\mathcal M$ and
+$h$ is in the support of $P_0$. The absolute Fourier coefficients
+of $X_t$ are those of $Z$, since translation introduces only phases.
+Hence for every positive even $j$,
+\[
+      {\rm E}_{P_0}Z^j\ge {\rm E}_{P_0}X_t^j
+                                    \ge \gamma(1-d)^j .
+\]
+All odd moments of $Z$ under $P_0$ are nonnegative. The uncentered
+autocorrelation of $\psi$ is at least $1+Z$ on this support.
+Since the outer power $q$ is odd, we may raise that inequality
+to power $q$ even at points where $1+Z<0$. In the expectation
+use the constant and every positive even-degree term. The binomial
+sum gives \eqref{ph:alllaws}.
+
+\subsection{Consequences for selection}
+
+Suppose $|B|\ge e^{4L}$ and $\gamma\ge e^{-L}/2$. Let $q$ be
+the least odd integer at least $3L$. Uniformly for the input
+and law above we have
+\begin{equation}\label{ph:univcost}
+  \log b_q(P;\psi)\ge\log 2-\tfrac13-o(1)\ge .359
+\end{equation}
+for sufficiently large $L$. There is a law $P'$ satisfying
+\[
+ P'\le e^{qL}P,\qquad
+           \log[(\psi*P')^2]\ge .358 .
+\]
+For this use CB Section 3 at order $q$ with two copies. In its
+notation $a_W$ is the normalizing mean, the product weight is
+bounded by one, and the new pair law is obtained by biasing the
+experiment by $a_W^2$. Writing $b=b_q(P;\psi)$, the probability
+in this biased experiment of $a_W<e^{-qL}$ is at most
+\[
+     \frac{e^{-2qL}}{((\beta/\beta_+)e^{-2L}b)^q}
+                  \le ((1+\varepsilon)/b)^q=o(1).
+\]
+The averaged pair probability of a correlation smaller than
+$b e^{-.0005}$ is at most $e^{-.0005q}$. By Markov we can therefore
+take a posterior law $P'$ with the prescribed domination and
+failure probability at most $e^{-.00025q}$. Integrating the
+correlation proves the second bound.
+
+For the interval setup in Section~\ref{ph:weightAP}, take $M_0$
+regular from initial widths $\tau v/8$. Use $V_o$ with initial
+widths $\tau w_0/8$, then $V$ as before. In the choice of center
+replace the second average there by the uniform average of
+$I(z+h/2)$ for $h\in M_0$ and test $M_0/2$ instead of $V/2$.
+The same upper and mean bounds hold, and we can take
+$\mathcal M=\{h\in M_0:I(z+h/2)=1\}$ with
+$\gamma\ge .999a/(1+\varepsilon)>e^{-L}/2$. All comparisons
+of the inherited widths remain polynomial. In particular the
+initial moment now holds for \emph{every} law on $V_o$, even
+for a singleton, with the identical choice of center and all
+weighted inputs.
+
+One may in this version of the local alternative take
+\[
+             H=10 L^2,\qquad J=HL^{-\omega}.
+\]
+Indeed, apply the biased experiment starting at $\mu_V$ and
+impose also the initial collision bound $R(P')\le .001J$
+from TC (12). Its failure probability is still $o(1)$ when
+$q\log b_q(\rho;\psi)\le10^{-4}J$. The starting two-price
+score is at least
+\[
+          .358-\frac{qL+\log2}{10L^2}-.001>.044
+\]
+eventually. This verifies the changed initialization without
+altering the later estimates. The size of the large-prior threshold
+remains $\gg L^{1-\omega}$, and the lower price conditions in
+the two inverse theorems still hold for sufficiently large $L$.
+This changes constants, leaving the outstanding weighted case
+and the power in the interval problem open.
+

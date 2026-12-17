@@ -1,0 +1,164 @@
+% Fragment. Uses amsmath and amssymb. References to lemma numbers concern the 13 December note.
+\section{An exact localization for one stopping statistic}\label{sec:localized-single}
+
+Let $A_j(U)$ count ordered independent $j$-tuples in $U$ with distinct
+entries, and write $F_g(U)$ for the corresponding stopping statistic
+using the \emph{same} value of $g$ for all $U\subseteq V=[N]$.
+Write $r=r_k(N)$, $h=k-1$, $g\to\infty$ and $g=o(r)$, with $k\ge3$
+fixed. For the empty set put $F_g(\varnothing)=g+1$, as given by
+the first crossing. This section uses the dilation bound and the
+record procedure of Lemmas 3 and 4 in the 13 December small-set paper.
+
+\paragraph{Theorem.}
+The following three properties are equivalent along any prescribed
+infinite sequence.
+\begin{enumerate}
+\item $F_g(V)/r\to1$.
+\item For every fixed $C>0$,
+\[
+ \sup_{\substack{B\subseteq V\\ \Delta(B)\le C g^h}}
+       F_g(B)\le(1+o(1))r .
+\]
+\item For every fixed $C,\epsilon>0$, at
+$j=\lceil(1+\epsilon)r/g\rceil$,
+\[
+ \sup_{\substack{B\subseteq V\\ \Delta(B)\le C g^h}}
+       A_j(B)^{1/j}\le(1+o(1))r .
+\]
+\end{enumerate}
+Here $\Delta(B)$ is the maximum number of induced progressions through
+a site. In (2) and (3) one may replace the condition on $B$ by
+$e(B)\le C r g^h$. All little-oh errors are uniform in the tested
+subsets for fixed constants. In (3), $A_j(B)/|B|^j$ is precisely the
+probability that $j$ independent uniform draws from $B$ are distinct
+and span no progression. The test is meaningful for $|B|>r$.
+The theorem does not assert the desired estimates for those sets.
+
+\paragraph{Projection of ordered tuples.}
+For every hereditary family the quantity $A_j(B)^{1/j}$ is
+nonincreasing in positive integer $j$. For completeness, when $A_m>0$
+take a uniform allowed ordered $m$-tuple $X$. For every $j$-subset $S$
+of its coordinates, the chain rule for entropy, followed by conditioning
+on all preceding coordinates, gives
+\[
+ \log A_j\ \ge H(X_S)
+ \ \ge\ \sum_{i\in S} H(X_i\mid X_1,\ldots,X_{i-1}).
+\]
+Here the upper bound uses support size, and the second inequality uses
+concavity of entropy under mixing the conditional laws. Sum over $S$.
+Each $i$ occurs $\binom{m-1}{j-1}$ times and $H(X)=\log A_m$,
+proving the assertion. If $A_m=0$ it is immediate.
+This also gives $A_j(B)^{1/j}\le gt_g(B)$ for $j\ge t_g(B)$.
+
+\paragraph{Easy implications.}
+Monotonicity in the ambient set gives (1) implying (2). Projection
+gives (2) implying (3) for each fixed $\epsilon>0$, since eventually
+every tested stopping index is at most $j$. Conversely (3) forces
+crossing by $j$ and implies (2) upon letting $\epsilon\downarrow0$.
+Both easy implications hold also for the edge-count test.
+
+\paragraph{Uniform control on the degree scale.}
+Assume (2). With $D_*=\lfloor g^h/2\rfloor$, the finite linear
+extension bound gives $M_{D_*}\le(2+o(1))r$. Indeed apply it within
+a set attaining $M_{D_*}$ using its own stopping index, and use its
+degree sum. Under the edge-count version, first take any subset of
+such a set of size $\lceil3r\rceil$, if available. Its edge count
+is at most $3r g^h/(2k)$, whereas the linear estimate gives
+$F_g(B)\ge 1+3r/2$, a contradiction. Thus in either case
+$M_{D_*}\le3r$ eventually. For each large fixed $C$ put
+$D=\lfloor Cg^h\rfloor$. The degree dilation bound yields
+\begin{equation}\label{eq:local-M}
+ M=M_D\le L(C)r,\qquad
+ L(C)=3\exp\!\big(K_k(1+\log(4C))^{1/\lceil\log_2 k\rceil}\big)
+       =C^{o(1)}
+\end{equation}
+as $C\to\infty$, for a sufficiently large $K_k$. Under the edge-count
+test, any set of degree at most $C g^h$ now satisfies
+$e(B)\le (C L(C)/k) r g^h$. Since the parameter in the test ranges
+over all fixed positive constants, the degree version follows.
+It remains to prove (2) implies (1) under the degree test.
+
+\paragraph{A cover by low-degree sets and disjoint records.}
+Let $\rho=C^{-1/(2h)}$ and $z=C^{1/(4h)}/g$.
+For each fixed sufficiently large $C$, all sufficiently large $N$
+admit a family of path records $(T,B)$ such that
+\begin{itemize}
+\item each independent set $I$ in $V$ has some path with
+$T\subseteq I\subseteq T\cup B$ and $T\cap B=\varnothing$,
+\item $\Delta(B)\le D$, and
+\item the sum of record weights, with paths counted with multiplicity,
+satisfies
+\begin{equation}\label{eq:local-record}
+ \log\sum_{\rm paths} z^{|T|}\le \varepsilon_C\,r/g,
+ \qquad \varepsilon_C\longrightarrow0\quad(C\to\infty).
+\end{equation}
+\end{itemize}
+
+To prove this, use the weighted shrinkage construction of Lemma 5 in
+the small-set paper with stopping size $3M/2$ and the chosen $D,z$.
+At each shrinkage step remove the union of the recorded sites before
+continuing, so unions from different steps are disjoint. The proof of
+that lemma gives the following bound on the log of the total record
+weight down to this stopping size, with $\sigma=(\binom{k}{2}/D)^{1/h}$,
+\[
+ O_k(M\sigma\log(2+z/\sigma)).
+\]
+Indeed the weighted sum over a subtree is at most the local weighted
+sum times the largest weighted sum over a child, so the same pathwise
+cost bound holds without including terminal partition functions.
+
+At a remaining set $U$ of size $s\le3M/2$ greedily select a maximal
+family of its progressions at maximum degree $D$. Let $S$ be the
+sites of selected degree $D$. Every induced edge on $U\setminus S$
+has been selected, hence $\Delta(U\setminus S)<D$.
+If $|S|\le\rho s$, append $I\cap S$ to the records and terminate at
+$B=U\setminus S$. This costs a factor at most $(1+z)^{\rho s}$.
+It covers also the empty set. Otherwise there are at least
+$\rho sD/k$ selected edges and $D\le\binom{k}{2}(s-1)$ by saturation.
+Apply the record lemma at $\alpha=\rho/k$ and $\tau=\sigma$.
+Its hypotheses $s\tau\ge1$ and $\tau\le c_k\alpha$ hold for fixed
+$C$ and large $N$. The size shrinks by a factor at most
+$1-c_k\rho/k$. Summing the geometric series bounds the additional
+log cost by
+\[
+ O_k\big(M\rho^{-1}\sigma\log(2+z/\sigma)+M\rho z\big).
+\]
+Together with \eqref{eq:local-M}, after division by $r/g$ this is
+\[
+ O_k\!\left(L(C)
+ \left(C^{-1/(2h)}\log(2+C)+C^{-1/(4h)}\right)\right)=o_C(1).
+\]
+This proves \eqref{eq:local-record}. In particular records added in
+the terminal stage are charged with their actual sizes.
+
+\paragraph{Counting at a single layer.}
+Fix $0<\epsilon<1$ and $j=\lceil(1+\epsilon)r/g\rceil$.
+A path with $u=|T|\le j$ contributes at most
+$(j)_u A_{j-u}(B)$ ordered tuples. This counts the injections assigning
+the specified recorded vertices to positions. Edges between $T$ and
+the remaining tuple are ignored only in this upper bound.
+For $u\le\epsilon r/(4g)$, property (2) and projection give
+$A_{j-u}(B)\le R^{j-u}$, with $R=(1+\epsilon/4)r$ for large $N$.
+For all paths the trivial bound is $A_{j-u}(B)\le(L(C)r)^{j-u}$.
+Take $C$ so large that $z\ge 3/g$. Then $j/R\le z$ for all large
+$N$. The combined contribution divided by $R^j$ is at most
+\[
+ \exp(\varepsilon_C r/g)
+ \left(1+L(C)^j
+       \left(3 C^{-1/(4h)}\right)^{\epsilon r/(4g)}\right).
+\]
+The large-record term in parentheses tends to zero for all sufficiently
+large fixed $C$ since $j\le3r/g$ eventually and
+$\log L(C)=o(\log C)$. The remaining multiplicative cost has log at
+most $\varepsilon_C r/g$. Taking $C$ first sufficiently large in terms
+of $\epsilon$ yields $A_j(V)\le(gj)^j$ eventually, since
+$gj/R\ge(1+\epsilon)/(1+\epsilon/4)>1$. Hence
+$F_g(V)\le(g+1)j$. Letting $\epsilon\downarrow0$ proves (1).
+
+\paragraph{Scope.}
+A sparse set larger than $r$ need not violate the localized test if
+its distinct free samples are sufficiently rare. Thus the criterion
+does not require exclusion of every such set, in contrast to critical
+supersaturation. The abstract examples in the countermodel section
+separate these implications under bounded codegree and degree dilation.
+An arithmetic proof of the localized test remains missing.

@@ -1,0 +1,183 @@
+% Private fragment, uses SPARSE_COUNTING, EXCEPTIONAL_DROPS and cut_equivalence.
+\section{An adaptive interval criterion with bounded degrees}
+\label{sec:adaptive-cut}
+
+Fix $k\ge3$ and put $r=r_k(N)$. Consider the following
+possible obstruction, with $D$ a fixed integer and $\gamma>0$
+a fixed real number. There exist disjoint $A,Y\subseteq[N]$
+such that
+\begin{align}
+ A&\text{ is free and no progression in } A\cup Y
+                \text{ meets both parts},\label{ac:split}\\
+ \Delta(Y)&\le D,\qquad |Y|>\gamma r,\qquad
+                |A|+|Y|>(1+\gamma)r,\label{ac:size}
+\end{align}
+and for \emph{every} nonempty $S\subseteq Y$ with $|S|\le\gamma r$
+there are more than $\gamma|S|$ pairwise disjoint progressions
+in $Y$ crossing from $S$ to $Y\setminus S$.
+The matching may depend on $S$. In particular $A$ may be empty.
+Write condition (A) for the exclusion of this obstruction for
+each fixed $D,\gamma$ at all sufficiently large $N$.
+
+We give an explicit statistic $L(N)$ and an upper certificate
+$U(N)$ with $L(N)\le r\le U(N)$ at every length. Under (A) they
+satisfy
+\[
+           L(N)\sim U(N)\sim r,\qquad
+           \text{evaluation cost }\exp(o(r)).
+\]
+The lower computation also outputs a free set. No rate of
+convergence in (A) enters the statistic or its stopping rule.
+This is a conditional result.
+
+Here are two sufficient conditions for (A).
+\begin{enumerate}
+\item For each fixed $D$, one has $M_D(N)\sim r$.
+Equivalently the minimum number of progressions on
+$\lceil(1+\eta)r\rceil$ sites, divided by $r$, tends to infinity
+for every fixed $\eta>0$, with the empty minimum interpreted as
+infinity. Indeed one direction follows by the degree sum. For
+the other, if at most $Cr$ progressions occur, delete all sites
+of degree above a fixed $D>2kC/\eta$ to keep more than
+$(1+\eta/2)r$ sites of bounded degree. This sufficient condition
+uses no growing factor of $\log N$. It also follows from
+$F_g(N)\sim r$ for any $g\to\infty$ by the ordered extension
+inequality.
+\item The cut condition of Section~\ref{sec:cut-criterion} at
+maximum progression degree two. By that section it applies at
+every fixed degree. Under it, delete $o(r)$ sites of $Y$ so that
+all components for the recomputed progression relation have
+size at most $\gamma r$. For each such component every progression
+crossing to the rest of $Y$ has to meet the deletion. Summing
+the sizes of the crossing matchings over components gives at
+most $kD$ times the size of the deletion, since each progression
+is counted at most $k$ times. This contradicts $|Y|>\gamma r$.
+\end{enumerate}
+As a result the criterion can tolerate bounded-degree excess on
+lengths where the small cuts are available, and a failure of such
+cuts where there is no excess. It tests the two features together
+in one induced set with the splitting property \eqref{ac:split}.
+
+\subsection{Computation and the obstruction at a rejected scale}
+
+Use the first-layer sparse tree, with $g\ge2$ integral,
+$D_g=(p_k g)^{k-1}$ and $\beta_g=\mathcal B(D_g)$ as in
+\eqref{ed:B}. Thus $M_{D_g}\le\beta_g r$ and
+$\beta_g=\exp(O_k(\sqrt{\log(2g)}))$. Take the saturation
+fraction $\delta_g$ of Section~\ref{ed:sec}, and put
+\[
+ \xi_g=\frac1{4\beta_g(1+\lceil\log_2 g\rceil)},\qquad
+ a_g=2\delta_g\beta_g+k\xi_g\beta_g,\qquad
+ \lambda_g=4k a_g .
+\]
+In particular $a_g,\lambda_g\to0$. We need only test $g$ for
+which $\lambda_g\le1/2$. For each leaf $(E,B)$ we have
+$|E|\le 2\delta_g\beta_g r$ and $\Delta(B)<D_g$.
+
+On the residual $B$ run the greedy extraction of
+Section~\ref{sc:sec}, now with threshold
+$m_B=\lceil |B|/g\rceil$ and matching allowance $\xi_g|S|$.
+Specifically, from a current set find a nonempty subset $S$
+of size at most $m_B$ whose greedy maximal crossing matching
+has size at most $\xi_g|S|$. Delete all sites in that matching
+and take a largest free subset of what remains in $S$, using
+exhaustive tests inside $S$. Remove all of $S$ from the current
+set and repeat. Resolve every choice by the natural lexicographic
+order. Write $A$ for the union of the free subsets taken,
+$Z$ for the deleted matching sites and $Y$ for the final remainder.
+The successful sets $S$ are disjoint, so
+$|Z|\le k\xi_g |B|$. At each extraction all edges crossing
+the selected cut were hit. Thus \eqref{ac:split} holds, and
+\[
+ |A|+\alpha(Y)\le \alpha(B)
+            \le |A|+\alpha(Y)+|Z|.
+\]
+For the second inequality restrict any free set disjoint from
+$Z$ to the extracted pieces and $Y$. If $Y$ is nonempty then
+$|Y|>m_B$, and it satisfies the crossing test through $m_B$
+with coefficient $\xi_g$.
+
+Take a greedy maximal matching of the progressions in $Y$
+itself, with $j$ edges, and remove all its sites. The rest is free.
+Importantly, $j\le |Y|-\alpha(Y)$, since each disjoint edge
+needs an omission. Use the two integers
+\[
+     L_g=\max\left(1,\max_{\rm leaves}(|A|+|Y|-kj)\right),
+ \qquad
+     U_g'=\min\left(N,\max_{\rm leaves}
+                       (|E|+|Z|+|A|+|Y|)\right).
+\]
+The lower sets are actual free sets by \eqref{ac:split}, and
+the upper bound follows by coverage, so $L_g\le r\le U_g'$.
+Reject this $g$ if $U_g'>(1+\lambda_g)L_g$.
+
+We show that rejection forces the stated obstruction with
+$D=D_g$ and $\gamma=\tfrac12\min\{a_g,\xi_g,1/g\}$.
+If $U_g'>(1+2a_g)r$, a maximizing leaf has
+$|A|+|Y|>(1+a_g)r$ since $|E|+|Z|\le a_g r$.
+Otherwise rejection implies
+\[
+   L_g<\frac{1+2a_g}{1+4k a_g}r
+      \le(1-2(k-1)a_g)r,
+\]
+using $1+4k a_g\le3/2$ and $k\ge3$.
+In a leaf containing a largest free set, put
+$u=|Y|-\alpha(Y)$. We have
+\[
+ |A|+\alpha(Y)\ge(1-a_g)r,\qquad
+ L_g\ge |A|+\alpha(Y)-(k-1)u .
+\]
+These inequalities give $u>(2k-3)a_g r/(k-1)$ and consequently
+$|A|+|Y|>(1+a_g/2)r$. In either case $|Y|>\gamma r$ since
+$A$ is free, and $m_B\ge |B|/g>r/g$, so every required cut is
+tested. This proves the obstruction claim.
+
+
+\subsection{No prescribed rate of growth}
+
+Let $G(N)=\lceil\log_2(2N)\rceil^4$. Try eligible integers
+$g$ in decreasing order from $G(N)$ to two. Stop at the
+first accepted integer and use $L(N)=L_g$, $U(N)=U_g'$.
+If none succeeds take the trivial certificates one and $N$.
+This specifies the statistic independently of $r$ and of all
+assertions about cuts or density drops. At each fixed eligible
+$g$, condition (A) eventually prevents rejection. Since all
+sufficiently large fixed $g$ are eligible, under (A) the accepted
+integer $g_*(N)$ exists eventually and tends to infinity. Thus
+the relative error is at most $\lambda_{g_*(N)}=o(1)$.
+
+At a tested scale $g$ the trial bound \eqref{sc:tree} with the
+first layer of Section~\ref{ed:sec} gives cost at most
+\[
+ N^{O_k(1)}
+ \exp\!\left(\frac rg\exp(O_k(\sqrt{\log(2g)}))\right).
+\]
+The same bound includes the extraction tests. In a leaf of
+size $s=|B|\le\beta_g r$, listing all subsets of size at most
+$\lceil s/g\rceil$ and their subsubsets costs at most a polynomial
+in $N$ times $\exp(O((s/g)\log(2g)))$, by the binomial bound
+when $s\ge g$ and direct singleton tests otherwise. There are
+at most $N$ successful extractions. The successful scale and
+all rejected larger scales together satisfy the same cost bound
+with $g=g_*(N)$ and possibly enlarged constants, since
+$g^{-1}\exp(C\sqrt{\log(2g)})$ is eventually decreasing for
+fixed $C$, and $G(N)$ is polynomially bounded. This proves the
+claimed conditional cost, using $r=N^{1-o(1)}$.
+
+The growing-degree reading is also useful. Along any sequence
+of lengths and prescribed $g\to\infty$, $g\le G(N)$, a gap
+$U_g'-L_g\ge\eta r$ for fixed $0<\eta\le1$ forces
+\eqref{ac:split} with
+\[
+ |A|+|Y|\ge(1+\eta/(4k))r,\quad |Y|\ge\eta r/(4k),
+ \qquad \Delta(Y)<D_g .
+\]
+Every nonempty $S\subseteq Y$ with $|S|\le r/g$ has a crossing
+matching of size greater than $\xi_g|S|$, where
+$\xi_g^{-1}=\exp(O_k(\sqrt{\log(2g)}))$.
+Indeed either $U_g'\ge(1+\eta/2)r$, or in a leaf covering a
+largest free set $u\ge(\eta/2-a_g)r/(k-1)$ by the lower bound.
+In both cases use $a_g=o(1)$. The small-scale tests and the
+growing-degree reading concern this bracket, not the original
+first-crossing count.
+

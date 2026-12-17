@@ -1,0 +1,28 @@
+FlatBridge.lean:27:3: error: unknown tactic
+FlatBridge.lean:21:77: error: unsolved goals
+α : Type u_1
+inst✝ : DecidableEq α
+E : Finset (Finset α)
+V : Finset α
+H : ℝ
+p : α → ℝ
+x : α
+hm : mass V p = (1 - p x) * mass V (pin p x 0) + p x * mass V (pin p x 1)
+ht :
+  mass V p - edgeSum E p =
+    (1 - p x) * (mass V (pin p x 0) - edgeSum E (pin p x 0)) + p x * (mass V (pin p x 1) - edgeSum E (pin p x 1))
+⊢ H * mass V p - edgeSum E p =
+    (1 - p x) * (H * mass V (pin p x 0) - edgeSum E (pin p x 0)) +
+      p x * (H * mass V (pin p x 1) - edgeSum E (pin p x 1))
+FlatBridge.lean:106:19: error: Type mismatch
+  (hp x (inc e het hx)).left
+has type
+  0 ≤ p x
+but is expected to have type
+  p x ≤ 2 * z x
+'FlatBridge.objective_pin' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FlatBridge.pin_all' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FlatBridge.integral_score' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FlatBridge.cap_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatBridge.extraction' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FlatBridge.flat_bridge' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

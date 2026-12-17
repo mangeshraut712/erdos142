@@ -1,0 +1,391 @@
+\section{A signed projection on the low part}
+\label{geom:signedsec}
+
+The preceding construction uses negative representatives only
+through a high input. They can also be used one level earlier
+inside an ordinary low window. Here the two endpoints forced
+by a positive wrap need not both be high in the next coordinate.
+We use the entire family $P$ at the center to address this issue.
+
+\begin{theorem}\label{geom:signedinput}
+Let $\lambda_9=561868/10^6$. For every sufficiently large $N$,
+\[
+ r_3(N)\ge N\exp\left(-\sqrt{8\log(1/\lambda_9)}\sqrt{\log N}\right),
+ \qquad
+ 2.1475350187<\sqrt{8\log(1/\lambda_9)}<2.1475350188 .
+\]
+\end{theorem}
+
+\subsection{The added region}
+
+Keep the four families $T_j,P_j,Z_j,\widehat Z_j$ and the
+unrestricted sets $F_j,F_j^{(t)}$ of
+Section~\ref{geom:planesec}, with the following changes.
+In all terminal constructions omit $Q''$ and $\Theta$.
+In particular we need no fourth-coordinate hinge condition.
+Continue to use $P_{j-1}$ at every high input on cuts 0 and 1.
+
+In each of $T_j(v),P_j(v)$ for $j\ge10$ add
+\begin{equation}\label{geom:signedlow}
+\begin{aligned}
+ 0\le w<1,\qquad
+ W(v,w)-1\le\tau\le-e,\qquad
+ &t\equiv\tau\text{ or }\tau+2\pmod4,\\
+ &(u,\tau)\in P_{j-1}(w),\qquad e=10^{-18}.
+\end{aligned}
+\end{equation}
+Use the real representative $\tau$ here, even for an upper
+lift. Thus $\tau>-0.4$. For $\widehat Z_j(v)$ at $v<-1/2$
+make the same addition replacing $W(v,w)$ by $V(w)$.
+There is no such addition to $Z_j$. These new points have
+outer cut strictly below one. At fixed $v,w$ the containing
+window for $\tau$ has width one, so both the representative
+and the lift bit are unambiguous.
+
+In the negative part of $P_j$ at $w<0$ keep the original
+$0\le\tau<W(v,w)$, without a signed extension. When
+$\tau<0.456$, in addition to \eqref{geom:planecaps} require
+\begin{equation}\label{geom:signcaps}
+ \eta<W(\tau,\sigma),\qquad
+ \phi<W(\sigma,\eta)\quad\text{if }\eta<1 .
+\end{equation}
+Only the second condition is conditional. Here
+$\sigma,\eta,\phi$ continue to be residues in $[0,2)$.
+Thus the projected slices used to estimate this region are
+exactly the old nonnegative ones. Indeed a new representative
+$u<0$ in the window of cut $c$ has residue $2+u\ge1+c$,
+which is greater than both $c$ and one. It cannot supply
+$\sigma<1$ or either projection in \eqref{geom:signcaps}.
+On $\eta\ge1$ no next projection is required.
+
+\subsection{The induction on midpoints}
+
+\begin{lemma}\label{geom:signedmid}
+The modified families have the midpoint inequality and
+positive-wrap exclusion. Both unrestricted sets have the
+midpoint inequality. All potentials have an exponential
+bound in dimension.
+\end{lemma}
+
+\begin{proof}
+Take two high endpoints with a low center in
+\eqref{geom:signedlow} or its cut~1 counterpart. Write
+$c_x,c_y,c_z$ for the respective cuts at arguments
+$w_x-2,w_y,w_z-2$, with the corresponding outer parameters.
+An outer congruence forces
+$(w_x-2)+(w_z-2)=2w_y$, so $c_x+c_z=2c_y$. We have
+\[
+       2\tau_y<2c_y\le t_x+t_z<6<2\tau_y+8 .
+\]
+The sum is therefore $4+2\tau_y$. Its two endpoints in
+$P_{j-1}$, together with the projected center in that same
+family, violate the positive-wrap exclusion. For an ordinary
+center with $\tau_y\ge0$ outside the upper strip the same sum
+would give $\tau_y<1$ and $t_x,t_z>1$. There we continue
+to use agreement of the high slices with $T_{j-1}$.
+For the strip of CE~(8b) the previous proof already allows
+signed endpoints in the deeper coordinate. In its active
+region $w>0.88$ and $V(w)-1\le\tau<1$ give
+$1<W(w,\tau)<1.912$, so the inner ordinary window of the
+core used in CE~(8c) has not changed.
+
+A mixed positive wrap in the outer coordinate still requires
+a negative center. For a low endpoint $x$, use the actual
+lift $t_x$ directly. The bounds $W(v_x,w_x)-1.4\le t_x<C$
+on the lower lift and $W(v_x,w_x)+1\le t_x<C+2$ on the
+upper lift both hold for \eqref{geom:signedlow} as well.
+Lemma~\ref{geom:planeexclude} therefore forces $t_x>1+2\tau_y$
+on the lower lift. This is a free input as before.
+The argument there, with \eqref{geom:signcaps}, proves
+exclusion for the entire mixed case.
+
+For three low points on a common ordinary interval the
+coordinate $\theta=1+\tau-c$ still belongs to $[0,1)$.
+The outer coordinate forms a real progression since its
+range has width below two. The cut $c$ is affine, so
+congruence makes $\theta_x+\theta_z-2\theta_y$ even, hence
+zero. Thus $\tau$ has a real midpoint and the endpoint lift
+bits agree. With two negative endpoints in $\tau$ apply the
+potential inequality in $P_{j-1}$ at the real indices $w$.
+With two nonnegative endpoints use the old argument.
+If they have opposite signs their separation is at least
+$e$, and the coefficient of $\tau^2$ in CE~(8d) is chosen
+to cover this comparison as well. The additional restriction
+$v<-1/2$ for $\widehat Z_j$ has no effect on the comparisons
+among points that belong to it. Comparisons within or across
+the small bands and the remaining mixed and high cases use
+the previous estimates. The new potential terms cost at most
+a fixed multiple of the preceding bound plus dimension.
+
+In the terminal step $Y=L\cup Q\cup Q_+\cup Q'$ uses $Z$.
+Its low projections at cut~1 are still nonnegative and the
+hinges there are unchanged. With two high endpoints and a
+center in $Y$, the same argument as above forces both
+projected endpoints above one, where $\widehat Z$ and $Z$
+agree. If $x\in Q\cup Q_+\cup Q'$ and $z$ is high, write
+$w_x=2+r$, $w_z=2+b$ and $w_y=r_y$ or $2+r_y$. Then
+$0\le r<1/2$, $-1<b<1$, $0\le r_y<1$ imply
+\[
+              r+b=2r_y,\qquad b>-1/2.
+\]
+Hence the new part of $\widehat Z(b)$ cannot occur at $z$.
+For $x\in L$ the exponential argument uses only the outer
+coordinates, and all triples within $H$ use the potential
+inequality of $\widehat Z$ at the indicated indices.
+The retained subsets $F_j^{(t)}$ inherit the same inequality.
+\end{proof}
+
+\subsection{One negative integral used in three places}
+
+Set $\mu=\lambda_9+10^{-9}$ and retain $S=10^9$, $D=10^6$,
+$K=2000$ and $c_0=10^{-28}$. For \eqref{geom:fixedprofile}
+use these 21 values, in thousandths,
+\[
+\begin{gathered}
+  240,300,365,435,507,581,655,728,798,868,931,\\
+  988,1038,1082,1119,1150,1176,1199,1218,1234,1249 .
+\end{gathered}
+\]
+The gap times $S$ is at least $3120290$. Keep $1.420$ for
+the free floor. Use $0.563$ as an upper bound for $\mu$ in
+the negative region, including $500/(563K)$ in $\mathcal I$.
+With these substitutions compute $P^0,E,T,G$ by
+\eqref{geom:phirows} and \eqref{geom:planeseries}.
+The nonnegative intervals used there are still available
+with the same gaps and trim under \eqref{geom:signcaps}.
+The sum of the prefix sums of $E$ up to each column $j<K$
+is $2678406497092420$. The 912 values of $G$ have minimum
+$158369$, maximum $724055$ and sum $427985759$.
+For $-0.1\le w\le0$ and $0.456\le t\le0.60$ use
+\[
+      X(w,t)/S\ge1.003+0.95(t-0.5),
+\]
+with gap at least $2756279/S$.
+
+For the same step function $g$ from $G$ as before define
+\begin{align*}
+ H(v)&=\frac{S v_+^2(0.9612+0.95v_+/3)}
+                    {4\cdot1.5\cdot0.563},&
+ J(v)&=\frac{S}{3\cdot0.563}\int_0^{0.456}(v-t)_+g(t)\,dt,\\
+ L(v)&=H(v-0.456)+J(v),&
+ B(r,u)&=L(z)-L(z+1.5\min(u,0)),\quad z=0.5-0.1r.
+\end{align*}
+Let $B_*(r,u)$ denote the sum of the two separately floored
+differences in $H,J$. With arguments in millionths the
+$J$ numerator is the difference of the integers $T(q)$
+of Section~\ref{geom:nestedsec}, summed over $0\le i<912$,
+with divisor $3378000000$. For $H$ use the difference of
+$q_+^2(60\cdot961200+19q_+)$ with divisor $202680000000$.
+
+For $i\ge9$, the negative slice comparison of $P_i(r)$
+integrated over $u\le t<0$ with respect to $dt$, before
+the gaps, is at least $B(r,u)$ in units of $c_0\mu^i$.
+This is precisely the calculation of \eqref{geom:fullcredit}.
+In particular the factor $1/\mu$ from the preceding
+$T_{i-1}$ has already been included in $B$. This gives the
+following three lower bounds.
+
+\begin{enumerate}
+\item In an undivided high output at $2+r$, add $B_*(r,u)$
+with $u$ the raw cut, as before. Retain the charge
+\eqref{geom:planecharge}, updated below.
+\item In the undivided low output at $w\ge0$ of cut~0,
+add
+\begin{equation}\label{geom:signedbonus}
+             2B_*(w,W(v,w)-1).
+\end{equation}
+Indeed both lifts in \eqref{geom:signedlow} use $P_i$.
+This update and the high one both compare with the next
+target multiplied by the rate.
+\item In the unrestricted scalar comparison, the corresponding
+extra low interval in $\widehat Z_i(b)$ enters through the
+high input. Write $v$ for its low slice coordinate, and
+$U(b)$ for the terminal lower cut on $v$. For
+$0\le v\le0.308$ and
+\[
+       -1<b<\min\left(-1/2,\frac{v-0.676}{1.169}\right)
+\]
+one has $v>U(b)$ and $V(v)<1$. This region is disjoint from
+\eqref{cl:drop}, and from the strip of CE~(8b). At this
+stage $\widehat Z_i$ has comparison $Z$ and, separately,
+the extra quantity $2B(v,V(v)-1)/(4\mu)$, since one now
+needs its own normalized slice bound. The $4$ divides the
+two-lift profile, and the $1/\mu$ here is for the step from
+$P_{i-1}$ to $\widehat Z_i$.
+
+The function $B(v,V(v)-1)$ is decreasing on this interval,
+since $z$ decreases and $z+1.5(V(v)-1)$ increases.
+The permissible length in $b$ is
+$\min(1/2,(v+0.493)/1.169)$, increasing weakly.
+On each millesimal interval use the left endpoint for
+this length and the right endpoint $v_j=j/1000$ for $B$.
+The remaining two circle factors together give $1/16$.
+An integer lower bound before gaps is therefore
+\[
+ \left\lfloor\frac{1}{128000\cdot1169}
+ \sum_{j=1}^{308}\min(1169,2(j+492))
+ \left\lfloor\frac{2000 B_*(v_j,V(v_j)-1)}{563}
+ \right\rfloor\right\rfloor
+   =174717.
+\]
+Here $128000=2\cdot1000\cdot4\cdot16$. We use $174000$.
+\end{enumerate}
+
+\subsection{Charges and interpolation}
+
+Use the comparison of \eqref{geom:planescalar} with
+\[
+ \mathcal D(t)=0.00082+
+       \min\{0.00860,0.041(A(t)+0.4895)_+\}
+             +0.135(A(t)-0.345)_+^2 .
+\]
+In Lemma~\ref{geom:planecost} the three omitted credits are
+now $628057$ from CE~(10a), $2500$ from CE~(8b) and the new
+$174000$, together below $0.00082S$. The ordinary
+$Q_Z$ difference is $8551930$, and $Z$ has upper bounds
+$1153757179$ for $a\le0.676$ and $1425737386$ globally.
+The same proof applies. In $D_+$ replace the constant by
+$0.0012$, so the first coefficient of $\mathcal B$ becomes
+$0.00060$. All other terms are unchanged. With $\mu>0.561$
+the termwise comparison still gives
+$\mathcal D(t)/(4\mu^3)<D_+(t)<0.086$.
+Use these new functions in \eqref{geom:planeprofile}
+and \eqref{geom:planecharge}. The change on the positive
+side from $T$ to $P$ still affects just one free lift.
+
+Use $1.252+0.424(t-1)$ as the minorant in the exchange of
+\eqref{geom:shortoffset}, on the same rectangle, hence
+replace $1.256$ by $1.252$ in the cost. Its minimum knot
+gap is $1234705/S$. On the upper edge $X(w,1^-)$ there
+is at most $1255399908$, and $M\ge1.4S$. Consequently
+the jump at $W=2$ is still downward.
+
+With $s=(z-0.456)_+$ we have
+\[
+ \frac{1.5L'(z)}{S}
+ \le \frac{2(0.9612)s+0.95s^2}{4\cdot0.563}
+     +\frac{427985759}{2\cdot0.563\cdot KD}.
+\]
+At the high cut $u=0$, $s\le0.084$ gives a bound below
+$0.27$, whereas $X(r,0)\ge352564602$ on the crossing range.
+The charge has continuous derivative there.
+In \eqref{geom:signedbonus} use the real expression with
+$B$ before flooring. At $W=1$ we have $s\le0.044$, so
+after division by four the new positive jump in the derivative
+with respect to $W$ is at most
+$1.5L'(z)/2<0.12S$. All ordinary jumps remain nonpositive.
+
+At each knot with $|W-1|\le0.0025$ subtract $340000$ in
+the undivided low update. There are 737 such knots.
+On any rectangle crossing $W=1$ all four corners pay this
+amount. Indeed $W$ varies by at most $0.0015+0.001$.
+For a jump $J$ in a first derivative one can subtract the
+corresponding positive part times $J$ before using the CE
+chord estimate. On an interval extending distances $a,b$
+from the crossing, the chord of the positive part exceeds
+it by at most $ab/(a+b)\le(a+b)/4$. Interpolating first in
+the slice variable and then in the parameter, our extra cost
+in divided units is at most
+\[
+      0.12S(0.0015+0.001)/4=75000<340000/4 .
+\]
+Thus the uniform smooth curvature allowance can still be used.
+
+For that allowance take $1.7S,0.13S$ as the bounds on
+absolute slopes of $X,Z$ in the slice and parameter directions.
+In the ordinary output use $(1.7\cdot1.5^2+0.26\cdot1.5)/2
+=2.1075$ and $0.0085$, respectively, in units of $S$.
+Put
+\[
+ b_0=0.1^2\left(
+ \frac{2(0.9612)+1.9(0.144)}{16\cdot1.5\cdot0.563}
+       +\frac{0.8}{12\cdot0.563}\right).
+\]
+The additional upper bounds on the high side are
+$b_0+0.086(2.15)^2/6<0.070$ and
+$0.086(0.15)^2/6<0.00033$ as before. On the low side
+\eqref{geom:signedbonus} needs only $2b_0<0.006$ and zero,
+respectively. Indeed the $L$ with the smaller argument is
+subtracted and convex on either smooth branch. The costs for
+smooth interpolation and for scalar quadrature can therefore
+be taken as
+\[
+ \frac{(2.1075+0.070)S}{8\cdot1000^2}
+ +\frac{(0.0085+0.00033)S}{8\cdot100^2}
+       =\frac{6121}{16},\qquad
+ \frac{(3\cdot2.1075/4+53/32)S}{12\cdot1000^2}<270 .
+\]
+The old $53$ in the scalar calculation is valid because
+$Z$ has parameter slope zero.
+
+\subsection{The finite comparison}
+
+Scale the majorant in \eqref{geom:prism} by $109/100$ and
+that in \eqref{cl:majorant} by $57/50$. The two minimum
+knot gaps are at least $3116571928/10^{12}$ and $2642005/S$,
+respectively. The first exceeds the interpolation excess
+even with the larger multiplier. The unscaled charge on the
+right is $103363$, giving $112666$ after scaling and rounding
+up. The high charge is $15448$. For CE~(10c) the minimum
+gap is $21893678/S$ and the cut~1 strip floor is $2539$,
+of which we use $2500$.
+
+Keep the initial entry $1003000000$ throughout the state
+and use 40 simultaneous updates with the new inputs and
+charges. Subtract $600$ for each profile in divided units,
+and $400$ for the scalar, before division by $\lambda_9$.
+The final data include
+\[
+\begin{array}{lr@{\quad}lr}
+ R&801887021&M&1427180442\\
+ \text{signed low sum after charge}&2909011062498&
+       \text{exchange sum}&301092834936\\
+ \text{net high change in }X&4016430137824&
+       \text{net high row in }Z&17565753235\\
+ \text{part from }J\text{ in }X&4411293898642&
+       \text{part from }J\text{ in }Z&19567135361\\
+ \text{charge in }X&890252192813&
+       \text{charge in }Z&4337627867
+\end{array}
+\]
+The entries satisfy CE~(12) and the stated slope bounds.
+All targets are positive. The margins are $746,847,954$.
+The additional lost interval $[-e,0)$ in the signed windows
+has length $10^{-18}$. At each occurrence of $B$ the
+$0\le\tau<0.456$ region uses the row estimates with their
+one-unit subtractions. Remaining omitted slice lengths
+before and after that integration are below $10^{-12}$ at
+fixed parameters, including the bands of cut~0. The
+additional factors of $2$ and $1/\mu$ are each at most two.
+Even bounding each of twenty gap contributions by
+$10^{-12}\cdot2S\cdot 8$ costs less than one. The other
+rate and gap bounds of CE still allow ten in total, since
+the three new credits use $0.563>\mu$ directly. Including
+the separate trim, the surplus is at least
+\[
+ \min\{746-6121/16-1/2,\ 954-270\}-10=5647/16.
+\]
+
+Use the initial lower bound $32^{-j}$ through dimension
+ten on the required nonnegative slices and free volumes.
+The same intervals as in Sections~\ref{geom:nestedsec}
+and~\ref{geom:planesec} suffice, and $32^{-10}>3Sc_0$.
+Thus the induction can start with both extra intervals
+available. The negative part of $P_i$ uses only earlier
+ordinary projections. The new signed comparison in
+$\widehat Z_i$ can be obtained directly from these earlier
+inputs, including at $i=10$. The restricted scalar uses
+the ordinary comparison with the three credits dropped
+and the retained domains as in Lemma~\ref{geom:planecost}.
+This proves the simultaneous induction, and the integer
+transfer of CE gives Theorem~\ref{geom:signedinput}.
+
+Run \texttt{verify\_signed.sh} for the two integer
+implementations and their comparison with
+\texttt{signed\_witness.json}, 147 linear implications and
+the Lean checks. The twelve results in
+\texttt{SignedInput.lean} include the signed midpoint and
+carry arithmetic, the terminal separation, the corner and
+jump inequalities, and the new charge comparison. The
+interpretation of memberships, analytic estimates and volume
+induction are written arguments.

@@ -1,0 +1,140 @@
+\section{Positive sums of the exchange witnesses}
+\label{ph:nearjoint}
+
+The exchange argument supplies a different source of rows. The
+extra parameter now permits \emph{positive} sums with three
+independently prescribed targets. No coefficients occur besides
+one. In each row we use a specified ordering of three sites of
+one of the witnesses.
+
+Use \eqref{ph:jointassume} with the same prime $P$ and write
+$D=\lfloor N/(k+1)\rfloor$. The following are the precise
+inputs from the bounded-use exchange theorem. For each
+$1\le d\le D$ take a family $\mathcal F_d$ of $f\gg_k M$
+distinct $k$-sets in $B$, all of them nonprogressions, with
+maximum degree $O_k(T)$. Here $f\le M$ can be taken the same
+for every $d$ after discarding rows. In a prescribed order,
+each row is made into a progression by shifting some of its
+sites by $d$. Therefore some three consecutive positions
+$(a,b',c)$ of this order satisfy
+\begin{equation}\label{ph:neardef}
+                a-2b'+c=z_d\in\{-2d,-d,d,2d\}.
+\end{equation}
+The binary shift pattern, choice of positions and $z_d$
+can be made constant within each $\mathcal F_d$ by pigeonholing
+and decreasing $f$ by a factor depending only on $k$.
+The selected positions are allowed to depend on $d$.
+A row includes its label $d$.
+
+\begin{theorem}\label{ph:nearjointthm}
+Use $s=8ml^2$ slots, each of these four role orders occurring
+exactly $s/4$ times in any prescribed schedule,
+\begin{equation}\label{ph:nearorder}
+ (b',a,c),\qquad (a,b',c),\qquad (b',c,a),\qquad(c,b',a).
+\end{equation}
+For every $y\in\mathbb F_P^3$, the number of ordered lists of
+rows with these ordered triples summing to $y$ is at least
+\begin{equation}\label{ph:nearmain}
+ \left[1-C\left(e^{-m/(C A(T)^C)}+
+    2^{-l/2}\sqrt{\log P}+\frac{s^2 T}{f}\right)\right]
+                         \frac{(Df)^s}{P^3}
+\end{equation}
+with all $ks$ original sites distinct and all $s$ labels distinct.
+Here $m\ge C((\log(2+L))^\kappa+A(T)^C)$, $l\ge1$, and
+$C$ depends on $k,\delta$ and the constants in the input bounds.
+In particular $s$ can be a fixed power of $\log\log(3N)$ up
+to rounding for relative lower error $o(1)$.
+\end{theorem}
+
+\begin{proof}
+First consider any family of $\gg_k Df$ rows in which every
+nonempty label class has $\gg_k f$ rows. For a uniform row,
+the label has atom $O_k(1/D)$. Each residue in
+\eqref{ph:neardef} has at most four possible labels.
+The law of $z_d$ thus has atom $O_k(1/P)$, so the relative
+pointwise error of its $m$-fold sum is at most $C_k e^{-c_k m}$
+for $m\ge2$. Indeed on a prime cycle no short fixed arc
+of nontrivial character values can hold mass $1/2$, and the
+sum of the squared Fourier moduli is bounded by Parseval.
+Conditional on any label, the law of $b'$ has largest atom
+$O_k(T/f)$ in the original $B$. Thus sums of $m$ independent
+middle sites, even with different prescribed labels, have
+deficit at most $\exp(-m/(C A(T)^C))$ as in
+\eqref{ph:jointcount}.
+
+Denote the four maps in \eqref{ph:nearorder} by
+$P_1,P_2,Q_1,Q_2$ in order. Put $\mathbf1=(1,1,1)$ and let
+$e_1,e_2$ be the first two coordinate vectors. Then on a row
+$R$ of label $d$,
+\[
+            (P_j+Q_j)R=2 b'\mathbf1+z_d(\mathbf1-e_j).
+\]
+Let $U,V$ be independent sums of $m$ independent uniform
+ordered triples. Couple $X=P_1U+P_2V$ and
+$Y=-Q_1U-Q_2V$. In the basis
+$\mathbf1,\mathbf1-e_1,\mathbf1-e_2$, the last two coordinates of
+$X-Y$ are the independent defect sums of the two blocks. Given
+all labels the first coordinate is twice the sum of the middle
+sites. Entropy can only decrease on conditioning, so the chain
+rule and the preceding estimates bound the deficit of $X-Y$
+on $\mathbb F_P^3$ by $C e^{-m/(C A(T)^C)}$.
+
+Apply Lemma~\ref{ph:zscoupling} for $l$ stages. The resulting
+sum of the two independent marginals has deficit at most
+\[
+                 C e^{-m/(C A(T)^C)}+3\cdot2^{-l}\log P .
+\]
+Group this sum as $U'-V'$, with $U'$ using the two positive
+$P$-orders, and $V'$ using the two positive $Q$-orders. These
+groups are independent, hence also a coupling. Apply the lemma
+again for $l$ stages with this difference. This time the output
+is the sum of independent copies of $U'$ and $V'$, giving
+exactly $4ml^2$ positive slots, equally divided among the
+four orders. The deficit has increased by at most
+$3\cdot2^{-l}\log P$. Pinsker's inequality gives total variation
+at most $C(e^{-m/(C A(T)^C)}+2^{-l/2}\sqrt{\log P})$.
+
+\paragraph{Keeping both kinds of labels distinct.}
+Independently color each site and each direction label zero
+or one with equal probability, treating these two kinds of
+objects as separate even if their integer values agree.
+Count in color $i$ only rows having all sites and their label
+of that color. For each direction also discard that entire
+class in color $i$ if its number of rows with all sites of
+color $i$ is less than $2^{-k-1}f$. Write $R_i$ for the
+remaining total and $w_i=2^{k+1}R_i/(Df)$.
+
+Before discarding small classes the normalized count has
+mean one and variance $O_k(T/f+1/D)=O_k(T/f)$. Indeed each
+row intersects at most $O_k(DT+f)$ others at a site or label.
+For a fixed label the site-only count has variance $O_k(Tf)$,
+so the probability of a small class is $O_k(T/f)$.
+Consequently discarding these classes costs $O_k(T/f)$
+in normalized expectation. All normalized counts are bounded
+by $2^{k+1}$. It follows that
+\[
+ \mathbb E(w_i-1)=O_k(T/f),\qquad
+ \mathbb E(w_i-1)^2=O_k(T/f).
+\]
+Thus on restricting to $\mathcal G=\{w_0,w_1\ge1/2\}$ we
+have $\mathbb E[(w_0w_1)^{s/2}{\bf1}_{\mathcal G}]
+\ge1-O_k(sT/f)$ by the calculation of \eqref{ph:zscolors}.
+
+On $\mathcal G$ the two retained families satisfy the assumptions
+in the first paragraph of the proof. Use one of each for two
+disjoint lists of $4ml^2$ slots. Within each list the probability
+of sharing a site or a label is $O_k(s^2 T/f)$ by the intersection
+bound above. Conditioning away these events and using the
+pointwise lower estimate as in \eqref{ph:zsbound} costs at most
+this order in the relative lower error. For each distinct list
+the probability of respecting the prescribed colors and surviving
+the discards is at most $2^{-(k+1)s}$. This upper bound suffices
+since it bounds the expected count by that factor times the
+desired number of lists. Average the lower bound over the
+coloring to obtain \eqref{ph:nearmain}.
+\end{proof}
+
+When $y$ itself forms a progression, the conclusion concerns
+three sums taking those values. The individual source triples
+still have nonzero defects. No additional progression within
+$B$ is deduced.

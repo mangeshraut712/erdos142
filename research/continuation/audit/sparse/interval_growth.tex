@@ -1,0 +1,119 @@
+% Private standalone fragment after interval_compression.tex.
+\section{A strict local growth range and a smaller list of errors}
+\label{sec:interval-growth}
+
+For fixed $k\ge3$ write $n=k-2$, $R(N)=r_k(N)$ and $R(0)=0$.
+We obtain the following restriction on a possible plateau, with
+no hypothesis about the frequency of density drops. For every
+fixed $0<v<v_k$,
+\begin{equation}\label{ig:strict}
+     \limsup_{N\to\infty}\frac{R(\lfloor vN\rfloor)}{R(N)}<1,
+   \qquad
+     v_k=\frac{\sqrt{n^2+4n}-n}{2}.
+\end{equation}
+In particular $v_3=(\sqrt5-1)/2$ and $v_4=\sqrt3-1$.
+The assertion is about growth of the size, not smoothness of the
+density.
+
+\paragraph{Intervals with unequal lengths.}
+Take intervals of $a,b$ sites with a gap of $G$ omitted sites
+between them. If $a\le nG$ and $b\le G$, the union of arbitrary
+free sets from the two intervals is free. Indeed any crossing
+progression has step at least $G+1$, so at most one site lies
+in the second interval. The $k-1$ consecutive sites in the first
+would then span more than $a-1$. In particular if $s<N$ and
+$0\le u\le s$, put
+\[
+ a=s-u,\quad M=N-s,\qquad
+ b(u)=\min\{\lfloor N-(1+1/n)(s-u)\rfloor,
+                        \lfloor(M+u)/2\rfloor\}.
+\]
+When $b(u)\ge0$, taking $G=N-a-b(u)$ gives precisely the two
+required bounds. Compare this construction with the partition
+of $s$ into $s-u$ and $u$ to get
+\begin{equation}\label{ig:step}
+          R(b(u))-R(u)\le R(N)-R(s).
+\end{equation}
+
+Take $s=\lfloor vN\rfloor$ with $n/(n+1)<v<v_k$. Put
+$f(v)=v/(1-v)-n$, so $0<f(v)<v$. Start with
+$u=\lfloor v'M\rfloor$, where $f(v)<v'<1$. This exceeds
+$s-nM$ by a fixed positive fraction of $N$, and $M<s$
+for large $N$. Apply \eqref{ig:step} repeatedly replacing $u$
+by $b(u)$. Where the first expression in the minimum is active,
+the distance from $s-nM$ increases by a factor $1+1/n$ up
+to rounding, so this can happen only a bounded number of times.
+Once the second is active it stays active, since the first
+unrounded expression increases faster. The remaining distance
+to $M$ then halves up to rounding. In this description one
+may use the unrounded minimum followed by a single floor.
+Consequently for each fixed $\epsilon>0$,
+\begin{equation}\label{ig:compare}
+ R(\lfloor(1-\epsilon)M\rfloor)-R(\lfloor v'M\rfloor)
+           \le C_{k,v,v',\epsilon}\big(R(N)-R(s)\big)
+\end{equation}
+for all sufficiently large $N$.
+
+If \eqref{ig:strict} fails at $v$, then along a subsequence
+$R(s)\sim R(N)$. By \eqref{ig:compare} and partition of $[N]$
+into a bounded number of intervals of size at most
+$\lfloor(1-\epsilon)M\rfloor$, the assertion fails at
+$v'/(1-\epsilon)$, provided this is less than one. Floor effects
+cost at most a constant, since each unit increment of $R$ is at
+most one. From any fixed $v_0$ in the stated range one can make
+the new ratio strictly below $(v+f(v))/2$ by choosing $v'$
+sufficiently close to $f(v)$ and $\epsilon$ sufficiently small.
+The decrease is bounded below by a positive constant on
+$[n/(n+1),v_0]$, by continuity. We thus obtain failure
+somewhere at or below $n/(n+1)$. By monotonicity this implies
+failure arbitrarily close above $n/(n+1)$. There $f(v)$ is
+arbitrarily small, so one more step yields failure below $1/3$,
+impossible by $R(3u)\ge2R(u)$. This argument also handles any
+initial ratio at most $n/(n+1)$.
+
+\paragraph{An explicit triple consequence.}
+For all sufficiently large $N$ and $k=3$ we have
+\begin{equation}\label{ig:num}
+            R(\lfloor0.617N\rfloor)\le (1-10^{-8})R(N).
+\end{equation}
+Indeed take the successive ratios
+$v_0=0.617$, $v_1=0.6111$, $v_2=0.5715$, $v_3'=0.4$
+(where the last symbol here is just the fourth ratio).
+In the three applications of \eqref{ig:compare} use
+$\epsilon=10^{-5}$ and $v'$ equal to $(1-\epsilon)$ times
+the next ratio. In each case
+$v'(1-v)-(2v-1)>1/25000$. The initial distance from $2s-N$
+is therefore at least $N/25000$ for large $N$. At most fifteen
+doublings and twenty halvings suffice, since $M\ge0.38N$
+and after twenty halvings the remaining distance is at most
+$N/2^{20}+1$. Hence $C=36$ suffices throughout.
+Moreover $R(\lfloor(1-\epsilon)M\rfloor)\ge R(N)/3$
+by partition. It follows from the three comparisons that the
+liminf of the relative deficit at the original ratio is at
+least $1/(24\cdot108^3)$, by \eqref{ic:growth} at the last
+ratio. More explicitly, each step gives at least $1/108$
+times the liminf at the next ratio, with bounded rounding
+costs vanishing after division by $R(N)$. This proves
+\eqref{ig:num}.
+
+Now use $\lambda=13/8$, $w=20/13$ in \eqref{ic:w}. The eight
+ranks given there verify the inequality up to eight, and
+$R(8)=4<8/\lambda$ proves the rest by partition.
+Since $\lambda w=5/2$ and
+$8/13+20/(13000)<0.617$, for every
+$1\le d\le N/1000$ a free $A\subseteq[N]$ has an injective
+image in $[\lfloor0.617N\rfloor]$ whose increasing progressions
+lift to ordered triples of distinct sites with errors in
+\[
+                \{\pm d,\pm2d,\pm3d,\pm4d\}.
+\]
+In particular, for $|A|\ge(1-10^{-9})r$ and $r=R(N)$ there
+is a matching of at least $3\cdot10^{-9}r$ such triples for
+each $d$, unconditionally. Deleting a maximal disjoint family
+of image progressions leaves at most $(1-10^{-8})r$ sites.
+The multi-round conclusions of the previous section also hold
+with this shorter list at the new length
+$M=\lfloor0.617N\rfloor$, with changed positive constants, under
+the respective supersaturation or first-crossing hypothesis
+at $M$. Those hypotheses remain open.
+

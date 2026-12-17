@@ -1,0 +1,7 @@
+checking ProgramBridge
+Signed.Step.creditFromCheck {C : Chart} {n : ℕ} {v : ℝ} (h : Earlier C n) (check : valid (compute 886) = true)
+  (hv : -1 < v ∧ v < 1) (z s : ℕ) (hz : cut v 0 = micro z) :
+  unit (n + 5) * ↑(negative z s) ≤ ∫ (w : ℝ) in -micro s..0, PSlice C n v w
+'Signed.Step.programEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Step.exactCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Step.creditFromCheck' depends on axioms: [propext, Classical.choice, Quot.sound]

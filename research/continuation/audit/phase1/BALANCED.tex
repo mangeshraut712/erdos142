@@ -1,0 +1,202 @@
+\section{Exact first marginals by entropy optimization}\label{ph:balancing}
+
+The first condition in \eqref{ph:repro} can be avoided by changing
+the sampling weights. The key point is that the self moment stays
+large after the weights have been chosen to reproduce the original
+row law exactly. There is a direct alternative between a joint gain
+and a large change on conditioning on one label.
+
+\subsection{Statement of the alternative}
+
+Keep the notation of Section~\ref{ph:mixture}, including
+$A\ge e^{-L}$, $L\ge1$, $\ell\le2L$ and $R\le e^\ell P\otimes C$.
+Require $[f_y g_z]\le e^{-10L}$ on the support of $R$. Put
+$q=2\lceil150 L\rceil$. At least one of the following holds.
+\begin{enumerate}
+\item A law $R_+$ supported on the old edges, with marginals $P_+,C_+$,
+satisfies
+\begin{equation}\label{ph:balgain}
+ \begin{gathered}
+ \relax [F_+^2G_+^2]\ge(1+3\cdot10^{-7})A,\qquad
+ R_+\le(10/9)e^\ell P_+\otimes C_+,\\
+ d(P_+\mid P),\,d(C_+\mid C)\le 7qL .
+ \end{gathered}
+\end{equation}
+\item After possibly interchanging sides, let
+$H_y(x)={\rm E}_{z\sim R(\cdot\mid y)}g_z(x)/G(x)$ on the support
+of $\mu$. Then
+\begin{equation}\label{ph:baldef}
+ {\rm E}_{P\otimes\mu}(1-H_y(x))_+^2>1/500 .
+\end{equation}
+In particular there is a change of the second marginal at cost at
+most $\ell$ that increases the mixed fourth moment by a factor
+strictly greater than $1+1/500$ with the first marginal held fixed.
+\end{enumerate}
+Indeed, $ {\rm E}_P H_y(x)=1$ for every such $x$. Thus
+$ {\rm E}_{P\otimes\mu} H_y^2>1+1/500$ in the second case and
+$R(\cdot\mid y)\le e^\ell C$ gives the claimed cost.
+A conditional law used with the original first marginal may lose
+compatibility with the edges.
+
+\subsection{A tilt controlled by the projections}
+
+Write $v_y=Gf_y/\sqrt A$, $w_z=Fg_z/\sqrt A$ and $m=FG/\sqrt A$
+as before, and let
+\[
+ D(y,z)=\langle v_y,m\rangle+\langle w_z,m\rangle,\qquad
+ h={\rm E}_R(2-D)_+={\rm E}_R(D-2)_+ .
+\]
+The equality uses $ {\rm E}_R D=2$. If $h\ge 1/1000$, put
+$S=1_{D\ge2}-R(D\ge2)$ and $t=1/4000$. Change $R$ by multiplying
+its weights by $1+tS$. Write $F_+/F=1+tu$ and $G_+/G=1+tv$
+on the support of $\mu$. Both $|u|,|v|$ are at most one and
+\[
+ {\rm E}_\mu(u+v)={\rm E}_R SD=h .
+\]
+Since $u^2+v^2+4uv\ge-2$ and $|2uv(u+v)|\le4$,
+\[
+ [F_+^2G_+^2]/A\ge 1+2th-2t^2-4t^3
+                   \ge 1+3\cdot10^{-7}.
+\]
+The domination factor grows by at most $(1+t)/(1-t)^2<10/9$ and
+each cost is at most $\log(1+t)$. This proves the first alternative
+in this case.
+
+\subsection{A high moment with prescribed marginals}
+
+Suppose now that $h<1/1000$. On rows let
+$Z(y,y')=8+\langle v_y,v_{y'}\rangle=8+K(y,y')$ and on columns
+let $\widetilde Z(z,z')=8+\langle w_z,w_{z'}\rangle$.
+Both kernels are between $8$ and $8+e^{5L}\le e^{6L}$.
+There are positive numbers $\alpha_y$ such that
+\begin{equation}\label{ph:sym}
+ J(y,y')=P(y)P(y')\alpha_y\alpha_{y'} Z(y,y')^q
+\end{equation}
+has both marginals equal to $P$. To see this, maximize
+\[
+ q\,{\rm E}_J\log Z-D_{\rm KL}(J\Vert P\otimes P)
+\]
+over all couplings of $P$ to itself. We use natural logarithms and
+the convention $0\log0=0$ in relative entropy. Strict concavity and
+compactness give a unique maximizer, symmetric by transposition.
+If it had a zero entry, mixing in a small proportion $s$ of
+$P\otimes P$ would gain a positive multiple of $s\log(1/s)$ at
+the zero entries while losing at most $O(s)$ elsewhere.
+Hence all entries are positive. Varying the entries of each
+two-by-two submatrix along its signed cycle shows that
+$\log(J/(P\otimes P))-q\log Z$ is the sum of a function of
+the row and one of the column. By symmetry these functions may
+be replaced by their pointwise average. This gives \eqref{ph:sym}.
+Likewise obtain $\widetilde J$ on the columns with scales $\beta_z$.
+
+Put $B_1=\exp(-2{\rm E}_P\log\alpha_y/q)$ and
+$B_2=\exp(-2{\rm E}_C\log\beta_z/q)$. We have
+\begin{equation}\label{ph:logcost}
+ {\rm E}_J Z\ge\exp({\rm E}_J\log Z)
+   =B_1\exp(D_{\rm KL}(J\Vert P\otimes P)/q)\ge B_1
+\end{equation}
+and its column counterpart.
+Use the vectors
+\[
+ V_y=(\sqrt8\,m,v_y),\qquad
+ W_z=(\sqrt8\,a m+b w_z,\sqrt8\,b m-a w_z),\qquad
+ a=8/\sqrt{96},\quad b=\sqrt{32}/\sqrt{96}.
+\]
+Their self kernels are $Z,\widetilde Z$. The mixed one is
+\[
+ T(y,z)=\frac{64+16D(y,z)-8\langle v_y,w_z\rangle}{\sqrt{96}} .
+\]
+Since $J$ and $\widetilde J$ are probability laws,
+Cauchy--Schwarz on the $q$-fold tensor powers gives
+\[
+ {\rm E}_{P\otimes C}\alpha_y\beta_z |T(y,z)|^q
+ \le \sqrt{{\rm E}_{P\otimes P}\alpha_y\alpha_{y'}Z^q}
+      \sqrt{{\rm E}_{C\otimes C}\beta_z\beta_{z'}\widetilde Z^q}
+ =1 .
+\]
+On each supporting edge, $0\le\langle v_y,w_z\rangle\le e^{-7L}$,
+so $T\ge56/\sqrt{96}$. Jensen's inequality with
+$r=dR/d(P\otimes C)$ gives
+\[
+ 0\ge {\rm E}_R\log(\alpha_y\beta_z T^q/r)
+   =q\,{\rm E}_R\log T-\frac q2\log(B_1B_2)-D_{\rm KL}(R\Vert P\otimes C).
+\]
+The derivative bound for $\log$ on $[56,\infty)$ and the estimate
+on $h$ imply
+\begin{align*}
+ \log\max(B_1,B_2)&\ge {\rm E}_R\log T-\ell/q\\
+ &\ge \log\sqrt{96}-\frac{16h+8e^{-7L}}{56}-\frac{1}{150}
+      \ge \log\sqrt{96}-1/100 .
+\end{align*}
+Since $\sqrt{96}\exp(-1/100)>8+5/3$, after possibly interchanging
+sides \eqref{ph:logcost} gives
+\begin{equation}\label{ph:balancedmoment}
+                {\rm E}_J K\ge 5/3 .
+\end{equation}
+This argument uses no bound on individual row means.
+
+\subsection{Sampling the balanced law}
+
+Writing $\bar\alpha={\rm E}_P\alpha_y$, the total mass in
+\eqref{ph:sym} gives $\bar\alpha\ge e^{-3qL}$.
+Its first marginal yields
+\[
+ 1=\alpha_y\,{\rm E}_{P}\big[\alpha_{y'} Z(y,y')^q\big]
+       \ge 8^q\alpha_y\bar\alpha .
+\]
+Consequently $\alpha_y\le e^{3qL}$.
+Let $H=8+e^{2L}[G^2]/A\le e^{6L}$. Add a special point $\star$
+of probability $8/H$ to the sampling space and put density
+$e^{2L}G^2/(AH)$ on the original space. Set
+$s_y(\star)=1$, $s_y(x)=e^{-L}f_y(x)$ elsewhere. Then
+$ {\rm E}s_y s_{y'}=Z(y,y')/H$ under this law.
+Sample $q$ independent points to form $W=(x_i)_i$. Use
+\[
+ a_W(y)=e^{-3qL}\alpha_y\prod_i s_y(x_i)\in[0,1],\qquad
+ u_W={\rm E}_P a_W,\qquad P_W=a_W P/u_W .
+\]
+Here and below $P_W$ is only needed for samples with $u_W>0$.
+Bias the sampling law by $u_W^2/{\rm E}u_W^2$, denoting expectation
+under it by $ {\rm E}_*$. The same cancellation as in
+\eqref{ph:secondpair} now gives
+\begin{equation}\label{ph:reproduces}
+ {\rm E}u_W^2=e^{-6qL}H^{-q},\quad
+ {\rm E}_*(P_W\otimes P_W)=J,\quad {\rm E}_* P_W=P .
+\end{equation}
+Define $R_W,C_W,X,Y$ as in Section~\ref{ph:mixture}, using this
+new sample law. In particular $R_W=P_W R(\cdot\mid y)$ and
+$X=F_W(x)/F(x)$, $Y=G_W(x)/G(x)$ with $x$ independent of $W$
+under $\mu$. By \eqref{ph:balancedmoment} and \eqref{ph:reproduces},
+\[
+ {\rm E}X={\rm E}Y=1,\qquad {\rm E}X^2={\rm E}_J K\ge5/3 .
+\]
+Also $Y=\sum_yP_W(y)H_y(x)$, so by convexity
+\begin{equation}\label{ph:deftest}
+  {\rm E}(1-Y)_+^2\le {\rm E}_{P\otimes\mu}(1-H_y(x))_+^2 .
+\end{equation}
+This is the only place needing control of conditional averages.
+
+If the second alternative fails, let $D_0=(1-Y)_+$. Pointwise,
+\begin{align*}
+ (9+X)^2(9+Y)^2
+ &\ge8100+1800X+81X^2+1620(Y-1)-360XD_0\\
+ &\ge8100+1800X+71X^2+1620(Y-1)-3240D_0^2 .
+\end{align*}
+For the first line expand $(81+18X)(9+Y)^2$ around $Y=1$ and
+use $(9+Y)^2\ge81$ in the term with $X^2$. The second line uses
+$10(X-18D_0)^2\ge0$. Averaging gives a lower bound
+$9900+71(5/3)-3240/500>10011$.
+The biased probability of $u_W<e^{-7qL}$ is at most $e^{-2qL}$
+by \eqref{ph:reproduces}. As in the proof of \eqref{ph:result}, after
+discarding these samples, some remaining sample gives a factor at
+least $1.001$ for the mixture $R_+=(9R+R_W)/10$. The cost and
+domination estimates follow in the same way. This proves
+\eqref{ph:balgain}.
+
+\paragraph{Scope.}
+Conditioning in \eqref{ph:baldef} employs laws at cost at most $2L$,
+while the sampling step can use a cost quadratic in $L$. The theorem
+leaves open how to retain the gain through a sequence of the cheaper
+changes. On the diagonal two-point example at the end of
+Section~\ref{ph:mixture}, the left side of \eqref{ph:baldef} is
+$1/2$. A separate hypothesis is needed to exclude this alternative.

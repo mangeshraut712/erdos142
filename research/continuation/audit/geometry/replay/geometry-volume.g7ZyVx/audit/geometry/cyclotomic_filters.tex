@@ -1,0 +1,266 @@
+\section{Integer relations from cyclotomic multiplicities}
+\label{geom:cycsec}
+
+Here is a separate result about the integer relations available on a
+polynomial orbit in a short arc. All logarithms in this section are natural.
+For a nonzero integer polynomial $P$ let $\operatorname{ht}(P)$ be the
+largest absolute value of a coefficient.
+
+\begin{theorem}\label{geom:cycmain}
+For all sufficiently large integers $k$ and all integers
+$\sqrt{k}/\log k\le m\le k/64$ put
+\[
+ L=1+\log(k/m),\qquad T=1+\log L.
+\]
+There exists a nonzero polynomial $P\in\mathbb Z[X]$ of degree below $k$
+with
+\[
+ (X-1)^m\mid P,\qquad
+ \log(1+\operatorname{ht}(P))\ll 1+\frac{m^2 L}{kT}.
+\]
+For some absolute $c>0$ and every sufficiently large $k$ one can take
+$m=\lfloor c\sqrt{k\log\log k/\log k}\rfloor$
+and $\operatorname{ht}(P)=1$.
+\end{theorem}
+
+The proof uses the determinant of a remainder map. We add roots of unity
+to the zero at one. The savings come from the interaction between different
+orders in the determinant. The multiplicity at order $n$ depends on its
+least prime divisor.
+
+\subsection{The remainder determinant}
+
+For an integer $1\le r\le k/(16m)$ and integers $u_n\ge0$ for $n\le r$
+with $u_1=m$ and $u_n\le m/n$, put
+\[
+ F=\prod_{n\le r}\Phi_n^{u_n},\quad
+ M=\deg F=\sum_{n\le r}\varphi(n)u_n,\quad
+ y_n=\frac{nu_n}{m},\quad w_n=\frac{\varphi(n)}{n^2}.
+\]
+Here $\Phi_n$ is the monic cyclotomic polynomial of order $n$, and $\varphi$
+is Euler's totient function. Let $A$ be the integer $M\times k$ matrix whose
+column $t$, $0\le t<k$, is the vector of coefficients of the remainder
+of $X^t$ modulo $F$, starting with the constant. Its first $M$ columns form
+the identity matrix and $M\le mr\le k/16$. Write
+$\Lambda(p^j)=\log p$ for primes $p$ and $j\ge1$, setting $\Lambda=0$
+on the other positive integers. Put
+$b(n)=\sum_{p\mid n}(\log p)/(p-1)$.
+
+\begin{lemma}\label{geom:cycdet}
+With $0^2\log(1/0)$ interpreted as zero, one has
+\begin{align*}
+ \frac{\log\det(AA^\top)}{m^2}
+ &\le \sum_{n\le r}w_n y_n^2
+ \left(\log\frac{k}{mr}+C+b(n)+\log\frac1{y_n}\right)\\
+ &\quad+\sum_{nt\le r}w_n\frac{\Lambda(t)}t(y_n-y_{nt})^2
+\end{align*}
+for an absolute constant $C$.
+\end{lemma}
+\begin{proof}
+Build the complex matrix $V$ with rows indexed by each primitive
+$n$th root $\zeta$ for $n\le r$ and each order $0\le h<u_n$, the entries
+being $\binom{t}{h}\zeta^{t-h}$. For $V_0$ the first $M$ columns, Taylor
+expansion gives $V=V_0A$. Write $u_\zeta=u_n$ at a primitive $n$th root.
+Ordering the distinct roots arbitrarily and the rows at each root by
+increasing $h$, the determinant is
+\[
+ |\det V_0|=\prod_{\zeta<\eta}|\zeta-\eta|^{u_\zeta u_\eta}.
+\]
+Indeed, use instead of the monomials the monic polynomials of successive
+degrees obtained by multiplying the factors $X-\zeta$ in the row order,
+taking the empty product first. The resulting matrix is triangular with
+the stated diagonal product.
+
+Each row has norm at most $\sqrt{k}\binom{k}{h}$. For $1\le u\le m$,
+\[
+ \sum_{h=0}^{u-1}\log\left(k\binom{k}{h}^2\right)
+ \le u^2\log(k/u)+O(u^2).
+\]
+Use $\log\binom{k}{h}\le h(1+\log(k/h))$ for $h\ge1$,
+$h\log(u/h)\le u$ and $u\log u\le u^2$. Hadamard's inequality gives
+\[
+ \log\det(VV^*)\le
+ \sum_{\substack{n\le r\\u_n>0}}\varphi(n)u_n^2
+ \big(\log(k/u_n)+O(1)\big).
+\]
+
+For completeness the root products required for $V_0$ are
+\begin{align*}
+ \log|\operatorname{Res}(\Phi_d,\Phi_n)|&=\varphi(d)\Lambda(n/d)
+                   &&(d\mid n,\ d<n),\\
+ \log|\operatorname{disc}\Phi_n|&=\varphi(n)(\log n-b(n)).
+\end{align*}
+For $s>1$, $\log|\Phi_s(1)|=\Lambda(s)$ follows by factoring
+$(X^s-1)/(X-1)$ at one and induction on $s$. For a proper divisor $d$
+of $n$, multiplying the resultants for all $e\mid d$ gives, in absolute
+value,
+\[
+ \prod_{\zeta\text{ primitive of order } n}|1-\zeta^d|
+   =|\Phi_{n/d}(1)|^{\varphi(n)/\varphi(n/d)}.
+\]
+Reduction of units modulo $n$ onto units modulo $n/d$ is surjective by
+the Chinese remainder theorem. Also
+\[
+ \sum_{e\mid d}\varphi(e)\Lambda(n/e)
+   =\frac{\varphi(n)}{\varphi(n/d)}\Lambda(n/d).
+\]
+Both sides vanish if $n/d$ has two distinct prime factors. For $n/d=p^a$,
+write $n=p^b s$ with $p\nmid s$ and sum $\varphi(sp^j)$ for
+$0\le j\le b-a$. Induction on $d$ gives the first formula.
+Differentiating $X^n-1$ at the primitive $n$th roots and multiplying gives
+the second, since
+$\sum_{a=1}^{v_p(n)}\varphi(n/p^a)=\varphi(n)/(p-1)$ for $p\mid n$.
+Resultants between different orders not covered by the formula are
+nonzero integers and their logarithms in absolute value are nonnegative.
+
+Subtract $2\log|\det V_0|$ from the Hadamard bound, keep the terms
+just computed and divide by $m^2$. This gives
+\[
+ \sum_{n\le r} w_n y_n^2
+ \big(\log(k/m)+O(1)+b(n)+\log(1/y_n)\big)
+ -2\sum_{nt\le r}w_n\frac{\Lambda(t)}t y_n y_{nt}
+\]
+as an upper bound. Complete the last sum to squares. The two subtracted
+diagonal coefficients at $n$, after division by $w_n$, satisfy
+\[
+ \sum_{t\le r/n}\frac{\Lambda(t)}t\ge\log(r/n)-O(1),\qquad
+ \sum_{t\mid n}\frac{w_{n/t}}{tw_n}\Lambda(t)\ge\log n.
+\]
+The first bound follows from
+$\log(\lfloor x\rfloor!)=\sum_{t\le x}\Lambda(t)\lfloor x/t\rfloor$
+and integration of $\log x$. For prime powers $t\mid n$ the ratio
+$t\varphi(n/t)/\varphi(n)$ lies in $[1,2]$. This proves the second
+bound and the lemma. Both diagonal coefficients are $O(1+\log r)$,
+using $\lfloor x/t\rfloor\ge x/(2t)$ in the factorial identity.
+\end{proof}
+
+\subsection{Choice by least prime divisor}
+
+\begin{lemma}\label{geom:cycprofile}
+Under the assumptions of Theorem~\ref{geom:cycmain}, the multiplicities
+can be chosen so that
+\[
+ \log\det(AA^\top)\ll m^2 L/T.
+\]
+\end{lemma}
+\begin{proof}
+Use
+\[
+ r=\left\lfloor\min\left(\frac{k}{16m},\frac{m}{\log(2k)}\right)
+     \right\rfloor,\qquad R=1+\log r,\qquad U=1+\log R .
+\]
+Then $r\ge2$, $\log(k/(mr))\ll T$, $R\asymp L$ and $U\asymp T$.
+Indeed, if the second entry is smaller then
+$k/m^2\le(\log k)^2$ by the lower bound on $m$, and
+$m^2\le k\log(2k)/16$, so $L\asymp\log k$. The first entry
+gives $\log(k/(mr))=O(1)$.
+
+Write $z_n$ for the least prime divisor of $n>1$ and put $z_1=r$.
+Set
+\[
+ s_n=1+\log z_n,\qquad x_n=\frac{1+\log s_n}{U},\qquad
+ u_n=\left\lfloor\frac{mx_n}{n}\right\rfloor .
+\]
+Thus $x_1=1$, $0< x_n\le1$ and $0\le x_n-y_n<n/m$.
+
+The factorial estimate above gives
+$\sum_{p\le x}(\log p)/(p-1)\ll1+\log x$.
+Consequently $b(n)\ll U$ uniformly for $n\le r$, by separating the
+primes at $R$ and using $\sum_{p\mid n}\log p\le\log r$ for the larger
+ones. We also need
+\[
+ \sum_{\substack{n\le r\\s_n\ge s}} w_n\ll R/s\qquad(1\le s\le R).
+\]
+In fact $w_n\le1/n$, so the left side is bounded by
+$\prod_{e^{s-1}\le p\le r}(1-1/p)^{-1}$. The product over $p<e^{s-1}$
+is at least a constant times $s$ by summing reciprocals of the positive
+integers below $e^{s-1}$, including the empty product for $s=1$.
+The product over $p\le r$ is $O(R)$, as one sees by replacing $1/p$
+by $p^{-1-1/R}$. The logarithm of their ratio is at most
+$R^{-1}\sum_{p\le r}(\log p)/(p-1)=O(1)$ and
+$\sum_{n\ge1}n^{-1-1/R}\le1+R$.
+
+Grouping $s_n$ in dyadic intervals now gives
+\[
+ \sum_{n\le r}w_n s_n\ll RU,\qquad
+ \sum_{n\le r}w_n x_n^a\ll R/U^a\quad(a=1,2).
+\]
+The diagonal sum in Lemma~\ref{geom:cycdet} is therefore $O(L/T)$
+since $y^2\log(1/y)\le y$ for $0<y\le1$.
+
+For the sum of squares, first replace $y$ by $x$. The sum for $y$ is
+at most twice the sum for $x$ plus an error
+\[
+ O\left(R\sum_{n\le r}w_n(n/m)^2\right)=O(Rr^2/m^2)=O(1)
+\]
+by the two upper bounds for the diagonal coefficients. On an edge from
+$n$ to $nt$ with $t=p^a$, the value $x_n$ changes only for $p<z_n$,
+and then $s_{nt}=1+\log p$. Thus
+\[
+ \sum_{t\le r/n}\frac{\Lambda(t)}t(x_n-x_{nt})^2
+ \le\frac{1}{U^2}\sum_{p\le z_n}\frac{\log p}{p-1}
+      \left(\log\frac{s_n}{1+\log p}\right)^2
+ \ll\frac{s_n}{U^2}.
+\]
+To obtain the last inequality group $1+\log p$ between
+$2^{-j-1}s_n$ and $2^{-j}s_n$. The contribution before division by
+$U^2$ is $O((j+1)^2 2^{-j}s_n)$ by the prime sum bound.
+Summing against $w_n$ proves the lemma.
+\end{proof}
+
+\subsection{Counting small coefficients}
+
+\begin{proof}[Proof of Theorem~\ref{geom:cycmain}]
+For an integer $B\ge1$ let $Y$ be the set of images of
+$\{0,\ldots,B\}^k$ under $A$. Then
+\[
+ |Y|\le (B+1)^M\binom{k}{M}^{1/2}\det(AA^\top)^{1/2}.
+\]
+In fact the disjoint half-open unit cubes based at the integer points of
+$Y$ all lie in the image of $[0,B+1]^k$, since the first $M$ columns of
+$A$ form the identity. Its volume equals $(B+1)^M$ times the sum of
+absolute values of the maximal minors of $A$. For this formula, add one
+column segment at a time. By integration parallel to the new segment the
+volume increment is its length times the volume of the orthogonal
+projection of the preceding sum of segments onto its perpendicular
+hyperplane. By induction on dimension each minor of the projected columns
+therefore contributes exactly the absolute value of the corresponding
+minor using the new column. In one dimension the formula just adds
+lengths, and zero columns may be omitted. Apply Cauchy--Schwarz to the
+sum of minors and use the Cauchy--Binet identity for their sum of squares.
+
+If $\log|Y|<k\log(B+1)$, two different vectors $c$ have the same image.
+Their difference gives the required coefficient list, even with $F\mid P$.
+Since $M\le k/16$ and $\binom{k}{M}\le2^k$, Lemma~\ref{geom:cycprofile} ensures this strict
+inequality upon choosing $\log(B+1)$ larger than a sufficiently large
+absolute multiple of $1+m^2 L/(kT)$, with the same order of magnitude.
+For $m=\lfloor c_0\sqrt{k\log\log k/\log k}\rfloor$ and $k$ sufficiently
+large in terms of $c_0>0$, we have $m^2 L/T\ll c_0^2 k$ with an absolute
+implicit constant. Taking $c_0$ small gives the strict inequality already
+for $B=1$.
+\end{proof}
+
+\begin{corollary}\label{geom:cycwords}
+In the same parameter range there is a $B$ with
+$\log(B+1)\ll 1+m^2 L/(kT)$ such that all vectors $v\in\mathbb R^k$
+of oscillation less than $1/(kB)$ which agree modulo one with values of
+a real polynomial of degree below $m$ on $0,\ldots,k-1$ lie in a single
+rational subspace of dimension at most $k/4$.
+\end{corollary}
+\begin{proof}
+Increase the constant in the choice of $B$ so that
+$\log|Y|\le(k/4)\log(B+1)$. Some fiber then has at least $(B+1)^{3k/4}$
+points by averaging. Its differences span a
+subspace of dimension at least $3k/4$, as projection onto an appropriate
+set of coordinates of size the dimension is injective on the affine span.
+Every difference $a$ has $|a_t|\le B$ and
+$\sum_t a_t\binom{t}{j}=0$ for $0\le j<m$, by the divisibility at one.
+Thus $a\cdot v$ is an integer. Subtracting the minimum entry of $v$ from
+all entries leaves the product unchanged and shows that this integer has
+absolute value less than one. The common orthogonal complement of the
+differences gives the stated subspace.
+\end{proof}
+
+These relations hold before taking coordinatewise products. The result
+alone gives no dimension bound of this order for the span of squared
+sequences, which enters the folded-radius construction.

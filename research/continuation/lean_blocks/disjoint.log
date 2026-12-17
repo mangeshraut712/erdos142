@@ -1,0 +1,45 @@
+checking SamePlanes
+'Signed.RightCost.same' does not depend on any axioms
+checking Separation
+Separation.lean:82:6: error: could not synthesize default value for parameter 'h₂' using tactics
+Separation.lean:82:6: error: Tactic `aesop` failed, failed to prove the goal after exhaustive search.
+Initial goal:
+  Z : Fam
+  F : Set Word
+  C : Chart
+  d : ℕ
+  safe : Safe Z
+  s : Finset (ℤ × ℤ × ℤ)
+  family : ℤ × ℤ × ℤ → Set (Torus d)
+  high : Set (Torus d)
+  oh : IsOpen high
+  h : high ⊆ truncSet d (HSet Z)
+  op : ∀ j ∈ s, IsOpen (family j)
+  inc : ∀ j ∈ s, family j ⊆ truncSet d (piece C Z F j)
+  allOpen : IsOpen (⋃ j ∈ s, family j)
+  dh : Disjoint high (⋃ j ∈ s, family j)
+  dj : (↑s).PairwiseDisjoint family
+  mem : high ∪ ⋃ j ∈ s, family j ⊆ truncSet d (terminal C Z F)
+  b : volume.real (high ∪ ⋃ j ∈ s, family j) ≤ volume.real (interior (truncSet d (terminal C Z F)))
+  ⊢ volume (⋃ j ∈ s, family j) ≠ ⊤
+Remaining goals after safe rules:
+  case hs
+  Z : Fam
+  F : Set Word
+  C : Chart
+  d : ℕ
+  safe : Safe Z
+  s : Finset (ℤ × ℤ × ℤ)
+  family : ℤ × ℤ × ℤ → Set (Torus d)
+  high : Set (Torus d)
+  oh : IsOpen high
+  h : high ⊆ truncSet d (HSet Z)
+  op : ∀ j ∈ s, IsOpen (family j)
+  inc : ∀ j ∈ s, family j ⊆ truncSet d (piece C Z F j)
+  allOpen : IsOpen (⋃ j ∈ s, family j)
+  dh : Disjoint high (⋃ j ∈ s, family j)
+  dj : (↑s).PairwiseDisjoint family
+  mem : high ∪ ⋃ j ∈ s, family j ⊆ truncSet d (terminal C Z F)
+  b : volume.real (high ∪ ⋃ j ∈ s, family j) ≤ volume.real (interior (truncSet d (terminal C Z F)))
+  ⊢ (↑s).Finite
+'Signed.combine_terminal' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,11 @@
+checking StartLift
+'Signed.Flow.restrictedSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Flow.keptFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Flow.keptInitial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Flow.mass78' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Flow.highZInitial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Flow.topInitial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Flow.beyondStart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.Flow.rateFromOutstanding (h : Outstanding) (m : ℕ) (hm : 2 ≤ m) :
+  ∀ᶠ (d : ℕ) in atTop, ∃ A, Good A ∧ (562123 / 1000000 * ↑m) ^ d ≤ ↑A.card
+'Signed.Flow.rateFromOutstanding' depends on axioms: [propext, Classical.choice, Quot.sound]

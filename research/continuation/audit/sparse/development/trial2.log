@@ -1,0 +1,71 @@
+'SparseExtension.layer_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension.lean:197:8: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  r ≥ 0
+  q ≥ 0
+  p ≥ 0
+  o ≥ 0
+  n ≥ 0
+  m ≥ 0
+  m + p - r ≥ 0
+  l ≥ 0
+  l - m - n - o - p ≥ 1
+  k ≥ 1
+  j ≥ 0
+  h ≥ 0
+  g ≥ 0
+  f ≥ 0
+  f - g - h ≥ 1
+  e ≥ 0
+  c ≥ 0
+  c - e ≥ 0
+  b ≥ 1
+  b + j - q ≤ -1
+  a ≥ 1
+  a - j ≥ 1
+where
+ a := ↑t
+ b := ↑G
+ c := ↑(G ^ t)
+ e := ↑(A t)
+ f := ↑(M + 1) * ↑(G ^ d)
+ g := ↑(G + t) * ↑(G ^ d)
+ h := ↑D * ↑((t - 1).descFactorial d)
+ j := ↑i
+ k := ↑(A i)
+ l := ↑(M - i + (i + 1)) * ↑(G ^ d)
+ m := ↑G * ↑(G ^ d)
+ n := ↑i * ↑(G ^ d)
+ o := ↑(G ^ d)
+ p := ↑D * ↑(i.descFactorial d)
+ q := ↑M
+ r := ↑(M - i) * ↑(G ^ d)
+Extension.lean:208:8: error: Tactic `apply` failed: could not unify the conclusion of `Nat.lt_of_mul_lt_mul_right`
+  ?m.587 < G ^ d
+with the goal
+  G * A i + D * i.descFactorial d * A (i - d) < (M - i) * A i
+
+Note: The full type of `Nat.lt_of_mul_lt_mul_right` is
+  ?m.587 * ?m.586 < G ^ d * ?m.586 → ?m.587 < G ^ d
+
+A : ℕ → ℕ
+G d D M t : ℕ
+ht : 0 < t
+hG : 0 < G
+hzero : A 0 = 1
+hcross : A t ≤ G ^ t
+recurrence : ∀ i < t, (M - i) * A i ≤ A (i + 1) + D * i.descFactorial d * A (i - d)
+hno : (M + 1) * G ^ d > (G + t) * G ^ d + D * (t - 1).descFactorial d
+i : ℕ
+ih : ∀ m < i, m < t → G * A m < A (m + 1)
+hit : i < t
+prev : ∀ n < i, G * A n ≤ A (n + 1)
+pos : 0 < A i
+small : (G + i + 1) * G ^ d + D * i.descFactorial d < (M + 1) * G ^ d
+hi : G + i + 1 < M + 1
+step : G * G ^ d + D * i.descFactorial d < (M - i) * G ^ d
+loss : D * i.descFactorial d * A (i - d) * G ^ d ≤ D * i.descFactorial d * A i
+⊢ G * A i + D * i.descFactorial d * A (i - d) < (M - i) * A i
+'SparseExtension.ordered_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseExtension.descent_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SparseExtension.finite_necessary' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

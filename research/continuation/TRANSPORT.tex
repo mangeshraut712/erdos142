@@ -1,0 +1,150 @@
+\section{A single coupling with small moments of every fixed order}
+\label{tc142:sec}
+
+Keep the conventions of Sections~\ref{smx:sec} and
+\ref{ph:shannon}. Here we allow a dependence between two
+summands. We obtain a different proof of the entropy inequality
+\eqref{ph:entstep} and additional control of the entire upper
+tail of the sum law. In this section write $H$ for Shannon
+entropy with natural logarithms.
+
+\begin{theorem}\label{tc142:main}
+In the class of laws $p$ of Section~\ref{ph:shannon}, there is a
+coupling $X,Y$ of $p$ with itself such that the law $Q$ of $X+Y$
+satisfies, with $C_k$ depending only on $k$,
+\begin{align}
+ \mathbb P\!\left(\log\big(N Q(X+Y)\big)>
+                 C_k(J+t^\gamma)\right)&\le e^{-t}
+                           &&(t\ge0),\label{tc142:tail}\\
+ \log\big(N^{1-1/a}\|Q\|_a\big)&\le
+              C_k(J+a^{\gamma/(1-\gamma)})
+                           &&(1\le a<\infty).\label{tc142:moment}
+\end{align}
+One and the same coupling works in both statements at every
+parameter. It suffices to minimize the collision probability
+of the sum. In particular
+\[
+ H(X+Y)\ge\log N-O_k(J),\qquad
+       \max_s Q(s)\le N^{-1}\exp\big(O_k(J+(\log N)^\gamma)\big).
+\]
+\end{theorem}
+
+\begin{proof}
+We prove a finite comparison valid on any abelian group. Take
+a minimizing probability table $\pi$ with both marginals $p$,
+symmetrized by transposition. Existence follows by compactness
+since $p$ has finite support. Differentiating the squared norm
+along a line to any competing table shows that $\pi$ minimizes
+the linear cost with entries $Q(x+y)$, where $Q$ is now fixed.
+By finite linear programming duality there are real $v_x,w_y$
+with $v_x+w_y\le Q(x+y)$ and equality at each pair of positive
+$\pi$-mass. Indeed the dual objective is
+$\sum_x p(x)(v_x+w_x)$, so equality of primal and dual values
+forces all those entries to be tight. Averaging with the transpose
+and putting $u_x=(v_x+w_x)/2$ gives
+\begin{equation}\label{tc142:tight}
+    u_x+u_y\le Q(x+y),\qquad
+    u_x+u_y=Q(x+y)\quad\text{if }\pi(x,y)>0 .
+\end{equation}
+No sign restriction on $u$ is used.
+
+At $b>0$ let $S=\{x:u_x>b/2\}$ on the support and $w=p(S)$.
+By the first inequality in \eqref{tc142:tight}, every element
+of $S+S$ has $Q$-mass greater than $b$. By the second, any
+pair of positive mass giving a sum above that threshold meets
+$S$. Therefore when $w>0$,
+\begin{equation}\label{tc142:level}
+ b|S+S|<\mathbb P\big(Q(X+Y)>b\big)\le 2w.
+\end{equation}
+This is the reason to use the same marginal on both sides.
+When $w=0$ the upper tail is empty.
+
+By \eqref{ph:expand} the right and left endpoints of
+\eqref{tc142:level} give
+$\log(N b)\le\log 2+C_k(J+\log^\gamma(1/w))$.
+If the upper tail exceeds $e^{-t}$ then $w>e^{-t}/2$.
+This proves \eqref{tc142:tail} after enlarging the constant.
+In particular the log density under $Q$ is stochastically
+bounded above by $C_k(J+T^\gamma)$ for $T$ exponential of
+mean one. Integrating this comparison gives the entropy
+conclusion. At $a>1$ use
+\[
+ N^{a-1}\|Q\|_a^a
+  =\mathbb E_Q (N Q)^{a-1}
+  \le\exp(C_k(a-1)J)\int_0^\infty
+           \exp(C_k(a-1)t^\gamma-t)\,dt .
+\]
+Subtracting $t/2$ from $C_k(a-1)t^\gamma$ gives a maximum
+$O_k(a^{1/(1-\gamma)})$. Taking $a$-th roots proves
+\eqref{tc142:moment}, which also holds at $a=1$.
+For the maximum use the tail at $t=\log(2N)$. An atom above
+the indicated threshold would itself have mass above $1/(2N)$.
+\end{proof}
+
+\paragraph{Two consequences and a limitation.}
+For a nonempty $B$ of size at most $N$, the same comparison gives
+\[
+ \mathbb P(X+Y\in B)\le
+ \frac{|B|}{N}\exp\big(O_k(J+\log^\gamma(N/|B|))\big)
+\]
+by using $t=\log(N/|B|)$ and separating the high tail. Also, if
+$V$ is any independent finitely supported noise, the entropic
+triangle inequality with a coupled pair gives
+\begin{equation}\label{tc142:tri}
+     H(X+V)+H(Y-V)\ge H(X+Y)+H(V).
+\end{equation}
+The pair on the left determines $X+Y$ and its first entry has
+conditional entropy at least $H(V)$ given that sum, by conditioning
+further on $X,Y$. This is the standard coupled triangle argument
+as in Green, Manners and Tao \cite{gmt}. It recovers
+\eqref{ph:entstep} from Theorem~\ref{tc142:main}.
+The coupling need not resemble an independent pair. In particular
+\eqref{tc142:moment} does not by itself bound the moments of
+$p*p$ or certify any lower count of progressions.
+
+\subsection{A nearly regular graph of distinct sums}
+
+Let $p$ be uniform on $Y$ itself, $|Y|=n$, in the setting of
+Theorem~\ref{smx:mixed}. For every fixed $0<\delta<1/4$,
+one can choose a simple graph on $Y$ in which all edge sums
+are distinct, the maximum degree is at most $2m$ and all but
+$\delta n$ vertices have degree between $(1-\delta)m$ and
+$(1+\delta)m$, where
+\begin{equation}\label{tc142:degree}
+           m=c_{k,\delta}\,e^{-C_k J} N/n ,
+\end{equation}
+provided $n\to\infty$ and $m\to\infty$.
+In particular this applies to fixed-fraction sized sets at the
+critical sparse scale whenever $L$ dominates $(\log\log N)^\gamma$
+by a divergent factor and $n=O(r)$. The result concerns sums of
+two sites. A graph edge need not be an arithmetic progression in
+the input hypergraph.
+
+To see this, choose $B_0=e^{C_k J}/c_{k,\delta}$ large enough
+that $\sum_{s:Q(s)> B_0/N}Q(s)\le\delta^3/1000$ by
+\eqref{tc142:tail}. Take $m=N/(nB_0)$. Discard the
+corresponding entries and all loops of $\pi$. A loop in the
+remaining table has mass at most $B_0/N$. The total loss is
+at most $\delta^3/1000+1/m$. For each surviving sum $s$ choose
+at most one unordered pair, using the probability
+\[
+              (N/B_0)\pi(x,y)
+              \quad\text{on }\{x,y\},\quad x<y,\quad x+y=s ,
+\]
+and choose nothing with the remaining probability. This is
+possible since $\pi$ is symmetric, and choices for different
+sums are independent. Each degree $D_x$ has mean $\mu_x\le m$
+and variance at most $\mu_x$. The sum of the mean shortfalls
+is at most $nm(\delta^3/1000+1/m)$. Thus
+\[
+       \mathbb E\sum_x |D_x-m|
+           \le nm\big(\delta^3/1000+1/m+1/\sqrt m\big).
+\]
+Fix an outcome attaining this bound. Repeatedly remove an
+edge at a vertex of degree above $2m$. For $m\ge2$ the number
+of removals is at most $\sum_x|D_x-m|$ evaluated before removal,
+by charging at the vertex chosen. Hence for all sufficiently
+large $m$ the new absolute deviation sum is below $\delta^2 nm$.
+At most $\delta n$ vertices can then violate the claimed range.
+The graph may be chosen in the integers, since all ordinary sums
+are represented without collisions in every allowed ambient group.

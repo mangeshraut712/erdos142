@@ -1,0 +1,229 @@
+\section{Summing the losses from rational derivatives}
+\label{jv:sec}
+
+Retain the notation of Lemma~\ref{geom:jetpadic}. This section
+gives a separate estimate, useful when $L$ is of order $D$.
+No primality estimate is required. Write
+$H_p=1+\lfloor\log_p k\rfloor$, $S=\log k$,
+$u=\lceil\sqrt L\rceil$, and let $2\le A\le\sqrt L$.
+As before $T\subseteq\{0,\ldots,k-1\}$, $l=|T|$, $4\le L\le k$
+and $1\le j<L$ with $jl\ge10L$. We call these stages admissible.
+
+\begin{theorem}\label{jv:summary}
+With $b_{j,t,p}$ as in that lemma and $x_+=\max(0,x)$,
+\begin{align*}
+ &\sum_{j,t}\left(\sum_{p>A} b_{j,t,p}\log p+
+       \sum_{p\le A}(b_{j,t,p}-8u H_p)_+\log p\right) \\
+ &\hspace{25mm}\ll L(L+l)S\left(1+\frac S{\log A}\right)^2 .
+\end{align*}
+The omitted prime powers have a common product of logarithm
+$O(LS)$ independent of the sites and partition.
+\end{theorem}
+
+The improvement over \eqref{geom:jfc} is the absence of $S^2$
+on the term involving $L^2$ in base $k$ when $\log A\asymp S$.
+This estimate alone does not constrain the number of final
+projected labels or the cost of real interpolation.
+
+\subsection{The large values at a single prime}
+
+Fix $p$ and abbreviate $H=H_p$, $E=E_p(T)$.
+Enlarge the definition of $b_{j,t,p}$, if necessary, by
+requiring only integrality at $p$ of all jets of orders below
+$j$. Denote these enlarged depths by $b_{j,t}$. The coefficient
+bound, the residue test $j s_p\le L$ and the single-polynomial
+estimate \eqref{geom:jetroots} use only those conditions.
+We first prove
+\begin{equation}\label{jv:caps}
+      \sum_{j,t}(b_{j,t}-4Hj)_+\ll L^2(E+H/l).
+\end{equation}
+
+Let $C$ have entries $v_p(t-a)$ off the diagonal and $H$
+on the diagonal. This is the sum, over depths $h=1,\ldots,H$,
+of the matrices of equality modulo $p^h$. In particular $C$ is
+positive definite because the last summand is the identity.
+At real cap $r\ge L/l$, set
+\[
+    V(r)=\min_{\sum x_t=L,\ 0\le x_t\le r}
+                                \tfrac12 x^{\mathsf T} Cx .
+\]
+It is nonincreasing and lies between zero and
+$L^2(E+H/l)/2$ by the uniform vector. At cap $j$ write $x$
+for a minimizer and $h=Cx$. There is a $\lambda$ such that
+$h_t\le\lambda$ on positive entries and $h_t\ge\lambda$ on
+unsaturated entries, by moving mass from one site to another.
+Write $d_t=(\lambda-h_t)_+$. For any vector $y$ feasible at
+$j-\frac12$ we have
+\[
+ \tfrac12 y^{\mathsf T}Cy-V(j)
+ \ \ge\ \sum_t (y_t-x_t)(h_t-\lambda)
+ \ \ge\ \tfrac12\sum_t d_t.
+\]
+Indeed $d_t>0$ forces $x_t=j$, and $h_t>\lambda$ forces
+$x_t=0$. This smaller cap is feasible by $jl\ge10L$.
+Summing the differences $V(j-\frac12)-V(j)$ over admissible
+$j$ costs at most $L^2(E+H/l)/2$.
+
+Order $T$ by successive base-$p$ digits, least significant first.
+Replace the consecutive partial sums of $x$ by their floors to
+give integer multiplicities $m_t$ between zero and $j$. Their
+total is $L$, every positive $m_t$ has $x_t>0$, and
+\[
+                           |(Cm)_t-h_t|\le H,
+\]
+since every residue class at every depth is an interval in this
+order. Use the Hermite basis \eqref{geom:jethermite}.
+For a positive multiplicity at $a$ the denominator cost including
+the reciprocal series is at most $(Cm)_a\le\lambda+H$,
+using $m_a H$ to pay for the series. Each numerator is built
+from the $L$ factors $X-b$ with their multiplicities by omitting
+at most $m_a$ of them. Taking its order $j$ coefficient around
+$t$ omits another $j$ factors in each nonzero term. Every
+remaining factor has valuation at least $C_{tb}$, also when
+$b=t$. The numerator valuation is therefore at least
+$(Cm)_t-2jH\ge h_t-(2j+1)H$. Integrality at $p$ of the input jets
+now gives $b_{j,t}\le d_t+(2j+2)H$. This proves \eqref{jv:caps}.
+
+\subsection{A bound without a harmonic sum}
+
+We next show for each admissible $j$ that
+\begin{equation}\label{jv:moderate}
+                 \sum_t\min(b_{j,t},4Hj)\ll H^2(L+l).
+\end{equation}
+For a single rational polynomial $Y$ as in the definition of
+the enlarged depths, write $G=Y^{[j]}$, $b_t=\max(0,-v_p(G(t)))$.
+We can suppose $G\ne0$. At a ball $B=c+p^a\mathbb Z$ of depth
+$1\le a<H$, define $m_B$ as the largest index minimizing
+\[
+                 v_p(G^{[i]}(c))+(a-\tfrac12)i .
+\]
+This definition is unchanged on replacing $c$ by any site of $B$.
+In fact translating the centre by a multiple of $p^a$ increases
+the weighted valuation of every contribution from a higher
+index to a lower one by at least $1/2$ relative to its previous
+weighted valuation. For each fixed $a$ the $m_B$ on disjoint
+occupied balls sum to at most $L$. To see this, on the parent
+ball take the nonzero reduction after normalization as in the
+proof of Lemma~\ref{geom:jetpadic}. At the corresponding residue
+let the multiplicity be $e$, possibly zero. After translation
+the term at index $e$ is a unit. Adding the extra weight $i/2$
+to each valuation excludes all indices larger than $e$. Thus
+$m_B\le e$, and the ordinary reduced degrees at depth $a-1$
+have sum at most $L$.
+
+At a site put $r_t$ equal to the largest $1\le r\le j$ with
+$b_t>Hr+H$, or zero if none. On an occupied ball put
+$r_B=\max_{t\in T\cap B} r_t$, and let $s_B$ count its occupied
+children. For $1\le a<H$ we claim
+\begin{equation}\label{jv:fork}
+                  (s_B-1)r_B\le m_B+2H.
+\end{equation}
+If $r=r_B>0$ use the centre $c$ attaining this maximum. Set
+$P=Y^{[j-r]}$. Its coefficients at $c$ satisfy
+\[
+       \binom{i+r}r P^{[i+r]}(c)=\binom jr G^{[i]}(c).
+\]
+The term of index $r$ in $P(c+p^a X)$ has negative valuation
+by $b_c>Hr+H$ and $v_p\binom jr\le H$. The terms of index
+less than $r$ are integral. For $i>m_B+2H$ the term of
+index $i+r$ has valuation strictly greater than the term of
+index $m_B+r$. Indeed before the binomial adjustment the
+difference is at least $(i-m_B)/2$, and the adjustment can lose
+at most $H$, since all nonzero terms have $i+r<L\le k$.
+Thus the reduced degree of $P$ on $B$ is at most $m_B+r+2H$.
+At each occupied residue it has a zero of multiplicity at least
+$r$, by integrality of the first $r$ jets of $P$ there and
+normalization by a positive power of $p$. This proves
+\eqref{jv:fork}.
+
+At depth zero use $j s_p\le L$ when some $r_t>0$.
+Summing from parent to children down to the singleton sites
+at depth $H$, we find
+\[
+     \sum_t r_t
+       \le r_{\rm root}+\sum_B(s_B-1)r_B
+       \le j+L+HL+2Hl.
+\]
+Here terms $2H$ are required only at branching vertices, of
+which there are at most $l-1$. Since
+$\min(b_t,4Hj)\le4H(r_t+2)$, the result follows for one
+polynomial. To obtain the simultaneous bound, for each positive
+maximum choose one witness and add all witnesses with independent
+uniform coefficients from $\{0,\ldots,p-1\}$. At each site its
+maximum occurs with probability at least $1/2$, so the same
+bound up to a factor two proves \eqref{jv:moderate}.
+
+\subsection{Multiplying a witness}
+
+For small primes we need a different bound that avoids paying
+even one unit per site at each derivative stage. We claim that
+\begin{equation}\label{jv:small}
+ \sum_{j,t}(b_{j,t}-8Hu)_+
+       \ll L^2 E + {\bf1}_{l\ge 10 L/u}\, L^2H/l .
+\end{equation}
+For $j\le u$ this follows from \eqref{jv:caps}, since any
+admissible stage in this range gives $l\ge10L/u$.
+
+Let $j>u$ be admissible. Put $A_j=\{t:b_{j,t}>8Hu\}$.
+By \eqref{geom:jetroots} with $r=u$ and the random sum of
+witnesses, $|A_j|\le 2L/u\le2u$. Fix one such sum $Y$ and
+$W\subseteq A_j$ on which it attains the maxima so that
+$\sum_{t\in W}b_{j,t}\ge\frac12\sum_{t\in A_j}b_{j,t}$.
+Use the ring $\mathcal O=\mathbb Z_{(p)}$ of rational numbers
+integral at $p$. Write $\Lambda_j$ for the $\mathcal O$-module of
+polynomials over $\mathbb Q$ of degree $<2L$ with jets through
+order $j-1$ integral at $p$ on $T$.
+The polynomial $Y Z$ belongs to $\Lambda_j$ for every
+$Z\in\mathcal O[X]$ of degree less than $|W|$, since
+$|W|\le2L/u\le L$. On $W$ its order $j$ derivative modulo
+$\mathcal O$ is
+\[
+                    Y^{[j]}(t) Z(t)\pmod{\mathcal O}.
+\]
+The evaluation matrix for $Z$ on $W$ has determinant of valuation
+$\sum_{t,a\in W,\ t<a}v_p(t-a)\le H\binom{|W|}{2}$. 
+Its image therefore has
+index at most $p^{H\binom{|W|}{2}}$ in $\mathcal O^W$,
+by diagonalizing the matrix over $\mathcal O$ or by successive
+pivots of smallest valuation. The full space $\mathcal O^W$
+gives $p^{\sum_{t\in W}b_{j,t}}$ images after multiplying by
+the indicated derivatives and reducing. Since the order $j$
+jet map on $T$ has kernel $\Lambda_{j+1}$ on $\Lambda_j$,
+\[
+ \log_p[\Lambda_j:\Lambda_{j+1}]
+   \ge\sum_{t\in W} b_{j,t}-H\binom{|W|}{2}
+   \ge \tfrac14\sum_{t\in A_j} b_{j,t}.
+\]
+This includes the empty case.
+
+At the first admissible stage $j_0$ the coefficients of every
+polynomial in $\Lambda_{j_0}$ have depths $O(LE)$.
+Indeed in the proof of Lemma~\ref{geom:jetpadic} take
+$n_0=\lfloor\min(l,4L)/2\rfloor$ and use total multiplicity $2L$.
+For $l\ge4L$ the multiplicities are one. For $l<4L$,
+$n_0\ge l/3$ and $\lceil2L/n_0\rceil\le j_0$ by
+$j_0 l\ge10L$. All modules contain the integral coefficient
+lattice. The indices above thus telescope to a total logarithm
+$O(L^2 E)$. If there is no admissible stage the claim is empty.
+This proves \eqref{jv:small}.
+
+\subsection{Combining primes}
+
+For $p>A$ use \eqref{jv:caps} and \eqref{jv:moderate}. If
+any admissible stage contributes then $p<k$ by the coefficient
+bound, $j s_p\le L$ for every contributing stage and $s_p\le l/10$.
+Counting coincident residues gives $E\ge1/s_p-1/l\ge9/(10s_p)$.
+Hence the total contribution before weighting by $\log p$
+is at most
+\[
+ C\bigl(L^2(E+H/l)+H^2(L+l)L/s_p\bigr)
+                \ll (1+S/\log A)^2 L(L+l)E .
+\]
+Sum using $\sum_p E_p(T)\log p\le S$.
+For $p\le A$ apply \eqref{jv:small}. The first term costs
+$O(L^2S)$ after summation. The other term can occur only when
+$l\ge10L/u\gg A$. It then costs $O(L^2 S A/l)=O(L^2 S)$
+because $H_p\log p\le2S$.
+Finally the product $\prod_{p\le A}p^{8uH_p}$ has logarithm
+$O(u A S)=O(LS)$, proving Theorem~\ref{jv:summary}.
+

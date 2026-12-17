@@ -1,0 +1,29 @@
+import Mathlib.Combinatorics.Additive.CauchyDavenport
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
+open Finset
+open scoped Pointwise
+#check cauchy_davenport_of_isAddTorsionFree
+#check cauchy_davenport_add_of_linearOrder_isCancelAdd
+#check Finset.exists_min_image
+#check Finset.sum_subset
+#check Finset.sum_le_sum_of_subset_of_nonneg
+#check Finset.card_lt_card
+#check Finset.ssubset_iff_of_subset
+#check Finset.sum_ite_eq'
+#check Finset.sum_nonneg
+#check Finset.sum_const
+#check Nat.cast_le
+#check Finset.mem_add
+#check Nat.strong_induction_on
+#check Finset.sum_sub_distrib
+#check Finset.sum_pos
+#check Finset.card_filter_le
+#check Finset.not_nonempty_iff_eq_empty
+#check div_le_one
+#check mul_inv_le_one_of_le₀
+

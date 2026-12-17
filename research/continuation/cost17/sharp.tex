@@ -1,0 +1,46 @@
+\section*{Endpoint stress test}
+The constant $4/9$ cannot be increased uniformly over all fixed
+positive progression-length fractions in (2). Use any sequence
+satisfying (1) and take $X$ to be all exterior sites of the
+target row in $[0,\epsilon n]$, $0<\epsilon<1/8$ fixed.
+Assume $s=o(n)$ so the progression has only $O(s)$ holes
+and has an exterior portion of positive relative size.
+
+Choose fixed $J\ge1$ with $4^{-J}\ge 2\epsilon$. After the initial
+deletions, erase in both retained rows all normalized positions
+in the following intervals, clipped to $[0,1)$:
+\[
+ [0,4^{-J}],\qquad
+ [4^{-j-1}-\epsilon,\; 2\cdot4^{-j-1}+\epsilon],
+ \quad 0\le j<J.
+\]
+A target midpoint forces both other sites into $[0,2\epsilon]$.
+For a target endpoint $t\in[0,\epsilon]$ in normalized units,
+write the other endpoint as $z$ and the center as $y=(t+z)/2$.
+If $z$ survives then for some $j<J$,
+$2\cdot4^{-j-1}\le z\le 4^{-j}$. Thus $y$ has been erased.
+The extra cost divided by $s$ is at most
+\[
+ \frac43\left(4^{-J}+\frac{1-4^{-J}}3+2J\epsilon\right)+o(1).
+\]
+Take $\epsilon=4^{-J}/2$ first at each fixed $J\ge2$, then increase
+$J$. The limiting upper bound approaches $4/9$.
+
+\paragraph{Realizability of the distribution assumption.}
+Let $D=\operatorname{lcm}(1,\ldots,3v)$
+and $H=D^2$ with $v\to\infty$. For $0\le j<H$ use the labels
+\[
+  t_j+D\{0,1,2\},\qquad
+  t_j=10D(4H^2j+j^2)+j.
+\]
+Choose $n$ the least multiple of three at least $40DH^3$.
+These disjoint labels fit since the last start has a margin
+at least $30DH^2-H$. Distinct blocks cannot form a mixed triple.
+For block indices $i,j,l$ not all equal, if $i+l=2j$ the squared
+terms contribute $20D(i-j)^2$, exceeding the possible $4D$
+low correction. Otherwise the linear contribution has magnitude
+at least $40DH^2$ and the squared contribution at most $20DH^2$.
+As $t_j/n=j/H+O(1/H)$ and all sites of the label equal $j$
+modulo any fixed $3q$ eventually, counting consecutive indices
+gives (1) uniformly. This variant of the hall17 spacing construction
+tests sharpness under (1) alone. It makes no saturation claim.

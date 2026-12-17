@@ -1,0 +1,264 @@
+\section{A variational formula for all short sample sizes}
+\label{mc:main}
+
+Write $V$ for a nonempty finite set of distinct integers and always
+use \emph{all} its $k$-term progressions. Put $h=k-1$,
+$A_j(V)=j!a_j(V)$, and set $A_0(V)=1$. Use the functions
+$W_y$, $T_y$ and $U_g$ of Sections~\ref{sec:greedy-global}
+and~\ref{sec:fractional-entropy}. In particular,
+\[
+ R_y(V)=e^{T_y(V)},\qquad
+ T_y(V)=\max_{p}\left\{
+       -\sum_{x\in V}p_x\log p_x-y^h\sum_{F\subseteq V}
+                    \prod_{x\in F}p_x\right\}.
+\]
+Here and below a sum over $F$ uses only progression edges, $p$ is
+a probability vector, and $0\log 0=0$.
+
+\begin{theorem}[Fixed-size entropy formula]\label{mc:theorem}
+Fix $k\ge3$. For every sequence of such $V$ and $j\to\infty$ with
+\[
+ \frac{\max\{R_j(V),A_j(V)^{1/j}\}}{j}\longrightarrow\infty
+\]
+one has
+\begin{equation}\label{mc:match}
+ A_j(V)^{1/j}=(1+o(1))R_j(V).
+\end{equation}
+In particular this holds for $j\to\infty$, $j=o(\alpha(V))$.
+For any $g\to\infty$ with $g=o(\alpha(V))$, the stopping bound
+satisfies
+\begin{equation}\label{mc:stop}
+ F_g(V)=(1+o(1))U_g(V).
+\end{equation}
+These statements have no exceptional ambient lengths and impose no
+degree bound on $V$ itself.
+\end{theorem}
+
+The formula identifies the count at the stopping scale. It leaves open
+the ratio of that count's prediction to the largest free size.
+A key external input is the hypergeometric upper bound of Kwan and
+Pham \cite[Definition~1.11 and Theorem~1.13]{KP}. Their critical
+degree assumptions need not hold on $[N]$ at the stopping scale.
+We verify them on induced pieces obtained from the arithmetic
+degree comparison, while accounting for every prescribed vertex by
+a weighted sum over the records.
+
+\subsection{The public upper estimate on a bounded-degree piece}
+
+Let $Y$ be a set of $m$ integers, $s\to\infty$, $p_0=s/m\to0$, and
+$\Delta(Y)\le C_0p_0^{-h}$, where $C_0>0$ is fixed. We claim
+\begin{equation}\label{mc:piece}
+ A_s(Y)\le\exp\big(sT_s(Y)+o(s)\big)
+\end{equation}
+uniformly for such sets. To check the cited hypotheses, every
+$i$-set for $2\le i\le k-1$ lies in at most $\binom k2$ edges,
+which is $o(p_0^{i-k})$. For two distinct sites $x,y$, the number
+of $(k-1)$-sets $S$ such that $S\cup\{x\}$ and $S\cup\{y\}$ are both
+edges is $O_k(1)$. Indeed take the two smallest elements $a<b$ of
+$S$. The two distinct completions $x,y$ must each have the form
+$a+c(b-a)$ with $c$ in a fixed finite set of rationals determined
+by the positions of the three elements. The coefficients are distinct
+so they determine $a,b$, and there are only boundedly many edges
+through this pair. Thus the common-link degree is $o(p_0^{-h})$.
+This checks the small parameter in that theorem for each fixed
+accuracy once $p_0$ is small enough and $s$ is large enough.
+
+For a uniform random $s$-subset take the lower-tail threshold zero.
+Its probability of being free is $A_s(Y)/(m)_s$ and the Poisson
+penalty in \cite{KP} at threshold zero is the whole mean.
+Consequently the logarithm of this probability is at most
+\[
+ -\min_{\substack{0\le q_x\le1\\ \sum q_x=s}}\left\{
+ \sum_{x\in Y}\left(q_x\log\frac{q_x}{p_0}
+      +(1-q_x)\log\frac{1-q_x}{1-p_0}\right)
+       +\sum_{F\subseteq Y}\prod_{x\in F}q_x\right\}+o(s).
+\]
+The sum of the complementary-coordinate terms is nonnegative by
+convexity and the constraint on the total. Put $p_x=q_x/s$.
+The two remaining sums are $s(\log m-H(p)+W_s(p))$.
+The maximum of $H(p)-W_s(p)$ can only increase upon dropping the
+cap $p_x\le1/s$. Using $(m)_s\le m^s$ proves \eqref{mc:piece}.
+We use no rate for convergence in the external theorem.
+
+\subsection{A uniform reference size}
+
+Suppress $V$ from the notation. For the upper bound take any real
+$L\ge R_j$ with $d=L/j\to\infty$. First,
+\begin{equation}\label{mc:size}
+ M_{\lfloor d^h\rfloor}(V)\le e^{1/k}L,\qquad
+ M_{\lfloor C d^h\rfloor}(V)\le L\,K(C),\quad
+ K(C)=\exp\!\big(O_k(\sqrt{1+\log C})\big)\quad(C\ge1).
+\end{equation}
+Indeed a set of size at least $L$ at the first degree cap has
+uniform penalty at most $1/k$, and the second estimate follows
+by affine dilation as in \eqref{gg:dilate}. Increase the implicit
+constant so that $K(C)\ge1$. We also have
+\begin{equation}\label{mc:move}
+ T_{j-u}\le\log L+C_k u/j\qquad(0\le u\le j/2).
+\end{equation}
+To see this, put $s=j-u$ and consider an optimizer with
+$H(p)-W_s(p)\ge\log L$, since otherwise there is nothing to show.
+Write $W=W_s(p)$. In the bin $e^{-t-1}\le Lp_x<e^{-t}$, $t\ge0$
+integral, the number of edges is at most
+$2^h W L d^h e^{k(t+1)}$ since $s\ge j/2$. On bins of size at least
+$L$, discard sites above twice the resulting bound on average
+degree, using $L$ in the denominator and raising the threshold to
+$\lfloor d^h\rfloor$ if necessary. At least half the sites
+remain. Equation~\eqref{mc:size} bounds the original bin mass by
+\[
+ O_k\!\left(\exp\big(-t+C_k\sqrt{1+t+\log(1+W)}\big)\right),
+\]
+also valid for smaller bins. As in \eqref{gg:positive}, summing
+the positive entropy terms gives
+$W\le H(p)-\log L\ll_k1+\sqrt{\log(1+W)}$. Hence $W=O_k(1)$.
+Now $W_j(p)-W_s(p)=((j/s)^h-1)W=O_k(u/j)$, proving
+\eqref{mc:move} by comparison at $j$. The constant here is
+independent of the larger degree cap $C$.
+
+\subsection{A weighted record cover}
+
+Fix a large constant $C$, and put
+\[
+ D=\lfloor C d^h\rfloor,\qquad
+ \delta=C^{-1/(2h)},\qquad z=C^{1/(4h)}/d,\qquad M=M_D(V).
+\]
+For all sufficiently large members of the sequence we can produce
+paths with records $T$ and remaining sets $B$ satisfying
+\begin{equation}\label{mc:cover}
+ \Delta(B)<D,\quad T\cap B=\varnothing,\qquad
+ \sum_{\rm paths} z^{|T|}\le\exp(\epsilon_C j),\qquad
+ \epsilon_C\longrightarrow0\quad(C\to\infty).
+\end{equation}
+Every free $I$ has a path with $T\subseteq I\subseteq T\cup B$.
+
+Use the tree in Section~\ref{sc:sec} at cap $D$ and fraction
+$\delta$ with two changes. At a shrinking step remove the union
+of all yes-records from the output and append it to $T$.
+At termination append the intersection of the target set with
+the saturated sites, enumerating every possible such subset,
+and retain only the unsaturated sites as $B$. Empty nodes give
+one terminal continuation. This preserves coverage, with records
+at different steps disjoint. For the internal step with cap $H$
+and $m$ current vertices put $\tau=(\binom{k}{2}/H)^{1/h}$.
+The local sum of weights, charging each vertex only once, has log
+at most
+\[
+ O_k\big(m\tau\log(2+z/\tau)\big).
+\]
+Indeed the union of the at most $k$ record sets has size at most
+$2km\tau$, since $m\tau\ge1$, with at most $2^{ki}$ assignments of
+$i$ union sites to the levels. The weighted sum is bounded by
+$\sum_{i\le2km\tau}\binom mi(2^kz)^i$. Multiplying its terms by
+$(1+z/\tau)^{2km\tau-i}\ge1$ proves the estimate.
+
+For clarity, when $m/M=v$ exceeds a sufficiently large constant,
+dilation relative to $D$ bounds $M_{H'}$ by $m/2$ for a tested cap
+$Dv^{3h}\le H'\le 2Dv^{3h}$. The unsaturated set at this cap
+has size at most $M_{H'}$, so the cap must be attainable and the
+chosen $H$ is at least $H'$. Thus $\tau\ll_k C^{-1/h}/(dv^3)$.
+At smaller sizes $\tau\ll_k C^{-1/h}/d$. Now
+$x\log(2+z/x)$ increases for $x>0$. There are $O_k(1/\delta)$
+steps per dyadic size band. As in \eqref{sc:tree}, summing
+$v^{-2}(\log(2+C)+\log v)$ over the large bands and using
+geometric shrinkage for the small ones bounds the pathwise cost.
+The last enumeration costs at most $2\delta Mz$ in log, because
+the number of saturated vertices is at most $2\delta M$.
+At each node the weighted sum below it is at most the local sum
+times the largest remaining sum of a child. Hence
+\[
+ \log\sum_{\rm paths}z^{|T|}
+ \ll_k \frac{M}{d}\Big(C^{-1/(2h)}\log(2+C)+C^{-1/(4h)}\Big).
+\]
+Since $M/d\le jK(C)$ with $K(C)=C^{o(1)}$, this proves
+\eqref{mc:cover}. The shrinking hypotheses hold for each fixed $C$
+once $d$ is large, with no assumption on the rate of that growth.
+
+\subsection{Matching the upper bound}
+
+A path with $u=|T|\le j$ contributes at most
+$(j)_u A_{j-u}(B)$ ordered tuples by assigning the recorded sites
+to distinct positions. If $u\le j/2$ and $|B|\ge L$, apply
+\eqref{mc:piece} with $s=j-u$. Indeed $s\ge j/2$, $s/|B|\le1/d$
+and $\Delta(B)\le C(|B|/s)^h$. Extending probability vectors by
+zeros and using \eqref{mc:move} gives
+\[
+ A_{j-u}(B)\le L^{j-u}\exp(C_k u+o_C(j)).
+\]
+The same inequality holds trivially when $|B|<L$.
+The error divided by $j$ goes to zero at fixed $C$, uniformly
+over the paths. For $j/2<u\le j$ the crude estimate
+$A_{j-u}(B)\le L^{j-u}K(C)^u$ follows from $|B|\le LK(C)$.
+Take $C$ so large that $\max(e^{C_k},K(C))\le C^{1/(4h)}$.
+Then in both cases
+\[
+ L^{-j}(j)_u A_{j-u}(B)\le z^u\exp(o_C(j)).
+\]
+Paths with more records do not contribute. Summation by
+\eqref{mc:cover}, followed by taking $j$-th roots and letting
+$C\to\infty$, proves
+\begin{equation}\label{mc:ref}
+ A_j(V)^{1/j}\le (1+o(1))L\quad
+ \text{whenever } L\ge R_j(V),\quad L/j\to\infty.
+\end{equation}
+
+Under the hypothesis of Theorem~\ref{mc:theorem} choose
+$L=\max\{R_j,\sqrt{j A_j^{1/j}}\}$. Along any subsequence on
+which the second term dominates, $L/j\to\infty$ and
+$A_j^{1/j}/L=L/j$, contradicting \eqref{mc:ref}. Thus eventually
+$L=R_j$ and $R_j/j\to\infty$. The lower estimate \eqref{gg:global}
+proves \eqref{mc:match}.
+
+Finally write $t=t_g(V)$. Since $F_g(V)>\alpha(V)$, we have
+$t\to\infty$. On any subsequence with $U_g\ge gt$, monotonicity gives
+$R_t\ge R_{U_g/g}=U_g\ge gt$. Thus \eqref{mc:match} at $t$ gives
+$U_g\le (1+o(1))gt$. For the other direction,
+$A_{t-1}^{1/(t-1)}>g(t-1)$, so by \eqref{mc:match}
+$R_{t-1}\ge(1-o(1))g(t-1)$. If $U_g\le g(t-1)$, monotonicity
+gives $U_g=R_{U_g/g}\ge R_{t-1}$. Otherwise the inequality
+$U_g>g(t-1)$ already suffices. Since $g,t\to\infty$ this proves
+\eqref{mc:stop}.
+
+\begin{corollary}[An exact test for one sampling scale]\label{mc:test}
+For $g\to\infty$, $g=o(r_k(N))$, write $r=r_k(N)$.
+The assertion $F_g([N])\sim r$ is equivalent to the uniform inequality
+\[
+ H(p)-\log r\le (r/g)^{k-1}\sum_F\prod_{x\in F}p_x+o(1)
+\]
+over all probability vectors on $[N]$. It is enough to prove the
+inequality with a bound $\Delta(\operatorname{supp}p)\le Cg^{k-1}$
+for every fixed $C>0$, allowing the error to depend on $C$.
+\end{corollary}
+
+\begin{proof}
+As $U_g\ge r$, the fixed point gives
+$\log U_g\le T_{r/g}$. Conversely if $U_g\sim r$, apply
+\eqref{mc:move} with $j$ replaced by $U_g/g$ and $L=U_g$.
+The argument there applies unchanged to real parameters.
+It gives $T_{r/g}\le\log r+o(1)$. Thus \eqref{mc:stop}
+proves the equivalence.
+
+For sufficiency of the support test, let $y=r/g$, $L=R_y\ge r$.
+Use an optimizer in \eqref{gg:stationary} and its restriction to
+$B=\{x:B_x(p)\le A\}$. Here $W_y=O_k(1)$ by the bin argument,
+$\max p_x\ll_k1/L$, and $\nu=p(B)\to1$ as $A\to\infty$ uniformly.
+The entropy tail relative to $L$ tends to zero by the same bins.
+Suppose for contradiction $L\ge(1+\eta)r$ infinitely often.
+If $L/r$ is bounded on a subsequence, the normalized restriction
+has degree at most $A e^{hA}(L/r)^h g^h$ on its support and
+$H(p|B)-W_y(p|B)\ge\log L-o_A(1)$, where $p|B$ denotes the
+conditional distribution. Choose $A$ large and fixed to contradict
+the support test.
+
+If instead $L/r\to\infty$, take $A$ large and fixed. Then
+$|B|\gg_k L$ and $\Delta(B)\le A e^{hA}(L/r)^h g^h$.
+Dilation with the smaller cap $\lfloor g^h\rfloor$ gives
+\[
+ \frac{M_{\lfloor g^h\rfloor}}r
+ \gg_k\frac{L}r\exp\big(-O_{k,A}(\sqrt{1+\log(L/r)})\big)
+ \longrightarrow\infty .
+\]
+The uniform distribution on a set attaining this smaller cap has
+$W_y\le1/k$ once its size is at least $r$. Its entropy violates the
+support test. This exhausts the possibilities by passage to
+subsequences.
+\end{proof}

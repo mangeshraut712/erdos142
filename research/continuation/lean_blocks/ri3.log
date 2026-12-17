@@ -1,0 +1,11 @@
+checking PanelCost
+PanelCost.lean:51:2: error: linarith failed to find a contradiction
+A : ℝ
+N : ℕ
+h : A * (360 * 10 ^ 39) ≤ ↑N
+m : N * 10 ^ 15 ≤ 103317 * (360 * 10 ^ 39) * 16 * 562123
+n : ↑N * 1000000000000000 ≤ 334522725068160000000000000000000000000000000000000000
+a✝ : 119848 < A * 10 ^ 9 * (116 / 100) / (16 * (562123001 / 10 ^ 9))
+⊢ False
+failed
+'Signed.RightCost.panel_cost' depends on axioms: [propext, Classical.choice, Quot.sound]

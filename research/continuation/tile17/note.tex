@@ -1,0 +1,154 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\begin{center}
+{\Large Exact tilings and the base length in the subadditive test}\\[4pt]
+Private working proof $\cdot$ tile17 $\cdot$ partial results
+\end{center}
+Fix $k\ge3$, $h=k-1$, and $[n]=\{0,\ldots,n-1\}$. Use $r(n)$
+for the free number for increasing $k$-term arithmetic progressions,
+$M(n)$ for the largest number of disjoint progressions whose sites
+contain no others, and $D(n)$ for the maximum size of a set whose
+progressions are disjoint, allowing isolated sites.
+Write $Q\ge2$, $m\ge1$, $n=Qm$, $R=Qr(m)$ and
+$L_Q=\mathrm{lcm}(1,\ldots,Q)$.
+
+\paragraph{Exact tiling lemma.}
+Suppose $U\subseteq[n]$ has size $z$ and its progressions are
+$s$ disjoint labels of steps $b_1,\ldots,b_s$. Set
+$\Delta=R-z+s$. For any partition into $Q$ arithmetic rows
+of length $m$, at most $\Delta$ labels cross rows. Indeed
+removing one site per whole label in its row leaves every row
+free. With $g$ crossing labels this leaves $z-s+g\le R$ sites.
+In particular $\Delta\ge0$.
+
+For each $d\le Q$ put $u=d\lfloor Q/d\rfloor$. Tile the first
+$um$ sites by consecutive blocks of length $dm$, splitting each
+block modulo $d$. Tile the remainder by consecutive length-$m$
+blocks. Repeat with the last $um$ sites instead of the first.
+Since $2u\ge Q$, every site lies in a step-$d$ block in at least
+one partition. A label whose step is not divisible by $d$ must
+therefore cross in at least one of the partitions. Thus
+\[
+ \#\{j:d\nmid b_j\}\le2\Delta. \tag{1}
+\]
+When $d\mid Q$, one partition suffices. Summing (1) with weight
+$\log p$ over prime powers $d=p^a\le Q$ yields
+\[
+ (s-2\Delta)\log L_Q\le
+ \sum_{j=1}^s\log\gcd(b_j,L_Q)\le s\log(n/h) \tag{2}
+\]
+when $s>0$, since $hb_j\le n-1$. No prime distribution
+estimate or approximation of the row lengths is needed.
+\newpage
+\section*{A strict estimate up to exponential base lengths}
+Let $0<\eta<1$. If $Qm\le hL_Q^{1-\eta}$, then
+\[
+ \boxed{\quad
+ \frac{hM(Qm)}{Qr(m)}\le\frac{h}{h+\eta/2},
+ \qquad
+ \frac{D(Qm)}{Qr(m)}\le\frac{k}{h+\eta/2}.
+ \quad} \tag{3}
+\]
+Indeed (2) gives $\Delta\ge\eta s/2$, also true for $s=0$.
+Consequently $R\ge z-(1-\eta/2)s\ge (h+\eta/2)z/k$,
+using $ks\le z$. Now $kM\le D$.
+
+The permitted range is exponential. The central binomial
+coefficient $\binom{Q}{\lfloor Q/2\rfloor}$ divides $L_Q$
+as each prime power contributes at most one to the difference
+of factorial valuations. This coefficient is at least $2^Q/(Q+1)$.
+Thus (3) covers every integer $m$ up to
+$h(2^Q/(Q+1))^{1-\eta}/Q$. For triples, $Q=60$ and
+$\eta=1/2$ give $2M(60m)/(60r(m))\le8/9$ whenever
+$60m\le 2\sqrt{L_{60}}$.
+
+\paragraph{An exact restriction on a hypothetical failure.}
+By fixed17 and band17, failure of the fixed-factor gap implies
+$\sup_m hM(Qm)/(Qr(m))=1$ for every $Q$. For each $Q$ choose
+$m$ and an induced matching with $s=M(Qm)$ and
+$hs/R\ge1-Q^{-3}$. Here $\Delta=R-hs$ and
+$\Delta/s\le h/(Q^3-1)$. By (1) and a union bound,
+all but $2Q\Delta$ labels have step divisible by $L_Q$.
+All but $\Delta$ lie inside the standard length-$m$ blocks.
+For large $Q$ there is a label with both properties, whence
+\[
+ m\ge 1+hL_Q. \tag{4}
+\]
+This is a necessary condition on these highly accurate witnesses,
+not on arbitrary fixed-tolerance failures of (3).
+\newpage
+\input{weights}
+\newpage
+\section*{The missing uniformity}
+Let
+\[
+ A_Q=\sup_{m\ge1}D(Qm)/r(m).
+\]
+As in fixed17, $A_Q$ is subadditive. The strict inequality
+$\inf_Q A_Q/Q<k/h$ is equivalent to the fixed-factor gap.
+For fixed $m$, $D(Qm)/(Qr(m))$ tends to zero by the qualitative
+Szemer\'edi theorem and $D\le(k/h)r$. Yet for every fixed $Q$,
+\[
+ \limsup_{m\to\infty}\frac{D(Qm)}{Qr(m)}\ge1.
+\]
+In fact $D\ge r$, and if $r(Qm)\le(1-c)Qr(m)$ eventually
+for some $c>0$ and $Q\ge2$, iteration on powers of $Q$ would
+give a fixed power loss, contrary to $r(n)=n^{1-o(1)}$ by the
+elementary digit construction in band17. The case $Q=1$ is direct.
+Thus interchanging the limit with the supremum would already
+give a false equation for the actual interval functions.
+
+\paragraph{A numerical model for the obstruction.}
+The following real-valued example shows why even exponential
+coverage and scalar subadditivity do not settle the remaining
+inequality. It makes no claim about arithmetic progressions.
+Write $c=k/h$.
+Choose $x_j=\exp(4^j)$ for $j$ starting at a sufficiently large
+fixed index. Let $w_j=\sqrt{\log x_j}$. Define $\rho(x)$ on
+$[1,\infty)$ starting at one. At each $x_j$ let it decay from
+its previous level $v$ as $v x_j/x$ on $[x_j,c x_j]$ and
+then stay constant at $v/c$ until the next drop.
+Define $\sigma$ by the same construction with drop starts
+$w_j x_j$ instead. Put
+\[
+ R_*(x)=x\rho(x),\qquad D_*(x)=x\sigma(x).
+\]
+Both are increasing in the weak sense, subadditive by decreasing
+densities, have increments at most one and vanish in density.
+They grow as $x^{1-o(1)}$ since there are $O(\log\log x)$
+drops by $x$. The drop intervals interlace without overlap, so
+$R_*\le D_*\le cR_*$. At fixed $Q$ and $m_j=\lceil c x_j\rceil$,
+for all large $j$ one has $Qm_j<w_j x_j$, hence
+$D_*(Qm_j)/(Q R_*(m_j))=c$.
+\newpage
+\section*{Range and limitations}
+In fact if $\sigma(Qm)>\rho(m)$ then there is some drop
+with $m>x_j$ and $Qm<c w_j x_j$. To see this take the
+last $x_j<m$. If there is no such drop, $\rho(m)=1$.
+If its delayed drop has finished by $Qm$, the delayed density
+is already at most the level after the original drop.
+Thus $Q<c w_j$ and
+\[
+ \log L_Q\le Q\log Q\le c w_j\log(c w_j)<\log(x_j/h)
+\]
+by choosing the first index sufficiently large, uniformly in $Q$.
+In particular $m>hL_Q$. Hence throughout the range in (3)
+the model satisfies the stronger bound
+$D_*(Qm)\le Q R_*(m)$, even though its limiting supremum is $c$.
+With $M_*=D_*/k$ it also satisfies $kM_*\le D_*\le R_*+M_*$
+and both estimates (3). The example only challenges an argument
+using these scalar properties. It neither supplies integer ranks
+nor realizes the crossing constraints of the actual hypergraphs.
+
+\input{union}
+\paragraph{Remaining issue.}
+One must still exclude a sequence of very long base intervals
+with essentially all labels confined to short blocks and having
+highly divisible steps, or find a different uniform inequality.
+No constant $Q$ is proved to handle all $m$. The joint17 cutoff
+would force the supremum to its upper endpoint by band17, so
+the restricted range alone cannot exclude that scenario.
+Other possible isolated exceptions also remain unresolved.
+\end{document}

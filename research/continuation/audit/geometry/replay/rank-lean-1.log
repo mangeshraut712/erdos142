@@ -1,0 +1,52 @@
+DyadicRank.lean:21:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+DyadicRank.lean:26:55: error: Function expected at
+  Set.mem_range_self ?m.146
+but this term has type
+  ?m.145 ?m.146 ∈ Set.range ?m.145
+
+Note: Expected a function because this term is being applied to the argument
+  _
+DyadicRank.lean:88:10: error: Invalid rewrite argument: The pattern to be substituted is a metavariable (`?m.434`) in this equality
+  ?m.434 = (∑ y, c y * v y j) * h j (e x) (e z)
+DyadicRank.lean:89:14: error: unsolved goals
+K Y J I L B : Type
+inst✝⁷ : Field K
+inst✝⁶ : Fintype Y
+inst✝⁵ : Fintype J
+inst✝⁴ : Fintype I
+inst✝³ : Fintype L
+inst✝² : Fintype B
+inst✝¹ : DecidableEq Y
+inst✝ : DecidableEq B
+f : Y × B → I → K
+u : I → Y → Y × B → K
+g : L → Y × B → K
+w : L → Y → Y × B → K
+v : Y → J → K
+h : J → Y × B → Y × B → K
+dec :
+  ∀ (x z : Y × B) (y : Y),
+    (if x = z then if x.1 = y then 1 else 0 else 0) = ∑ i, f x i * u i y z + ∑ l, w l y x * g l z + ∑ j, v y j * h j x z
+c : Y → K
+s : Finset Y
+hsize : s.card + card J ≥ card Y
+hc : ∀ i ∈ s, c i = 1
+hzero : ∀ (j : J), ∑ y, c y * v y j = 0
+e : ↥s × B → Y × B := fun x => (↑x.1, x.2)
+inj : Function.Injective e
+A : Matrix (↥s × B) (I ⊕ L) K := Matrix.of fun x k => Sum.elim (f (e x)) (fun l => ∑ y, c y * w l y (e x)) k
+D : Matrix (I ⊕ L) (↥s × B) K := Matrix.of fun k z => Sum.elim (fun i => ∑ y, c y * u i y (e z)) (fun l => g l (e z)) k
+x z : ↥s × B
+work : 1 x z = ∑ y, c y * (∑ i, f (e x) i * u i y (e z) + ∑ l, w l y (e x) * g l (e z) + ∑ j, v y j * h j (e x) (e z))
+lhs : (∑ y, c y * if e x = e z then if (e x).1 = y then 1 else 0 else 0) = 1 x z
+j : J
+⊢ ∑ x_1, c x_1 * (v x_1 j * h j (e x) (e z)) = ?m.434
+'DyadicRank.manyOnes' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'DyadicRank.slices' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

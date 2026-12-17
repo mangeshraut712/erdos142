@@ -1,0 +1,72 @@
+
+namespace Signed.Flow
+open AllLengths RimInput MeasureTheory Set Filter
+noncomputable section
+set_option maxHeartbeats 1900000
+
+theorem zSeedLimit {n : ℕ} (hn : n ≤ 77) :
+    unit (n+2)*1440000000 ≤ 11/25*amp n := by
+  have r : 1 ≤ mu*(100/33) := by norm_num [mu]
+  have e : (1/10^28:ℝ)*mu^2*1440000000*(mu*(100/33))^77 ≤ (11/25:ℝ)*(1/20) := by
+    norm_num [mu]
+  have m := (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ r hn)
+    (by norm_num [mu] : 0 ≤ (1/10^28:ℝ)*mu^2*1440000000)).trans e
+  rw [mul_pow] at m
+  apply le_of_mul_le_mul_right _ (show (0:ℝ)<(100/33)^n by positivity)
+  have w : (33/100:ℝ)^n*(100/33)^n = 1 := by
+    rw [← mul_pow,show (33/100:ℝ)*(100/33)=1 by norm_num,one_pow]
+  unfold unit amp
+  rw [pow_add]
+  linarith only [m,w]
+
+theorem highZInitial (C : Chart) {j : ℕ} (l : 1 ≤ j) (u : j ≤ 78) : HighZ C j := by
+  obtain ⟨n,rfl⟩ : ∃ n, j=n+1 := ⟨j-1,by omega⟩
+  intro b v hb _ hv
+  refine le_trans (mul_le_mul_of_nonneg_left (zBound v).2 (unitPos _).le) ?_
+  refine (zSeedLimit (n:=n) (by omega)).trans (le_trans ?_ (allZ C n b v hb hv))
+  unfold state
+  split
+  · linarith only [ampPos n]
+  · exact le_rfl
+
+theorem topInitial {n : ℕ} (hn : 4 ≤ n) (hu : n ≤ 73) :
+    area hPanel 2000/16000 + Scalar.signedHigh - GateCost.integralCost ≤
+      Assembly.highMass (n+5) :=
+  topBound hn (fun _ l r => massStart concrete _ l (by omega))
+    (highZInitial concrete (by omega) (by omega))
+
+def Outstanding : Prop :=
+  (∀ n : ℕ, 72 ≤ n → priorMass n → Nonempty (Bottom n)) ∧
+  (∀ n : ℕ, 74 ≤ n → priorMass n → PositiveInput n)
+
+theorem beyondStart (h : Outstanding) (d : ℕ) (hd : 1 ≤ d) : volumeOK concrete d := by
+  induction d using Nat.strong_induction_on with
+  | h d ih =>
+    by_cases l : d ≤ 77
+    · exact massStart concrete d hd l
+    by_cases e : d = 78
+    · subst d
+      exact mass78 concrete
+    obtain ⟨n,rfl⟩ : ∃ n, d = n+7 := ⟨d-7,by omega⟩
+    have p : priorMass n := fun k hl hu => ih k (by omega) hl
+    obtain ⟨g⟩ := h.1 n (by omega) p
+    have z : HighZ concrete (n+5) := by
+      by_cases b : n ≤ 73
+      · exact highZInitial concrete (by omega) (by omega)
+      · exact posToZ (by omega) p (h.2 n (by omega) p)
+    have u := topBound (by omega) (fun k hl hu => p k hl (by omega)) z
+    exact Assembly.sufficient (j:=n+5) (by omega)
+      ⟨g.l,g.r,hPanel,g.left,g.right,panelShape,13,0,by norm_num,by rw [sub_zero]; exact u,g.bound⟩
+
+theorem rateFromOutstanding (h : Outstanding) (m : ℕ) (hm : 2 ≤ m) :
+    ∀ᶠ d : ℕ in atTop, ∃ A : Finset (Fin d → ZMod m), Good A ∧
+      ((562123/1000000:ℝ)*m)^d ≤ A.card :=
+  Signed.conditional (beyondStart h blockDim (by decide)) m hm
+
+#print axioms highZInitial
+#print axioms topInitial
+#print axioms beyondStart
+#check rateFromOutstanding
+#print axioms rateFromOutstanding
+end
+end Signed.Flow

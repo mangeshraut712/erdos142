@@ -1,0 +1,81 @@
+\section{Recovering mass at midpoints of a high level set}\label{ph:mid}
+
+This argument applies to an arbitrary averaging law. It addresses
+one of the losses when trying to reuse a large convolution value.
+Use the uniform integral on a finite odd cyclic group $G$. Fix
+$f\ge0$ with $\int f=1$, a probability law $P$ on shifts, and put
+\[
+ F(x)={\rm E}_{y\sim P} f(x+y),\qquad
+ Q(t)={\rm E}_{y,z\sim P} f(t+(y+z)/2)
+\]
+with independent $y,z$. Suppose $F\ge K>0$ on $B$ of density
+$\beta>0$, so $K\beta\le1$. Let $n$ be a positive integer satisfying
+$r_3(n)\le\beta n/4$ and put $\theta=1/(8n^2)$.
+Then
+\begin{equation}\label{ph:midmain}
+ {\rm E}_{a,b\in B} Q((a+b)/2)
+     \ \ge\ K^3\beta\theta^3/2048 .
+\end{equation}
+The statement holds for every such $n$, with no primality or
+injectivity condition. The only use of a three-term bound is
+to force many local midpoint pairs in $B$ at the smaller parameter
+$\log(1/\beta)$. There is no dependence on the height of $f$ or on
+the largest point probability of $P$.
+
+\paragraph{Proof.}
+Use $D_V(x)={\rm E}_h V(x+h)V(x-h)$. First,
+$B_*=\{x\in B:D_{1_B}(x)\ge\theta\}$ has density at least
+$\beta/2$. Otherwise choose a random arithmetic word of length $n$
+with independent uniform start and step in $G$ and mark positions
+whose values belong to $B\setminus B_*$. Deleting one position per
+increasing arithmetic triple of marked positions gives a subset of
+$[n]$ of size at most $r_3(n)$. Thus the expected number of such
+triples before deletion is at least $n\beta/4$.
+For each fixed triple with positive index step $j$, its middle is
+uniform and independent of its group step. The latter has density at
+most $\gcd(j,|G|)\le n$ relative to uniform.
+The probability of three marks is therefore at most $n\beta\theta$,
+by the definition of $B_*$. There are at most $n^2$ triples,
+giving the contradiction $n\beta/4\le n^3\beta\theta$.
+
+Define $V(s)={\rm E}_{y\sim P}1_B(s-y)$ and
+$\gamma=K\beta\theta/16$. A change of variables gives
+\[
+ {\rm E}_{y\sim P}\int 1_B(x)1_{\{V(x+y)<\gamma\}}\,dx
+   =\int V\,1_{\{V<\gamma\}}\le\gamma .
+\]
+Discard the shifts where the inner integral is greater than
+$\theta/4$. Their total probability is at most $4\gamma/\theta=K\beta/4$.
+For every retained $y$ and every $x\in B_*$, at least $\theta/2$
+of the steps $h$ have both $x\pm h\in B$ and
+$V(x+y\pm h)\ge\gamma$. Consequently $D_V(x+y)\ge\theta\gamma^2/2$.
+The discarded shifts contribute at most $K\beta/4$ to
+$\int_{B_*}F$, since each translate of $f$ has integral one.
+We obtain
+\[
+ \int f1_{\{D_V\ge\theta\gamma^2/2\}}
+ \ \ge\ {\rm E}_{y\sim P}1_{\{y\text{ retained}\}}
+          \int_{B_*}f(x+y)\,dx\ \ge\ K\beta/4 .
+\]
+Finally
+$\beta^2{\rm E}_{a,b\in B}Q((a+b)/2)=\int fD_V$
+by expanding $V$ and using the bijection
+$(s,h)\mapsto(s+h,s-h)$. Multiplication of the last two bounds
+proves \eqref{ph:midmain}.
+
+For $z_0=K^3\beta^3\theta^3/2048$, some $t$ satisfies
+\[
+ D_{1_B}(t)\ge z_0/2,\qquad Q(t)\ge z_0/(4\beta).
+\]
+Indeed $\int QD_{1_B}\ge z_0$, $\int Q=1$, and $D_{1_B}\le\beta$.
+The two bad sets together contribute at most $3z_0/4$.
+
+\paragraph{What would be needed to repeat the gain.}
+Equation~\eqref{ph:midmain} supplies a joint average over midpoints
+and endpoint labels. Conditioning on a successful midpoint changes
+the law of the labels. The bound does not maintain the high endpoints
+under that conditioning. Also, if one passes to a single pair of
+fibres of relative mass only a power of $\theta$, iterating this
+procedure can replace the logarithm of the old mass by a high power
+of itself. These are two separate losses.
+

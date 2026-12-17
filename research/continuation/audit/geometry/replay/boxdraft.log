@@ -1,0 +1,35 @@
+BoxBudget.lean:49:12: error: Function expected at
+  prod_le_prod fun i x => abs_nonneg (?m.114 i)
+but this term has type
+  ∏ i ∈ ?m.98, 0 ≤ ∏ i ∈ ?m.98, |?m.114 i|
+
+Note: Expected a function because this term is being applied to the argument
+  fun i hi => nearest _ _ _ (h i hi)
+BoxBudget.lean:78:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  f ≥ 1
+  e ≥ 0
+  d ≥ 0
+  d - e - f ≥ 1
+  d - f ≥ 2
+  d ≥ 0
+  c ≥ 0
+  b ≥ 0
+  2*b - c ≤ 0
+  0 ≤ 2*b - d + f ≤ 1
+  a ≥ 1
+where
+ a := ↑D
+ b := ↑(u + 1) / 2
+ c := ↑((u + 1) / 2) * ↑(2 ^ D)
+ d := ↑(u + 2 ^ D - 1)
+ e := ↑(2 ^ D) * ↑((u + 1) / 2)
+ f := ↑(2 ^ D - 1)
+'BoxBudget.diff_good' depends on axioms: [propext, Quot.sound]
+'BoxBudget.no_carry' depends on axioms: [propext, Quot.sound]
+'BoxBudget.nearest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxBudget.nearest_product' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'BoxBudget.volume_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxBudget.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxBudget.residue_grid' depends on axioms: [propext, sorryAx, Quot.sound]
+'BoxBudget.powers' depends on axioms: [propext, Classical.choice, Quot.sound]

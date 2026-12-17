@@ -1,0 +1,162 @@
+% Private fragment. May follow the unweighted profile section.
+\section{Refinements of the unweighted profile}
+\label{sec:profile-sharpen}
+
+We retain the notation $J(\eta)$ for the liminf minimum edge count
+divided by $rG$ at $\lceil(1+\eta)r\rceil$, with $G=g^{k-1}$,
+$g\to\infty$, $g=o(r)$, and $k\ge3$ fixed.
+One can allow the loss in the leading coefficient of the sufficient
+profile to decrease with the excess. In fact the test need only use
+a prescribed discrete sequence of excesses.
+
+\paragraph{Proposition.}
+There is a finite $C_k$ such that if
+\begin{equation}\label{ps:discrete}
+ J(\eta)\ge \eta\log^2(1/\eta)
+              +C_k\eta(1+\log(1/\eta))^{3/2}
+ \qquad\text{for }\eta=e^{-\sqrt n},\quad n=1,2,\ldots ,
+\end{equation}
+then $F_g\sim r$. The coefficient of the squared logarithm here
+is exactly one. This gives a sufficient condition only.
+
+\paragraph{A quantitative selection.}
+For every sufficiently large real $A$ and positive weights $z$ on
+a finite integer set there is a pairwise independent selection with
+marginals in
+\[
+ [\min\{z_x(1-\log z_x),Az_x\},\,Az_x]
+\]
+and with joint probability on each progression edge at most
+\begin{equation}\label{ps:joint}
+ e^{k/A} A^2 \prod_{x\in F} z_x .
+\end{equation}
+To see this, use the affine selection with
+\[
+ \epsilon=1/A,\qquad
+ \delta=c_k A^{-2},\qquad T=(\log A)^2
+\]
+and $t_x=-\log\min\{1,z_x\}$.
+The interval test deleting intermediate sites when their image
+lies in the forbidden set has survival probability
+$p_{\rm int}\ge1-C_k'\delta\ge (1+\epsilon)e^{-\epsilon}$
+for sufficiently small $c_k>0$, since
+$1-(1+\epsilon)e^{-\epsilon}=\int_0^\epsilon u e^{-u}\,du$.
+The digit-sphere choices at levels $u=2^jT$ still have
+probability at least $\exp(-C_k'\sqrt u)$.
+The ratio of the joint probability to the product of the marginals
+for three or more tested positions at such a level is bounded by
+$\exp(-u+C_k'\sqrt u)\le \delta^{k-2}e^{-u/2}$
+uniformly for $u\ge T$ when $A$ is large.
+This absorbs the factor $\delta^{2-k}$ from the first interval test.
+The resulting preliminary low-site marginal is at least
+$\delta\exp(-C_k''\sqrt{t_x})\ge(1+t_x)e^{-t_x}$
+for $t_x\ge T$. The bound $e^{-t_3/4}$ on the joint-to-product
+ratio for at least three low positions follows as before, where
+$t_3$ is their third largest $t$.
+
+Thin each low site to the stated lower marginal, independently
+after preselection. In addition, thin each surviving intermediate
+site independently to give it unconditional marginal exactly
+$z_x(1-\log z_x)$. Keep every high site, including entries above
+one. Pairwise independence is preserved and the upper marginals
+follow from $1+T<A$ and $e^\epsilon<A$ for large $A$.
+For an edge with no low sites, the conditional thinning probabilities
+at the intermediate sites are bounded by $2(1+T)z_x$ since
+$p_{\rm int}\ge1/2$. Its joint probability is thus bounded by
+$[2(1+T)]^k\prod z_x$. For one low site the bound is
+$A[2(1+T)]^{k-1}\prod z_x$, using its unconditional marginal and
+the independent thinning probabilities at intermediate sites.
+Both prefactors are at most $A^2$ for large $A$. Edges with
+at least two low sites and an intermediate site vanish.
+For two low sites and all others high, use pairwise independence
+and $z_x\ge e^{-\epsilon}$ on high sites.
+With three or more low sites the further factor is at most
+$e^{-t_3/4}(1+t_3)^{k-2}\le1$, which proves \eqref{ps:joint}.
+
+
+\paragraph{Proof of the proposition.}
+A failure of $F_g\sim r$ gives a subsequence where
+$S=U_g\ge(1+\xi)r$, $\xi>0$ fixed.
+Take an optimizer $z$, pass to a limit
+$W=\mathcal P(z)/(SG)\to\sigma\in[0,K_k]$ and use the same
+bin bound on the discarded entropy,
+\[
+ \sum_{z_x<e^{1-A}}z_x(1-\log z_x)
+   \le S\exp(-A+O_k(\sqrt A)).
+\]
+If $\sigma=0$, the independent selection with probabilities
+$z_x e^{-(k-1)W}$ gives $J(\eta)=0$ for all sufficiently small
+fixed $\eta>0$ as in the preceding profile argument.
+
+For small fixed $\sigma>0$, set $u=\log(1/\sigma)$ and
+$A=u+D_k\sqrt u$, with $D_k$ sufficiently large.
+We may take $u\ge u_0(k)$ so that the selection applies and
+the discarded entropy is at most $S\sigma/u^2$.
+Let $n=\lceil(u+1/u)^2\rceil$ and $\eta=e^{-\sqrt n}$.
+Then $\log(1/\eta)=u+O(1/u)$, $\sigma/\eta=1+O(1/u)$
+and $\eta\le\sigma(1-1/(2u))$ for sufficiently large $u$.
+Thus the mean size is at least $S(1+W-\sigma/u^2)$,
+exceeding $(1+\eta)S$ by a fixed positive multiple of $S$
+eventually. The mean size is at most $AS$, so the pairwise
+variance bound, conditional expectation and cropping give
+\[
+ J(\eta)\le e^{k/A}A^2\sigma
+       \le \eta\big(\log^2(1/\eta)+O_k((1+\log(1/\eta))^{3/2})\big).
+\]
+All parameters here are fixed before taking the length limit.
+For $\sigma\ge e^{-u_0(k)}$ take one fixed large $A=A(k)$ so
+the discarded entropy is below $S e^{-u_0(k)}/4$. One fixed
+tested $\eta<e^{-u_0(k)}/2$ then gives $J(\eta)\le e^{k/A}A^2 K_k$.
+In each case a sufficiently large fixed $C_k$ in
+\eqref{ps:discrete} contradicts the bound.
+
+\subsection{An improvement of the polynomial threshold}
+
+For $D_G$ the coefficient $2^k$ in the linear sufficient condition
+may be decreased by a fixed positive amount depending only on $k$.
+For $k=3$ it suffices to use $J(\eta)\ge(208/27)\eta$
+on $0<\eta\le1$. More generally let $f$ be a nonnegative bounded
+function of integral one on the circle such that
+\[
+ \int_0^1\!\!\int_0^1
+  \prod_{i\in I} f(x+i y)\,dx\,dy\le\beta<1
+ \quad\text{whenever } I\subseteq\{0,\ldots,k-1\},\ |I|\ge3.
+\]
+Such an $f$ exists by normalizing the indicator of the digit-sphere
+interval union at one sufficiently large level in the affine
+selection. Each tested triple surviving there must have one common
+label, giving a ratio tending to zero for every $|I|\ge3$.
+Choose $0<a<1$ with $(2a-a^2)\|f\|_\infty\le1$.
+Then the sufficient coefficient can be taken to be
+\begin{equation}\label{ps:poly}
+ C_{k,f,a}=\max\{4(2-a)^{k-2},2^k\beta\}<2^k .
+\end{equation}
+
+Indeed given a feasible $z$ in $D_G$ set
+$p_x=2z_x-z_x^2$ for $0\le z_x\le1$ and $p_x=1$ for $z_x>1$.
+Draw a random affine map $\phi$ to the circle.
+Conditionally on this map, retain sites independently with
+probability $p_x f(\phi(x))$ where $z_x\le a$, and $p_x$ elsewhere.
+The unconditional marginals are exactly $p_x$ and the decisions
+are pairwise independent. On an edge the image of the first
+site and the image step are independent uniform circle variables,
+since the original common difference is a nonzero integer.
+Thus the joint probability when at least three sites have $z_x\le a$
+is at most $\beta\prod p_x$. Otherwise it is $\prod p_x$, and for
+all but at most two sites of the edge one has
+$p_x\le(2-a)z_x$. This proves the joint bound
+$C_{k,f,a}\prod z_x$. Since $\sum p_x\ge s(z)+q(z)$ and
+$\sum p_x\le 2s(z)$, the same variance and cropping argument proves
+the claim, including strictness at equality in the profile from the
+factor $(r/D_G)^{k-1}$ when $D_G\ge(1+\xi)r$.
+
+For $k=3$ take
+\[
+ f(x)=1+\tfrac23\cos(2\pi x)-\tfrac13\cos(4\pi x),\qquad a=1/3.
+\]
+Writing $v=\cos(2\pi x)$ gives
+$f=4/3+(2/3)(v-v^2)\in[0,3/2]$, so the probability restriction holds.
+The triple integral is
+$1+2(1/3)^2(-1/6)=26/27$ by multiplying its Fourier series.
+Now \eqref{ps:poly} gives $208/27$.
+

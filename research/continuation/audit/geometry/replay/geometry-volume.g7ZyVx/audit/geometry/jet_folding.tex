@@ -1,0 +1,606 @@
+\section{A common fold for small prime denominators}
+\label{geom:jetfold}
+
+We again use the notation of Section~\ref{geom:jets}, including
+the reference ER. We need only the sampling and deletion argument
+of Lemma~\ref{geom:jetleverage} from Section~\ref{geom:jettime}.
+In particular we return to the ordinary times $t$.
+
+\begin{theorem}\label{geom:jfbound}
+For $S=\log k$ and $k$ sufficiently large,
+\[
+                        B_k\ll S^2\log S .
+\]
+\end{theorem}
+
+For each derivative recording we now allow an undetermined additive
+rational polynomial. A separate interpolation on half the time
+interval keeps its denominator small throughout the process.
+To use this freedom when selecting the boxes, the essential point
+is to find a single integer, independent of the repetition pattern,
+which clears all nonconstant differences at the end. For this we
+count the preimages of a value on a residue class by following the
+successive reductions of a polynomial and its derivative.
+
+\subsection{Parameters and some estimates over the rationals}
+
+Use the range and parameters
+\[
+ S^{12}\le D\le k/1024,\qquad
+ R=\text{largest power of two}\le D/S^8,\quad L=201R,\qquad U=k^{20000}.
+\]
+As before take $I=[0,k)\cap\mathbb Z$ and $J\subset I$ any interval
+of consecutive sites with $|J|\ge k/2$. We will apply the new count
+to partitions of $I$ into $m<kS/D$ classes of size at most $4D$.
+Write $T$ for their nonempty intersections with $J$, and
+$T(t)$ for the one containing $t\in J$. A class $T$ is called
+long if $|T|\ge D/S^2$. The remaining classes together cover at
+most $k/S$ sites. In particular each long class has at least $10L$
+sites for large $k$.
+
+For rational $x$ define its depth at $p$ by
+$\delta_p(x)=\max(0,-v_p(x))$. This is unchanged by adding
+integers. A polynomial has depth at most $c$ if all its coefficients
+do. Write
+\[
+ H_p=1+\lfloor\log_p k\rfloor,\quad
+ E_p(T)=\frac1{|T|^2}\sum_{t\ne v\in T}v_p(t-v),\quad
+ \bar E_p=\frac1{|J|}\sum_{t\in J} E_p(T(t)).
+\]
+Thus $\sum_p\bar E_p\log p\le S$.
+
+\begin{lemma}\label{geom:jfhalf}
+Suppose that on at least half the sites of $J$ the values of
+a rational polynomial of degree at most $2D$ have depth at most $c$
+at $p$. Its depth is at most $c+C D/p$ with an absolute $C$.
+\end{lemma}
+\begin{proof}
+The mean pair valuation on those sites is $O(1/p)$. Indeed in $J$
+each site has at most $2|J|/p^h$ other sites congruent to it
+modulo $p^h$, and the restriction costs a factor of at most four.
+For a polynomial of degree $d-1$ choose $2d$ of the restricted sites
+uniformly, and keep $d$ sites as in Lemma~\ref{geom:jetpadic} with
+valuation row sums $O(d/p)$. There are enough sites since
+$d\le2D+1$. Each Lagrange polynomial on these $d$ sites has
+depth $O(d/p)$, proving the claim.
+\end{proof}
+
+At a fixed prime, for a nonzero polynomial $P$ on the ball of
+integers congruent to $c$ modulo $p^h$, call the least coefficient
+valuation of $P(c+p^h X)$ its valuation there. Divide by the
+corresponding power of $p$ and call the degree of the nonzero
+reduction its reduced degree there. Both numbers are independent of
+the representative. As in Lemma~\ref{geom:jetpadic}, for a child
+indexed by a residue $a$ the increase in valuation and the new
+reduced degree are each bounded by the multiplicity of $a$ in the
+parent reduction. This follows by expanding that normalized
+polynomial at $a+pX$, since the term of the multiplicity index
+has valuation equal to the index. In particular the sum over all
+children of either quantity is at most the parent's reduced degree.
+
+\begin{lemma}\label{geom:jfcommon}
+Fix an absolute $C_0$. Let $g$ be a rational polynomial of
+degree at most $2D$, and $p\le\sqrt D$ prime. Suppose on each
+long $T$ that $g$ is constant modulo one, and for every
+$V\subset T$ of size at least $2L$,
+\begin{equation}\label{geom:jflocal}
+                \delta_p(g(t))\le C_0 L E_p(V)
+                              \qquad(t\in T).
+\end{equation}
+All the nonconstant coefficients of $g$ have depth at most
+$C_*D/p$, for a constant $C_*$ depending only on $C_0$.
+\end{lemma}
+\begin{proof}
+Assume the maximal nonconstant depth $\beta$ is larger than
+$C_*D/p$, with $C_*$ to be chosen sufficiently large.
+Then $P=p^\beta(g-g(0))$ has $p$-integral coefficients with
+some nonconstant coefficient a unit. Write $P'=p^a F$ with $F$
+having integral coefficients at $p$ and nonzero reduction.
+We have $0\le a\le\log_p(2D)\le H_p$.
+
+Let $m_c$ denote the multiplicity of the residue $c$ as a zero
+of the reduction of $F$, allowing zero multiplicity. For all but
+at most $|J|/10$ sites $t\in J$, we have simultaneously
+\begin{equation}\label{geom:jftypical}
+                 m_{t\bmod p}\ll D/p,\qquad
+                 v_p(P'(t))\ll D/p .
+\end{equation}
+Indeed $\sum_c m_c\le2D$ and each residue has at most
+$|J|/p+1$ sites. For $F$ sum the increases of its valuation down
+the residue tree through depth $H_p$. The total of the valuations
+at that depth, counted once per site, is at most
+\[
+                 2D\sum_{h=1}^{H_p}(|J|/p^h+1).
+\]
+At each step the increases over all children sum to at most $2D$,
+and a depth-$h$ ball contains at most $|J|/p^h+1$ sites.
+At depth $H_p$ the sites are separated, and at most $2D$ of them
+have positive reduced degree. At the others the valuation of
+the polynomial on the ball equals the valuation of its value at
+the site. Since $2D\le |J|/256$ and $H_p\ll D/p$, the two
+averages and Markov's inequality give \eqref{geom:jftypical},
+with absolute constants independent of $C_*$.
+Call such sites typical.
+
+For a long class $T$, fix $t_0\in T$ and consider $P-P(t_0)$.
+On the ball $c+pX$ its reduced degree is at most $a+m_c+1$.
+In fact $F^{[m_c]}(c)$ is a unit, so
+\[
+ (m_c+1)P^{[m_c+1]}(c)=p^a F^{[m_c]}(c)
+\]
+gives a coefficient of valuation at most $a+m_c+1$ after
+substitution. Every coefficient of larger index than this bound
+has strictly higher valuation. At a typical site $t\in T$ the
+constant term after substitution of $t+p^{H_p}X$ has valuation
+at least $\beta$, by constancy modulo one. Its linear term has
+valuation $H_p+v_p(P'(t))<\beta$ for sufficiently large $C_*$.
+Thus the terminal reduced degree is at least one. Summing these
+degrees within $c+pX$ shows that no residue contains more than
+$O(D/p)$ typical sites of $T$, using \eqref{geom:jftypical} on
+every occupied residue.
+
+If the typical sites $V$ of $T$ number at least $|T|/2$, then
+\[
+ E_p(V)\ll \frac{H_pD}{p|V|}\ll S^3/p .
+\]
+Here each ordered pair valuation is at most $H_p$ and only sites
+in the same residue contribute. Now $|V|\ge2L$, so
+\eqref{geom:jflocal} gives $\delta_p(g(t))\ll D/p$ throughout
+$T$ since $LS^3\ll D$. Long classes with this property cover
+at least half of $J$, since short classes cover at most $k/S$
+sites and the long classes failing the condition cover at most
+$2|J|/10$. Lemma~\ref{geom:jfhalf} contradicts the assumed
+$\beta$ for large enough $C_*$.
+\end{proof}
+
+\subsection{Recording with rational polynomials left undetermined}
+
+Take $C_0$ to be the absolute constant in the coefficient estimate
+of Lemma~\ref{geom:jetpadic}, increasing it if necessary.
+Choose $C_*$ from Lemma~\ref{geom:jfcommon}. Use the cutoff
+\[
+ b=\lceil\log_2(16 S)\rceil,\qquad A=D^{1/b},\qquad
+                          \tau=\frac{b S}{\log D}.
+\]
+In particular $2\le A\le\sqrt D$ and $\tau\ge b$.
+Define integers
+\begin{align*}
+  M&=\prod_{p\le A}p^{\lceil C_*D/p\rceil},\\
+  N_\pi&=\prod_{p\le A}
+                     p^{\lceil C_4(D/p+L\bar E_p)\rceil},
+  &N_\pi^+&=N_\pi\prod_{p\le A}p^{2H_p}.
+\end{align*}
+All products are over primes. The subscript $\pi$ also allows
+dependence on $J$. The constant $C_4$ is chosen to dominate
+$4C_0$ and the constant in Lemma~\ref{geom:jfhalf}. The base-$k$
+logarithms of these three integers are $O(D)$. In fact
+$\sum_{p\le k}(\log p)/p\ll S$ follows from
+$\sum_{p\le k}\lfloor k/p\rfloor\log p\le\log(k!)$
+and $\lfloor k/p\rfloor\ge k/(2p)$, and
+$\sum_{p\le A}H_p\log p\ll A S$.
+More precisely $\log M\ll D\log A$, by the same factorial
+bound with $\lfloor A\rfloor$ in place of $k$, so
+$b\log M\ll D\log D$.
+
+Put
+\[
+      Q=k^{C_5D},\qquad
+      q^{(v)}=QM^{b-v}\quad(0\le v\le b)
+\]
+for a sufficiently large absolute integer $C_5$.
+All comparisons below of powers of $k$ with $Q$ are uniform.
+For example we take $C_5$ so that
+\begin{equation}\label{geom:jfq}
+       Q\ge k^{3000000D}(M N_\pi^+)^4
+\end{equation}
+and increase it to dominate any absolute multiples of $D$ in the
+base-$k$ error and spacing estimates. Those multiples depend
+only on the earlier constants. The base-$k$ logarithm of every
+$q^{(v)}U^i$ for $0\le i<L$ is $O(D)$.
+
+Fix $0\le v<b$ and put $q=q^{(v)}$, $q_i=qU^i$.
+Use the group $P_s$ of Section~\ref{geom:jets} with input precisions
+$q_{200R+s}$ and the same weights and observations $W_s,F_i$.
+The inputs are required to have recordings constant on each $T$.
+We count their \emph{projected} recordings on $J$, those of
+$M P_s$ at precision $q_{200R+s}/M$. This is entrywise reduction
+of the original integers modulo the new precision. Denote the number
+of projected lists by $\mathcal K_v^*(\pi,J)$.
+
+For stage $1\le j<L$ keep the previous good classes $j|T|\ge10L$
+and put $B_j$ equal to the other sites, $b_j=|B_j|$.
+For good sites put $f_{j,t}=C_2+e_{j,t}$ as in
+Lemma~\ref{geom:jetreal} and the proof of \eqref{geom:jetanchor}.
+With weights $w_t=w_t(J)$ from Lemma~\ref{geom:jetendpoint} write
+\[
+ \mathcal E(\pi,J)=
+   \sum_{j=1}^{L-1}
+     \left(\sum_{t\in J\setminus B_j}w_t f_{j,t}
+                             +L\sum_{t\in B_j}w_t\right).
+\]
+The same estimates as for \eqref{geom:jetnewanchor} give
+\begin{equation}\label{geom:jfe}
+                      \mathbb E_J\mathcal E(\pi,J)\ll kL.
+\end{equation}
+Indeed per original class $T_0$, the bound is
+$O(L|T_0|+L^2 S^{5/2}+L^2\sqrt S)$, by
+Lemmas~\ref{geom:jetreal} and \ref{geom:jetendpoint} and
+at most $10L/|T|$ bad stages. Use $m<kS/D$ and $L\ll D/S^8$.
+
+\begin{proposition}\label{geom:jfcount}
+Uniformly in the indicated partitions and intervals,
+\[
+ \frac1R\log_k\mathcal K_v^*(\pi,J)
+  \ll D\tau
+           + \frac{D^2 m_J}k+\frac{D}{kR}\mathcal E(\pi,J),
+\]
+where $m_J$ is the number of classes meeting $J$.
+\end{proposition}
+\begin{proof}
+\smallskip\noindent\emph{The first observation.}
+Proceed as in the binary tree of Proposition~\ref{geom:jetcount},
+starting with $R_0$ the largest power of two at most $D/256$.
+Use $R_0/R$ independent groups and stop the binary splits after
+recording $F_0$ at precision $q$ in each group. The cost divided
+by $R_0$, in base $k$, is
+\[
+ O\left(D+D\log(R_0/R)+D^2 m_J/k\right)
+                         =O\left(Db+D^2 m_J/k\right).
+\]
+Indeed the unrestricted root and the bad sites now use
+$\log_k q=O(D)$ in ER. Good sites at nodes of size $r$ still
+cost $O(r)$ per site in the conditional estimate there, since
+the precision $q$ cancels from $q\eta_r$ in (6) of ER.
+All leaf precisions are at least $q$. This estimate for the first
+observation applies also when we start with just one chosen
+realization for each projected recording.
+
+\smallskip\noindent\emph{The information kept at each stage.}
+Within each group we condition on the first observation. At stage
+$j$ the family being counted has the following property for each
+$i<j$. Comparing any two realizations, their difference in $F_i$
+on $J$ is, modulo one, a rational polynomial $G_i$ of degree at
+most $D+L$ plus errors of magnitude at most $1/q_i$ at every
+site. Its values at all sites have denominators dividing $N_\pi$.
+For $i=0$ take $G_0=0$, which initializes the induction.
+At stage $j$ we subdivide the family so this holds also for $i=j$.
+
+For a good $T$ compare two realizations as in
+\eqref{geom:jeterror}. Let $z_s$ be their input differences at
+one site, and $Z(X)=\sum_s z_sW_s(X)$. Then
+\[
+            \|Z^{[i]}(t)-G_i(t)\|\le 7/q_i
+                                      \quad(i<j,\ t\in T).
+\]
+Apply Lemma~\ref{geom:jetweights} to $N_\pi z$ with $Q$
+there replaced by $q/N_\pi$. Its proof uses only the lower
+bound on this precision, and applies also to real precisions.
+After dividing back, there are rationals $u_s$ with common
+denominator dividing $N_\pi b_0$ for some $b_0\le k^{41000R}$,
+satisfying $|u_s-z_s|\le32/q$. For $Y(X)=\sum_s u_s W_s(X)$
+we get
+\begin{equation}\label{geom:jflift}
+ Y^{[i]}(t)\equiv G_i(t)\pmod1,\qquad
+ |(Z-Y)^{[i]}(t)|\le 7/q_i \qquad(i<j,\ t\in T).
+\end{equation}
+Indeed the possible nonzero distances in the first comparison are
+at least $1/(N_\pi b_0)$ and the total errors are at most
+$(7+32Rk^{1000200R})/q$, smaller than this distance.
+The latter bound is also below $1/2$, so the small errors in
+the second assertion hold in absolute value.
+
+On a long class, $Y$ already has integral values from the
+zeroth row, so its coefficients have depths at most
+$C_0 L E_p(T)$ by the proof of Lemma~\ref{geom:jetpadic}.
+This bound needs no factor $N_\pi$ and will allow the
+induction to continue.
+
+\smallskip\noindent\emph{Cost on a consecutive block.}
+Fix one reference realization in the family and use
+\eqref{geom:jflift} relative to it. At a good site $t$ the
+difference of the new observation $F_j(t)$ from the reference
+is, modulo one, of the form
+\begin{equation}\label{geom:jfrat}
+                 y_t+\epsilon_t,\qquad
+ y_t=Y^{[j]}(t),\qquad
+ |\epsilon_t|\le (6+k^{e_{j,t}})/q_j .
+\end{equation}
+This is \eqref{geom:jeterror} and Lemma~\ref{geom:jetreal}
+applied to $q(Z-Y)(UX)$. Since $N_\pi Y$ has integral
+earlier jets, $y_t$ has denominator dividing $N_\pi d_{j,t}$
+with $d_{j,t}$ as in Lemma~\ref{geom:jetpadic}.
+
+At such a site record the coset of $y_t$ modulo
+$(N_\pi^+)^{-1}\mathbb Z$ and the integer
+$\lfloor q_j\epsilon_t\rfloor$. The base-$k$ logarithm
+of the number of choices is at most $c_{j,t}+f_{j,t}$, where
+\[
+ c_{j,t}=
+ \sum_{p>A} b_{j,t,p}\frac{\log p}{S}
+       +\sum_{p\le A}(b_{j,t,p}-2H_p)_+\frac{\log p}{S}.
+\]
+At the other sites allow a full recording of $F_j$ at precision
+$q_j$. Here and below, site data can be fixed by choosing one
+admissible decomposition for each realization, since it suffices
+to bound the number of subfamilies.
+
+We have for each $T$ of size $l$, over its good stages,
+\begin{equation}\label{geom:jfc}
+               \sum_{j:\,jl\ge10L}\sum_{t\in T} c_{j,t}
+                    \ll L l\,\tau+L^2 S^2.
+\end{equation}
+To see this, use the increasing thresholds in
+\eqref{geom:jetroots}. At one prime and stage the sum of
+$(b_{j,t,p}-2H_p)_+$ over $t$ is
+$O(LH_p\log L+L^2 E_p(T)/j)$, since the first threshold
+is at most $2H_p$ and the count beyond each threshold is at
+most $2L/r$ by the random combination argument there.
+For large primes add back $2lH_p$.
+Every contributing prime divides a difference of two sites, so
+$H_p\log p\ll S$. There are at most $L/s_p$ contributing
+stages, with $s_p$ the number of residues of $T$ modulo $p$.
+For the contributing primes $s_p\le l/10$ and
+$\sum_p(\log p)/s_p\ll S$ as before. Thus
+$\sum_{p>A}1/s_p\ll S/\log A=\tau$ over these primes.
+The terms containing $E_p(T)$ sum to $O(L^2 S)$ by the
+harmonic sum in $j$. This gives \eqref{geom:jfc}.
+
+Put $h=D+L+1$. Use just an $h$-site consecutive block on
+which the combined data cost is at most
+\[
+ C\frac Dk\left(D b_j+
+       \sum_{t\in J\setminus B_j}(c_{j,t}+f_{j,t})\right).
+\]
+Such a block exists by partition into disjoint blocks, ignoring
+a final remainder. Fix this data, and now use one realization
+within this subfamily as a second reference.
+
+\smallskip\noindent\emph{Separating the remaining errors.}
+On the block the differences from the second reference are within
+$1/q_j$ modulo one of multiples of $1/N_\pi^+$.
+On its bad sites this holds with the multiple zero by equality
+of the full label. Choose the integer translates of these multiples
+to have the same bound in absolute value. Interpolating them
+on the block gives a rational polynomial $G$ of degree below $h$
+whose values at all integer sites have denominators dividing
+$N_\pi^+$, by Newton interpolation. The difference in $F_j$
+from the second reference is now $G+E$ with $E$ a real polynomial
+of degree below $h$ and
+\[
+                         |E|\le h k^{h-1}/q_j
+                                 \quad\text{on }J .
+\]
+On every good site, $G(t)$ must equal the difference of the
+two $y_t$ of \eqref{geom:jfrat} modulo one. Indeed these two
+rational alternatives have denominators dividing $N_\pi d_{j,t}$,
+with $d_{j,t}\le k^{C_0 L}$, so the separation from $G(t)$
+of a distinct residue is at least
+$1/(N_\pi^+ d_{j,t})$. Both real errors and the last bound on
+$E$ together are smaller by \eqref{geom:jfq} and the choice of
+$C_5$. Consequently on the good sites
+\begin{equation}\label{geom:jferr}
+                         |q_j E(t)|\le k^{f_{j,t}} .
+\end{equation}
+
+At each prime $p\le A$, on at least half the sites of $J$
+we have long $T(t)$ with $E_p(T(t))\le4\bar E_p$.
+All these sites are good. There $G(t)$ has depth at most
+$4C_0 L\bar E_p$ by the coefficient bound on long classes.
+Lemma~\ref{geom:jfhalf} proves that the denominators of $G$
+at all sites divide $N_\pi$, since the only primes in
+$N_\pi^+$ are those under consideration. Thus the enlargement
+to $N_\pi^+$ on the block does not accumulate over successive
+stages.
+
+Subdivide further by the list
+$(\lfloor q_j E(t)\rfloor)_{t\in J}$. This gives the desired
+induction property by subtraction between two realizations in
+the same subfamily. We count this subdivision in the real
+polynomial $E$ alone. The base-$k$ logarithm of its cost is
+\begin{equation}\label{geom:jfeanchor}
+ \ll D+\frac{D^2 b_j}{k}
+ +\frac Dk\left(\sum_{t\in J\setminus B_j}w_t f_{j,t}
+                         +L\sum_{t\in B_j}w_t\right).
+\end{equation}
+Indeed the cube and hyperplane count of \eqref{geom:jetanchor}
+applies to $q_j E$, with bounds \eqref{geom:jferr} on the good
+sites. In a unit cube of values on a maximizing list, the range
+of values at every other site has length at most $h$, regardless
+of its integer part. Thus the same hyperplane count applies
+to these ordinary floors. If more than half the sites are bad
+use $|q_j E|\le h k^{h-1}$ on the maximizing list, costing
+$O(D^2)$ as required. Otherwise use the sampling of
+Lemma~\ref{geom:jetleverage} on the good sites, exactly as for
+\eqref{geom:jetnewanchor}. The determinant loss in mean costs
+$O(D+D^2 b_j/k)$ and the increase of the inclusion
+probabilities costs at most the removed mass times $O(L)$
+since $f_{j,t}\ll L$. This proves \eqref{geom:jfeanchor}.
+
+\smallskip\noindent\emph{Using the common fold.}
+After all these subdivisions compare two realizations in the
+same subfamily. As in the recovery step for
+Proposition~\ref{geom:jetcount}, let $a=200R+s$ and set
+\[
+                    g_s(X)=\sum_{i=a}^{L-1}
+                           \binom ia(-X)^{i-a} G_i(X).
+\]
+It has degree at most $D+2L\le2D$, and its values have denominators
+dividing $N_\pi$. On $J$ the differences in $P_s$ are within
+$2/q_a$ of $g_s(t)$ modulo one.
+
+For a long class $T$ use \eqref{geom:jflift} with $j=1$ on this
+pair. The rational $u_s$ agrees with $g_s(t)$ modulo one
+throughout $T$, since $u_s$ is within $32/q$ of the input
+difference at one site, the differences vary by at most
+$2/q_a$ modulo one on $T$, and \eqref{geom:jfq} ensures separation
+of the rational alternatives. For every $V\subset T$ of size
+at least $2L$, the polynomial $Y$ has integral values there.
+The proof of Lemma~\ref{geom:jetpadic} gives depth at most
+$C_0 L E_p(V)$ for every coefficient of $Y$, in particular
+$u_s=[X^{200R+s}]Y$. This proves \eqref{geom:jflocal} for $g_s$.
+
+Apply Lemma~\ref{geom:jfcommon} to all primes at most $A$.
+For larger primes the coefficients of $g_s$ need not be integral,
+but we use the following observation. The polynomial
+$M(g_s-g_s(0))$ has coefficients integral at each small prime.
+At every site of $J$ its value is also integral at every larger
+prime, since the values of $g_s$ there have denominators dividing
+$N_\pi$ and the same holds at zero by Newton interpolation from
+consecutive sites of $J$. Thus $M g_s(t)$ is constant modulo
+one on $J$.
+
+Relative to a fixed reference this constant has at most $N_\pi$
+choices. After it is fixed, the projected recording of $M P_s$
+has $O(1)$ possible labels per site at precision $q_a/M$.
+ER's restricted-site estimate costs $O(D)$ in base $k$ for
+the whole recording. Its proof applies on $J$ at this precision,
+since there are no bad sites and the precision is at least $Q$.
+Also $\log_k N_\pi=O(D)$, so this last step costs $O(D)$
+per input.
+
+\smallskip\noindent\emph{Total.}
+We have $\sum_j b_j\le10L m_J$. Add the cost on the blocks
+and \eqref{geom:jfeanchor} over $j$ and divide by $R$.
+The terms containing $c_{j,t}$ cost
+\[
+ O\left(\frac D{kR}(Lk \tau+m_J L^2 S^2)\right)
+                                      \ll D \tau
+\]
+by \eqref{geom:jfc}, $m_J\le m<kS/D$ and $L\ll D/S^8$.
+The remaining terms, including the first and last observations,
+give the other terms in the proposition. Multiplication of the
+conditional counts is valid after each earlier subdivision.
+As the initial groups can be chosen independently, their projected
+lists have count $\mathcal K_v^*(\pi,J)^{R_0/R}$, justifying the
+normalization.
+\end{proof}
+
+\subsection{A short sequence of nested partitions}
+
+\begin{proof}[Proof of Theorem~\ref{geom:jfbound}]
+Use a dimension $d$ divisible by $R$ with equal numbers of
+coordinates at each position $s$. For a point $x\in[0,1)^d$ its
+level $v$ label in a coordinate at position $s$ is
+\[
+             \left\lfloor q^{(v)}U^{200R+s}\{M^v x_i\}
+                                                        \right\rfloor
+                                     \qquad(0\le v\le b).
+\]
+Each label at level $v+1$ is the reduction of the label at level
+$v$ modulo the new precision, so the vector labels of a word give
+nested equality partitions $\pi_0,\ldots,\pi_b$ of $I$.
+We consider only sequences of such partitions with every class
+of size at most $4D$.
+
+Assign weights $\lambda_w=1$ to levels $0\le w<b$ and
+$\lambda_b=\tau$ to the final level.
+We claim that for each partition sequence there is one level $w$
+and one interval $J$, $|J|\ge k/2$, where the number of lists
+of vector labels of modular polynomial words realizing the sequence
+is at most
+\begin{equation}\label{geom:jflist}
+          \exp\left(C_6 d\,m'\frac{D^2}k S\lambda_w\right),
+\end{equation}
+where $m'$ is the number of distinct labels used on this interval
+at this level.
+
+If $m_0=|\pi_0|\ge kS/D$, take level zero and $J=I$.
+At each separate precision the ER tree bound in base $k$ is
+$O(D S+D^2 m_0/k)$, as in the first observation of
+Proposition~\ref{geom:jfcount}, using the full tree.
+This proves \eqref{geom:jflist} in this case.
+Otherwise all the partitions satisfy the size requirement on $m$
+in Proposition~\ref{geom:jfcount}. By \eqref{geom:jfe} there is
+a common $J$ with
+\[
+              \sum_{v=0}^{b-1}\mathcal E(\pi_v,J)\ll b kL .
+\]
+Write $m_{v,J}$ for the number of classes of $\pi_v$ meeting
+this $J$, so $k/(8D)\le m_{v,J}<kS/D$.
+
+If $m_{b-1,J}\le k\tau/D$, use $v=b-1$.
+Otherwise among $0\le v<b-1$ there is an index with
+$m_{v,J}\le2m_{v+1,J}$, since the product of these ratios
+is less than $S/\tau<2^{b-1}$.
+In either case choose level $w=v+1$ so $m'=m_{v+1,J}$.
+Then
+\[
+               k\tau/D+m_{v,J}\ll \lambda_w m' .
+\]
+For the last level this uses $m'\ge k/(8D)$. For any other
+chosen level it uses $m'\ge m_{b-1,J}>k\tau/D$.
+Apply Proposition~\ref{geom:jfcount} at $v$ to each group
+with input polynomials multiplied by $M^v$. Their projected
+lists cover the possibilities at level $w$.
+Since $\tau\ge b$, this gives \eqref{geom:jflist}.
+
+Independently at each level $w$ and for each vector label keep it
+with probability $\omega_w=\exp(-\alpha_w d)$, where
+\[
+         \alpha_w=C_7\frac{D^2}k S\lambda_w .
+\]
+Within a level delete one label from each of its chosen lists
+if all labels of the list are kept, using the unmodified choices
+to determine these deletions. The expected total number deleted
+at level $w$ is $o(\omega_w)$ as $d\to\infty$ for fixed $k,D$.
+Indeed the bound \eqref{geom:jflist} is multiplied by $\omega_w^{m'}$,
+$m'\ge2$, there are finitely many partition sequences, and
+$C_7$ can be taken larger than $3 C_6$.
+
+Use the points whose labels remain at every level.
+Before deletion, the expected volume of this intersection is
+$\Omega=\prod_w\omega_w$. The expected volume lost to deletions
+at any fixed level $w$ is at most
+$(\Omega/\omega_w)o(\omega_w)$, by independence from the initial
+choices at the other levels and the bound one on the volume of
+every label class. Thus some outcome leaves volume at least
+$\Omega/2$. The region is a union of level-zero boxes by nesting.
+Every modular word in it must visit one label at least $4D+1$
+times at some level, for otherwise it would have supplied one
+of the deleted lists.
+
+\smallskip\noindent\emph{Folding at any of the levels.}
+For clarity we check the transfer when the level may depend on
+the word. Each level records the ordinary box label of
+$y^{(v)}=\{M^v x\}$ with every width at most $1/Q$.
+Let $M_0$ be a common integer from the projection of ER,
+Sections 6--7, for these widths. The proof uses only the
+upper bound on the widths, and there are finitely many levels.
+Use gaps around multiples of $1/(M_0 M^b)$ in the original
+coordinates. In the construction in ER, Section 8, the primes
+can all be taken larger than $M_0M^b$.
+The grid sampling with gaps applies to the fixed widths of the
+level-zero boxes. Impose the norm restriction of ER on each
+$\|y^{(v)}\|^2$ by successive choices of fullest intervals,
+paying $o(d)$ in total since $b$ is fixed as $d\to\infty$.
+
+At the level of a repeated visit, ER gives in each coordinate
+\[
+    M_0 y_i^{(v)}(t)\equiv M_0 P_i(t)\pmod1,\qquad
+    |P_i(t+1)-P_i(t)|\ll_k d^{-1/4}.
+\]
+Multiplying by $M^{b-v}$ gives a lift of $M_0 M^b x_i(t)$
+with the same order of step bound. ER's gap argument therefore
+makes $\{M_0 M^b x_i(t)\}$ an ordinary polynomial of degree
+at most $D$ on $I$. The final multiplier is independent of the
+word. The integer and radius arguments in ER, Section 8 now
+give (10) there with cost
+\begin{equation}\label{geom:jfcost}
+      a_D=\sum_w\alpha_w
+          \ll \frac{D^2}k S \tau
+                        =\frac{D^2}k S b\frac S{\log D}.
+\end{equation}
+
+\smallskip\noindent\emph{The geometric mean.}
+For $D=2^j$ in the indicated range,
+$S/\log D\le n/j$, $n=\lceil\log_2 k\rceil$. The excess factor
+in \eqref{geom:jfcost} over a constant times
+$(D^2/k) S b$ is therefore at most $n/j$.
+Its product over the stages is at most
+$n^n/n!\le e^n$ by integral comparison for $\log(n!)$.
+For the $O(\log S)$ stages outside the range use ER's
+$a_D\ll (D^2/k) S^2$. Their excess factor costs $S^{O(\log S/n)}$
+in the geometric mean, which is bounded. Substituting into
+ER (11) and using the same cancellation of $D^2/k$ as there
+gives $B_k\ll n S b\ll S^2\log S$, as claimed.
+\end{proof}

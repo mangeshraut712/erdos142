@@ -1,0 +1,132 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\definecolor{ink}{HTML}{164F59}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={A common exponential lower bound for three-term progression-free sets in powers of cyclic groups}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Progression-free sets in cyclic powers}
+\fancyhead[R]{\small Working draft \enspace$\cdot$\enspace 17 December 2026}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Zm}{\mathbb Z/m\mathbb Z}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{ink} OPEN RESEARCH DRAFT\quad / \quad 17 DECEMBER 2026}
+\par\medskip\hrule\bigskip
+\noindent{\LARGE\bfseries A common exponential lower bound for three-term progression-free sets in powers of cyclic groups\par}
+\medskip
+\noindent Mangesh Raut\par
+\begin{abstract}
+For each fixed integer $m\ge2$ we give a computer-assisted construction of subsets
+of $(\Zm)^n$ of size at least $(0.562123\,m)^n$ without three distinct
+elements in arithmetic progression, for all sufficiently large $n$.
+The same constant applies when $4\mid m$.
+A recursive construction on a torus admits negative coordinate representatives
+on selected slices. Two truncations and an affine constraint prevent a modular
+wrap and allow seven disjoint lifts on part of the terminal domain.
+We verify a volume lower bound using piecewise bilinear functions and rational
+inequalities. An ordered list of functions separates distinct endpoints on any
+finite grid. A multiplicity argument then gives the claimed bound.
+\end{abstract}
+
+\section{Statement and scope}
+Write $r_3(G)$ for the largest size of $A\subseteq G$ such that
+$x+z=2y$ in $A$ implies $x=z$. This excludes exactly the triples
+of three distinct elements satisfying the equation. In particular, $x=z$
+and $2x=2y$ are allowed. Put
+\[
+ \lambda=\frac{562123}{10^6},\qquad
+ \mu=\frac{562123001}{10^9},\qquad A_*=802533767\cdot10^{-28}.
+\]
+\begin{theorem}\label{main}
+For every fixed integer $m\ge2$,
+\[
+ \liminf_{n\to\infty}\frac{r_3((\Zm)^n)^{1/n}}m\ \ge\ \mu.
+\]
+Consequently $r_3((\Zm)^n)\ge(\lambda m)^n$ for every $n\ge n_0(m)$.
+\end{theorem}
+A common exponential rate does not require a common starting dimension.
+Elsholtz, Proske and Sauermann \cite{eps} obtained the rate
+$\sqrt{7/24}$ and developed a lifting principle for finite groups.
+Elsholtz and Roth \cite{er} constructed a tower with rate $0.554993$.
+Strijker \cite{str} reports a common rate of $0.559340$ and a higher
+rate for odd moduli. Here and below, factors with logarithm $o(n)$
+are ignored when comparing rates at fixed $m$.
+
+For even $m$, Elsholtz and Pach \cite{ep} give the rate
+$1/2+1/m$, already larger than $\mu$ at $m=4,8,12,16$.
+For odd $u\ge3$, one can extend a free set modulo $u$ by the whole
+binary factor modulo $2u$. Indeed the binary endpoint coordinates
+must agree, so distinct endpoints remain distinct in the odd projection.
+For $4\mid m$, however, $0,m/4,m/2$ have distinct endpoints
+with the same double. Thus a score controlling only the distance
+after iterated doubling, as in the integer construction of Lewis
+\cite{lewis}, need not give the strict inequality used below.
+
+\section{Reduction to torus blocks}
+Equip $\T=\mathbb R/4\mathbb Z$ with normalized Haar measure.
+Write $|F|$ for product probability on $\T^d$ and for cardinality
+on finite groups, as determined by the domain.
+Call a finite set scored if a real function $f$ on it satisfies
+\[
+ f(x)+f(z)-2f(y)\ge0\quad(x+z=2y),
+ \qquad\text{strictly if } x\ne z .
+\]
+The weak inequality applies even to coincident endpoints.
+In fact $2x=2y$ forces $f(x)=f(y)$ by interchanging $x,y$.
+
+\begin{proposition}\label{blocks}
+For each $d\ge11$ there is a Borel set $F_d\subseteq\T^d$ with
+$|F_d|\ge A_*\mu^d$ such that every finite subset is scored.
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{main} from Proposition~\ref{blocks}]
+Fix $m,d$ and translate the grid $u\mapsto4u/m$ by a common
+uniform vector in $\T^d$. The map is injective on $(\Zm)^d$
+and preserves all midpoint equations. The expected number of grid
+points in $F_d$ is $m^d|F_d|$. Choose a translation achieving
+at least this value and pull the score on the intersection back
+to its preimage $B$.
+
+Write $n=qd+s$ with $0\le s<d$. Partition $B^q$ by the number of
+occurrences of each letter. There are at most $(q+1)^{|B|}$ classes.
+On one class of size at least $|B|^q/(q+1)^{|B|}$, every word has
+the same total score. In a progression of words with distinct endpoints,
+some coordinate contributes a strictly positive defect and all others
+contribute nonnegative defects. This contradicts equality of the totals.
+Concatenate the blocks and append $s$ zero coordinates. At fixed $m,d$
+we have $q/n\to1/d$ and $|B|\log(q+1)/n\to0$. The normalized
+liminf is therefore at least $|B|^{1/d}/m\ge A_*^{1/d}\mu$.
+Now let $d$ tend to infinity. Since $\mu>\lambda$ the eventual
+inequality follows.
+\end{proof}
+
+\paragraph{Plan of the proof.}
+The point of allowing a negative representative is that a high cut
+can be negative. Keeping the part below zero then increases the
+integral in the next dimension. A new possibility arises at a negative
+center, where a single high endpoint can produce a wrap. The plane
+in \eqref{geom:mainclip} makes this wrap propagate to a forbidden one
+four dimensions earlier. We adapt the ordered lifts of \cite{env}, giving the rules here in full.
+The auxiliary families $T_j,P_j,Z_j$ exclude a specified wrap even
+when the three parameters differ. For scoring, only one parameter
+at a time is needed. $P_j$ supplies extra mass through negative slices.
+The cost of restricting its inputs is charged to a lower comparison
+density on the surviving domain. The terminal set $F_j$ uses $Z_{j-1}$
+and does not have to exclude wraps. Sections~\ref{construction}--\ref{scores}
+establish the geometric part. Sections~\ref{profiles}--\ref{induction}
+give the mass induction. Appendix~\ref{check} specifies the finite
+certificate supplied with this draft.
+\input{construction}
+\input{score}
+\input{mass}
+\input{end}
+\end{document}

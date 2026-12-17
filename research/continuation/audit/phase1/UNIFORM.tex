@@ -1,0 +1,249 @@
+\section{Uniform translates and a moment comparison}\label{ph:uniform}
+
+For unrestricted shifts on an odd cyclic group the conditional-average
+test has more structure. A single mixed correlation controls it in
+one orientation, uniformly in the new row distribution. This gives
+a family of bounds in which a small fixed second-moment test uses
+order $s^2L\log(ks)$ shift cost, or a higher moment of order $s$ grows
+by a power of $k$ at cost of order $sk^2L^2\log(ks)$.
+Here $k$ is a positive integer scale parameter. All progressions in this section
+have length three.
+
+\subsection{A sampling estimate}
+
+We record a simple version of the estimate used above. For weights
+$D\ge0$ and functions $0\le h_y\le e^L$, with $L\ge1$ and $[D]\le1$,
+write
+\[
+ K_D(y,y')=[D h_y h_{y'}],\quad
+ B_n=\|K_D\|_{L^n(P\otimes P)}
+\]
+for a positive integer $n$. If $B_n\ge1$, then for some law $U$,
+\begin{equation}\label{ph:samplecheap}
+ d(U\mid P)\le 3nL,\qquad
+     [D({\rm E}_U h_y)^2]\ge B_n-e^{-2nL}.
+\end{equation}
+Indeed use independent observations of density $D/[D]$, the product
+weight of the $h_y/e^L$ and the square bias as in
+\eqref{ph:secondpair}. Before bias, the second moment of the average
+weight is $(B_n/(e^{2L}[D]))^n\ge e^{-2nL}$. Thus average weights
+below $e^{-3nL}$ contribute at most $e^{-4nL}e^{2L}\le e^{-2nL}$
+to the biased mean square integral. The full biased mean is at least
+$B_n$.
+
+Let $j,g$ be nonnegative functions on an odd cyclic group with means
+one and bounded by $e^L$. All integrations on the group use the
+uniform probability $U_0$. Denote $j_2(x)=j(2x)$.
+Assume for each of $u=j,g$ and all $U$ with
+$d(U\mid U_0)\le3nL$ that
+\[
+ [({\rm E}_{y\sim U} u(\cdot+y))^2]\le1+\beta.
+\]
+The same holds for $j_2$ by the bijection of doubling. If $m\le n$
+is even and positive, then
+\begin{equation}\label{ph:flat}
+ \left\|{\rm E}_{w\sim U_0}j_2(w-u)g(w)-1\right\|_{L^m(u)}
+ \le \gamma,\qquad
+ \gamma=\frac mn \exp\left(\frac{n(\beta+e^{-2nL})}{m}\right).
+\end{equation}
+To prove this, use the row and column families of all translates of
+$j_2$ and $g$. For either self kernel $K$ under independent uniform
+shifts, \eqref{ph:samplecheap} gives $\|K\|_n\le1+\beta+e^{-2nL}$.
+The centered self kernel $K-1$ has nonnegative moments of every
+integer order by the tensor argument of Section~\ref{ph:gram}.
+The term of order $m$ in the binomial expansion therefore gives
+\[
+ \binom nm \|K-1\|_m^m\le {\rm E} K^n .
+\]
+Use $\binom nm\ge(n/m)^m$ and Cauchy--Schwarz on the centered
+mixed tensor. The difference of the two shifts is uniform, which
+gives \eqref{ph:flat}.
+
+\subsection{Conditioning with the first law arbitrary}
+
+Let a further nonnegative function $f$ have mean one and cap $e^L$.
+For uniform $x$ take
+\[
+ f_y(x)=f(2x+y),\qquad g_z(x)=g(x+z),\qquad
+ R(y,z)=P(y)U_0(z)j(2z-y),
+\]
+where $P$ is any row probability. In particular
+$R\le e^L P\otimes U_0$ and its first marginal is $P$.
+Let $C$ be the actual second marginal, $F={\rm E}_P f_y$,
+$G={\rm E}_C g_z$, and set $J_y={\rm E}_{z\mid y}g_z$.
+Using $w=x+z$ gives
+\[
+ J_y(x)={\rm E}_{w\sim U_0} j_2(w-x-y/2)\,g(w).
+\]
+Consequently \eqref{ph:flat} gives $\|J_y-1\|_m\le\gamma$
+uniformly in $y$. In particular $\|G-1\|_m\le\gamma$.
+
+Let $m\ge4$, $B=\|F\|_2$ and $\eta=\gamma(\|F\|_4/B)^{4/m}$.
+Interpolation and H\"older give
+\[
+ \|F(J_y-1)\|_2\le \|F\|_{2m/(m-2)}\,\gamma\le B\eta.
+\]
+Thus $|\sqrt A-B|\le B\eta$ for $A=[F^2G^2]$, and when $\eta<1$,
+\begin{equation}\label{ph:conditionalflat}
+ {\rm E}_{P\otimes\mu}(J_y/G-1)^2
+  \le \frac{{\rm E}_P[F^2(J_y-1)^2]}{A}
+  \le\left(\frac{\eta}{1-\eta}\right)^2 .
+\end{equation}
+Here $\mu$ again has density $F^2G^2/A$. The first inequality follows
+from the variance comparison with the mean $G$.
+
+For example, this gives an actual compatible gain under the hypotheses
+of Section~\ref{ph:balancing} if $\eta\le1/200$. Indeed, in the second
+alternative of that section the larger conditional variance $D$ in the
+proof of Section~\ref{ph:spectral} is greater than $1/500$. The smaller
+one is below $1/12500$ by \eqref{ph:conditionalflat}, hence below
+$D/25$. The bound on $ {\rm E}v^2$ used there follows just from
+contraction of conditional expectation. This gives the conclusion
+of Section~\ref{ph:spectral} without its spectral hypothesis. Its
+assumption on the actual domination holds, for instance, when
+$P\ge e^{-L}U_0$, since then $C\ge e^{-L}U_0$.
+
+\subsection{A comparison between successive even moments}
+
+Let $s\ge4$ be even, $k\ge16$ an integer, $L\ge1$, and let
+$\varphi=1_E/\alpha$ with $E$ a set of density $\alpha\ge e^{-L}$
+in an odd cyclic group of size at least $e^{(s+12)L}$. Suppose that
+$E$ has no nonconstant three-term progression in the group. Write
+\[
+ m=2\lceil s^2\log(ks)\rceil,\quad n=10^4m,\quad
+ J=200 k^2L^2,\quad D=sJ\log(ks).
+\]
+For $F_P(x)={\rm E}_{P}\varphi(2x+y)$ write
+$d(P)=d(P\mid U_0)$. At least one of the following holds.
+\begin{enumerate}
+\item Some $P$ of cost at most $3nL$ has
+$[F_P^2]>1+10^{-5}$.
+\item Some $P$ of cost at most $D$ satisfies
+\begin{equation}\label{ph:factorial}
+ [F_P^s]\ge\prod_{i=1}^{s/2-1}\frac{k\lfloor\sqrt{2i}\rfloor}{4}
+ \ \ge\ \left(\frac{k\sqrt2}{8}\right)^{s/2-1}
+                      \sqrt{(s/2-1)!}.
+\end{equation}
+\end{enumerate}
+The distinction of $2x$ from $x$ has no effect on any one of these
+moments. In the second alternative the $s$-norm is at least a constant
+times $k^{1/2-1/s}s^{1/4-1/(2s)}$ by the elementary estimate
+$\log(a!)\ge a\log a-a$ for $a\ge1$.
+
+\paragraph{Proof.}
+Assume that the first alternative fails. If any law of cost at most
+$D$ has $\|F_P\|_s\ge (ks)^{1/2}$, the desired product bound is
+immediate. Otherwise this last quantity bounds the norms throughout
+the proof. Use $f=j=g=\varphi$ in \eqref{ph:flat} with
+$\beta=10^{-5}$. Then $\gamma<1/1000$ since
+$n(\beta+e^{-2nL})/m<1$. On the edges $j(2z-y)>0$ the three
+arguments $2z-y,x+z,2x+y$ form a progression. Only $x=z-y$ can
+contribute to $[f_y g_z]$, which is therefore at most $e^{-(s+10)L}$.
+
+Let $q$ be the least even integer at least $10L$, so $q\le12L$.
+For $r=2,4,\ldots,s$ define
+\[
+ M_r=\max_{d(P)\le D} e^{-d(P)/J}[F_P^r].
+\]
+The maxima exist by compactness and are at least one by the uniform
+law. Fix $2\le r\le s-2$ even and take a maximizing $P$. Write
+$F=F_P$, $b=[F^r]$, $a=k\lfloor\sqrt r\rfloor$, and $N=aq+1$.
+We will prove
+\begin{equation}\label{ph:step}
+                         M_{r+2}\ge(a/4)M_r .
+\end{equation}
+The cost $d(P)\le J\log b\le (r/2)J\log(ks)$ leaves room for all
+changes of cost at most $3NL$ from $P$. This follows from
+$3NL\le39k\sqrt r L^2\le D/2$.
+
+\paragraph{Centering the chosen side.}
+With $D_r=F^{r-2}/b$, where the zeroth power is one, set
+\[
+ d_y=[D_r F f_y],\qquad K(y,y')=[D_r f_y f_{y'}],\qquad
+ K_c(y,y')=[D_r(f_y-F)(f_{y'}-F)].
+\]
+By H\"older, $[D_r]\le1$.
+Removing $t\delta_y$ from $P$ and renormalizing, as in
+Section~\ref{ph:mixture}, gives $d_y\ge1-1/(rJ)$ for every
+$y$ in the support. Indeed the right derivative of $\log [F^r]$
+under this change is $r(1-d_y)$, while the cost increases by
+at most $-\log(1-t)$. Therefore
+\[
+                K\ge K_c+1-2/(rJ).
+\]
+The choice of an odd $N$ permits taking powers here even if the
+right side is negative. The moments of $K_c$ under $P\otimes P$
+are all nonnegative by the tensor identity. Retaining the term of
+order $q$ therefore gives
+\begin{equation}\label{ph:centerbin}
+ \binom Nq (1-2/(rJ))^{N-q}\|K_c\|_q^q\le\|K\|_N^N .
+\end{equation}
+
+For any law $U$ of cost at most $3NL$ from $P$, H\"older and the
+maximality of $P$ give
+\[
+ [D_r F_U^2]\le([F_U^r]/b)^{2/r}
+                   \le\exp(6NL/(rJ)).
+\]
+Since $ {\rm E}_{P\otimes P}K=1$, \eqref{ph:samplecheap} gives
+$\|K\|_N\le\exp(6NL/(rJ))+e^{-2NL}$.
+Using $\binom Nq\ge(N/q)^q$ in \eqref{ph:centerbin},
+\begin{equation}\label{ph:centerprice}
+ \|K_c\|_q\le
+  \frac qN\exp\left(\frac Nq
+    \left(\frac{6NL}{rJ}+e^{-2NL}+\frac4{rJ}\right)\right)
+ \le \frac2a .
+\end{equation}
+In fact $N\le1.01\,a q$ and $a^2\le k^2r$. Thus
+$6N^2L/(qrJ)\le 6(1.01)^2\,12/200<0.37$,
+and each remaining summand in the exponent is below $0.01$.
+
+\paragraph{Using the opposite average.}
+Let $R$ have the form in the previous subsection and $C$ be its
+second marginal. By \eqref{ph:flat} and interpolation,
+\[
+ \frac{|[F^r(G-1)]|}{b}
+ \le \gamma
+   \left(\frac{\|F\|_s}{\|F\|_r}\right)^{rs/(m(s-r))}
+ \le \gamma e^{1/8}.
+\]
+Here $\|F\|_r\ge1$, $s-r\ge2$ and $m\ge2s^2\log(ks)$.
+Use vectors $v_y=\sqrt{D_r}(f_y-F)$ and
+$w_z=\sqrt{D_r}F g_z$. Their mixed kernel satisfies
+\[
+ {\rm E}_R\langle v_y,w_z\rangle
+   \le e^{(r-1)L}e^{-(s+10)L}/b - [F^rG]/b
+   \le -0.99 .
+\]
+The column self kernel is
+$Z(z,z')=[F^r g_z g_{z'}]/b$.
+The $q$-norm of the mixed kernel under $P\otimes U_0$ is at least
+$0.99 e^{-L/q}$ by the domination of $R$. Its square is at most
+$\|K_c\|_q\|Z\|_q$ by Cauchy--Schwarz, where the latter norm uses
+two independent uniform columns. Consequently
+\[
+              \|Z\|_q\ge (a/2)(0.99)^2 e^{-1/5}>0.38a .
+\]
+Applying \eqref{ph:samplecheap} to $Z$ gives a law $Q$ with
+$d(Q)\le3qL\le36L^2$ such that, writing
+$G_Q(x)={\rm E}_Q g_z(x)$,
+\[
+                       [F^rG_Q^2]\ge (a/3)b .
+\]
+This is a comparison at the actual weight of the $r$th moment.
+
+Finally $[G_Q^{r+2}]=[F_Q^{r+2}]$ by doubling. H\"older gives
+\[
+ \frac a3 b\le [F^{r+2}]^{r/(r+2)}[G_Q^{r+2}]^{2/(r+2)}
+ \le M_{r+2}\exp\left(\frac{r\,d(P)+2d(Q)}{(r+2)J}\right).
+\]
+Substituting $b=M_r e^{d(P)/J}$ and $d(Q)/J\le36/(200k^2)$
+proves \eqref{ph:step}. Its product gives \eqref{ph:factorial}.
+
+\paragraph{Limitation.}
+This comparison is for an entire group and takes the cheap test for
+every shift law relative to uniform of the stated cost. It does not supply the
+analogue relative to every subsequent neighborhood of an interval.
+Furthermore the high-order alternative uses a cost increasing with
+the order of the moment. The rank payment in the known inverse step
+grows with this order too.

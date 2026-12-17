@@ -1,0 +1,40 @@
+\section{The number of candidates and a necessary order}\label{ph:tight}
+
+Two changes to the preceding estimates are worth making explicit.
+
+\paragraph{Fewer candidates.}
+The finite lemma of Section~\ref{ph:prod} and its application both
+hold with $N=\lceil1000m e^T\rceil$. To see this, put
+$Y=N^{-1}\sum_i X_i(0)$. At a fixed point, after any $j<m$
+distinct indices have been chosen, the sum of the remaining values
+divided by $N$ is at least
+$(Y-m e^T/N)_+$. Consequently
+\[
+ \frac1{N^m}\sum_{\substack{i_1,\ldots,i_m\\\text{distinct}}}
+    \prod_{j=1}^m X_{i_j}(0)\ge (Y-m e^T/N)_+^m .
+\]
+This follows by extending each word by one symbol. Integrating
+against $\varphi$ and applying Jensen gives a lower bound $.999^m$.
+Thus the selected product can be taken to have integral against
+$\varphi$ at least $.999^m$. The proof of the unweighted bound is
+unchanged, and the final exponent still exceeds $.035m$ because
+$\log(.999)>-.0011$. In the application the logarithm of the number
+of priors is now $O(m(T+\log(2m)))$.
+
+\paragraph{A larger obstructed order.}
+The construction in Section~\ref{ph:ob} works for any integer
+$2\le p\le m$ with all other parameters defined there, except that
+the bound on the final log cap is now
+\[
+     \log 2+D\log(4DKq)\le\log 2+576p^2\log m .
+\]
+Indeed $4D\le K$ for large $m$, and $(6p+3)8\log m\le72p\log m$.
+All counting and digit arguments are uniform in this range. The
+union bound uses only $K^{4p-1}\gg m^2$ and $p\ge2$.
+For instance $p=\lfloor10^{-3}\sqrt{m/\log m}\rfloor$ gives
+a log cap below $.001m$ for large $m$, still contradicting the
+conclusion at order $.035m$. Every order with
+$p^2\log m=o(m)$ gives a log cap $o(m)$. The smaller number of
+candidates in the first paragraph is also covered by simply
+keeping a subfamily.
+

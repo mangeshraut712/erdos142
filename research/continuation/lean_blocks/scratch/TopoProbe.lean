@@ -1,0 +1,21 @@
+import Sections
+open Set MeasureTheory
+#check Homeomorph.piFinSuccAbove
+#check Homeomorph.piFinSucc
+#check Homeomorph.piFinSuccAbove_symm_apply
+#check MeasurableEquiv.piFinSuccAbove_symm_apply
+#check IsOpenMap.prodMap
+#check IsOpenMap.prod_map
+#check IsOpenMap.comp
+#check IsOpenMap.id
+#check isOpenMap_id
+#check IsOpenMap.preimage_interior_eq_interior_preimage
+#check IsOpenMap.mem_image_nhds
+#check isOpenMap_mul_left₀
+#check isOpenMap_div_const
+#check intervalIntegral.integral_mono_on
+#check intervalIntegral.integral_mono_interval
+#check intervalIntegral.integral_mono_interval_of_nonneg
+#check Measure.measurable_measure_prodMk_left
+#check IntervalIntegrable.mono_fun
+#check MeasureTheory.integrable_const

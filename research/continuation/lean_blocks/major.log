@@ -1,0 +1,25 @@
+checking Majorants
+Majorants.lean:59:2: error: linarith failed to find a contradiction
+i k : ℕ
+l : 40 ≤ i
+r : i ≤ 60
+g : 120 ≤ k
+u : k ≤ 450
+s :
+  decide
+      (100 * (1000 * data (100 + i) k + 1085952272) + 116 * (756280000 * i + 507370 * i * k) ≤
+        116 * (278692000000 + 1404124000 * k + 396183 * k * k + 17430000 * i * i)) =
+    true
+w :
+  100 * (1000 * ↑(data (100 + i) k) + 1085952272) + 116 * (756280000 * ↑i + 507370 * ↑i * ↑k) ≤
+    116 * (278692000000 + 1404124000 * ↑k + 396183 * ↑k * ↑k + 17430000 * ↑i * ↑i)
+a✝ :
+  (fun a x =>
+        116 / 100 * ((278692 + 1404124 * x - 75628 * a + 396183 * x ^ 2 - 50737 * a * x + 1743 * a ^ 2) / 10 ^ 6) -
+          1085952272 / 10 ^ 12)
+      (↑i / 100) (↑k / 1000) <
+    ↑(data (100 + i) k) / 10 ^ 9
+⊢ False
+failed
+'Signed.Major.gateOnCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Major.rightOnCell' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

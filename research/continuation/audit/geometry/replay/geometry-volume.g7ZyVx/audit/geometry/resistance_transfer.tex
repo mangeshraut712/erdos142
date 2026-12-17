@@ -1,0 +1,233 @@
+\section{Reduction of the modular count to exact equalities}
+\label{geom:rt}
+
+We now apply Theorem~\ref{geom:rescount} to all the real errors
+together. This allows a single precision for all inputs. The
+initial derivative rows can be recorded without any restriction
+at a cost adapted to the number of classes.
+
+As before put $S=\log k$, $I=[0,k)\cap\mathbb Z$. Assume $k$
+sufficiently large, $S^2\le D\le k/1024$, and let
+\[
+ R=\lfloor D/256\rfloor,\quad L=201R,\quad
+ A=\sqrt L,\quad u=\lceil\sqrt L\rceil,\qquad
+ \Phi=(1+S/\log A)^2 .
+\]
+Take a partition $\pi$ into $m$ nonempty classes $T$, writing
+$T(t)$ for the class containing $t$. For an integer $Q$ let
+$K_Q(\pi)$ count the lists of $\lfloor Q\{P(t)\}\rfloor$
+for real polynomials $P$ of degree at most $D$ with this recording
+constant within each class. Use
+\[
+ E_p(T)=|T|^{-2}\sum_{t\ne v\in T}v_p(t-v),\quad
+ \bar E_p=k^{-1}\sum_{t\in I} E_p(T(t)),\quad
+ N=\prod_{p\le A}p^{\lceil C_0(D/p+L\bar E_p)\rceil}
+\]
+for a sufficiently large absolute constant $C_0$.
+Let $\mathcal H_{D,\pi}(N)$ be the group of lists modulo one
+of rational polynomials $g$ of degree at most $D$ satisfying
+\[
+       N g(t)\in\mathbb Z\quad(t\in I),\qquad
+       g(t)\equiv g(v)\pmod1\quad(t,v\in T,\ T\in\pi).
+\]
+In particular these are exact equalities.
+
+\begin{theorem}\label{geom:rtcount}
+For $Q=k^{C_1D}$ with an absolute integer $C_1$ sufficiently large,
+\[
+ \log K_Q(\pi)
+ \le \log|\mathcal H_{D,\pi}(N)|
+                 +O\left(\Phi\left(D+\frac{D^2m}k\right)S\right).
+\]
+\end{theorem}
+
+\begin{proof}
+With $H_p=1+\lfloor\log_p k\rfloor$ take
+\[
+           N^+=N\prod_{p\le A}p^{8uH_p}.
+\]
+The bound $\log_k N^+=O(D)$ follows from
+$\sum_p\bar E_p\log p\le S$,
+$\sum_{p\le A}(\log p)/p\ll S$ and $uA=O(D)$.
+We use $R$ independent inputs with the weights $W_s$ of
+Lemma~\ref{geom:jetweights}, denoting their rows as before by
+\[
+            F_i(t)=\sum_{s=0}^{R-1}W_s^{[i]}(t)P_s(t),
+                                  \qquad 0\le i<L .
+\]
+This application of the weight lemma only needs $128R\le k$,
+$201R<k$ and the precision lower bound in its proof.
+These rows have degree at most $D+L<2D$.
+Fix $C_2=2000000$ and write
+\[
+                   V=k^{C_2D},\qquad K=V^4 .
+\]
+In particular $\sum_s|W_s^{[i]}(t)|\le V$ at every site.
+Every denominator and error multiplier in the proof below has
+size $k^{O(D)}$ with constants independent of $C_1$.
+For specificity take $C_1$ large enough that
+\begin{equation}\label{geom:rtmargin}
+                Q\ge k^{3000000D}(V N^+)^{100}
+\end{equation}
+uniformly. We take one realizing polynomial per scalar recording,
+so the number of ordered input lists to be counted is
+$K_Q(\pi)^R$.
+
+\smallskip\noindent\emph{Initial rows.}
+Let
+\[
+                  j_0=\min(L,\lceil100 Lm/k\rceil).
+\]
+Record each of the first $j_0$ rows at precision $Q$ on all of
+$I$. By the unrestricted estimate in ER, Section 3, the cost in
+base $k$, divided by $R$, is
+\[
+                     O(D^2 j_0/R)=O(D+D^2m/k).
+\]
+If $j_0=L$ we can proceed directly to the final recovery below.
+Otherwise call $T$ long if $j_0 |T|\ge10L$. All but at most
+$k/10$ sites belong to long classes since the other classes
+cover fewer than $10Lm/j_0$ sites.
+
+\smallskip\noindent\emph{Induction with coarse real errors.}
+We subdivide the family successively for $j_0\le j<L$.
+For any two realizations in the current subfamily we require,
+for every $i<j$, that the difference of the two $F_i$ be within
+$K/Q$ modulo one on $I$ of a rational polynomial $G_i$
+of degree at most $D+L$ with $N G_i(t)\in\mathbb Z$ at every
+site. For the initial rows $G_i=0$ and the stronger error $1/Q$
+holds. We preserve both these initial facts.
+
+Fix a reference in the current family. Call a class good at $j$
+if $j|T|\ge10L$. Compare a realization to the reference,
+and let $z_s$ denote the differences of the inputs at one site
+of a good class $T$. They change by at most $2/Q$ modulo one
+between its sites. Thus for $Z(X)=\sum_s z_sW_s(X)$ we have
+\[
+          \|Z^{[i]}(t)-G_i(t)\|\le (K+2V)/Q
+                                  \qquad(t\in T,\ i<j).
+\]
+Multiply by $N$ and apply Lemma~\ref{geom:jetweights} at precision
+$Q/(N(K+2V))$. This real precision satisfies the lower bound
+in its proof by \eqref{geom:rtmargin}. Dividing back gives rationals
+$u_s$ of common denominator dividing $N b_0$,
+$b_0\le k^{41000R}$, with $|u_s-z_s|\le32(K+2V)/Q$.
+For $Y=\sum_s u_sW_s$ we therefore have
+\[
+                    Y^{[i]}(t)\equiv G_i(t)\pmod1
+                                         \quad(t\in T,\ i<j),
+\]
+since a nonzero distance is at least $1/(N b_0)$.
+The new difference in $F_j$ on $T$ is within $100 VK/Q$
+modulo one of $y_t=Y^{[j]}(t)$.
+As $NY$ has integral earlier jets,
+$N d_{j,t} y_t\in\mathbb Z$ in the notation of
+Lemma~\ref{geom:jetpadic}.
+
+When $T$ is long, using only $i<j_0$ in the same argument
+gives an alternative $u_s$ within $32(1+2V)/Q$ of $z_s$.
+These rationals must agree with the preceding ones by separation
+and \eqref{geom:rtmargin}. Consequently the error in the new
+difference relative to $y_t$ is at most $100 V^2/Q$ on long
+classes. Also $Y$ has integral jets of length $j_0$ there, so
+every coefficient has depth at most $C_3 L E_p(T)$, with
+$C_3$ absolute by Lemma~\ref{geom:jetpadic}.
+
+\smallskip\noindent\emph{The only records needed at a later row.}
+At good sites consider the cosets of $y_t$ modulo
+$(N^+)^{-1}\mathbb Z$. The logarithm of their number of
+possibilities is at most
+\[
+  c_{j,t}=\sum_{p>A} b_{j,t,p}\log p+
+                \sum_{p\le A}(b_{j,t,p}-8uH_p)_+\log p .
+\]
+At all remaining sites allow the full $F_j$ label at precision $Q$.
+These data are recorded only on one block of $h=D+L+1$
+consecutive sites chosen by averaging. For $b_j$ remaining
+sites on $I$, the logarithmic cost of the block is at most
+\begin{equation}\label{geom:rtblock}
+       C\frac Dk\left(D S b_j+\sum_{t\ \mathrm{good}} c_{j,t}\right).
+\end{equation}
+Indeed use disjoint consecutive blocks of length $h$, ignoring
+a last incomplete block.
+
+After fixing this data, differences between two realizations on
+the block are within $200 VK/Q$ of multiples of $1/N^+$,
+using the two comparisons to the same reference.
+Interpolate these multiples to a rational polynomial $G_j$ of
+degree below $h$ and choose their integer translates so that the
+bound holds in absolute value on the block. By Newton interpolation
+$N^+ G_j$ is integer-valued. The actual difference in the new row
+minus $G_j$ is a real polynomial $E$ with
+\[
+                       |E|\le 200 h k^{h-1} VK/Q
+                                         \quad\text{on } I.
+\]
+On every good site, $G_j(t)$ equals the difference of the two
+$y_t$ modulo one. Otherwise the distance would be at least
+$1/(N^+ d_{j,t})$, impossible by \eqref{geom:rtmargin} and
+$d_{j,t}\le k^{16L}$ by the proof of Lemma~\ref{geom:jetpadic} (both terms there are at most $8L E_p(T)$). In particular on long classes
+$|E(t)|\le200V^2/Q$ since the real error is already below $1/2$.
+Interpolate $E$ on any $h$ of these sites. This gives on all $I$
+\[
+                   |E|\le 200 h k^{h-1}V^2/Q\le K/Q .
+\]
+
+For each $p\le A$ at least half the sites are long and have
+$E_p(T(t))\le4\bar E_p$. On these, $G_j(t)$ has depth at most
+$4C_3 L\bar E_p$ by the coefficient bound for $Y$.
+Lemma~\ref{geom:jfhalf} on this half gives depth at most
+$C_0(D/p+L\bar E_p)$ throughout by taking $C_0$ sufficiently large.
+Since only primes dividing $N^+$ occur in the value denominators,
+all $N G_j(t)$ are integers. This completes the induction.
+In particular there was no need to charge a separate choice
+of real errors at the individual rows.
+
+Summed over these rows, $\sum_j b_j\le10Lm$.
+Theorem~\ref{jv:summary} gives
+$\sum_{j,t\ \mathrm{good}}c_{j,t}\ll L(mL+k)S\Phi$.
+Thus the total of \eqref{geom:rtblock}, divided by $R$,
+is $O(\Phi (D+D^2m/k)S)$.
+
+\smallskip\noindent\emph{Final recovery.}
+Fix a reference in a last subfamily. For $a=200R+s$ set
+\[
+                 g_s(X)=\sum_{i=a}^{L-1}
+                              \binom ia(-X)^{i-a}G_i(X).
+\]
+Since all inverse weights are integers on $I$ with sum of
+magnitudes at most $V$, the Taylor recovery in
+Section~\ref{geom:jets} gives, writing $P_s^*$ for the reference,
+\[
+       \|P_s(t)-P_s^*(t)-g_s(t)\|\le VK/Q,\qquad
+                             N g_s(t)\in\mathbb Z\quad(t\in I).
+\]
+In fact we may replace $g_s$ by a polynomial of degree at most
+$D$. On the first $D+1$ sites interpolate its values plus
+integers chosen to give the last error bound in absolute value.
+The resulting polynomial $g$ still takes values in
+$N^{-1}\mathbb Z$ at every integer.
+Then $E_s=P_s-P_s^*-g$ has magnitude at most
+$(D+1)k^D VK/Q$ on $I$ by interpolation.
+By separation by $1/N$, $g\equiv g_s$ modulo one on $I$,
+and $|E_s|\le VK/Q$ there.
+
+Since the input recordings are constant on each class, for
+$t,v$ in one class
+\[
+             \|(P_s-P_s^*)(t)-(P_s-P_s^*)(v)\|\le 2/Q .
+\]
+Another use of separation gives $g(t)\equiv g(v)\pmod1$.
+Consequently $|E_s(t)-E_s(v)|\le2/Q$ as well.
+This proves that the list of $g$ belongs to
+$\mathcal H_{D,\pi}(N)$. For each fixed such list the remaining
+labels are ordinary floors of $Q E_s$ with fixed real offsets,
+taken modulo $Q$. Theorem~\ref{geom:rescount} with $H=VK$
+and difference bound two gives logarithmic cost
+$O((D+D^2m/k)S)$ per input.
+
+The initial number of input lists was $K_Q(\pi)^R$, and the
+final recovery is applied separately to each of the $R$ positions.
+Multiplying the counts and taking logarithms divided by $R$
+proves the theorem.
+\end{proof}

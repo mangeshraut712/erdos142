@@ -1,0 +1,140 @@
+                        What a single replacement row can force
+                          Private working proof · transfer17 · partial results
+
+Take prime k ≥ 3, h = k − 1, [n] = {0, . . . , n − 1} and r(n) the maximum size avoiding increasing
+k-term arithmetic progressions. Write r(H) for the analogous maximum on a set H. An induced
+matching consists of s disjoint progressions called labels whose union U contains no other progres-
+sion. Set ℓ = r(n) − hs ≥ 0. Partition [n] into residue rows modulo k. There are ti labels internal
+to row i and g crossing labels. Every crossing uses each row exactly once.
+
+An exact bound on available sites. Fix i. Empty row i and keep all sites of U in the other
+rows except one arbitrary deletion per internal label. Call this free set V . Each crossing has lost
+its site in i, so
+                                         |V | = h(s − ti ).
+For any S ⊆ V , let Hi (S) consist of all sites x in row i with no progression through x using h sites
+of V \ S. Then
+                                   hti ≤ r(Hi (S)) ≤ hti + ℓ + |S|.                                (1)
+Indeed Hi (S) contains all sites of internal labels in row i by inducedness. Deleting one per label
+proves the lower bound. Conversely a free subset of Hi (S) joins V \ S freely, since any mixed
+progression must use exactly one site in row i. At S = ∅ precisely the g crossing sites among U in
+row i are blocked. All their witnesses are original labels.
+    If A is any free replacement in row i, at least |A| − hti − ℓ − |S| of its sites are blocked. Moreover,
+for any other row j, join x ∈ A to the row j site of every witness using V . The resulting bipartite
+graph has matching size at least |A| − hti − ℓ. Indeed any vertex cover with right part S must
+cover every blocked site left after erasing S. Apply (1) and the bipartite matching theorem. This
+argument replaces just one row, preserving the other rows of the original matching.
+
+
+
+
+                                                    1
+An exact obstruction with saturated matching
+Take k = 3, n = 8 and the labels
+                                        (0, 3, 6),       (1, 4, 7).
+These are the only triples on the six sites. Here r(8) = 4 by enumeration, so s = 2 saturates the
+matching bound. Rows modulo three have lengths 3, 3, 2, all of rank two. Thus the sum of any two
+row ranks equals the full rank. Both labels are internal, g = 0 and the third row is empty. Retain
+any two sites per label and insert {2, 5}. All three pairs of rows have perfect witness matchings for
+every one of the nine deletion choices. Indeed their union has six sites, every triple is transversal,
+and a cover of size less than two in any pair would leave more than four free sites. No original
+crossing can account for any of those pairs.
+    This uses an interval from the parity check of scale17, now tested modulo three. It rules out
+a finite inference even with ℓ = 0 and exact row-rank equality when rounding is allowed. The
+example has an empty row and is a single length. It does not refute any asymptotic assertion or
+give an equal-length partition.
+
+An obstruction with equal lengths and balanced original rows. Take any nonempty triple-
+free D ⊆ [L] of size divisible by three. In [21L] put the same six-site pattern translated by 21d + jd
+for each d ∈ D, using jd = 0, 1, 2 equally often. All sites including the two possible inserted sites
+per copy have low digit in [10]. Any triple must be within one copy since the low second difference
+has absolute value at most 18, and D is free. Hence g = 0, s = 2|D| and each residue has the
+same number of labels. After arbitrary internal deletions, fill the missing row locally in each copy
+as above. Each resulting global row is free, and for each pair the local perfect matchings combine
+to a perfect matching. Every new triple uses an inserted site. This is a simultaneous replacement
+in different rows across different copies.
+    The size loss matters. Low digits {0, 1, 3, 4, 9} are free by inspection and give r(21L) ≥ 5|D|
+by the same argument. Hence 2s/r(21L) ≤ 4/5. Taking D maximum up to dropping at most two
+sites gives 2s/r(21L) ≥ 4/21 − o(1) by partition into 21 intervals of length L.
+
+
+
+
+                                                     2
+Uniform replacements at a hypothetical isolated cutoff
+Assume the precise cutoff of joint17, page 1. Use a = N/T , δ = m/N , R = δa. Take n = kb with
+a/h ≤ b ≤ a integral. As in shelf17, r = r(b) = δb + o(R) and r(n) = hr + o(R). In particular
+R ≍k r → ∞. The earlier results needed below about the original optimizer B ⊆ [N ] of size m are
+                                                         ∑
+                  sup ||B ∩ I|/m − |I|/N | = o(1),              ep log p = o(mT )
+                 I interval                                T <p≤2T
+
+for I ⊆ [N ], primes p, and ep the count of edges of B with step divisible by p. These are span17
+(5) and joint17 (2). No regularity of the matching itself is assumed.
+
+Uniform fractional lower bound. For every H ⊆ [b], uniformly,
+
+                                         r(H) ≥ δ|H| − o(r).                                       (2)
+
+Choose a prime p > T with p/T → 1 and ep = o(m) using the prime number theorem in fixed
+relative windows followed by a diagonal choice. Erase at most ep sites to kill all such edges. For each
+residue normalize the surviving sites by subtracting the residue and dividing by p. Each normalized
+set is free. For j ≥ 0 let cj count these sets containing j, setting cj = 0 for j < 0. Their support
+lies in [ ⌈N/p⌉ ]. For integer intervals I therein,
+                                          ∑
+                                              cj = δp|I| + o(m)
+                                        j∈I
+
+uniformly, by the physical interval estimate, with endpoint truncation costing at most δp = o(m).
+    Fix small ϵ > 0, w = ⌊ϵa⌋. Choose a residue uniformly and translate its normalized set by a
+                                  ∑x Intersect with H. For w ≤ x < min(b, ⌈N/p⌉) the inclusion
+uniform integer in [w], independently.
+probability before intersection is j=x−w+1 cj /(pw) = δ(1 + o(1)). At most w + o(a) boundary
+sites are omitted from this estimate. Take expectations, then let ϵ decrease to zero. All errors are
+independent of H. This proves (2).
+
+
+
+
+                                                  3
+How many exterior sites must have witnesses?
+Continue under the page 3 assumptions. Take any induced matching with ℓ = o(r), hence s =
+r + o(r), as required at these lengths by shelf17, page 3. For each target row i, perform the page 1
+deletions in the other rows and erase any further S ⊆ V . Let Fi (S) be the sites in row i outside U
+having a progression with h sites in V \ S. Uniformly,
+
+                                       |Fi (S)|     hti + |S|
+                                                ≥1−           − o(1).                                  (3)
+                                           b            r
+Apply (2) in normalized coordinates to (1), and subtract at most ks = o(b) original sites using
+r(b) = o(b) by Szemerédi’s theorem. In replacing δb by r we use |S| ≤ ks = Ok (r). Thus even
+allowing arbitrary initial deletions for each target,
+                                   ∑
+                                       |Fi (∅)| ≥ (1 + hg/r − o(1))b,
+                                       i
+        ∑
+since       i ti = s − g. In particular at least one row has at least (1/k − o(1))b such exterior sites.
+
+
+An equivalent flow test for the witness graphs. For any j ̸= i, join each exterior site in row
+i to every row j site in V participating with it in a witness. Give each left site capacity r/b and
+each right site capacity one. For a right subset S the left sites with a neighbor outside S are exactly
+Fi (S), as witnesses use one site per row. The maximum fractional matching weight is therefore
+                                       (      r        )
+                               min       |S| + |Fi (S)| ≥ r − hti − o(r).
+                            S⊆V ∩row j        b
+
+Indeed after multiplying capacities by b, clone each left vertex r times and each right vertex b times
+and join all copies of each adjacent pair. A minimum vertex cover contains all or none of any clone
+class by identical neighborhoods. The matching theorem and division by b give the formula, since
+a fractional matching is bounded by each cover.
+
+Missing step. These witnesses have exactly one exterior site. They cannot be counted as original
+labels. No upper bound contradicting (3) at these scales has been established. This leaves the cutoff,
+the unrestricted fixed-factor gap and the general isolated exceptions open. The composite case lacks
+the transversal property used here.
+
+
+
+
+                                                      4
+

@@ -1,0 +1,294 @@
+\section{Periodic repetition and limits of lifting arbitrary free sets}
+\label{geom:pullback}
+
+Fix $k\ge3$, write $\rho(n)=r_k(n)/n$, and let $e_k(B)$ count
+progressions of positive step in $B$. For a site in $B$ count its
+degree by the number of such progressions containing it. Let
+$M_D(n)$ denote the largest size of a subset of $[n]$ with all
+degrees at most $D$. Write
+\[
+ b_n=\lceil\log_2(2n)\rceil,\quad D_n=b_n^{4(k-1)},\qquad
+ \gamma=1/\lceil\log_2 k\rceil .
+\]
+A cyclically free set in $\mathbb Z/m\mathbb Z$ contains no full
+word $a,a+d,\ldots,a+(k-1)d$ with $d\ne0$, allowing repetitions
+in a word. Denote its largest size by $c_k(m)$.
+
+\begin{proposition}\label{geom:periodic}
+For $m\ge2$ and $n\ge1$,
+\[
+ M_{k\lfloor (n-1)/(m(k-1))\rfloor}(n)\ge n\,c_k(m)/m .
+\]
+Consequently the proposed uniform supersaturation at scale $D_n$
+would imply, for each fixed $C>0$,
+\[
+ \sup_{m\ge n/(C D_n)}\frac{c_k(m)}{m}\le (1+o(1))\rho(n).
+\]
+\end{proposition}
+\begin{proof}
+Repeat a cyclically free set with a uniformly random phase and
+intersect with $[n]$. The expected size is $n c_k(m)/m$. Each
+positive step is a multiple of $m$ and each permitted step gives
+at most $k$ progressions through a fixed site. If the second claim
+failed, some fixed $\eta>0$ would give, at infinitely many lengths,
+a set of size $\lceil(1+\eta)r_k(n)\rceil$ after trimming and
+maximum degree $O_{C,k}(D_n)$. Its edge count contradicts uniform
+supersaturation.
+\end{proof}
+
+One might seek a single map from a longer interval to a shorter
+one that gives a similar bound for the inverse image of every
+ordinary free set. Even if only the edge count matters, this
+approach has a quantitative obstruction. The next theorem concerns
+maps chosen independently of the free set. Cyclically free sets in
+Proposition~\ref{geom:periodic} are a more restricted class.
+
+\begin{theorem}\label{geom:universal}
+For each fixed $k\ge3$ there is a constant $c>0$ depending
+only on $k$ with the following property. Let $n>m$ with $m$
+sufficiently large. For every map $f:[n]\to[m]$ there is a
+$k$-term-progression-free set $A\subseteq[m]$ with
+\begin{align}
+ |A|&\ge c\,r_k(m),
+ \label{geom:largeimage}\\
+ e_k(f^{-1}(A))&\ge
+ c\,n(n-m)\,\rho(m)^k .
+ \label{geom:manybad}
+\end{align}
+For any prescribed distribution of the map, a single such $A$
+also gives \eqref{geom:manybad} in expectation over that distribution.
+\end{theorem}
+
+In particular, if $n\ge(1+\delta)m$ for fixed $\delta>0$,
+the lower bound on the edge count is $n^{2-o(1)}$. This gives a fixed
+fraction of the largest possible size. It leaves open whether
+one can take $A$ to be a maximizer.
+
+\paragraph{Local rigidity.}
+Call a progression of length $k$ in $[n]$ bad for $f$ if its image
+set contains no nonconstant $k$-term arithmetic progression. Since
+there are at most $k$ labels, a progression that is not bad must
+have $k$ distinct labels forming an arithmetic progression in
+some order.
+
+\begin{lemma}\label{geom:rigid}
+Let $T=9$ if $k=3$, and $T=(k-1)(k+2)+1$ if $k\ge4$.
+If no $k$-term progression inside an ordered progression of
+length $T$ is bad, the first three labels in order are a proper
+arithmetic progression, as are the last three.
+\end{lemma}
+\begin{proof}
+For $k\ge4$, the labels at positions $0,\ldots,k+2$ are
+distinct. Indeed positions $i<j$ there start a $k$-term progression
+of step $j-i$ ending at most at $(k-1)(k+2)$.
+Each consecutive window of $k$ labels is an unordered proper
+progression. Two such consecutive windows have $k-1$ points in
+common, so their positive steps coincide. To see this, divide the
+two steps by their greatest common divisor. The span of the
+common points is at least $k-2$ times the least common multiple
+of the steps and at most $k-1$ times each step. As
+$2(k-2)>k-1$, the reduced steps must both be one.
+Consequently consecutive windows move by one step, and the
+direction cannot reverse, by distinctness. The first three labels
+are the successive deleted endpoints and form an ordered
+progression. Reverse the whole list for the last three.
+
+For $k=3$ normalize the first two labels to $0,1$ by an affine
+change of rational coordinates. Given an admissible prefix
+$x_0,\ldots,x_{i-1}$, the possible next values are exactly
+\[
+ \bigcap_{1\le d\le i/2}
+ L(x_{i-2d},x_{i-d}),\qquad
+ L(a,b)=\{2a-b,(a+b)/2,2b-a\}
+\]
+with $L(a,a)=\varnothing$. This tests all triples ending at $i$.
+The successive numbers of prefixes for lengths two through nine
+are $1,3,9,19,43,15,3,1$. The unique length-nine list is
+$0,1,\ldots,8$. These rational operations are reproduced in
+\texttt{pullback\_check.py}.
+\end{proof}
+
+\begin{lemma}\label{geom:affine}
+If $n$ is sufficiently large in terms of $k$, the number $E$ of
+bad progressions satisfies $E\ge c_k' n(n-m)$ for $m<n$, with
+$c_k'>0$ depending only on $k$.
+\end{lemma}
+\begin{proof}
+Let $H$ be the number of positive-step $k$-term progressions in
+$[T]$. There are at most $HE$ progressions of length $T$ containing
+a bad one. Indeed a pattern of positions and a given bad
+progression determine at most one such longer progression.
+Take $h=4\lfloor n/(16T)\rfloor$. Thus
+$n/(8T)\le h\le n/(4T)$ for large $n$.
+For any $[u,u+2h]\subseteq[n]$, write $g(i)=f(u+2i)$ for
+$0\le i\le h$. With at most $4HE$ exceptions among ordered
+pairs $(i,j)$,
+\begin{equation}\label{geom:cauchy}
+ g(i)+g(j)=2f(u+i+j),\qquad g(i)\ne g(j)\ \text{if }i\ne j .
+\end{equation}
+Indeed the triple with endpoints $u+2i,u+2j$ has step
+$|i-j|\le h$ and extends on at least one side to length $T$,
+since $2(T-1)h<n-1$. Each exceptional pair therefore comes from
+a first or last triple of one of the $HE$ longer progressions,
+in one of two orders. The diagonal causes no exceptions.
+
+Put $\varepsilon=4HE/h^2$. If $\varepsilon>10^{-3}$, the lemma
+already follows. Otherwise, for every integer $1\le a\le h/2$
+compare \eqref{geom:cauchy} at $(i+a,j)$ and $(i,j+a)$.
+The increments $g(i+a)-g(i)$ and $g(j+a)-g(j)$ agree except
+on at most $2\varepsilon h^2$ pairs of indices in $[0,h-a]$.
+Fix a row with at most $4\varepsilon h$ exceptions and call
+its increment $d_a$. Thus all but $4\varepsilon h$ of the
+increments of length $a$ equal $d_a$. If $a,b\ge1$ and
+$a+b\le h/2$, a start in $[0,h-a-b]$ avoids all three
+exceptional sets for increments of lengths $a,b,a+b$, the
+second taken after the first. Hence $d_{a+b}=d_a+d_b$ and
+$d_a=a d_1$.
+
+For pairs at distance at most $h/2$ the values of
+$g(i)-i d_1$ agree except on at most $4\varepsilon h^2$
+ordered pairs. On each of
+$[0,h/2]$, $[h/4,3h/4]$ and $[h/2,h]$, fixing a row again
+gives a constant off at most $8\varepsilon h$ indices. Their
+overlaps force the constants to agree. Thus
+$g(i)=B+i d_1$ off at most $24\varepsilon h$ indices.
+There are more than $\varepsilon h^2$ ordered pairs of such
+indices with $i+j$ odd. By \eqref{geom:cauchy}, $d_1$ is a
+nonzero even integer. On the parity class of $u$ in this
+interval, $f$ therefore agrees, off at most $24\varepsilon h$
+points, with an affine function of nonzero integer slope.
+
+For each parity, start the intervals at $1$ or $2$ as
+appropriate and advance their starting points by $h$, shortening
+the last advance to end at the largest point of that parity
+in $[n]$. The overlaps in one parity have at least $h/2+1$
+points. Each consecutive pair of affine functions agrees at
+two or more points, so we have one function for each parity.
+They coincide as well. Indeed for the window starting at $1$,
+each odd $v\in[h/2,3h/2]$ has at least $h/2$ ordered
+representations $v=i+j$. At most $48\varepsilon h$ of them
+use an exceptional endpoint. Thus, apart from at most
+$4\varepsilon h$ such $v$, equation \eqref{geom:cauchy}
+identifies $f(1+v)$ with the value of the first affine function
+there. The window starting at $2$ has at most
+$24\varepsilon h$ exceptional even positions, so at least two
+of these values agree with the second function.
+
+The first and last windows on the appropriate parities now
+supply points within $48\varepsilon h$ of $1$ and $n$ on which
+$f$ agrees with the common affine function. Its slope has
+absolute value at least one. Thus $m\ge n-96\varepsilon h$,
+which implies the claim.
+\end{proof}
+
+\paragraph{A distribution covering small free sets.}
+We use random circular phases. Each candidate image set of at most
+$k$ labels can be recognized using a fixed number of cells. One
+spare cell ensures that the resulting free set is always large.
+
+\begin{lemma}\label{geom:distribution}
+For all sufficiently large $m$ there is a random free set
+$A\subseteq[m]$ always satisfying \eqref{geom:largeimage}.
+For every fixed nonempty free set $S\subseteq[m]$ of size
+at most $k$,
+\[
+ \Pr(S\subseteq A)\ge c\,\rho(m)^{|S|}.
+\]
+\end{lemma}
+\begin{proof}
+Take an odd integer $P>100(k+1)^3$. For independent uniform
+$\alpha,\beta$ on the unit circle use the digits
+$j(x)=\lfloor P\{\alpha x+\beta\}\rfloor$, $1\le x\le m$.
+Call a set of digits admissible if every word of $k$ digits
+from it whose consecutive second differences are all in
+$\{-1,0,1\}$ modulo $P$ is constant. Any integer progression
+has these second differences in its digit word. Indeed the
+fractional parts subtracted after rescaling have second
+differences strictly between $-2$ and $2$.
+
+The phases at two distinct labels are independent uniform since
+their difference is uniform and $\beta$ supplies the translation.
+The number of labels in each cell has mean $m/P$ and variance
+at most $m/P$. By Chebyshev and a union bound, with probability
+$1-o(1)$ all cells contain at least $m/(2P)$ labels.
+For the fixed $S$, consider all nonzero differences and second
+differences $d=x-z,x+z-2y$ of its labels. With probability at
+least $1-6(k^2+k^3)/P$ all $\alpha d$ have circular distance
+greater than $3/P$ from zero. The exceptional arcs each have
+length $6/P$. This ensures that digits of $S$ are distinct and
+form an admissible set. In fact an approximate digit equation
+as above forces the original second difference of the labels to
+be zero. Hence any word passing all the digit tests lifts to an
+ordinary progression of labels from $S$, necessarily constant.
+
+If the cell sizes fail the lower bound, output a fixed free
+maximizer $A_0\subseteq[m]$. Otherwise choose uniformly one
+admissible digit set $T$ of size between one and $k$. This costs
+only a constant in probability for hitting the specified digits
+of $S$. There is a spare digit $z\notin T$ such that $T\cup\{z\}$
+remains admissible. Exclude all $z$ for which a mixed triple
+from $T$ and $\{z\}$ has second difference in $\{-1,0,1\}$
+modulo $P$. There are at most $9k^2+9k$ exclusions, since the
+coefficient of $z$ is $\pm1$ or $\pm2$, invertible modulo $P$.
+A word meeting both parts has a mixed consecutive triple.
+
+In each cell indexed by $T$ independently keep the labels in a
+uniform translate of $A_0$ by an integer in $[1-m,m-1]$. Every
+label is retained with probability $|A_0|/(2m-1)\ge\rho(m)/2$.
+In the spare cell instead choose a translate maximizing the
+number retained, hence keeping at least $r_k(m)/(4P)$.
+Their union is free by admissibility and freeness in each cell.
+The event that all size and difference tests succeed has
+probability bounded below uniformly in $S$. Since its labels
+then use distinct cells, the claimed bound follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{geom:universal}]
+Apply Lemma~\ref{geom:distribution} to the image set of each
+bad progression from Lemma~\ref{geom:affine} and sum the
+probabilities. This bounds the expected edge count from below.
+The distribution of $A$ is independent of $f$, so the averaging
+works for random maps as well.
+\end{proof}
+
+\begin{corollary}\label{geom:manylabels}
+Fix $\delta>0$ and let $m\to\infty$, $n\ge(1+\delta)m$.
+Write $t=t_{b_m^4}(m)$ for the first crossing of the ordered
+count threshold in the 13 December working note
+\emph{Estimating progression-free maxima from counts of small sets}.
+For every fixed map $f:[n]\to[m]$, at least
+\[
+ \exp\bigl((4-o(1))t\log\log m\bigr)
+\]
+distinct free $t$-subsets of $[m]$ have inverse images containing
+$n^{2-o(1)}$ progressions. On each such inverse image one must
+delete at least $n^{1-o(1)}$ points to obtain maximum degree
+bounded by any prescribed power of $\log n$.
+\end{corollary}
+\begin{proof}
+The stopping and growth inequalities in Sections~1 and~2 of
+the cited note give
+\begin{equation}\label{geom:stopping}
+ \frac{r_k(m)}{1+b_m^4}<t\le r_k(m)(\log m)^{-4+o(1)},
+ \qquad \rho(m)\ge\exp(-O_k((\log(2m))^\gamma)).
+\end{equation}
+Take $A$ from Theorem~\ref{geom:universal}. In particular
+$|A|/t\ge(\log m)^{4-o(1)}$. A uniform $t$-subset contains
+any fixed set of at most $k$ labels in $A$ with probability at
+least $(t/(2|A|))^k$ for $t\ge2k$. Thus the expected number of
+progressions in its inverse image is at least
+$n^2\exp(-O_{k,\delta}((\log(2m))^\gamma+\log\log(3m)))$
+by \eqref{geom:manybad}. Since there are at most $n^2$
+progressions, at least the same exponential fraction up to a
+factor of two achieve half this lower bound. Multiply by
+$\binom{|A|}{t}\ge (|A|/t)^t$ and use
+$t=m^{1-o(1)}$ to obtain the count. Each deleted point destroys
+at most $kn$ progressions. A set of polylogarithmic maximum
+degree has at most $n(\log n)^{O(1)}$ progressions, proving the
+last assertion.
+\end{proof}
+
+The first crossing also gives at most
+$(b_m^4 t)^t/t!\le (e b_m^4)^t$ free $t$-sets in all.
+Thus the logarithms of the two counts are asymptotically equal.
+This does not bound their ratio away from zero.

@@ -1,0 +1,210 @@
+\section{Signed terminal projections on seven lifts}
+\label{geom:sevensec}
+
+We also allow negative representatives in the third coordinate
+of the low terminal part. A shorter signed interval makes the
+mixed congruence on the second lift into a real identity.
+The gain comes from seven choices of the outer lift bits.
+
+\begin{theorem}\label{geom:seveninput}
+Let $\lambda_{10}=561950/10^6$. For all sufficiently large $N$,
+\[
+ r_3(N)\ge N\exp\left(-\sqrt{8\log(1/\lambda_{10})}\sqrt{\log N}\right),
+ \qquad
+ 2.1472631902<\sqrt{8\log(1/\lambda_{10})}<2.1472631903 .
+\]
+\end{theorem}
+
+\subsection{The interval and its memberships}
+
+Use the construction of Section~\ref{geom:signedsec}. Modify
+only $Z_i$ and the terminal parts using it, starting at $i=10$.
+Keep $\widehat Z_i$ as in that section. For a low slice $a$
+of $Z_i(r)$, use $s$ for the next coordinate. In addition
+to the former low points, allow
+\begin{equation}\label{geom:sevenrange}
+\begin{aligned}
+ \ell(a)\le\sigma<-2\nu,\quad
+ &\ell(a)=\max\{-0.218,V(a)-1+2\nu\},\qquad \nu=10^{-6},\\
+ s\equiv\sigma\text{ or }2+\sigma\pmod4,\quad
+ &(u,\sigma)\in P_{i-1}(a).
+\end{aligned}
+\end{equation}
+These points have $V(a)<1$, hence $a<0.309$.
+They form a subset of the additional low rule
+\eqref{geom:signedlow} for cut~1, now in the ordinary
+family at every parameter. The proof of
+Lemma~\ref{geom:signedmid} for this family applies verbatim.
+On the terminal part $Y$ use this signed $\sigma$ in all
+rules and hinges. In particular $s=\sigma$ in $Q'$ now
+means equality modulo four on the indicated single lift.
+No $Q''$ is used.
+
+\begin{lemma}\label{geom:sevenlift}
+The signed rule preserves the required midpoint properties.
+For
+\[
+ 0\le a\le0.308,\quad
+ 0\le r<\min\left(\tfrac12,\frac{a+0.324}{1.169}\right)
+\]
+each input in \eqref{geom:sevenrange} gives four points in
+$L$, two in $Q$ or $Q_+$ and one in $Q'$, except for the
+old gap $W(r)-e<h<W(r)$ between $Q$ and $Q_+$.
+Here $W(r)$ is the terminal quotient minimum in CE~(4)
+with the twelve replacement knots, and $h=1+a-U(r)$.
+\end{lemma}
+\begin{proof}
+On a new point of $Y$ with $a<1$ we have $r<1/2$.
+Indeed the first deletion at $r\ge1/2$ would require
+$a\ge U(r)-1+g(r)>0.309$, by the knots of $g$.
+Thus the support conclusion of Lemma~\ref{cl:transfer}
+still holds. The width condition
+$V(a)-1\le\sigma<V(a)$ implies $0<q=V(a)-\sigma\le1$.
+On the support the hinge height is at most
+$0.563999+0.218<1$. For a positive hinge at a center
+of a triple in $Y$, both endpoint $a$ coordinates are
+below one by $2a_y<1$. The width condition and the real
+midpoint in $a$ imply a real midpoint in $\sigma$, just
+as in CE~(8). Thus the hinge is convex along the triple.
+
+The two-high-endpoint exclusion still uses the common
+high slices of $Z,\widehat Z$, and the mixed case starting
+in $L$ uses only that all hinges vanish at $r_y\ge1/2$.
+For $x\in Q\cup Q_+$ with a positive hinge at $y$,
+use the proof of Section~\ref{cl:high}. On a new signed
+center we have $a_y<0.309<0.44$ directly. On the other
+centers the old argument gives $a_y<0.44$.
+Thus $t_z<0.88$ and $b=w_z-2>-1/2$, so the ordinary
+window at $z$ and \eqref{cl:drop} still apply. The real
+identity in $\sigma$ again uses only width one. In
+\eqref{cl:mirror} the part $D$ is convex, and the strict
+margin for $p=0$ at a new center follows since
+$D(a_y)=0$ and the first row there satisfies
+\[
+     0.165660+0.249985r_y-0.081744a_y>0.14.
+\]
+The proof of CE~(8a) is therefore unchanged.
+
+For $x\in Q'$ the first two congruences still give
+$t_z=2+2a_y-a_x>1$ and $a_y<0.75$. Here
+$-0.218\le\sigma_x\le0.563999$ by the gate ceiling,
+and $-0.4<s_z<3$ as before. Consequently
+\[
+ -0.618<s_z+\sigma_x<3.564,\qquad
+ -0.436\le2\sigma_y<2V(0.75)=3.249 .
+\]
+Only $s_z+\sigma_x=2\sigma_y$ is possible modulo four.
+Using $s_z\ge V(2a_y-a_x)$ yields $2q_y\le q_x$, giving
+the ordering in CE~(5e). This also rules out $\sigma_y<0$
+in this particular mixed case, since $q_x\le1$.
+
+Finally on the rectangle with the stated sloping edge we
+have $U(r)-1\le a<U(r)$ and $r,a<1/2$, so both lifts in
+each of $t,s$ are available in $L$. The lower lift $t=a$
+at $w=2+r$ gives both lifts of $s$ in $Q$ or $Q_+$ off
+their gap, since $E_0\ge0>\sigma+\nu$. The upper lift
+$t=2+a$ gives $Q'$ with the single lift $s=\sigma$.
+Indeed $q\le1-2\nu$, so $p=1/2$ witnesses both inequalities
+as $E_{1/2}\ge0$. It misses $H$, since the latter would
+have to use $V(a)\le s_z<3$ and the new representative
+is negative or above three. The seven points are distinct.
+\end{proof}
+
+\subsection{The scalar gain and the new checks}
+
+Put $\mu=\lambda_{10}+10^{-9}$. Use the profiles, rows and
+comparison procedure of Section~\ref{geom:signedsec} with
+two new lower bounds. On the same rectangles use
+\[
+ X(w,t)/S\ge 1.005+0.95(t-0.5),\qquad
+ X(w,t)/S\ge 1.253+0.424(t-1)
+\]
+for the unrestricted negative region and the exchange,
+respectively. Their knot gaps are at least $1136512/S$
+and $825203/S$. Thus in $H$ and its primitive use
+$0.9632$ and $963200$ in place of $0.9612$ and $961200$.
+Keep $G$ unchanged.
+
+The lower comparison integrated on \eqref{geom:sevenrange} is
+$B(a,\ell(a))-B(a,-2\nu)$ before gaps. This is nonincreasing
+in $a$. Indeed $z=0.5-0.1a$ decreases, $\ell$ is
+nondecreasing and $L$ is convex and nondecreasing.
+For $a_j=j/1000$ put
+\[
+  b_j=B_*(a_j,\ell(a_j))-B_*(a_j,-2\nu)-3,
+                 \qquad 1\le j\le308.
+\]
+The subtracted three covers both floors in the second
+$B_*$. All $b_j$ are positive. The admissible length in
+$r$ is nondecreasing, so use the left endpoint for it
+and the right endpoint for $b_j$. A single choice of
+lifts contributes at least
+\[
+ \left\lfloor\frac{\sum_{j=1}^{308}
+                   \min(1169,2(j+323))b_j}
+                      {128\cdot1169\cdot563}\right\rfloor
+              =66662
+\]
+in the scalar update before gaps. Indeed the three circle
+factors contribute $1/64$, the length in $r$ contributes
+the stated minimum divided by $2\cdot1169$, and the
+mesh width $1/1000$ combines with $1/\mu>1000/563$ for
+the intervening cut~1. Use $66650$ for each choice.
+The missing strip between $Q,Q_+$ has width $e$ in $a$
+at fixed $r$, already within the gap allowance.
+
+Use $174600$ of the new $\widehat Z$ floor $174722$ and
+$2500$ of the CE~(8b) floor $2538$. The four $L$ choices
+of Lemma~\ref{geom:sevenlift} survive in every
+$F^{(t)}$. Thus the constant charge in $\mathcal D$ can
+be taken as $0.00102$, since
+\[
+      628021+2500+174600+3\cdot66650<0.00102 S.
+\]
+Here the first term is CE~(10a). The $Q_Z$ difference
+is $8553388$. The maxima of $Z$ on $a\le0.676$ and on
+the whole domain are $1154201566,1425121379$. Accordingly
+keep the remaining terms of $\mathcal D$ and use $0.0015$
+for the constant of $D_+$, giving $0.00075$ for the first
+coefficient of $\mathcal B$. The comparison still holds
+with upper bound $0.087$ for $D_+$. With this bound and
+$0.9632$ the smooth extra curvature bounds $0.070,0.00033$
+and both jump allowances in Section~\ref{geom:signedsec}
+remain valid.
+
+The right charge $103348$ before scaling becomes $112650$.
+The high charge is $15445$. The two majorant gaps are at least
+$3093462928/10^{12}$ and $2642169/S$.
+The gaps in CE~(10c) and in \eqref{geom:fixedprofile}
+are $22023360/S$ and $3114134/S$. The 40-step procedure
+with the same subtractions gives
+\[
+\begin{array}{lr@{\quad}lr}
+ R&802510655&M&1428081955\\
+ \text{signed low sum after charge}&2909077474304&
+       \text{exchange sum}&300955850770\\
+ \text{net high change in }X&3992005986804&
+       \text{net high row in }Z&17447307863\\
+ \text{charge in }X&915668632863&
+       \text{charge in }Z&4460749705
+\end{array}
+\]
+All one-sided and slope conditions still hold. The three
+margins are $651,687,594$. Including the trim, the remaining
+surplus is at least
+\[
+     \min\{651-6121/16-1/2,594-270\}-10=4127/16.
+\]
+The first new terminal comparison uses $Z_{10}$ with the
+earlier negative input $P_9$. The same initial lower
+bounds through dimension ten, induction and transfer from
+Section~\ref{geom:signedsec} prove
+Theorem~\ref{geom:seveninput}.
+
+Run \texttt{verify\_seven.sh} to compare both
+implementations against \texttt{seven\_witness.json} and
+check the supporting arithmetic. The new branch tests
+include 45 rational linear implications and ten results
+in \texttt{SevenInput.lean}. The treatment of the potential,
+the volume induction and the interpretation of the lift
+conditions are written arguments.

@@ -1,0 +1,411 @@
+\section{An obstruction even when the map is chosen after the set}
+\label{geom:menus}
+
+Here $k,\delta>0$ are fixed, with $k$ an integer at least three.
+We keep the notation of Section~\ref{geom:pullback}, in particular
+the first crossing $t=t_{b_m^4}(m)$ and $b_m=\lceil\log_2(2m)\rceil$.
+Let $n\ge(1+\delta)m$. Say that a map $f:[n]\to[m]$ is
+$C$-balanced if each label has at most $Cn/m$ preimages.
+The bound $C\ge1$ is fixed. Periodic repetition and partition
+into equal consecutive intervals both give such maps.
+
+\begin{theorem}\label{geom:menusmain}
+Fix $0<\theta<4$ and let $m\to\infty$. For any list of
+$H=H(m)\ge1$ balanced maps as above with
+\[
+ \log H=o\bigl((\log m)^{\theta(k-2)}\bigr),
+\]
+there are at least
+\[
+ \exp\bigl((4-\theta-o(1))t\log\log m\bigr)
+\]
+distinct free $t$-subsets $A$ of $[m]$ such that
+\begin{equation}\label{geom:menussize}
+   e_k(f^{-1}(A))\ge n^2\exp\bigl(-K(\log m)^{3/4}\bigr)
+\end{equation}
+for every map on the list, where $K$ depends only on the fixed
+parameters. In particular the winning sets can be chosen before
+the map is selected from the given list.
+\end{theorem}
+
+For example, when $k=3$ any list of polynomial size in $m$
+is covered by taking $1<\theta<4$. Taking $\theta$ closer to
+four permits lists with logarithm as large as
+$(\log m)^{4-\varepsilon}$ for any fixed $0<\varepsilon<4$.
+The balance assumption matters. With no condition on fibers,
+the $k$ constant maps taking successive labels ensure that some
+inverse image of each free set is empty. The theorem concerns
+large inverse images of sparse free label sets and their
+progressions. It does not assert that a typical free set has
+the stated property, or decide uniform supersaturation.
+
+\paragraph{Outline.}
+A prime modulus partitions the labels. Unless many progressions
+already have free images after reduction, the map is almost
+affine modulo the prime. In the second case we work inside its
+arithmetic classes. We select cyclically free residues with a
+probabilistic test that simultaneously retains representatives
+for many different maps. We use the test twice. The first use
+reserves enough labels to reach the prescribed size. The second
+forces many progressions for all maps while using few labels.
+
+\subsection{Reduction to residue classes}
+
+\begin{lemma}\label{geom:modaff}
+For all sufficiently large primes $q$, the following holds for
+$g:[n]\to\mathbb F_q$. If a proportion at most $\varepsilon$
+in units of $n^2$ of the $k$-term progressions of $[n]$ fail to
+have $k$ distinct labels forming a modular progression in some
+order, then $g$ agrees with $x\mapsto ax+b$ on all but
+$O_k(\varepsilon n)$ sites for some $a\ne0$. Here $n$ is
+sufficiently large and $\varepsilon$ sufficiently small in terms
+of $k$.
+\end{lemma}
+\begin{proof}
+First transfer Lemma~\ref{geom:rigid} to $\mathbb F_q$. The rational
+version applies to rational labels, by scaling to integers.
+For each of the finitely many choices of order for the labels
+on every progression of the fixed length-$T$ template, a
+counterexample is specified by integer homogeneous linear
+equations and finitely many linear forms required to be
+nonzero. Use one system for each failure of the first or last
+midpoint identity. Distinctness there already follows from a
+progression containing the triple.
+If no such rational counterexample exists, one of the forms
+must vanish identically on the rational kernel of the equations.
+Indeed finitely many proper subspaces cannot cover a rational
+vector space, as the product of their nonzero defining forms
+would be a nonzero polynomial vanishing everywhere. Express
+that form in the rational row span and clear denominators.
+The same obstruction holds modulo every sufficiently large
+prime.
+
+Now repeat the interval argument of Lemma~\ref{geom:affine}
+with these modular labels. All comparisons of increments and
+row counts through the construction of the common affine
+function are valid over $\mathbb F_q$. The nonzero increment
+$d_1$ gives slope $d_1/2$, using the inverse of two. Two
+overlapping intervals agree on a consecutive parity interval
+up to at most $48\varepsilon' h$ exceptions, where
+$\varepsilon'=O_k(\varepsilon)$ is the parameter of that proof.
+For large $h$ the agreements include adjacent points of that
+parity, hence points with distinct residues. The same holds
+when identifying the two parity functions on the shorter
+central interval, where at most $28\varepsilon' h$ positions
+are exceptional. Thus the common affine function is well defined
+also for $n>q$. The $O_k(1)$ windows together have
+$O_k(\varepsilon n)$ exceptions.
+\end{proof}
+
+We use a version with some positions ignored. A pair of finite
+integer intervals is identified with $[n']$ and $[m']$ in their
+natural orders. In a residue class we likewise use indices in
+increasing order. Such reindexing preserves ordinary progressions.
+
+\begin{lemma}\label{geom:alternative}
+Fix $\delta'>0$, $C'\ge1$ and $\kappa>0$. Suppose
+$n'\ge(1+\delta')m'$, $q\to\infty$ is prime and $q=o(m')$.
+Let $f$ map a subset of $[n']$ missing at most $\eta n'$ sites
+to $[m']$, with at most $C'n'/m'$ preimages per label.
+For sufficiently small fixed $\eta>0$ there is $c>0$ for which
+one of the following holds for all large $m'$.
+\begin{enumerate}
+\item At least $c(n')^2$ domain progressions have all sites
+present and project to $k$ distinct, cyclically free label
+residues modulo $q$.
+\item For at least $q/2$ distinct label residues $r$, there are
+distinct domain residues $i=i(r)$ on each of which at least
+a proportion $1-\kappa$ of the sites are present and mapped
+to $r$. Reindexing gives a map on these sites from a class of
+length $n_i$ into one of length $m_r$, with
+$n_i\ge(1+\delta'/2)m_r$ and at most $2C'n_i/m_r$ preimages
+per label.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Each label residue has at most $2C'n'/q$ preimages on the
+present sites. A pair of specified positions in a progression
+determines it from their values. Thus at most
+$O_{k,C'}((n')^2/q)$ progressions on present sites have repeated
+residues. Complete the map arbitrarily on missing sites, costing
+at most $k\eta(n')^2$ further progressions. If the first
+alternative fails, Lemma~\ref{geom:modaff} applies to the
+completed map modulo $q$, since $q>k$ and every nonconstant
+modular progression has $k$ distinct terms. Choose $c$ and
+$\eta$ small enough that at most $\kappa n'/8$ sites are missing
+or exceptional. The affine map permutes the residues. Since
+each domain class has size at least $n'/(2q)$, at least $q/2$
+of them meet the stated condition. The bounds on lengths and
+fibers follow from $n_i=n'/q+O(1)$ and $m_r=m'/q+O(1)$.
+\end{proof}
+
+\paragraph{Selecting many different supports.}
+In the first alternative, group the progressions by their
+unordered sets of label residues, called supports. At most
+$O_{k,C'}((n')^2/q^2)$ progressions involve a given pair of
+distinct residues, by the same position argument. Discard
+supports of weight less than $c(n')^2/(2q^k)$, losing at most
+half the guaranteed number of progressions. Greedily select a
+support and discard every support meeting it in two or more
+places. Each step discards weight $O_{k,C'}((n')^2/q^2)$.
+This leaves a list of $\gg q^2$ selected supports with pairwise
+intersection at most one. Every selected support still represents
+$\gg(n')^2/q^k$ progressions. Constants here and below can
+depend on the fixed parameters.
+
+\subsection{A simultaneous selection lemma}
+
+For a prime $q>k$, take any finite disjoint union of copies
+of $\mathbb F_q$. At each vertex take independent red and blue
+bits of probability $p=c_*q^{-1/(k-1)}$, and an independent
+random mark of arbitrary law. All variables at different
+vertices are independent. Let $\mathcal G$ be the condition
+that no vertex has both colors and in each copy the union of
+the two colors is cyclically free. Write $a=(k-2)/(k-1)$.
+
+\begin{lemma}\label{geom:test}
+There is a sufficiently small $c_*>0$ depending only on $k$
+for which the following assertions hold for large $q$.
+A test consists of one of the following two lists of distinct
+supports, all in at most $k$ of the copies.
+\begin{enumerate}
+\item At least $\lambda q^2$ sets of size $k$, pairwise meeting
+in at most one vertex, none containing a nonconstant modular
+progression in a single copy.
+\item At least $\lambda q$ singleton sets.
+\end{enumerate}
+For each support prescribe a success condition on its marks
+of probability at least $u$. The test passes if at least one
+support has all blue bits set and satisfies its mark condition.
+For $\lambda,u>0$, allowed to depend on $q$, we have
+\[
+ \Pr(\text{test fails}\mid\mathcal G)
+       \le\exp(-c_1\lambda u q^a)
+\]
+for a constant $c_1>0$ depending only on $k$.
+For one copy, conditionally on $\mathcal G$, the probability of
+fewer than $pq/2$ red vertices is at most $\exp(-c_2 q^a)$.
+\end{lemma}
+\begin{proof}
+The forbidden events are simultaneous colors at one vertex,
+or a cyclic progression together with one prescribed active
+color at each of its vertices. There are $O_k(q^2)$ of the
+latter per copy. Through a vertex there are $O_k(q)$, and
+through a fixed pair $O_k(1)$, by specifying positions.
+These estimates also hold for incidences with the size-$k$
+test supports, since they meet in at most one vertex and
+together use at most $kq$ vertices.
+
+Order the test supports. At the current support $S$ let $A$
+denote blue selection and mark success, and let $\mathcal D$
+consist of all forbidden events and the success events for
+earlier supports. Write $\mathcal D_0$ for the events disjoint
+from $S$ and $\mathcal D_1$ for the rest. Write $D^-$ for
+the event that none of the events in a collection $D$ occurs.
+Conditioning first on $\mathcal D_0^-$, which is independent
+of $A$, gives
+\[
+ \Pr(A\mid\mathcal D^-)
+ \ge \Pr(A)\left(1-\sum_{E\in\mathcal D_1}
+            \Pr(E\mid A,\mathcal D_0^-)\right).
+\]
+For each summand requiring $j$ new bits the conditional
+probability is at most $p^j$. Indeed fix all the marks, so
+that $\mathcal D_0^-$ is decreasing in the bits outside $S$.
+Forcing any $j$ specified new bits to one can only decrease the
+probability of this decreasing event. The red bits on $S$ are
+untouched by either conditioning event. This bound is uniform
+in the fixed marks, so it holds after averaging.
+
+The two-color exclusions through $S$ thus cost at most $kp$.
+Events from progressions meeting $S$ in one vertex and earlier
+test supports meeting it in one vertex cost $O_k(qp^{k-1})$
+together. Earlier singleton supports are disjoint from a
+current singleton. The $O_k(1)$ progressions meeting $S$ in
+at least two vertices still require a new bit, because $S$
+contains no such progression. The sum is at most
+$O_k(p+qp^{k-1})\le1/2$ by the choice of $c_*$.
+Every successive conditional probability of success is
+therefore at least $u p^{|S|}/2$. Multiply the failure
+probabilities and use $q^2p^k=c_*^k q^a$ and $qp=c_*q^a$.
+
+For the last assertion with one copy, the probability of
+$\mathcal G$ is at least the product of the avoidance
+probabilities, by the same decreasing-event comparison
+applied successively. This is at least
+$\exp(-C_k(q^2p^k+qp^2))$.
+For the unconditioned red count $Y$, Markov's inequality on
+$2^{-Y}$ gives
+\[
+ \Pr(Y<pq/2)\le 2^{pq/2}(1-p/2)^q\le\exp(-pq/8).
+\]
+Decrease $c_*$ if necessary so that the lower bound for
+$\Pr(\mathcal G)$ is at least $\exp(-pq/16)$. Division gives
+the result.
+\end{proof}
+
+\subsection{Two selections and the count}
+
+\begin{proof}[Proof of Theorem~\ref{geom:menusmain}]
+Write $b=b_m$ and use primes
+\[
+ q\asymp b^{\theta(k-1)},\qquad
+ \log Q\asymp (\log m)^{3/4}.
+\]
+For completeness, the product of primes through $x$ has
+logarithm between $x/2$ and $4x\log 2$ for large $x$.
+For the lower bound use the middle binomial coefficient of
+row $\lfloor x\rfloor$, at least $2^{\lfloor x\rfloor}/(\lfloor
+x\rfloor+1)$. It divides $\operatorname{lcm}(1,\ldots,\lfloor
+x\rfloor)$ by the factorial valuation formula, since each prime
+power contributes zero or one to its prime valuation.
+Powers beyond the first contribute at most $\sqrt x\log x$
+to the logarithm of the least common multiple.
+For the upper bound sum the logarithms on dyadic intervals
+$(2^{j-1},2^j]$, bounding each by $2^j\log 2$ with the middle
+binomial coefficient at $2^j$. Thus $[x,8x]$ contains a prime
+for all large $x$.
+
+We use Lemma~\ref{geom:alternative} at most twice. At the second
+use set $\delta'=\delta/2$, $C'=2C$ and take $\kappa_2>0$
+small enough that
+\[
+ k\kappa_2<\tfrac12 c_k'\,\delta/(4+\delta)
+\]
+with $c_k'$ from Lemma~\ref{geom:affine}. For the first use set
+$\delta'=\delta$, $C'=C$ and choose $\kappa_1$ at most the
+permitted missing proportion at the second use. These choices
+are independent of both primes.
+
+\paragraph{First selection.}
+Apply Lemma~\ref{geom:alternative} modulo $q$ to each full map.
+Use the selected size-$k$ supports from the first alternative
+or the singletons of label residues from the second alternative.
+In Lemma~\ref{geom:test} these give one test per map with
+$\lambda$ bounded below, $u=1$ and a single copy.
+Since $\log H=o(q^a)$, a union bound gives a choice satisfying
+$\mathcal G$, passing all tests, and having at least $pq/2$
+red residues. Fix a successful blue support for each map.
+In every red residue class keep a free set on its interval of
+indices of size $r_k(m_r)$. These sets are held in reserve.
+Since $m_r\ge m/(2q)$, partitioning $[m]$ gives
+$r_k(m_r)\ge r_k(m)/(2q)$. Their union has size
+\begin{equation}\label{geom:reserve}
+ R\ge p r_k(m)/4\gg r_k(m)b^{-\theta}.
+\end{equation}
+
+\paragraph{Second supports.}
+For each blue residue $r$ take a separate copy of
+$\mathbb F_Q$. Its cells are the residue classes modulo $Q$
+of the interval of indices in $r$. A label of $[m]$ lying in
+a blue residue thus has a unique cell. Each cell size $s$
+is $m/(qQ)+O(1)$.
+
+For the first type of successful blue support, we have
+$\gg n^2/q^k$ progressions projecting onto its $k$ distinct
+residues. Group them by their supports in the new cells.
+Each such support uses one cell in each of the $k$ distinct
+copies. There are at most $Q^k$ possible supports.
+A pair of cells meets $O_{k,C}(n^2/(qQ)^2)$ progressions
+because each cell has $O_C(n/(qQ))$ preimages.
+Discarding supports below half the guaranteed total weight
+divided by $Q^k$ and greedily pruning pairs as before gives
+\[
+ \gg Q^2/q^{k-2}
+\]
+size-$k$ supports intersecting pairwise in at most one cell.
+Each represents $\gg n^2/(qQ)^k$ progressions.
+
+For the second type, the chosen primary singleton $r$ gives
+a map between two intervals of indices, missing proportion
+at most $\kappa_1$ in its domain of length $n_i$.
+Apply Lemma~\ref{geom:alternative} to this map modulo $Q$.
+Its first outcome gives $\gg Q^2$ size-$k$ supports in the
+copy belonging to $r$, with pairwise intersection at most
+one cell. They are cyclically free and each represents
+$\gg(n_i)^2/Q^k\gg n^2/(qQ)^k$ progressions.
+
+In its second outcome there are at least $Q/2$ suitable
+singleton cells. For each, the associated domain class
+has length $L\asymp n/(qQ)$ and at least $(1-\kappa_2)L$
+present indices mapping into that cell, of size
+$s\le L/(1+\delta/4)$. Complete the map from this class
+to the cell arbitrarily on the other indices.
+Lemma~\ref{geom:affine} gives at least
+$c_k' L^2\delta/(4+\delta)$ progressions with free image
+in the cell's ordinary index interval. Removing those
+using an exceptional index loses at most $k\kappa_2 L^2$.
+Thus each singleton represents $\gg n^2/(qQ)^2$ progressions
+with free image there. These and all earlier counted
+progressions are progressions in $[n]$, since reindexing
+on arithmetic classes preserves positive steps.
+
+Consequently every map has a test list at the second modulus,
+using at most $k$ copies, with
+$\lambda\gg q^{2-k}$. Every support carries at least
+$c_3 n^2/(qQ)^k$ original progressions. For each of them,
+the labels occurring in any one cell form a free set in its
+index interval. This is automatic for size-$k$ supports since
+they use just one label per cell.
+
+\paragraph{Marks and thinning.}
+Independently in each cell take a free set of indices from
+Lemma~\ref{geom:distribution}, then retain each of its labels
+independently with probability
+\[
+  \tau=t/(b\,r_k(m)).
+\]
+This is less than one for large $m$, and
+$\tau>1/(b(1+b^4))$ by \eqref{geom:stopping}. The marked
+set is the thinned set. Since $\rho(s)\ge\rho(m)/2$
+by partitioning, the probability that the labels of a
+particular represented progression are all marked is at
+least
+\[
+ u_0=c_4(\rho(m)\tau)^k.
+\]
+Here independence is used across cells, and
+Lemma~\ref{geom:distribution} within each cell.
+For each support require that at least a proportion $u_0/2$
+of its represented progressions have all labels marked.
+The probability is at least $u_0/2$ by averaging a variable
+in $[0,1]$ of mean at least $u_0$. This condition only uses
+the marks on that support.
+
+Apply Lemma~\ref{geom:test} with modulus $Q$, using all
+the copies and these mark conditions. The probability that
+some test fails conditional on $\mathcal G$ is at most
+\[
+ H\exp\!\left(-c_5 q^{2-k} u_0 Q^a\right)=o(1).
+\]
+Indeed $-\log u_0=O_k(\sqrt{\log m}+\log b)$ by
+\eqref{geom:stopping}. The logarithm of $Q^a$ has order
+$(\log m)^{3/4}$ and $\log H$ is bounded by a fixed power
+of $\log m$.
+
+Keep the marked labels of all the second-stage blue cells.
+This union is free even before thinning. A progression would
+first have to be constant in its primary residue, then in
+its secondary residue, then constant in its ordinary indices
+in that cell. The first two assertions use cyclic freeness
+of the chosen colors at their respective levels.
+The conditional law given $\mathcal G$ leaves all the marks
+independent of the colors. Since the full unthinned union
+has size at most $r_k(m)$, the expected size after thinning
+is at most $t/b$. Thus with probability $1-o(1)$ the size
+is at most $t/\sqrt b$. Fix an outcome meeting that bound
+and passing all tests.
+
+For each map the resulting inverse image contains at least
+$c_3 u_0 n^2/(2(qQ)^k)$ progressions, giving
+\eqref{geom:menussize}. Finally augment this free set of
+$h\le t/\sqrt b$ labels by any $t-h$ labels in the red
+reserve. The whole set stays free by the primary cyclic
+condition. By \eqref{geom:stopping} and \eqref{geom:reserve}
+the number of choices is
+\[
+ \binom{R}{t-h}\ge (R/t)^{t-h}
+ \ge\exp\bigl((4-\theta-o(1))t\log\log m\bigr).
+\]
+All choices preserve the lower bound for every map.
+\end{proof}

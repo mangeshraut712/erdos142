@@ -1,0 +1,117 @@
+\section{Many children at each node}
+\label{ph:broad}
+
+There is a further gain by separating two tasks at each
+node of the tree. A first set of columns addresses all its
+immediate children. A smaller reserve can address any
+prescribed descendant and deals with the rare failures
+of the first set.
+
+\begin{theorem}\label{ph:broadmain}
+Under the hypotheses of Theorem~\ref{ph:treesmain},
+\[
+  \mathcal D_1(X_1+\cdots+X_m)
+  \le C_kJ+C A\exp\big(-c\,m^{2/3}(\log(2+m))^{1/3}\big).
+\]
+With $T=\log(2+L)$, the block size in the total variation
+and pointwise lower bounds can be taken to satisfy
+\[
+              B\ll_k T^{3/2}/\sqrt{\log(2+T)}
+                                         +\exp(C_kJ).
+\]
+\end{theorem}
+
+\begin{proof}
+Use a complete tree with $a\ge2$ children per internal node,
+of height $s\ge1$, giving $b=a^s$ rows.
+Lemma~\ref{ph:couplecolumns} and the comparison
+\eqref{ph:treecoin} work with no change for this tree. Only
+the length of the path and independent updates to every
+child are used there. Retain $\rho_h$ from
+\eqref{ph:treecoin} at height $h$.
+
+At each node $B_0$ of positive height supply $256a$ columns
+of a first kind, constant on children. Choose a deterministic
+array of $256a$ binary columns in dimension $a$ by
+concatenating eight copies of the array from
+Section~\ref{ph:rows}. Independently for each actual
+column, use either this vector or its complement on the
+$a$ children with equal probabilities. Once the node mask
+is available, the first inequality in \eqref{ph:treecoin}
+applied to this complementary pair, or directly
+\eqref{ph:erase}, allows each column to be replaced either
+by zero or by an independent uniform multiple of the
+prescribed vector with equal probabilities, at cost
+$C_kJ$. A simultaneous generating set makes every child
+mask available. The probability of failure is at most
+\[
+          \left((1+a^2)4^{-a}\right)^8\le 2^{-2a}.
+\]
+For the last comparison, $1+a^2\le2^{7a/4}$ for $a\ge2$,
+as follows at $a=2$ and by successive ratios bounded by
+$2$. Define a demand $D_{B_0}=a$ on failure and zero on
+success. In the failure case seek one successful individual
+comparison for each of the $a$ children. This upper bounds
+the required work even when some have already been served.
+We have $\mathbb E2^{D_{B_0}}\le2$.
+
+The second kind of columns has law $\mu_{B_0}$ as in
+Section~\ref{ph:trees}. At height $h\ge1$, give the node
+\[
+              n_h=\left\lceil 8\log(2a)/\rho_h\right\rceil
+\]
+such columns. At the root add a further
+$\lceil 8s\log(2a)/\rho_s\rceil$. Use independent assignments
+throughout, with distinct slots on any one path, reusing
+slots on disjoint nodes at the same height as before.
+Serve the nodes in order from the root. Use the first
+kind of columns at a node when its mask is available,
+then meet its demand by the second kind at that node and
+ancestors in order of increasing distance, proceeding
+to children only after their masks become available.
+Again the assignment patterns of unused columns are
+independent of the history of outcomes.
+
+With $C_{B_0}$ the local count of successes of the second
+kind before the extra root supply, the demand passed upward is
+\[
+           R_{B_0}=\left(D_{B_0}
+                       +\sum_{i=1}^a R_{B_i}-C_{B_0}\right)_+,
+\]
+where $B_i$ are the children and leaves have zero demand.
+This is the same counting identity as before. Independence
+of the decisions yields $\mathbb E 2^{-C_{B_0}}\le(2a)^{-4}$.
+The bound $\mathbb E 2^{R_{B_0}}\le1+1/a$ follows by
+induction since
+\[
+               1+2(2a)^{-4}(1+1/a)^a\le 1+1/a .
+\]
+The extra root successes have negative exponential moment
+at most $(2a)^{-4s}$, so failure has probability at most
+$2(2a)^{-4s}$.
+
+The number of comparisons available is at most
+\[
+   C\sum_{h=1}^s b a^{-h}(a+\sqrt h\log(2a))
+                          +C s^{3/2}\log(2a)\ll b,
+\]
+uniformly in $a,s$. For instance
+$\sum_{h\ge1}\sqrt h\,a^{-h}\le4/a$ and
+$s^{3/2}\log(2a)\ll a^s$. The number of required slots
+on any path, including the common and independent initial
+slots, is
+\[
+                    O(as+s^{3/2}\log(2a)).
+\]
+The comparison with the full sum at the end of
+Section~\ref{ph:trees} now gives
+\[
+     \mathcal D_1(X_1+\cdots+X_m)\le C_kJ+3 A a^{-s}
+\]
+whenever the slots fit. For large $m$ choose
+$s=\lfloor c'(m/\log m)^{2/3}\rfloor$ with sufficiently
+small absolute $c'>0$, and $a=\lfloor\sqrt{s}\rfloor$.
+Then the slots fit and $s\log a\gg m^{2/3}(\log m)^{1/3}$.
+This proves the entropy claim, after adjusting constants
+for bounded $m$. The block length follows by substitution.
+\end{proof}

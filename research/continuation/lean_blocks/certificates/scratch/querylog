@@ -1,0 +1,47 @@
+checking scratch/Query
+intervalIntegral.integral_mono_ae {f g : ℝ → ℝ} {a b : ℝ} {μ : Measure ℝ} (hab : a ≤ b)
+  (hf : IntervalIntegrable f μ a b) (hg : IntervalIntegrable g μ a b) (h : f ≤ᵐ[μ] g) :
+  ∫ (u : ℝ) in a..b, f u ∂μ ≤ ∫ (u : ℝ) in a..b, g u ∂μ
+intervalIntegral.integral_mono_on_of_le_Ioo {f g : ℝ → ℝ} {a b : ℝ} {μ : Measure ℝ} (hab : a ≤ b)
+  (hf : IntervalIntegrable f μ a b) (hg : IntervalIntegrable g μ a b) [NullSingletonClass μ]
+  (h : ∀ x ∈ Ioo a b, f x ≤ g x) : ∫ (u : ℝ) in a..b, f u ∂μ ≤ ∫ (u : ℝ) in a..b, g u ∂μ
+MeasureTheory.ae_restrict_mem.{u_2} {α : Type u_2} {m0 : MeasurableSpace α} {μ : Measure α} {s : Set α}
+  (hs : MeasurableSet s) : ∀ᵐ (x : α) ∂μ.restrict s, x ∈ s
+scratch/Query.lean:6:7: error(lean.unknownIdentifier): Unknown identifier `ae_neq`
+MeasureTheory.Ioo_ae_eq_Ioc.{u_1} {α : Type u_1} {m0 : MeasurableSpace α} {μ : Measure α} [NullSingletonClass μ]
+  [PartialOrder α] {a b : α} : Ioo a b =ᵐ[μ] Ioc a b
+MeasureTheory.ae_restrict_iff'.{u_2} {α : Type u_2} {m0 : MeasurableSpace α} {μ : Measure α} {s : Set α} {p : α → Prop}
+  (hs : MeasurableSet s) : (∀ᵐ (x : α) ∂μ.restrict s, p x) ↔ ∀ᵐ (x : α) ∂μ, x ∈ s → p x
+MeasureTheory.ae_restrict_iff.{u_2} {α : Type u_2} {m0 : MeasurableSpace α} {μ : Measure α} {s : Set α} {p : α → Prop}
+  (hp : MeasurableSet {x | p x}) : (∀ᵐ (x : α) ∂μ.restrict s, p x) ↔ ∀ᵐ (x : α) ∂μ, x ∈ s → p x
+MeasureTheory.Measure.restrict_congr_set.{u_2} {α : Type u_2} {m0 : MeasurableSpace α} {μ : Measure α} {s t : Set α}
+  (h : s =ᵐ[μ] t) : μ.restrict s = μ.restrict t
+scratch/Query.lean:11:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.IntegrableOn.integral_prod_left`
+MeasureTheory.Integrable.integral_prod_left.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {E : Type u_3}
+  [MeasurableSpace α] [MeasurableSpace β] {μ : Measure α} {ν : Measure β} [NormedAddCommGroup E] [SFinite ν]
+  [NormedSpace ℝ E] ⦃f : α × β → E⦄ (hf : Integrable f (μ.prod ν)) : Integrable (fun x => ∫ (y : β), f (x, y) ∂ν) μ
+MeasureTheory.Measure.prod_restrict.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {μ : Measure α} {ν : Measure β} [SFinite ν] [SFinite μ] (s : Set α) (t : Set β) :
+  (μ.restrict s).prod (ν.restrict t) = (μ.prod ν).restrict (s ×ˢ t)
+intervalIntegrable_iff_integrableOn_Ioc_of_le.{u_3} {ε : Type u_3} [TopologicalSpace ε] [ENormedAddMonoid ε]
+  [TopologicalSpace.PseudoMetrizableSpace ε] {f : ℝ → ε} {a b : ℝ} {μ : Measure ℝ} (hab : a ≤ b) :
+  IntervalIntegrable f μ a b ↔ IntegrableOn f (Ioc a b) μ
+scratch/Query.lean:15:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.IntegrableOn.mono'`
+MeasureTheory.IntegrableOn.mono.{u_1, u_3} {α : Type u_1} {ε : Type u_3} {mα : MeasurableSpace α} {f : α → ε}
+  {s t : Set α} {μ ν : Measure α} [TopologicalSpace ε] [ContinuousENorm ε] (h : IntegrableOn f t ν) (hs : s ⊆ t)
+  (hμ : μ ≤ ν) : IntegrableOn f s μ
+MeasureTheory.Integrable.mono'.{u_1, u_2} {α : Type u_1} {β : Type u_2} {m : MeasurableSpace α} {μ : Measure α}
+  [NormedAddCommGroup β] {f : α → β} {g : α → ℝ} (hg : Integrable g μ) (hf : AEStronglyMeasurable f μ)
+  (h : ∀ᵐ (a : α) ∂μ, ‖f a‖ ≤ g a) : Integrable f μ
+intervalIntegral.integral_mono_interval {f : ℝ → ℝ} {a b : ℝ} {μ : Measure ℝ} {c d : ℝ} (hca : c ≤ a) (hab : a ≤ b)
+  (hbd : b ≤ d) (hf : 0 ≤ᵐ[μ.restrict (Ioc c d)] f) (hfi : IntervalIntegrable f μ c d) :
+  ∫ (x : ℝ) in a..b, f x ∂μ ≤ ∫ (x : ℝ) in c..d, f x ∂μ
+MeasureTheory.intervalIntegral_intervalIntegral_swap.{u_3} {E : Type u_3} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {F : ℝ → ℝ → E} {a b c d : ℝ} (h : IntegrableOn (Function.uncurry F) (uIoc a b ×ˢ uIoc c d) volume) :
+  ∫ (x : ℝ) in a..b, ∫ (y : ℝ) in c..d, F x y = ∫ (y : ℝ) in c..d, ∫ (x : ℝ) in a..b, F x y
+intervalIntegral.integral_of_le.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b : ℝ} {f : ℝ → E}
+  {μ : Measure ℝ} (h : a ≤ b) : ∫ (x : ℝ) in a..b, f x ∂μ = ∫ (x : ℝ) in Ioc a b, f x ∂μ
+scratch/Query.lean:21:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.integrableOn_compact`
+intervalIntegrable_const.{u_5} {E : Type u_5} [NormedAddCommGroup E] {a b : ℝ} {μ : Measure ℝ}
+  [IsLocallyFiniteMeasure μ] {c : E} : IntervalIntegrable (fun x => c) μ a b
+Signed.Flow.paramA (k : ℕ) (t : ℝ) : ℝ

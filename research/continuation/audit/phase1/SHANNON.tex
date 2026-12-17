@@ -1,0 +1,257 @@
+\section{Rapid growth of Shannon entropy}
+\label{ph:shannon}
+
+A different consequence of the projection estimate concerns
+Shannon entropy and total variation. It does not give uniform
+pointwise mixing. Here the number of summands for mixing in
+total variation is subpolynomial in the logarithmic density
+parameter for a maximizing set. For symmetric laws a logarithmic
+number of summands suffices.
+
+Fix $k\ge3$, write $r=r_k(N)$, $L=\log(N/r)$, and let
+$\gamma=1/\lceil\log_2 k\rceil$. Take $Y\subset[0,N)$ nonempty,
+$n=|Y|$, $D=e_k(Y)/n$ and a probability $p$ supported on $Y$
+with $\max p\le e^h/n$ for some $h\ge0$. Put
+\[
+       J=1+h+\log^+(r/n)+(\log(2+D))^\gamma .
+\]
+Use the integers or a cyclic group of order $P\ge 2N-1$.
+We also allow arbitrary finite mixtures of translations and
+invertible dilations of such laws. All component sets and
+weights may vary, with $J$ an upper bound common to every
+component in every slot. Denote reflection by a tilde.
+Use natural logarithms and write
+\[
+        {\mathcal H}(q)=-\sum_x q(x)\log q(x),\qquad
+        d(q)=\log N-{\mathcal H}(q).
+\]
+For each integer $m\ge1$ let
+\[
+ b_m=\min\left(\{1\}\cup
+   \left\{ 2^{a(a+1)/2}(4a/m)^a:
+                  a\in\mathbb Z_{\ge1},\ 2^{a+2}\le m\right\}\right).
+\]
+
+\begin{theorem}\label{ph:entmain}
+For any independent sum with summand laws $p_1,\ldots,p_m$
+as above,
+\begin{equation}\label{ph:entbd}
+       d(p_1*\cdots*p_m)\le C_k J+b_m(L+J).
+\end{equation}
+If every $p_j$ is symmetric we may replace $b_m$ by $2^{1-m}$.
+In general
+\[
+ b_m\le \exp\left(-\frac{(\log m)^2}{2\log 2}
+                    +O(\log(2m)\log\log(3m))\right).
+\]
+For every fixed $\varepsilon>0$ the entropy deficit is
+$O_{k,\varepsilon}(J)$ once
+\[
+     m\ge\exp\left((\sqrt{2\log 2}+\varepsilon)
+                                \sqrt{\log(2+L)}\right).
+\]
+\end{theorem}
+
+The initial class is closed under adding any independent
+finitely supported shift. In particular a law $p*\widetilde p$
+belongs to it and is symmetric. The symmetric estimate applies
+directly to products of these differences.
+
+\subsection{The entropy inequality}
+
+We give the set comparison used below to make the size of its
+error explicit. For $S$ in the group with $w=p(S)>0$,
+\begin{equation}\label{ph:expand}
+        \log |S+S|
+          \ge \log N+\log w
+                -C_k\big(J+(\log(1/w))^\gamma\big).
+\end{equation}
+Indeed undo a component placing at least this mass in $S$.
+Its preimage within $Y$ has size at least $w n e^{-h}$.
+By the thinning estimate for sparse sets proved above,
+this preimage has a free subset $T$ with
+\[
+  |T|\ge w n e^{-h}
+     \exp\big(-O_k((\log(2+D))^\gamma+
+                                (1+h+\log(1/w))^\gamma)\big).
+\]
+Its integer sumset has size at most $|S+S|$, by the
+assumption on $P$ in the cyclic case. Set
+$q=\lfloor N/(10|S+S|)\rfloor$. If $q\ge1$, the projection
+estimate $r_k(5|T+T|)\ge |T|/2$ and separated digit product
+give $r_k(q)\le 2r/|T|$. The iterated sphere estimate
+$\log(q/r_k(q))\ll_k(1+\log q)^\gamma$ implies first
+$\log q\ll_k J+\log(1/w)$ and then
+$\log q\le \log(1/w)+O_k(J+(\log(1/w))^\gamma)$ by substitution.
+This proves \eqref{ph:expand}, also immediate if $q=0$.
+
+For every finitely supported probability $q$ on the same group
+we claim
+\begin{equation}\label{ph:entstep}
+             d(p*q)+d(p*\widetilde q)
+                        \le d(q)+C_kJ .
+\end{equation}
+Write $a=p*q$ and $b=p*\widetilde q$. For $x$ in the support
+of $p$, set
+\[
+ F(x)=\tfrac12\sum_{z:q(z)>0} q(z)
+                    \log\big(a(x+z)b(x-z)\big).
+\]
+All log arguments are positive. At any two such points $x,y$,
+Jensen gives
+\[
+ \sum_z q(z)\log\frac{a(x+z)b(y-z)}{q(z)}
+          \le\log\sum_z a(x+z)b(y-z)=\log(a*b)(x+y),
+\]
+where the first sum omits zero weights and the second can
+include all $z$. Average the inequality with its version
+interchanging $x,y$ to obtain
+\begin{equation}\label{ph:entlevel}
+           F(x)+F(y)+\mathcal H(q)\le\log(a*b)(x+y).
+\end{equation}
+For $s\ge0$ let $S_s$ consist of the support points satisfying
+$2F(x)+\mathcal H(q)+\log N\ge s$. Then every sum in $S_s+S_s$
+has $(a*b)$ mass at least $e^s/N$, and hence
+$|S_s+S_s|\le Ne^{-s}$. If $w=p(S_s)>0$, \eqref{ph:expand}
+gives
+\[
+      s\le \log(1/w)+C_k\big(J+(\log(1/w))^\gamma\big)
+                  \le 2\log(1/w)+C'_kJ .
+\]
+Integrating the tail bound $\min(1,\exp((C'_kJ-s)/2))$
+on $s\ge0$ gives
+$\mathbb E_p(2F+\mathcal H(q)+\log N)\le C'_kJ+2$.
+Since $2\mathbb E_p F=-\mathcal H(a)-\mathcal H(b)$,
+this proves \eqref{ph:entstep}.
+In particular if $p$ is symmetric, $a$ and $b$ are reflections.
+Iteration now gives the symmetric assertion, using
+$d(p_j)\le\log(N\max p_j)\le L+J$ at the first summand.
+
+\subsection{Removing symmetry}
+
+We prove a comparison that uses one additional summand
+$p$ with the expansion property and two arbitrary independent
+sums with laws $A,B$. The elementary entropy triangle inequality
+gives
+\[
+ \mathcal H(A*\widetilde p)+\mathcal H(B)
+                  \le\mathcal H(A*B)+\mathcal H(B*p).
+\]
+Indeed for independent $X,Y,Z$ with laws $A,B,p$ the pair
+$(X+Y,Z+Y)$ determines $X-Z$. Conditional on $X-Z$ the entropy
+of the first coordinate is at least $\mathcal H(Y)$,
+by conditioning further on $X,Z$. Bound the joint entropy
+by the sum of the two individual entropies.
+In terms of deficits, combine this with \eqref{ph:entstep}
+at $q=A$ and use reflection invariance to get
+\begin{equation}\label{ph:enttriangle}
+ d(A*B)\le
+ d(A)-d(A*p)+d(B)-d(B*p)+C_kJ.
+\end{equation}
+
+For $1\le j\le m$ let $d_j$ be the average deficit for the sum
+over a uniformly random $j$-subset of the given $m$ slots.
+The sequence decreases, since additional independent summands
+do not decrease entropy. For $2j+1\le m$, average
+\eqref{ph:enttriangle} over two disjoint $j$-subsets and one
+further slot, uniformly. It follows that
+\[
+           d_{2j+1}\le d_{2j}
+                    \le 2(d_j-d_{j+1})+C_kJ .
+\]
+Write
+$z_j=(d_j-C_kJ)_+$ with the same constant as in
+\eqref{ph:enttriangle}. For $j\ge1$ with $2j+1\le m$,
+\[
+                 z_{2j+1}\le 2(z_j-z_{j+1}).
+\]
+This follows directly when $z_{2j+1}>0$ since the two
+earlier terms are then positive. The same relation holds
+for left side zero by monotonicity.
+
+Summing the differences for $j\ge i$ gives
+\[
+      z_i\ge \tfrac12\!\!\!\sum_{j\ge i,\ 2j+1\le m}\!z_{2j+1}.
+\]
+Iterating from $i=1$ for $a$ steps lower bounds $z_1$ by
+$2^{-a} z_m$ times the number of integer sequences with
+\[
+      j_1\ge1,\quad j_{s+1}\ge2j_s+1,\quad 2j_a+1\le m.
+\]
+To count, write $j_1+1=2+u_1$ and
+$j_s+1=2(j_{s-1}+1)+u_s$ for $s>1$. For $2^{a+2}\le m$
+allow all integers with
+\[
+        0\le u_s\le m/(2a\,2^{a+1-s}).
+\]
+Indeed $2(j_a+1)=2^{a+1}+\sum_s 2^{a+1-s}u_s\le m$.
+These choices give at least $(m/(2a))^a2^{-a(a+1)/2}$
+distinct sequences, since $[0,u]$ contains at least $u$
+integers for all $u\ge0$. Hence $z_m\le b_m z_1$, as asserted.
+Taking $a=\lfloor\log_2 m\rfloor-2$ for large $m$ gives the
+stated bound on $b_m$ by taking logarithms. The final claim
+of Theorem~\ref{ph:entmain} follows by substitution and
+monotonicity.
+
+\subsection{Total variation}
+
+Use a prime $P$ between $2N$ and $8N$, assume $J=o(\log N)$,
+and let $U$ be uniform on the cyclic group of order $P$.
+The single-character estimate for sparse sets proved above
+gives at every nonzero frequency
+\[
+          |\widehat p_j(\xi)|\le 1-\exp(-C_kJ).
+\]
+Let $\varepsilon>0$ be fixed. There is a block size
+\begin{equation}\label{ph:tvblock}
+ B\ll_{k,\varepsilon}
+   \exp\left((\sqrt{2\log 2}+\varepsilon)\sqrt{\log(2+L)}\right)
+                   +\exp(C_k' J)
+\end{equation}
+such that
+\[
+       \|p_1*\cdots*p_m-U\|_{\rm TV}
+                 \le 4^{-\lfloor m/B\rfloor}\qquad(m\ge1).
+\]
+Here total variation is one half the sum of the absolute
+differences of masses. For symmetric laws the first
+exponential in \eqref{ph:tvblock} may be replaced by
+$\log(2+L)$. The same argument works on any group of the
+stated size where this uniform character bound holds.
+
+Indeed use Theorem~\ref{ph:entmain} for the first part of
+each block, obtaining a law $r_0$ with
+$\log P-\mathcal H(r_0)\le C_{k,\varepsilon}J$.
+One may use a constant here independent of $\varepsilon$
+by increasing the length for bounded $L$ as a function of
+$\varepsilon$. Put $R=\exp(C_k''J)$ with a sufficiently
+large fixed constant. The mass where $Pr_0(x)>R$ is below
+$1/16$. To see this, the expectation of the negative part
+of $\log(Pr_0)$ is at most $1/e$ by $-t\log t\le1/e$.
+Apply Markov's inequality to the positive part.
+The retained subprobability $r_1$ has
+$P\sum r_1^2\le R$.
+After convolution with $s$ further laws the sum of absolute
+differences of this part from its own mass times $U$ is at most
+\[
+                 \sqrt R\,(1-\exp(-C_kJ))^s
+\]
+by Cauchy--Schwarz and Parseval. Taking
+$s\le\exp(C'_kJ)$ sufficiently large makes this at most
+$1/8$. Restoring the omitted part costs at most $1/8$
+in this same norm. Thus each complete block has sum of
+absolute differences at most $1/4$. The differences from
+$U$ convolve to give the difference from $U$ for the
+product of the block laws, since convolution with $U$
+annihilates zero-mass differences. Submultiplicativity
+and contraction by any leftover probability prove the claim.
+
+For example, take $n$ a fixed positive fraction of $r_k(N)$
+or larger and $D\le(\log N)^{O_k(1)}$, with bounded $h$.
+Then $J\ll_k(1+\log\log N)^\gamma$ up to the fixed constants.
+Since $L\ll_k(1+\log N)^\gamma$ and $\gamma\le1/2$,
+a block of $\exp(O(\sqrt{\log\log N}))$ summands suffices
+for bounded total variation error. This can leave exceptional
+individual sums. In particular it does not settle counts of
+short progressions in $Y$.
+

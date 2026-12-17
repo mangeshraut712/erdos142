@@ -1,0 +1,511 @@
+% Private fragment after local_transport.tex.
+\section{A dispersed induced obstruction at the classical size scale}
+\label{sec:local-spread}
+
+\begin{theorem}\label{ls:main}
+For each fixed $k\ge3$ and $\epsilon>0$, all conclusions
+of Theorem~\ref{dg:main} and Corollary~\ref{dg:match}
+hold with $c_{\rm B}+\epsilon$ in place of $3c_{\rm B}+\epsilon$.
+In particular the induced obstruction has bounded degree,
+a linear rank gap at linear test size, crossing matchings
+and $|S+S|\gg_{k,\epsilon} N(|S|/|W|)^2$ simultaneously
+for every subset $S\subseteq W$.
+\end{theorem}
+
+The coefficient is still separated from the known better
+construction coefficients. In fact the proof gives
+$|W|=o(r_k(N))$ using only \eqref{pb:size}.
+
+\subsection{The law on a row of the opposite side}
+
+Use the digits and two-coordinate payload from
+Section~\ref{sec:horizontal-gap}, now with
+$a=(\log2)/2$, and the reflected step from
+Section~\ref{sec:transport-local}. Fix an interior row
+$1\le i<l=k-1$. Write
+\[
+   \mathcal T(x,z)=\prod_{j=1}^d T(x_j,z_j),
+       \qquad P_d(x,z)=q^{-d}\mathcal T(x,z) .
+\]
+These matrices initially use all digit vectors.
+For an ordered pair $e=(x,z)$ write
+\[
+       b_i(e)=(l-i)A(x)+iA(z)
+\]
+as in Section~\ref{sec:horizontal-gap}. Here and below a
+pair with positive transition probability may be used as
+a state. Repeated pairs are allowed when testing a matrix.
+All constants in estimates below may depend on $k$.
+Any additional parameter dependence is indicated.
+
+\begin{lemma}\label{ls:sum}
+Fix $0<\eta$ sufficiently small as above, and an integer
+$m_0\ge6$ independent of $d$. For the $d-m_0$ least
+significant digits take the joint law $Q$ of
+Lemma~\ref{lt:couple}. At the remaining digits take
+the independent joint law $P P^\top$. Let $\mathcal Q$
+be their tensor product. It is positive semidefinite
+with marginal $P_d$. For every pair $s$ of integers,
+\begin{equation}\label{ls:mass}
+       \sum_{b_i(e)+b_i(e')=s}\mathcal Q(e,e')
+                 \ll_{\eta,m_0} M^{-1}.
+\end{equation}
+The sum here uses the full digit spaces.
+\end{lemma}
+
+\begin{proof}
+The matrix and marginal claims are immediate from the
+factors. For the first component of the payload sum, a
+single uncarried digit contributes
+\[
+       D=l(x+y)+i(w+v)
+\]
+for the states $(x,x+w),(y,y+v)$. Its residue modulo $b$
+is uniform under $Q$ by \eqref{lt:uniform}, since
+$D=g(p(A)+p(A'))\bmod b$ in the notation of that lemma
+and $(g,b)=1$. Thus the required residue of the first
+component modulo $b^{d-m_0}$ has probability
+$b^{-(d-m_0)}$. Conditional on it, generate the low digit
+pairs in order of increasing significance. At each step
+condition the current law on the uniquely required digit
+residue given the current carry. This is the correct
+conditional sampling rule because every requested
+sequence of future residues always has probability
+$b^{-t}$ for $t$ remaining low digits. Only $D$ is needed
+to determine the next carry.
+
+\paragraph{A uniformly available component.}
+For each required residue $t$ under $Q$, with probability
+at least $c_l\gamma$ the conditional law has the following
+component. Choose $w,v$ of magnitudes at most $m/4$ and
+a sum $s'=x+y$ determining $D$, then choose $x$ uniformly
+on a consecutive interval of length $\lfloor q/5\rfloor$
+and set $y=s'-x$. All digits and targets lie in $I_q$.
+
+To check this, represent $t'=g^{-1}t\bmod b$ in $[0,b)$
+and choose an integer $j$ making
+$|(t'+bj)/L-q|\le b/(2L)$. For $|w|,|v|\le m/4$ with
+$I(w+v)=t'+bj\bmod L$, take
+\[
+               s'=(t'+bj-I(w+v))/L .
+\]
+There are $\gg_l m^2$ such ordered pairs of increments
+because $(I,L)=1$. Since $L\ge2$ and $\eta$ is small
+we have $|s'-q|\le 3q/5$. Thus a consecutive interval
+of the required length exists with both $x,y$ and both
+targets in $I_q$, since there are at least $2q/5-O(1)$
+solutions for the sources and the boundary losses cost
+at most $2m+O(1)$. For each such pair of increments fix
+one interval. Every state pair in this description has
+conditional mass at least
+\[
+      b\,c\gamma P(x,x+w)P(y,y+v)
+                     \gg_l \gamma/(q m^2)
+\]
+by \eqref{lt:uniform} and \eqref{lt:dom}. Therefore the
+uniform choice of available increments followed by the
+uniform choice on the interval is a mixture component
+with a common probability $c_l\gamma$ at every step,
+for a sufficiently small fixed $c_l>0$.
+
+
+\paragraph{Height fluctuations on the low digits.}
+Use independent flags with the probability just obtained.
+For flagged digits draw $w,v,s'$ and defer the uniform
+draw of $x$ until all carries have been computed. This
+is possible since $D$ does not depend on that draw.
+On unflagged digits use the complementary conditional
+law. Except with probability $\exp(-\Omega_\eta(d))$,
+there are $\gg_\eta d$ flags. Conditional on all
+information other than the deferred draws, these draws
+are independent.
+
+Ignore constant offsets in the height. The contribution
+of one flagged digit to the second component is
+\[
+    B(x)=(l-i)(x^2+y^2)+i((x+w)^2+(y+v)^2),
+                     \qquad y=s'-x .
+\]
+It is a quadratic in $x$ with leading coefficient $2l$.
+On any allowed interval there are absolute constants
+$c_1,c_2>0$ such that two independent realizations of
+$B$ differ by at least $c_1 q^2$ with probability at
+least $c_2$. Indeed for $r=\lfloor \lfloor q/5\rfloor/3\rfloor$
+one can partition the first $3r$ sites into $r$ disjoint
+triples of spacing $r$. Each second difference is $4lr^2$,
+so an interval of length $lr^2$ must miss at least one
+value from each triple. Apply this to an interval centered
+at the first realization.
+
+Consequently the total contribution of the low digits
+has conditional probability $O_{\eta,m_0}(1/h)$ in any
+fixed interval of length $O_{m_0}(q^2)$, conditional on
+the required low residue. For detail, draw two realizations
+independently in each flagged position and choose between
+them by a fair coin. Except with probability
+$\exp(-\Omega_\eta(d))$, at least $c_\eta d$ positions
+have gaps at least $c_1q^2$. Fix all values and the other
+coins. Encode the remaining coin outcomes by the subset
+taking the larger value. Among $r'$ such coins a maximal
+chain of subsets meets the desired interval at most
+$O_{m_0}(1)$ times. Averaging over the chains from uniform
+permutations, the sum of reciprocal binomial coefficients
+of the desired subsets is at most that same bound.
+Their uniform probability is thus
+$O_{m_0}(2^{-r'}\binom{r'}{\lfloor r'/2\rfloor})
+=O_{\eta,m_0}(1/h)$ since $d=h^2$.
+
+\paragraph{The highest digits.}
+The $m_0$ remaining digits can change the height sum by
+only $O_{m_0}(q^2)$ in range. For the desired height the
+low sum must therefore be in a fixed interval of the
+length just considered. Fix a full low outcome there.
+It remains to bound the probability of the exact two
+target components on the high digits.
+
+For each choice of the two increments in each high
+position, the needed horizontal residue modulo $b^{m_0}$
+fixes the sum vector of the high sources. Indeed subtract
+the known increment terms and divide modulo $b^{m_0}$
+by $l$, which is invertible. Each coordinate sum lies in
+$[0,b-1]$, so all the sums are determined. As in
+\eqref{hg:fixed}, after fixing the source differences in
+all but six positions, the remaining six belong to a
+shifted rescaled sphere with $O_l(q^4)$ choices.
+Each difference and sum determines both sources.
+Thus the number of choices for all high sources is
+$O_{m_0}(q^{m_0-2})$.
+The mass of each choice at the specified increments
+is at most
+\[
+      4^{m_0}q^{-2m_0}\prod_j\pi(w_j)\pi(v_j)
+\]
+by \eqref{lt:dom} and independence on the high positions.
+Summing over increments gives
+$O_{m_0}(b^{-m_0}q^{-2})$. Combining with the low
+residue and height probabilities gives
+$O_{\eta,m_0}(b^{-d}q^{-2}/h)$, which is
+\eqref{ls:mass}.
+\end{proof}
+
+
+\subsection{Preserving the lower bound after a restriction}
+
+The full positive semidefinite matrix gives a lower bound
+for every empirical subset of the retained edges. To use
+independent shift samples we need a second estimate, on
+how much weight can lie at a fixed sum when \emph{both}
+shifts are prescribed. We restrict an expansion of the
+product matrix for this purpose.
+
+Fix constants $\omega>0$ and $A_*>0$. For sufficiently
+small $\eta$ depending on these constants, keep only
+vectors in
+\begin{equation}\label{ls:trim}
+   D_*=\{x\in D:\#\{j:\xi(x_j)>1\}\le4\eta d\},
+\end{equation}
+where $D$ is the retained set from
+Section~\ref{sec:paraboloid-spread}, before the current
+extra restriction. A random vector of independent uniform
+digits fails the additional condition with probability
+$o(1)$ by the binomial tail, since the mean of the count
+is at most $3\eta d$ eventually. By the estimates in the
+proof of Theorem~\ref{pb:main},
+\[
+                n=|D_*|\ge 0.9 q^d .
+\]
+All bounds on the original kernel $K$ from
+Section~\ref{sec:horizontal-gap} still hold on $D_*$ with
+this value of $n$, after a possible adjustment of constants.
+
+\begin{lemma}\label{ls:fixed}
+For any fixed $A_*,\omega>0$, choose $\eta$ sufficiently
+small, then $m_0$ sufficiently large, and let $d$ grow.
+There is a nonnegative symmetric matrix $\mathcal W$
+on the states $e=(x,z)$ with $x,z\in D_*$,
+$\mathcal T(x,z)>0$, such that
+\begin{align}
+ 0\le\mathcal W(e,e')&\le
+       \frac{\mathcal Q(e,e')}{\mathcal T(x,z)\mathcal T(y,z')},
+       &\max_{e,e'}\mathcal W(e,e')&\le e^{-A_*d}/M
+                         \qquad(e'=(y,z')).\label{ls:W}
+\end{align}
+For each fixed vector pair $w,v$, use only states with
+$z=x+w,z'=y+v$. In this restriction, for every pair $s$
+of integers,
+\begin{align}
+ \sum_{b_i(e)+b_i(e')=s}\mathcal W(e,e')
+          &\le e^{\omega d}/M,                       \label{ls:each}\\
+ \sum_{e,e'}
+    \left(\frac{\mathcal Q(e,e')}
+      {\mathcal T(x,z)\mathcal T(y,z')}-\mathcal W(e,e')\right)
+          &\le e^{-A_*d}.                            \label{ls:drop}
+\end{align}
+In particular any set $\mathcal U$ of states using at most
+$J$ shifts satisfies
+\begin{equation}\label{ls:psd}
+ \sum_{e,e'\in\mathcal U}\mathcal W(e,e')
+           \ge q^{-2d}|\mathcal U|^2-J^2e^{-A_*d}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Expand the first $d-m_0$ factors as $Q_0+Q_1$ by
+Lemma~\ref{lt:couple}. Keep only the terms using $Q_1$
+at most $\theta d$ times for a small fixed $\theta>0$ to
+be chosen, and divide by the two transition probabilities
+as in \eqref{ls:W}. This defines $\mathcal W$. To apply
+\eqref{lt:fixed} and \eqref{lt:total} we may first divide
+by $\xi(x_j)\xi(y_j)$ at every low digit and then pay back
+the cost $\gamma^{-8\eta d}$ globally by \eqref{ls:trim}.
+After this step all source restrictions can be dropped for
+upper estimates, while requiring positive transitions.
+
+Fix the two increment vectors. The horizontal sum condition
+specifies a target residue modulo $b^d$. For a product term
+with $j$ uses of $Q_1$, the total weight of this residue is
+at most
+\begin{equation}\label{ls:prod}
+  \gamma^{-8\eta d} b^{-(d-m_0)}
+    (1+C\gamma)^{d-m_0-j} C^j (1/q)^{m_0}.
+\end{equation}
+Indeed use the one-digit estimates \eqref{lt:fixed} in
+increasing order of significance. For each past choice
+and carry the needed residue is prescribed, since $g$
+is invertible modulo $b$. The high factors after division
+give $q^{-2}$ per pair of sources, hence at most $1/q$
+at a prescribed sum residue. This proves the displayed
+bound by successive summation. It does not yet account
+for the second component of the payload sum.
+
+
+With all low sources fixed, the high factors can instead
+be bounded by $C_{m_0}q^{-m_0-2}$ when both components
+are specified. This uses the high source count in the
+proof of Lemma~\ref{ls:sum}, now simply weighted by
+$q^{-2m_0}$. For $0<\theta<1/2$ and $C\ge1$ we have
+\[
+ \sum_{0\le j\le\theta d}\binom dj C^j
+              \le (d+1)(e C/\theta)^{\theta d}.
+\]
+Hence the sum over the kept terms at the prescribed
+payload sum is at most
+\[
+ \frac{C_{m_0} h(d+1)}{M}
+   \exp\!\left(d\left[
+   8\eta\log(1/\gamma)+C\gamma+\theta\log(e C/\theta)
+              \right]\right).
+\]
+Take $\theta$ sufficiently small and then $\eta$ sufficiently
+small to get \eqref{ls:each}. Similarly the maximum entry
+is at most
+\[
+        \gamma^{-8\eta d}(C'/b)^{d-m_0}q^{-2m_0}
+\]
+by applying the one-residue bounds to each actual pair
+of states in the full expansion. In view of
+$M\sim24h q^2b^d$ and $\log q\sim ad$, this gives
+\eqref{ls:W} by taking $m_0$ sufficiently large.
+
+For the discarded terms, sum over all sources without
+fixing any residues. Each $Q_1$ now costs at most
+$C\delta$ by \eqref{lt:total}, each $Q_0$ at most
+$1+C\gamma$ by summing \eqref{lt:fixed}, and the remaining
+factors at most one. Thus the discarded weight for the
+two specified increments is at most
+\[
+        \gamma^{-8\eta d} 2^d(1+C\gamma)^d
+                                      (C\delta)^{\theta d}.
+\]
+Since $\delta=\eta^{3/4}$, by decreasing $\eta$ at fixed
+$\theta$ before choosing $m_0$ this is at most
+$e^{-A_*d}$, proving \eqref{ls:drop}.
+Last, positive semidefiniteness and Cauchy--Schwarz with
+the constant one in the full $\mathcal Q$ form give
+\[
+    \sum_{e,e'\in\mathcal U}
+       \frac{\mathcal Q(e,e')}{\mathcal T(x,z)\mathcal T(y,z')}
+          \ge\left(\sum_{e\in\mathcal U}
+                      \frac{P_d(x,z)}{\mathcal T(x,z)}\right)^2
+          =q^{-2d}|\mathcal U|^2.
+\]
+Summing the loss \eqref{ls:drop} over at most $J^2$ ordered
+shift pairs gives \eqref{ls:psd}. The restricted matrix itself
+need not be positive semidefinite.
+\end{proof}
+
+
+\subsection{Application to the induced progression construction}
+
+\begin{proof}[Proof of Theorem~\ref{ls:main}]
+Keep all choices from Section~\ref{sec:horizontal-gap}
+except as modified here. With $a=(\log2)/2$, take fixed
+$r=8$ and $\beta>0$ small enough that
+$(r+2)\beta<\epsilon\sqrt a$, using
+$Q=\lceil\exp(\beta\sqrt{\log M/a})\rceil$ for the palette.
+Here $Q$ denotes the palette parameter, unrelated to the
+matrix in Lemma~\ref{lt:couple}.
+The same choice of $M$ in terms of $N$ applies. Thus
+\begin{align}
+ \log J&=(r\beta+o(1))d,&
+ \log R&=((r+2)\beta+o(1))d,\label{ls:tag}\\
+ \log(N/n)&=(B_*+o(1))d,&
+ B_*&=\log2+2a+(r+2)\beta .\label{ls:size}
+\end{align}
+The formula using $n=|D_*|$ needs only $n\ge0.9q^d$.
+
+Choose $A_*>2r\beta+2B_*+1$ and
+$0<\omega<(r-2)\beta/2$. Apply Lemma~\ref{ls:fixed}
+simultaneously for all the finitely many interior rows,
+taking $\eta$ small enough also that
+\begin{equation}\label{ls:budget}
+            8\eta\log2+\omega<(r-2)\beta .
+\end{equation}
+Take $m_0$ as in the lemma, increasing it for the original
+kernel $K$ so that $\max K\le e^{-A_*d}/M$ as well.
+All constants from now on may depend on these choices.
+
+\paragraph{The edge samples.}
+Independently for each label $u$ of the palette, draw the
+increment vector $w$ with law $\pi^{\otimes d}$ and one
+uniform color among the $B$ height colors from
+Section~\ref{sec:horizontal-gap}. Consider pairs with
+$x,z=x+w\in D_*$ of this color, meaning that the increment
+$H_z-H_x$ has this color. Declare such a pair valid with
+probability
+\[
+    \frac{\mathcal T(x,z)}{C_*\pi^{\otimes d}(w)},\qquad
+                   C_*=2^{4\eta d}.
+\]
+This is at most one by \eqref{lt:dom} and \eqref{ls:trim}.
+The validity draws can be taken conditionally independent.
+Thus the probability of any given ordered pair being valid
+at this label is $\rho\mathcal T(x,z)$ with
+$\rho=1/(B C_*)$. In particular \eqref{ls:tag},
+\eqref{ls:budget} and $\log B=o(d)$ give
+\begin{equation}\label{ls:rates}
+    J^2\rho^2 e^{-\omega d}/R\gg(\log N)^{10},\qquad
+                     J\rho^2\gg(\log N)^{10}.
+\end{equation}
+Since $\max_w\pi^{\otimes d}(w)=(m+1)^{-d}$
+and $\log J=O(d)$, all increments are nonzero and
+pairwise distinct even up to sign with probability
+tending to one.
+
+Use the argument of Lemmas~\ref{sg:tensor}
+and~\ref{sg:kernel} to obtain the graph. Here are the
+parameters for its application. The mean symmetric
+candidate matrix at one label is $2\rho\mathcal T$
+restricted to $D_*$. Matrices at distinct labels are
+independent, with row sums at most two. Thus centering
+each adjacency matrix or each diagonal matrix of row
+sums gives the operator bounds
+$O(\log n\sqrt J)=o(J\rho)$ for the respective sums
+with probability tending to one, by the trace proof in
+Lemma~\ref{sg:kernel}. The shared color within one label
+does not enter this argument. Moreover
+\[
+ \sum_{x,z\in S}\mathcal T(x,z)\ \begin{cases}
+       \ge |S|^2/q^d\ge n/10,& |S|\ge2n/5,\\
+       \le 2^{-2000}|S|,& |S|\le c_\eta n
+       \end{cases}
+               \qquad(S\subseteq D_*),
+\]
+for a sufficiently small fixed $c_\eta>0$. For the first
+line use $n\ge0.9q^d$ and positive semidefiniteness on
+the full product. For the second apply
+Lemma~\ref{sg:tensor} to $T$, using \eqref{lt:dom},
+the spectral gap proved there and $\max T\le2/(m+1)$.
+This verifies all graph estimates with maximum degree
+bound $4J\rho$ before thinning. With the same independent
+thinning at probability $p=25/(J\rho)$, the deletion
+argument gives with probability bounded below a graph
+with $n'\ge0.99n$, at most $100n$ edges, maximum degree
+at most $1000$, independence number below $2n/5$ and
+\eqref{eq:sg-local} up to order $c_\eta n$.
+
+
+\paragraph{Bound at each sum.}
+For an interior row of the opposite side use the weights
+$\mathcal W(e,e')$ of Lemma~\ref{ls:fixed} on the endpoint
+pairs. The corner rows $i=0,l$ continue to use $K(x,y)$
+and $K(z,z')$, respectively. For fixed labels $u,v$
+and given payload sum, let $Z_{uv}$ be the sum of the
+weights over valid candidates at those labels with the
+given sum. In every row
+\begin{equation}\label{ls:cap}
+    Z_{uv}\ll e^{\omega d}/M,\qquad
+             \mathbb E Z_{uv}\ll \rho^2/M\quad(u\ne v).
+\end{equation}
+For interior rows the first bound is \eqref{ls:each},
+and independence for distinct labels gives the second
+bound by \eqref{ls:W} and \eqref{ls:mass}, since the two
+transition factors from the validity probabilities cancel
+their denominators. For $i=0$ with the increments fixed,
+each pair of sources determines both candidates. Thus
+\eqref{dg:cap} suffices for the first bound. For the second,
+summing the transition probabilities over all possible
+targets costs at most one at each source, so \eqref{dg:cap}
+again suffices. For $i=l$ use symmetry to sum instead over
+sources.
+
+The concentration proof of \eqref{dg:edges} applies with
+\eqref{ls:cap} and \eqref{ls:rates}. Indeed for a fixed
+label sum there are $O(J^2/R)$ ordered pairs of labels,
+and after identifying reversed orders and leaving out
+the one possible equal-label pair, all their variables
+are independent. The total expectation on distinct pairs
+is $O(J^2\rho^2/(MR))$, which is greater in scale than
+the bound on one summand by a factor
+$\gg(\log N)^{10}$. Thus the simultaneous upper bound
+$O(J^2\rho^2/(MR))$ holds with probability tending to one,
+including the equal-label contribution. For the thinning
+step the distinct unordered candidate pairs at a fixed
+label sum and payload sum again form a matching, by
+injectivity at fixed label. Each weight is at most
+$e^{-A_*d}/M=o(1/(MR(\log N)^{10}))$. This also takes
+care of the possible single self-pair. We obtain
+the upper bound $O(1/(MR))$ at every such sum after
+thinning, with probability tending to one. The estimates
+persist under deletions.
+
+\paragraph{The lower bound on all subsets.}
+Use the same arithmetic encoding and choose the independent
+root labels as in Sections~\ref{sec:spread-gap}
+and~\ref{sec:horizontal-gap}. The induced progression proof
+in the latter only used the common shift and the common
+height color, so applies here. For a subset $U$ in an
+interior row on the opposite side, \eqref{ls:psd} applies
+to its endpoint pairs. Indeed a directed pair determines
+its label by distinctness of the shifts. If $|U|\ge n^2/N$,
+then
+\[
+  q^{-2d}|U|^2 \ge 0.9^2(n/N)^2
+       \gg J^2 e^{-A_*d}
+\]
+with the ratio tending to infinity by \eqref{ls:size}
+and the choice of $A_*$. Hence the ordered pairs from
+$U$ have total weight at least $c|U|^2/n^2$.
+All lower coordinates of the integer code add without
+carry. The preceding cap at each label and payload sum
+therefore gives $|U+U|\gg N|U|^2/n^2$. If $|U|<n^2/N$,
+the same conclusion follows from $|U+U|\ge |U|$.
+The other rows satisfy this bound as before by
+\eqref{dg:kernel} and the estimates for the random
+root labels. Taking a largest row intersection extends
+it to every subset of the full construction.
+
+The rank calculation and extraction of a piece with
+crossing matchings in Theorem~\ref{dg:main} now apply
+at order $\lfloor c_\eta n\rfloor$, yielding $n_W\asymp n$.
+The argument of Corollary~\ref{dg:match} applies without
+change. Finally by \eqref{ls:size} and $\log N\sim ad^2$,
+\[
+      \frac{\log(N/n_W)}{\sqrt{\log N}}
+          =c_{\rm B}+(r+2)\beta/\sqrt a+o(1).
+\]
+The added constant is strictly between zero and $\epsilon$.
+This proves the theorem, including $n_W=o(r_k(N))$ by
+\eqref{pb:size}.
+\end{proof}
+

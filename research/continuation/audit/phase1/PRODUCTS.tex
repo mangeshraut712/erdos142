@@ -1,0 +1,238 @@
+\section{Products of tests from a large family}\label{ph:prod}
+
+We give a different way to combine tests at the same physical
+scale. It uses many provisional candidates but only a small number
+of lists in any actual restriction. The cost of this approach
+appears in the order of the moment in the cheaper alternative.
+
+\subsection{A finite selection lemma}
+
+Write $[f]$ for uniform integration on a finite abelian group divided
+by a positive constant $\beta$. Take $\varphi\ge0$, $[\varphi]=1$.
+All convolutions use probability laws, so that
+$f*\nu(x)={\rm E}_{y\sim\nu} f(x-y)$. Assume
+\[
+ m\ge1\ \text{integral},\quad T\ge1,\quad
+ p\ge10^4mT,\quad N=\lceil\exp(10mT)\rceil .
+\]
+For $1\le i\le N$ let $X_i(t)$, $0\le t\le m$ integral, be
+nonnegative functions bounded by $e^T$. Suppose
+\[
+     [\varphi X_i(0)]\ge1,\qquad [X_i(t)]\le e^{-.04}.
+\]
+For each nonempty set $A$ of at most $m$ indices let $W_A$ be
+a nonempty subset of the group. Assume
+\begin{enumerate}
+\item There are nondecreasing positive numbers $v_i(t)$ with
+$v_i(m)/v_i(0)\le1+10^{-12}$ such that for each $i\in A$,
+$y\in W_A$ and $t<m$,
+\[
+     v_i(t)X_i(t)(x)\le v_i(t+1)X_i(t+1)(x+y)
+                    \qquad\text{for all }x.
+\]
+\item For $j>\max A$, $|A|<m$ and $t<m$,
+\begin{equation}\label{ph:prodtest}
+       [ ( X_j(t)*\mu_{W_A} )^p ]^{1/p}\le e^{-.0378}.
+\end{equation}
+\end{enumerate}
+Then for some $A$ with $|A|=m$,
+\begin{equation}\label{ph:prodgain}
+       \log\|\varphi*\nu\|_\infty\ge .035m
+       \qquad\text{for every law }\nu\text{ on }W_A .
+\end{equation}
+
+\paragraph{Proof.}
+Jensen for the law with density $\varphi$ relative to the bracket
+measure gives
+\[
+   \left[\varphi\left(\frac1N\sum_{i=1}^N X_i(0)\right)^m\right]\ge1.
+\]
+The terms with a repeated index contribute at most
+$\binom m2 e^{mT}/N\le .001$. For $m\ge2$ this follows from
+$m^2\le e^{2m}$, and for $m=1$ there are no such terms. Thus
+there is an $m$-element $A$ with
+$[\varphi\prod_{i\in A}X_i(0)]\ge .999$.
+
+Put $I_S(t)=[\prod_{i\in S}X_i(t)]$ for nonempty $S$.
+We claim that $I_A(1)\le e^{-.037m}$. Remove the indices in
+decreasing order. If $|S|\ge2$, take $j=\max S$ and $B=S\setminus\{j\}$.
+Translate the factors indexed by $B$ using the first assumption and
+average the translation over $W_B$. Changing the variable in the
+integral gives
+\[
+ I_S(t)\le
+ \left(\prod_{i\in B}\frac{v_i(t+1)}{v_i(t)}\right)
+ \left[\left(\prod_{i\in B} X_i(t+1)\right)
+                  (X_j(t)*\mu_{W_B})\right].
+\]
+By H\"older and \eqref{ph:prodtest}, the last bracket is at most
+\[
+       \exp(-.0378+|B|T/p)\,I_B(t+1)^{1-1/p}.
+\]
+The singleton bound is $e^{-.04}$. Starting at $t=1$, all
+applications have $t<m$. The volume ratios enter with powers at
+most one and their unweighted product telescopes separately for
+each $i$, costing at most $(1+10^{-12})^m$. The losses in the
+exponents are controlled by $|B|T/p\le10^{-4}$ and
+$(1-1/p)^j\ge1-m/p\ge .9999$ for $0\le j<m$.
+This proves the claim. Finally translate all the factors at once,
+using any law $\nu$ on $W_A$. We get
+\[
+    .999\le (1+10^{-12})^m
+         \left[(\varphi*\nu)\prod_{i\in A} X_i(1)\right]
+       \le (1+10^{-12})^m e^{-.037m}\|\varphi*\nu\|_\infty .
+\]
+Taking logs yields \eqref{ph:prodgain}.
+
+\subsection{Application to comparing shift costs}
+
+We spell out dependence on the private 13 December notes CB and
+\emph{Selecting shifts with two separate costs} (TC). Work in the
+local setting of TC Section 4. More explicitly, take a regular
+$B=B(\Gamma,v)$ in an odd cyclic group, use $\beta=|B|/|G|$ and
+$[\varphi]=1$, $0\le\varphi\le e^L$, supported on $B$. Use
+$\delta_0=.001$, $\varepsilon=10^{-12}$,
+$R_*=\lceil L^{20}\rceil$, $\lambda=\varepsilon/(100R_*)$ in the
+regularity convention of Section~\ref{ph:transfer}, and initial
+rank at most $L^{10}$. Take
+$V_o=B(\Gamma,w_o)$ regular with $L^{-C}v\le w_o\le\lambda v/8$
+for fixed $C$. Take the inner $V$ from TC Section 4 with
+parameter $\lambda/1000$, so
+\[
+ |V_o^+|\le2|V|,\qquad V^++B(\Gamma,\lambda w_o/10)\subset V_o .
+\]
+For a probability law $P$ put
+\[
+ Z(y,z)=[\varphi(\cdot-y)\varphi(\cdot-z)],\qquad
+ b_q(P)=({\rm E}_{y,z\sim P} Z(y,z)^q)^{1/q},
+\]
+using independent labels. Assume
+\[
+       L\le q\le10^5L\ \text{integral},\qquad b_q(\mu_V)\ge1.06.
+\]
+Use $m,T$ as above, $p=\lceil10^4mT\rceil\le L^{1/1000}$ and
+\[
+          H=10^8L^2,\qquad L^{3/2}\le J\le H,\qquad P_*=H^2/J .
+\]
+
+For sufficiently large $L$, some regular neighborhood $U$ gives
+a gain $g=\log\|\varphi*\mu_U\|_\infty$ at one of the following
+costs. As before, $h$ counts all added entries and $h_0$ the
+distinguished ones.
+\begin{align}
+ g&\ge .001/4,& h&\ll pJg\log L,&h_0&\ll pJg,\label{ph:producta}\\
+ g&\ge T,& h&\ll P_*g\log L,&h_0&\ll P_*g,\label{ph:productb}\\
+ g&\ge .035m,& h&\ll P_*mT\log L,&h_0&\ll P_*mT.\label{ph:productc}
+\end{align}
+The width comparisons are polynomial in $L$ with fixed exponents.
+Relations as in Section~\ref{ph:transfer} hold in one layer, except
+that \eqref{ph:productb} can require a second layer referring to
+the first one. In \eqref{ph:productc} the gain bound also holds for
+every law supported on $U$.
+
+\paragraph{Proof.}
+If for some $P$ on $V_o$ one has
+\[
+     \log[(\varphi*P)^p]>.001p+
+             \frac p{1000J}\log\big(|V_o^+|\max_y P(y)\big),
+\]
+CB Theorem 1 with $\Lambda=1000J/p$ gives \eqref{ph:producta}.
+Its lower price threshold holds eventually since
+$p^{181}\le L^{181/1000}$, $J\ge L^{3/2}$. Otherwise we have
+the hypothesis (9) of TC. Assume that \eqref{ph:productb} also
+fails.
+
+We shall construct $N$ candidates in order. For candidate $i$
+prescribe a prior $\rho_A=\mu_{W_A}$ for every set $A$ of at most
+$m-1$ previous indices, including the empty set. There are at most
+$(N+1)^m$ such sets, and $m\log(N+1)\le12m^2 T=o(J)$.
+We describe $W_A$ also when $|A|=m$, for the eventual conclusion.
+Use $\Gamma$ and the lists added by the candidates indexed by $A$
+only. On this list choose regular $D_A,W_A$ with
+\begin{itemize}
+\item widths of $D_A$ on $\Gamma$ at most $\lambda v/8$ and all
+widths of $W_A$ at most $\lambda/8$ times those of $D_A$,
+\item $W_A\subset B(\Gamma,\lambda w_o/10)$,
+\item on the entire list of each preceding $U_j$, $j\in A$,
+widths of $W_A$ at most $\lambda/(2m)$ times those of $U_j$.
+\end{itemize}
+Here $U_j$ denotes the neighborhood output by candidate $j$.
+Fixed inverse powers of $L$ on additions and such powers times
+$v$ on $\Gamma$, followed by regularizing multipliers, suffice
+because each candidate is constructed from $V$ at the original
+scale. Repetitions are allowed. The resulting width comparisons are
+independent of $N$.
+
+Each prior satisfies $q\log b_q(\rho_A)\le10^{-4}J$. For clarity,
+if this failed write $u_0=10^{-4}J/q\gg L^{1/2}$. CB Section 3 on
+$W_A$ gives $P\le e^{3qL}\mu_{W_A}$ with
+$\log[(\varphi*P)^2]\ge u_0-o(1)$, since $B+W_A\subset B^+$.
+A direct log gain $u_0/100$ on $D_A$ suffices. In its absence,
+averaging the integral over translates of $D_A^-$ gives $t$ with
+\[
+       \frac1{|D_A|}\sum_{x\in D_A^-}(\varphi*P)(t+x)^2
+           \ge\frac{1-\varepsilon}{1+\varepsilon}e^{u_0-o(1)} .
+\]
+Indeed all centers used are in $B+W_A-D_A^-\subset B^+$.
+Let $d=1+{\rm E}_{x\in D_A}\varphi(t+x)$ and
+$f=1_{D_A}(1+\varphi(t+\cdot))/d$. We have $f\le e^{L+1}$ and
+$2\log d\le .02u_0+2\log2$. Since $D_A^- -W_A\subset D_A$,
+the second-moment score of $f,P$ on $D_A,W_A$ with
+$\Lambda=L^2$ is at least
+$.98u_0-O(1)-3q/L\ge .9u_0$ eventually. By CB Theorem 1 and
+removing the background, the actual log gain is $\gg u_0$,
+with additional costs $O(L^2g\log L),O(L^2g)$.
+All costs from the preceding $A$ lists are
+$O(P_*mT\log L),O(P_*mT)$, and $mT=o(u_0)$. The original lists
+give one layer of relations and this last application gives at
+most one more. Thus either case would imply
+\eqref{ph:productb}.
+
+We can therefore apply TC Section 4 simultaneously to these
+priors at order $p$. Use the outer parameter in the final
+regularizing multiplier for every provisional output of TC's
+iteration, before evaluating the stopping test. The inner width
+requirements are unchanged, so the phase and support bounds hold
+for these outputs throughout. The outer cap has room since
+$P_*mT\log L=o(L^{10})$. More precisely, each call uses
+the original list and the prescribed laws, without copying their
+frequencies into its output. It gives $U_i$ with gain
+$.01\le g_i<T$, rank costs $O(P_*g_i\log L),O(P_*g_i)$ and a
+law $C_i$ on $V^+$. With $\widetilde C_i$ denoting reflection, put
+\[
+ Z_i=\varphi*C_i*\widetilde C_i*\mu_{U_i}^{*2},\qquad
+ b_i=[\varphi Z_i].
+\]
+Estimates (10)--(11) of TC give
+\[
+    \log b_i\ge .04,\qquad
+      [(\varphi*C_i*\rho_A)^p]^{1/p}\le e^{.002} b_i^{.005}
+\]
+for every prescribed $A$. This completes the construction.
+
+Write $U_i(t)$ for the set with all widths of $U_i$ increased by
+the factor $1+t\lambda/m$. Define
+\[
+ X_i(t)=\frac1{b_i}
+       \varphi*C_i*\widetilde C_i*\mu_{U_i}*\mu_{U_i(t)},\qquad
+ v_i(t)=|U_i(t)|.
+\]
+The fixed copy of $\mu_{U_i}$ ensures the cap $e^T$. We have
+$[\varphi X_i(0)]=1$, $[X_i(t)]=1/b_i$ and
+$v_i(m)/v_i(0)\le1+\varepsilon$. The narrow widths of $W_A$
+give $U_i(t)+W_A\subset U_i(t+1)$ for $i\in A$, proving the first
+assumption of the selection lemma by nonnegativity. For a test
+with $j>\max A$, convolution contraction and the bound above give
+\eqref{ph:prodtest} since $.002-.995\cdot.04=-.0378$.
+The lemma now gives $U=W_A$ and \eqref{ph:productc}. All retained
+lists were obtained at the original scale, so their relations
+combine in one layer.
+
+\paragraph{Remaining cost.}
+This argument obtains a linear joint gain in $m$ even when all the
+ratios $b_i e^{-g_i}$ are small. It uses a moment of order $mT$
+to control the integral of a product of the previous tests. The
+first alternative therefore carries a factor of order $mT$ in
+its rank cost. A gain from this method alone need not improve the
+interval exponent.
+

@@ -1,0 +1,276 @@
+\section{Nonprogressions forced by a small exact profile}
+\label{geom:profile}
+
+Fix $k\ge3$ and write $r_k(N)$ for the progression-free maximum in
+$[0,N)\cap\mathbb Z$. Let $e_k(B)$ count the unordered nontrivial
+$k$-term progressions in $B$. In this section set
+\[
+ r=r_k(N),\qquad b=\lceil\log_2(2N)\rceil,\qquad G=b^{4(k-1)},
+ \qquad \gamma=1/\lceil\log_2 k\rceil.
+\]
+For fixed $0<\eta\le1$ consider actual sets in the interval satisfying
+\begin{equation}\label{geom:pssmall}
+ B\subseteq[0,N)\cap\mathbb Z,\qquad
+ |B|=\lceil(1+\eta)r\rceil,\qquad e_k(B)\le2^k\eta rG .
+\end{equation}
+Any strict failure of $J(\eta)\ge2^k\eta$ gives such sets for
+unbounded $N$. We prove necessary conditions on them. The first
+is uniform in an arbitrary positive integer $d$, including $d=1$.
+
+For positive integers $d,L$ let $\mathcal W_{d,L}(B)$ consist of
+the $k$-element subsets of $B$ that are \emph{not} progressions in
+any order but admit an ordering $x_0,\ldots,x_{k-1}$ with
+\begin{equation}\label{geom:pswords}
+ \Delta^2x\in d\mathbb Z^{k-2},\qquad
+ 0<\|\Delta^2x\|_\infty\le 2d(L-1).
+\end{equation}
+Here $(\Delta^2x)_i=x_i-2x_{i+1}+x_{i+2}$.
+For a family $\mathcal H$ of $k$-sets write $D_s(\mathcal H)$
+for the maximum number of members containing the same $s$-set.
+
+\begin{theorem}[Balanced families at every admissible step]
+\label{geom:psmain}
+Assume \eqref{geom:pssmall}. For $N$ sufficiently large there are
+$c_\eta>0$ and $C_k<\infty$, independent of $N$, with the following
+property. Whenever
+\[
+ L\ge\exp\{C_k(\log b)^\gamma\},\qquad dL\le c_\eta N ,
+\]
+there is $\mathcal H\subseteq\mathcal W_{d,L}(B)$ satisfying
+\begin{equation}\label{geom:pscaps}
+ |\mathcal H|\gg_k\eta r T^{k-1},\qquad
+ D_s(\mathcal H)\le T^{k-s}\quad(1\le s\le k)
+\end{equation}
+for an integer $T$ with
+\[
+ L^{(k-2)/(k-1)}\exp\{-O_k((\log L)^\gamma+(\log b)^\gamma)\}
+ \le T\le L^{(k-2)/(k-1)} .
+\]
+If $L^{k-2}\ge 2^{k+3}G$, we can take
+$T=\lfloor L^{(k-2)/(k-1)}\rfloor$.
+In particular at
+$L=\lceil(2^{k+3}G)^{1/(k-2)}\rceil$ we obtain
+$\gg_k\eta rG$ distinct nonprogressions with all the bounds
+$D_s\ll_k b^{4(k-s)}$.
+\end{theorem}
+
+Any family in \eqref{geom:pscaps} contains
+$\gg_k\eta T^{k-1}$ pairwise edge-disjoint matchings, each of
+size $\gg_k\eta r$. Indeed greedily select matchings until at least
+half the edges have been used. Before then a maximal matching has
+size at least $|\mathcal H|/(2k T^{k-1})$, and no matching has size
+more than $|B|/k$.
+
+\subsection{An inequality with independent offsets}
+
+\begin{lemma}\label{geom:psoffsets}
+Let $B$ be any subset of $[0,N)\cap\mathbb Z$. Independently for
+each $x\in B$ draw a uniform integer $V_x$ from a prescribed $Q$-set
+$P_x\subseteq[0,L)$. Put
+\[
+ \tau=\sum_{\substack{x_i=a+is\in B\ (0\le i<k)\\s>0}}
+ \Pr\bigl(\Delta^2(V_{x_i})_{i=0}^{k-1}=0\bigr).
+\]
+Let $T$ be a sufficiently large integer depending from below only
+on $k$, with $T^{k-1}\le Q^{k-2}$.
+If $\mathcal H\subseteq\mathcal W_{d,L}(B)$ is maximal under the
+degree bounds in \eqref{geom:pscaps}, then
+\begin{equation}\label{geom:psoffsetbound}
+ |B|-r_k(N+d(L-1))\le
+ \tau+O_k\left(\frac{T|B|}{Q}
+            +\frac{|\mathcal H|}{T^{k-1}}\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $Z=|\mathcal H|$. Call an $s$-set full if it belongs to
+$T^{k-s}$ members of $\mathcal H$. The number of full $s$-sets
+is at most
+\begin{equation}\label{geom:psfull}
+                       \binom{k}{s}Z/T^{k-s}.
+\end{equation}
+Every member of $\mathcal W_{d,L}(B)$ contains a full set.
+This also holds for members of $\mathcal H$ by taking $s=k$.
+
+Partition $B$ by $x\bmod d$ and $\lfloor x/(dL)\rfloor$.
+In a part of size $m\ge T$, all but $O(m^2)$ of the
+$\binom{m}{k}$ subsets of size $k$ lie in $\mathcal W_{d,L}(B)$,
+since its span is at most $d(L-1)$ and an ordinary progression
+is determined by two successive terms. Thus $\gg_k m^k$ such
+sets must be covered. A full $s$-set in the part covers at most
+$m^{k-s}$ of them. Divide by $m^{k-1}$ and sum over these parts.
+Each full $s$-set is counted at most once, with weight
+$m^{1-s}\le T^{1-s}$. By \eqref{geom:psfull} we can delete all
+parts of size at least $T$ at a total cost $O_k(Z/T^{k-1})$.
+Delete the full singletons at this cost as well. Denote the remaining
+set by $B_0$.
+
+Map each $x\in B_0$ to $Y_x=x+dV_x$. Two inputs whose images
+coincide lie in the same residue modulo $d$ at distance less than
+$dL$. There are at most $3T$ such candidates per input, and a given
+pair collides with probability at most $1/Q$. Thus the expected
+number of pairs is $O(T|B|/Q)$. We next bound the expected number
+of $k$-sets in $B_0$ whose images are $k$ distinct terms of a
+progression.
+
+For a source progression $x_i=a+is$ with $s>0$, preservation in
+the given order or its reversal costs at most its term in $\tau$.
+For any other permutation $\sigma$ there is an index $i$ with
+\[
+                  0<|u|=|(\Delta^2\sigma)_i|\le2(k-1).
+\]
+Indeed a permutation with zero second differences is increasing
+or decreasing. For the images in order $\sigma$ to form a progression,
+$d\mid us$ and $s\le2d(L-1)$. Given $a$ and $u$, the second
+source site $a+s$ lies in at most $|u|$ residues modulo $d$, each
+meeting at most three consecutive blocks of length $dL$. There are
+$O_k(T|B|)$ candidate progressions in all. For a fixed order the
+first two images prescribe every other image, with probability
+at most $Q^{-(k-2)}$ for all the required values. Nonmonotone
+orders therefore cost $O_k(T|B|/Q)$ in expectation.
+
+Every other source $k$-set in question satisfies
+\eqref{geom:pswords} by the image equations. It must contain a
+full $s$-set $S$ with $s\ge2$. Fix $S$ and fix an assignment of
+its sites to $s$ distinct positions in an image progression.
+Expose the images of two of them, thereby determining all the
+target values. The remaining $s-2$ assigned sites meet their
+targets with probability at most $Q^{-(s-2)}$. At each of the
+$k-s$ other positions a target $y$ has at most $3T$ potential
+inputs, since $x\equiv y\pmod d$ and $0\le y-x<dL$.
+For each choice of distinct inputs outside $S$ the probability
+of all these further requirements is at most $Q^{-(k-s)}$.
+Thus the expected number of completions for $S$ is
+$O_k(T^{k-s}/Q^{k-2})$. By \eqref{geom:psfull} the total additional
+cost is $O_k(Z/Q^{k-2})$.
+
+For one outcome the total cost is at most its expectation.
+Delete a point of each colliding pair and of each source set
+counted above. The images of the remaining sites are distinct and
+progression-free in $[0,N+d(L-1))$. This proves
+\eqref{geom:psoffsetbound}.
+\end{proof}
+
+\subsection{Length and palette choices}
+
+Choose a fixed positive integer $m$ with $r_k(m)\ge8/\eta$,
+possible by taking powers of two in a long interval.
+For $w=\lfloor N/(2m)\rfloor$,
+\begin{equation}\label{geom:pslength}
+ r_k(N+w)\le r+r_k(w)\le r+\eta r/8 .
+\end{equation}
+Indeed the no-carry product with map $(a,b)\mapsto a+2wb$ on
+$[0,w)\times[0,m)$ gives $r_k(w)r_k(m)\le r$.
+Each low second difference lies strictly between $-2w$ and $2w$,
+so a progression in the product forces progressions or constants
+in both factors. We may use $c_\eta=1/(2m)$.
+
+Call a prime $p>2k$ good for $B$ when at most $\eta r/8$ of
+its progressions have step divisible by $p$. For
+\eqref{geom:pssmall},
+\begin{equation}\label{geom:psprimes}
+ \sum_{\substack{p>2k\\p\ {\rm not\ good}}}\log p
+ \le 2^{k+3}G\log N ,
+\end{equation}
+since the distinct prime factors of each step contribute at most
+$\log N$. In particular there is a good prime $p\le Gb^2$ for
+large $N$, by Chebyshev's estimate for $\sum_{p\le X}\log p$.
+
+\begin{proof}[Proof of Theorem~\ref{geom:psmain}]
+If $L^{k-2}\ge2^{k+3}G$ take all offsets from the full interval,
+so $Q=L$. The first two offsets prescribe the rest for any event
+in $\tau$. Hence $\tau\le e_k(B)/L^{k-2}\le\eta r/8$.
+
+For the other scales choose a good $p\le Gb^2$. There is a
+coloring of $\mathbb F_p$ with
+\[
+ a\le\left\lceil\frac{p(1+\log p)}{r_k(\lfloor p/2\rfloor)}\right\rceil
+      \le\exp\{O_k((\log b)^\gamma)\}
+\]
+colors in which no nonconstant length-$k$ progression is
+monochromatic. Indeed a progression-free set in
+$[0,\lfloor p/2\rfloor)$ has no such progression modulo $p$,
+by lifting second differences. The displayed number of independent
+uniform translates leaves fewer than one uncovered site in
+expectation. Assign each site to one covering translate. Here and
+below the only construction estimate used is
+$\log(u/r_k(u))=O_k((\log u)^\gamma)$, the standard Rankin
+bound, also obtained from the integer transfer in the section
+on periodic errors.
+
+Take a progression-free subset of $[0,L)$ of size $r_k(L)$ and
+assign disjoint parts of size $Q=\lfloor r_k(L)/a\rfloor$ to the
+colors. Each $P_x$ is the part for the color of $x\bmod p$. A
+progression of offsets must be constant. This forces all its
+colors to agree, so only source steps divisible by $p$ can contribute
+to $\tau$. Again $\tau\le\eta r/8$.
+The stated lower bound on $L$ with $C_k$ sufficiently large gives
+$Q\to\infty$ uniformly and
+\[
+ Q\ge L\exp\{-O_k((\log L)^\gamma+(\log b)^\gamma)\}.
+\]
+In both cases take $T=\lfloor Q^{(k-2)/(k-1)}\rfloor$.
+Since $T/Q=o(1)$ and $|B|\le3r$, the assertion follows from
+\eqref{geom:psoffsetbound} and \eqref{geom:pslength}.
+\end{proof}
+
+\subsection{Separate matchings with specified modular data}
+
+A different deformation gives individually specified families when
+$d$ is a multiple of a good prime. Write $[z]_q$ for the least
+nonnegative representative modulo $q$.
+
+\begin{proposition}\label{geom:pstags}
+Assume \eqref{geom:pssmall}. Let $p$ be any good prime, $p\mid d$,
+$q=p^j$ with $j\ge1$, and $d(q-1)\le c_\eta N$.
+For each nonzero $c=(c_2,\ldots,c_{k-1})\in
+(\mathbb Z/q\mathbb Z)^{k-2}$ there is a matching of size at least
+$3\eta r/(4k)$ in $\mathcal W_{d,q}(B)$, with the following
+additional property. Its members can be ordered so that
+$r_i=[x_i]_p$ form a nonconstant progression modulo $p$ and
+\begin{equation}\label{geom:pstagid}
+ -\frac{\Delta^2 x}{d}\equiv
+ \Delta^2\left(\sum_{a=2}^{k-1}c_a r_i^a\right)_{i=0}^{k-1}
+ \pmod q .
+\end{equation}
+The $q^{k-2}-1$ matchings are pairwise edge-disjoint.
+\end{proposition}
+
+\begin{proof}
+Put $u_c(z)=[\sum_{a=2}^{k-1}c_a z^a]_q$ and map
+$x\mapsto x+d u_c([x]_p)$. This preserves residues modulo $p$
+and translates within each residue, so it is injective.
+Image progressions with constant residue arise from at most $\eta r/8$
+old progressions. In every other image progression the residues are
+distinct and satisfy the stated condition. The higher coefficients
+in \eqref{geom:pstagid} are uniquely determined. Indeed the square
+matrix with columns
+\[
+                 1,\ i,\ r_i^2,\ldots,r_i^{k-1}
+\]
+is invertible modulo $p$ by the Vandermonde formula and the nonzero
+residue step, hence invertible modulo $q$. A sequence with zero
+second differences modulo $q$ is affine in $i$ there.
+Consequently the right side of \eqref{geom:pstagid} is nonzero
+and determines $c$.
+
+The order of a given set of these residues as a progression is
+unique up to reversal. Normalize one order to $0,\ldots,k-1$
+by an affine transformation modulo $p$. Another is a permutation
+whose second differences are multiples of $p$ of absolute value
+at most $2(k-1)<p$. Thus it is increasing or decreasing.
+This rules out ordinary source progressions in any order, and
+reversing the order leaves \eqref{geom:pstagid} equivalent.
+It also proves disjointness across different $c$.
+Select a maximal matching among these nonconstant-residue
+progressions in the image. Deleting its vertices and one point of
+each constant-residue progression leaves a progression-free set.
+By \eqref{geom:pslength} the matching must have the claimed size.
+\end{proof}
+
+For $k=3$ the label is just $-\Delta^2x/(2dh^2)\bmod p$
+when $q=p$ and $h$ denotes the residue step. These conclusions
+force many prescribed \emph{nonzero} errors under
+\eqref{geom:pssmall}. They do not bound the number of zero errors
+at the target scale or produce an infinite family of sets satisfying
+\eqref{geom:pssmall}.

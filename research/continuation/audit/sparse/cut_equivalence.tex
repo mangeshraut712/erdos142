@@ -1,0 +1,544 @@
+% Private mathematical fragment, after indistinguishable.tex.
+\section{A cut criterion equivalent to local accuracy on induced sets}
+\label{sec:cut-criterion}
+
+Fix $k\ge3$, let $r=r_k(N)$, and use increasing $k$-term
+progressions as a relation on $W\subseteq[N]$. Write $H(W)$ for
+the simple graph joining every two distinct sites of a common
+progression in $W$. A deletion in this graph normally retains
+the pair even if a third site of its witnessing progression has
+been deleted. We state explicitly where this convention can be
+changed.
+
+\paragraph{Equivalence.}
+Each of the following assertions is equivalent to all the others.
+In every assertion take \emph{all} fixed integers $D\ge1$ and
+\emph{all} fixed $\delta>0$, then let $N\to\infty$. The estimates
+are uniform over all $W\subseteq[N]$ of maximum induced
+\emph{progression} degree at most $D$. Write $m=\lfloor\delta r\rfloor$.
+\begin{enumerate}
+\item One can delete $o(r)$ sites from $H(W)$ leaving every
+connected component of size at most $m$.
+\item The same conclusion holds if one recomputes the progression
+relation after deletion and takes its graph.
+\item $P_m(W)=\alpha(W)+o(r)$ for the local rank bound.
+\item The maximum for the consistent distributions with moment
+matrix \eqref{sd:psd} at order $m$ is $\alpha(W)+o(r)$.
+\item Two such sets agreeing on every sentence with counting
+quantifiers in at most $m$ variables have independence numbers
+differing by $o(r)$.
+\item Two such sets agreeing on the counts of all test systems
+admitting tree bags of at most $m$ variables, in the sense of
+Section~\ref{sec:same-deck}, have independence numbers differing
+by $o(r)$.
+\end{enumerate}
+In 5 and 6, $o(r)$ accuracy can in fact be replaced by
+isomorphism of the two relations for all sufficiently large $N$.
+The proof will also show that if 1 fails, then 3--6 fail
+simultaneously on a pair with the same induced counts through
+$m$. We make no converse claim about induced counts alone.
+
+In 3--6 one may replace the quantifier over $D$ by the single
+degree bound $D_*=1002\cdot1024$. The cut condition is about
+sets on the scale of the actual interval extremum. A degree
+bound $D$ gives $|W|\le(D+1)r$ by greedy coloring, since each
+vertex being colored has at most $D$ colors forbidden by
+previously colored vertices in its incident progressions.
+The criterion neither asserts that such a cut always exists
+nor equates an error on an induced set with an error of the
+same size on the full interval.
+
+\subsection{Using the cut}
+
+The implication $1\Rightarrow2$ is immediate. Under 2 sum
+the rank inequalities on the remaining components, then bound
+each deleted site's weight by one. Since the surviving ranks
+add to the independence number of the remaining relation, this
+proves 3. Singleton marginals give $3\Rightarrow4$.
+
+Here is a direct proof for 5 and 6. Under 2 take an ordered
+list $X$ of $b=o(r)$ distinct deleted sites in the first set,
+using $\delta/2$ in that condition. Every component of the
+remaining relation has size at most $l=\lfloor\delta r/2\rfloor$.
+Let $n=|W|$, which is the same for both sets by either kind of
+agreement. Record the induced relation on $X$ and the multiset
+of types of components together with $X$, identifying the
+members of $X$ by their position in the list. For this argument
+use the deletion in 1, which retains pairs, or else enlarge
+the component graph in 2 as follows. Remove also all vertices
+of every old progression hit by the initial deletion. There are
+at most $(1+(k-1)D)b$ removed sites in total. Every old pair
+among sites surviving this enlarged deletion belongs to a
+progression avoiding the initial deletion, so every remaining
+component for the old pairs has size at most $l$. Replace $X,b$
+by the enlarged list and its size, and record the data just
+described using the old pairs. Thus $2\Rightarrow1$ as well.
+No old progression involves two different components outside
+$X$, even when that progression meets $X$.
+
+The data for this list can be required by a counting sentence
+with at most $b+l+k\le m$ variables for large $N$. Name the list,
+require its induced type, and for each possible component type
+require the appropriate number of sites outside $X$ that
+belong to a component of that type. To test a site, quantify a
+distinct ordered list of at most $l$ sites outside $X$ including
+it, require the type on their union with $X$, and exclude a
+progression touching the list and also touching its complement
+outside $X$. The types used have connected graph on the non-list
+part relative to the distinguished $X$, meaning that pairs
+there can be witnessed using $X$. These tests count every site
+of each such component and no others. The required counts sum
+to $n-b$, so all components are accounted for. Finding the same
+data in the second set gives an isomorphism by matching lists
+and then components.
+
+For 6 the test-system counts also determine the number of
+ordered lists $X$ realizing these data. We give the argument
+to avoid a need for any correspondence theorem about counting
+logics. For each connected component type on $u\le l$ ordinary
+sites and the distinguished list, count ordered injective
+realizations at $X$ closed to the outside as above. This is
+the required component multiplicity times a positive integer,
+the number of permutations of the ordinary sites preserving the
+type at the fixed list. With the ordinary sites named, count
+the offending progressions, say $v$, so $0\le v\le n^k$.
+The number $v$ is a sum of test counts with $k$ further variables,
+by expanding the Boolean condition on equality, membership of
+the tuple in the relation and whether it has the specified
+intersections. The indicator of $v=0$ is
+$\prod_{j=1}^{n^k}(1-v/j)$. Products of these counts use separate
+new variables, with a child bag for each factor attached to the
+bag of $X$ and the $u$ sites. After summing over those $u$ sites
+we have the count of closed realizations. Interpolate again on
+$\{0,\ldots,n^u\}$ to indicate that this count has the desired
+value. Products now use separate component bags at the central
+bag $X$. Include the type constraints on $X$ and sum over it.
+This expresses the requested number as a linear combination of
+system counts with bag size at most $b+l+k$. In the first set
+it is positive, proving the claim for 6.
+
+
+\subsection{From the absence of a cut to parity equations}
+
+Suppose 1 fails for some fixed $D,\delta$. On an unbounded
+sequence of $N$ take sets $W$ for which at least $\eta r$ sites
+must be deleted, with $\eta>0$ fixed. Put $d=(k-1)D$,
+$\epsilon=\eta/(4(D+1))$, reducing $\eta$ if necessary so that
+$0<\epsilon<1$. Repeatedly in the remaining graph take a nonempty
+set of size at most $\delta r$ with at most $\epsilon$ times its
+size in outside neighbors. Retain it as an isolated piece, delete
+these neighbors, and continue on the rest. The total deletions so
+far are at most $\eta r/4$. When this is no longer possible the
+remainder $Y$ has $n\ge\eta r/2$ vertices, since otherwise we
+could delete it all too. In the graph $J=H(W)[Y]$ every
+nonempty set $S$ of size at most $\delta r$ has more than
+$\epsilon|S|$ outside neighbors. We retain the whole original $W$
+for later use in witnessing pairs.
+
+We need a graph satisfying \eqref{sd:host} on a subset of $Y$,
+whose edges can be routed over a bounded number of steps of $J$.
+Write $\mathcal L$ for the unnormalized graph Laplacian of $J$
+and set $P=I-\mathcal L/(2d)$. This symmetric stochastic matrix
+is positive semidefinite since
+$\sum_{xy\in E(J)}(f_x-f_y)^2\le2d\sum_x f_x^2$.
+For $f$ supported on at most $\delta r$ sites, integrating
+the edge boundaries of the level sets of $|f|^2$ gives
+\[
+ \epsilon\sum_x f_x^2
+ \le\sum_{xy\in E(J)}\big|f_x^2-f_y^2\big|
+ \le\left(\sum_{xy\in E(J)}(f_x-f_y)^2\right)^{1/2}
+       \left(2d\sum_x f_x^2\right)^{1/2}.
+\]
+Every principal submatrix of $P$ on at most $\delta r$ sites
+therefore has norm at most $1-c$, $c=\epsilon^2/(4d^2)$.
+
+Choose a fixed integer $p\ge1$ with $(1-c)^p\le\xi=2^{-2000}$.
+Put
+\[
+ K=P^p,\qquad a=\min\{1,\delta/((D+1)(d+1)^p)\}.
+\]
+For $|S|\le an$, its closed $p$-step neighborhood has size at
+most $\delta r$. Powers up to $p$ between sites of $S$ can be
+computed on this neighborhood. Hence
+$\sum_{x,y\in S} K(x,y)\le\xi |S|$. In particular, for large
+$n$, each entry of $K$ is at most $2\xi$, and the diagonal
+entries are at most $\xi$.
+
+Retain each unordered pair of distinct sites $x,y$ independently
+with probability $50K(x,y)$. The expected edge count is between
+$25(1-\xi)n$ and $25n$ with variance at most $25n$. The expected
+sum of the degrees at sites of degree above $1000$ is at most
+$50n(50e/1000)^{1000}$ by testing each edge and the number of
+additional edges at an endpoint. For a connected set of
+$s\le an$ sites having more than $1.02s$ edges, count a rooted
+plane spanning tree. There are at most $4^{s-1}$ shapes by
+recording its depth-first traversal. For a given shape, the sum
+over injective placements of the probabilities of retaining the
+tree is at most $n50^{s-1}$, by summing one leaf at a time.
+The remaining edges on these sites have conditional mean at most
+$25\xi s$. Their probability of numbering at least $0.02s$ is
+at most $(25e\xi/0.02)^{0.02s}$ by the elementary exponential
+moment bound for sums of independent Bernoulli variables.
+Consequently the expected number of sites marked by all such
+violations is bounded by
+\[
+ n\sum_{s\ge1}s\,200^{s-1}(25e\xi/0.02)^{0.02s}<10^{-6}n.
+\]
+With positive probability there are between $23n$ and $27n$
+edges, removing the sites of degree above $1000$ costs at most
+$n$ edges and $0.001n$ sites, and at most $0.001n$ sites were
+marked by the connected-set test. Deleting the latter costs at
+most another $n$ edges. Summing over components handles arbitrary
+small sets. Thus the surviving graph $G$ satisfies
+\eqref{sd:host}, and each edge has a route of length at most $p$
+in $J$, allowed to use sites deleted from the sample.
+
+Use the equations, the two right-hand sides and the graphs
+$G_0,G_c$ of Section~\ref{sec:same-deck}, with $q=1024$,
+$n'$ surviving sites and $R\le101q^2 n$ ordered adjacent pairs.
+For each such pair take a private graph path of length
+$l=2p+1$. Its ends are the two original graph vertices. A graph
+vertex $(x,b)$ is anchored at $x$. Anchor the internal path
+vertices successively along the chosen route in $J$ with
+stationary steps appended to reach length $l$, using the same
+routes for all labels, and only stationary steps for a pair
+at the same anchor. Each consecutive pair of this graph path
+is called a link. The two directions of an original graph edge
+have entirely separate private vertices.
+
+Decorate each oriented link by the three-progression construction
+of Section~\ref{sec:same-deck}, with private graph vertices
+$B,C$ and $k-2$ sites per progression in addition to the two
+distinguished sites it links. These additional sites need not
+occupy the interior positions of the middle progression. The two
+distinguished sites of that progression will be $B,C$. We specify
+all orders in the arithmetic construction below. The claimed
+counts on the resulting relations are
+\begin{align}
+ s&=q n'+2pR+(3k-4)lR\le C_1 n,\qquad
+     C_1=q+101q^2(2p+(3k-4)l), \label{cc:size}\\
+ \alpha&=(3k-5)lR+pR+\alpha(G_d),\qquad d\in\{0,c\}.
+ \label{cc:alpha}
+\end{align}
+Indeed the private decoration on a link supplies $3k-5$ sites
+unless both link endpoints are chosen, when it supplies $3k-6$.
+As before, each violated link can be repaired in the underlying
+graph by removing one endpoint, giving the constant term
+$(3k-5)lR$ plus the independence number of the path graph with
+the original graph vertices shared. In a path of length $2p+1$
+the internal vertices contribute $p$ unless both ends are chosen,
+when they contribute $p-1$. Repairing violated pairs once more
+gives \eqref{cc:alpha}. Maximum progression degree is at most
+$2(q-1)+1000q\le D_*$, since a link endpoint occurs in just
+one arm of its decoration.
+
+
+\subsection{An integer encoding for bounded routes}
+
+Here is the needed transfer to actual integer progressions.
+All label alphabets in this step are bounded independently of
+$N$, with possible dependence on $k,D,\delta,\eta$. Write
+$h=k-1$. Properly color the square of $H(W)$ with at most
+$(d+1)^2$ colors, and denote this coloring by $\chi$.
+Colors are distinct throughout the closed neighborhood of any
+one site. Thus two progressions in $W$ with the same ordered
+color list and a common entry at the same position must coincide.
+Also every color class is progression-free.
+
+At most a bounded number of graph vertices before decoration
+are anchored at any one site. Indeed any path visiting $x$ starts
+within distance $p$ in $J$, with at most $(d+1)^p$ choices,
+and each start anchor has at most $1002q^2$ directed paths,
+each with $2p$ internal vertices. Give the graph vertices distinct
+local labels at each anchor, including its color in the label.
+For a directed link from a vertex labeled $b$ at anchor $x$
+to one labeled $b'$ at $x'$, take a witness
+$(x_0,\ldots,x_h)$ in $W$ as follows.
+For $x\ne x'$ take an increasing progression witnessing the pair,
+with $x_i=x$ and $x_j=x'$, $i\ne j$. Use the same choices
+whenever the ordered pair of anchors is the same, on both
+examples. For $x=x'$ use the constant word at $x$ with
+$(i,j)=(0,h)$. Each tag includes the full ordered color list
+of this word, the type $v=(i,j)$ and the two ordered local
+labels $b,b'$. Two links with identical tag and a common witness
+entry at the same position coincide. Indeed their witnesses are
+identical, their endpoint graph vertices are specified by the
+labels at the two anchors, and every link has a private path
+vertex as at least one endpoint. The route paths have length
+at least three and use distinct internal vertices, so no ordered
+link is repeated. Assign distinct positive integers $u$ to the
+tags from a progression-free set, for example powers of three.
+
+Write $\mathbf e_b,\mathbf e_v$ for unit vectors on separate
+label and type alphabets. The coordinates, listed here from
+most to least significant, have the following values.
+\[
+\begin{array}{c|cccccc}
+ &y&w& \text{label block}&\text{type block}&\text{tag digit}
+                    &\text{payload}\\ \hline
+ \text{graph vertex}&0&0&h\mathbf e_b&0&0&x\\
+ \text{first arm}&y&yi&(h-y)\mathbf e_b&y\mathbf e_v& y u&x_i\\
+ \text{second arm}&y&yj&(h-y)\mathbf e_{b'}&y\mathbf e_v& y u&x_j\\
+ \text{middle}&h&ha&0&h\mathbf e_v&h u&x_a
+\end{array}
+\]
+The arms use $1\le y<h$ for new sites and join the graph
+vertices to positions $a=i,j$ respectively in the middle row,
+which uses $0\le a\le h$. Those two positions are the graph
+vertices $B,C$ of the decoration. Each row of a link with its
+stated endpoints forms an increasing progression, ordered by
+$y$ along each arm and $a$ along the middle. In the mixed radix
+integer take each digit radix larger than twice the maximum value
+in that coordinate, say twice that value plus three. Add one.
+The integers lie in $[C_2 N]$ for a fixed positive integer $C_2$,
+since only the payload needs a radix growing with $N$. All second
+differences vanish coordinatewise in an integer progression,
+by reducing and dividing from the least significant digit.
+These labels are injective. At $y=0$ the anchor and local label
+give the site. At positive $y$ the tag is determined, the
+witness position is $w/y$, and the payload at this position
+determines the witness and the link. Within a link the two arm
+positions do not coincide since $i\ne j$.
+
+To exclude other progressions, a constant $y=0$ forces a constant
+label block, since unit vectors have no nonconstant progression.
+The payload then has a fixed color and must be constant. At any
+constant positive $y$ the type block and tag are fixed, by the
+same unit vector observation and the progression-free set of
+tag digits at that height. For $0<y<h$ there are only two possible
+$w$ values, so $w$ is fixed. The same is true if $y=h$ and $w$
+is constant. In these cases the payload has a single color,
+forcing a constant site. For $y=h$ and nonconstant $w$, the
+positions $w/h$ must run through $0,\ldots,h$ in increasing
+order. The payloads have precisely the prescribed colors.
+If the tag uses a constant witness all payloads must coincide.
+Otherwise the payloads are nonconstant and themselves form a
+progression in $W$, possibly read backward. At their first
+entry take the witness of that represented site. Every payload
+and the corresponding entry of this witness have the same
+color and both lie in the closed neighborhood of the first
+entry. They coincide, giving exactly that middle progression.
+
+Finally if $y$ varies, it runs from zero to $h$. Interpolation
+of the block coordinates fixes a single local label for $y<h$
+and a single type for $y>0$. Interpolation from zero of $w$
+and the tag digit fixes $w/y$ and the tag for every $y>0$.
+The arm at $y=1$ shows that the label determines the same color
+as in this witness position. Thus all payloads including the
+two endpoints have that one color and are equal. They therefore
+give exactly the specified arm. This completes the verification
+of the induced relation.
+
+
+\subsection{The same local statistics at the interval scale}
+
+For $t=\lfloor an/256\rfloor$ all the support and character
+arguments in Section~\ref{sec:same-deck} still apply. We detail
+the changes. Each original vertex has support its anchor block
+in $Y'$. Each private vertex anywhere on a route or its
+decorations has support consisting of the original pair's one
+or two blocks in $Y'$, not necessarily its own geometric anchor.
+On a set $T$ of at most $2t$ blocks a solution of $A_e f=c_e$
+on $G[T]$ maps the labels by translation, and every private
+site goes to the same position on the corresponding ordered
+path and link. Routes depend only on the two original blocks.
+The middle positions $i,j$ and the orders on all progressions
+are thus preserved. The induced counts agree through $t$, and
+the compatible extension by the distributions $\mu_T$ gives
+agreement on both kinds of tests in 5 and 6.
+
+For the lower bound with the moment matrix, sample a label at
+each block according to those local distributions. On a path
+of length $2p+1$ select the even internal positions when the
+starting vertex is selected, and the odd internal positions
+otherwise. The two endpoints are never both selected, so these
+choices are independent on every link. Choose the decoration
+according to the rule in Section~\ref{sec:same-deck}, selecting
+all extra progression sites and choosing $C$ if the first link
+endpoint is selected and $B$ otherwise. The expected objective
+is $(3k-5)lR+pR+n'$. The indicator functions have exactly the
+support bounds required for the same positive semidefinite Gram
+argument. For the rank upper bound partition into the $q$ sites
+of each block together with all private sites of its within-block
+paths, and separately all private sites of each cross-block
+path. These parts have bounded size. The former have rank
+$1+((3k-5)l+p)q(q-1)$ by the path counts. The latter have rank
+$(3k-5)l+p$, using the path count with both ends absent.
+Thus both local bounds on both examples equal $\alpha(V_0)$.
+By \eqref{cc:alpha} the true ranks differ by more than $n/1600$.
+
+Finally $r\le r_k(C_2 N)\le C_2r$ by partition into intervals,
+and $\eta r/2\le n\le(D+1)r$. Consequently the gap is a fixed
+positive fraction of $r_k(C_2 N)$, and $t$ is at least
+$\lfloor\delta' r_k(C_2 N)\rfloor$ for some fixed $\delta'>0$.
+The bounded partition tests still fit at that order for large
+$N$. This disproves all the remaining assertions at the new
+lengths $C_2N$, even at degree bound $D_*$. The quantifier
+over all lengths and all fixed fractions is used here.
+
+
+\subsection{Reduction of the degree bounds to three and two}
+
+The constant in assertions 3--6 can be replaced by $D_*=3$.
+For assertions 1 and 2 the single bound $D=2$ suffices.
+Here is the additional construction and its verification.
+
+Retain the same parity equations and routes. Before carrying out
+any decorations, replace each original vertex $(x,b)$ by a full
+rooted binary tree. The first eleven levels of bits index $2048$
+slots in pairs, one pair for each neighbor block $y$ of $x$
+in $G$ and one pair for $x$ itself. This uses at most $2002$
+slots. The rest are unused. The two slots of a pair correspond
+to the two possible roles of $(x,b)$ in an ordered adjacent pair.
+Below each slot add ten levels of bits, indexing all possible
+labels $b'$ at the other block. Keep the full tree whether or
+not the corresponding link is used. Write $T=2^{22}-1$ for its
+number of vertices. Insert a middle vertex in each tree edge,
+so parent and child are now joined by two links. Anchor all
+these vertices at $x$. For each ordered adjacent pair, run its
+private path of length $2p+1$ between its two designated leaves
+instead of between the original vertices. No leaf is used twice.
+Orient tree links from the root toward the leaves. The resulting
+graph has degree at most three. Its number of links is
+\[
+      B=2(T-1)q n'+lR.
+\]
+Decorate all links, using constant witnesses for the tree links.
+The same integer construction applies. Multiplicities at an
+anchor have grown by a fixed factor. No ordered link is repeated.
+
+For any independent set before decoration, in each tree the
+$T-1$ pairs consisting of an inserted middle vertex and its
+child contribute at most one each. A tree gives more than $T-1$
+only if its root and \emph{every} original tree vertex are
+selected. Indeed selection of the parent and equality in this
+pair bound force selection of the child. A tree can always give
+$T-1$ with no selected leaf by taking all inserted vertices.
+Thus the trees giving the extra unit correspond to a choice of
+vertices of $G_d$, with every conflict between them costing at
+least one on their paths, as before. Conversely for an independent
+choice take all tree vertices other than the inserted ones on
+the chosen trees and all inserted ones elsewhere. We obtain
+\[
+ \begin{split}
+  s&=(2T-1)q n'+2pR+(3k-4)B,\\
+  \alpha&=(T-1)q n'+pR+(3k-5)B+\alpha(G_d).
+ \end{split}
+\]
+This preserves the absolute rank gap $>n/1600$.
+
+For clarity about local isomorphisms, the tree of $(x,b)$ goes
+to that of $(x,b+f_x)$. Keep all slots fixed. In a slot
+corresponding to $y$ act on the ten-bit suffix by adding $f_y$.
+At each depth use its prefix of that length. This is a rooted
+tree automorphism, unlike an arbitrary reordering of the leaves.
+In unused slots use the identity. Give each node through the
+slot level support $\{x\}$, and the deeper nodes support
+$\{x,y\}$ in a slot for $y$, or $\{x\}$ in unused slots. An
+inserted vertex and the private decorations of its two links
+have the support of the child. As before a path between trees
+and its private decorations use the two original blocks. Thus
+translations on at most $2t$ blocks still give isomorphisms on
+the sites supported there, and their extensions still satisfy
+the one-site bijection argument. The choice of every ordinary
+tree vertex or every inserted vertex according to the drawn label
+at $x$ gives the same local distribution proof. The rank
+partition includes each entire tree and its decorations in the
+part corresponding to $x$, in addition to the within-block
+paths. Its rank is
+\[
+ (T-1)q+1 +p q(q-1)
+       +(3k-5)\big(2(T-1)q+lq(q-1)\big).
+\]
+The cross-block parts are unchanged. This proves the simultaneous
+failure in 3--6 at maximum progression degree three.
+
+For the cut assertions alone, start from this last construction
+and replace each undecorated graph vertex by a bundle of $k$
+sites forming a progression. Attach the arms of the incident
+links to distinct sites of that bundle, possible since $k\ge3$.
+This new relation has maximum progression degree two. To see
+that it can be realized at a further constant cost in length,
+add a digit between the type and tag digits of the earlier
+encoding. For a site in position $z\in\{0,\ldots,h\}$ in a
+bundle put $hz$ in this digit. Use $(h-y)z$ on an arm attached
+there and zero on the middle progression. Add the two attachment
+positions to each link tag. When $y=0$ a fixed label still
+forces a single payload, so the new progressions are precisely
+the intended bundles. At constant positive $y$ the earlier tag
+argument still applies. At nonconstant $y$ the same arm is
+forced and interpolation fixes its attachment by the site at
+$y=1$. We have obtained exactly the claimed relation.
+
+Contracting each bundle gives back the old graph of pairs.
+If the new graph admits deletion of $o(r)$ sites leaving all
+components of size at most $\delta r$, delete in the old graph
+the images of those sites. Each remaining old component lifts
+to a connected collection of full surviving fibers and hence
+has size at most $\delta r$. Since both ambient lengths are
+fixed multiples of $N$, validity of 1 at degree two for every
+fixed fraction would give the required cuts on the degree-three
+examples for every fixed fraction as well. This contradicts
+their rank gap. The equivalence of 1 and 2 at a fixed degree
+was proved above, giving the claimed reduction. A relation of
+maximum progression degree one consists of disjoint progressions
+and isolated sites, for which both cut assertions are immediate.
+
+
+\paragraph{Why the rank test needs degree three here.}
+For \emph{every} finite simple $k$-uniform hypergraph on $s$
+sites of maximum degree at most two, and every $t\ge k$,
+\[
+  0\le P_t-\alpha\le s/t.
+\]
+To prove this, make a graph $Q$ on the $m$ hyperedges by joining
+two if they intersect. The minimum number of sites hitting all
+edges is $m-\nu(Q)$, where $\nu$ is maximum matching size.
+A matching gives shared sites for its pairs and one more site
+per remaining edge. Conversely, assigning a hitting site to each
+edge saves at most one per matched pair of edges assigned the
+same site, since a site meets at most two edges. This formula
+also holds for every subfamily.
+
+We recall an elementary proof of the Tutte--Berge formula
+\[
+ m-2\nu(Q)=\max_{X\subseteq V(Q)}
+       \big(o(Q-X)-|X|\big),
+\]
+where $o$ counts odd components. The lower bound follows since
+any matching can link at most $|X|$ odd components to $X$.
+For equality use induction on $m$, starting with $m=0$, and
+choose a maximizer $X$ of largest size. Every component outside
+$X$ is odd. Otherwise adding one site of an even component to
+$X$ creates at least one odd component and does not lower the
+objective. For every odd component $C$, any $v\in C$ and
+$U\subseteq C\setminus\{v\}$, enlarging $X$ by $U\cup\{v\}$
+lowers the objective by at least two, by maximality and parity.
+Hence $o(C-\{v\}-U)\le |U|$. Induction gives a perfect matching
+of $C-\{v\}$. In the bipartite incidence graph of $X$ and the
+components, any subset $Y\subseteq X$ has at least $|Y|$
+neighbors, since restoring $Y$ preserves all non-neighbor
+components and cannot improve the objective. There is a matching
+saturating $X$. Indeed from an unmatched site of $X$ in a maximum
+matching, alternating paths would otherwise reach only matched
+components and reach each of their partners in $X$, giving more
+reachable sites of $X$ than neighboring components. Match each
+assigned component to its site of $X$ and use its internal perfect
+matching off that endpoint. For each unassigned component leave
+just one vertex unmatched. This proves the formula.
+
+For rank-feasible weights $u$ put $v_x=1-u_x\ge0$. Use a
+maximizing $X$ as above. For each component $C$ of $Q-X$ let
+$S_C$ be the union of its hyperedges. These site sets are pairwise
+disjoint. If $|C|\le t/k$, the rank constraint on $S_C$ gives
+$v(S_C)\ge |C|-\nu(C)\ge (|C|+1)/2$. If $|C|>t/k$, summing
+the individual edge constraints gives $v(S_C)\ge |C|/2$ by
+the degree bound. At most $mk/t$ components incur this half-unit
+loss. Thus
+\[
+ s-u(V)\ge (m-|X|+o(Q-X))/2-mk/(2t)
+           \ge m-\nu(Q)-s/t,
+\]
+since $mk\le2s$. This gives the claimed estimate and explains
+the distinction between the two degree thresholds.
+

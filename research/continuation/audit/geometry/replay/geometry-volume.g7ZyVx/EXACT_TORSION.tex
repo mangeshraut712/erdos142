@@ -1,0 +1,326 @@
+\section{Exact torsion on a partition}
+\label{xt:sec}
+
+We prove the estimate left in Theorem~\ref{geom:rtcount} by
+combining the periods of a polynomial sequence in an abelian
+group with random sampling of its labels. The proof works for
+every partition, including those with singleton classes.
+
+\begin{theorem}\label{xt:main}
+Let $k$ be sufficiently large, $S=\log k$, $S^2\le D\le k/1024$,
+and let $\pi$ partition $I=\{0,\ldots,k-1\}$ into $m$ classes.
+Suppose the prime factors of $N$ are at most $\sqrt D$ and
+$\log N\le C D S$. Then
+\[
+    \log|\mathcal H_{D,\pi}(N)|
+       \ll_C \left(D+\frac{D^2 m}k\right) S
+                                   \left(1+\frac S{\log D}\right).
+\]
+\end{theorem}
+
+\subsection{The universal labels}
+
+Write $N=\prod_p p^{B_p}$. By reduction to each primary group,
+$\mathcal H_{D,\pi}(N)$ is the product of the groups at these
+prime powers. Indeed the projections are realized by integer
+multipliers on the lists. Work at one prime $p\mid N$.
+Subtract the value at zero, at a total cost of at most $\log N$
+over all primes. Let $G$ be the finite abelian group of characters
+of the resulting group at $p$, written additively, with values
+in $\mathbb Q/\mathbb Z$. Evaluation at $t$ is a character
+$c(t)$. These characters generate $G$, since they separate points,
+and $|G|$ is the number of normalized lists. Equivalently one
+may use the quotient of the group of all linear tests of the
+entries by the tests vanishing on the lists. The assertions
+follow from the structure theorem for finite abelian groups.
+
+Write $\mathsf E$ for shift by one site, $X=\mathsf E-1$,
+and $\Delta_q=\mathsf E^q-1$ for any positive integer $q$.
+The sequence $c(t)$ begins at zero, is constant on classes
+of $\pi$ and satisfies $X^{D+1}c=0$. Extend it uniquely to all
+$t\ge0$ by this recurrence. This is consistent with evaluation
+of the original rational polynomials modulo one, by their degree.
+Let
+\[
+    H_q=\langle \Delta_q c(t):t\ge0\rangle\ \le G,\qquad
+    d_p=\dim_{\mathbb F_p}G/pG .
+\]
+Thus $H_1=G$ and $H_{pq}\subseteq H_q$. For a finite abelian
+$p$-group $K$ put $\rho(K)=\dim_{\mathbb F_p}K/pK$.
+Every subgroup and quotient has rank at most $\rho(K)$.
+For subgroups use $\rho(K)=\dim_{\mathbb F_p}K[p]$, where
+$K[p]=\{v:pv=0\}$. We use
+\begin{equation}\label{xt:layers}
+ \log_p|K|=\sum_{b\ge0}\rho(p^b K)
+\end{equation}
+by successive quotients. All groups in the proof have exponent
+at most $p^{B_p}$.
+
+\subsection{The cost of shorter periods}
+
+When $q$ is a power of $p$, including $q=1$, the quotient
+$H_q/H_{pq}$ has exponent dividing
+\begin{equation}\label{xt:cyclo}
+                       p^{\lceil D/((p-1)q)\rceil}.
+\end{equation}
+Indeed the sequence $d(t)=\Delta_q c(t)$ satisfies $X^D d=0$.
+Modulo $H_{pq}$ it is killed by
+\[
+   \sum_{i=0}^{p-1}(1+X)^{iq}=X^{(p-1)q}+p U(X)
+\]
+for an integer polynomial $U$ with $U(0)=1$. The identity
+modulo $p$ follows by multiplying by $(1+X)^q-1$ and using
+$(1+X)^q=1+X^q$ in the prime field. Invert $U$ modulo $X^D$
+over the integers. Iterating the resulting substitution of
+$X^{(p-1)q}$ times a polynomial for multiplication by $p$ on
+this sequence proves \eqref{xt:cyclo}.
+
+For $q\ge1$ let $s_q(T)$ be the number of residues of $T$
+modulo $q$ and define
+\[
+           C(q)=\frac1k\sum_{t\in I}\frac1{s_q(T(t))}.
+\]
+If $q\le k$, the number of distinct evaluations modulo $H_q$
+is at most $2q C(q)$. Indeed each such value on a period occurs
+on some $s$ residues. The sum over a period of $1/s$ at its
+occurrences is one. On $I$ the sum over all the values is at
+least the number of values times $\lfloor k/q\rfloor$, and
+the individual summands are at most $1/s_q(T(t))$.
+In particular $\rho(G/H_q)\le2qC(q)$.
+
+Let $n=n_p$ be the largest power of $p$ at most $D$.
+By \eqref{xt:cyclo} and $H_{q/p}/H_q\le G/H_q$ for $q=p^a$,
+\begin{equation}\label{xt:period}
+          \log_p |G/H_n|\ll D\sum_{1\le a\le\log_p D} C(p^a).
+\end{equation}
+For all $q$, by Cauchy--Schwarz on the residue counts,
+\[
+   C(q)\le \frac mk+
+     \frac1k\sum_{t\in I}\frac1{|T(t)|^2}
+       \sum_{\substack{u,v\in T(t)\\u\ne v}}{\bf1}_{q\mid u-v}.
+\]
+The diagonal terms give $m/k$. Using the prime factorization of
+each nonzero difference, we obtain, with $A=\sqrt D$,
+\begin{align}
+  \sum_{p\le A}(\log p)\sum_{1\le a\le\log_p D} C(p^a)
+      &\le S + A\frac mk\log D, \label{xt:cost}\\
+  \sum_{p\le A} C(n_p)&\ll S/\log D + A m/k . \label{xt:cmax}
+\end{align}
+In the second bound use $\log n_p\ge\frac12\log D$.
+
+We also need the total rank near the last period. We claim
+\begin{equation}\label{xt:rank}
+           \sum_{p\mid N} d_p\ll D S/\log D + A^2 y,
+                         \qquad y=Dm/k .
+\end{equation}
+Indeed the sequence modulo $pG$ has period $pn$ because
+$X^{pn} c=0$. If $pn>k$ use $d_p\le m\le p y$.
+Otherwise consider the $n$ rows
+\[
+               (c(a+nb)\bmod pG)_{0\le b<p},\qquad 0\le a<n .
+\]
+They are vector polynomials of degree at most $r-1$ in $b$
+over $\mathbb F_p$, where $r=\lfloor D/n\rfloor+1\le p$.
+This follows by expanding $(1+X^n)^b$ in the prime field.
+Expose the rows in a uniform random order and consider the
+span added by each row. If it is positive, the quotient
+polynomial modulo the preceding span is nonzero. For $r\le p/2$
+it has at least $p/2$ nonzero positions, all with previously
+unseen values, and the rank gain is at most $r$.
+For $r>p/2$ use the number of previously unseen positions
+directly. In either case the gain is at most $2r/p$ times
+the number of such positions. A position is counted with
+probability the reciprocal of the number of rows containing
+its value. Summing these reciprocals over a period costs at
+most $2pn C(n)$, by repeating periods in $I$ as above.
+Thus $d_p\ll D C(n)$. Together with \eqref{xt:cmax} this gives
+\eqref{xt:rank}.
+
+\subsection{Sampling labels for the higher powers}
+
+Here is the main point. Sampling is on classes, even when
+many sites of a single row belong to the same class.
+
+\begin{lemma}\label{xt:sample}
+Let $q$ be a power of $p$, $H=1+\lfloor\log_p k\rfloor$, and
+$h\ge1$ an integer. Suppose
+\begin{equation}\label{xt:bin}
+       \Delta_q^i c(a)\in p^{1+v_p(i!)} H_q
+                               \qquad (i>h,\ a\ge0).
+\end{equation}
+Then
+\[
+                     \rho(p^{hH}H_q)\ll h m q/k .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $K=H_q$, $W=p^{hH}K/p^{hH+1}K$, and consider the rows
+$a+qz\in I$ for $0\le a<q$. Their consecutive increments
+generate $K$ provided $k\ge q+D$. Indeed the sequence
+$\Delta_q c(t)$ has degree at most $D-1$ in the sense of
+differences, hence is determined over the integers by the
+first $D$ values. If $k<q+D$ or $k/q<128h$, the claimed
+estimate follows from $\rho(W)\le m$ and $D\le k/1024$.
+We may therefore assume both size conditions.
+
+For one row use the identity
+\[
+ c(a+qz)-c(a)=\sum_{i=1}^D\binom zi\Delta_q^i c(a)
+                                         \qquad(z\ge0).
+\]
+The terms with $i>h$ agree for all $z\ge0$ with the values
+of an ordinary polynomial with coefficients in $pK$.
+Indeed choose $w_i\in pK$ such that $i! w_i=\Delta_q^i c(a)$
+using \eqref{xt:bin} and use the falling factorial times $w_i$.
+No division of a group element is implicit in this identity.
+
+Let $z_0,\ldots,z_h$ be distinct sites in this row, using
+the local coordinate $z$. For each $z$ in the row, interpolation
+in degree $h$ and multiplication by $p^{hH}$ give
+\begin{equation}\label{xt:span}
+ p^{hH}\bigl(c(a+qz)-c(a)\bigr)
+ \in \left\langle p^{hH}c(a),\
+            c(a+qz_i):0\le i\le h\right\rangle +p^{hH+1}K .
+\end{equation}
+More precisely $p^{hH}c(a+qz)$ belongs to the span of the
+selected $c(a+qz_i)$ modulo $p^{hH+1}K$.
+To verify the stronger assertion, let $\ell_i(z)$ be the
+scalar Lagrange polynomials at the selected sites. Each
+$p^{hH}\ell_i(z)$ is integral at $p$, since every denominator
+factor has valuation at most $H$. Such scalars act on the
+finite $p$-group by inverting their prime-to-$p$ denominators.
+The interpolation identity after this scaling is exact on
+each $\binom zj$ for $0\le j\le h$, by an ordinary rational
+identity between scalars integral at $p$ at the integer sites.
+For an ordinary polynomial with coefficients in $pK$ the
+low-degree interpolant at the selected sites can be formed
+by taking the remainder upon division by the monic polynomial
+$\prod_{i=0}^h(Z-z_i)$. This remainder still has coefficients
+in $pK$, so after the same scaling the error belongs to
+$p^{hH+1}K$. This proves the asserted interpolation rule,
+including the constant term.
+
+Call a row active if one of its consecutive increments scaled by
+$p^{hH}$ has nonzero image in $W$. On an active row each class
+occurs at most $h$ times. Otherwise take $h+1$ occurrences in
+the interpolation rule. The scaled interpolant is the same
+constant at every site since $\sum_i\ell_i=1$, contradicting
+activity.
+
+Choose each class independently with probability $32 h q/k$.
+On an active row the number $Z$ of selected sites has mean
+$\mu\ge16h$ and variance at most $h\mu$, by the multiplicity
+bound. Thus with probability at least $1/2$ the row has
+$Z\ge h+1$ by Chebyshev's inequality. For that row all its
+scaled increments belong modulo $p^{hH+1}K$ to the group
+generated by the selected labels. Choose a fixed basis of $W$
+from the scaled increments on all the rows. In expectation at
+least half this basis belongs to the indicated group.
+Its intersection with $W$, both taken inside $G/p^{hH+1}K$,
+has dimension at most the number of selected classes by the
+subgroup rank inequality. Taking expectations proves the claim.
+\end{proof}
+
+\subsection{Two applications of the sampling lemma}
+
+First take $q=pn>D$ for odd $p$, and $q=4n$ for $p=2$.
+For odd $p$ the operator $\Delta_q$ on $d(t)=\Delta_q c(t)$
+is a multiple of $p$ in the integer polynomial ring in $X$
+modulo $X^D$. For $p=2$ it is a multiple of $4$, since for
+$1\le i<D$ the identity
+$i\binom qi=q\binom{q-1}{i-1}$ gives valuation at least two
+when $q=4n$ and $D<2n$. Thus for $i\ge2$,
+$\Delta_q^i c(a)$ belongs to $p^{i-1}H_q$ for odd $p$ and to
+$2^{2(i-1)}H_q$ for $p=2$. These imply \eqref{xt:bin} for
+$h=1$, by $v_p(i!)\le(i-1)/(p-1)$, with the integer part
+understood. By \eqref{xt:cyclo}, $H_n/H_q$ has exponent
+dividing $p^3$, using two steps when $p=2$. Therefore
+\begin{equation}\label{xt:first}
+      \rho(p^{H+3}H_n)
+            \le \rho(p^H H_q)\ll m q/k\ll p y .
+\end{equation}
+
+If $p<5$ or $D/n\ge p/3$, this already gives $O(y)$, using
+$q\le4D$ in these cases, including $p=3$. Otherwise,
+use $q=n$, $h=\lceil D/n\rceil\le(p+1)/2$.
+On $d(t)=\Delta_n c(t)$ the operator $\Delta_n$ is
+$X^n+pR(X)$ for an integer polynomial $R$. Expanding its
+$(i-1)$st power, each surviving term modulo $X^D$ contains
+at most $h-1$ factors $X^n$, so
+\[
+                   \Delta_n^i c(a)\in p^{i-h}H_n \quad(i>h).
+\]
+For $h<i<p$ this implies \eqref{xt:bin}. For $i\ge p$,
+$i-h>(i-1)/(p-1)$ since $p\ge5$. Hence it implies the same
+condition for all $i>h$. The lemma gives
+$\rho(p^{hH}H_n)\ll mhn/k\ll y$.
+In all cases we have
+\begin{equation}\label{xt:second}
+                     \rho(p^{\lceil D/n\rceil H+3}H_n)\ll y .
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{xt:main}]
+In \eqref{xt:layers} for $H_n$ use the full rank $d_p$ through
+the first $H+3$ layers, \eqref{xt:first} up to
+$\lceil D/n\rceil H+3$, and \eqref{xt:second} afterwards.
+The intermediate layers cost $O(p y S)$ in natural logarithms
+because $\lceil D/n\rceil m q/k\le4p y$ and $H\log p\le2S$.
+We obtain
+\[
+ \sum_{p\mid N}\log|H_{n_p}|
+ \ll S\sum_{p\mid N}d_p
+          +S y\sum_{p\le A}p + y\log N .
+\]
+By \eqref{xt:rank} the right side is
+$O_C(DS^2/\log D + y D S)$ since $A^2\le D$.
+Adding \eqref{xt:period}, summed by \eqref{xt:cost}, and
+the cost of constants proves the theorem.
+\end{proof}
+
+\subsection{The coefficient of the construction}
+
+\begin{theorem}\label{xt:bk}
+For $k\ge3$ and $n=\lceil\log_2 k\rceil$,
+\[
+   B_k=\limsup_{N\to\infty}
+      \frac{\log(N/r_k(N))}{(\log N)^{1/n}}\ll(\log k)^2 .
+\]
+\end{theorem}
+\begin{proof}
+For sufficiently large $k$ and $S^2\le D\le k/1024$ the
+integer in Theorem~\ref{geom:rtcount} has prime factors at
+most $\sqrt L\le\sqrt D$ and logarithm $O(DS)$. It satisfies
+the hypotheses of Theorem~\ref{xt:main}. Since
+$\log L\asymp\log D$, we obtain
+\[
+           \log K_Q(\pi)\ll
+           \left(1+\frac S{\log D}\right)^2
+                 \left(D+\frac{D^2m}k\right)S .
+\]
+For partitions with at most $4D$ sites in each class,
+$m\ge k/(4D)$, so the term $D$ is absorbed by the second one.
+The independent thinning, folding and integer transfer of ER,
+Sections 5--8, now give stage costs
+\[
+                 a_D\ll\frac{D^2}k S
+                             \left(1+\frac S{\log D}\right)^2 .
+\]
+Here each coordinate uses the same precision $Q=k^{C_1D}$,
+at least that required by ER. The selected labels for a word
+are distinct on its distinct equality classes, and the uniform
+count just proved is an upper bound even if different classes
+are allowed to coincide. Thus the deletion argument at its
+actual equality pattern has the required exponent.
+
+For $D=2^j$ the product of the extra factors over the indicated
+degrees is at most
+$\prod_{j=1}^n(2n/j)^2\le (2e)^{2n}$. At the $O(\log S)$
+remaining stages use ER's original $a_D\ll(D^2/k) S^2$,
+costing a bounded factor $S^{O(\log S/n)}$ in the geometric
+mean. Substitution into (11) of ER, with the same cancellation
+of $D^2/k$ as in Theorem~\ref{geom:jfbound}, gives
+$B_k\ll nS\ll S^2$. Increase the absolute constant for bounded
+$k$.
+\end{proof}
+

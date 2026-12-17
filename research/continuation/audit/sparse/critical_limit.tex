@@ -1,0 +1,331 @@
+% Private standalone argument for a separate critical-probability question.
+% Requires amsmath, amssymb. The final random-set statement uses JPPS.
+\section{A limiting variational problem for critical three-term avoidance}
+\label{sec:critical-limit}
+
+Section~1.1.2 of M.~Jenssen, W.~Perkins, A.~Potukuchi and M.~Simkin,
+\emph{The replica symmetric solution for hypergraph independent sets
+in the critical regime} (arXiv:2610.10433v1, 7 October 2026),
+asks for existence and a limiting description of the scaled
+logarithmic probability of avoiding progressions at fixed critical
+density. We give an argument for length three. The deterministic
+part retains a cyclic residue label in addition to a real coordinate.
+It does not require continuity of progression counts in a weak
+topology on densities. The probabilistic consequence below uses
+the cited Theorem~1.4 as an external input. We make no claim of
+priority concerning the limiting question.
+
+Write $\Phi(u)=u(1-\log u)$ on $0<u\le1$, with $\Phi(0)=0$.
+For $a,b\ge0$ define
+\begin{equation}\label{cl:finite}
+ L_n(a,b)=\max_{0\le f\le1}\left\{
+ \frac an\sum_{x=1}^n\Phi(f(x))
+ -\frac b{n^2}\!
+    \sum_{\substack{x,y,\,2y-x\in[n]\\x\ne y}}
+            f(x)f(y)f(2y-x)\right\}.
+\end{equation}
+The sum counts both orientations.
+For a positive integer $q$ and a collection $F=(F_i)_{i\in\mathbb Z/q}$
+of measurable functions $[0,1]\to[0,1]$ let
+\begin{align*}
+ {\cal H}_q(F)&=\frac1q\sum_i\int_0^1\Phi(F_i(u))\,du,\\
+ {\cal A}_q(F)&=\frac1{q^2}\sum_{i,j}
+     \iint_{\mathcal D} F_i(u)F_j(v)F_{2j-i}(2v-u)\,du\,dv,
+ \qquad
+ {\cal D}=\{(u,v)\in[0,1]^2:0\le 2v-u\le1\}.
+\end{align*}
+Put
+\[
+ L(a,b)=\sup_{q,F}\{a{\cal H}_q(F)-b{\cal A}_q(F)\}.
+\]
+The supremum is unchanged on restriction to step functions. For fixed
+$q$, approximate each profile in $L^1$ by step functions in $[0,1]$.
+Uniform continuity of $\Phi$ handles the first term. For the second,
+telescope the product and use that the three linear arguments in
+the integral have pushforward densities bounded by one. For the
+third argument this follows by fixing $v$ and changing variable
+from $u$ to $2v-u$.
+
+\paragraph{Deterministic theorem.}
+Uniformly for $a,b\ge0$ and $n\to\infty$,
+\begin{equation}\label{cl:converge}
+ |L_n(a,b)-L(a,b)|
+       \ll (a+b)\sqrt{\frac{\log\log n}{\log n}}.
+\end{equation}
+More explicitly, let $L^{(R)}$ denote the same supremum with
+$q\le R$ and each $F_i$ a step function having at most $R$
+breakpoints. For $0<\epsilon<1/10$ there is an integer
+$R=R(\epsilon)$ with
+\begin{equation}\label{cl:boundR}
+ \log R\ll \epsilon^{-2}\log(2/\epsilon),\qquad
+ 0\le L(a,b)-L^{(R)}(a,b)\ll (a+b)\epsilon .
+\end{equation}
+The implicit constants are absolute. These bounds allow finite
+approximation by rounding the step endpoints and heights.
+For example rounding each to a grid of mesh $\delta$ changes each
+profile in $L^1$ by at most $(R+1)\delta$ with endpoint conventions
+irrelevant to integration. The continuity bounds above then apply.
+
+\subsection{From the limiting model to integers}
+
+For fixed $q,F$ of bounded step complexity use
+$f(x)=F_{x\bmod q}(x/n)$. For each residue class the mesh in the
+first integral is $q/n$, and for each pair of classes the mesh of
+the second is $q/n$ in both coordinates. With at most $R$
+breakpoints per function and $q\le R\le n$ we get
+\begin{equation}\label{cl:lower}
+ L_n(a,b)\ge L^{(R)}(a,b)-O((a+b)R^2/n).
+\end{equation}
+Indeed for any fixed pair of residues the second integrand
+extended by zero off $\mathcal D$ is constant between
+$O(R+1)$ straight lines in the unit square. Each such line meets
+$O(1+n/q)$ squares of the translated mesh, including the ones
+on which choices at breakpoints matter. Boundary squares have
+the same error estimate. Multiplying by the mesh area bounds the
+error for that pair by $O((R+1)q/n)$ before the average.
+Omitting $x=y$ costs at most $1/n$ in the normalized sum.
+The one-dimensional estimate follows in the same way with points
+replacing lines. In particular for fixed $a,b$,
+$\liminf_n L_n(a,b)\ge L(a,b)$.
+
+\subsection{The Fourier approximation}
+
+Choose an odd prime $P$ with $3n<P<30n$ for large $n$.
+The elementary prime interval estimate suffices. To recall it,
+the central binomial coefficient between $4^m/(2m+1)$ and $4^m$
+gives
+\[
+ (\log2-o(1))s\le\sum_{\ell\le s,\ \ell\ {\rm prime}}\log\ell
+                   \le(2\log2+o(1))s .
+\]
+For the lower bound use $m=\lfloor s/2\rfloor$ and the factorial
+valuation formula. Each prime power contributes at most once,
+and all higher powers together contribute at most $\sqrt s\log s$.
+For the upper bound all primes in $(m,2m]$ divide the coefficient,
+and a sum over dyadic intervals with rounding costs an additional
+$O((\log s)^2)$. These estimates imply the required prime interval.
+
+Let $\alpha=n/P\in(1/30,1/3)$ and extend $f$ by zero to
+$G=\mathbb Z/P$. For either $G$ or the circle $\mathbb T$ with
+normalized Haar measure define
+\[
+ \Lambda(g)=\mathbb E_{x,y} g(x)g(y)g(2y-x).
+\]
+There are no unintended modular progressions inside $[n]$,
+since all second differences have magnitude below $P$.
+Thus the objective in \eqref{cl:finite} is
+\begin{equation}\label{cl:circle}
+ \frac a\alpha\,\mathbb E_G \Phi(f)
+        -\frac b{\alpha^2}\Lambda(f)+O(b/n)
+\end{equation}
+with the error from the diagonal.
+
+Fix $0<\epsilon<1/10$ and take $K=\lceil 8\pi/\epsilon\rceil$.
+We construct a bounded list $r_1,\dots,r_l$ of nonzero residues
+modulo $P$, with $r_1=1$. The map
+\[
+ \psi(x)=(r_i x/P)_{1\le i\le l}\ \bmod1
+\]
+partitions $G$ by the $K$ half-open intervals of length $1/K$
+in every coordinate. Take $g$ equal to the mean of $f$ on each
+cell. We may choose the list with
+\[
+ l\le1+\lceil4/\epsilon^2\rceil,\qquad
+ \max_{r\in G}|\widehat f(r)-\widehat g(r)|\le\epsilon,
+ \quad \widehat f(r)=\mathbb E_x f(x)e^{-2\pi i rx/P}.
+\]
+To see this start with $r_1=1$ and add a violating frequency
+whenever one exists. The zero frequency never violates the bound.
+The corresponding character is now within $2\pi/K$ of a
+cell-constant function of modulus one on the refined partition.
+As $|f-g|\le1$, its correlation with $f-g$ has magnitude at least
+$\epsilon-2\pi/K\ge\epsilon/2$. Thus the new conditional expectation
+differs in $L^2$ norm from the old one by at least $\epsilon/2$.
+Nested orthogonal projections increase the squared norm by at
+least $\epsilon^2/4$ per step, and it is at most one. This proves
+the assertion.
+
+Concavity gives $\mathbb E\Phi(g)\ge\mathbb E\Phi(f)$.
+Also $|\Lambda(f)-\Lambda(g)|\le3\epsilon$, by telescoping
+the Fourier formula $\Lambda(f)=\sum_r\widehat f(r)^2\widehat f(-2r)$,
+then applying Cauchy--Schwarz and Parseval to the other two factors.
+Here multiplication by two permutes $G$.
+Write $g=w\circ\psi$, where $w:\mathbb T^l\to[0,1]$ is constant
+on the grid boxes and takes value zero on empty boxes. Its support
+is contained, up to endpoints, in the region with first coordinate
+in $[0,\alpha')$, where
+\[
+ \alpha'=(\lfloor K\alpha\rfloor+1)/K,\qquad
+ \alpha\le\alpha'\le\alpha+1/K<1/2.
+\]
+
+\subsection{Representing bounded frequency relations on a circle}
+
+Choose
+\[
+ \delta=\frac{\epsilon}{100lK},\qquad
+ D=\left\lceil\frac{100l}{\epsilon\delta}\right\rceil,
+ \qquad P_0=l!(3D)^l.
+\]
+For now assume $P>P_0$ and $P>100lK/\epsilon$.
+There is an integer vector $v=(v_i)_{i=1}^l$ of nonzero
+coordinates, $v_1>0$, with
+\begin{align}
+ &|v_i|\le l P_0(6D+1)^l,\label{cl:sizev}\\
+ &c\cdot r=0\bmod P\quad\Longleftrightarrow\quad c\cdot v=0
+ \quad\big(c\in\mathbb Z^l,\ \|c\|_\infty\le3D\big).
+ \label{cl:relation}
+\end{align}
+Indeed form the matrix of all the relations on the left with
+the stated coefficient bound. Its rank over the rationals is
+less than $l$. Otherwise a full determinant of magnitude at most
+$P_0$ would be nonzero modulo $P$, contradicting $r_1=1$.
+No nonrelation of the same size belongs to its rational row span.
+If it did, solving against a full-rank minor would express it as
+a rational combination of relation rows with a common denominator
+of magnitude at most $P_0$. That denominator is invertible modulo
+$P$, a contradiction.
+
+A basis of the rational nullspace can be taken with integer
+coordinates bounded by $P_0$, by choosing free coordinates equal
+to the selected minor determinant one at a time and using Cramer's
+rule. In rank zero use the standard unit vectors. Every nonrelation
+under consideration is nonzero on this space as a linear form.
+Put $H=(6D+1)^l$. Among combinations of the basis with coefficients
+in $\{0,\ldots,H\}$, each forbidden linear form vanishes on at most
+a fraction $1/(H+1)$, by fixing all but one coefficient. There are
+at most $H$ such forms. Thus some integer combination avoids all
+of them. The unit vectors are nonrelations since the $r_i$ are
+nonzero. A common sign change gives \eqref{cl:sizev} and
+\eqref{cl:relation} as required.
+
+Let $\psi'(t)=(v_i t)_{i=1}^l\bmod1$ on $\mathbb T$ and put
+$g'=w\circ\psi'$. We have
+\begin{equation}\label{cli:transfer}
+ \left|\mathbb E_G\Phi(g)-\int_{\mathbb T}\Phi(g')\right|
+       +|\Lambda(g)-\Lambda(g')|\ll\epsilon.
+\end{equation}
+Here the two progression averages use their respective groups.
+To prove the estimate, smooth $w$ and separately $\Phi\circ w$
+by convolution with the product of $l$ Fej\'er kernels
+\[
+ K_D(x)=D^{-1}\left|\sum_{j=0}^{D-1}e^{2\pi i jx}\right|^2.
+\]
+Each kernel is nonnegative of integral one, with frequencies of
+magnitude below $D$. Also its mass at distance at least $\delta$
+from zero is at most $1/(2D\delta)$, by the geometric sum and
+$|\sin(\pi x)|\ge2\|x\|_{\mathbb T}$.
+
+For uniform input to either $\psi$ or $\psi'$ the probability
+that some coordinate is within $\delta$ of a grid boundary is
+at most $2lK(\delta+1/P)$. In fact each coordinate separately is
+uniform on either the $P$-grid or the full circle. Outside this
+event the box does not change if every coordinate is shifted by
+less than $\delta$. Hence the average absolute smoothing error,
+for each function and each input distribution, is at most
+\[
+ 2lK(\delta+1/P)+l/(2D\delta)\ll\epsilon .
+\]
+All the functions and their smoothings are in $[0,1]$, so the
+progression integral costs at most three such errors by telescoping.
+This uses only uniformity of each individual argument of the
+progression.
+
+For the smoothed polynomials the averages on the two groups agree
+exactly. The linear averages test whether a frequency vector is
+a relation. The triple average of characters with respective
+frequency vectors $c_1,c_2,c_3$ tests the two relations
+$c_1-c_3$ and $c_2+2c_3$ by averaging in the two independent
+variables. Their coefficients have magnitude at most $3D$.
+Thus \eqref{cl:relation} preserves every test. This proves
+\eqref{cli:transfer}.
+
+\subsection{Extracting one real coordinate and a cyclic label}
+
+Set $q=v_1$ and
+\[
+ F_i(u)=g'((i+\alpha' u)/q),\quad
+ i=0,\ldots,q-1,\quad 0\le u\le1.
+\]
+The support condition on $w$ gives
+\[
+ \int_{\mathbb T}\Phi(g')=\alpha'{\cal H}_q(F),\qquad
+ \Lambda(g')=(\alpha')^2 {\cal A}_q(F).
+\]
+For the second identity write $x=(i+\alpha' u)/q$ and
+$y=(j+\alpha' v)/q$ on the two supporting arcs. The third
+argument $2y-x$ has lifted numerator
+$2j-i+\alpha'(2v-u)$. As $\alpha'<1/2$, when $2v-u$ lies
+in $[-1,0)$ or $(1,2]$ its fractional part after multiplication
+by $\alpha'$ is outside $[0,\alpha']$. Otherwise the cyclic label
+is $2j-i\bmod q$ and the real coordinate is $2v-u$.
+Endpoints of the arcs do not affect the integrals.
+This justifies the domain $\mathcal D$ even for even $q$.
+
+Since $\alpha'/\alpha=1+O(\epsilon)$, combining
+\eqref{cl:circle} and \eqref{cli:transfer} gives
+\[
+ L_n(a,b)\le a{\cal H}_q(F)-b{\cal A}_q(F)+O((a+b)\epsilon)
+\]
+for the construction starting from a maximizing $f$, provided
+$n$ is large enough for the displayed prime and size requirements.
+In one circuit of $t\mapsto(v_i t)_i$ there are at most
+$K\sum_i |v_i|$ grid crossing points, so this plus two bounds
+the number of breakpoints of each $F_i$. In particular one may take
+$R$ to be the ceiling of
+\[
+ 100lK/\epsilon+2+K l^2 P_0(6D+1)^l
+\]
+with $l$ replaced throughout by its stated upper bound. Then $R$
+also bounds $q$ and $P_0$. As $K=O(1/\epsilon)$, $l=O(1/\epsilon^2)$
+and $D=O(1/\epsilon^7)$, this $R$ has
+$\log R\ll\epsilon^{-2}\log(2/\epsilon)$.
+For every sufficiently large $n\ge R$ the resulting upper bound is
+\[
+ L_n(a,b)\le L^{(R)}(a,b)+O((a+b)\epsilon).
+\]
+Taking the liminf here and using the previous lower limit proves
+\eqref{cl:boundR}. Finally set
+$\epsilon=C\sqrt{\log\log n/\log n}$ with a sufficiently large
+absolute $C$, so $R\le n^{1/4}$ for all sufficiently large $n$.
+Equation~\eqref{cl:lower} together with the last two upper
+approximations proves \eqref{cl:converge}.
+
+\subsection{Consequence for independent random subsets}
+
+Let $c>0$ be fixed. For $n$ sufficiently large take $S_n\subseteq[n]$
+by including sites independently with probability $p=c/\sqrt n$.
+Using the cited Theorem~1.4 and Definition~1.1, we obtain
+\begin{equation}\label{cl:probability}
+ \lim_{n\to\infty}\ n^{-1/2}
+        \log\Pr(S_n\text{ is three-term progression-free})
+        = -c+ L(c,c^3/2).
+\end{equation}
+Indeed the three-term progression hypergraph has maximum degree
+$\Theta(n)$ and every pair lies in at most three edges.
+For two distinct sites $x,y$ the number of pairs $\{a,b\}$
+such that $x$ and $y$ each complete that pair to a progression
+is bounded by an absolute constant. Ordering $a<b$, the two sites
+have the form $a+s(b-a)$ with two different values
+$s\in\{-1,1/2,2\}$, which determine $a,b$.
+This verifies the local tree conditions and the critical probability
+range for fixed $c$ in their Definition~1.3.
+
+In the cited Bethe functional one may restrict the individual
+coordinates to $[0,p]$, since decreasing any coordinate above
+$p$ to $p$ improves its single-site term and does not increase
+the edge cost. Write the coordinates as $p f(x)$.
+After division by $\sqrt n$ the single-site sum is
+$-c+(c/n)\sum_x\Phi(f(x))$ and each unordered induced triple
+contributes the negative of $c^3/n^2$ times its product.
+The normalized maximum is therefore exactly
+$-c+L_n(c,c^3/2)$. The external error after normalization tends
+to zero. Equation~\eqref{cl:converge} proves \eqref{cl:probability}.
+
+The convergence rate in \eqref{cl:converge} concerns the deterministic
+variational problems. We do not infer that rate for the random-set
+probability from the quoted asymptotic theorem. This is a separate
+fixed-$c$ limit. The argument gives neither analyticity in $c$ nor a
+limiting formula for longer progressions. It does not supply the
+asymptotic equivalent for $r_3(n)$ at extremal size, which is much
+larger than the critical sample size.

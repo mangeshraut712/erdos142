@@ -1,0 +1,179 @@
+\section{Extending the lower edge of a lifted window}
+\label{geom:bottom}
+Here is a different use of the unrestricted input. One can keep its
+entire volume and move the lower edge of a window in the other
+direction. This gives an additional region of positive measure.
+The statement below compares two terminal floors with identical
+earlier inputs. We do not use the extra region in
+Theorem~\ref{geom:theorem}.
+
+\begin{proposition}\label{geom:terminal}
+Use the families of Section~\ref{geom:sec} and let $c=10^{-12}$,
+$\mu=0.560675001$. For each $j\ge7$ the unrestricted set $F_{j+1}$
+has a replacement with potential satisfying \eqref{geom:convex},
+height $\exp(O_e(j))$, last coordinate in $[0,3)$, and measure at
+least
+\[
+              |F_{j+1}|+10^{-5}c\mu^j .
+\]
+Here $|F_{j+1}|$ is the actual probability measure of the previous
+construction. This comparison at one terminal floor does not
+establish a larger asymptotic rate.
+\end{proposition}
+
+\paragraph{A convex function with a restricted support.}
+For $u\in F_{j-2}$ let $(r,t,s)$ denote its three projected
+coordinates on the $Y$ side of CE~(8), in the order
+$(\omega,\tau,\sigma)$. For $b\ge0$ put
+\begin{equation}\label{geom:smallhinge}
+ J(b,u)=(0.105-0.42b-r-0.60t-1.65s)_+
+\end{equation}
+on $Y$ when $t<1$, and zero otherwise.
+This function is convex at modular midpoints of $u$ and real
+midpoints of $b$. Indeed a positive middle value requires
+$b<0.25$, $r<0.5$, $t<0.176$, $s<0.064$ and hence
+\[
+       1+t-U(r)<0.5,\qquad V(t)-s>0.5 .
+\]
+A mixed triple with one high endpoint is impossible there.
+The $L$ case requires $r\ge0.5$, the $Q,Q_+$ cases require
+$1+t-U(r)\ge0.5$, and the $Q'$ case requires $V(t)-s\le0.5$.
+Two high endpoints are excluded by the wrap argument.
+For three points of $Y$ both $r$ and $t$ form real midpoints,
+so the two endpoint values of $t$ are below one.
+The width-one affine windows then make $s$ a real midpoint too.
+Thus each coordinate in \eqref{geom:smallhinge} has the requisite
+midpoint relation and taking a positive part preserves convexity.
+
+\paragraph{The new points.}
+Change only the high input $\widehat Z_j$ of the terminal floor,
+and only for its index $b_0=w-2<-0.5$. The change below occurs on
+its low slices $\omega$. Set $m=1.497$ and $d=0.15$, and take
+\[
+ T=V(\omega)-1\in[0.53,0.565],\qquad
+ D=0.492+mT-0.080\omega-1,\quad \Gamma=D-md .
+\]
+These slices do not meet the strip of Section~\ref{geom:sec}.
+The old low window has $\theta=\tau-T\in[0,1)$.
+In its lower branch $A$, where $\tau<1$, keep the ordinary
+membership of $(u',s,\tau)$ in $T_{j-1}(\omega)$ with
+$s=\sigma$ or $\sigma+2$. In the free branch $B$, where $\tau>1$,
+use $s=s_F+\Gamma\pmod4$ for $(u',s_F)\in F_{j-2}$.
+Both branches use the two lifts of $\tau$ as usual.
+The translation in $B$ preserves measure.
+
+Add a branch $P$ with $\theta=-\delta$, $0<\delta\le d$ and
+only the lower lift of $\tau$. Retain the membership condition
+of $A$ with both lifts of $s$. Put $p=\sigma-\Gamma$ and impose
+\[
+              0\le p<1,\qquad (u',p)\in F_{j-2},\qquad
+              J(\delta,(u',p))\ge0.002.
+\]
+All old gaps remain. Use additional gaps of radius
+$\varepsilon_j=10^{-30}c\mu^j$ around $b_0=-0.5$ and both
+endpoints of the $T$ interval. They only affect the high side of
+the terminal floor.
+
+\paragraph{Verification inside a modified block.}
+For two high endpoints and a low center the argument of CE, \S2,
+still applies since $\tau<V(\omega)$, and centers below one
+use the original input block membership.
+For three low points, $\omega$ and $T$ form real midpoints,
+and $\Delta\theta=\theta_x+\theta_z-2\theta_y$ is even
+and has absolute value below four. Define $K$ to equal
+$J(1-\theta,(u',s_F))$ on $B$ and zero elsewhere.
+There are three cases.
+\begin{enumerate}
+\item If $\Delta\theta=0$ and $K_y>0$, then $\theta_y>0.75$.
+Both endpoints have $\theta>0.5$, hence belong to $B$. The affine
+translation cancels, so $\Delta K\ge0$ by \eqref{geom:smallhinge}.
+A zero center also gives this inequality.
+\item If $\Delta\theta=2$, the center belongs to $P$ and both
+endpoints have $\theta\ge1-2d>0.5$. Upon undoing the translations,
+the endpoint free coordinates have modular midpoint $(u'_y,p_y)$.
+Indeed either lift of $s_y$ has the same double modulo four.
+The average of $1-\theta_x,1-\theta_z$ is $\delta_y$.
+Thus $\Delta K\ge0.004$.
+\item If $\Delta\theta=-2$, the center is in $B$ and an endpoint,
+say $x$, is new. The endpoint lifts of $\tau$ must be opposite by
+congruence modulo four. Thus $z\in A$, $0\le\theta_z\le\delta_x$,
+and $2b_y=\delta_x-\theta_z$ for $b_y=1-\theta_y$.
+The two lower input slices have $\tau\le0.565+d<0.78$,
+so they use unmodified windows. In particular
+$\sigma_i\ge D_i+m\theta_i$ and
+$\sigma_z<1+D_z+m\theta_z$. Consequently
+\[
+  2m(d-b_y)\le (\sigma_x-\Gamma_x)+(\sigma_z-\Gamma_z)
+       <0.105+1+2md<2 .
+\]
+The middle expression is congruent to $2s_{F,y}$ modulo two.
+It follows that $s_{F,y}\bmod1\ge md/2>0.105$, forcing
+$K_y=0$ and $\Delta K\ge0$.
+\end{enumerate}
+For real midpoints the underlying potentials on $A\cup P$ and $B$
+apply when both endpoints are on the same side of one in $\tau$.
+As in CE~(8d), double their coefficient and use sufficiently large
+positive multiples of $\omega^2$ and $\tau^2$ to absorb the affine
+shift of $s$ and the cost of mixed types across the old gap at one.
+Add a large multiple of $1-\theta$ to cover the defect $-2$,
+then a large multiple of $K$ to cover the defect $2$.
+Within the modified block, crossings of the two $T$ boundaries
+are paid for by a further multiple of $\omega^2$ as in CE, \S5.
+The old exponential in $\omega$ still handles a single low endpoint
+with low center and high partner. At the terminal level use an
+additional multiple of $w^2$ on $H$ for crossings of $b_0=-0.5$.
+Each new boundary costs at most a factor $O(\varepsilon_j^{-2})$
+in the potential height. There are only constantly many such
+factors at this terminal step.
+The mixed cases at the terminal level are unchanged. For $Q,Q_+$
+a changed partner would require
+$2\omega_y=\omega_x+b_0<0$, for $Q'$ the partner has inner
+coordinate greater than one, and the $L$ argument uses only the
+outer gap. Two high endpoints at a low center again have both
+inner coordinates greater than one.
+
+\paragraph{A positive volume.}
+The following ranges supply a full cylinder in $P$:
+\[
+ \begin{array}{c|c|c|c}
+ \delta &p & t' &s'\\ \hline
+ [0.148,0.149]&[0.004,0.012]&[0.001,0.017]&[0.001,0.008].
+ \end{array}
+\]
+Here $s=\sigma$ or $\sigma+2$ with $\sigma=\Gamma+p$,
+and $t',s'$ are the next two projected coordinates, both
+using both lifts. To check the intersection write
+$V_0(v,r)=0.492+1.497r-0.080v$. For an entry with upper edge
+$C$ its window is $[C-1,C)\cap[0,1)$. Direct substitution gives
+$0<\Gamma<0.07$ and the following simultaneous windows:
+\[
+ \begin{array}{c|c|c}
+  & T_{j-1}(\omega) & F_{j-2}\\ \hline
+  \sigma & V_0(\omega,\tau)&\text{use }p\\
+  t'& V_0(\tau,\sigma)&U(p)\\
+  s'& V_0(\sigma,t')&V(t')
+ \end{array}
+\]
+All these checks involve affine functions and hold at the endpoints.
+In particular the two remaining inputs are precisely the same
+$T_{j-4}(t')$ slice at $s'$.
+The minimum of $J(\delta,(u',p))$ on this box is at least
+$0.105-0.42(0.149)-0.012-0.60(0.017)-1.65(0.008)>0.002$.
+
+Before the new boundary gaps use $-0.95\le b_0\le-0.55$.
+The outer cut accepts every indicated $\omega$.
+There are eight lift choices and six circle factors, including
+$b_0$ and $\omega$. The old profile satisfies $X>216\cdot10^6$
+on these low slices. Therefore the added measure divided by
+$c\mu^j$ is at least
+\[
+ \frac{8\cdot0.4\cdot0.035}{4^6\cdot1.414}
+ (0.001)(0.008)(0.016)(0.007)
+ \frac{216\cdot10^6}{\mu^4} > 2\cdot10^{-5}.
+\]
+The extra gaps cost at most $6\varepsilon_j$ in actual probability
+measure by projecting onto the affected coordinates.
+This proves Proposition~\ref{geom:terminal}.
+The rational solver checks in \texttt{verify\_bottom.py} verify
+the case inequalities, including the box. The potential assembly
+and use of the earlier construction remain written proofs.

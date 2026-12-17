@@ -1,0 +1,215 @@
+\section{The moment comparison on fixed local neighborhoods}\label{ph:local}
+
+The recurrence \eqref{ph:step} also works on a single pair of fixed
+label sets in a neighborhood. One must allow the two directions of
+the edge relation, and ensure that their conditional averages are
+both controlled on the same physical set. Simply discarding labels
+with few neighbors on one side need not preserve the degrees on the
+other. We give the details of a simultaneous choice.
+
+\subsection{Local hypotheses and conclusion}
+
+Use $s,k,L,m,n,J,D$ from Section~\ref{ph:uniform}, with $L\ge2$.
+Write
+\[
+  \delta=10^{-36},\qquad \tau=10^{-7},\qquad
+  \Pi_s=\prod_{i=1}^{s/2-1}\frac{k\lfloor\sqrt{2i}\rfloor}{4}.
+\]
+All expectations indexed by sets are uniform probabilities.
+On an odd cyclic group take a set $E$ with no nonconstant modular
+three-term progression, a number $2e^{-L}\le\alpha\le1$, and
+$\varphi=1_E/\alpha$. This time $\alpha$ may be a density on another
+neighborhood. Fix a center $t$ and put
+\[
+ F_1(x)=\varphi(t+x),\qquad F_2(x)=\varphi(t+x/2).
+\]
+Let $W,V,V_1,V_2,B$ be nonempty symmetric sets containing zero,
+and $B_0\subset B$, with
+\begin{equation}\label{ph:inclusions}
+ \begin{gathered}
+ V+W-W\subset V_1,\quad V_1+W\subset V_2,\quad
+ |V_2|\le (1+\delta)|V|,\quad |V|\ge1/\tau,\\
+ B_0+W-W\subset B,\qquad |B_0|\ge(1-\delta)|B|,\qquad
+                         |B|\ge e^{(s+14)L}.
+ \end{gathered}
+\end{equation}
+For $i=1,2$, suppose that
+\begin{align}
+ {\rm E}_{v\in V}F_i(a+v)&\le 1+\delta
+                      &&\text{for every }a,\label{ph:means1}\\
+ {\rm E}_{x\in B}F_i(x+v)&\le1+\delta
+                      &&\text{for every }v\in V,\nonumber\\
+ {\rm E}_{x\in B,v\in V} F_i(x+v)&\ge1-\delta,\qquad
+ {\rm E}_{y,z\in V}\varphi(t+z-y)\ge1-\delta .\label{ph:means2}
+\end{align}
+Then at least one of the following holds.
+\begin{enumerate}
+\item For some $i$, some $a$ and some $U$ on $W$ with
+$d(U\mid\mu_W)\le3nL$,
+\begin{equation}\label{ph:shortlocal}
+       {\rm E}_{v\in V_2}({\rm E}_{u\sim U}F_i(a+v+u))^2
+                                    >1+\delta .
+\end{equation}
+\item For some $i$ and some $P$ on $V$ with
+$d(P\mid\mu_V)\le D+1$,
+\begin{equation}\label{ph:longlocal}
+ \left({\rm E}_{x\in B}({\rm E}_{y\sim P}F_i(x+y))^s\right)^{1/s}
+                         \ge 0.999\,\Pi_s^{1/s}.
+\end{equation}
+\end{enumerate}
+Here $\mu_S$ denotes the uniform probability on $S$. No extra
+neighborhood is needed as $r$ increases in the recurrence.
+
+\subsection{Finding dense rows and columns at once}
+
+Assume that \eqref{ph:shortlocal} never holds. Set
+$M(y,z)=\varphi(t+z-y)$ on $V\times V$. Each row and each column
+has average at most $1+\delta$ by \eqref{ph:means1} and symmetry.
+We first show that for $A\subseteq V$ with $|A|\ge|V|/2$ the function
+$Q_A(z)={\rm E}_{y\in A}M(y,z)$ satisfies
+\begin{equation}\label{ph:largesubset}
+        {\rm E}_{z\in V}(Q_A(z)-1)^2\le10\delta .
+\end{equation}
+Choose independent uniform $y\in A$ and $u\in W$ and observe $a=y+u$.
+With $p_a$ the point probability of the observation, the conditional
+law of $u$ has density at most $1/(|A|p_a)$ relative to $\mu_W$.
+The observations with $p_a< e^{-3nL}/|A|$ have total mass at most
+$3 e^{-3nL}$ by \eqref{ph:inclusions}. Else the conditional
+expectation of $M(y,z)$ is an average of $F_1(z-a+u)$ covered by
+the short test. Its second moment over $z\in V$ is at most
+$(1+\delta)^2$ by enlargement to $V_2$. Therefore Jensen gives
+\[
+       {\rm E}_{V} Q_A^2\le(1+\delta)^2+3e^{-3nL+2L}\le1+4\delta .
+\]
+The lower mean in \eqref{ph:means2} and the row bound give
+$ {\rm E}_V Q_A\ge1-3\delta$, proving \eqref{ph:largesubset}.
+
+Repeatedly delete a row or column whose sum over the remaining opposite
+vertices is below $(1-\tau)|V|$. The sum of the two deleted fractions
+never reaches $\tau$. Otherwise, at its first crossing, let $p$ and $p'$
+be these fractions. Then $b_*=p+p'\in[\tau,2\tau]$. The deleted
+mass, divided by $|V|^2$, is at most $(1-\tau)b_*$.
+Applying \eqref{ph:largesubset} to the surviving rows and using
+Cauchy--Schwarz on the surviving columns gives a remaining mass
+at most $(1-p)(1-p')+\sqrt{10\delta}$. By \eqref{ph:means2},
+\[
+          \tau b_* - b_*^2/4\le \delta+\sqrt{10\delta}.
+\]
+This contradicts the lower bound $3\tau^2/4$ on the left.
+Call the two retained sets $Y,Z$. All retained degrees, normalized
+by the full size $|V|$, are in $[1-\tau,1+\delta]$.
+
+Let $\Omega$ consist of the $x\in B_0$ where both
+$ {\rm E}_{v\in V}F_i(x+v)\ge1-\tau$. By the mean bounds and
+Markov's inequality for the shortfalls from $1+\delta$,
+\[
+             |\Omega|\ge(1-\delta-4\delta/\tau)|B|
+                        \ge(1-\tau)|B|.
+\]
+The two averages using $Y$ and $Z$ instead of $V$ each have mean at
+least $1-4\tau$ on $\Omega$. Indeed before renormalization, the
+deleted labels cost at most $\tau(1+\delta)|B|/|\Omega|$ in this
+mean by the upper bound on the translates of $B$.
+
+\subsection{Conditional averages on the common set}
+
+For each $y\in Y$ write
+\[
+  a_y(z)=1_Z(z)M(y,z),\qquad
+  d_y={\rm E}_{z\in V}a_y(z),\qquad
+  H_y(x)=\frac{{\rm E}_{z\in V}a_y(z)F_2(x+z)}{d_y},
+\]
+extending $a_y$ by zero outside $V$. We claim
+\begin{equation}\label{ph:localcondition}
+             \|H_y-1\|_{L^m(\Omega)}\le 0.003
+                     \qquad(y\in Y).
+\end{equation}
+The same holds on interchanging $Y,Z$ and $F_1,F_2$, using $M(y,z)$
+with the other index fixed. In the second orientation one reflects
+the argument of $F_1$ in the edge mask. All needed tests allow
+reflection of the variable integrated over $V_2$ and of the law on
+$W$, by symmetry of both sets.
+
+For $x_0\in\Omega+W-W$ use
+\[
+       b_{x_0}(w)=1_{V_1}(w)F_2(x_0+w).
+\]
+For each $u,v\in W$ the functions $a_y(w-u)$ and $b_{x_0}(w-v)$
+are supported on $V_2$. Their means there are
+\[
+          a=d_y |V|/|V_2|,\qquad b={\rm E}_{w\in V_2} b_{x_0}(w).
+\]
+Both are at least $1-2\tau$. For $b$, choose $x\in\Omega$ with
+$x-x_0\in W-W$ and use $(x-x_0)+V\subset V_1$.
+Also $b\le\sqrt{1+\delta}$ by averaging the second family uniformly
+over its shifts, using the short test and Jensen.
+Normalize the two families by dividing by $a,b$, respectively.
+All their members have mean one on $V_2$ and are bounded by $e^L$.
+For every change of shift law on $W$ of cost at most $3nL$ their
+averaged second moments are at most
+$(1+\delta)/(1-2\tau)^2\le1+10^{-5}$ by pointwise domination and
+the short test.
+
+The proof of \eqref{ph:flat} up to the mixed tensor estimate uses
+only these bounds and the fact that each member has mean one.
+Applying it here gives
+\[
+  \left\|
+     \frac{{\rm E}_{w\in V_2} a_y(w-u)b_{x_0}(w-v)}{ab}-1
+  \right\|_{L^m(u,v\in W)}\le \gamma<1/1000 .
+\]
+In fact the fraction in this expression is
+$H_y(x_0+u-v)/b$ since $V+W-W\subset V_1$.
+Thus the $m$-norm of $H_y(x_0+u-v)-1$ in $u,v$ is at most
+$b\gamma+|1-b|$. Sum the $m$th powers over $x_0\in\Omega+W-W$.
+For every fixed $u,v$ this covers each point of $\Omega$.
+There are at most $|B|$ choices of $x_0$, so taking the $m$th root
+after dividing by $|\Omega|$ proves \eqref{ph:localcondition}.
+
+\subsection{Running the recurrence}
+
+Use probability on $\Omega$ throughout. Take the functions
+\[
+  f_y(x)=\frac{F_1(x+y)}{1-10\tau},\qquad
+  g_z(x)=\frac{F_2(x+z)}{1-10\tau},\qquad y\in Y,\ z\in Z .
+\]
+They have cap $e^L$. Under uniform labels their averages each have
+mean at least one, by the choice of $\Omega$. On an edge, the three
+arguments of the original indicator are $t+z-y$, $t+(x+z)/2$,
+$t+x+y$. A nonzero product is only possible for $x=z-2y$.
+Consequently
+\[
+             [f_y g_z]\le e^{2L}/|\Omega|\le e^{-(s+10)L}.
+\]
+For an arbitrary law $P$ on the retained rows $Y$, let $R$ have
+first marginal $P$ and conditionals $a_y(z)/(|V|d_y)$. Since $d_y\ge1-\tau$,
+we have $R\le e^L P\otimes\mu_Z$. The same holds in the reverse
+orientation. The conditional average of the opposite side, denoted
+by $G$, satisfies
+\[
+                 \|G-1\|_{L^m(\Omega)}
+              \le (0.003+10\tau)/(1-10\tau)<0.004
+\]
+in either orientation, for every $P$.
+
+For the two families now take the larger of the two priced maxima
+$M_r$ in Section~\ref{ph:uniform}, with costs relative to the uniform
+laws on $Y$ and $Z$. If any candidate of cost at most $D$ has
+$s$-norm at least $(ks)^{1/2}$, the required product bound again
+holds. Otherwise choose the family and the maximizing law at order
+$r$, taking this family as the row. All budgets and
+\eqref{ph:centerbin}--\eqref{ph:centerprice} are unchanged. The mean
+$b=[F^r]\ge1$ here follows from the uniform-law comparison. Thus
+the interpolation bound for $|[F^r(G-1)]|/b$ is now
+$0.004e^{1/8}$, still giving the mixed upper bound $-0.99$ in
+that proof. The column sample is taken from the uniform law on the
+opposite retained set and its new cost is at most $3qL$.
+The last H\"older estimate there uses that both families participate
+in the definition of $M_{r+2}$, so no change of variable by doubling
+is needed. This proves \eqref{ph:step} for these maxima.
+The product bound on $\Omega$ follows. Returning to $B$ costs a
+factor at most $(1-\tau)^{-1/s}$ and undoing the normalization costs
+$(1-10\tau)^{-1}$ on the norm. The change of the reference label set
+to $V$ adds at most $-\log(1-\tau)\le1$ to the cost. This proves
+\eqref{ph:longlocal}.
+

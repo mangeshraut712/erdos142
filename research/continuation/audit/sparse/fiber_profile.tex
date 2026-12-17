@@ -1,0 +1,436 @@
+% Private fragment after paraboloid_profile.tex.
+\section{An entropy profile for randomly translated free fibers}
+\label{sec:fiber-profile}
+
+Here we prove the stronger conclusion \eqref{pp:target} for
+a product of the free paraboloid and an arbitrary set of
+suitable density. An independent translation is used for
+each copy. The product is free whenever the second set is.
+In particular one can use the torus sets for the second
+factor. The assertion in this section concerns the free
+product, prior to adding shift labels or graph edges.
+
+\begin{theorem}\label{fp:main}
+Let $\mathcal C\subseteq[0,R)$ be the set of
+Theorem~\ref{pb:main} and use its parameters $q,b,h,d$.
+Fix a constant $A>0$. Let $F\subseteq[0,P)$ be any
+nonempty set of integers, $P\ge1$, with
+\[
+           \log P\le A d^2,\qquad
+                      \log(P/|F|)\le A d .
+\]
+Independently choose uniform integers $\theta_c\in[0,P)$
+for all $c\in\mathcal C$. Put
+\[
+   W=\{c+(2R+1)(x+\theta_c):c\in\mathcal C,\ x\in F\},
+                   \qquad N_0=2P(2R+1).
+\]
+Then $W\subseteq[0,N_0)$ and $|W|=|\mathcal C||F|$.
+If $F$ is three-term free so is $W$. As $R\to\infty$,
+with probability tending to one the following holds for
+every nonempty $S\subseteq W$. There exists a coupling of
+two uniform elements $Z,Z'$ of $S$ such that
+\begin{equation}\label{fp:goal}
+ \log|S+S|\ \ge H(Z+Z')\ \ge
+      \log N_0+\log w-O_A\big(\sqrt{1+\log(1/w)}\big),
+                          \qquad w=|S|/|W|.
+\end{equation}
+\end{theorem}
+
+Injectivity, the length and freeness follow by reduction
+modulo $2R+1$. To prove the entropy estimate we use a
+Fourier bound on a small group of digits. The exponent
+loss in its restriction inequality will be of order the
+reciprocal of the number of those digits.
+
+\subsection{A Fourier estimate on a paraboloid}
+
+For $24\le r\le d$ put
+\[
+ \mathcal G=(\mathbb Z/b)^r\times\mathbb Z/H
+                         \times\mathbb Z/P,\qquad
+              b=2q-1,\quad H=2r q^2+1 .
+\]
+Take $\nu$ to be the probability law of
+$(x,\|x\|_2^2,y)$ with $x$ uniform on the $q$-digit cube
+of dimension $r$ and $y$ independent uniform on
+$\mathbb Z/P$. Use counting measure on all frequency
+spaces, and write
+\[
+       E_\nu f(\xi)=\sum_{z\in\mathcal G}
+              \nu(z) f(z)\exp(2\pi\mathrm i\langle z,\xi\rangle).
+\]
+Here and below $C$ is an absolute constant allowed to
+increase.
+
+\begin{lemma}\label{fp:restriction}
+We have
+\begin{align}
+  \|E_\nu f\|_3&\le C^r\|f\|_{L^2(\nu)},               \label{fp:three}\\
+  \|E_\nu f\|_4^4&\le C^r \alpha^{3-8/r}
+       \quad\text{if }|f|\le1,\quad
+                          \alpha=\int |f|\,d\nu .    \label{fp:four}
+\end{align}
+\end{lemma}
+
+
+\begin{proof}
+Write $e(t)=\exp(2\pi\mathrm i t)$ and
+$k(\theta)=q^{-1}\|(e(\theta uv))_{0\le u,v<q}\|_{2\to2}$
+as in the proof of \eqref{pp:energy}. This has range
+$[q^{-1/2},1]$ in the sense of upper and lower bounds.
+The eighth trace bound in that proof applies also to the
+grid of denominator $H$. Indeed the coefficients in its
+fourfold trace are integers of absolute value at most
+$4q^2<H$, so their zero congruences are zero equalities.
+Doubling permutes the grid. Thus
+\begin{equation}\label{fp:eighth}
+             \sum_{j=0}^{H-1} k(2j/H)^8\ll H/q^2\ll r .
+\end{equation}
+
+The one-dimensional quadratic sums satisfy
+\begin{equation}\label{fp:quadratic}
+ \sup_t\left|q^{-1}\sum_{u=0}^{q-1} e(\theta u^2+t u)\right|
+                       \le C k(2\theta)^{2/3}.
+\end{equation}
+Indeed average the same formula with $u$ replaced by $u+v$
+for $0\le v<L$ with $L=\lceil q k(2\theta)^{2/3}\rceil$.
+This changes the average by at most $2L/q$ by comparison
+of intervals. The shifted average has modulus at most
+$k(2\theta)\sqrt{q/L}$ by the bilinear operator norm,
+extending the second vector by zero. Since $1\le L\le q$
+this proves the claim.
+
+For \eqref{fp:three}, the operator $E_\nu E_\nu^*$
+is convolution by $\widehat\nu$ on the dual, using for
+the adjoint the $L^2(\nu)$ norm on the original space.
+Its convolution preserves the last frequency index,
+since $\widehat\nu$ vanishes unless that index is zero.
+For fixed height frequency $j$, the horizontal convolution
+kernel on $(\mathbb Z/b)^r$ has maximum modulus at most
+$C^r k(2j/H)^{2r/3}$ by \eqref{fp:quadratic}. Its convolution
+norm on $\ell^2$ is at most $(b/q)^r$, since its horizontal
+Fourier transform is supported on the cube and has absolute
+value $(b/q)^r$ there by orthogonality. Interpolating the
+$\ell^1$ to $\ell^\infty$ and $\ell^2$ to $\ell^2$ estimates,
+the horizontal $\ell^{3/2}$ to $\ell^3$ norm is at most
+$C^r k(2j/H)^{2r/9}$. This scalar bound in $j$ has
+$\ell^{3/2}$ norm at most $C^r$ by \eqref{fp:eighth}
+and $r/3\ge8$. Applying the triangle inequality in the
+horizontal output and Young's inequality in the height
+index gives the $\ell^{3/2}$ to $\ell^3$ bound $C^r$
+at each fixed last frequency. Combining these by
+$\|\cdot\|_3\le\|\cdot\|_{3/2}$ on the last indices
+gives the same bound for $E_\nu E_\nu^*$. Pairing with
+a test vector and using duality proves \eqref{fp:three}.
+
+
+For \eqref{fp:four}, put $g(x)=P^{-1}\sum_y|f(x,\|x\|^2,y)|$
+on the cube and extend by zero. Thus $0\le g\le1$ and
+$M_0=\sum_x g(x)=\alpha q^r$. We may assume $M_0>0$.
+Expand the fourth moment by orthogonality. On the first
+two coordinates the collision conditions are integer
+equalities by the choices of $b,H$. They give a
+parallelogram $x,x+u,x+v,x+u+v$ with $u\cdot v=0$.
+On the last coordinate the fourth value is determined
+by the other three. Bounding the fourth factor by one
+and averaging the other three last coordinates gives
+\[
+ \|E_\nu f\|_4^4 \le
+ \frac{b^r H}{q^{4r}}
+       \sum_x g(x)\sum_{u\cdot v=0}g(x+u)g(x+v).
+\]
+As in \eqref{pp:energy} the inner sum is bounded above by
+\[
+     M_0^2\int_0^1\min(1,\alpha^{-1} k(\theta)^r)\,d\theta
+          \ll M_0^2\alpha^{-8/r}q^{-2}.
+\]
+Indeed $\sum g^2\le M_0$ gives the needed bilinear
+bound, and $\int k^8\ll q^{-2}$ follows from the trace
+there. Substitution gives \eqref{fp:four}.
+\end{proof}
+
+\subsection{Transferring the estimate to selected translates}
+
+Consider arbitrary shifts $\theta_x$ on $\mathbb Z/P$
+indexed by the full $r$-digit cube. Let $\mu$ be the
+uniform law on
+\[
+  \{(x,\|x\|_2^2,y+\theta_x):
+                 x\in I_q^r,\ y\in F\}\subseteq\mathcal G,
+                 \qquad I_q=\{0,\ldots,q-1\}.
+\]
+Here $F$ is reduced modulo $P$ and its points are distinct.
+Only the last coordinate has changed from the reference
+law $\nu$. Assume
+\begin{equation}\label{fp:fourier}
+                  \|\widehat\mu-\widehat\nu\|_\infty
+                                          \le q^{-r/3}.
+\end{equation}
+
+\begin{lemma}\label{fp:transfer}
+For sufficiently large $d$ there is a fixed $r_0\ge24$
+depending only on $A$ such that, whenever $r_0\le r\le d$,
+the following holds. Given \eqref{fp:fourier}, for $|f|\le1$
+and $\alpha=\int |f|\,d\mu$,
+\begin{equation}\label{fp:bound}
+                   \|E_\mu f\|_4^4\le C_A^r\alpha^{3-C_A/r}.
+\end{equation}
+We use this for positive $\alpha$ and may increase $r_0$
+to make the exponent positive.
+\end{lemma}
+
+\begin{proof}
+Put $\Lambda=|\mathcal G|/(q^r|F|)$ and
+$\epsilon=q^{-r/3}$. We have $\log\Lambda=O_A(d)$
+since $r\le d$ and $\log q\asymp d$. In particular
+$\Lambda\le q^{r/32}$ by taking $r_0$ sufficiently
+large. If $0<\alpha<q^{-r/16}$ then
+\[
+     \|E_\mu f\|_4^4\le
+              \alpha^2\|E_\mu f\|_2^2\le\Lambda\alpha^3
+                               \le\alpha^{3-O_A(1/r)}
+\]
+by Parseval and $\log\Lambda\ll_A\log q$.
+It suffices to consider $\alpha\ge q^{-r/16}$.
+
+
+Write $a_\xi=E_\mu f(\xi)$ and let
+$\mathcal E=\{\xi:|a_\xi|\ge\alpha/\sqrt\Lambda\}$.
+By Parseval
+\[
+   |\mathcal E|\le\Lambda^2/\alpha\le q^{r/8},\qquad
+                 \sum_{\xi\notin\mathcal E}|a_\xi|^4\le\alpha^3.
+\]
+For any coefficients $b_\xi$ supported on $\mathcal E$
+write $F_b(z)=\sum_\xi b_\xi e(-\langle z,\xi\rangle)$.
+Expanding by Fourier differences and applying
+\eqref{fp:fourier} and \eqref{fp:three} gives
+\[
+ \int |F_b|^2\,d\mu
+    \le \int |F_b|^2\,d\nu+\epsilon\|b\|_1^2
+    \le (C^{2r}+\epsilon|\mathcal E|^{2/3})\|b\|_{3/2}^2.
+\]
+Here \eqref{fp:three} is used in its dual form.
+By duality again, $\sum_{\xi\in\mathcal E}|a_\xi|^3
+\le C^r\alpha^{3/2}$.
+
+Now take $b_\xi=a_\xi|a_\xi|^2$ on $\mathcal E$ and
+zero elsewhere, and write $Q=\sum_{\mathcal E}|a_\xi|^4$.
+The preceding bound gives
+$\|F_b\|_\infty\le\|b\|_1\le C^r\alpha^{3/2}$.
+Applying \eqref{fp:fourier} to the fourth moment yields
+\begin{equation}\label{fp:moment}
+ Q^4=\left|\int f\overline{F_b}\,d\mu\right|^4
+     \le\alpha^3\int|F_b|^4\,d\mu
+     \le\alpha^3\left(\int|F_b|^4\,d\nu+
+                                      \epsilon C^r\alpha^6\right).
+\end{equation}
+For $t>0$ put $\beta=\nu\{|F_b|>t\}$. Applying
+\eqref{fp:four} to the indicator of this level times
+the phase of $F_b$ gives, by duality,
+\[
+ t\beta\le C^r\beta^{(3-8/r)/4}\|b\|_{4/3}
+               =C^r\beta^{(3-8/r)/4}Q^{3/4}.
+\]
+Thus with $p=4r/(r+8)<4$ we have
+$\beta\le(C^r Q^{3/4}/t)^p$. Integrating this bound
+up to $C^r\alpha^{3/2}$ gives
+\[
+ \int |F_b|^4\,d\nu
+      \le C^r Q^{3p/4}\alpha^{(3/2)(4-p)} ,
+\]
+absorbing $1/(4-p)=O(r)$ in $C^r$. Since
+$\epsilon\le\alpha^3$, \eqref{fp:moment} now implies
+\[
+ Q\le C^r\left(\alpha^3+
+    \alpha^{(3+(3/2)(4-p))/(4-3p/4)}\right)
+    = C^r\left(\alpha^3+\alpha^{3-24/(r+32)}\right).
+\]
+This and the complementary fourth moment bound prove
+\eqref{fp:bound}.
+\end{proof}
+
+
+\subsection{Using the reserve estimate}
+
+\begin{proof}[Proof of Theorem~\ref{fp:main}]
+Generate independent $\theta_c$ also for all discarded
+digit words, indexed by the full words before trimming.
+For each $r_0\le r\le d$ and each fixed prefix of length
+$d-r$ this gives exactly the law of random shifts in
+Lemma~\ref{fp:transfer} on the remaining $r$ digits.
+With probability tending to one \eqref{fp:fourier}
+holds for all these laws simultaneously. Indeed if the
+last frequency vanishes the Fourier coefficients agree.
+At a nonzero last frequency the coefficient of $\nu$
+vanishes and that of $\mu$ is an average over the
+$q^r$ suffixes of independent centered complex variables
+of modulus at most one, since each has the additional
+uniform phase from its translation. The failure
+probability at one frequency is at most
+$4\exp(-c q^{r/3})$ by the bounded-variable tail bound
+on real and imaginary parts. The number of frequencies
+and prefixes across all tests is at most
+$\exp(O_A(d^2))$, proving the claim.
+
+Fix such translations. On any two prefixes and any
+nonempty subsets $\mathcal A,\mathcal B$ of their
+suffix-and-$F$ spaces let
+\[
+   \tau_{\mathcal A}=\log(q^r|F|/|\mathcal A|),\qquad
+   \tau_{\mathcal B}=\log(q^r|F|/|\mathcal B|).
+\]
+Choose the uniform elements of $\mathcal A,\mathcal B$
+independently and project to $\mathcal G$ as in
+Lemma~\ref{fp:transfer}. The sum of these projections
+has entropy at least
+\begin{equation}\label{fp:reserve}
+ \begin{split}
+ &\tfrac12\log(|\mathcal A||\mathcal B|)
+       + 2\log q+\log(P/|F|)\\
+ &\hspace{20mm} - O_A\left(r+
+          (\tau_{\mathcal A}+\tau_{\mathcal B})/r\right).
+ \end{split}
+\end{equation}
+In fact applying \eqref{fp:bound} to the corresponding
+indicator and normalizing, the fourth moment of the
+uniform Fourier transform on $\mathcal A$ is at most
+$C_A^r\exp((1+C_A/r)\tau_{\mathcal A})$, and likewise
+for $\mathcal B$. Cauchy--Schwarz and Parseval bound
+the collision probability by the geometric mean of
+these two estimates divided by $|\mathcal G|$.
+Taking minus the logarithm and using
+$\log|\mathcal G|\ge r\log q+2\log q+\log P$ proves
+\eqref{fp:reserve}. The bound applies as well to the
+sum before reduction since a deterministic projection
+cannot increase entropy.
+
+
+Write $\tau=\log(q^d |F|/|S|)=\log(1/w)+O(1)$.
+If $\tau\ge d^2/64$, independent uniform draws from $S$
+already give entropy at least $\log|S|$ and the missing
+$\log(N_0/|W|)=O_A(d)$ is $O_A(\sqrt\tau)$.
+Otherwise use
+\[
+            r=\max(r_0,\lceil\sqrt{1+\tau}\rceil),
+                  \qquad n=d-r\ge d/2
+\]
+for large $d$. We use the coupling in the proof of
+Theorem~\ref{pp:main} on the first $n$ digits with the
+conditional digit marginals of the uniform law on $S$.
+In particular those marginals include the multiplicities
+of all available completions in the last coordinate.
+For $\tau\le d$ use the random target $M$ and the rare
+redraws in that proof. For $\tau>d$ use the coupling
+without redraws. After the two prefixes are sampled,
+take independent uniform elements of their remaining
+fibers $\mathcal A,\mathcal B$ as above. The entropy
+identity \eqref{pp:chain} holds with
+$\tau_{\mathcal A},\tau_{\mathcal B}$ as the two last
+deficits, since the initial reference count here is
+$q^d|F|$.
+
+From the integer sum $Z+Z'$ one recovers the auxiliary
+sum by reduction modulo $2R+1$, hence all digit sums
+and the total auxiliary height by the no-carry rule.
+One also recovers $x+x'+\theta_c+\theta_{c'}$. Given
+both prefixes, subtracting their height contributions
+thus recovers the sum in \eqref{fp:reserve} after
+reduction. Apply the chain rule as in the proof of
+\eqref{pp:fixed}, now with \eqref{fp:reserve} for the
+last term. The gains are
+\[
+            n\log2 + 2\log q + \log(P/|F|)
+\]
+over $\log|S|$. The losses are
+$O_A(1+(d+\tau)/\log q+r+\tau/r)$ without redraws,
+and include also $O(\sqrt\tau+\tau/h)$ when the
+redraws are used. In both cases the loss is
+$O_A(\sqrt{1+\tau})$.
+
+For $\tau\le d$ this estimate is conditional on $M$.
+As in \eqref{pp:read} the total squared distance of
+the two digit words divided by $q^2$ estimates $M$
+with expected absolute error $O_A(1+\tau)$.
+The same proof uses only the prefix deficits and that
+the last $r$ digits contribute at most $r$. The sum
+determines this distance, giving the additional gain
+$\log h-O_A(1+\log(2+\tau))$ by recovering the target.
+For $\tau>d$ one can absorb $\log h$ into the error.
+Finally $n=d-O_A(\sqrt{1+\tau})$ and
+\[
+       \log N_0=d\log(2q)+2\log q+\log h+\log P+O(1).
+\]
+Substitution proves \eqref{fp:goal}.
+\end{proof}
+
+
+\subsection{Every available three-term coefficient}
+
+\begin{corollary}\label{fp:rates}
+Suppose that for all large lengths $P$ one has
+$r_3(P)\ge P\exp(-b_0\sqrt{\log P})$ with $b_0>0$.
+For every fixed $b_1>b_0$ and all large $N$ there is a
+three-term free $W\subseteq[0,N)$ with
+\begin{equation}\label{fp:size}
+ |W|=N\exp(-(b_1+o(1))\sqrt{\log N}),\qquad
+                         |W|=o(r_3(N)).
+\end{equation}
+For this $W$ the entropy bound \eqref{fp:goal} holds
+with $N$ in place of $N_0$ and constants depending only
+on $b_0,b_1$. Put $L_W=\log(N/|W|)$. For \emph{every}
+nonempty subset of $W$ its uniform probability $\mu$
+satisfies on the circle and all grids of order at least
+$2N$,
+\[
+      \log(N|\{|\widehat\mu|\ge e^{-a}\}|)
+              \gg a\log(1+L_W/a)
+                      \qquad(C\le a\le c L_W).
+\]
+The same frequency bound holds for every probability
+supported on $W$.
+\end{corollary}
+
+\begin{proof}
+Choose a sufficiently small $0<\delta<1/2$ that
+\[
+      b_2=\frac{b_1-c_{\rm B}\sqrt\delta}
+                     {\sqrt{1-\delta}}>b_0,\qquad
+              c_{\rm B}=2\sqrt{2\log2}.
+\]
+Take $R=\lceil N^\delta\rceil$, the corresponding
+auxiliary set and parameters, and the radix
+\[
+              B=b^d(1+\lceil2R/b^d\rceil).
+\]
+Thus $2R<B\le4R$. Using $B$ in place of $2R+1$
+and $2PB$ in place of $N_0$ in Theorem~\ref{fp:main}
+leaves its proof unchanged, with a bounded change to
+the logarithm. Choose $P=\lfloor N/(2B)\rfloor$
+and take any three-term free $F$ of size
+$\lfloor P\exp(-b_2\sqrt{\log P})\rfloor$.
+These parameters meet the theorem's hypotheses since
+$d\asymp\sqrt{\log R}\asymp\sqrt{\log N}$.
+The resulting size is \eqref{fp:size}, and the entropy
+conclusion follows since $2PB\sim N$.
+
+For every $v\in W$ the phases $b^{-j}v$, $1\le j\le d$,
+agree modulo one with those of its auxiliary index by
+divisibility of $B$. Thus all the nonnegative sine
+bounds and the number of central digits used in the
+proof of \eqref{pb:spectrum} hold pointwise. Apply
+the sign averaging there with any law supported on $W$,
+then the identical circle and sampling estimates.
+The frequencies are still separated by at least
+$b^{-d}$ and $N/b^d\gg P$, which suffices. Since
+$d\asymp L_W$, this proves the assertion.
+\end{proof}
+
+This corollary applies, in particular, at every coefficient
+strictly above an available torus coefficient. A general
+criterion forcing short progressions from the stated
+entropy and moment bounds alone, at these sizes, would
+conflict with these free sets. The relative size gap in
+\eqref{fp:size} is essential to that conclusion.
+

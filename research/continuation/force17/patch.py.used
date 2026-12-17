@@ -1,0 +1,31 @@
+from pathlib import Path
+p=Path("proof.md")
+s=p.read_text()
+s=s[:s.index('and put\n    F')] + """and put
+    F(a) = (1/z) sum_{x in U} exp(2 pi i a x/p),  delta=z/p.
+Write G for the corresponding mean over [n]. Define
+    D = (n+2 floor((n-1)^2/4))/n^3 - (z+2s)/z^3.
+Assume D>0, automatic for large n with alpha bounded below at fixed Q by the elementary lower bound in band17. There exists a nonzero a modulo p with
+    |F(a)-G(a)| >= b := D/(1/z + 1/sqrt(nz) + 1/n).             (1)
+Indeed summing F(t)^2 F(-2t) over the residues gives p(z+2s)/z^3 by geometric summation. There is no wrap since 2(n-1)<p. There are z constant solutions and exactly two ordered end choices per label. Similarly the sum for G is p times the first term of D, since summing n-2d over feasible positive strides d gives floor((n-1)^2/4) increasing triples. Subtract and telescope the three factors one at a time. Bound each difference by the maximum nonzero difference (the zero coefficient difference vanishes). Cauchy-Schwarz bounds the remaining products by p/z, p/sqrt(nz), p/n respectively, by orthogonality and the permutation t to -2t. Divide by p. This comparison removes the spurious frequency bias of the host interval itself.
+
+Set M=ceil(4 pi/b), taking n large enough that M<=p. In this regime b is comparable to delta and M is subpolynomial in n. For y in [M] let P_y be the fraction of sites with floor(M (a x mod p)/p)=y. Write I_y for the corresponding fraction in [n]. Replacing each phase by its bin midpoint changes the two means in total by at most 2 pi/M<=b/2. Thus
+    TV(P,I) >= b/4.
+Some subset of bins has excess mass at least b/4 relative to the interval. By grouping the positive deviations and using the binary entropy estimate in rare17, the relative entropy of P with respect to I is at least b^2/8. These are lower bounds, not upper bounds on possible concentration. Since z=(3/2) alpha Q r_3(m), the near-rank hypothesis gives an explicit size scale for b.
+
+""" + s[s.index("The same multiplier"):]
+s=s.replace('For example a probability law','For example, against a uniform reference, a probability law')
+s=s.replace("Shifts preserve both the Fourier magnitude and the translate proof.", """Shifts preserve both the magnitude of the Fourier difference and the translate proof. To compare directly with the interval, the expected square of TV(P,I) is <= M/(2v)+M/(2n) by the triangle inequality and the same variance calculation for [n].""")
+p.write_text(s)
+p=Path('check.py')
+s=p.read_text().replace('b=(1-p*(z+2*s)/z**3)/(p/z-1)','''D=(n+2*((n-1)**2//4))/n**3-(z+2*s)/z**3
+        b=D/(1/z+1/math.sqrt(n*z)+1/n)
+        ref=[sum(roots[(x*t)%p] for x in range(n))/n for t in range(p)]''').replace('abs(G[a])','abs(G[a]-ref[a])').replace('2*math.pi/b','4*math.pi/b').replace('sum(abs(len(V)/z-1/M) for V in bins)','sum(abs(len(V)/z-sum(((a*x)%p)*M//p==i for x in range(n))/n) for i,V in enumerate(bins))')
+p.write_text(s)
+p=Path('large.py')
+s=p.read_text().replace('(9,10,11)','(10,11,12)').replace('b=(1-p*(z+2*len(A))/z**3)/(p/z-1)','''D=(n+2*((n-1)**2//4))/n**3-(z+2*len(A))/z**3
+    b=D/(1/z+1/math.sqrt(n*z)+1/n)''').replace('2*math.pi/b','4*math.pi/b').replace('a=int(np.argmax(abs(F[1:])))+1','''f[:n]=1
+    G=np.fft.fft(f)/n
+    a=int(np.argmax(abs(F[1:]-G[1:])))+1''').replace('good=probs>1/M','''ref=np.bincount(M*((a*np.arange(n))%p)//p,minlength=M)/n
+    good=probs>ref''').replace('abs(F[a])','abs(F[a]-G[a])').replace('good.mean()','ref[good].sum()')
+p.write_text(s)

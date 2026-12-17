@@ -1,0 +1,7 @@
+checking FirstCredits
+Signed.Step.initialIntegral (C : Chart) (n : ℕ) (hn : 4 ≤ n) (hu : n ≤ 38) {v l u : ℝ} (hv : -1 < v ∧ v < 1)
+  (hl : l ≤ u) (hz : u ≤ 0) :
+  factor (n + 4) / 3 * (area formula (cut v u) - area formula (cut v l)) ≤ ∫ (w : ℝ) in l..u, PSlice C n v w
+'Signed.Step.lowInitial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Step.earlierInitial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Step.initialIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]

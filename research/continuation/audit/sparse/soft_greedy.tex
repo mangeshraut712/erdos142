@@ -1,0 +1,328 @@
+% Private extension. Relies on the finite-time hierarchy and likelihood in greedy_entropy.tex.
+\section{Lower tails with a positive allowance of edges}
+\label{sec:soft-greedy}
+
+This section extends the greedy lower estimate to a related question
+about random subsets. The comparison is with M.~Kwan and H.~T.~Pham,
+\emph{Nonlinear lower-tail large deviations at criticality}
+(arXiv:2610.10233v2, 8 November 2026). They prove upper estimates
+in Theorems~1.12 and~1.13 and matching lower estimates under power
+conditions in Theorems~1.14 and~1.15. Their Remark~1.16 suggests
+the extra conditions should be removable. We give an argument for
+this statement using a process that accepts new edges at a cost.
+The method builds on the greedy entropy approach discussed in
+Section~\ref{sec:greedy-entropy}, including its connection with
+Jenssen, Perkins, Potukuchi and Simkin, arXiv:2610.10433v1.
+No priority assertion is made.
+
+\paragraph{Setting.}
+Here $k\ge2$ is fixed, $h=k-1$, and $H$ is a simple $k$-uniform
+hypergraph with $m$ sites. Let $0<p<1$, $d=1/p$ and $J=mp$.
+Let $\Delta_i$ be the largest number of edges containing a fixed
+$i$-set. Write $\Gamma$ for the largest number of $(k-1)$-sets
+which can be completed to edges by either of two specified
+distinct sites. Assume along a sequence that
+\begin{equation}\label{soft:degrees}
+ d\to\infty,\qquad
+ \Delta_1\le C d^h,\qquad
+ \Delta_i=o(d^{k-i})\ (2\le i\le k-1),\qquad
+ \Gamma=o(d^h)
+\end{equation}
+for fixed $C>0$. We first assume $J\to\infty$. The binomial
+case of bounded $J$ is treated separately.
+
+Write $X$ for the number of edges induced by a random set.
+The two models are a uniform $J$-subset when $J$ is integral,
+and the independent Bernoulli sample of parameter $p$. Define
+\begin{align*}
+ D(q\Vert p)&=\sum_{x=1}^m
+ \left(q_x\log(q_x/p)+(1-q_x)\log((1-q_x)/(1-p))\right),\\
+ H(q)&=\sum_{F\in H}\prod_{x\in F}q_x,\qquad
+ \Phi_L(v)=
+ \begin{cases}
+ v-L+L\log(L/v)&0\le L<v,\\
+ 0&0\le v\le L .
+ \end{cases}
+\end{align*}
+Use the continuous conventions for zero summands.
+The admissible $q$ lie in $[0,1]^m$ with sum $J$ in the
+uniform model, and in $[0,p]^m$ in the binomial model.
+
+\paragraph{Theorem.}
+Under \eqref{soft:degrees}, for any $L\ge0$ varying arbitrarily,
+in either model,
+\begin{equation}\label{soft:bound}
+ \log\Pr(X\le L)\ \ge\
+   -\min_q\big(D(q\Vert p)+\Phi_L(H(q))\big)+o(J).
+\end{equation}
+We require $J\to\infty$ only in the uniform model.
+This is the sequential form of the lower estimates with the
+degree and size assumptions of the respective public upper estimates.
+Indeed, failure of their fixed-accuracy version would give
+counterexamples with the small degree parameter and $p$ tending
+to zero, and $J\to\infty$ for the uniform model or $m\to\infty$
+for the binomial one. These would satisfy \eqref{soft:degrees}.
+The proof is independent of the two public upper estimates.
+
+\subsection{A process with a cost per completed edge}
+
+For the moment let $b\le z_x\le B$ for fixed $0<b\le1\le B$.
+We use mean one in the uniform model and $z_x\le1$ in the
+binomial model. Set
+\[
+ \bar z=\frac1m\sum_x z_x,\qquad
+ {\cal L}=\frac1m\sum_x z_x\log z_x,\qquad
+ {\cal E}=\frac1{m d^h}\sum_{F\in H}\prod_{x\in F}z_x.
+\]
+Fix $0\le\theta\le1$. Use the process of
+Section~\ref{sec:greedy-entropy} with
+\[
+ a_x=d^{-h}\sum_{F\ni x}\prod_{y\in F\setminus\{x\}}z_y,\qquad
+ \rho_x(t)=z_x\exp((1-\theta)a_x t^h),\qquad 0\le t\le T\le2.
+\]
+Each unchosen site $x$ has proposal rate $\rho_x(t)/d$.
+If its inclusion would complete $l$ edges, accept a proposal
+with probability $\theta^l$ using a fresh independent random
+number, with $0^0=1$. Chosen sites are never chosen again.
+The accepted path thus has conditional intensity
+$\rho_x(t)\theta^l/d$ at each unchosen site.
+Denote its set by $I(t)$. The bound $R=B\exp(C B^h2^h)$ on
+$\rho_x$ remains valid. We will prove, for each fixed $T$,
+\begin{equation}\label{soft:targets}
+ \frac{|I(T)|}J=T\bar z+o(1),\qquad
+ \frac{e(I(T))}J=\theta T^k{\cal E}+o(1)
+\end{equation}
+both in probability and in mean. At $\theta=0$ the second count
+is identically zero.
+
+\subsection{Evolution on forests with marked vertices}
+
+Use the same ordered forests, with either one or two roots, and
+the same embedding weights $(h!)^{-l}$ for $l$ edges as in the
+proof of \eqref{ge:hierarchy}. Normalize by $m^{r_0}D^l$ with
+$r_0$ the number of roots and $D=C d^h$.
+The normalized number of embeddings spanning an extra edge is
+still $o(1)$. If $k=2$, an extra edge on the two roots alone
+costs $O(D/m)=O(1/J)$ before any attachments, and this tends to zero.
+Otherwise consider the first attachment that creates an extra
+edge, which has $i$ old and $k-i$ new sites, $1\le i\le k-1$.
+At $i=1$ the new child set is shared with a different parent,
+so there are at most $\Gamma=o(D)$ choices for each specified
+pair of parents. At $i\ge2$, fixing the old sites leaves at most
+$\Delta_i$ choices for the extra edge, whose new sites together
+with the specified attachment parent give at most
+$\Delta_{k-i+1}$ choices for the forest edge.
+Their product is
+$o(d^{k-i})o(d^{i-1})=o(D)$.
+Only boundedly many selections of old sites are involved.
+The saving at this step proves the assertion.
+
+This time mark any subset of the abstract vertices of the forest,
+including internal vertices if desired. Call its embedded image $U$
+and let $e_0(U)$ count the forest edges entirely within the marked
+subset. Set
+\[
+ P(U,t)=d^{|U|}\Pr(U\subseteq I(t)),\qquad
+ Q(U,t)=\theta^{e_0(U)}t^{|U|}\prod_{x\in U}z_x .
+\]
+Both functions are bounded by $(2R)^{|U|}$, by the proposal
+bound for the first. For every fixed marked forest, their absolute
+difference averaged over embeddings with the stated normalization
+tends to zero uniformly on $[0,T]$.
+
+Here are the changes to the proof of \eqref{ge:hierarchy}.
+In the transition formula at $x\in U$ write $U^-=U\setminus\{x\}$,
+$u=|U|$, and denote by $l_x(I)$ the number of edges containing $x$
+whose other vertices lie in $I$. The summand of $\partial_t P$ is
+\[
+ d^{u-1}\rho_x(t)\,
+ \mathbb E\big[{\bf1}_{\{U^-\subseteq I(t),\,x\notin I(t)\}}
+                             \theta^{l_x(I(t))}\big].
+\]
+The derivative bounds and the $O_u(1/d)$ cost of dropping absence
+of $x$ are unchanged. Discard embeddings with extra edges at the
+negligible normalized cost proved above. Edges containing $x$
+entirely within $U$ contribute the exact constant
+$\theta^{e_0(U)-e_0(U^-)}$ on the required event.
+For other edges at $x$ meeting the old forest image in $i\ge2$
+sites, their completion costs $o(1)$ in all after normalization.
+If $i<k$, use the bound $O(\Delta_i(2R/d)^{k-i})=o(1)$ for each
+selection of the old sites. If $i=k$ and the edge is not within
+$U$ it still needs a site outside $U$ and there are only boundedly
+many such edges.
+
+For the other edges at $x$ use
+\[
+ \theta^l=\prod_{a=1}^l\big(1-(1-\theta)\big).
+\]
+Equivalently, for each complete link imagine an independent
+blocking event of probability $1-\theta$.
+Inclusion-exclusion therefore has the same terms and Bonferroni
+bounds as before, with a multiplier $(1-\theta)^a$ on the terms
+of order $a$. A clean attachment gives a new marked set
+$U'=U^-\cup\{\text{new children}\}$. All the new forest edges
+contain $x$ which has been unmarked. Thus $e_0(U')=e_0(U^-)$.
+Multiplication by $\theta^{e_0(U)-e_0(U^-)}$ recovers precisely
+$\theta^{e_0(U)}$ in the comparison derivative, including at
+$\theta=0$. Expanding $\exp(-(1-\theta)a_x t^h)$ in that derivative
+gives the terms with $Q(U',t)$ as before.
+
+For nonclean lists an attachment at $x$ reusing $i-1$ children
+and bringing $k-i$ fresh ones, $2\le i<k$, now costs at most
+$O(\Delta_i(2R/d)^{k-i})=o(1)$ by the proposal bound.
+If the first nonclean edge brings no fresh child it is an extra
+edge of the preceding clean forest, already negligible on average.
+Every later attachment has bounded total cost. In the Taylor
+expansion, a repeated edge or any second prescribed old site or
+child has cost $o(1)$ using $\Delta_2/d^h=o(1)$ for $k\ge3$,
+and $1/d=o(1)$ for a graph. The clean-list remainder bounds
+are unchanged. Thus the time-integrated inequalities
+\eqref{ge:hierarchy} hold for the weighted average errors
+with the supremum now over all forests having $u$ marked vertices.
+Their iteration proves the asserted convergence, without a
+restriction on $C$.
+
+\paragraph{From marked sets to the two counts.}
+The two root tests give the first claim of \eqref{soft:targets}
+by the same variance argument as in the hard-exclusion case.
+For the second use a one-edge forest with all its vertices marked.
+Each edge contributes $k$ times to its weighted embedding sum.
+As $mD/d^k=CJ$, the averaged comparison gives
+\[
+ \mathbb E e(I(T))=\theta T^k J{\cal E}+o(J).
+\]
+Similarly, two disjoint fully marked one-edge components count
+each ordered pair of disjoint edges $k^2$ times. The normalized
+comparison gives their joint contribution up to $o(J^2)$.
+Pairs intersecting in $i$ sites, $1\le i\le k$, including identical
+edges at $i=k$, contribute at most
+\[
+ O_{k,R}\big(mD\Delta_i d^{-(2k-i)}\big)=O_{k,C,R}(J)
+\]
+using $\Delta_k\le1$ and the proposal bound. The same estimate
+bounds their contributions when expanding the square of the
+predicted mean. Hence
+$\mathbb E e(I(T))^2=(\theta T^kJ{\cal E})^2+o(J^2)$.
+This proves the remaining convergence in \eqref{soft:targets}.
+
+\subsection{Entropy of the softened process}
+
+For the path comparison use a reference Poisson process of
+constant rate $p_0$ per site, with repeated arrivals allowed.
+In the uniform model take $p_0=p$ and in the binomial model take
+$p_0=-\log(1-p)$. In the latter case, at $T=1$ the set of sites
+ever touched has exactly independent Bernoulli law of parameter
+$p$. Write $\mathbb P,\mathbb Q$ for the accepted path and reference
+laws. The argument of \eqref{ge:density} now gives
+\begin{align*}
+ D_{\rm KL}(\mathbb P\Vert\mathbb Q)
+  ={}& \mathbb E\sum_{(x,t)\text{ accepted}}\log\rho_x(t)
+      +(\log\theta)\mathbb E e(I(T))\\
+    &+\log(p/p_0)\mathbb E |I(T)|+mTp_0-\mathbb E|I(T)|.
+\end{align*}
+The sum of the completion counts over accepted arrivals is exactly
+the terminal edge count. At $\theta=0$ take the entire term with
+$\log\theta$ as zero because every contributing arrival completes
+no edges. Also $p_0/p=1+O(p)$ in either model.
+By the one-root estimate and integration by parts the first term
+divided by $J$ equals
+$T{\cal L}+(1-\theta)T^k{\cal E}+o(1)$.
+Using \eqref{soft:targets} gives
+\begin{equation}\label{soft:kl}
+ J^{-1}D_{\rm KL}(\mathbb P\Vert\mathbb Q)
+   =T({\cal L}+1-\bar z)
+      +(1-\theta+\theta\log\theta)T^k{\cal E}+o(1).
+\end{equation}
+
+\paragraph{The target event.}
+Take subsequences so $\ell=L/J$ and $\mathcal E$ have limits,
+initially assuming $\ell$ stays bounded. Write these limits
+as $\ell_0,E_0$. We claim that for these profiles the two
+probabilities in \eqref{soft:bound} satisfy
+\begin{equation}\label{soft:profile}
+ J^{-1}\log\Pr(X\le L)\ge
+       -({\cal L}+1-\bar z)-\Phi_\ell({\cal E})+o(1).
+\end{equation}
+Use fixed $T>1$ in the uniform case and $T=1$ in the binomial
+case. If $\ell_0>0$, take any fixed $\theta$ with
+$\theta T^k E_0<\ell_0$. Then \eqref{soft:targets} gives at most
+$L$ terminal edges with probability tending to one. For
+$\ell_0=0$ take $\theta=0$, ensuring the edge bound exactly.
+In the uniform case $\bar z=1$ and the number of terminal
+vertices is at least $J$ with probability tending to one.
+Here use as path event that there are at least $J$ marks,
+the first $J$ are distinct, and these first $J$ induce at most
+$L$ edges. It holds with probability tending to one under
+$\mathbb P$ by heredity of the edge bound. Under $\mathbb Q$
+its probability is at most the desired probability for the
+uniform subset, by conditioning the first $J$ uniform marks
+to be distinct. For the binomial model take the event that the
+set of all marked vertices induces at most $L$ edges. Its
+probability under $\mathbb Q$ equals the desired probability.
+
+Apply the two-event entropy inequality as in
+Section~\ref{sec:greedy-entropy}. In the uniform case send
+$T\downarrow1$ after taking the liminf. At $\ell_0>0$ we can
+do this for every fixed $\theta$ with $\theta E_0<\ell_0$.
+Then let $\theta$ tend to $\min(1,\ell_0/E_0)$ from below,
+using one as the endpoint if $E_0=0$. The factor
+$(1-\theta+\theta\log\theta)E_0$ tends to
+$\Phi_{\ell_0}(E_0)$, with the same result for $\ell_0=0$
+by our choice $\theta=0$. The function $(l,v)\mapsto\Phi_l(v)$
+is continuous on the nonnegative quadrant. At $v=0$ this follows
+from $0\le\Phi_l(v)\le v$, and at $v>0$ it follows directly from
+its definition. This proves \eqref{soft:profile} along
+the chosen subsequences, hence uniformly for bounded $\ell$.
+
+\paragraph{Optimizing.}
+If $\ell\to\infty$ the assertion follows from Markov's inequality
+because in either model $\mathbb E X\le e(H)p^k=O_C(J)$.
+Assume therefore $\ell$ stays bounded and take a minimizing $q$
+in \eqref{soft:bound}, writing $z_x=q_x/p$.
+The competing vector $q_x=p$ bounds the objective by $O_C(J)$.
+For all such vectors, even with zeros,
+\[
+ J^{-1}D(q\Vert p)\ge {\cal L}+1-\bar z,\qquad
+ H(q)=J{\cal E}.
+\]
+The first inequality uses
+$(1-q_x)\log((1-q_x)/(1-p))\ge p-q_x$.
+Also $\Phi_L(H(q))=J\Phi_\ell({\cal E})$.
+Consequently $\mathcal L$ is bounded above, and
+$\mathcal E$ is bounded since $\Phi_\ell(v)$ tends uniformly
+to infinity as $v\to\infty$ for $\ell$ in a bounded range.
+
+For the uniform model discard $z_x>B$ by setting those coordinates
+to zero and divide all others by the surviving mean $\nu$.
+Indeed $1-\nu\le({\cal L}+1/e)/\log B$ by bounding
+the total contribution of $z_x<1$ to $-\mathcal L$.
+This change increases $\mathcal L$ by at most $o_B(1)$, since the
+new value is at most $\mathcal L/\nu-\log\nu$, and increases
+$\mathcal E$ by at most a factor $\nu^{-k}$. Thus the cost in
+\eqref{soft:profile} increases by at most $o_B(1)$, since
+$\Phi_\ell(v)$ is nondecreasing and $1$-Lipschitz in $v$.
+No upper truncation is needed in the binomial model.
+For each fixed upper cutoff replace the resulting weights by
+$(1-b)z_x+b$ to ensure the required positive lower bound.
+This preserves mean one in the uniform model and the upper bound one
+in the binomial model. Uniform continuity of $z\log z$ on the
+bounded range and $e(H)=O_C(m d^h)$ show that the extra cost
+vanishes with $b$. Apply \eqref{soft:profile} first, then take
+$b\downarrow0$ and finally $B\to\infty$. This proves
+\eqref{soft:bound} when $J\to\infty$.
+
+\paragraph{Bounded expected size in the binomial model.}
+When $J$ is bounded we have $\mathbb E X=o(J)$.
+For $k\ge3$ this follows from
+$\Delta_1\le (m-1)\Delta_2/(k-1)=o(d^{k-1})$, using $m=O(d)$.
+For graphs,
+\[
+ \sum_x\deg(x)^2\le m(m-1)\Gamma +m\Delta_1 .
+\]
+Counting ordered pairs of distinct neighbors proves this inequality,
+and Cauchy--Schwarz gives average degree at most
+$\sqrt{m\Gamma+\Delta_1}=o(d)$.
+In either case $\mathbb E X/J=e(H)p^{k-1}/m=o(1)$.
+Now $\Pr(X\le L)\ge1-\mathbb E X$ suffices since the minimizing
+cost is nonnegative. Taking subsequences covers all possibilities
+for $J$ and proves the theorem.

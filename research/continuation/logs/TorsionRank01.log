@@ -1,0 +1,24 @@
+TorsionRank.lean:24:52: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv ℕ G ?m.66
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+TorsionRank.lean:63:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+TorsionRank.lean:64:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'TorsionRank.decompose' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'TorsionRank.killed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRank.inject_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionRank.generator_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

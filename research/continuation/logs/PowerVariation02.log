@@ -1,0 +1,18 @@
+PowerVariation.lean:44:0: error: automatically included section variable(s) unused in theorem `PowerPaths.site_deriv`:
+  [Fintype G]
+  [AddCommGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [AddCommGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PowerVariation.lean:60:2: error: Type mismatch: After simplification, term
+  HasDerivAt.mul (site_deriv h d i) (site_deriv h d (s - i))
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedCommRing.toAddCommGroup
+    (NormedAlgebra.toNormedSpace ℝ).toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    ((fun t => h i + t * d i) * fun t => h (s - i) + t * d (s - i)) (d i * h (s - i) + h i * d (s - i)) 0
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup.toAddCommGroup
+    NormedField.toNormedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    (fun t => (h i + t * d i) * (h (s - i) + t * d (s - i))) (d i * h (s - i) + h i * d (s - i)) 0
+'PowerPaths.fourth_deriv' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,532 @@
+\section{Sparse progression hypergraphs at torus construction rates}
+\label{ob:sec}
+
+We now link the geometric construction to a limitation of the local
+rank test. We produce integer sets with a gap at a \emph{linear}
+test size, a constant bound on every internal degree, and the same
+leading logarithmic coefficient as a given torus lower estimate.
+The comparison is with the coefficient of a construction. The ratio
+to the true extremal size in this proof actually tends to zero.
+
+Write $\mathbb T_s=\mathbb R/s\mathbb Z$ with normalized length,
+and use product measure in all dimensions. For
+$u,v\in\mathbb T_s^d$ let $d_s(u,v)$ be Euclidean distance using
+shortest differences in each circle.
+Call $B\subset\mathbb T_4^d$ admissible here if its boundary has
+measure zero and it has a bounded real function $f$ with
+\begin{equation}\label{ob:base}
+ f(u)+f(w)-2f(v)\ \ge\ d_4(u,w)^2
+ \qquad(u,v,w\in B,\ u+w=2v).
+\end{equation}
+The condition includes equal endpoints. The dimension of this
+initial block is fixed.
+
+\begin{theorem}\label{ob:main}
+Let $0<\lambda<|B|^{1/d}$ for such a block.
+For every sufficiently large integer $N$ there is a set
+$W\subseteq[N]$ with
+\begin{align}
+ |W|&\ge N\exp\big(-\sqrt{8\log(1/\lambda)\log N}\big),
+      & |W|&=o(r_3(N)),\label{ob:size}\\
+ \Delta_3(W)&\le 1000,
+      & P_{\lfloor\tau |W|\rfloor}(W)-\alpha(W)&\ge |W|/8000
+      \label{ob:gap}
+\end{align}
+for a constant $\tau>0$. There is also a version with positive
+constant multiples in place of $1/8000$ and $\tau$ in which every
+nonempty subset $S$ of size at most $|W|/2$ has a matching of at
+least $\kappa|S|$ crossing progressions for some $\kappa>0$.
+The constants may depend on the block and on $\lambda$.
+\end{theorem}
+
+For example, the one-dimensional block $[0,2)$ with $f(x)=2x^2$
+is admissible. Its ordinary midpoints suffice because the largest
+possible absolute second difference is strictly below four.
+The theorem even applies at $\lambda=1/2$ if a block with larger
+volume rate is used. The block families of the geometric sections
+have null boundary at each fixed dimension. Their defining tests are
+finite Boolean combinations of polynomial inequalities after
+splitting the lifts, clearing positive denominators and substituting
+the previous membership tests. Identically zero polynomials in
+these tests can be removed. The remaining zero sets have measure
+zero by induction on dimension and the univariate root bound.
+A volume lower bound $c\mu^d$ for arbitrarily large $d$, with
+$c>0$ and $\mu>\lambda$, thus supplies the required strict inequality
+by choosing just one dimension.
+
+\subsection{A common quadratic on nearby triples}
+
+\begin{lemma}\label{ob:flat}
+For any $b<|B|$ there is a finite disjoint union of closed
+axis-parallel boxes $K\subset B$ with $|K|>b$, a bounded
+nonnegative function $p$ on $K$, and a constant $\kappa_0>0$
+with this property. For every midpoint in $K$,
+\begin{align}
+ p(u)+p(w)-2p(v)&\ge\tfrac12 d_4(u,w)^2,\label{ob:global}\\
+ p(u)+p(w)-2p(v)&=d_4(u,w)^2
+   \quad\text{if } d_4(u,w)<\kappa_0 . \label{ob:local}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Use $\pi:\mathbb T_4^d\to\mathbb T_2^d$ given by reduction modulo two.
+If $\pi u=\pi v$ and $u,v\in B$, then both $(u,v,u)$ and $(v,u,v)$
+are midpoint triples. Thus $f(u)=f(v)$, and $f$ descends on its
+domain to a function $f_0$ of $\pi u$. This accounts for centers
+that differ from the ordinary mean by a choice of lifts.
+
+Work inside $(0,2)^d$. Outside the union of the translated boundaries
+of the $2^d$ sheets, the set of allowed lifts is locally constant.
+Choose finitely many pairwise separated closed boxes of side lengths
+less than $1/2$ on this base, each within a slightly larger open box
+with the same nonempty lift pattern. Keep all their allowed lifts.
+The lifted union can have volume arbitrarily close to $|B|$.
+Indeed finite grids exhaust the open regions up to null boundaries,
+and shrinking the finitely many selected boxes slightly costs
+arbitrarily little. Distinct lifted boxes have a positive minimum
+separation $\gamma$ in the torus. Use $\gamma=1$ if there is only one.
+
+On each larger box, shrinking it first to have side lengths below
+one if needed, $f_0(x)-2\|x\|^2$ is midpoint convex by
+\eqref{ob:base}, using one fixed lift. It is convex and continuous
+there. To see the only regularity point, a bounded midpoint-convex
+function $g$ satisfies the convex inequality first at dyadic
+coefficients. In a ball about $x$ on which $|g|\le H$, apply it on
+the segment from $x$ to $x+2^j h$ whenever that point remains in
+the ball. This gives $g(x+h)-g(x)\le2H/2^j$. Use $-h$ as well and
+the midpoint inequality for a lower bound. Continuity and density
+of the dyadics give convexity.
+
+On each closed box approximate this convex remainder from below
+within $\gamma^2/16$ by a finite maximum of affine functions.
+A supporting plane exists at every point, by separation of the open
+strict epigraph from the point on its graph. The coefficient on the
+height is nonzero since the base point is interior. Each supporting
+plane works to the required accuracy on a neighborhood, so finitely
+many suffice. Add the common $2\|x\|^2$ back, and pull the result up
+to every retained lift by the same rule.
+
+For distinct lifted endpoint boxes the error in a second difference
+is at most $\gamma^2/4$, sufficient for \eqref{ob:global}. For endpoints
+in the same lifted box their ordinary mean in the base is exactly
+$\pi v$. Convexity of the affine maximum gives the stronger lower
+bound $d_4(u,w)^2$, regardless of the lift at the center.
+Now subdivide into the regions with one maximizing plane, dropping
+duplicate planes. The walls have measure zero. In each region keep
+finitely many smaller, mutually separated closed boxes again, with
+all the same allowed lifts. The total loss in both selections can
+be made less than $|B|-b$. For endpoints in the same final lifted
+box, its plane is affine throughout the segment in the base, so the
+second difference is exactly $d_4(u,w)^2$. Choose $\kappa_0$ smaller
+than the separation of distinct final lifted boxes. Adding a common
+constant ensures nonnegativity and has no effect on the inequalities.
+
+We may further require that the final boxes have a single common
+side length in every coordinate. Tile their interiors by a very fine
+fixed cubical grid, dropping boundary cubes and slightly shrinking
+the finitely many others. Choose the grid and shrinkage equal in the
+base for all lifts. This costs arbitrarily little volume, and leaves
+both conclusions valid after decreasing $\kappa_0$ if necessary.
+\end{proof}
+
+\subsection{A product grid with adjustable ambient length}
+
+Put $a=\log(1/\lambda)$ and choose $K$ in Lemma~\ref{ob:flat}
+with common side length $\ell>0$ and
+\[
+ \beta=|K|>\lambda^d,\qquad
+ a_0=d^{-1}\log(1/\beta)<a .
+\]
+We can and do take $0<\beta<1$. Fix $0<\zeta<a-a_0$.
+For a prescribed large $N$ take $D=md$ a nearest multiple of $d$
+to $\sqrt{2\log N/a}$, and put
+\[
+ Q=\exp\big((\log N-\zeta D)/(D+2)\big).
+\]
+In particular $D\to\infty$ and $\log Q\sim aD/2$.
+
+Choose distinct odd primes $p_i\in[Q/10,10Q]$, $1\le i\le D$,
+such that
+\[
+ M=\prod_i p_i,\qquad |\log M-D\log Q|\le\log 10 .
+\]
+Here and below this $M$ is an ambient group order. For the choice,
+write $\vartheta(x)=\sum_{p\le x}\log p$. The central binomial
+coefficient gives
+\[
+ (\log2-o(1))x\le\vartheta(x)\le(2\log2+o(1))x .
+\]
+Indeed the primes in $(n,2n]$ divide $\binom{2n}n\le4^n$.
+Apply this with $n=\lceil x/2\rceil$ and iterate halving, losing
+$O((\log x)^2)$ for rounding. For the other bound use
+$\binom{2n}n\ge4^n/(2n+1)$ with $n=\lfloor x/2\rfloor$.
+Each valuation contributes at most one for each prime power up to
+$2n$ by the factorial floor formula. The powers of exponent at least
+two contribute at most $\sqrt x\log x$ to the logarithm. Hence each
+of $[Q/10,Q]$ and $[Q,10Q]$ supplies $\gg Q/\log Q$ primes.
+Choose from the lower interval when the current log excess is
+positive, and from the upper one otherwise. This preserves the
+asserted bound and never runs out of primes.
+
+Use the Chinese remainder isomorphism
+\[
+ \Gamma=\mathbb Z/M\mathbb Z
+ \ \simeq\ \prod_{i=1}^D\mathbb Z/p_i\mathbb Z
+ \ \hookrightarrow\ \mathbb T_4^D,\qquad
+ x\longmapsto (4(x\bmod p_i)/p_i)_i .
+\]
+Partition the coordinates into $m$ consecutive blocks of dimension
+$d$, writing $\Gamma_j$ for block $j$ of the product group.
+Inside each lifted box of $K$ in a block use exactly
+$L_i=\lfloor\ell p_i/4\rfloor$ consecutive grid points in coordinate
+$i$. The interval contains at least this many. Denote the resulting
+block set by $X_j$ and its product by $X$. Its size $n$ satisfies
+\begin{equation}\label{ob:grid}
+ |X_j|/|\Gamma_j|=\beta+O_K(Q^{-1}),\qquad
+ \log n=\log M-a_0D+O_K(D/Q).
+\end{equation}
+The rounding is uniform over the blocks.
+
+\subsection{A walk with low cost in distinct shifts}
+
+We give details because assigning a separate tag to every shift
+in the full grid would destroy the estimate. Fix a sufficiently
+small constant $0<\epsilon<1/10$. On each $X_j$, refresh uniformly
+from $X_j$ with probability $\epsilon$. Otherwise keep the box and
+apply the following independent walks in its $d$ coordinates.
+
+In a coordinate of length $L=L_i$ number the points from $0$ to
+$L-1$. Put $u=\lfloor\epsilon L\rfloor$. Use the distribution
+\[
+ q_i(t)=(u+1-|t|)_+/(u+1)^2
+\]
+on the integers, the difference law of two independent uniform
+draws from $\{0,\ldots,u\}$. On the cycle of length $2L$, convolve
+with this law and identify the two points $s,2L-1-s$ for each
+$s\in[0,L)$. The transition from $s$ to $v$ is the periodic sum
+$q_i(v-s)+q_i(v+s+1)$, with arguments reduced to shortest residues
+modulo $2L$. This is a symmetric positive semidefinite stochastic
+kernel. Convolution with the difference law is a map times its
+adjoint, and restriction to functions constant on the pairs
+preserves positivity. The second summand is zero unless $s$
+is among the first or last $u$ sites. It is at most the first
+because the cyclic distance of $v+s+1$ from zero is at least
+$|v-s|$. In particular a boundary coordinate costs a factor of
+at most two.
+
+Write $K_j$ for the refreshed block kernel and $\mathcal K$ for
+their product on $X$. Each $K_j$ is symmetric and positive
+semidefinite. Its norm off constants is at most $1-\epsilon$,
+and every entry is at most $C_{K,\epsilon}/|X_j|$ for a fixed
+constant, by $q_i(t)\le1/(u+1)$ and the fixed number of boxes.
+By the product estimate in Lemma~\ref{sg:tensor}, for some
+$\sigma>0$, every $S\subseteq X$ satisfies
+\[
+ |S|^2/n\le \sum_{x,y\in S}\mathcal K(x,y)
+          \le |S| (|S|/n)^\sigma.
+\]
+Choose $0<\xi<1$ with $\xi^\sigma\le2^{-2000}$.
+
+For a uniform point in $X$ the boundary indicators of the
+coordinates are independent. In a block this follows by first
+conditioning on the box, since the conditional probabilities
+$2u/L$ are the same in each box. Their sum has mean at most
+$2\epsilon D$ and variance at most $D$. Let $Y\subset X$ consist
+of points with at most $4\epsilon D$ such coordinates. Thus
+$|Y|=(1-o(1))n$. Restrict $\mathcal K$ to $Y$ without renormalizing
+its rows. The displayed inequalities still hold for $S\subseteq Y$.
+
+On $\Gamma_j$ let $Q_j$ be the product law of the small shifts
+$q_i$ now reduced modulo $p_i$, and $U_j$ uniform on $\Gamma_j$.
+Define a probability law $\pi_j$ by
+\[
+ c_\epsilon\pi_j=(1-\epsilon)Q_j+(2\epsilon/\beta) U_j,
+ \qquad c_\epsilon=1-\epsilon+2\epsilon/\beta .
+\]
+For large $N$, \eqref{ob:grid} gives
+$1/|X_j|\le2/(\beta|\Gamma_j|)$. The local move compares to $Q_j$
+even for boxes whose grid indices do not start at zero, since their
+indices are consecutive. Consequently, on $Y$,
+\begin{equation}\label{ob:dom}
+ \mathcal K(x,y)\le C\pi(y-x),\qquad
+ \pi=\bigotimes_j\pi_j,\qquad C=2^{4\epsilon D}c_\epsilon^m .
+\end{equation}
+Further $\max_h\pi(h)\le C_{K,\epsilon}'{}^{D}/M$ by the
+one-coordinate bounds. Take $\epsilon$ so small that
+$2\log C<\zeta D/2$. This fixes $\sigma,\xi$ independently of $N$.
+Then
+\[
+ J=\lceil C^2(\log n)^4\rceil,\qquad
+ J^2\max_h\pi(h)=o(1),\qquad \log J\le\zeta D/2+o(D).
+\]
+For sets of size at least $2n/5$ the lower sum bound is at least
+$n/10$, and for sets of size at most $\xi n$ the upper one is at
+most $2^{-2000}|S|$. The shift sampling result of
+Lemma~\ref{sg:kernel} therefore gives a graph $G$ on at least
+$0.99n$ vertices of $Y$, with at most $100n$ edges and maximum
+degree at most $1000$. Its oriented edges use at most $J$ distinct
+shifts in $\Gamma$. Its independence number is below $2n/5$, and
+\eqref{eq:sg-local} holds for sets of at most $\xi n$ vertices.
+
+\subsection{Encoding the edges by integer progressions}
+
+Represent $x\in X$ now by its unique integer $\widetilde x\in[0,M)$.
+Write $x_j$ for its block coordinates. Define
+\[
+ P(x)=\sum_{j=1}^m p(x_j),\qquad
+ \theta=\frac{1}{1000 Q^2},\qquad H(x)=\lfloor P(x)/\theta\rfloor,
+ \qquad A(x)=(\widetilde x,H(x)).
+\]
+For any modular midpoint $x'+x''=2x$ in $X$ its rounded-height
+defect
+\[
+ D_H=H(x')+H(x'')-2H(x)
+\]
+differs from $(P(x')+P(x'')-2P(x))/\theta$ by less than two in
+absolute value. For distinct endpoints the squared torus distance
+is at least $(4/(10Q))^2$. Thus $D_H>0$ by \eqref{ob:global}.
+If the endpoints agree then all three sites agree by odd order.
+In particular the integer pairs $A(x)$ form a free set.
+
+On the edge $x\to z=x+h$ use the signed integer increment
+$w(x)=H(z)-H(x)$ for this shift. Its tag records
+\begin{enumerate}
+ \item the shift $h$,
+ \item the integer $\lfloor 8\theta w(x)/\kappa_0^2\rfloor$,
+ \item the residue of $w(x)$ modulo $8$, and
+ \item a color of $w(x)$ in a coloring of the full possible range
+       by progression-free classes.
+\end{enumerate}
+The second field takes $O_K(D+1)$ values. For the last, an interval
+of length $T$ can be colored with
+$\exp(O(\sqrt{\log(2T)}))$ colors. Take a free subset of size
+$T\exp(-O(\sqrt{\log(2T)}))$ by the digit sphere argument, then
+use translates. For any uncovered set, averaging over at most $2T$
+translations covers a fraction at least the size of the free subset
+divided by $2T$. Iterating and assigning each site to the first
+covering translate costs at most a further logarithmic factor in
+the number of colors. Here $T=O_K(DQ^2)$, so the total number
+of tags is at most $J\exp(o(D))$.
+
+Assign to the tags distinct positive integers $u$ in $[R]$ forming
+a progression-free set, with
+\[
+ \log R\le\log J+o(D)\le \zeta D/2+o(D),
+\]
+again by the digit sphere bound. The following table associates
+one site to each graph vertex and five sites to each oriented edge.
+The pair in the last column is added in $\mathbb Z^2$.
+\[
+\begin{array}{c|rrr}
+ \text{site}&\text{header}&\text{index}&\text{payload}\\ \hline
+ A\ (y)&0&0&2A(y)\\
+ AB &1&u&2A(x)\\
+ B  &2&2u&2A(x)\\
+ AC &5&u&2A(z)\\
+ BC &6&2u&A(x)+A(z)\\
+ C  &10&2u&2A(z)
+\end{array}
+\]
+Encode a row $(i,b,(v,l))$ by the positive integer
+\[
+ 1+i+21b+21(4R+1)v+21(4R+1)(4M+1)l .
+\]
+A midpoint equation holds in each coordinate by successively
+reducing and dividing, since the absolute second differences
+in the first three coordinates are smaller than their bases.
+All sites are distinct. In particular within the $BC$ row the
+sum determines $2x+h$ in $\Gamma$, and a fixed tag gives $h$,
+so odd order determines $x$. For any fixed shift either endpoint
+determines the oriented edge.
+
+The only nonconstant header progressions are
+$(0,1,2),(0,5,10),(2,6,10)$. In a common row the index forces
+a common tag unless the row is $A$. In the first two mixed
+patterns the indices force the two tags to be equal, and in the
+third they force all three to be equal. The common rows other than
+$BC$ are free by the property of $A$. For three $BC$ entries at
+one tag, the horizontal equation in $\Gamma$ gives
+$2(x'+x''-2x)=0$, and likewise for $z',z'',z$. The sum of the
+two rounded-height defects cannot vanish unless both triples are
+constant. For mixed patterns with header zero, freeness of $A$
+forces the indicated edge endpoint. It remains to check the
+$B,BC,C$ pattern.
+
+\paragraph{Why one coarse bin suffices.}
+Suppose this pattern uses the source $x'$ of one edge, the $BC$
+site of $x\to z$, and the target $z''=x''+h$ of another.
+The horizontal equation gives $x'+x''=2x$ in $\Gamma$, and also
+$z'+z''=2z$ after shifting by $h$. The vertical equation is
+$H(x')+H(z'')=H(x)+H(z)$. It implies
+\begin{align*}
+ H(x')+H(x'')-2H(x)&=w(x)-w(x''),\\
+ H(z')+H(z'')-2H(z)&=w(x')-w(x).
+\end{align*}
+The common coarse bin bounds both right sides in absolute value
+by $\kappa_0^2/(8\theta)$. In unscaled potential units the two
+defects are below $\kappa_0^2/8+2\theta<\kappa_0^2/2$ for large $N$.
+By \eqref{ob:global}, in every block both pairs of endpoints
+are closer than $\kappa_0$. Hence \eqref{ob:local} gives the
+\emph{same} unrounded defect before and after translation, since
+translation preserves every torus distance. Rounding now yields
+\[
+ |w(x')+w(x'')-2w(x)|<4.
+\]
+The residue field makes this integer zero. The progression-free
+color forces all three increments to coincide. Both rounded-height
+defects vanish, so $x'=x=x''$, as required.
+
+Conversely, each edge has the three indicated midpoint triples.
+This proves that the induced arithmetic hypergraph is exactly
+the subdivision and private midpoint construction of
+Section~\ref{sec:shift-gap}. There are $n'+5E$ sites for $n'$
+retained vertices and $E$ graph edges. The partial-path argument
+there applies without change, with
+$\tau=\xi/501$. Thus $0.99n\le |W|\le501n$ and \eqref{ob:gap}
+holds. The splitting argument there gives a subset of size at
+least a positive constant times $n$ with both a linear gap and the
+stated crossing matchings. Its test order can be decreased, since
+fewer constraints only increase $P_t$.
+
+\subsection{Accounting for the ambient length}
+
+The largest height is $O_K(D Q^2)$. Thus the maximum integer label
+in the construction has logarithm at most
+\[
+ \log M+2\log Q+\log R+O_K(\log D)
+ \le \log N-\zeta D/2+o(D)<\log N .
+\]
+In particular no uncontrolled rounding of $N$ is needed.
+For $W$, and also for the expanding subset, \eqref{ob:grid} gives
+\[
+ \log(N/|W|)=2\log Q+(a_0+\zeta)D+O_K(1)
+ \le 2\log N/D+(a_0+\zeta)D+O_K(1).
+\]
+Rounding $D$ to a multiple of $d$ costs $O_d(1)$ in
+$aD+2\log N/D$, by the identity
+$aD+2\log N/D-\sqrt{8a\log N}
+=a(D-\sqrt{2\log N/a})^2/D$.
+The strict slack $a_0+\zeta<a$ proves the size lower bound.
+
+For clarity, the loss relative to the true maximum can be seen
+without an upper bound on $r_3$. Repeat the grid construction
+with the \emph{same} $D$ and
+$Q'=\exp((\log N-\zeta D/2)/(D+2))$.
+Use just the integer payloads $\widetilde x+(2M'+1)H'(x)$ plus one,
+with the corresponding grid and height. These form a free set by
+the positive rounded defect, and fit in $[N]$ since their log span
+is at most $\log N-\zeta D/2+O_K(\log D)$. Their size $n_{\rm free}$
+satisfies
+\[
+ \log(n_{\rm free}/n)=D\log(Q'/Q)+O_K(1)
+  =\frac{\zeta D^2}{2(D+2)}+O_K(1)\longrightarrow\infty .
+\]
+Thus $|W|/r_3(N)\to0$. This finishes Theorem~\ref{ob:main}.
+
+\paragraph{Consequence for the missing arithmetic step.}
+Even the full collection of induced progressions, linear-order
+subset tests and constant matching expansion do not suffice to
+eliminate an obstruction using a size hypothesis that goes only
+as far as the displayed construction coefficient. The examples
+do not refute accuracy of $U_*$ in Section~\ref{sc:sec}. Its order
+$t$ is measured using the ambient counts, and any violation there
+requires a witness comparable to $r_3(N)$. The examples also do
+not test the minimum at $(1+\eta)r_3(N)$.
+
+\subsection{All fixed progression lengths}
+
+The same leading coefficient in this obstruction works for every
+fixed $k\ge3$. This is useful for separating the role of the
+arithmetic relation from the size of the near-extremal set.
+It need not be the best construction coefficient for longer lengths.
+
+\begin{corollary}\label{ob:k}
+Under the hypotheses of Theorem~\ref{ob:main}, for each fixed $k\ge3$
+and all sufficiently large $N$ there is a set $W\subseteq[N]$
+satisfying \eqref{ob:size} with $r_k$ in place of $r_3$,
+$\Delta_k(W)\le1000$ and
+\[
+ P_{\lfloor\tau_k |W|\rfloor}(W)-\alpha(W)\ge c_k|W|
+\]
+for the rank test using all $k$-term progressions, with
+$\tau_k,c_k>0$. One can retain the matching assertion with positive
+constants depending also on $k$.
+\end{corollary}
+
+\begin{proof}
+Put $l=k-1$ and use the same $G,X,M$ and tags. All the prime moduli
+exceed $l$ for large $N$. For each original graph vertex $y$ take
+header $(0,0)$, index zero and payload $lA(y)$. For each oriented
+edge $x\to z=x+h$ take its two private subdivision vertices at
+headers $(l,0)$ and $(0,l)$ with respective payloads $lA(x)$ and
+$lA(z)$, both of index $lu$. For the three edges of the resulting
+path, interpolate linearly at the $l-1$ interior lattice sites of
+each side of the triangle, using the appropriate original vertex
+at $(0,0)$, namely $x$ at the first side and $z$ at the last.
+Interpolate the index and the payload as well as the header.
+These are integer vectors. In particular at $(l-i,i)$ the payload is
+\[
+ (l-i)A(x)+iA(z),\qquad 0\le i\le l .
+\]
+Encode the two headers, the index, and the two payload coordinates
+in that order by mixed radix, adding one. Take bases
+$2l+1,2l+1,2lR+1,2lM+1$ before the final height.
+As before, every consecutive second difference must vanish in each
+coordinate. The extra length factor depends only on $k$.
+At a common nonzero header the index determines the tag, and the
+horizontal payload modulo $M$ determines the original edge by
+invertibility of $l$. There are no collisions of sites.
+
+A nonconstant header progression must run along an entire triangle
+side, since a line not containing a side meets the boundary in at
+most two points, and each side has exactly $k$ lattice points.
+Reverse the progression as necessary. On the sides from the origin
+the payloads after division by $l$ are in $A(X)$, so all are equal.
+The linear progression of indices from zero to $lu$ forces the
+appropriate common tag. At a constant header away from the origin
+the free set of tags forces one tag. At the origin a progression
+is impossible by freeness of $A(X)$. For any fixed header
+$(l-i,i)$ and common tag, a payload progression would give a
+progression of the sources $x_j$ modulo $M$ by canceling $ih$ and
+dividing by $l$. The same holds after shifting by $h$. The height
+defects of both progressions are positive on any nonconstant
+consecutive triple. Their combination with nonnegative weights
+$l-i,i$ cannot vanish unless all the sites coincide. This also
+accounts for the other constant headers, where only $A(x)$ or
+$A(z)$ occurs.
+
+On the remaining side $(l-i,i)$ the progression of indices fixes
+a common tag. The horizontal equation gives a modular progression
+of the sources $x_i$, since its payload modulo $M$ is $lx_i+ih$.
+Set $w_i=H(x_i+h)-H(x_i)$. The heights
+$lH(x_i)+iw_i$ are in progression. Thus for $1\le i<l$
+\[
+ l\big(H(x_{i-1})+H(x_{i+1})-2H(x_i)\big)
+  = (i-1)(w_i-w_{i-1})+(i+1)(w_i-w_{i+1}).
+\]
+The right hand side is at most $2l\kappa_0^2/(8\theta)$ by the
+common coarse bin. Hence the unrounded potential defect is below
+$\kappa_0^2/4+2\theta<\kappa_0^2/2$. The distances at the translated
+endpoints are identical to those at the original endpoints.
+Applying \eqref{ob:local} gives
+$|w_{i-1}+w_{i+1}-2w_i|<4$ as before. Residues and colors
+force all the increments equal. The display makes all source
+height defects zero, so every $x_i$ is the same. These are exactly
+the intended progressions.
+
+Each path edge therefore has $k-2$ private interior vertices.
+For any chosen graph vertices one must omit at least one interior
+site on every graph edge with both endpoints chosen, and this is
+sufficient. Thus
+\[
+ |W|=n'+(3k-4)E,\qquad
+ \alpha(W)=(3k-5)E+\alpha(G).
+\]
+The same local distribution as before permits unit load on every
+private interior vertex. Its total load exceeds $\alpha(W)$ by
+at least $0.0752 n$. With $C_k=1+100(3k-4)$ we may take
+$\tau_k=\xi/C_k$ and $c_k=0.075/C_k$. Splitting along cheap cuts
+uses a charge of $k$ per matching edge, still a fixed constant.
+The ambient length estimate is unchanged up to $O_k(1)$ in the
+logarithm. Finally $r_k(N)\ge r_3(N)$ gives the claimed little-oh.
+\end{proof}

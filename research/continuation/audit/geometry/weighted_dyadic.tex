@@ -1,0 +1,125 @@
+\section{A stronger obstruction by halving the top bit weight}
+\label{geom:weightedsec}
+
+\begin{theorem}\label{geom:weighted}
+Under the hypotheses of Theorem~\ref{geom:dyadic},
+\[
+ |H|^{1/d}\le\inf_{t>0}\frac{(1+e^{t/2})(1-e^{-t})}{2t}
+                      <0.8021347842 .
+\]
+For $q=2u$ a power of two and $t>0$, the noisy estimate
+\eqref{geom:noise} holds with $B_q$ replaced by
+\begin{equation}\label{geom:weightedfinite}
+ B_q^*(t)=e^{t(1/2-1/(4u))}
+       \frac{1+e^{-t/2}}{2}\frac{1-e^{-t}}{u(1-e^{-t/u})}.
+\end{equation}
+In particular the same limiting volume bound holds in the
+almost-everywhere case $\delta=0$ of that estimate.
+\end{theorem}
+
+\begin{proof}
+Keep the notation of \eqref{geom:repeated}. Thus in dimension $n$
+the support $W$ has exactly $h$ points over each center class
+$y\in Y$ and the indicator of $x+z=2y$ on $W\times W\times Y$
+is the repeated diagonal. Use the binary expansion in the proof
+of Lemma~\ref{geom:globalrank}. For an endpoint monomial let
+$i$ be the weight in all bits except the highest, and $a$ the
+number of highest bits. Use $j,b$ for the other endpoint.
+Write $2k$ for the weight in the center bits. Every term satisfies
+\[
+                  i+ua+j+ub+2k\le(2u-1)n=:d_0 .
+\]
+Define
+\[
+ D=\#\{(v,A):v\in\{0,\ldots,u-1\}^n,\ A\subseteq[1,n],
+                          \quad 4\textstyle\sum_i v_i+2u|A|\le d_0\}.
+\]
+The count $D$ will pay for either endpoint and, up to a
+constant factor, also for all the centers.
+
+Let $l$ be the least nonnegative integer for which
+$4\sum_{j=0}^l\binom nj\ge h$, and set
+\[
+         L=\sum_{j<l}\binom nj,\qquad A_0=\sum_{j\le l}\binom nj .
+\]
+Here $4L<h\le4A_0$, with $l=0$ allowed. Assign a term
+with $a<l$ to its first endpoint. Any monomial in the
+lower bits of that endpoint is a function of its class
+alone. Expand that function in the indicators of the
+classes and collect by class and highest-bit subset.
+These terms therefore cost at most $|Y|L$ slices.
+Among the remaining terms do the same on the second
+endpoint for $b<l$.
+
+Now use half the previous weight on each highest
+endpoint bit. Assign a remaining term to the first
+endpoint if $4i+2ua\le d_0$, and to the second if
+$4j+2ub\le d_0$ and the term has yet to be assigned.
+Each endpoint costs at most $D$ such slices. Indeed
+in each coordinate the subsets of lower bits attain
+each weight from zero to $u-1$ exactly once.
+
+For an unassigned term both inequalities fail, so
+\[
+        4k+2ul\le4k+u(a+b)<d_0.
+\]
+The number of possible center monomials is at most
+\[
+   G=\#\{v\in\{0,\ldots,u-1\}^n:
+                         4\textstyle\sum_i v_i+2ul\le d_0\}.
+\]
+Pairing each such $v$ with every top subset of size
+at most $l$ gives $GA_0\le D$. Applying
+Lemma~\ref{geom:slices}, we find
+\[
+ |W|\le 2|Y|L+2D+hG\le |W|/2+6D,\qquad |W|\le12D .
+\]
+This argument works uniformly in the common multiplicity $h$.
+
+Weight every counted pair by
+$\exp(t(d_0-4\sum_i v_i-2u|A|)/(4u))\ge1$.
+Summing even over the other pairs gives
+\[
+        D\le e^{td_0/(4u)}
+             \left((1+e^{-t/2})\sum_{i=0}^{u-1}e^{-ti/u}\right)^n
+          =(qB_q^*(t))^n .
+\]
+Taking $n$th roots in the equal-multiplicity power gives the
+grid bound $|S|^{1/d}/q\le B_q^*(t)$. Average over translates.
+In the noisy case the perturbation proof of
+Corollary~\ref{geom:noisyrank} supplies the same exact grid
+hypotheses after the indicated removals, so this bound also
+applies there. Let $u\to\infty$ for the limiting inequality.
+\end{proof}
+
+\begin{corollary}\label{geom:weightedfold}
+For every $m$ twice an odd integer, $\Gamma_m<0.8021347842$.
+The liminf coefficient in the model of
+Theorem~\ref{geom:foldrate}, with just these folding integers
+allowed, is therefore at least
+\[
+                      \sqrt{8\log(1/0.8021347842)}>1.3280922411 .
+\]
+\end{corollary}
+\begin{proof}
+On each dyadic grid $mh\ne0$ if $2h\ne0$.
+Use \eqref{geom:folddefect}, Theorem~\ref{geom:weighted}
+and Theorem~\ref{geom:foldrate}.
+\end{proof}
+
+For the numerical estimates take $t=18167/10000$. Bounding
+$e^{-t/2}$ and $e^{-t}$ between the alternating series
+through degrees 31 and 32 places the limiting expression
+strictly between $0.8021347841$ and $0.8021347842$.
+For the coefficient use these series for $e^{-x^2/8}$
+at the two consecutive decimal endpoints
+$1.3280922411$ and $1.3280922412$. Run
+\texttt{verify\_weighted.sh} for two independent exact
+computations and the finite weight checks.
+The Lean files \texttt{DyadicRank.lean} and
+\texttt{WeightedDyadic.lean} verify the repeated-diagonal
+inequality, the budget split, the grouping identity and
+the bound by $12D$ given the stated decomposition.
+The construction of the decomposition and the asymptotic
+arguments are written proofs. The restriction concerns
+the geometric methods specified above.

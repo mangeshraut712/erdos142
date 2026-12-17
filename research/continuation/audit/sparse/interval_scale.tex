@@ -1,0 +1,219 @@
+% Private fragment. Uses the entropy and pressure estimates and circle_chain.tex.
+\section{Pointwise comparison with a nearby interval density}
+\label{sec:interval-scale}
+
+Use $[N]=\{0,\ldots,N-1\}$, $k\ge3$, $h=k-1$,
+$r(N)=r_k(N)$ and $\rho(N)=r(N)/N$. Take any positive integer
+$G\to\infty$ with $G=o(N)$, put $g=G^{1/h}$, and define
+\[
+ m=\lfloor N/G\rfloor,\qquad
+ C_G(N)=\max_{B\subseteq[N]}\big(|B|-e_k(B)/G\big).
+\]
+In particular $G=\lceil\log_2(2N)\rceil^{4h}$ is allowed. Recall
+$M_G(N)$, the largest cardinality when every induced degree is
+at most $G$, and the original first-crossing bound $F_g(N)$.
+
+\paragraph{Pointwise comparison.}
+At every length, as $N\to\infty$ with $k$ fixed,
+\begin{align}
+ \tfrac12-o(1)
+ &\le \frac{M_G(N)}{N\rho(m)}
+ \le \frac{2}{1-1/(2kh)}+o(1), \label{is:M}\\
+ \tfrac12\big(1-\tfrac1{4h}\big)-o(1)
+ &\le \frac{C_G(N)}{N\rho(m)}
+ \le 2+o(1), \label{is:C}\\
+ \tfrac12\exp(-w/h)-o(1)
+ &\le \frac{F_g(N)}{N\rho(m)}
+ \le O_k(1),\qquad we^w=1/4,\quad w>0. \label{is:F}
+\end{align}
+The same bounds as in \eqref{is:F} hold for $U_g([N])$.
+In particular, for any of these four quantities $Z(N)$,
+\begin{equation}\label{is:log}
+ \log(Z(N)/r(N))=E_k(N)-E_k(m)+O_k(1).
+\end{equation}
+This gives an equivalence of boundedness on arbitrary subsequences,
+and relative precision on the logarithmic error if it tends to
+infinity. The additive error in \eqref{is:log} need not be small
+enough for an asymptotic equivalent at fixed $k$.
+
+For the large-$k$ variants put
+$A_0=2\sqrt{3\log4/\log3}$. For $Z=M_G,C_G$ one has
+\begin{equation}\label{is:high}
+ \limsup_{N\to\infty}
+ \big|\log(Z(N)/r(N))-(E_k(N)-E_k(m))\big|
+      \le \frac{A_0+o(1)}{\sqrt k}
+             \qquad (k\to\infty).
+\end{equation}
+The $N$ limit in this assertion is taken first. The optional
+prime-number-theorem improvement to $A_0$ in
+\eqref{cc:result} carries over. None of these estimates takes an
+asymptotic formula for the smaller interval as an input.
+
+\paragraph{The modular restriction inequality.}
+Write $\varphi$ for Euler's totient. Let $P$ and $m$ be positive
+integers with $P\ge2m-1$ and $P\ge2$. Call $S\subseteq[P]$
+rectified if every $k$-term progression in $S$ modulo $P$
+is an ordinary progression in $[P]$. Let $z$ be nonnegative weights
+on such an $S$. Apply a uniformly random affine permutation
+$x\mapsto ux+v\bmod P$, with $u$ a uniformly random unit and $v$
+an independent uniform residue. Retain only the images in $[m]$,
+with their original weights, taking zero elsewhere. Write $z'$ for
+the resulting vector on $[m]$. If $f(0)=0$, then
+\begin{align}
+ \mathbb E\sum f(z'_y)&=\frac mP\sum f(z_x),\notag\\
+ \mathbb E\mathcal P(z')&\le
+       \frac{m^2}{hP\varphi(P)}\mathcal P(z),
+                       \label{is:affine}
+\end{align}
+where $\mathcal P(z)$ sums edge products once per nonconstant
+ordinary progression. In particular for $B\subseteq S$,
+independent-set alteration gives
+\begin{equation}\label{is:alter}
+ \rho(m)\ge\frac1P\left(|B|-\frac m{h\varphi(P)}e_k(B)\right).
+\end{equation}
+
+To see this, the inverse image of any retained progression is a
+modular progression and hence ordinary on $S$. Fix an increasing
+source progression of step $d$. Put $a=\gcd(d,P)$. The signed
+image step is uniform modulo $P$ among residues of gcd $a$, since
+reduction of units onto the units modulo $P/a$ is surjective
+by the Chinese remainder theorem. Its first image is uniform
+independently of the step. The number of possible first images at
+a given signed step $t$ is at most $(m-h|t|)_+$, where the signed
+representative has least absolute value. Indeed all retained
+modular progressions in $[m]$ are ordinary by $P\ge2m-1$ and the
+second differences. Thus the survival probability is at most
+\[
+ \frac{2\sum_{j\ge1}(m-haj)_+}{P\varphi(P/a)}
+ \le\frac{m^2}{hPa\varphi(P/a)}
+ \le\frac{m^2}{hP\varphi(P)}.
+\]
+The last inequality follows from
+$\varphi(P)/P\le\varphi(P/a)/(P/a)$. This proves
+\eqref{is:affine} by summing, including both signs of the step
+in the probability for a single source edge.
+
+We may take $P=(c+o(1))N$ with $\varphi(P)=(1-o(1))P$ for
+any fixed $c>0$, requiring also $\varphi(P)\ge cN$ if desired,
+and requiring coprimality to any fixed integer.
+For an elementary choice take $Q=\lfloor\log N/(4\log4)\rfloor$,
+$L=\operatorname{lcm}(1,\ldots,Q)\le4^Q$, and the least
+$P\equiv1\bmod L$ above $cN(1+(\log\log N)^{-1/2})$.
+Every prime divisor exceeds $Q$, so the sum of the reciprocals
+of the distinct prime divisors is at most $\log P/(Q\log Q)$.
+The assertions follow from the product formula for $\varphi(P)$.
+
+\paragraph{Upper bounds.}
+Taking $c=2$ makes $[N]$ itself rectified in $[P]$, since the
+second differences have magnitude at most $2N-2$.
+For $\Delta(B)\le G$ one has $e_k(B)\le G |B|/k$.
+Substitute this in \eqref{is:alter} for the upper bound
+in \eqref{is:M}. The coefficient of $e_k(B)$ in parentheses
+is at most $1/G$, proving the upper bound in \eqref{is:C}.
+
+For the entropy bound, let $z$ attain $U_g([N])$ and put
+$f(t)=t(1-\log t)$ for $t>0$, $f(0)=0$.
+Recall
+$B_a([m])=\max_{w\ge0}\big(\sum f(w_y)-a\mathcal P(w)\big)$.
+Using \eqref{is:affine} and the entropy constraint gives
+\begin{equation}\label{is:soft}
+ B_{a}([m])\ge\frac mP U_g([N])
+          \quad\text{when}\quad
+ a\le \frac{h\varphi(P)}{mG}.
+\end{equation}
+This permits $a=2h$. At any fixed positive $a$ the ratio
+$B_a([m])/r(m)$ is bounded in terms of $k,a$ by the strong
+penalty result of the entropy section. Indeed take a sufficiently
+large fixed $b\ge a$ there and put $\lambda=(a/b)^{1/h}$.
+Testing $\lambda w$ in $B_b$ shows $B_b\ge\lambda B_a$
+since $f(\lambda t)=\lambda f(t)+\lambda t\log(1/\lambda)$.
+This proves the claimed upper estimate for $U_g$.
+The counting formula $F_g\sim U_g$ applies since $g\to\infty$
+and $g=o(r(N))$ by the elementary digit bound. This gives
+\eqref{is:F}. Alternatively a constant-factor upper estimate for
+$F_g$ alone follows from the fixed-accuracy degree comparison
+in the small-set paper by choosing $c$ a sufficiently large fixed
+constant in \eqref{is:alter}.
+
+\paragraph{Lower bounds.}
+Use a largest free set $A\subseteq[m]$, and $B=GA+[s]$ for
+$s=\lceil G/2\rceil$. In any progression in $B$ the low labels
+form an ordinary progression by the second difference bound.
+The high labels are therefore all the same, so the fibers are
+disjoint even for the edge relation. In the whole interval $[G]$
+each vertex has degree at most $G-1$: the two possible endpoint
+positions together allow at most $(G-1)/h$ steps, and each of
+the other $h-1$ positions allows at most that many.
+Thus $\Delta(B)\le G$. Also
+\[
+ \frac{e_k(B)}{|B|}=\frac{e_k([s])}s
+      \le\frac{s-1}{2h}\le\frac G{4h}.
+\]
+For the first inequality sum $s-hj$ for
+$1\le j\le\lfloor(s-1)/h\rfloor$, or use that the number of
+ordered nonconstant progressions is
+$s^2/h-s+t(h-t)/h$ for $t=s\bmod h$, and $t(h-t)\le s(h-1)$.
+This proves the first two lower estimates because $Gm\sim N$.
+For the entropy budget use the constant weight $\lambda=e^{-w/h}$
+on $B$, zero elsewhere. Then
+$\lambda^h/(4h)=w/h=\log(1/\lambda)$.
+The edge estimate gives feasibility, proving the lower estimate
+for $U_g$ and hence for $F_g$.
+
+
+\paragraph{Using more of the circle.}
+Suppose that for all $P$ coprime to a fixed integer there are
+rectified $S_P\subseteq[P]$ with $|S_P|\ge(\gamma-o(1))P$.
+Here $0<\gamma\le1$ is fixed as $N\to\infty$. Choose
+$q\le G$ within a bounded distance of $G$, coprime to that
+integer. For the lower comparison use $qA+S_q$. Its progression
+edges again remain within single fibers by rectification.
+This gives
+\begin{align}
+ M_G(N)/(N\rho(m))&\ge\gamma-o(1), \notag\\
+ C_G(N)/(N\rho(m))&\ge\gamma-1/(2h)-o(1).
+                         \label{is:rectlower}
+\end{align}
+Indeed $\Delta(S_q)\le q-1$ and $e_k(S_q)\le q^2/(2h)$.
+
+For the upper comparison take $P=(c+o(1))N$ as above. For each
+integer $u$ from $-(P-1)$ through $N-1$ apply
+\eqref{is:alter} to $\{x\in S_P:x+u\in B\}$. Over all shifts,
+each site of $B$ contributes exactly $|S_P|$ times and each
+ordinary edge of $B$ contributes at most $|S_P|$ times by checking
+just its first site. Thus
+\[
+ (N+P-1)\rho(m)
+ \ge\frac{|S_P|}P\left(|B|-\frac m{h\varphi(P)}e_k(B)\right).
+\]
+For $C_G$ take $c=1/h$ with $\varphi(P)\ge cN$.
+For $M_G$, putting $a=1/(kh)$, choose
+$c=a+\sqrt{a^2+a}$ to minimize $(1+c)/(1-a/c)$.
+This proves
+\begin{align}
+ M_G(N)/(N\rho(m))
+   &\le\gamma^{-1}(\sqrt{1+a}+\sqrt a)^2+o(1), \notag\\
+ C_G(N)/(N\rho(m))
+   &\le\gamma^{-1}(1+1/h)+o(1).
+                            \label{is:rectupper}
+\end{align}
+Combining these bounds with \eqref{cc:result} proves
+\eqref{is:high}.
+
+\paragraph{Necessary conditions for pointwise accuracy.}
+Under full supersaturation at the given lengths and scale $G$,
+one has $M_G(N)\sim r(N)$ by taking subsets of any violating
+sets, so \eqref{is:M} implies
+$\rho(m)/\rho(N)\le 2+o(1)$. More generally
+\eqref{is:rectlower} replaces $2$ by $1/\gamma$.
+In fact the same conclusions hold with $m=\lfloor N/(cG)\rfloor$
+for any fixed $c>0$, by using $M_{\lfloor cG\rfloor}$ and
+$q\le cG$ within a bounded distance. Under only $F_g\sim r$,
+\eqref{is:F} gives $\rho(m)/\rho(N)\le 2e^{w/h}+o(1)$.
+For three terms the factor $1/2$ in the simple lower construction
+is optimal among rectified low alphabets. If $y$ is their smallest
+representative, at least $2|S|-P$ ordered pairs of endpoints in
+$S$ have sum $2y$ modulo $P$. The only pair with that exact sum
+is $(y,y)$. Thus $|S|\le(P+1)/2$. No assertion of sharpness
+among all possible sets at that density is made.
+

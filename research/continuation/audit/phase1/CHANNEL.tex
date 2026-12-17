@@ -1,0 +1,498 @@
+\section{Optimizing over observations of a small shift}\label{ph:channel}
+
+The previous examples concern a fixed input. We now give a way to
+use weighted inputs on precisely the same host. An observation of a
+shift records information about its phase on some of the characters.
+Each new test refines the observation. We can obtain a fixed log gain
+at every successful refinement using just a second moment, if the
+comparisons remain available for the successive weighted inputs.
+
+\subsection{A finite lemma}
+
+Let $G$ be a finite abelian group, $[\,\cdot\,]$ uniform integration
+divided by $\beta\in(0,1]$, $[\varphi]=1$, $0\le\varphi\le e^{L/2}$.
+Fix an integral number of steps $m\ge1$ and a real $T\ge1$ with
+$mT\le L^{1/4}$. For large $L$ use
+\[
+    r=\lceil10^5L\rceil,\qquad c=10^{-4}/T,\qquad
+    D_*=10^4mT,\qquad \Delta=e^{-L^3}.
+\]
+Let $a$ be a random shift in $G$ and $z$ an observation with finitely
+many values, of arbitrary joint law. For functions of $(z,y)$ use
+$\langle v\rangle={\rm E}_z[v(z,\cdot)]$. Define
+\[
+ \begin{aligned}
+        K v(x)&={\rm E}_{a,z} v(z,x-a),\\
+        K^* f(z,y)&={\rm E}_{a\mid z} f(y+a).
+ \end{aligned}
+\]
+These are adjoint in the sense $[f K v]=\langle v K^*f\rangle$.
+The composition $KK^*f=f*\rho$ uses differences of two independent
+draws of $a$ conditional on a common $z$, then averaged over $z$.
+
+For nonnegative $v$ with $\langle v^r\rangle=1$ put
+\[
+ D(v)=\log\max(1,\max_{z,y}v(z,y)^r),\qquad
+ \lambda(v)=[\varphi(Kv)^r],\qquad
+ s(v)=\log\lambda(v)-cD(v).
+\]
+Only values of $z$ of positive probability are used. Here $\lambda(v)$
+is a functional, separate from any width parameter. Suppose a
+maximizer of $s(v)$ under $D(v)\le D_*$ has $s(v)\ge-.0001$.
+Existence holds whenever the hypothesis on the score is feasible,
+by compactness with zero integral giving score $-\infty$.
+If $D(v)=D_*$ then $\log\lambda(v)\ge m-.0001$ already. Otherwise
+write
+\[
+               \psi=\varphi(Kv)^r/\lambda(v).
+\]
+This is a probability density for brackets, supported on the
+original input and bounded by $e^L$ for large $L$.
+
+\paragraph{What the maximizing weight guarantees.}
+We have
+\begin{equation}\label{ph:dom}
+           v^r\le e^{.001} K^*\psi,\qquad
+            K(v^r)\le e^{.001}\psi*\rho .
+\end{equation}
+Indeed decrease a positive coordinate of $v$ by the factor $1-t$
+and renormalize. Denote by $p$ that coordinate's mass for
+$\langle\,\cdot\,\rangle$ and by $v_0$ its value. The unnormalized
+$r$-th moment is $A(t)=1-p v_0^r(1-(1-t)^r)$. Renormalizing can
+increase $D$ by at most $-\log A(t)$. The strict slack permits this
+variation for all sufficiently small $t>0$. The derivative bound
+from maximality, after dividing by $rp v_0$, is
+\[
+          K^*(\varphi(Kv)^{r-1})
+                   \ge (1-c)\lambda(v)v_0^{r-1}
+\]
+at this coordinate. H\"older bounds the left side by
+$(\lambda(v)K^*\psi)^{1-1/r}(K^*\varphi)^{1/r}$.
+It follows that
+\[
+       v^r \le (1-c)^{-r/(r-1)}
+       \left(\frac{e^{L/2}}{\lambda(v)}\right)^{1/(r-1)}K^*\psi .
+\]
+The factor is at most $e^{.001}$ by $c\le10^{-4}$,
+$r\ge10^5 L$ and $\lambda(v)\ge e^{-.0001}$. Zero coordinates
+satisfy the bound directly. Applying $K$ proves the second part.
+
+\paragraph{A single refinement.}
+Take nonnegative functions $X,X^+$ on $G$ with
+\[
+  [\psi X]\ge .999 b,\qquad [(\psi*\rho)X^+]\le e^{.002}b^{.505},
+   \qquad \log b\ge .04,\quad X\le e^T.
+\]
+Append to $z$ a new observation $z'$ that may depend on $(a,z)$.
+Suppose there is $0\le Y(z,z',y)\le e^T$ such that, conditional
+on any $(a,z)$ of positive mass, with probability at least
+$1-\Delta$ the following bounds hold for every $y$,
+\begin{equation}\label{ph:read}
+             X(y+a)\le Y(z,z',y)
+                         \le e^{.0001} X^+(y+a).
+\end{equation}
+Let $K'$ use $(z,z')$. Then some normalized $v'$ gives
+\begin{equation}\label{ph:grow}
+      D(v')\le 2L,\qquad s'(v')\ge s(v)+.014,
+\end{equation}
+where $s'$ uses $K'$. In particular either the next maximum under
+$D\le D_*$ increases by at least $.014$ or a weight with
+$D\le2L$ has $\log\lambda'(v')\ge m-.0001$.
+
+To prove this take $v'$ proportional to $vY^{1/r}$.
+The normalizing moment $A=\langle v^rY\rangle$, using both
+observations, satisfies
+\[
+  (1-\Delta)[X K(v^r)]\le A
+        \le e^{.0001}[X^+K(v^r)]+\Delta e^T
+        \le e^{.0032} b^{.505}
+\]
+by \eqref{ph:dom}. Also $K(v^r)\ge(Kv)^r\ge e^{-L/2}\lambda(v)\psi$,
+so $A\ge e^{-.6L}$ for large $L$. On each $x$, the lower bound
+on $Y$ gives
+\[
+       K'(vY^{1/r})(x)\ge(1-\Delta)X(x)^{1/r}K v(x).
+\]
+Here the good probability is used conditionally on the old data,
+so it is unaffected by their weighting. Consequently
+\[
+ \lambda'(v')\ge (1-\Delta)^r\lambda(v)\frac{.999 b}{A},
+                  \qquad D(v')\le D(v)+T-\log A.
+\]
+The last bound uses $A\le e^T$ and implies $D(v')\le2L$.
+The change in score is at least
+\[
+   r\log(1-\Delta)+\log(.999)+\log b
+                   -(1-c)\log A-cT
+        \ge -.0001-.0011+.495\log b-.0032-.0001\ge .014.
+\]
+This proves \eqref{ph:grow}, including the alternative when $D(v')$
+exceeds the cutoff.
+
+\paragraph{Iteration.}
+If the starting maximum is at least $-.0001$, and each of the next
+$m$ calls admits a refinement unless the cutoff has already been
+reached, some resulting observation has a normalized $v$ with
+$D(v)\le2L$ and $\log\lambda(v)\ge .013m$. Indeed
+$m\cdot .014-.0001\ge .013m$. Jensen gives
+\begin{equation}\label{ph:transferK}
+    [\varphi K(v^r)]\ge\lambda(v),\qquad [K(v^r)]=1 .
+\end{equation}
+The next part makes the retained density visible on an actual
+regular neighborhood.
+
+\subsection{A realization on Bohr neighborhoods}\label{ph:channelspace}
+
+Use the host and inner sets of Section~\ref{ph:prod} and, here,
+write $\tau=\varepsilon/(100R_*)$ for their outer regularity parameter
+to distinguish it from $\lambda(v)$. Take a regular
+$D=B(\Gamma,d)$ with initial widths $L^{-C_1}w_o$, using $C_1$
+large and fixed. Suppose $d\le \tau w_o/100$. We use an original
+shift $a$ with law $\Theta$ supported in $D$. All the tests will
+be regular neighborhoods $U_i$ with inherited widths at least
+$4d/\tau$ entrywise, and whose new entries have widths at least
+$L^{-C_2}$ for a fixed $C_2$. We use at most $L^{10}$ new entries
+in total. The constants can be chosen before any tests having
+fixed polynomial width guarantees at the original scale.
+The number of inherited entries is at most $L^{10}$ as before.
+
+Let $\sigma(a)$ be the maximum of the old phase distances divided
+by their widths $d$, taking the empty maximum to be zero. Give
+$\Theta$ masses proportional to
+\[
+        1_D(a)\exp\left(-L^{13}
+                 (\sigma(a)-1+\tau)_+/\tau\right).
+\]
+This is at most $2/|D|$ after normalization since $D^-$ has size
+at least $(1-\varepsilon)|D|$. The probability of
+$\sigma(a)>1-\tau/2$ is at most $2e^{-L^{13}/2}$.
+Start with no observations. Taking $v^r=|B|1_{B^+}/|B^+|$
+gives $\lambda(v)=|B|/|B^+|$, because $x-a\in B^+$ on the
+support of $\varphi$. Thus the initial score is adequate.
+
+For each new character of a chosen $U_i$ with width $u_j$, let
+$\alpha_j(a)$ be its phase in turns. Record
+\[
+       z_j=\alpha_j(a)+e_j\pmod1,\qquad
+       t_j=\tau u_j/100 .
+\]
+Here $e_j$ is independent noise on the group of phases
+$\{k/|G|\pmod 1:0\le k<|G|\}$, with probabilities proportional
+to $\exp(-L^{13}\|e_j\|/t_j)$, where the norm measures distance
+to zero in turns. Use independent noises conditional on the
+shift, including on repeated entries. Write $k_j$ for these
+mass functions. Their maxima are at most $e L^{13}/(|G|t_j)$
+by counting phases with distance at most $t_j/L^{13}$ on the
+positive side of zero, including zero. Hence
+$\Pr(\|e_j\|>t_j)\le (e L^{13}/t_j)e^{-L^{13}}$.
+For all entries of the new test together the failure probability
+is at most $\Delta$, even conditioned on $(a,z)$ before observing
+them.
+
+Use a test of the form
+\[
+           X=F*\mu_{U_i},\qquad X^+=F*\mu_{U_i^+}
+                       \qquad(F\ge0).
+\]
+For new phase readings $z'$ take $Y$ to be the maximum of
+$X(y+a')$ over $a'\in D$ consistent with the new readings up to
+the corresponding $t_j$, or zero for no such $a'$. On the good
+event $a$ is among these positions. Every difference $a'-a$
+uses at most half the $\tau$ margin of $U_i$, by $2d$ on inherited
+entries and $2t_j$ on new ones. Hence
+\[
+     X(y+a')\le \frac{|U_i^+|}{|U_i|} X^+(y+a)
+             \le (1+\varepsilon)X^+(y+a).
+\]
+This gives \eqref{ph:read} when $X\le e^T$.
+
+\paragraph{A single final regularization.}
+Take $W$ regular on all the observed lists and $\Gamma$ using
+initial widths $\tau d L^{-40}$ on $\Gamma$ and $t_j L^{-40}$
+on the observed entries. For $D(v)\le2L$ put $H_1=K(v^r)$.
+Uniformly in $x$ and $h\in W$ we have
+\begin{equation}\label{ph:latentstable}
+                  H_1(x+h)\ge (1-o(1))H_1(x)-\Delta .
+\end{equation}
+Indeed discard shifts with $\sigma(a)>1-\tau/2$ from $H_1(x)$.
+This loses at most $2e^{2L-L^{13}/2}\le\Delta$. Compare each
+remaining summand at $(a,z)$ to the one at $(a+h,z)$ for
+$H_1(x+h)$. The shifted position belongs to $D$ and the value
+of $v^r$ is unchanged. The change in log mass is at most
+$L^{13}L^{-40}$ in absolute value for $\Theta$ and for each noise
+factor. There are at most $1+L^{10}$ such factors.
+This proves \eqref{ph:latentstable}. By \eqref{ph:transferK}, for
+every law $\nu$ on $W$,
+\[
+ \|\varphi*\nu\|_\infty\ge [(\varphi*\nu)H_1]
+               \ge (1-o(1))\lambda(v)-\Delta .
+\]
+Thus the gain in the iteration gives an actual log gain at least
+$.012m$. The polynomial width bounds here do not compound at
+successive steps.
+
+\paragraph{An estimate for a large prior moment.}
+Let the number of observed entries now be $h\le L^{5/2}$.
+Recall that $\rho$ uses a conditional difference. For an observed
+vector $z$ let $p_z$ be its probability and $\nu_z$ the conditional
+law of $a$. We have
+\begin{align}
+  \sum_z p_z \max_a\nu_z(a)
+    &\le\frac2{|D|}\prod_{j\le h}|G|\max k_j
+             \le \frac1{|D|}\exp(O(1+h\log L)).
+                    \label{ph:reported}
+\end{align}
+Indeed the joint probability is $\Theta(a)\prod_j
+k_j(z_j-\alpha_j(a))$. This argument avoids the volume ratio
+$|D+D|/|D|$ even when there are many inherited entries.
+
+Take $\psi$ from the maximizing step and set
+\[
+ J=10^8 L^{2-\omega},\quad 0\le\omega\le1/5,\quad
+ L\le q\le 10^5L,\qquad A_0=10^{-4}J/q .
+\]
+Use $b_q(P;\psi)$ for the moment defined as in
+Section~\ref{ph:prod} with input $\psi$. Suppose
+\[
+                    \log b_q(\rho;\psi)>A_0.
+\]
+This implies a log gain $\gg A_0$ for the original $\varphi$,
+using $O(L^2 g\log L)$ additions and $O(L^2 g)$ distinguished
+entries for the actual gain $g$, based on $\Gamma$ alone.
+
+Here are the details. Since $\rho$ is supported on $D-D$ and
+$B+D-D\subset B^+$, CB Section 3 gives $P\le e^{3qL}\rho$ with
+$\log[(\psi*P)^2]\ge A_0-o(1)$. Lift this law to $(z,a,a')$,
+where $(a,a')$ under the reference law are independent samples of
+$\nu_z$ conditional on $z$, by multiplying the joint law by
+$(P/\rho)(a-a')$. Take the ratio to be zero at any position of
+zero $\rho$-mass. In the lifted law, first sample $(z,a')$, and
+write $P_{z,a'}$ for the remaining conditional law of $a$. Averaging
+the maximum of $P_{z,a'}$ over $(z,a')$ gives at most
+\[
+               \frac{1}{|D|}\exp(3qL+O(1+h\log L))
+\]
+by \eqref{ph:reported}, since the marginal probability cancels the
+normalization in each conditional law. Outside a set of probability
+at most $e^{-3L}$ allow this bound multiplied by $e^{3L}$.
+Also, by Jensen and translation invariance,
+\[
+        [(\psi*P)^2]\le {\rm E}_{z,a'}[(\psi*P_{z,a'})^2].
+\]
+The exceptional set contributes at most $e^{-2L}$ by the cap and
+first moment. We can thus fix a law $P_{z,a'}$ on $D$ with the
+stated maximum bound and log second moment at least $A_0-o(1)$.
+
+Since $\psi\le e^{D_*+.0001}\varphi$ and $D_*=o(A_0)$, the
+log second moment of $\varphi$ at the same law is at least
+$.9 A_0$ eventually. Its deficit relative to $D^+$ is at most
+$3qL+3L+O(1+h\log L)$. After division by $L^2$ this is $o(A_0)$
+as $h\le L^{5/2}$ and $A_0\gg L^{4/5}$. Apply CB Theorem 1 on
+$B,D$ with $s=2$ and $\Lambda=L^2$, which meets its threshold for
+large $L$. This proves the assertion, including polynomial widths
+and the one layer of relations.
+
+\subsection{One progression input for every weight}\label{ph:weightAP}
+
+There is a way to guarantee the first Gram test for all the weighted
+inputs using the same set of possible midpoints. Suppose $|B|\ge e^{4L}$
+and $\varphi$ is supported in $B^-$. Put $P_0=\mu_V*\widetilde{\mu_V}$
+and assume a set $\mathcal M$ satisfies
+\begin{equation}\label{ph:midmask}
+  P_0(\mathcal M)\ge e^{-L},\qquad
+  x,y\in\operatorname{supp}\varphi,\quad x+y\in\mathcal M
+                                                \ \Longrightarrow\ x=y.
+\end{equation}
+Let $l$ be the least even integer at least $1000L$ and $q=32l$.
+Then for every $\psi$ of bracket mean one supported there, with
+$0\le\psi\le e^L$, we have
+\begin{equation}\label{ph:APall}
+                     b_q(\mu_V;\psi)\ge1.06 .
+\end{equation}
+
+To prove this, put $f=\psi-1_B$ and
+\[
+      X(h)=[f(x)f(h-x)]_x,\qquad
+      Z(h)=[f(x)f(x+h)]_x .
+\]
+For $h\in V-V$, the old widths of $h$ are small enough that both
+mixed terms in the expansion of either correlation are exactly
+one before their minus signs. This uses the interior support and
+symmetry of $B$. On $\mathcal M\cap(V-V)$ the uncentered sum
+correlation is at most $e^{2L}/|B|$, since doubling is invertible.
+It follows that $X(h)\le-1+e^{-2L}$ there, so
+$\|X\|_{L^l(P_0)}\ge .99$ for large $L$. The Fourier coefficients
+of $X$ have absolute values equal to the corresponding nonnegative
+coefficients of $Z$, and $\widehat P_0\ge0$. Expanding the $l$-th
+powers and taking absolute values therefore gives
+$\|Z\|_{L^l(P_0)}\ge .99$. Also every positive integral moment of
+$Z$ under $P_0$ is nonnegative. In the binomial expansion at order
+$q$, retaining just the term of degree $l$ gives
+\[
+       \|1+Z\|_{L^q(P_0)}
+                      \ge (.99\cdot32)^{1/32}>1.07 .
+\]
+Here $\binom{32l}{l}\ge32^l$ by the product formula.
+The autocorrelation of $\psi$ differs from $1+Z$ by at most
+$\varepsilon$ on $V-V$ because $[1_B(x)1_B(x+h)]_x\in
+[1-\varepsilon,1]$. This proves \eqref{ph:APall}.
+
+For example, the hypotheses arise from the ordinary interval
+setup in CB Section 7. Work in its odd cyclic group, with a
+translate of a regular old neighborhood on which the relative
+density of the progression-free set is $a\ge e^{-L/4}$. Let $I$
+be the indicator of the set on that translate, extended by zero.
+Use $B_0$ regular on the old list at initial widths $\tau/8$
+times the old widths, and take $B=2B_0$ with the halved list of
+frequencies. Take $V_o$ and $V$ on the new list as before.
+Suppose $|B|\ge e^{4L}$. Either a translate of $B_0$, $B$ or
+$V/2$ has relative density above $(1+10^{-5})a$, or a center
+$z$ in the old translate satisfies
+\[
+ \frac1{|B|}\sum_{x\in B^-} I(z+x)\ge.999a,\qquad
+           {\rm E}_{h\sim P_0} I(z+h/2)\ge.999a .
+\]
+Indeed both quantities are bounded above by $(1+10^{-5})a$
+in the absence of the stated gain. For the second upper bound
+use the mixture of translates of the law on $V/2$.
+Averaged over $z$, both are at least $(1-4\varepsilon)a$.
+Every displacement here changes each old phase by at most
+$\tau/4$ of its width. Occupied points lost in the old inner
+strip number at most $(1+10^{-5})a\varepsilon$ times the size
+of the old neighborhood. To see this, enlarge that strip by $B_0$,
+which keeps it within the old regularity shell. Sum the bound on
+the $B_0$ averages of its occupied indicator over the enlargement.
+For the first average there is also the relative factor
+$|B^-|/|B|\ge1-\varepsilon$. The two mean bounds imply the
+simultaneous conclusion by adding the shortfalls. Normalizing
+$1_{B^-}(x)I(z+x)$ for brackets now gives $\varphi\le e^{L/2}$.
+Set $\mathcal M=\{h:I(z+h/2)=1\}$. The progression prohibition
+implies \eqref{ph:midmask}. In particular no repetition of this
+centering argument is required for the subsequent weights.
+
+\subsection{A local alternative with a weighted obstruction}
+
+Assume the local inputs above with \eqref{ph:midmask} and with
+$H=10^8L^2$, $J=HL^{-\omega}$ as before. Write $P_*=H^2/J$ and
+use $m,T$ with $mT\le L^{1/4}$. Count distinguished entries in
+the sense of CB Theorem 1. Then at least one of the following holds,
+with $g$ denoting actual log gain for $\varphi$.
+\begin{enumerate}
+\item There is a regular neighborhood with $g\ge .0001$ and
+costs $O(Jg\log L),O(Jg)$.
+\item There is one with $g\ge T/2$ at costs
+$O(P_*g\log L),O(P_*g)$.
+\item There is one with $g\ge .012m$ at costs
+$O(P_*mT\log L),O(P_*mT)$. Its lower gain bound holds for every
+law supported there.
+\item At some $0\le i<m$ the shift observation from $i$ tests
+has a maximizing weight $v$ with
+\[
+    D(v)< D_*,\qquad s(v)\ge .014i-.0001,\qquad
+    \psi=\varphi(Kv)^r/\lambda(v)
+              \le \frac{e^{.001}}{\lambda(v)}\varphi(\psi*\rho).
+\]
+On the original scale a regular $U$ for this input has log gain
+$g'=\log\|\psi*\mu_U\|_\infty$ at one of the following costs,
+\[
+ \begin{array}{c|cc}
+  &\text{added}&\text{distinguished}\\
+   g'\ge .00025 & O(Jg'\log L)& O(Jg')\\
+   g'\ge T & O(P_*g'\log L)& O(P_*g').
+ \end{array}
+\]
+In both cases $g'<2(D(v)-\log\lambda(v))$. In the first case
+there is also a law $A$ on $V_o$ violating
+\begin{equation}\label{ph:weightedcheap}
+    \log[(\psi*A)^2]\le .002+D_o(A)/(500J).
+\end{equation}
+\end{enumerate}
+All width bounds are polynomial relative to the original scale,
+with one layer of relations. The final outcome is an unresolved
+case. The bound on the support of $\psi$ and the unweighted estimate
+\eqref{ph:weightedcheap} with $\varphi$ in place of $\psi$ do not
+provide the stated weighted estimate by direct domination.
+
+\paragraph{Proof.}
+Start from the observation with no readings. Use the score in the
+finite lemma and stop with the third outcome if its cutoff is
+reached. Suppose we have made $i<m$ successful refinements.
+Use the maximizing $\psi$ just constructed. Its pointwise inequality
+in the fourth outcome follows from $(Kv)^r\le K(v^r)$ and
+\eqref{ph:dom}. If \eqref{ph:weightedcheap} fails, CB Theorem 1
+with $\Lambda=500J$ gives the first line of the weighted outcome.
+Whenever any weighted log gain $g'$ here satisfies
+$g'\ge 2(D(v)-\log\lambda(v))$, the pointwise bound
+$\psi\le e^{D(v)}\varphi/\lambda(v)$ gives actual log gain at
+least $g'/2$. In this instance we have the first outcome for
+$\varphi$.
+
+Otherwise assume \eqref{ph:weightedcheap}. The prior $\rho$ is
+supported on $D-D\subset B(\Gamma,\tau w_o/10)$. Each successful
+test has used $O(P_*T\log L)$ new readings. In total this is at
+most $O(L^{11/5+1/4}\log L)\le L^{5/2}$ for large $L$, so the
+large-prior argument above applies. If it gives a gain, this
+implies the second outcome since $T\le L^{1/4}$. Otherwise we have
+all the inputs for TC Section 4 at order two with the single prior
+$\rho$, using \eqref{ph:APall} and the regularity choice in
+Section~\ref{ph:prod}. If the resulting neighborhood $U$ has
+$g'\ge T$, this gives the second line of the weighted outcome or,
+by the same comparison, the second outcome for $\varphi$.
+
+It remains to construct the next test using $g'<T$.
+We state the precise dependence on the estimates inside TC.
+Its last smoothing step starts with $\psi*\theta$ for a law
+$\theta$, possibly a point mass. The selected law $C$ on $V^+$
+gives $Q=\psi*\theta*C$. With $b=[Q^2]$ we have
+\begin{align}
+ \log b&\ge .04 + D(C)/H + R(C)/J,\nonumber\\
+ [Q(Q*\mu_U)]&\ge .999 b,\qquad
+ \|\psi*C*\rho\|_2\le e^{.002}b^{.005}.
+                              \label{ph:lasttest}
+\end{align}
+Here $D(C)$ is the deficit relative to $V^+$ and
+\[
+ R(C)=\tfrac12\max\left(0,\log\left(
+                 |V_o^+|\sum_y(C*\rho)(y)^2\right)\right).
+\]
+Indeed in TC the starting score exceeds $.044$ and the total
+loss through the last selection is $o(1)$. More explicitly, before
+this last selection at parameter $p_1=(J/u)^{1/60}$, the square
+moment $b_0$ drops to at least $b_0(1-2p_1^{-8})$, with the sum
+of the two cost increases at most $8\lfloor p_1^{44}\rfloor u/J$.
+Here $u\le L$, so $p_1$ grows as a positive power of $L$.
+This proves the first line. On the frequency set of the final
+extraction, the pointwise phase bound in CB Section 2 is at most
+$5\varepsilon p_1^{-8}$ on $U$ for $|1-\chi_\xi|$.
+The squared Fourier mass of $Q$ off this set, divided by $\beta$,
+is at most $24p_1^{-6}b_0$ by TC Section 3. Parseval, using
+$|1-\widehat{\mu_U}|\le2$ off the set, yields the first comparison
+in the second line. Finally delete the atoms of $C*\rho$ with
+density above $e^{2R(C)+3L}$ relative to $1/|V_o^+|$. The deleted
+mass is at most $e^{-3L}$. The normalized remainder has deficit
+at most $2R(C)+3L+1$. Apply \eqref{ph:weightedcheap} and bound the
+deleted contribution in norm by $e^{-2L}$. The first line and
+$L=o(J)$ imply the remaining comparison.
+
+Set $\kappa=\theta*C$ and take
+\[
+          F=\psi*\kappa*\widetilde\kappa,\qquad
+          X=F*\mu_U,\quad X^+=F*\mu_{U^+}.
+\]
+These satisfy $X\le e^{g'}$ and $[\psi X]=[Q(Q*\mu_U)]$.
+Also
+\[
+       [(\psi*\rho)X^+]
+              \le \|Q*\rho\|_2\,\|Q*\mu_{U^+}\|_2
+              \le e^{.002} b^{.505}.
+\]
+This use of $b$ before the last smoothing permits a full collar
+without multiplying a boundary probability by $e^T$.
+The hypotheses of the finite refinement are met. The width
+provisions for all such $U$ are uniform since every TC call is
+based on the same $V$. Append the new noisy phases as above.
+This proves the induction. After $m$ refinements, or at the
+cutoff, the estimate \eqref{ph:latentstable} gives the third
+outcome. Its retained lists all refer back to $\Gamma$, which
+completes the proof of the alternative.
+

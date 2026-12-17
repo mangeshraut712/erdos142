@@ -1,0 +1,16 @@
+checking HighPanel
+'Signed.Flow.zTailPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Flow.panelShape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Flow.topArea' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Flow.highColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Flow.highBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.Flow.topBound {n : ℕ} (hn : 4 ≤ n) (p : ∀ (d : ℕ), 1 ≤ d → d ≤ n + 4 → volumeOK concrete d)
+  (z : HighZ concrete (n + 5)) :
+  area hPanel 2000 / 16000 + ↑Scalar.signedHigh - GateCost.integralCost ≤ Assembly.highMass (n + 5)
+'Signed.Flow.topArithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Flow.topBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.Flow.rateFromInputs (h : InputsLeft) (m : ℕ) (hm : 2 ≤ m) :
+  ∀ᶠ (n : ℕ) in atTop, ∃ A, Good A ∧ (562123 / 1000000 * ↑m) ^ n ≤ ↑A.card
+'Signed.Flow.posToZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Flow.inputsToTerminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Flow.rateFromInputs' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,173 @@
+% Independent fragments. The ambient manuscript supplies amsmath, amssymb and lemma.
+\subsection{From a product walk to a short list of shifts}
+
+All function norms in the next lemma use uniform probability measure.
+The matrix norm in the subsequent proof is the Euclidean operator norm.
+
+\begin{lemma}[A contraction independent of the number of factors]\label{sg:tensor}
+Let $K_i$ be symmetric stochastic matrices on finite nonempty sets $X_i$.
+Suppose every entry of $K_i$ is at most $B/|X_i|$ and its operator
+norm on the mean-zero subspace is at most $1-\eta$, where $B\ge1$
+and $0<\eta\le1$ are fixed. There exists $1<p<2$ depending only on
+$B,\eta$ such that $K=\bigotimes_i K_i$ has $L^p$ to $L^2$ norm
+at most one. In particular, for $n=\prod_i |X_i|$, $\sigma=1/p-1/2$
+and each $S\subseteq\prod_i X_i$,
+\[
+ \frac1n\sum_{x,y\in S}K(x,y)\le (|S|/n)^{1+\sigma}.
+\]
+If all the factors are positive semidefinite, the same normalized
+sum is at least $(|S|/n)^2$.
+\end{lemma}
+
+\begin{proof}
+For one factor take $\|f\|_2=1$, let $v=K_i f$ and $m=\mathbb E f$.
+Each row is a probability distribution with density at most $B$
+relative to uniform measure, so $\|v\|_\infty\le\sqrt B$ by
+Cauchy--Schwarz. Also $\mathbb E v=m$ and
+$\operatorname{Var}(v)\le(1-\eta)^2(1-m^2)$.
+For $u>0$, the second derivative of $|x|^{2+u}$ on
+$[-\sqrt B,\sqrt B]$ is at most $(2+u)(1+u)B^{u/2}$.
+Taylor expansion at $m$ and cancellation of the linear term give
+\[
+ \mathbb E |v|^{2+u}
+ \le m^2+\frac{(2+u)(1+u)}2 B^{u/2}(1-\eta)^2(1-m^2).
+\]
+Choose a fixed $u>0$ small enough that the coefficient of $1-m^2$
+is at most one. This is possible by continuity at zero. Duality and
+symmetry give the desired contraction with $p=(2+u)/(1+u)$.
+For two factors apply the first contraction at fixed second coordinate,
+use the mixed norm inequality
+$\|w\|_{L_y^2 L_x^p}\le\|w\|_{L_x^p L_y^2}$
+from Minkowski with exponent $2/p$, and apply the second contraction
+at fixed first coordinate. Induction treats every finite product.
+Cauchy--Schwarz gives the upper estimate from
+$\langle {\bf1}_S,K{\bf1}_S\rangle\le
+\|{\bf1}_S\|_2\|{\bf1}_S\|_p$.
+For positive semidefinite factors the product is positive semidefinite.
+Decomposing the indicator into its mean and mean-zero parts gives
+the lower estimate.
+\end{proof}
+
+\begin{lemma}[Sampling a graph with prescribed shifts]\label{sg:kernel}
+Let $X$ have $n$ elements in a finite abelian group $\Gamma$ of odd
+order, and let $Y\subseteq X$ have size $(1-o(1))n$ as $n\to\infty$.
+Suppose $K$ is a symmetric nonnegative matrix on $Y$ with row sums
+at most one. For a fixed $a>0$ and $\xi=2^{-2000}$ assume that every
+$S\subseteq Y$ obeys
+\[
+ \sum_{x,y\in S}K(x,y)\ge n/10\quad (|S|\ge 2n/5),\qquad
+ \sum_{x,y\in S}K(x,y)\le \xi |S|\quad (|S|\le an).
+\]
+Suppose a probability distribution $\pi$ on $\Gamma$ and $C\ge1$ give
+\[
+ K(x,y)\le C\pi(y-x),\qquad
+ J=\lceil C^2(\log n)^4\rceil,\qquad J^2\max_h\pi(h)=o(1).
+\]
+For all sufficiently large $n$ there is a simple graph $G$ on at
+least $0.99n$ vertices of $Y$, with at most $100n$ edges,
+maximum degree at most $1000$ and independence number below $2n/5$.
+Its edges admit orientations $x\to y$ such that $K(x,y)>0$ and
+$y-x$ lies in a common list of at most $J$ nonzero shifts, distinct
+up to sign. Moreover, for every vertex set $T$ of size at most $an$
+there is a distribution on independent $I\subseteq T$ with
+\[
+ \mathbb E |I|\ge0.48|T|,\qquad
+ \Pr(x\in I)\le1/2\quad (x\in T).
+\]
+\end{lemma}
+
+\begin{proof}
+Draw $J$ shifts independently from $\pi$. Conditional on shift $h$
+at index $j$, accept each oriented pair $x\to y=x+h$ of sites in $Y$
+with probability $K(x,y)/(C\pi(h))$, independently. A shift with
+zero probability is never drawn. Let $R_j$ be the sum of this
+zero-one matrix and its transpose, counting any loops twice.
+Then the matrices are independent and symmetric, their row sums
+are at most two, and $\mathbb E R_j=2K/C$ by symmetry of $K$.
+With probability tending to one there are no zero shifts and no
+coincidences up to sign, by the union bound
+$O(J^2\max_h\pi(h))$. Since $\Gamma$ has odd order, a nonzero
+shift does not equal its own negative. On this event $\sum_j R_j$
+is a simple adjacency matrix with the claimed orientations.
+
+We give the concentration estimate to avoid any dependence on a
+matrix tail theorem. Put $p=\lceil\log n\rceil$. For independent
+mean-zero symmetric matrices $A_j$ of order at most $n$ in a common
+space, with norm at most four, one has
+\[
+ \mathbb E\operatorname{tr}\Big(\sum_{j=1}^J A_j\Big)^{2p}
+ \le np(4p)^{2p}J^p .
+\]
+Indeed terms with an index used exactly once vanish in expectation
+by conditioning on all other matrices. The remaining words have
+at most $p$ distinct indices. For $v$ such indices there are at most
+$J^v v^{2p}$ words and each trace is bounded in absolute value by
+$n4^{2p}$ by submultiplicativity. Summing gives the display.
+Even trace powers of a symmetric matrix dominate the corresponding
+power of its norm. Hence the probability that the norm of the sum
+exceeds $20p\sqrt J$ is at most $np\,5^{-2p}=o(1)$.
+
+Apply this first to $R_j-\mathbb E R_j$ and then to the centered
+diagonal matrices of the row sums of $R_j$. Both families meet the
+norm bound, since a symmetric matrix with nonnegative entries and
+row sums at most two has norm at most two. The error $20p\sqrt J$
+is $o(J/C)$ because $\sqrt J\ge C(\log n)^2$.
+Choose an outcome satisfying both estimates and the distinct-shift
+condition. Denote the resulting graph by $G_*$ and set $D=4J/C$.
+It has maximum degree at most $D$, and uniformly for all $S\subseteq Y$,
+\[
+ e_{G_*}(S)=\frac J C\sum_{x,y\in S}K(x,y)+o((J/C)|S|).
+\]
+Here $e_{G_*}(S)$ is the induced edge count, half the quadratic form
+of the adjacency matrix. For all sufficiently large $n$ we thus have
+\[
+ e_{G_*}(S)\ge nD/50\quad (|S|\ge2n/5),\qquad
+ e_{G_*}(S)\le \xi D|S|/2\quad (|S|\le an).
+\]
+
+Retain each edge of $G_*$ independently with probability $100/D$,
+which lies in $[0,1]$ eventually since $D\to\infty$.
+With probability tending to one the resulting $G_0$ has independence
+number below $2n/5$, by the union bound $2^n e^{-2n}$.
+Its total number of edges has mean at most $50n$ and variance at most
+its mean, so it has at most $100n$ edges with probability tending to one.
+A site has probability at most $(100e/1001)^{1001}$ of having degree
+above $1000$, by counting $1001$-subsets of its incident edges.
+For each fixed $3\le j\le50$ the expected number of ordered cycles
+of length $j$ is at most $nD^{j-1}(100/D)^j=o(n)$.
+Mark all vertices on these cycles and all vertices of degree exceeding
+$1000$. Their expected number is below $10^{-6}n$ eventually.
+
+Also set $\epsilon=1/50$. Mark all sites in every connected induced
+set $S$ with $1\le u=|S|\le an$ and $e_{G_0}(S)>(1+\epsilon)u$.
+There are at most $n(4D)^{u-1}$ candidate embeddings of rooted
+plane spanning trees in $G_*$. The up and down steps of a tree
+traversal bound the number of shapes by $4^{u-1}$, and each child
+has at most $D$ choices. Use only injective embeddings.
+The tree edges survive with probability $(100/D)^{u-1}$.
+Conditional on this, at least $\lceil\epsilon u\rceil$ additional
+edges need to survive out of at most $\xi D u/2$ available in the
+host. Counting subsets of these additional edges gives probability
+at most $(50 e\xi/\epsilon)^{\epsilon u}$ since the base is below one.
+Thus the expected number of these further marks, even counting
+vertices with repetition, divided by $n$, is at most
+\[
+ \sum_{u\ge1}u\,400^{u-1}(50 e\xi/\epsilon)^{\epsilon u}<10^{-6}.
+\]
+Indeed $(50 e\xi/\epsilon)^\epsilon<2^{-39}$ and this sum is a
+differentiated geometric series.
+
+By Markov there is an outcome meeting the edge and independence
+bounds with at most $0.005n$ marks in all. Delete all marked vertices.
+The remaining induced graph $G$ has at least $0.99n$ vertices for
+large $n$ and inherits the edge orientations and the desired global
+bounds. It has girth greater than $50$. Each $T$ of at most $an$
+vertices spans at most $(1+\epsilon)|T|$ edges by summing over
+its connected components. Let $U$ be the union of the components
+of $G[T]$ containing a cycle. Their number is at most $|U|/51$.
+After selecting a spanning tree in each there are at most
+$(\epsilon+1/51)|U|$ surplus edges. Delete one endpoint of each,
+leaving a forest throughout $T$. Choosing uniformly between the two
+classes of any proper two-coloring of this forest gives the stated
+law, since $(1-\epsilon-1/51)/2>0.48$.
+\end{proof}

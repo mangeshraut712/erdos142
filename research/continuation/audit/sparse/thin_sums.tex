@@ -1,0 +1,193 @@
+% Private fragment after near_union.tex.
+\section{Subset expansion and couplings in the thin parity case}
+\label{sec:thin-sums}
+
+Keep the three-term notation of Section~\ref{sec:near-union}.
+Write $E_N$ and $O_N$ for $e_N$ and $o_N$ with $B=A$.
+The following assertions concern a conditional regime of the
+interval question. They do not assume that this regime occurs.
+
+\begin{theorem}\label{ts142:main}
+Assume \eqref{nu:macro}, $n\sim r$, and $O_N=o(1)$.
+Every weak limit $e$ of the densities of even sums of $A+A$
+as in \eqref{nu:joint} satisfies $e\ge 1/2$ almost everywhere.
+If also $E_N=1/2+o(1)$, then there are laws $p_N$ on $A$
+with $\max p_N\le (2+o(1))/n$ such that
+uniformly for all $B\subseteq A$
+\begin{equation}\label{ts142:profile}
+       |\{s\in B+B:s\text{ even}\}|
+                   \ \ge\ \frac N2 p_N(B)-o(N).
+\end{equation}
+There is then a coupling $(X,Y)$ with both marginals $p_N$
+such that $X+Y$ has law at total variation distance $o(1)$
+from uniform on the even sums of $A+A$, and
+$\mathbb E(X-Y)^2=o(N^2)$.
+If in addition both parity subclasses of
+$\{y:2y\in A+A\}$ have weak densities $1/4$ on the interval,
+one can take $p_N$ uniform on $A$. Without that extra assumption
+one still has the uniform lower bound $N|B|/(2n)-o(N)$ for $B$
+equidistributed between the two parities at every macroscopic
+interval. This last condition allows the spatial distribution
+of $B$ to vary.
+\end{theorem}
+
+\subsection{A partial second copy}
+
+Let $S_D=D+D$ and $H_D=\{y:2y\in S_D\}$ for $D\subseteq A$.
+For positive odd $d$, place
+\[
+ \{x\in A: 2x-d\notin A+B,\ x-d\notin H_B\}
+ \quad\text{and}\quad
+ \{x+d:x\in B,\ 2x+d\notin A+B,\ x+d\notin H_A\}.
+\]
+The sets are disjoint, since a collision gives $2x-d\in A+B$
+at the first source. Their union is free by the center argument
+of \eqref{nu:pair}, keeping track of the two possible endpoint
+domains separately. With $H=\lfloor\epsilon N\rfloor$ for
+small fixed $\epsilon>0$, average over odd $d\in[1,H]$.
+Both mixed tests cost $o(n)$ since $A+B\subseteq A+A$,
+$O_N=o(1)$ and \eqref{nu:macro} holds. The cost of the
+first same-label endpoint test is at most $n(|H_B|/N+o(1))$
+as in Section~\ref{sec:near-union}. It follows that
+\begin{equation}\label{ts142:marks}
+ \frac{|H_B|}{N}\ge
+ \frac{|B|}n-\frac1n\sum_{x\in B}\Pr_d(x+d\in H_A)
+                    -\frac{R(N+H)-n}{n}-o(1).
+\end{equation}
+
+Take a subsequence on which the even-sum density converges
+weakly to $e$. For an arbitrary sequence $B\subseteq A$ one
+can pass to a further subsequence so that
+\[
+          n^{-1}\sum_{x\in B}\delta_{x/N}
+                            \ \longrightarrow\ \beta(u)\,du .
+\]
+Here $0\le\beta\le1$ almost everywhere by domination and
+\eqref{nu:macro}. To handle the parity in the probability
+in \eqref{ts142:marks} we may also take limits $\beta_i(u)$
+and $e_i(u)$, $i=0,1$, by restricting the two measures
+to $x$ and $y$ of parity $i$, respectively, with $y\in H_A$.
+Thus $\beta_0+\beta_1=\beta$ and $e_0+e_1=e$.
+At fixed $\epsilon$ the average probability term tends to
+\[
+    2\sum_{i=0}^1\int_0^1 \beta_i(u)
+            \frac1\epsilon\int_u^{u+\epsilon}e_{1-i}(v)\,dv\,du ,
+\]
+using zero extensions. Indeed for $x$ of parity $i$ its
+probability is the count in $(x,x+H]$ in the opposite parity
+class of $H_A$, divided by $\lceil H/2\rceil$.
+The respective cumulative mass functions converge uniformly
+to continuous limits, and the interval averages at fixed
+$\epsilon$ converge uniformly. We can therefore use weak
+convergence for the outer integration. Let $\epsilon$ tend
+to zero, using continuity of translation in $L^1$ and the
+rank comparison following \eqref{nu:scale}. Along the chosen
+subsequence this gives
+\begin{equation}\label{ts142:local}
+ \liminf\frac{|H_B|}{N}
+       \ge\sum_{i=0}^1\int_0^1\beta_i(u)(1-2e_{1-i}(u))\,du.
+\end{equation}
+
+
+Take $B=A\cap NI$ for any interval $I\subseteq[0,1]$.
+Then $\beta_0=\beta_1=1_I/2$ almost everywhere and
+$H_B\subseteq H_A\cap NI$. Thus
+\[
+          \int_I e\ \ge\ \int_I (1-e).
+\]
+Taking rational intervals and using differentiation of integrals
+gives $e\ge1/2$ almost everywhere. If $E_N\to1/2$, this forces
+$e=1/2$ almost everywhere on every subsequence. In particular,
+\eqref{ts142:local} gives the stated bound with $|B|/n$
+whenever $\beta_0=\beta_1$, or when $e_0=e_1=1/4$.
+For the assertion about parity balance of $B$ it suffices that
+the difference between the two counts on any fixed macroscopic
+interval be $o(n)$. The parity restriction arises because
+$d$ is always odd.
+
+For the general law take
+\[
+          w_x=\Pr_d(x+d\notin H_A),\qquad
+          p_N(x)=w_x\big/\sum_{a\in A}w_a .
+\]
+One can take $\epsilon=\epsilon_N$ tending to zero slowly
+enough that \eqref{ts142:marks} holds with uniform error $o(1)$,
+$R(N+H)-n=o(n)$, and
+\begin{equation}\label{ts142:cdf}
+      \frac1n\sum_{x\in A\cap NI}w_x\longrightarrow |I|/2
+\end{equation}
+on every rational interval $I$. To see the last statement
+without choosing a weak limit of the two parity parts of
+$H_A$, sum the expression for the average probability over
+$\beta_0=\beta_1=1_I/2$ at fixed $\epsilon$. Only $e=1/2$
+matters. The resulting limit of the left side of
+\eqref{ts142:cdf} differs from $|I|/2$ by at most
+$\epsilon$ from a boundary strip. Diagonalize over rational
+intervals and a fixed sequence of positive $\epsilon$ tending
+to zero. Thus $p_N$ is defined for all large $N$, its maximum
+has the claimed bound, and \eqref{ts142:marks} implies
+\eqref{ts142:profile}. In either choice of $p_N$, the law of
+$x/N$ converges weakly to the uniform law on $[0,1]$.
+
+\subsection{A finite transfer without a constant loss}
+
+We give a general coupling lemma. For a finite set $A$ in an
+abelian group let $p$ be a probability on $A$ and put
+$m=|A+A|$. Suppose $\Psi$ on $\{0,\ldots,m\}$ is increasing
+in the weak sense, with nonincreasing first differences and
+$\Psi(0)=0$, $\Psi(m)=1$.
+
+\begin{lemma}\label{ts142:lorenz}
+If $p(B)\le\Psi(|B+B|)$ for every $B\subseteq A$, there is
+a coupling $X,Y$ of $p$ with itself such that
+\[
+         \Pr(X+Y\in D)\le\Psi(|D|)
+                              \qquad(D\subseteq A+A).
+\]
+\end{lemma}
+\begin{proof}
+Consider all symmetric probability tables on $A^2$ whose
+sum law satisfies the displayed inequalities. Their common
+marginals form a compact convex set. For any real vector
+$(c_x)_{x\in A}$ put
+\[
+         f(s)=\min_{x+y=s}(c_x+c_y)/2\qquad(s\in A+A).
+\]
+List the sums in increasing order of $f$. At the $i$th sum
+place mass $\Psi(i)-\Psi(i-1)$ on a minimizing pair,
+splitting equally between its two orientations. This gives
+an admissible table by the order of the masses.
+For $B_t=\{x:c_x\le t\}$ there are at least $|B_t+B_t|$
+sums of cost at most $t$, so the constructed sum law puts
+mass at least $\Psi(|B_t+B_t|)\ge p(B_t)$ on them.
+In particular the mean cost is at most $\sum_x p(x)c_x$,
+by the elementary comparison of distribution functions.
+The mean cost is the inner product of $c$ with the common
+marginal of the table. As this holds for all $c$, separation
+shows that $p$ belongs to the compact convex set.
+\end{proof}
+
+For example $|B+B|\ge M p(B)$ for all $B$ gives a coupling
+with $\max_s\Pr(X+Y=s)\le1/M$ by taking
+$\Psi(j)=\min(1,j/M)$. More generally, if
+$p(B)\le |B+B|/M+\delta$ for every $B$, use
+$\Psi(j)=\min(1,j/M+\delta)$ at $j\ge1$ and $\Psi(0)=0$.
+This permits an additive $\delta$ in the probability bound
+for every event, at once.
+
+Apply the latter form to \eqref{ts142:profile} with $M=N/2$
+and $\delta=o(1)$. Since $E_N=1/2+o(1)$ and $O_N=o(1)$,
+every sum event has probability at most its mass under
+the uniform law on the even sums plus $o(1)$, uniformly.
+This proves convergence in total variation. Consequently
+the law of $(X+Y)/(2N)$ converges weakly to the uniform
+law on $[0,1]$, as both marginal laws do after division by $N$.
+Thus
+\[
+      \frac{\mathbb E(X-Y)^2}{4N^2}
+       =\frac{\mathbb E X^2+\mathbb E Y^2}{2N^2}
+        -\mathbb E\left(\frac{X+Y}{2N}\right)^2
+       \ \longrightarrow\ 0 .
+\]
+This proves Theorem~\ref{ts142:main}.
+

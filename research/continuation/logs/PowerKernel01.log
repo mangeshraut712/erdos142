@@ -1,0 +1,17 @@
+PowerKernel.lean:47:30: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (∑ i ∈ ?s, ?f i) * ?a
+in the target expression
+  sm h h s * sm h h s * (∑ x, g x ^ 2) ^ 2
+
+G : Type u_1
+inst✝¹ : Fintype G
+inst✝ : AddCommGroup G
+g h : G → ℝ
+s : G
+a✝ : s ∈ univ
+| sm h h s * sm h h s * (∑ x, g x ^ 2) ^ 2
+'PowerPaths.all_paths' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PowerPaths.pathIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerPaths.pathCauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerPaths.cap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerPaths.row_le' depends on axioms: [propext, Classical.choice, Quot.sound]

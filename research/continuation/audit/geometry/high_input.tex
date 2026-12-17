@@ -1,0 +1,394 @@
+\section{Restricting a single lift in the high input}
+\label{geom:highinputsec}
+
+We change the block used as a high input. It can have different
+low slices from the ordinary block. Agreement on all high
+slices suffices when two high endpoints would give a positive
+wrap, since the center then belongs to the ordinary block.
+This permits an exchange. Removing certain terminal lifts from
+one low input opens a substantially larger region of negative
+representatives.
+
+\begin{theorem}\label{geom:highinput}
+Let $\lambda_7=561050/10^6$. For every sufficiently large $N$,
+\[
+ r_3(N)\ge N\exp\left(-\sqrt{8\log(1/\lambda_7)}\sqrt{\log N}\right),
+ \qquad
+ 2.1502469641<\sqrt{8\log(1/\lambda_7)}<2.1502469642 .
+\]
+\end{theorem}
+
+\subsection{Two versions of the recurrent block}
+
+Keep the notation $W,V,U$ and the coordinates $w,t,s,a,b$ of
+Section~\ref{geom:nestedsec}. Put $C=1.912$ and
+$\gamma=10^{-9}$. Use the same terminal construction as before
+and, for $j\ge5$, define
+\[
+ F_j^\circ=F_j\setminus(Q\cup Q_+\cup Q'\cup Q'').
+\]
+Thus the retained low part still has both deletions, and the
+high part still has the removal \eqref{cl:drop}. Use
+$F_j^\circ=F_j$ in the initial dimensions. These sets inherit
+the potentials of $F_j$.
+
+Write $P_j(v)$ for the version of the recurrent block used in
+every high call on cut~0 or cut~1, in place of $T_j^+(v)$.
+Continue to use $T_j(v)$ in the low calls. Set $P_j=T_j$ at
+$j=2,3$. In dimension $j\ge4$ the high parts of $T_j,P_j$
+are identical, using $P_{j-1}$ as input. The following are
+the low rules at $0\le w<1$.
+
+\begin{itemize}
+\item In $T_j(v)$ use the ordinary low rule for
+$h=2-W(v,w)\ge0.088$. For $h<0.088$ use
+\begin{equation}\label{geom:shortoffset}
+\begin{aligned}
+ t&=\tau,   &0.824+h+\gamma&\le\tau<C,\\
+ t&=2+\tau, &1-h&\le\tau<C .
+\end{aligned}
+\end{equation}
+Keep the gaps near one and the $10^{-22}$ gaps in $h$ around
+the boundaries of the $\gamma$-intervals in $[-0.1,0.088)$.
+There is no upper strip on cut~0.
+\item In $P_j(v)$ use exactly this low rule with two changes
+on the free input, where $\tau>1$. For $t=\tau>9/8$ use
+$F_{j-2}^\circ$. Continue to use $F_{j-2}$ at every other free
+point. On \emph{both} lifts and on both choices of the free
+set, translate its last coordinate $s_0$ by
+\begin{equation}\label{geom:hiShift}
+              s\equiv s_0+(\tau-C)/15\pmod4 .
+\end{equation}
+\end{itemize}
+
+Add negative representatives only to $P_j(v)$, using
+\eqref{geom:largerfull} throughout. Starting at $j=4$ use all
+such points with $\tau\ge0.456$. Starting at $j=9$ also use
+$1/16\le\tau<0.456$ with
+\begin{equation}\label{geom:hiRestrictions}
+ \sigma<0.266+1.5\tau,\qquad
+ \eta<W(\tau,\sigma)-0.0819,\qquad
+ \phi<0.439+1.5\eta\quad\text{if }\eta<1 .
+\end{equation}
+Only the third inequality is conditional.
+As before, $\sigma,\eta,\phi$ denote the residues modulo two
+of $s,a,b$ at the center. All prior membership requirements
+in the projected input $T_{j-1}(w)$ remain in force. The
+ordinary window for $\sigma$ applies since $W(w,\tau)<1.25$.
+The window for $\eta$ is also ordinary, because
+\[
+ W(\tau,\sigma)<0.899+2.15\tau<1.88 .
+\]
+The one for $\phi$ can use \eqref{geom:shortoffset}.
+No restriction uses any later coordinate.
+
+\subsection{Midpoint verification}
+
+\begin{lemma}\label{geom:hiMixed}
+No positive wrap into a negative center is possible.
+\end{lemma}
+\begin{proof}
+Such a wrap needs at least one high endpoint. For two high
+endpoints, the argument of Lemma~\ref{geom:ceilmiddle} forces
+$t_x+t_z=4+2\tau_y$, hence both $t_x,t_z>1$. On these slices
+$P_{j-1}$ agrees with $T_{j-1}$, so use the exclusion in
+$T_{j-1}$ at the projected center, which belongs to this
+family by \eqref{geom:largerfull}.
+
+Now suppose that $x$ is low and $z$ is high. Abbreviate
+$\tau_y,\sigma_y,\eta_y,\phi_y$ by $\tau,\sigma,\eta,\phi$.
+On the lower lift $W(v_x,w_x)-1.4\le t_x<C$, and on the upper
+lift $W(v_x,w_x)+1\le t_x<C+2$. As in
+Lemma~\ref{geom:successive}, affinity and the outer wrap exclude
+the upper lift and force $t_x+t_z=4+2\tau$ on the lower one.
+Thus $\tau<0.456$. By construction we have $\tau\ge1/16$,
+whence
+\[
+            t_x>1+2\tau\ge9/8,\qquad t_z>2.088+2\tau .
+\]
+The input at $x$ is therefore $F_{j-2}^\circ$. At $z$ we have
+$s_z\ge W(w_z-2,t_z-2)$. With $s_0$ from
+\eqref{geom:hiShift} this gives
+\[
+ s_0+(t_x-C)/15+s_z
+ \ge 0.532+3\tau+(1.5-1/15)(C-t_x)>2\sigma .
+\]
+Both summands $s_0+(t_x-C)/15$ and $s_z$ are less than three.
+By \eqref{geom:forcewrap},
+\[
+ s_0+s_z=4+2\sigma+(C-t_x)/15,\qquad s_0,s_z>1 .
+\]
+Since $s_0>1$ in $F_{j-2}^\circ$, only $H$ is possible.
+Consequently $a_x\ge U(s_0-2)$ and
+$a_z\ge W(t_z-2,s_z-2)$. Writing $r=s_0-2<1$ gives
+\begin{align*}
+ a_x+a_z
+ &\ge 1.176-0.331r+3\sigma
+       +0.1(C-t_x)-0.1(t_z-2)\\
+ &\ge 0.8362+3\sigma-0.2\tau
+     =2\big(W(\tau,\sigma)-0.0819\big)>2\eta .
+\end{align*}
+This explains the slope of the translation. Thus
+$a_x+a_z=4+2\eta$, with $a_x,a_z>1$ and $\eta<1$.
+The $H$ case of Lemma~\ref{geom:successive} now gives
+$b_x+b_z\ge0.878+3\eta>2\phi$. This forces a positive wrap
+with $b_x,b_z>1$ and $\phi<1$. The endpoints belong to
+$P_{j-4}$ at indices $a_x-2,a_z-2$. On these high slices
+they also belong to $T_{j-4}$, where the projected center
+at $\phi$ belongs at index $\eta$. The positive-wrap
+exclusion for $T_{j-4}$ contradicts the last equality.
+\end{proof}
+
+For the other uses of the exclusion, whenever the proof invokes
+$P_i$ at two endpoints on a positive wrap with a nonnegative
+projected center, the two endpoint coordinates exceed one.
+The same replacement by $T_i$ is valid. In particular on the
+upper strip of $\widehat Z_j$ the deeper sum at the high
+endpoints is $4+2s_y$ with $s_y\ge0$. The core argument there
+still applies since $\omega>0.88$ gives $W(\omega,t)<1.912$
+for $t<1$.
+
+For the potential inequality on the low part, the only new
+real-midpoint comparison occurs when all three points use the
+free input of $P_j$. Undoing \eqref{geom:hiShift} preserves
+their congruence by affinity, and all three preimages belong
+to $F_{j-2}$, including those in the restricted subset.
+The distance in $s$ after translation has square at most twice
+the original squared distance plus $2(\tau_x-\tau_z)^2/225$.
+The factor two on the input potential and the quadratic
+terms of CE~(8d) suffice. On a common small interval the
+opposite lifts of \eqref{geom:shortoffset} have minimum sum
+in $\tau$ at least $1.824$, while $2\tau_y-2<1.824$.
+The other comparisons in Section~\ref{geom:nestedsec} persist
+with the same signed range $w>-0.4$. Thus $P_j,T_j,Z_j$ and
+$\widehat Z_j$ all satisfy the induction requirements. The
+terminal construction only uses the same slice properties and
+projections as before. All parameters and translations are
+fixed independently of dimension.
+
+\subsection{Pricing the restricted free set}
+
+Use $S,D,K$ as in Section~\ref{geom:nestedsec} and put
+$\mu_7=\lambda_7+10^{-9}$. Use the same constant $c_0$ for
+all comparisons. In addition to $|F_j|\ge c_0\mu_7^j R$
+the scalar induction will give
+\begin{equation}\label{geom:restrictedtarget}
+ |F_j^\circ|\ge c_0\mu_7^j(R-0.0163S).
+\end{equation}
+At a low coordinate $0\le w<1$ put
+\[
+   \ell(v,w)=\big(\min(C,W(v,w))-9/8\big)_+ .
+\]
+Before tiny gaps, this is exactly the length on which the
+lower lift replaces $F_{j-2}$ by $F_{j-2}^\circ$. Indeed
+even in \eqref{geom:shortoffset} the lower edge of this lift
+is below $9/8$. The translation preserves volume. The comparison
+for $P_j$ on these slices is therefore at least
+\begin{equation}\label{geom:restrictedprofile}
+ X(v,w)-\frac{0.0163 S}{4\mu_7^2}\ell(v,w)
+        \ \ge\ X(v,w)-0.013 S\ell(v,w).
+\end{equation}
+The single lift gives the factor $1/4$. To obtain this inequality,
+use the same comparison integrals as in proving the ordinary
+$T_j$ lower bound, with the smaller input target on the indicated
+interval. Only the prescribed comparison decreases. No upper
+bound on the actual difference $|F_{j-2}|-|F_{j-2}^\circ|$
+is needed.
+
+At the next high slice $w_{\rm out}=2+r$ with raw cut $u$,
+the charge in the undivided output is
+\begin{equation}\label{geom:restrictedcharge}
+ \frac{0.013S}{3}\left[\mathcal B(W(r,1))
+                    -\mathcal B(W(r,\min(1,u)))\right],\qquad
+ \mathcal B(y)=(y-9/8)_+^2-(y-C)_+^2 .
+\end{equation}
+Indeed integrate $0.013S\ell(r,w)$ over
+$0\le w<1$, $w\ge u$. The lower argument is harmless at
+$u<0$ because $W(r,0)<9/8$. Round this charge up at each knot.
+The high part of $P_j$ has the unaltered comparison $X$.
+
+\subsection{The revised credit on negative slices}
+
+In all rounded denominators of the negative contributions use
+$0.562$ as an upper bound on $\mu_7$. For the unrestricted
+part $\tau\ge0.456$ use
+\[
+ X(w,\tau)/S\ge1.005+0.95(\tau-0.5)
+ \qquad (-0.1\le w\le0,\quad 0.456\le\tau\le0.60).
+\]
+This has minimum gap $498832/S$. The new range still has
+$w>(0.456-0.6)/1.5>-0.1$.
+
+For the rest use \eqref{geom:fixedprofile} with the following
+two changes. Decrease each of the 21 listed integers by two
+and replace the free floor $1.425$ by $1.420$. The minimum
+profile gap times $S$ is $1234332$. Use the same definition of
+the initial rows, now denoted $P^0_{ij}$ to distinguish them
+from the blocks. Extend all rows at $K\le j<2K$ by $1420000$.
+In the row operator $\mathcal I$ use the coefficient
+$500/(562K)$ in place of $500/(561K)$.
+
+Take the same $I_i,A_{ij},B_{ij}$ as before.
+For $i,j<K$ indexing $\sigma,\eta$ form
+\begin{equation}\label{geom:phirows}
+ E_{ij}=\mathcal I\big(P^0_j; A_{ij},
+              \min(B_{ij},C,0.439+1.5j/K)\big).
+\end{equation}
+Here the variable of integration is $\phi$.
+In \eqref{geom:shortoffset} the two lower edges are at most
+$W(\sigma,\eta)-1+\gamma$. Thus at worst an extra length
+$\gamma$ at the bottom of this integration is unavailable.
+Since the entries are bounded by $2D$ and
+$2D(\gamma+10^{-12})<1$, the subtraction of one in
+$\mathcal I$ covers this together with the earlier gaps.
+As usual the lower bound for a slice is required only off its
+own boundary gaps. Any missing slices contribute to the next
+integration's gap allowance.
+
+For $125\le i<912$ indexing $\tau$ and $0\le j<1900$
+indexing $\sigma$ form
+\begin{align}
+ T_{ij}&=\mathcal I(E_j; A_{ij},B_{ij}-0.0819),\nonumber\\
+ G_i&=\mathcal I\left(T_i;
+      \frac{43(i+1)}{30K}-0.46,\quad 0.266+\frac{1.5i}{K}\right).
+ \label{geom:highseries}
+\end{align}
+Use zero for $G_i$ outside this range. The same lower endpoint
+argument as in \eqref{geom:series} applies. The new tops are
+exactly the bounds of \eqref{geom:hiRestrictions} taken over
+the corresponding cells. The sum of the prefix sums of $E$
+through columns $j<K$ is $2660379546187755$. The 787 selected
+entries $G_i$ have minimum $136458$, maximum $583801$ and sum
+$282286245$.
+
+Define $g$ as before, using \eqref{geom:highseries}. In
+\eqref{geom:fullcredit} use the new functions
+\begin{align*}
+ H(v)&=\frac{S v_+^2(0.9632+0.95v_+/3)}
+                    {4\cdot1.5\cdot0.562},\\
+ J(v)&=\frac{S}{3\cdot0.562}\int_0^{0.456}(v-t)_+g(t)\,dt,\\
+ L(v)&=H(v-0.456)+J(v).
+\end{align*}
+The first coefficient is the new affine lower value at
+$0.456$. As before round down the two differences separately,
+now with divisor $3372000000$ in the formula using the
+integer function $T(q)$, summed over $125\le i<912$.
+This credit is added in the same undivided high updates that
+pay \eqref{geom:restrictedcharge}.
+
+\subsection{One-sided derivatives and the witness}
+
+At $u=0$ one has $-0.4\le r\le-0.26$ for both raw cuts,
+and $X(r,0)\ge319383522$ on this range. The derivative jump
+in the undivided high output is still nonpositive, since
+\[
+ \frac{1.5L'(z)}{S}
+ \le \frac{2(0.9632)(0.144)+0.95(0.144)^2}{4\cdot0.562}
+    +\frac{282286245}{2\cdot0.562\cdot KD}<0.27 ,
+ \qquad z=0.5-0.1r .
+\]
+The charge \eqref{geom:restrictedcharge} has continuous
+derivative there. In its negative contribution, the first term
+is concave. The second uses the increasing convex $\mathcal B$
+whose piecewise second derivative is at most two. At $u=1$
+the cap on its argument gives a downward derivative jump.
+The absolute slopes of $W(r,u)$ in the slice and parameter
+directions are at most $2.15$ and $0.15$. Thus the extra
+upper bound for the second derivative after division by four,
+in units of $S$, is at most
+\[
+ (0.1)^2\left(
+  \frac{2(0.9632)+1.9(0.144)}{16\cdot1.5\cdot0.562}
+   +\frac{0.6}{12\cdot0.562}\right)
+   +\frac{0.013(2.15)^2}{6}<0.013
+\]
+in the slice direction, and $0.013(0.15)^2/6<0.00005$
+in the parameter direction.
+
+For \eqref{geom:shortoffset} use $X(w,\tau)/S\ge
+1.256+0.424(\tau-1)$ on $[0.87,1]\times[0.72,1^-]$,
+with minimum gap $121153/S$. The affected $w$ exceed $0.87$
+and the new lower edge exceeds $0.724$. In
+\eqref{geom:tailbill} replace $0.10$ by $0.176$ and
+$0.175$ by $0.212$, keeping $1.256$. Use zero charge at
+$h\ge0.088$. The jump at $W=2$ has the required sign since
+$X(w,1^-)\le1258266584$ on this range and $M\ge1.4S$.
+The profile allowance becomes
+\[
+ \frac{(2.0925+0.013)S}{8\cdot1000^2}
+ +\frac{(0.0085+0.00005)S}{8\cdot100^2}=\frac{5921}{16}.
+\]
+
+The scalar calculations use the same 49 terminal rows and both
+quadratic and affine majorants as in Section~\ref{geom:ceilsec}.
+The unscaled right charge is $103514$, giving $105067$ after
+scaling. The high charge is $13910$. The corresponding knot
+gaps are at least $3007272488/10^{12}$ and $3270592/S$.
+For $Q''$ the profile gap is $6783522/S$, and we use $5750$
+of the floor $5782$. The gap times $S$ in CE~(10c) is
+$11538658$. The chord floor is $2546$, of which we use $2540$.
+
+To check \eqref{geom:restrictedtarget}, take the scalar update
+on the final input state, omitting the entire $Q_Z$ summand
+of CE~(10), the credit of CE~(10a) and the $Q''$ credit.
+Retain the $2540$ high contribution and both removal charges.
+In particular the ordinary deletion at $w=0.5$ is handled
+by the same two one-sided limits. This yields $440469349$,
+and the target $R-0.0163S$ is $784972868$. The margin before
+the adjustments is at least $60321$. The original scalar
+allowance $25625/96$ suffices since the extra trapezoidal
+term for $Q_Z$ is simply absent. This proves the restricted
+scalar comparison using only earlier dimensions.
+
+Use the same 40 simultaneous updates with subtractions $450$
+for the profiles and $320$ for the scalar. The restricted
+target is always taken from the final scalar as above, and
+\eqref{geom:restrictedcharge} uses the fixed coefficient $0.013$
+throughout. The new integers are
+\[
+\begin{array}{lr@{\qquad}lr}
+ R&801272868&M&1428166594\\
+ \text{CE (10a)}&595198&\text{exchange sum}&296900920462\\
+ \text{net high change in }X&2352792400851&
+        \text{net high row in }Z&10258079914\\
+ \text{part from }J\text{ in }X&2716410256134&
+        \text{part from }J\text{ in }Z&12090572663\\
+ \text{charge in }X&860881817323&
+        \text{charge in }Z&4177580313
+\end{array}
+\]
+The same profile bounds and one-sided checks hold, including
+strict positivity of \eqref{geom:restrictedprofile}.
+The margins for $X,Z,R$ are $659,803,1110$.
+The $188000001$ small band boundaries lose less than
+$4\cdot10^{-14}$ in length, and the overall allowance of
+ten for rates and gaps still suffices. Together with the
+separate trim this gives surplus greater than $278$, since
+\[
+      \min\{659-5921/16-1/2,\ 1110-25625/96\}-10=4455/16.
+\]
+
+For the initial dimensions up to nine, the lower bound
+$32^{-j}$ of Section~\ref{geom:nestedsec} still holds for
+$F_j^\circ$, as its high part has not changed. It therefore
+holds for the required positive slices of $P_j$ as well.
+Take again $c_0=10^{-28}$. Starting with these bounds,
+update the ordinary and high-input profiles in the next
+dimension. The earlier restricted free volume is available
+for \eqref{geom:restrictedprofile}, and the negative region
+uses only ordinary projected inputs from earlier dimensions.
+Both free volumes in the next dimension use the earlier
+profiles. Thus neither comparison assumes itself at the
+dimension under construction. The integer transfer in CE now
+gives Theorem~\ref{geom:highinput}.
+
+Run \texttt{high\_input\_replay.sh} to compare both integer
+implementations against the saved values in
+\texttt{high\_input\_witness.json}. All 787 selected entries
+of \eqref{geom:highseries} are compared individually.
+The script \texttt{verify\_high\_input.py} checks 203 linear
+implications. Eight results in \texttt{HighInput.lean}
+cover the arithmetic of the new positive wraps,
+the two lower edges, the derivative jumps and the charge.
+The interpretation of the branch assumptions and the
+induction are written proofs.

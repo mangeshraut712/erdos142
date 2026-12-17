@@ -1,0 +1,386 @@
+% Private fragment after paraboloid_spread.tex.
+\section{The stronger sumset profile on the paraboloid}
+\label{sec:paraboloid-profile}
+
+We upgrade \eqref{pb:spread} to the dependence on subset mass
+in the physical transfer for three terms. This shows that
+the additional factor in that transfer still permits complete
+absence of nonconstant three-term progressions on the
+construction scale. The argument will give a high entropy
+coupling of any uniform subset with itself. It uses the
+height truncation in Section~\ref{sec:paraboloid-spread} and
+does not require the additional trimming there.
+
+\begin{theorem}\label{pp:main}
+For the same $Y$ as in Theorem~\ref{pb:main}, let
+$\varnothing\ne S\subseteq Y$ and $w=|S|/|Y|$. There is a
+coupling of two variables $Z,Z'$ both uniform on $S$ such that
+\begin{equation}\label{pp:target}
+ \log |S+S|\ \ge H(Z+Z')\ \ge
+       \log N+\log w-C\sqrt{1+\log(1/w)}
+\end{equation}
+with an absolute constant $C$. Entropies in this section are
+Shannon entropies in nats.
+\end{theorem}
+
+\subsection{A reserve of digits for the height}
+
+For $r\ge8$, $A\subseteq\{0,\ldots,q-1\}^r$ nonempty,
+write $M=|A|$, $\delta=M/q^r$ and
+$A^*=\{(x,\|x\|_2^2):x\in A\}$. Its additive energy satisfies
+\begin{equation}\label{pp:energy}
+ \sum_v r_{A^*+A^*}(v)^2\le
+                    C q^{-2} M^3\delta^{-8/r},
+\end{equation}
+where $r$ with a sumset subscript counts ordered
+representations. The constant is independent of $r,q$.
+
+Indeed each ordered collision corresponds to two orthogonal
+differences from a point $y\in A$. Specifically the four base
+points can be written $y,y+u,y+v,y+u+v$, and equality in the
+height coordinate gives $u\cdot v=0$. Dropping the requirement
+on $y+u+v$ gives an upper bound by the sum over $y$ of
+\[
+         \int_0^1\sum_{u,v\in A-y}e(\alpha\,u\cdot v)\,d\alpha.
+\]
+Set $K_\alpha=(e(\alpha xz))_{0\le x,z<q}$ and
+$k(\alpha)=q^{-1}\|K_\alpha\|_{2\to2}$. The integrand in
+absolute value is at most
+\[
+       M^2\min(1,\delta^{-1}k(\alpha)^r)
+                  \le M^2\delta^{-8/r} k(\alpha)^8 .
+\]
+For the second term of the minimum use the $r$-fold tensor
+product of $K_\alpha$, since translating the cube merely
+multiplies its rows and columns by unit phases.
+
+To finish, $\int_0^1 k^8\le
+q^{-8}\int_0^1\operatorname{tr}((K_\alpha K_\alpha^*)^4)\ll q^{-2}$,
+where the star on a matrix denotes conjugate transpose.
+Indeed the trace integral counts
+$\sum_{i=1}^4(x_i-x_{i+1})z_i=0$, $x_5=x_1$.
+Fix $x_4,z_4$. The three differences
+$x_i-x_{i+1}$ and three differences $z_i-z_4$ for $i\le3$
+form an orthogonal pair determining all remaining choices.
+There are $O(q^4)$ such pairs by the elementary count
+in \eqref{pb:six}. This proves \eqref{pp:energy}.
+
+
+For independent uniform $U,U'$ on possibly different nonempty
+sets $A,B$ in that cube, put $\tau_A=\log(q^r/|A|)$,
+$\tau_B=\log(q^r/|B|)$. By Cauchy--Schwarz on difference
+multiplicities, the mixed energy is at most the geometric
+mean of the individual energies. Dividing by $|A|^2|B|^2$
+and taking minus the logarithm, we obtain
+\begin{equation}\label{pp:reserve}
+ H(U+U',\|U\|_2^2+\|U'\|_2^2)
+   \ge \tfrac12\log(|A||B|)+2\log q
+                       -\frac4r(\tau_A+\tau_B)-O(1),
+\end{equation}
+since Shannon entropy dominates collision entropy.
+
+\subsection{Coupling one digit}
+
+We first prove a one-dimensional entropy inequality for any
+finitely supported probability masses $p,p'$ on the integers.
+There is a coupling $(X,X')$ with these two marginals for
+which
+\begin{equation}\label{pp:couple}
+ H(X+X')\ge\tfrac12(H(p)+H(p'))+\log2
+                    -\log(1+\min(\max p,\max p')).
+\end{equation}
+
+Here is the elementary functional estimate used to prove it.
+For nonnegative, finitely supported nonzero functions $f,g$
+on the integers, let $c_s=\max_{i+j=s} f_i g_j$. Then
+\begin{equation}\label{pp:pl}
+         \sum_s c_s+\|f\|_\infty\|g\|_\infty
+                                      \ge2\|f\|_2\|g\|_2.
+\end{equation}
+One may rearrange $f,g$ in decreasing order on initial
+segments starting at zero. This only decreases the size
+of $\{s:c_s>t\}$ for every $t>0$. Indeed that set is the
+union of the sums of superlevel sets at levels $a,b$ attaining
+values of $f,g$ with $ab>t$, including the endpoints where
+$f_i=a$ and $g_j=b$. Each nonempty sumset has size at least
+the sum of the two cardinalities minus one, and after
+rearrangement these minimal intervals are nested. Integrating
+the superlevel cardinalities proves the reduction.
+
+Extend the rearranged functions as constants on the unit
+intervals $[i,i+1)$. For their continuous supremal product
+at fixed sum, the integral equals $\sum_s c_s+c_0$.
+Indeed each product with index sum $s$ occupies $[s,s+2)$,
+and the $c_s$ are decreasing from zero onwards.
+Let $x(u),y(u)$ on $0<u<1$ be the quantiles of the densities
+$f^2/\|f\|_2^2$ and $g^2/\|g\|_2^2$ on these real intervals.
+The change of variable $t=x(u)+y(u)$ and the
+arithmetic-geometric mean inequality give a lower bound
+for that integral of
+\[
+ \int_0^1 f(x(u))g(y(u))
+     \left(\frac{\|f\|_2^2}{f(x(u))^2}
+                 +\frac{\|g\|_2^2}{g(y(u))^2}\right)du
+                      \ \ge\ 2\|f\|_2\|g\|_2 .
+\]
+The quantiles are increasing and piecewise linear, with
+positive denominators off the finitely many breakpoints.
+This proves \eqref{pp:pl}.
+
+
+Choose a coupling maximizing the sum entropy, with sum law
+$Q$. It assigns positive probability to every possible sum,
+since otherwise a small mixture with the independent pair
+increases the entropy. Differentiating towards any other
+coupling shows that the original coupling maximizes the
+expected fixed cost $-\log Q(i+j)$. Finite transportation
+duality gives real $a_i,b_j$ on the two supports with
+$a_i+b_j\ge-\log Q(i+j)$, with equality on all used pairs.
+Thus $f_i=e^{-a_i}$ and $g_j=e^{-b_j}$, extended by zero
+off the supports, give $Q(s)=\max_{i+j=s}f_i g_j$.
+Let $I,J$ be their respective maximizing sets. On $I+J$
+the probability $Q$ equals its maximum $R=\max f\max g$,
+and every used pair giving such a sum belongs to $I\times J$.
+Hence
+\[
+        R|I+J|\le\min(p(I),p'(J)),\qquad
+                         R\le\min(\max p,\max p').
+\]
+Using equality on the used pairs, and Jensen on each marginal,
+\[
+ H(Q)=-\sum_i p_i\log f_i-\sum_j p'_j\log g_j
+ \ge\tfrac12(H(p)+H(p'))-\log(\|f\|_2\|g\|_2).
+\]
+By \eqref{pp:pl}, $\|f\|_2\|g\|_2\le(1+R)/2$, proving
+\eqref{pp:couple}.
+
+\paragraph{Controlling the distance.}
+Now let $p,p'$ be supported on $0,\ldots,q-1$, and write
+\[
+ D=\log q-H(p),\qquad D'=\log q-H(p'),\qquad \delta=D+D'.
+\]
+Use $h$ from the construction, so $\log q\asymp h^2$.
+There is a coupling $\pi$ with
+\begin{align}
+ \mathbb E_\pi (X-X')^2/q^2 &\ll \delta+h^{-2},
+                                                   \label{pp:dist}\\
+ H_\pi(X+X')&\ge \tfrac12(H(p)+H(p'))+\log2
+                       -C(1+\delta)/\log q .        \label{pp:entropy}
+\end{align}
+To form it, divide the quantile interval of each marginal
+into the same $h$ equal bins. Choose a uniform bin $B$
+and use \eqref{pp:couple} on the two conditional marginals
+in that bin. Each possible digit $x$ in the bin has $x/q$
+within $1/q+\sqrt{D/2}$ of some quantile parameter in the bin,
+by the total variation bound from Pinsker's inequality.
+The same holds for the other digit with $D'$, giving
+\eqref{pp:dist}.
+
+
+The mean over bins of the largest atom of the first conditional
+marginal is at most
+\[
+ h q^{-1/2}+p\{i:p_i>q^{-1/2}\}
+       \le h q^{-1/2}+2(D+\log2)/\log q .
+\]
+Indeed the light atoms in each bin are bounded by the first
+term. The heavy set has uniform probability at most $q^{-1/2}$,
+so merging it and its complement in the relative entropy
+gives the displayed mass bound. This controls the average
+loss in \eqref{pp:couple}. In addition
+\[
+ H(B\mid X+X')=H(B\mid X,X')
+             \le\tfrac12\big(H(B\mid X)+H(B\mid X')\big).
+\]
+To see equality, every pair in an earlier bin is coordinatewise
+at most every pair in a later bin. A sum supported by multiple
+bins therefore determines both digits. A sum supported by a
+single bin already determines the bin. This accounts for all
+possibilities, including atoms split between many bins.
+Applying the chain rule to \eqref{pp:couple} given $B$ now
+gives \eqref{pp:entropy}.
+
+\paragraph{A rare independent redraw.}
+We will sometimes use the mixture
+$(1-\lambda)\pi+\lambda(p\otimes p')$ with $\lambda=1/h$.
+Its sum entropy is at least
+\begin{equation}\label{pp:mixture}
+   \tfrac12(H(p)+H(p'))+\log2
+   - C\left(\frac{1+\delta}{\log q}
+                     +\lambda\sqrt\delta+\lambda\delta+\lambda^2\right).
+\end{equation}
+The same bound holds when we use $\pi$ alone.
+For the mixture write $Q,Q',R$ for the laws of the sum under
+$\pi$, the independent pair, and the mixture, respectively.
+Let $U$ be uniform on $0,\ldots,2q-2$ and $V$ the law of the
+sum of two independent uniform digits, so $V\le2U$.
+By data processing $D_{\rm KL}(Q'\Vert V)\le\delta$.
+First,
+\[
+ \begin{split}
+ D_{\rm KL}(R\Vert U)-D_{\rm KL}(Q\Vert U)
+ &\le\lambda\left(\mathbb E_{Q'}\log(R/U)
+                                  -\mathbb E_Q\log(R/U)\right),\\
+ \mathbb E_{Q'}\log(R/U)
+ &\le\delta+\log\mathbb E_V(R/U)
+      \le\delta+2\|R-U\|_1,\\
+ -\mathbb E_Q\log(R/U)&\le-\log(1-\lambda).
+ \end{split}
+\]
+The first line follows by subtracting the nonnegative
+$D_{\rm KL}(Q\Vert R)$, the second by Jensen with $V$ as
+reference, and the third by $R\ge(1-\lambda)Q$.
+By \eqref{pp:entropy} and Pinsker,
+$\|R-U\|_1\ll \lambda+\sqrt{\delta}$
+since $1/\log q\ll\lambda^2$. These estimates give
+\eqref{pp:mixture}.
+
+
+\subsection{An adjustable distance and the proof of the profile}
+
+\begin{proof}[Proof of Theorem~\ref{pp:main}]
+Write $S=f(A)$ with $A\subseteq D$ from
+Section~\ref{sec:paraboloid-spread}, and set
+$\tau=\log(q^d/|A|)=\log(1/w)+O(1)$.
+If $\tau\ge d^2/64$, taking independent uniform variables
+on $S$ suffices. Their sum entropy is at least $\log|S|$,
+and $\log(N/|Y|)=O(d)=O(\sqrt\tau)$. Assume henceforth
+$\tau<d^2/64$, and put
+\[
+             r=\max(8,\lceil\sqrt{1+\tau}\rceil),\qquad
+             n=d-r .
+\]
+In particular $n\ge d/2$ for large $d$.
+
+We shall sample two vectors $X,X'$ each uniform on $A$.
+Take a uniform integer $M$ in $1,\ldots,\lfloor\eta h\rfloor$
+for a small absolute constant $\eta>0$ specified below.
+Work conditionally on $M$ and proceed successively through
+the first $n$ digits. Given both pasts, let $p_i,p'_i$ be
+the conditional digit laws under the uniform measure on $A$
+at the respective individual pasts. Write
+\[
+       D_i=\log q-H(p_i),\quad D_i'=\log q-H(p'_i),\quad
+       \delta_i=D_i+D_i'.
+\]
+Use the coupling $\pi$ of \eqref{pp:dist}--\eqref{pp:entropy}
+for these laws, with the independent redraw of probability $1/h$
+as long as the accumulated normalized squared distance
+$\sum_{j<i}(X_j-X'_j)^2/q^2$ is less than $M$.
+Thereafter use $\pi$ alone. At the end sample the last $r$
+digits independently on the two fibers given the pasts.
+Call these two fibers $A_1,A_2$ and put
+$\tau_l=\log(q^r/|A_l|)$ for $l=1,2$.
+
+All these choices preserve the indicated marginals given
+the two pasts and $M$. In particular $X,X'$ are each uniform
+on $A$ even given $M$, and the entropy chain rule gives
+\begin{equation}\label{pp:chain}
+          \mathbb E\left[\sum_{i\le n}\delta_i+\tau_1+\tau_2
+                       \ \middle|\ M\right]=2\tau .
+\end{equation}
+The same conditional identity works separately on the two
+sides with right hand side $\tau$.
+
+\paragraph{The entropy given the target.}
+Put $\mathcal S=(X+X',F(X)+F(X'))$. Its entropy given $M$
+is at least the sum of the first $n$ digit-sum entropies
+given the previous pairs and $M$, plus the expectation of
+the remaining entropy given both full pasts and $M$.
+Indeed conditioning on the previous pairs only lowers each
+term in the chain rule. The prefixes fix their contribution
+to the height in the final term.
+
+
+Apply \eqref{pp:mixture} to each of those digits and
+\eqref{pp:reserve} to the final term. The main entropies
+on the two sides sum after averaging to $\log|A|$.
+The losses besides the $n\log2$ and $2\log q$ gains are
+\[
+ O\left(1+\frac{d+\tau}{\log q}
+            +\frac{\sqrt{d\tau}}h+\frac{\tau}h
+            +\frac{d}{h^2}+\frac{\tau}{r}\right)
+       =O\left(1+\sqrt{\tau}+\frac{\tau}{h}\right)
+\]
+by \eqref{pp:chain} and Cauchy--Schwarz. We need the redraw
+construction only for $\tau\le d$, where $\tau/h\le\sqrt\tau$.
+If $\tau>d$, omit the redraws and $M$ altogether and use
+\eqref{pp:entropy} in place of \eqref{pp:mixture}. The losses
+are then $O(1+(d+\tau)/\log q+\tau/r)=O(1+\sqrt\tau)$
+since $\tau\le d^2$.
+In this latter case the forgone $\log h$ is $O(\sqrt\tau)$,
+so the resulting bound already proves \eqref{pp:target},
+using $r=O(1+\sqrt\tau)$ and
+$\log N=d\log(2q)+2\log q+\log h+O(1)$.
+
+For $\tau\le d$ we have proved
+\begin{equation}\label{pp:fixed}
+ H(\mathcal S\mid M)\ge\log|A|+n\log2+2\log q
+                                        -O(1+\sqrt\tau).
+\end{equation}
+
+\paragraph{Recovering the target.}
+We claim that
+\begin{equation}\label{pp:read}
+   \mathbb E\left|q^{-2}\sum_{i=1}^d(X_i-X_i')^2-M\right|
+                       \ll 1+\tau .
+\end{equation}
+The contribution to the sum from the unrefreshed digits
+among the first $n$ has expectation $O(1+\tau)$ by
+\eqref{pp:dist} and \eqref{pp:chain}. The last $r$ digits
+contribute at most $r$. A redraw can overshoot the target
+by at most one and no later redraw is permitted. Thus these
+bounds control the positive part in \eqref{pp:read}.
+
+
+For the negative part, there are absolute constants
+$\epsilon,c_0,c_1>0$ with the following property. When
+$\delta_i\le\epsilon$ and the target has not yet been reached,
+the conditional probability of a redraw with
+$(X_i-X_i')^2/q^2\ge c_0$ is at least $c_1/h$.
+Indeed in the independent redraw both digits are within
+arbitrarily small total variation distance of uniform by
+Pinsker, and one may use the two outer quarters of the digit
+range. By ordering the conditional outcomes at each step, we
+can use fresh independent uniform random numbers so that, at
+each eligible step, the event that this number is at most
+$c_1/h$ guarantees such a redraw.
+
+There are at least $c_1 h/4$ such small random numbers among
+the $n$ positions except with probability $e^{-c h}$,
+by the binomial bound and $n\ge h^2/2$. The expected number
+of positions with $\delta_i>\epsilon$ is at most $2\tau/\epsilon$.
+By Markov's inequality the probability of more than $c_1h/8$
+such positions is $O(\tau/h)$. Outside the two exceptional
+events the target is reached, since otherwise at least
+$c_1 h/8$ successful redraws would have occurred. Here choose
+$\eta<c_0 c_1/8$. The shortfall is always at most $\eta h$,
+which proves \eqref{pp:read}.
+
+The output $\mathcal S$ determines the normalized squared
+distance in \eqref{pp:read} by the parallelogram identity.
+Rounding that number to an integer and subtracting it from $M$
+therefore gives an integer error with expected absolute value
+$O(1+\tau)$. Comparison with probabilities proportional to
+$\exp(-|z|/(1+\tau))$ on the integers gives
+\[
+                   H(M\mid\mathcal S)\ll\log(2+\tau).
+\]
+Since $H(M)=\log h+O(1)$, \eqref{pp:fixed} and the chain rule
+now give
+\[
+ H(\mathcal S)\ge\log|A|+d\log2+2\log q+\log h
+                                       -O(\sqrt{1+\tau}).
+\]
+Finally $\mathcal S$ and $f(X)+f(X')$ determine each other
+on these supports. The last inequality is \eqref{pp:target}
+with $Z=f(X),Z'=f(X')$, completing the proof.
+\end{proof}
+
+This result concerns the entropy of a chosen coupling.
+In particular $Z$ and $Z'$ need not be independent.
+The set still has zero nonconstant three-term progressions.
+Its uniform subset estimates duplicate the mass dependence
+of the physical input at $k=3$ while retaining the size gap
+in Theorem~\ref{pb:main}.
+

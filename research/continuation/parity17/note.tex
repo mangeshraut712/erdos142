@@ -1,0 +1,236 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\begin{center}
+{\Large Folding the parity classes of an induced matching}\\[4pt]
+Private working proof $\cdot$ parity17 $\cdot$ partial result
+\end{center}
+Let $k\ge3$, $h=k-1$ and $r(n)=r_k(n)$ for $[n]=\{0,\ldots,n-1\}$.
+Take $s$ disjoint increasing $k$-term progressions of even positive
+steps on $[n]$, whose union contains no other such progressions
+of any positive step. Call each progression a label.
+No relation between different step sizes is required.
+
+\paragraph{A fold with a free integer parameter.}
+For any signed odd integer $a$, put
+\[
+ F(x)=(x-a(x\bmod 2))/2,\qquad L=\lceil(n+|a|)/2\rceil .
+\]
+The image fits after translation in $[L]$ by the diameter bound
+$(n-1+|a|)/2$. Each label lies in one parity, where the map is
+affine and injective. Mark each pair of sites having the same image
+and each mixed-parity $k$-subset of original sites with distinct
+images forming an arithmetic progression. Call these conflicts.
+Every same-parity image progression comes from one whole label.
+The aim is to keep $h$ sites per label while avoiding conflicts.
+
+\paragraph{Removing labels.}
+When one site of a label belongs to every remaining conflict incident
+to that label, discard that site, retain its other $h$ sites and
+remove the label and those conflicts. This includes labels with no
+incident conflict. Continue to exhaustion. A remaining conflict cannot
+involve a removed label. Each erased conflict is permanently hit.
+Let $c$ labels remain. In each connected component of their conflict
+hypergraph on labels, keep $h$ sites per label from the more numerous
+parity only. Writing $D$ for the sum of the absolute parity count
+differences over components gives
+\[
+ r(L)\ge h(s-c/2+D/2). \tag{1}
+\]
+The loss is sublinear if $c-D=o(s)$. The proof permits any order.
+
+\paragraph{A strict gap on a dispersed class.}
+Fix $0\le\beta<2-\sqrt2$. Let $S_\beta(n)$ be the maximum size of
+such an induced matching for which some $|a|\le n/10$ and removal
+order give $c-D\le\beta s$. The empty family is allowed for large $n$.
+For all sufficiently large $n$, some $m\in[n,3n]$ satisfies
+\[
+ hS_\beta(m)/r(m)\le 1/(\sqrt2(1-\beta/2))<1. \tag{2}
+\]
+Indeed take $m_j=\lfloor3^{j/2}n\rfloor$, $j=0,1,2$.
+Since $0.55\sqrt3<1$, $L$ at $m_j$ fits in $m_{j-1}$ for $j=1,2$.
+Multiply (1) in ratio form and use $r(3n)\ge2r(n)$ by two free
+copies at offsets $0,2n$. No crossing triple exists by comparing
+the two gaps, so no crossing $k$-term progression exists either.
+\newpage
+\section*{A second bound when removal stalls}
+Count all mixed progression conflicts by $A$ and collision pairs by
+$C$ before removal. Counts refer to original subsets even if different
+subsets have the same image. A link of a site $y$ consists of $h$
+sites of the opposite parity that with $y$ give a progression conflict.
+Let $U$ count noncolliding sites having at most two links.
+Each progression conflict contributes at most one link.
+Each of the $2C$ colliding sites has a link by replacing its mate
+in the mate's label with that site. Thus
+\[
+ A\ge 2C+3(ks-2C-U),\qquad 3ks\le A+4C+3U. \tag{3}
+\]
+We claim, putting $R=r(L)$ and interpreting a zero denominator as
+giving zero gain,
+\[
+ 2R-hs\ge\frac{U^2}{k^2(kU+2\binom h2 A)}. \tag{4}
+\]
+
+Fix a parity for the sites to be added. First delete one uniformly
+random site independently in each label of the opposite parity.
+A counted site survives the test that every link has a deletion with
+probability at least $1/k^2$. For two links choose one site from each
+in different labels if possible. Otherwise both links are confined to
+the same label and intersect since $2h>k$. Fewer links are easier.
+
+Make a graph on the counted sites of the chosen parity. Join sites
+in a common label and join all pairs on this side of any mixed
+progression conflict. Select local minima of independent continuous
+priorities, independently of the deletions. These form an independent
+set and each site is selected with probability $1/(1+\deg)$.
+Add selected sites passing the link test. They cannot collide.
+No mixed progression survives with just one added site by the test,
+or with several by independence. No label on the added side is full.
+This gives a free image.
+
+Add the expected bounds in both directions. The initial kept counts
+sum to $hs$. Across the two graphs same-label degrees sum to at most
+$hU$. A mixed progression with $j$ sites in one parity contributes
+at most $\binom j2+\binom{k-j}2\le\binom h2$ graph edges.
+Cauchy--Schwarz on the reciprocal probabilities' denominators gives
+(4). In particular, if $2R=hs+o(s)$ then
+\[
+ A+4C\ge (3k-o(1))s .
+\]
+Otherwise on a subsequence $A=O_k(s)$ and $U$ is at least a positive
+fraction of $s$ by (3), contradicting (4). The same implication holds
+after summing over different matchings and their folds, with $R$
+summed too, by Cauchy--Schwarz once more.
+\newpage
+\section*{At a single exceptional sequence}
+Use exactly the cutoff hypotheses of joint17, pages 1--3.
+Write $f=h/k$, $m=|B|$ for the smallest maximizing set at length $N$,
+and use the scale $T$ of that proof. The required inputs are
+$T\asymp H\log N$, $H=2^k\lceil\log_2(2N)\rceil^{4h}$,
+\[
+ v(q)=q r(N/q)/m,\quad
+ v(tT)\longrightarrow\max(f,t)\quad(0<t\le1)
+\]
+locally uniformly with linear interpolation of $r$,
+and $e_p=m/k+o(m)$ uniformly for primes $p/T$ in any fixed compact
+subinterval of $(0,f/2)$ outside $o(T)$ log weight, by joint17 (2).
+Here $e_p$ counts progressions of step divisible by $p$.
+
+Fix such a good prime. Trim its internal progressions to induced
+matchings in the $p$ classes as in span17 page 3. To recall the
+argument, greedily pair intersecting edges without reusing an edge.
+Each pair saves a deletion, so the pair count is at most
+$e_p+mv(p)-m=o(m)$. Deleting one common site per pair leaves a
+matching. At least $m-mv(p)-o(m)$ edges remain since deleting one
+site in each would make the restrictions free. Moreover
+$e_{2p}\ge m-mv(2p)=m/k-o(m)$ by the same rank test. Drop the
+$o(m)$ remaining edges whose steps in class coordinates are odd.
+Keep only the sites of the retained edges. Across classes these
+induced matchings have $s=m/k+o(m)$ labels in total.
+
+In each class of length $n_i$ choose any odd shift $a_i$ with
+$\max_i |a_i|=o(N/p)$. The sum of target ranks obeys
+\[
+ R_{\rm tot}\le p\,r\left(\max_i\lceil(n_i+|a_i|)/2\rceil\right)
+ =(f/2+o(1))m .
+\]
+Indeed the integer argument is $(1+o(1))N/(2p)$, and $v$ at $N$
+divided by that argument tends to $f$. Thus $2R_{\rm tot}=hs+o(s)$
+by (1). Every such choice of shifts and removal orders satisfies
+\[
+ \sum_i(s_i-c_i+D_i)=o(s),\qquad
+ \sum_i(A_i+4C_i)\ge(3k-o(1))s. \tag{5}
+\]
+These are aggregate constraints. They do not imply a pointwise
+statement in every small class. In particular isolated cases in
+which any choice removes a positive fraction are impossible.
+For $k=3$ any mixed progression conflict has original second
+difference $\pm a_i$ or $\pm2a_i$ in image order by the fold formula.
+No nearby exceptional length was assumed.
+\newpage
+\section*{Collision removal and limits of the test}
+The collision term in (5) can be made negligible. In each class
+$s_i\le r(n_i)/h$ by deletion. Hence $\max s_i=o(N/p)$ by the
+classical fixed-$k$ density theorem for arithmetic progressions.
+Choose positive odd shifts up to $J=o(N/p)$ with
+$J\to\infty$ and $\max s_i=o(J)$. Every pair of opposite sites
+collides for at most one shift. Averaging gives total expected
+collisions $O_k(\sum_i s_i^2/J)=o(s)$. Markov and (5) therefore
+force at least $(3k-o(1))s$ mixed progression conflicts for a
+proportion tending to one of these shift choices.
+This step alone uses the qualitative density theorem.
+
+\paragraph{Examples.}
+The common-shift counterexamples of compress17 page 4 can be scaled
+by any positive even integer while retaining their obstruction to
+that map. Their parity fold then has only even sites, no mixed
+conflict, and $c=0$. More generally the class in (2) allows steps
+all different. For example take triples with centers $100^j$ and
+steps $2j$, $1\le j\le b$. Successive triples are separated by gaps
+greater than the preceding diameter and the new diameter. Thus no
+crossing triple occurs. Scaling by a growing common factor preserves this property. Taking the host length to grow faster than the scaled spans makes relative spans vanish.
+These examples do not approach the extremal number.
+
+Removal can stall. In $[32]$ the four triples
+\[
+ (0,2,4),\ (5,7,9),\ (19,23,27),\ (20,24,28)
+\]
+are induced. For $a=-3,-1,1,3$, respectively, the numbers of mixed
+progression conflicts are $12,12,11,14$ and collision counts
+$0,3,1,4$. No label admits a first removal for any of these shifts.
+This is a finite obstruction to automatic removal, not an asymptotic
+counterexample. The needed contradiction for dense mixed conflicts
+at every available shift has not been established.
+
+\paragraph{Status.}
+No hypothesis here forces a hypothetical failure of the full score
+estimate to reach the joint17 cutoff. Even there, (5) is consistent
+with a large balanced residual family supporting many mixed conflicts.
+The general strict asymptotic gap and exclusion of all isolated
+exceptions remain open.
+\newpage
+\section*{Two further tests}
+\paragraph{A condition using just conflict counts.}
+Let $f=h/k$. Independently delete a uniform site in each label.
+A collision survives with probability $f^2$. A mixed progression
+using $j_i$ sites of label $i$ survives with probability
+$\prod_i(1-j_i/k)\le f^k$, by $1-j_i/k\le(1-1/k)^{j_i}$.
+Removing one site per surviving conflict therefore gives
+\[
+ r(L)\ge hs-f^2 C-f^k A.
+\]
+For the conclusion (2) the removal condition can consequently be
+replaced by $f^2 C+f^k A\le\beta hs/2$ for some allowed shift.
+One can allow either condition on each individual matching, since
+they yield the same lower bound at the shorter length. Neither
+condition follows from a large number of distinct steps.
+
+\paragraph{How many step sizes are necessary at the cutoff?}
+For $k=3$ assume the hypotheses on page 3 and retain the notation
+of joint17. If a list $S$ of distinct step sizes carries all but
+$o(e)$ of the original $e$ edges, then
+\[
+ |S|\ge(1+f-o(1))\,T/X,\qquad X=\log N.
+\]
+To prove this, first work on compact bands in $0<p/T<f$.
+The pointwise estimate on page 3 of compress17 bounds the proportion
+of internal edges captured by even an independent pair $\{d,2d\}$
+in each residue class by $\max(7/8,p/(fT))+o(1)$ outside $o(T)$
+prime log weight. Thus if the prime divides at most one member of
+$S$, a fixed positive fraction of $m$ edges are internal and omitted
+from the list. Such primes have log weight $o(T)$, since all omitted
+edges contribute at most $X\,o(e)=o(mT)$ by joint17.
+The same reasoning requires two steps not related by doubling.
+On compact bands in $f<p/T<1$ we have $e_p/m=1-p/T+o(1)$
+outside $o(T)$ log weight, by joint17 (2). There at least one step
+on the list must be divisible by $p$ with the same exception bound.
+The prime number theorem, exhausting the bands after taking limits,
+now gives
+\[
+ X|S|\ge\sum_{d\in S}\sum_{p\mid d}\log p
+ \ge (2f+1-f-o(1))T.
+\]
+This bounds the support from below. It supplies no upper bound that
+would contradict dispersion.
+\end{document}

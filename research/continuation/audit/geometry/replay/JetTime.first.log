@@ -1,0 +1,32 @@
+JetTime.lean:12:9: error: unsolved goals
+case zero
+p : ℕ
+hp : Fact (Nat.Prime p)
+n : ℕ
+⊢ n ≡ n [MOD p]
+JetTime.lean:26:9: error: unsolved goals
+case zero
+p : ℕ
+hp : Fact (Nat.Prime p)
+x y : ℕ
+h : ∀ i < 0, x.choose (p ^ i) ≡ y.choose (p ^ i) [MOD p]
+⊢ x ≡ y [MOD 1]
+JetTime.lean:36:6: error: Type mismatch: After simplification, term
+  h 0 (Decidable.byContradiction fun a => recover_residue._proof_1_2 b a)
+ has type
+  x ≡ y [MOD p]
+but is expected to have type
+  x % p = y % p
+JetTime.lean:59:4: error: Type mismatch: After simplification, term
+  ha
+ has type
+  2 ≤ a
+but is expected to have type
+  1 < a
+'JetTime.digit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'JetTime.recover_residue' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'JetTime.probe_modulus_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetTime.separate' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'JetTime.ten_sites' depends on axioms: [propext, Quot.sound]
+'JetTime.digit_separation_two' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'JetTime.grid_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]

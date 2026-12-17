@@ -1,0 +1,230 @@
+\section{A shell in an actual progression-free set of integers}
+\label{as:main}
+
+There is a geometric obstruction to improving the scale sum in
+\eqref{gi:sum} by inspecting a single lattice host in isolation.
+A typical squared radius in dimension $d$ has fluctuations of
+order $\sqrt d$, while a change of variance $\sigma^2$ can move
+its mean by $d\sigma^2$. We give an arithmetic realization that
+also rules out the direct density-gain alternative at the tested
+scales. It uses an independent progression-free set to impose
+the arithmetic prohibition without appreciably changing the
+relative masses of the different Gaussian tests.
+
+\begin{theorem}\label{as:shell}
+Let $L$ be a sufficiently large integer. Put
+\[
+       B=L^{5300},\quad h=L^{-5000},\quad
+       d=\left\lfloor\frac{\log N}{\log B}\right\rfloor ,
+              \qquad L\le d\le L^{10}.
+\]
+Suppose $T\subset[1,N]\cap\mathbb Z$ contains no nonconstant
+three-term progression and $|T|\ge Ne^{-L/2}$.
+There are a set $\mathcal A\subset[1,N]\cap\mathbb Z$ with the
+same prohibition, an integer offset $b_0$, and a host as in
+Section~\ref{gi:step} on $\Lambda=h\mathbb Z^d$, with
+\[
+      \pi(hn)=\sum_{j=0}^{d-1} n_j B^j,\qquad
+      \alpha=\Pr(b_0+\pi(Z)\in\mathcal A)
+          \ge |T|/(21N),\qquad Z\sim{\cal G}_1^\Lambda(0).
+\]
+At every $L^{-1/10}\le\sigma\le1$ the following hold.
+\begin{enumerate}
+\item Neither determinant stopping criterion applies, and the
+projected atom bound of Section~\ref{gi:step} holds.
+\item For $Y\sim{\cal G}_{\sigma^2}^\Lambda(0)$,
+every integer translate of $\pm\pi(Y)$ or $\pm2\pi(Y)$ assigns
+$\mathcal A$ mass at most $(1+10^{-8})\alpha$.
+\item Form the law $\Theta$ of Section~\ref{pr:arithmetic} using
+this $Y$ on $\Lambda$. Every independent integer offset $b$ satisfies
+\[
+             \Pr(b+\pi(\Theta)\in\mathcal A)\le 10^{-6}\alpha .
+\]
+\end{enumerate}
+In particular \eqref{gi:base} fails throughout this scale range.
+\end{theorem}
+
+The theorem is unconditional for examples with
+$d\asymp L^2/\log L$, as shown at the end of this section.
+The version with $T$ as input also works at larger dimensions
+whenever a set of that density exists. It does not assert that a
+sequence of extremal restrictions on the original interval must
+pass through these examples.
+
+\subsection{A modular mask that is uniform under Gaussian tests}
+
+Let $P$ be a prime between $10N$ and $20N$ by Bertrand's postulate
+and use $T$ also for its image modulo $P$. It has no nonconstant
+modular progression of length three, by the range of its elements.
+Write $\delta=|T|/P$.
+We will use a nonzero multiplier $m$ modulo $P$ and the mask
+\[
+                  H(n)=1_T(m n\bmod P),\quad n\in\mathbb Z.
+\]
+For one choice of $m$, uniformly in integer $b$, in
+$j\in\{\pm1,\pm2\}$, all real centers $a$ and
+$L^{-1}\le t\le 10^{10}$, we have
+\begin{equation}\label{as:mask}
+ \left|\mathbb E_{Z\sim{\cal G}_t^\Lambda(a)}
+                     H(b+j\pi(Z))-\delta\right|\le \delta e^{-L}.
+\end{equation}
+
+To prove this use the normalized finite Fourier transform on
+$\mathbb Z/P\mathbb Z$. At each nonzero $k$ the expected absolute
+coefficient of the mask for a uniform unit $m$ is at most
+$\sqrt{2\delta/P}$ by Parseval and Cauchy--Schwarz.
+At $r\in\mathbb R/\mathbb Z$ the characteristic function of
+one integer coordinate of $Z/h$ is bounded by
+\[
+                 4\exp(-L^{9999}\|r\|_{\mathbb R/\mathbb Z}^2).
+\]
+Indeed expand the one-dimensional modulated periodization as
+in \eqref{gt:theta}. The absolute numerator is bounded by the
+sum of $\exp(-2\pi^2(t/h^2)(r-n)^2)$ over integers $n$.
+Keep the two closest terms and bound the remaining tails by
+a geometric series. The denominator is within negligible factors
+of one, uniformly in the real center.
+
+For $x\in[0,1)$ use the product envelope
+\[
+             V(x)=\prod_{i=0}^{d-1}4
+                   \exp(-L^{9999}\|B^i x\|_{\mathbb R/\mathbb Z}^2).
+\]
+We claim $\sum_{k=0}^{P-1}V(k/P)\le 2P L^{-4900d}$.
+Divide the unit interval into its $B^d$ half-open intervals of
+length $B^{-d}$. Each contains at most $2P/B^d$ sample points.
+If the $(i+1)$st base-$B$ digit is $j_1$, the fractional
+part of $B^i x$ lies in the corresponding interval
+$[j_1/B,(j_1+1)/B]$. Thus the sum of the resulting upper bounds
+over the $B^d$ digit words factors into $d$ identical sums.
+The average of the single-digit upper bounds is at most
+\[
+       \frac8B\sum_{j_1\ge0}\exp(-L^{9999}j_1^2/B^2)
+                  \ll B^{-1}+L^{-9999/2}\le L^{-4900}.
+\]
+This proves the claim.
+
+For each $j$, multiplication by $j$ permutes the residues.
+The absolute Fourier error is bounded for all $b,t,a$ at once
+by the sum of absolute nonconstant coefficients times $V(jk/P)$,
+using the periodic extension. Consequently the expected sum of
+the four error bounds is at most
+\[
+                8\sqrt{2\delta P}\,L^{-4900d}\le\delta e^{-L}.
+\]
+Here $P\le20B^{d+1}$, $\delta\ge e^{-L/2}/20$ and $d\ge L$.
+Fix a multiplier meeting this bound. This establishes
+\eqref{as:mask} without taking a union bound over the centers.
+
+\subsection{Restricting the squared radius}
+
+For $z\in\mathbb R^d$ write $D(z)=|z|^2$ and let
+\[
+        S=\{z\in\Lambda: |D(z)-d|\le 100\sqrt d\}.
+\]
+Retain the integer points $\pi(S)$ satisfying the modular mask.
+The image lies in $[-N/4,N/4]$ since
+$|n_i|\le 2\sqrt d/h$ and $B^d\le N$.
+Choose $b_0$ so that
+\[
+        \mathcal A=b_0+\{n\in\pi(S):H(n)=1\}
+                           \subset[1,N]\cap\mathbb Z .
+\]
+Any integer progression in this set would reduce, after removing
+$b_0$ and multiplying by $m$, to a progression in $T$. A
+nonconstant one cannot become constant because $P>N$.
+
+We record how the mask behaves under a quadratic tilt.
+For $Z\sim{\cal G}_t^\Lambda(a)$,
+$2L^{-1/5}\le t\le2\cdot10^8$ or $t=1$, let
+$D_0=td+|a|^2$. For $\beta=\pm d^{-1/2}$, completing squares
+and using \eqref{as:mask} gives, uniformly in $a$,
+\begin{align}
+ &\mathbb E\big[H(\pi(Z)) e^{\beta(D(Z)-D_0)}\big]
+                                      \label{as:tilt}\\
+ &\quad=(1+o(1))\delta\,
+ \exp\left(-\tfrac d2\log(1-2t\beta)-\beta td
+                 +\frac{2t\beta^2|a|^2}{1-2t\beta}\right).\nonumber
+\end{align}
+Indeed the new center and variance are $a/(1-2t\beta)$ and
+$t/(1-2t\beta)$. The ratio of normalizers is within negligible
+factors of one. At $t=1,a=0$ the exponent on the right is at
+most two for large $L$. Thus the masked probability of falling
+outside $S$ at that center and variance is at most $3e^{-98}\delta$.
+It follows that
+\[
+                \alpha\ge(1-10^{-12})\delta\ge |T|/(21N).
+\]
+
+For general $a,t$ in \eqref{as:tilt} the exponent is bounded
+above by $C(1+|a|^2/d)$ with an absolute $C$, since the range
+of $t$ is bounded. Whenever
+\[
+                     |td+|a|^2-d|\ge d\sigma^2/2,
+                     \qquad \sigma\ge L^{-1/10},
+\]
+the masked probability of $S$ is $o(\delta)$ uniformly.
+To see this for $|a|^2\le4d$, use the sign in \eqref{as:tilt}
+towards $S$. On $S$ the exponential on the left is at least
+$\exp(\sqrt d\,\sigma^2/2-100)$, which tends to infinity.
+For $|a|^2>4d$, the negative sign gives an exponential at least
+$\exp(|a|^2/(2\sqrt d))$ on $S$, dominating the stated upper
+bound after exponentiation.
+
+\subsection{Uniformity over offsets}
+
+Every nonzero point in the kernel of $\pi$ has length at least
+$Bh=L^{300}$, since the first nonzero digit of a vector in the
+integer kernel is divisible by $B$. Thus the preimage of
+$\pi(S)$ consists of widely separated copies of $S$. The dual
+minimum is $h^{-1}$, and for $\sigma$ in the theorem the two
+determinants are $h^d$ and $(h/\sigma)^d$. Both are below
+$e^{-10L}$. The atom argument from Section~\ref{gi:step} applies.
+The direct translates in the second assertion are bounded by
+$(1+e^{-L})\delta$ using \eqref{as:mask} without any restriction
+to the shell.
+
+In the mixture $\Theta$, condition on the offset and on all
+the summands of type $D_+,D_-$. The number $j_2$ of summands
+of type $M$ is still uniform from $1$ to $10^8$. For given $j_2$
+their sum has the lattice Gaussian law at variance $2j_2\sigma^2$
+to negligible factors, by \eqref{gt:theta} and convolution.
+Lift the remaining fixed integer translation, including $-b_0$,
+to any point of $\Lambda$. This is possible since $\pi$ is
+surjective. We are testing the resulting translated Gaussian on
+the union of the copies of $S$ satisfying the mask. Except for a
+negligible tail all these laws lie within $L^{20}$ of the same
+lifted center. At most one copy can meet that ball, by kernel
+separation and the bound on the radius of $S$. If necessary
+subtract the corresponding kernel vector from the center, obtaining
+one common $a$ for the tests on $S$ itself.
+
+The expected squared radii $2j_2\sigma^2d+|a|^2$ in the ordinary
+Gaussian model are spaced by $2\sigma^2d$. At most one is within
+$d\sigma^2/2$ of $d$. On that choice use the full mask bound.
+On every other choice the preceding tilt estimate gives
+$o(\delta)$. This proves an upper bound $(10^{-8}+o(1))\delta$
+after averaging, and hence the third assertion of
+Theorem~\ref{as:shell}.
+\qed
+
+\paragraph{Unconditional parameters.}
+For completeness a simple sphere construction gives
+$|T|\ge N\exp(-C_2\sqrt{\log N})$ with some absolute $C_2$.
+Take $q=\lfloor\sqrt{\log N}\rfloor$ digits in base
+$2m_0$ with $m_0=\lfloor N^{1/q}/2\rfloor$, and allow digit
+values $0$ through $m_0-1$. The largest level of the sum of
+squares has size at least $m_0^q/(1+qm_0^2)$.
+There are no carries in the equation of a three-term progression,
+and strict convexity rules out a nonconstant progression within a
+level. Add one to obtain elements of $[1,N]$. Taking logs proves
+the bound. Now let $d=\lfloor c_0 L^2/\log L\rfloor$ and
+$N=B^d$ for sufficiently small fixed $c_0>0$. The resulting $T$
+has size at least $Ne^{-L/2}$ as required.
+
+This example tests a uniform assertion about possible arithmetic
+hosts. Its unconditional parameters have $d=O(L^2/\log L)$.
+At that dimension a logarithmic scale loss repeated $O(L)$
+times would still be below the main term in \eqref{gi:sum}.
+Even the version conditional on a denser $T$ supplies no assertion
+about how frequently such hosts must arise in an iteration.

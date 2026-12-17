@@ -1,0 +1,71 @@
+checking Probe
+def Signed.NestedCheck.primitive : (ℕ → ℕ) → ℕ → Array ℕ :=
+fun f endIndex =>
+  (have p := #[0];
+    have v := 0;
+    do
+    let __s ←
+      forIn [:endIndex] (p, v) fun k __s =>
+          have p := __s.1;
+          have v := __s.2;
+          have v := v + f k;
+          have p := p.push v;
+          pure (ForInStep.yield (p, v))
+    have p : Array ℕ := __s.1
+    pure p).run
+def Signed.NestedCheck.compute : ℕ → Array ℕ :=
+fun n =>
+  (have rows := #[];
+    do
+    let __s ←
+      forIn [:2000] rows fun i __s =>
+          have rows := __s;
+          have rows := rows.push (primitive (base i) 2000);
+          pure (ForInStep.yield rows)
+    have rows : Array (Array ℕ) := __s
+    have e : Array (Array ℕ) := #[]
+    let __s ←
+      forIn [:2000] e fun i __s =>
+          have e := __s;
+          have e := e.push (if i < 140 then #[] else primitive (Signed.NestedCheck.inner rows i) 2000);
+          pure (ForInStep.yield e)
+    have e : Array (Array ℕ) := __s
+    have g : Array ℕ := #[]
+    let __s ←
+      forIn [:n] g fun i __s =>
+          have g := __s;
+          have g := g.push (outer e i);
+          pure (ForInStep.yield g)
+    have g : Array ℕ := __s
+    pure g).run
+def Signed.NestedCheck.outer : Array (Array ℕ) → ℕ → ℕ :=
+fun e i =>
+  (have l := max 140 ((43 * (i + 1) + 29 - 26960) / 30);
+    have u := min 2000 (991 + 3 * i / 2);
+    have s := 0;
+    do
+    let __s ←
+      forIn [l:u] s fun j __s =>
+          have s := __s;
+          have s := s + band (e[j]?.getD #[]) (bottom i j) (top i j);
+          pure (ForInStep.yield s)
+    have s : ℕ := __s
+    pure (weight s)).run
+Probe.lean:6:7: error(lean.unknownIdentifier): Unknown constant `List.forIn_yield_eq_foldl`
+List.forIn_pure_yield_eq_foldl.{u_1, u_2, u_3} {m : Type u_1 → Type u_2} {α : Type u_3} {β : Type u_1} [Monad m]
+  [LawfulMonad m] {l : List α} (f : α → β → β) (init : β) :
+  (forIn l init fun a b => pure (ForInStep.yield (f a b))) = pure (List.foldl (fun b a => f a b) init l)
+List.range'_concat {step s n : ℕ} : List.range' s (n + 1) step = List.range' s n step ++ [s + step * n]
+List.range'_append {s m n step : ℕ} :
+  List.range' s m step ++ List.range' (s + step * m) n step = List.range' s (m + n) step
+List.range_succ {n : ℕ} : List.range n.succ = List.range n ++ [n]
+List.range_eq_range' {n : ℕ} : List.range n = List.range' 0 n
+List.range'_zero {s step : ℕ} : List.range' s 0 step = []
+Array.getElem?_push.{u_1} {α : Type u_1} {i : ℕ} {xs : Array α} {x : α} :
+  (xs.push x)[i]? = if i = xs.size then some x else xs[i]?
+Finset.sum_Ico_eq_sub.{u_4} {δ : Type u_4} [AddCommGroup δ] (f : ℕ → δ) {m n : ℕ} (h : m ≤ n) :
+  ∑ k ∈ Finset.Ico m n, f k = ∑ k ∈ Finset.range n, f k - ∑ k ∈ Finset.range m, f k
+Finset.sum_range_eq_add_Ico.{u_3} {M : Type u_3} [AddCommMonoid M] (f : ℕ → M) {n : ℕ} (hn : 0 < n) :
+  ∑ x ∈ Finset.range n, f x = f 0 + ∑ x ∈ Finset.Ico 1 n, f x
+Probe.lean:16:7: error(lean.unknownIdentifier): Unknown constant `List.forIn_append`
+Probe.lean:17:7: error(lean.unknownIdentifier): Unknown identifier `Std.Range.forIn_eq_forIn_range'`

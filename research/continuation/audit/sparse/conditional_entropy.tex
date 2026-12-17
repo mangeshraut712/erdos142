@@ -1,0 +1,174 @@
+% Private fragment following variance_growth.tex and the interval power bounds.
+\section{Conditional entropy and fiberwise transfer}
+\label{sec:conditional-entropy}
+
+Keep $r,L,\gamma,\beta_*$ and the two ambient groups of
+Sections~\ref{pf:sec}--\ref{smx:sec}. An invertible affine map
+here acts on the whole ambient group. Write $u_+=\max(u,0)$.
+For a nonempty $Y\subset[0,N)$ set
+\[
+        d(Y)=1+\log(2+e_k(Y)/|Y|).
+\]
+
+\paragraph{Conditional moment transfer.}
+Let $(X,Z)$ be any pair of finite random variables with $X$
+supported on $Y$, and let $V=\phi_Z(X)$ for a family of
+invertible affine maps. Write $n=|Y|$, $d=d(Y)$, $\mu$ for
+the law of $V$, and put
+\[
+       q_\infty=\log\left(r\sum_z\max_x
+                               \mathbb P(X=x,Z=z)\right).
+\]
+The sum inside the logarithm, before multiplication by $r$,
+is the optimal probability of guessing $X$ after observing $Z$.
+For all positive integers $s$,
+\begin{equation}\label{ce:moment}
+  \log(N\|\mu^{*s}\|_2^2)
+       \le q_\infty+O_k\left((d+(q_\infty)_+)^\gamma
+                              +L/s^{\beta_*}\right).
+\end{equation}
+The coefficient of the linear term in $q_\infty$ is useful for
+conditioning on low-probability events.
+
+To prove this, put $q=q_\infty$. One has
+\begin{equation}\label{ce:size}
+    q\ge\log(r/n)\ge -C_k d^\gamma
+\end{equation}
+by \eqref{smx:thin} with $h=0,w=1$.
+Every atom of $\mu$ is at most $e^q/r$. For any set $S$ of
+$\mu$-mass $a>0$, some $z$ has
+\[
+           |Y\cap\phi_z^{-1}(S)|\ge a r e^{-q}.
+\]
+Indeed the $\mu$-mass is bounded by the sum over $z$ of these
+cardinalities times the largest joint mass at $z$. The same
+conclusion holds for a convolution with any independent finite
+shift and for reflection, since adjoining that shift to $Z$
+leaves the guessing probability unchanged.
+
+Write $h=q+\log(n/r)\ge0$, so $h\le q_++C_k d^\gamma$.
+By \eqref{smx:thin} the preimage contains a free set $U$ of size
+at least
+\[
+          a r \exp\left(-q-C_k(d+q_++\log(1/a))^\gamma\right).
+\]
+Since $|U+U|\le |S+S|$, projection \eqref{pf:project}, the digit
+product and \eqref{pf:sphere} yield
+\begin{equation}\label{ce:fiber}
+ \log N\le \log(|S+S|/a)+q
+        +O_k((d+q_++\log(1/a))^\gamma).
+\end{equation}
+For clarity, if $b=\lfloor N/(10|S+S|)\rfloor\ge1$, then
+$r_k(b)\le 2r/|U|$, so first $\log b\ll_k d+q_++\log(1/a)$,
+and then $\log b\le \log(1/a)+q+
+O_k((d+q_++\log(1/a))^\gamma)$. For $b=0$ use \eqref{ce:size}.
+
+Use the notation $X_j$ for the nonnegative log moment in
+Section~\ref{mp:sec}, temporarily unrelated to the random
+variable $X$. At $X_M>0$ the proof through \eqref{mp:cost}
+produces $S$ of mass $a$ under a convolution and reflection
+as above, with $\log(1/a)\le\log16+X_{w/2}$.
+Thus \eqref{mp:rec} becomes
+\[
+      8X_M\le X_t+X_u+2X_w+3X_v+q+
+             C_k(d+q_++X_{w/2})^\gamma .
+\]
+Put $W_j=(X_j-q_+)_+$. The seven terms on the right counted
+with multiplicity are bounded by the corresponding $W_j+q_+$.
+Consequently, including the case $W_M=0$,
+\[
+    8 W_M\le W_t+W_u+2W_w+3W_v+10^{-4}W_{w/2}
+                                   +C'_k(d+q_+)^\gamma.
+\]
+Here we used $\gamma<1$ to absorb the power of $W_{w/2}$.
+Also $W_1\le L$ by the atom bound. The same numerical comparison
+and finite-supremum argument as for \eqref{mp:rec} give
+$W_s\ll_k(d+q_+)^\gamma+L/s^{\beta_*}$. Returning from $q_+$
+to $q$ costs $O_k(d^\gamma)$ by \eqref{ce:size}. This proves
+\eqref{ce:moment}.
+
+\paragraph{Shannon version with arbitrary side information.}
+Suppose $(X_i,Z_i)$, $1\le i\le t$, are independent pairs,
+possibly with different laws, and for each $i$ let $X_i$ have
+support in $Y_i\subset[0,N)$ and $V_i=\phi_{i,Z_i}(X_i)$ as above.
+Set
+\[
+    Q=\log r-\frac1t\sum_i H(X_i\mid Z_i),\qquad
+    d=\frac1t\sum_i d(Y_i).
+\]
+Then
+\begin{equation}\label{ce:shannon}
+  H\left(\sum_i V_i\ \middle|\ Z_1,\ldots,Z_t\right)
+      \ge \log N-Q-O_k\left((d+Q_+)^\gamma+L/t^{\beta_*}\right).
+\end{equation}
+
+Write $n_i=|Y_i|$ and $\mu_{i,z}$ for the law of $X_i$ given
+$Z_i=z$. Put
+\[
+ W_i=\log(n_i\mu_{i,Z_i}(X_i)),\quad A_i=\lfloor W_i\rfloor,
+ \qquad D_i=\log n_i-H(X_i\mid Z_i).
+\]
+Then $\mathbb E W_i=D_i\ge0$ and $\mathbb E e^{-W_i}\le1$.
+In particular $\mathbb E|A_i|\le D_i+3$. Recording the sign and
+comparing the magnitude with a geometric variable of mean $D_i+3$
+gives
+\[
+       H(A_i\mid Z_i)\le H(A_i)\le\log(2e(D_i+4)).
+\]
+Indeed the cross entropy against this geometric law is at most
+$\log(D_i+4)+(D_i+3)\log(1+1/(D_i+3))$.
+
+Condition on every $Z_i,A_i$. The variables remain independent.
+The $i$-th conditional law has point masses within a factor $e$
+on its support of size $a_i$. Apply \eqref{ce:moment} to this
+law with a deterministic affine map and $q_i=1+\log(r/a_i)$ as
+an upper bound on $q_\infty$. H\"older on the Fourier side and
+the entropy bound by minus the logarithm of the collision
+probability give, at this value of the conditioning variables,
+\[
+ \log N-H\left(\sum_i V_i\right)
+ \le \frac1t\sum_i q_i+
+ O_k\left(\frac1t\sum_i(d(Y_i)+(q_i)_+)^\gamma
+                   +L/t^{\beta_*}\right).
+\]
+The support bound on entropy and the fact that $A_i$ is
+determined by $X_i,Z_i$ imply
+\[
+ \mathbb E q_i\le1+\log r-H(X_i\mid Z_i)+H(A_i\mid Z_i).
+\]
+By \eqref{ce:size}, $(-q_i)_+\ll_k d(Y_i)^\gamma$ and
+$t^{-1}\sum_i D_i\le Q+O_k(d^\gamma)$. Jensen now gives
+$t^{-1}\sum_i\mathbb E q_i\le Q+O_k(\log(2+d+Q_+))$ and
+$t^{-1}\sum_i\mathbb E(q_i)_+\le Q_++O_k((d+Q_+)^\gamma)$.
+Average the last collision estimate, using concavity of the
+power and then dropping the conditioning on the levels.
+This proves \eqref{ce:shannon}.
+
+\paragraph{Transfer through a restricted sumset.}
+Take any joint law of $X,U$ in the ambient group with $X$
+supported on $Y$, and set $Z=X+U$. Now $V=Z-X=U$. Thus with
+$q=\log r-H(X\mid Z)$,
+\begin{equation}\label{ce:noise}
+ H(X+U)\ge H(X)+L-\big(H(S_t(U))-H(U\mid X)\big)
+             -O_k\left((d(Y)+q_+)^\gamma+L/t^{\beta_*}\right).
+\end{equation}
+Indeed $H(X\mid Z)=H(X)+H(U\mid X)-H(Z)$.
+For example, for independent $U$ supported on $T$, the
+parenthesized growth cost is at most
+$\log|T|-H(U)+3B_t(K-1)$ by \eqref{vg:basic} with
+$K=\min(|T+T|,|T-T|)/|T|$.
+
+For a nonempty bipartite relation $\Gamma\subseteq Y\times T$,
+let $C=\{x+u:(x,u)\in\Gamma\}$. Use the uniform law on $\Gamma$
+and denote the marginal on $T$ by $\nu$. The conditional guessing
+probability for $X$ given $Z$ is exactly $|C|/|\Gamma|$.
+In particular, without a minimum degree condition,
+\[
+    \log(N\|\nu^{*t}\|_2^2)
+       \le R+O_k\left((d(Y)+R_+)^\gamma+L/t^{\beta_*}\right),
+       \qquad R=\log(r|C|/|\Gamma|).
+\]
+This applies even when the second vertex set does not lie
+in an interval of length $N$. The resulting estimate concerns
+the law of a random edge endpoint.
+

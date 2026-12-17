@@ -1,0 +1,21 @@
+Batch.lean: OK
+check.sh: OK
+verify.sh: OK
+test.py: OK
+note.tex: OK
+note.pdf: OK
+README.md: OK
+../bridge17/note.tex: OK
+../product17/note.tex: OK
+'Batch.lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch.tied_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch.crowd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch.per_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch.local_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Batch.tail_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Batch
+failed union 1 6 3 2 [0, 1, 4, 5] [(0, 2), (5, 3)] 0 2 Counter()
+failed union 2 13 3 3 [0, 1, 2, 3, 8, 9, 11, 12] [(1, 5), (2, 4)] 2 4 Counter({1: 2})
+Counter({'moves': 48040, 'prime bounds': 2894, 'crowd pairs': 489, 'tail integrals': 432, 'paired ties': 76, 'positive deficits': 65, 'failed unions': 64, 'marked ties': 14})
+N=13 direct triple check Counter({(22, 8, (3, 3)): 2, (22, 8, (1, 1)): 2, (22, 8, (4, 4)): 1})
+Exact deletion outcomes 1286

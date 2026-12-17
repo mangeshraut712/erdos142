@@ -1,0 +1,179 @@
+% Private fragment. Depends on Section sec:greedy-global.
+\section{A fractional relaxation and quantitative core stability}
+\label{sec:fractional-entropy}
+
+For any nonempty finite $k$-uniform hypergraph on $V$ and $g>0$
+define the real number
+\begin{equation}\label{fe:budget}
+ U_g(V)=\max\left\{\sum_x z_x:\quad z_x\ge0,\quad
+ \sum_F\prod_{x\in F}z_x\le g^{k-1}\sum_x z_x\log(1/z_x)\right\}.
+\end{equation}
+Again set $0\log(1/0)=0$. Individual coordinates may exceed one.
+If $s=\sum_x z_x>0$ then $\sum z_x\log(1/z_x)\le s\log(|V|/s)$,
+so $s\le|V|$ on the feasible set. This proves compactness.
+Independent-set indicators are feasible.
+
+Put $h=k-1$ and use $T_y(V)$ of Section~\ref{sec:greedy-global}
+also for real $y\ge0$, with the factor $y^h$ in $W_y$. For $s>0$,
+normalization to $p_x=z_x/s$ shows that a feasible point of
+mass $s$ exists exactly when
+\[
+ T_{s/g}(V)\ge\log s .
+\]
+The left side is continuous and nonincreasing, by compactness
+and monotonicity at every $p$. The right side increases strictly.
+Thus $U_g(V)$ is the unique positive solution of the equality.
+This description uses no independent-set extremum.
+
+\paragraph{Comparison at all interval lengths.}
+On the interval $V=[N]$ with its $k$-term progressions, let
+$r=r_k(N)$ and $g\to\infty$ with $g=o(r)$.
+Then
+\begin{equation}\label{fe:bracket}
+ r\le U_g([N])\le(1+o(1))F_g(N).
+\end{equation}
+Indeed at $t=t_g$ the preceding global theorem gives
+$T_t([N])\le\log(gt)+o(1)$. If $U_g\ge gt$ then
+$\log U_g=T_{U_g/g}\le T_t$. The case $U_g<gt$ is immediate.
+No equality between the statistics is used.
+
+\subsection{An inequality for any orientation of the edges}
+
+For each edge choose one of its vertices to receive that edge and
+let $D_x$ be the number received by $x$. On any vertex subset $B$
+it suffices to assign only the induced edges. Then
+\begin{equation}\label{fe:orient}
+ U_g(V)\ge\sum_{x\in B}\exp(-D_x/g^h).
+\end{equation}
+Take $z_x=\exp(-D_x/g^h)$ in $B$ and zero elsewhere.
+The product on an edge assigned to $x$ is at most $z_x$.
+Thus the total edge cost is at most
+$\sum_{x\in B}D_x z_x=g^h\sum_x z_x\log(1/z_x)$, proving feasibility.
+In maximizing the right side one can restrict to assignments to the
+last vertex of each edge in some total order. Indeed if an edge
+is assigned to a site of load $i\ge1$ and contains another site
+of load $j\ge i$, changing its assignment increases the sum by
+\[
+ (e^{1/g^h}-1)(e^{-i/g^h}-e^{-(j+1)/g^h})>0 .
+\]
+At a maximizing assignment the assigned vertex of each edge must
+therefore have strictly largest load in that edge, and sorting
+the loads gives an order as claimed.
+
+If $F_g/r\to1$, all the sums in \eqref{fe:orient} on the interval
+are at most $(1+o(1))r$ uniformly, including those from arbitrary
+induced subsets and orderings. In particular if $A$ is any free
+set of size $(1-o(1))r$ and its sites occur first in the order,
+all but $o(r)$ of the remaining sites must receive more than
+$C g^h$ edges for each fixed $C>0$. There is no bound on the
+size of the remaining set in this conclusion.
+
+\paragraph{The size of a free core matters.}
+Let $A\subset B$ be free and write $m_0=|A|$, $m_1=|B\setminus A|>0$.
+Assign each edge inside $B$ to an outside site of $B\setminus A$.
+By convexity, \eqref{fe:orient} gives
+\[
+ U_g(V)\ge m_0+m_1\exp\big(-e(B)/(m_1 g^h)\big).
+\]
+There is a more precise statement. Write $e_i$ for the number of
+edges in $B$ meeting $B\setminus A$ in exactly $i$ sites.
+For $0<q\le1$ use weight one on $A$, weight $q$ on $B\setminus A$
+and zero elsewhere. Feasibility is exactly
+\[
+ \sum_{i=1}^k e_i q^{i-1}\le m_1 g^h\log(1/q).
+\]
+There is a unique $q$ of equality. It gives $U_g\ge m_0+q m_1$.
+Hence whenever $U_g<|B|$, setting $q_*=(U_g-m_0)/m_1$ gives
+$0<q_*\le1$ and
+\begin{equation}\label{fe:core}
+ \sum_{i=1}^k e_i q_*^{i-1}\ \ge\ m_1 g^h\log(1/q_*).
+\end{equation}
+In particular on any interval sequence where $F_g/r\to1$,
+if $|B|/r\to x>1$ and $|A|/r\to a\in[0,1)$ then
+\[
+ \liminf \frac{e(B)}{r g^{k-1}}
+    \ge (x-a)\log\frac{x-a}{1-a}.
+\]
+When $a=1$ the normalized edge count tends to infinity. Moreover
+if $e_1=O(rg^h)$ in this case, at least one higher count must
+contribute in \eqref{fe:core} even after the damping factor
+$q_*^{i-1}\to0$. Conversely, for every fixed $\eta,C>0$, an
+asymptotically accurate stopping statistic forces
+\[
+ |B|\ge(1+\eta)r,\quad e(B)\le C r g^h
+ \quad\Longrightarrow\quad
+ \alpha(B)\le (1-\eta e^{-C/\eta}+o(1))r .
+\]
+Indeed $m_1/r\ge\eta$ for a largest free subset $A$ of $B$,
+and the convexity bound supplies the assertion directly.
+If the right side is negative there is no such $B$.
+
+\subsection{Feasible rank weights at the critical degree scale}
+
+There is an absolute slack in the following budget estimate.
+For $0\le u_i\le1$, $1\le i\le k$, with $\sum_i u_i\le k-1$,
+\begin{equation}\label{fe:edge}
+ \frac{17}{8}\prod_{i=1}^k u_i\le\sum_{i=1}^k u_i\log(1/u_i).
+\end{equation}
+It suffices to consider strictly positive $u_i$.
+For each index $i$ write $u=u_i$. The other entries satisfy
+$\prod_{j\ne i}u_j\le\exp(-\sum_{j\ne i}(1-u_j))\le e^{-u}$.
+The logarithmic power series in $(1-u)/(1+u)$ gives
+\[
+ -\log u\ge(1-u)\left(\frac2{1+u}
+                      +\frac{2(1-u)^2}{3(1+u)^3}\right).
+\]
+Using $e^u\ge1+u+u^2/2$ for the first term and $e^u\ge1+u$
+for the second gives
+\[
+ \frac{-\log u_i}{\prod_{j\ne i}u_j}
+ \ge (1-u_i)\left(2+\frac{u_i^2}{2}
+                          +\frac{(1-u_i)^2}{6}\right)
+ \ge \tfrac{17}{8}(1-u_i).
+\]
+The last quadratic is minimized at $u_i=1/4$. Summing and using
+$\sum_i(1-u_i)\ge1$ proves \eqref{fe:edge}.
+
+Suppose $B\subseteq V$ and $0\le u_x\le1$ in $B$, with
+$\sum_{x\in F}u_x\le k-1$ on each induced edge.
+This holds in particular for every vector satisfying the local
+rank tests of order $t\ge k$. Put
+\[
+ M=\sum_{x\in B}u_x,\qquad L=\sum_{x\in B}u_x\log(1/u_x).
+\]
+Summing \eqref{fe:edge} gives
+\begin{equation}\label{fe:rank}
+ \sum_{F\subseteq B}\prod_{x\in F}u_x
+ \le \frac8{17}\sum_{x\in B}\deg_B(x)u_x\log(1/u_x)
+ \le \frac8{17}\Delta(B)L ,
+\end{equation}
+where the left sum uses just hyperedges. If
+$\Delta(B)\le (17/8)g^h$ this proves $M\le U_g(V)$.
+
+A stability conclusion follows under the slightly smaller cap
+$\Delta(B)\le2g^h$. Assume $M>0$ and put
+\[
+ v=\min\left\{\frac{\log(33/32)}h,\frac{L}{34M}\right\}.
+\]
+Then $z_x=e^v u_x$ on $B$ and zero elsewhere satisfies
+\eqref{fe:budget}. Indeed, after division by $e^v g^h$, the
+edge cost is at most $(16/17)e^{hv} L\le(33/34)L$ and the entropy
+budget is $L-vM\ge(33/34)L$. Hence
+\begin{equation}\label{fe:slack}
+ U_g(V)\ge M e^v.
+\end{equation}
+Both statements hold with the maximum degree replaced by the mean
+degree weighted by $u_x\log(1/u_x)$ if $L>0$.
+
+In particular, assume $F_g/r\to1$ along an interval sequence.
+Any such $B$ at cap $2g^h$ with $M\ge(1-o(1))r$ must have
+$M\sim r$ and $L=o(r)$. The set
+$A=\{x\in B:u_x>1-1/k\}$ is free by its edge constraints.
+The remaining sites have total weight at most
+$L/\log(k/(k-1))=o(r)$. Thus $|A|\sim r$ and
+$\sum_{x\in B}|u_x-{\bf1}_A(x)|=o(r)$.
+Moreover orienting all edges of $B$ away from this free core shows
+$|B\setminus A|=o(r)$ by \eqref{fe:orient}, since every outside site
+has load at most $2g^h$.
+These conclusions use just the singleton and single-edge constraints.
+They do not exclude high error in the original stopping statistic.

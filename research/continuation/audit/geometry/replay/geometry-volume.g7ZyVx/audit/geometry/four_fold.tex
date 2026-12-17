@@ -1,0 +1,204 @@
+\section{A strict improvement for four times an odd folding integer}
+\label{geom:foursec}
+
+The next dyadic case has a new feature. A grid progression
+may have unequal endpoints and still project to one point.
+We use a polynomial matrix over the field of rational functions
+in characteristic two to handle the resulting blocks.
+
+\begin{theorem}\label{geom:four}
+For $m$ four times any odd positive integer,
+\[
+                 \Gamma_m\le 0.841390<B.
+\]
+Hence in Theorem~\ref{geom:foldrate} the first-moment
+coefficient is greater than $1.1754147960$ whenever the
+allowed folding integers are all indivisible by eight.
+\end{theorem}
+
+\begin{proof}
+Let $H$ be any measurable set of positive measure satisfying
+\eqref{geom:foldreal}. Define
+\[
+ L(x)=\#\{u\in\{0,1/2\}^d:x+u\in H\},\qquad
+ \delta=\log2-\frac{1}{d|H|}\int_H\log L(x)\,dx .
+\]
+We compare two grids, according to this entropy deficit.
+
+For any sequence of even grid sizes $q\to\infty$, take
+translates with
+\[
+     \rho=|S|^{1/d}/q\longrightarrow |H|^{1/d},\qquad
+                   a\longrightarrow \log2-\delta ,
+\]
+where $S,a$ use the definitions of
+Section~\ref{geom:dyadicsec}. Indeed the grid averages
+of the indicator of $H$ and of $\mathbf1_H\log L$,
+defined as zero off $H$, converge in $L^1$ of the translate
+to their integrals. Approximate in $L^1$ by continuous
+functions, for which convergence is uniform. Since the
+grids contain the two-torsion subgroup this gives both
+limits along suitable common translates.
+
+Use the equal-multiplicity power $W$ from that section
+with $Y=W\bmod(q/2)$ and $h=e^{an}$ lifts per class.
+The potential $\|\pi_m(x)\|_2^2$ agrees on each class
+and its sum on the power is constant. Thus any progression
+in $W$ has step killed by $m$, by the real identity in
+each block. As before take $n$th roots and let the power
+increase at fixed $S$.
+
+\paragraph{The prime test with two lifts.}
+Take $q=2p$ for an odd prime $p\nmid m$. A progression
+in $W$ must have identical endpoints, so we have
+\eqref{geom:repeated}. By reduction modulo $p$ and
+two, the tensor on $W\times W\times Y$ is
+\[
+  \mathbf1_{x=z\bmod2}
+    \prod_{i=1}^n\big(1-(x_i+z_i-2y_i)^{p-1}\big)
+          \qquad\text{over }\mathbb F_p .
+\]
+For a term collected on either endpoint the parity factor
+costs at most $2^n$ slices per monomial, by separating
+the parity classes of that endpoint. It costs nothing
+when collecting on the center. For $0<\alpha<1/2$ the
+same argument as Lemma~\ref{geom:globalrank} gives
+\[
+ |W|\le 2\cdot2^n M_p(n,\alpha pn)
+                  +h M_p(n,(1-2\alpha)pn) .
+\]
+At $s=2.15$ use the generating function at $e^{-s/p}$,
+take the two limits and choose $\alpha=1/3-\delta/(3s)$.
+Both bounds after normalization agree, giving
+\[
+         |H|^{1/d}\le e^{(s-\delta)/3}(1-e^{-s})/s .
+\]
+This holds for any even $m$. It is less than $0.841390$
+if $\delta\ge0.000160$.
+
+\paragraph{The dyadic test with four lifts.}
+Assume $\delta<0.000160$ and take $q=4u$ a large power
+of two, so $\log2-a<0.000161$.
+Put $B_0=W\bmod u$. In each class $b\in B_0$, write
+the elements as
+\[
+     x=b+uc+2uw,\qquad c\in C_b,\quad w\in A_{bc},
+                       \qquad c,w\in\{0,1\}^n .
+\]
+Here $|A_{bc}|=h$ and $|C_b|=k$ is the same for all
+$b$. Indeed two words in $B_0$ are permutations of
+the same multiset of projected blocks, and this
+permutation identifies their fibers.
+
+Start with the indicator of $x+z=2y$ on
+$W\times W\times Y$ in characteristic two, using
+the expansion from Lemma~\ref{geom:globalrank}.
+Write $y=b+ud$ and combine the centers over each $b$
+with algebraically independent coefficients
+$\gamma_{bd}$, $d\in C_b$, over $\mathbb F_2$.
+This gives a tensor indexed by $W,W,B_0$ over the
+field of rational functions. A nonzero entry has both
+endpoints in the class $b$, since the step is killed
+by four on this grid. Within this class their bits $c$
+agree by reduction modulo $2u$. The matrix on $A_{bc}$
+has entries
+\[
+  M_c(w,w')=
+  \begin{cases}
+      \gamma_{b,c+w+w'}& c+w+w'\in C_b,\\
+      0&\text{otherwise},
+  \end{cases}
+\]
+where the inner sum is binary. Its determinant is
+nonzero. For this block alone specialize $\gamma_{bc}=1$
+and all other coefficients to zero to obtain the identity.
+Thus all blocks are invertible over the common field.
+An invertible row change on each $b$ gives the
+repeated diagonal, preserving slice counts. Hence
+Lemma~\ref{geom:slices} applies with multiplicity $kh$.
+
+Let $a_1,a_2$ be the counts of the top bits $w$
+in the two endpoint monomials. The number of top
+bits $d$ in a center monomial is denoted by $r$.
+Write $c_1,c_2$ for the endpoint counts at the next
+bit $c$. Let $i,j,2v$ be the three remaining weights.
+Then
+\begin{align*}
+ a_1+a_2+r&\le n,\\
+ i+uc_1+2ua_1+j+uc_2+2ua_2+2v+2ur&\le(4u-1)n .
+\end{align*}
+The first inequality holds since in each coordinate
+at most one bit of weight $2u$ can occur.
+The contraction in $d$ is made after this expansion.
+
+First collect terms with $a_1<0.491n$ or $a_2<0.491n$
+by the small top subset and the corresponding
+endpoint class modulo $2u$. Since
+$H_2(0.491)<\log2-0.000161<a$, these terms cost at
+most $|W|/8$ per endpoint for large $n$. Thus
+$r\le0.018n$ on the remainder.
+Let $l$ be the least nonnegative integer with
+\[
+           8\cdot2^n M_2(n,l)\ge kh.
+\]
+Collect terms having $c_1<l$ or $c_2<l$ by the class
+modulo $u$, that middle subset and the top subset,
+giving at most $|W|/8$ more per endpoint.
+
+For the remaining terms collect on an endpoint if
+$4i+2uc_1\le(2.1u-1)n$ or $4j+2uc_2\le(2.1u-1)n$.
+Any term left over satisfies
+\[
+                  4v+2ul+4ur\le(1.972u-1)n ,
+\]
+by the two degree inequalities and
+$a_1+a_2\ge0.982n$. For real $s'$ write
+\[
+ D(s')=\#\{(v',A):v'\in\{0,\ldots,u-1\}^n,
+      \ A\subseteq[1,n],\quad
+      4\textstyle\sum_i v'_i+2u|A|\le(s'u-1)n\}.
+\]
+The remaining endpoint cost is at most $2^nD(2.1)$
+per side. For each given top subset on the center,
+combine its monomial with the contraction coefficients
+to get a function of $b$. As in the preceding section,
+the number of possible lower monomials times $M_2(n,l)$
+is at most $D(1.972-4r/n)$, by pairing with any subset
+of size at most $l$. Including the center multiplicity,
+the slice inequality now gives
+\[
+ \frac{|W|}{2}\le
+  2\cdot2^nD(2.1)+
+    8\cdot2^n\sum_{0\le r\le0.018n}
+                   \binom nr D(1.972-4r/n).
+\]
+
+At $t=1.8167$, the weighted count from
+Theorem~\ref{geom:weighted} gives
+\[
+ D(s')\le\left(2uB_{2u}^*(t)
+                        e^{(s'-2)t/4}\right)^n .
+\]
+Put $p_0=0.018$. For $r/n\le p_0$,
+$\binom nr e^{-tr}\le\exp(n(H_2(p_0)-p_0t))$
+because $H_2'(p_0)>t$.
+The two limits give
+\[
+ |H|^{1/d}\le 0.8021347842
+          \max\{e^{t/40},e^{H_2(p_0)-t/40}\}<0.839406 ,
+\]
+using $H_2(p_0)<0.09015<t/20$.
+This completes the second case. The coefficient
+claim follows from the odd case and
+Theorem~\ref{geom:foldrate} with
+Corollary~\ref{geom:weightedfold}.
+\end{proof}
+
+The command \texttt{verify\_fourfold.sh} runs two
+exact calculations of the constants by the series and
+integer powers of Section~\ref{geom:dyadicsec}. It also
+checks small cases of the two grids.
+\texttt{FourFoldRank.lean} proves the rank transfer
+given invertible blocks, the determinant criterion by
+specialization and the degree split. The rest is a
+written proof.

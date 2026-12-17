@@ -1,0 +1,7 @@
+checking GateBound
+Signed.Flow.gateProfile {C : Chart} {n : ℕ} (hn : 4 ≤ n) (p : ∀ (d : ℕ), 1 ≤ d → d ≤ n + 4 → volumeOK C d) {b : ℝ}
+  (hb : -1 < b ∧ b < 1) {k : ℕ} (hk : k < 1000) {t : ℝ} (ht : t ∈ Icc 0 1) (hv : 0 < paramA k t ∧ paramA k t < 1)
+  (u : U b < paramA k t) :
+  unit (n + 5) * (mu * line (↑(Scalar.Z k)) (↑(Scalar.Z (k + 1))) t + 482 + correction b (paramA k t)) ≤
+    upperAt C (n + 5) b (paramA k t)
+'Signed.Flow.gateProfile' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,262 @@
+                        Prime divisors and the interval score
+                                      Private research note for review
+
+                                              17 December 2026
+
+
+Scope. We bound every reconstructed score by a weighted average of ranks of shorter intervals.
+We derive a restriction on the steps of a counterexample when that average is small. We also
+determine a sharp limit of a method that counts surviving edges of aﬀine restrictions. The all-
+length comparison with the ambient rank remains open.
+    Use [N ] = {0, . . . , N − 1}, fix k ≥ 3, and put h = k − 1, X = log N , b = ⌈log2 (2N )⌉, H = 2k b4h
+and a = 4h + 1. Write r = rk (N ) for the maximum size without an increasing k-term progression.
+For a subset B let e(B) count these progressions once. For weights in the unit cube put
+                               ∑            1 ∑∏
+                    S(w) =           wi −        wi ,        C = max(|B| − e(B)/H).
+                                            H                       B
+                               i              F i∈F
+
+Independent rounding gives S(w) ≤ C and C ≥ r. The previous short-list construction (product17,
+equation (3)) proves that its best final score AN satisfies AN /C → 1. Thus the disputed asymptotic
+upper bound is equivalent to C/r → 1. The upper bounds below apply to all final trials without
+invoking the reconstruction proof.
+   For primes p ≤ N , write N = jp + s, 0 ≤ s < p, and define
+
+                                        Rp = (p − s)rk (j) + srk (j + 1).
+
+This
+∑ is the sum of −1 the∑ranks of the residue classes. For a nonempty prime family P write W =
+  p∈P log p, R = W      p∈P Rp log p. The ranks are used in the analysis only. For 0 < ρ ≤ 1 define
+                               ∫ 1
+                                                                                ρd
+                     f (d) =         (1 − uh )d du,    A(ρ) =      min                   .
+                                0                               d≥1 integer k(ρ − f (d))
+                                                                  f (d)<ρ
+
+Our finite bound, including endpoints, is
+
+                               W ≥ HX/A(ρ)            =⇒    S(w) ≤ C ≤ R/ρ.                          (1)
+
+
+
+
+                                                       1
+A degree correction inside residue classes
+At ρ = 1 we have A = 1. For 0 < ρ < 1, A > ρ−h . Indeed f (d) → 0 by dominated convergence,
+and the displayed ratio exceeds d/k, so the minimum exists. Bernoulli’s inequality integrated up
+to ρ gives f (d) ≥ ρ − dρk /k, strictly for ρ < 1 by the remaining positive integral. Moreover
+                                                    (                    )
+                                         ρ                   1
+                           A(ρ) =                     1−          ≤ρ≤1 .
+                                    kρ − k + 1             2k − 1
+
+The successive differences of f are nondecreasing by the integrand. Thus f (d) ≥ f (1) + (d −
+1)(f (2) − f (1)) for d ≥ 1. Since 2f (1) − f (2) = 1 − 1/(2k − 1), in this range f (d) ≥ ρ − d(ρ − f (1)).
+Degree one attains equality and degree two ties at the left endpoint.
+    In any finite k-uniform hypergraph assign independent uniform priorities in [0, 1]. Discard
+the last site of each edge. Conditional on a site’s priority u, its survival events for the incident
+edges are increasing in the other priorities. Their intersection has probability at least the product
+(1 − uh )d at degree d. Indeed the events depend only on independent indicators for priorities above
+u; conditioning on one indicator and using the nonnegative covariance of two increasing functions
+of a bit proves the product bound by induction. The remaining set is free almost surely. Summing
+f (d) ≥ ρ − ρd/(kA(ρ)) (also valid for d = 0) bounds its expected size below.
+    Take B with m sites and e edges. Let ep count its edges whose step is divisible by p. These are
+precisely the edges internal to the residue classes. A free subset for these edges has size at most
+                                                                 ∑ Thus Rp ≥ ρm − ρep /A(ρ). Since
+Rp , since division by p after translation preserves progressions.
+a positive step is at most N − 1, unique factorization gives p ep log p ≤ Xe. Consequently
+
+                             R ≥ ρ(m − e/H) + ρe (1/H − X/(W A(ρ))) ,
+
+which proves (1). For example at k = 3, ρ = 9/10 requires W/(HX) ≥ 7/9, below the 81/100
+suﬀicient by plain thinning and deletion. Indeed thinning at rate ρ gives only Rp ≥ ρm − ρk ep .
+The improvement is at fixed tolerance. It does not give R ∼ r.
+
+
+
+
+                                                    2
+Steps forced by a hypothetical failure
+Suppose on an unbounded sequence C ≥ (1 + δ)r with fixed δ > 0. Choose a smallest maximizing
+B. Then e > 0 and all degrees are below H, since deleting a site of degree at least H would preserve
+or improve the score. Put ρ = (1 + δ/2)/(1 + δ), A = A(ρ). Suppose there are prime families with
+
+                       max P ≤ X a+o(1) ,      W ≥ cHX,         R ≤ (1 + δ/2)r
+
+for fixed c > 0. This is a conditional branch. Without such a family there is a drop in density as
+measured by the corresponding average.
+    The preceding proof gives c ≤ 1/A and e ≥ cδHr/2 (the latter by Rp ≥ m − ep ). For each
+prime, delete all sites of internal degree at least D in its residue graph, costing at most kep /D. Let
+ℓp count edges remaining. Applying the priority argument afterwards gives
+                                                     ∑
+                Rp ≥ ρ(m − kep /D) − ρℓp /A,              ℓp log p ≥ A(W/H − kX/D)e.
+                                                   p∈P
+
+
+Here we used R ≤ ρC. Put D = ⌈log X⌉. Each edge contributes at most X to the sum. At
+least e/D edges therefore contribute at least (Ac − (Ak + 1)/D)X each, eventually. For each such
+edge the contributing primes divide its step and all its sites have internal degree below D for those
+primes. Greedy selection gives at least e/(DkH) disjoint edges of this type.
+    There are at most N 1−Ac/a+o(1) possible steps for these edges. Indeed each has a squarefree
+divisor composed of the indicated primes of size at least N Ac−o(1) . For fixed 0 < z < 1/a, summing
+the multiples of these divisors gives the upper bound
+                                                    ∏
+                                     N 1−z(Ac−o(1))   (1 + pz−1 ).
+                                                   p∈P
+                                           ∑
+The logarithm of the product is at most j≤X a+o(1) j z−1 = o(X). Take a limsup before letting z
+increase to 1/a. Since r = N 1−o(1) , one step occurs in at least N Ac/a−o(1) disjoint
+                                                                               √       progressions of
+the matching. We use the elementary digit lower bound rk (n) ≥ n exp(−O( log(2n))) proved in
+the local small-sets paper. No contradiction from this multiplicity is known.
+
+
+
+
+                                                  3
+How far counting surviving edges can go
+                                              ∑
+Let Q ≍ X a be real, M = ⌈N/Q⌉, θ(y) =          p≤y log p over primes. Consider
+                                                                            ∑ any nonnegative
+                                   ∑ I of length at least M inside [N ] with I∋x vI ≥ 1 for every
+weights vI on arithmetic progressions
+site. For an edge F its exposure is I⊇F vI . The minimum possible maximum exposure is
+
+                                         (1 + o(1))X/θ(Q).                                       (2)
+
+In fact the lower bound holds for the average over the induced edges of one integer set B independent
+of the weights, with
+                       √
+     |B| ≥ r exp(−Ok ( log X)),        ∆(B) < H,        |B| − e(B)/H = (1 − 1/(2h) + o(1))|B|.
+
+Here and below constants may also depend on the comparison constants in Q ≍ X a . This size is
+N 1−o(1) , but the loss relative to r is material.
+    For the upper bound take all the residue partitions for primes p ≤ U = ⌊N/M ⌋, weighted by
+log p/θ(U ). Every part has length at least M . Each edge survives precisely for primes dividing its
+step. This bounds exposure by X/θ(U ). The largest possible step of a test is R = ⌊(N −1)/(M −1)⌋.
+Both R, U = Q + O(1) since Q2 /N = o(1), so both prime sums are asymptotic to θ(Q). We need
+only θ(y) ≍ y, from the binomial argument in the small-sets paper.
+
+A distribution of highly divisible steps. Choose a prime L ≍ X 6a using the same prime
+bounds, D = ⌊N/(LX 4a )⌋ and π = (1 − X −1/10 )X/θ(R). Independently include each prime power
+z = pj ≤ R, j ≥ 1, with probability min(1, max(X 7/10 /z, π)). Multiply the selected integers,
+replacing the product by one if it exceeds D. Call the result d and set d′ = d⌈D/d⌉ ∈ [D, 2D).
+Then uniformly for integers 1 ≤ q ≤ R,
+
+                                  Pr(q | d′ ) ≥ (1 − o(1))X/θ(Q).                                (3)
+
+For q = 1 the probability is exactly one.
+
+
+
+
+                                                 4
+An induced integer construction
+To prove (3), require the maximal power of each prime dividing q to be selected. If at most one
+required probability is less than one, their product is at least π. With two or more such factors the
+product is at least X 1.4 /R ≫ π. The expected logarithm of the original product is at most
+
+                         (1 − X −1/10 )X + O(X 7/10 log2 R + XR−1/2 log2 R).
+
+Indeed          7/10 log z/z over all integers, and charge the baseline π for primes and for at most
+   √ sum X
+O( R log R) higher powers. Forcing the required choices adds at most log R to this mean. The
+conditional variance is O(X log R) by independence and the maximum term size. Since log D =
+X − Ok (log X), Chebyshev bounds the conditional truncation probability by o(1). Scaling retains
+all divisors. This proves (3).
+    Take free sets T, A0 , C0 of maximum sizes in intervals starting at zero of lengths ⌊L/2⌋, ⌊D/2⌋, J,
+where J = ⌊X 4a /(H log X)⌋. Set S = 4HDJ. For each tag t ∈ T independently draw d′t as before
+and an independent integer Zt uniform on [−S, ⌈N/L⌉]. For each u ∈ A0 , v ∈ C0 take the column
+
+                             t + L(Zt + u + d′t i + 4HDv),        0 ≤ i < H,
+
+only if all its sites lie in [N ]. Let B be the union.
+     There are no collisions or progressions across distinct columns. Indeed tags lie in a half interval,
+so their second differences divisible by L vanish as integers. Thus in a progression the tag is
+constant, since a nonconstant arithmetic word in either direction is forbidden. The low value u+d′t i
+lies in [0, 2HD). Its second differences divisible by 4HD vanish, forcing v constant by the same
+reasoning. Finally u lies in [0, d′t /2), forcing u constant and leaving a progression in i. The successive
+                                                                                  ∑⌊(H−1)/h⌋
+remainders also prove uniqueness of representation. Each column has                  j=1      (H − hj) =
+H /(2h) + Ok (H) edges. At a fixed site, the two endpoint roles together allow at most (H − 1)/h
+   2
+
+steps, and each of h − 1 interior roles allows at most that many. Hence its degree is at most H − 1.
+
+
+
+
+                                                    5
+Uniformity, size and limitations
+Fix a test progression of length m ≥ M and step q ≤ R. Conditional on q | d′t , a column is
+inside the test if its base lies among the first m − ⌈2HDL/q⌉ test entries. Since L is prime and
+larger than R, at least (m − ⌈2HDL/q⌉)/L − 1 such entries have residue t. Each gives a distinct
+allowed translation: 0 ≤ u + 4HDv < S. Divide by ⌈N/L⌉ + S + 1 to get probability at least
+(1 − o(1))m/N uniformly, since HDL/M = o(1) and SL/N = o(1). A column inside a test is
+automatically retained.
+    For each tag the fraction of its original columns inside the test is in [0, 1]. These fractions
+are independent across tags with means at least (1 − o(1))(X/θ(Q))m/N , of order at least X 1−2a .
+Hoeffding’s inequality at absolute error X −2a gives failure probability at most 2 exp(−2|T |X −4a ).
+Since |T | = X 6a−o(1) , a union bound works over at most N 3 tests. For [N ] itself use probability
+one in (3), so the retained fraction is 1 − o(1). Fix a simultaneous realization.
+    Each retained column supplies the same number of edges. The fraction inside a test is therefore
+at least the lower bound on whole columns, using the ∑     original number of columns in the denom-
+inator. Multiply by vI and sum. Site coverage gives I vI |I| ≥ N , proving the lower bound in
+(2). For the size, partitioning [N ] into blocks gives |A0 | ≥ r/⌈N/⌊D/2⌋⌉. Apply the digit bound
+to T, C0 in |B| = (1 − o(1))H|T ||A0 ||C0 | to get the claimed estimate.
+
+Relation to actual trials. The final enumeration in product17 even has a trial assigning weight
+one to every member of this B. In its notation let as be its error tolerance and qs its sampling
+rate. Sample the trial list from probabilities qs pi with p = (1 − 10as )1B . The simultaneous estimate
+there applies to any fixed vector. On B the link derivative is at most (1 − 10as )H, hence its safe
+upper estimate is at most H. Also |B| ≤ kC/h by the degree sum. Markov gives a list of size
+at most 8qs C with positive probability jointly with these estimates, within the proven prefix cap.
+Exterior weights and crossing penalties remain uncontrolled. The construction obstructs counting
+raw surviving edges. It does not defeat degree-sensitive deletion or establish a counterexample at
+fixed excess over r.
+
+
+
+
+                                                  6
+Two attempts to falsify the comparison
+A failed shortcut. The averaging weights in (1) matter. One cannot in general replace R by
+minp∈P Rp under the same condition on W . Here vary the finite denominator H independently. At
+N = 16, k = 3, H = 3, ρ = 1 use the six primes through 13. Their product 30030 exceeds 163 , yet
+in one-based indexing
+                               B = {1, 2, 3, 5, 6, 10, 12, 13, 15, 16}
+has just five progressions, given by starts and steps (1, 1), (1, 2), (2, 4), (5, 5), (10, 3). Its score is
+25/3, whereas R2 = 2r3 (8) = 8 by exhaustive enumeration. This is a counterexample to the
+modified finite lemma only. The denominator is not the prescribed asymptotic one.
+
+A test on the exterior of a reconstructed set. Let Ts be any trial list and reduce it modulo
+an integer l ≥ 2 to a set U . Define the missed residue classes
+
+              V = {x mod l : x ∈
+                               / 2 · U − U,      2x ∈
+                                                    / U + U },       2 · U = {2u : u ∈ U }.
+
+Link counts vanish throughout V . Indeed any position in a progression belongs to a consecutive
+triple. The two other sites of that triple would have to be in the list. The displayed tests handle
+the endpoint and center positions, including noninvertible doubling. For suﬀiciently large N the
+safe upper estimate at zero is as H/(1 − as ) ≤
+                                              ∑H, so all such sites have weight one. For their union
+Y inside [N ], write n = ⌊N/l⌋ and Ek (n) = j≥1 (n − hj)+ . Setting these weights to zero improves
+the score by at least |V |Ek (n)/H − |Y |. Consequently every trial satisfies
+
+                                 |V | (Ek (n)/H − ⌈N/l⌉) ≤ C − S(w).
+                                                                             √
+A nonnegative score also requires |V |Ek (n) ≤ N H. In particular for l = o( N/H) there can be
+no missed class.
+    Replace the tag interval length on page 5 by ⌊L/32⌋. All preceding asymptotic estimates persist,
+since this changes only a constant in the tag size bound. For any list contained in this B, every
+residue between L/4 and L/3 is missed modulo L. Indeed 2u − v lies between −L/32 and L/16 and
+u + v < L/16 for the available representatives. Since L is polylogarithmic, these lists have strictly
+negative scores for large N . This includes the list recovering all of B on page 6. Lists meeting
+other residues are not covered by this rejection argument.
+
+
+
+
+                                                    7
+

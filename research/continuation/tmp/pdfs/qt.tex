@@ -1,0 +1,22 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\renewcommand{\mathsf}[1]{\mathrm{#1}}
+\begin{document}
+\input{../../SPARSE_COUNTING.tex}
+\input{../../audit/sparse/greedy_entropy.tex}
+\input{../../audit/sparse/greedy_global.tex}
+\input{../../audit/sparse/fractional_entropy.tex}
+\input{../../MATCHING_COUNT.tex}
+\input{../../ENTROPY_SCALES.tex}
+\input{../../QUADRATIC_TEST.tex}
+\begin{thebibliography}{99}
+\bibitem{small} Working paper on small sets.
+\bibitem{KP} Kwan and Pham, arXiv:2610.10233v2.
+\end{thebibliography}
+\end{document}

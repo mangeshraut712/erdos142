@@ -1,0 +1,75 @@
+\section{Several shift sizes at the same optimizer}
+\label{ph:twoshifts}
+
+Keep the hypotheses and notation of the applications of
+Section~\ref{ph:odd}. Take any two bounds
+\[
+       0<\theta_-\le\theta_+\le w^{-6}/4 .
+\]
+The same choice of $P$, label reference, physical center and target
+variance $v$ works for every $\theta\in[\theta_-,\theta_+]$.
+Use the physical variance $v-\theta$ and a separate experiment for
+each $\theta$. The index $i$, conditional shifts and comparison
+posterior may vary. In the lattice case it suffices to assume
+\begin{equation}\label{ph:tworad}
+                        R\le\sqrt{\theta_-}\,w^{-9}.
+\end{equation}
+
+Indeed take step $\theta_+$ in both ranges of the optimization.
+Each narrower variance change lies within the same later ranges.
+One adjacent pair of ranges and one earlier approximate optimizer
+therefore suffice. For each $\theta$ the posterior variance
+$v'=(\theta^{-1}+i/s)^{-1}$ lies in $[\theta/2,\theta]$.
+In the lattice proof of Section~\ref{ph:odd},
+$24R^2/\theta\le24w^{-18}\le w^{-16}$, and
+$2R^2+2w^6R^2\le w^{-16}$. These are precisely the two radius
+checks in that proof. Thus the stated conclusions hold on the
+whole interval. The optimizer is chosen before any application
+of the posterior theorem, with no joint measurability assumption
+on the subsequent choices.
+
+\paragraph{A localized posterior.}
+Fix one of the shift sizes and a measurable set $E$ with
+$\Pr(T\notin E)\le\rho\le.01$. There is a history and a conditional
+law $\widehat\sigma$ supported on $E$ for which
+\begin{align*}
+ D(\widehat\sigma\mid\tau_i^0)&\le3\cdot10^7Hu\log w,\\
+ {\mathbb E}_X\operatorname{Var}_{\widehat\sigma}Q(X+t)
+                     &\le300\zeta b,\\
+ {\mathbb E}_X\left(\int Q(X+t)\,d\widehat\sigma(t)\right)^2
+                     &\ge(1-300\zeta)b .
+\end{align*}
+In the lattice case one can replace $b$ by $b_*$ at the cost
+of increasing $300$ to $301$.
+
+Indeed the deficit below $e^\delta b$ of the retained second
+moment has mean at most $65\zeta b$. The mean divergence is at
+most $6\cdot10^6Hu\log w$, and the mean mass of $E^c$ is at most
+$\rho$ by \eqref{ph:mix}. Markov's inequality gives a realization
+where each quantity is at most four times its bound. This also
+works for $\rho=0$. Write $p=\sigma_C(E)\ge.96$ and condition
+$\sigma_C$ on $E$ to obtain $\widehat\sigma$. The divergence of a
+mixture of the two restrictions is their mean divergence less
+the binary entropy. Thus
+\[
+   pD(\widehat\sigma\mid\tau_i^0)
+            \le D(\sigma_C\mid\tau_i^0)+\log 2 .
+\]
+By convexity of squared norm the mean deficit over the two
+restrictions is at most the original deficit. Both new deficits
+are nonnegative by \eqref{pr:physical}, and each dominates the
+corresponding integrated variance. This proves the claim.
+
+For ordinary or lattice Gaussian shifts in dimension $d$, one
+may take $E$ to be the centered Euclidean ball of radius
+$M\sqrt\theta$ provided
+\[
+          2^{1+d/2}e^{-M^2/4}\le .01 .
+\]
+Indeed the exponential moment of $|T|^2/(4\theta)$ equals
+$2^{d/2}$ in the continuous case and acquires the additional factor
+$\Theta_{2\theta}(0)/\Theta_\theta(0)\le2$ on the lattice.
+This localization only uses the mixture identity for the original
+posteriors. Conditioning a single posterior need not preserve that
+identity.
+

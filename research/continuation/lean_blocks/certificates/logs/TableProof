@@ -1,0 +1,7 @@
+checking TableProof
+Signed.Fast.signedCredit {C : Chart} {n : ℕ} {v : ℝ} (h : Earlier C n) (hv : -1 < v ∧ v < 1) (z s : ℕ)
+  (hz : cut v 0 = micro z) : unit (n + 5) * ↑(Scalar.negative z s) ≤ ∫ (w : ℝ) in -micro s..0, PSlice C n v w
+'Signed.Fast.formulaExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Fast.checkG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Fast.tableLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Fast.signedCredit' depends on axioms: [propext, Classical.choice, Quot.sound]

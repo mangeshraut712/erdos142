@@ -1,0 +1,35 @@
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+'BalancedReturn.large_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalancedReturn.exact_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalancedReturn.build_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalancedReturn.return_to_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalancedReturn.failed_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalancedReturn.bound_of_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalancedReturn.for_each_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalancedReturn.all_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+def BalancedReturn.Bound : ℕ → ℕ → Prop :=
+fun k E =>
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (N : ℕ) in atTop,
+        have Y := log (log ↑N);
+        c * (Y / log Y) ^ (1 + log 2 / log ↑E) ≤ log (↑N / ↑(extremalNumber k N))
+BalancedReturn.all_lengths (k : ℕ) (hk : 3 ≤ k) : ∃ E, 2 ≤ E ∧ Bound k E
+       78.49 real         5.99 user        14.52 sys
+          4427890688  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              272244  page reclaims
+              666572  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               44982  voluntary context switches
+              692703  involuntary context switches
+            36469916  instructions retired
+            24602864  cycles elapsed
+             1638832  peak memory footprint

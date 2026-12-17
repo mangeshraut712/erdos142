@@ -1,0 +1,29 @@
+import PowerVariation
+import PowerLevels
+import Mathlib.Analysis.Real.Sqrt
+open Finset Smoothing
+#check sum_mul_sq_le_sq_mul_sq
+#check sq_sum_le_card_mul_sum_sq
+#check Real.sq_sqrt
+#check Real.sqrt_mul_self
+#check div_mul_cancel₀
+#check Fintype.sum_equiv
+#check Equiv.addLeft
+#check Equiv.addRight
+#check Finset.sum_lt_sum
+#check Finset.sum_le_sum_of_subset_of_nonneg
+#check Fintype.sum_nonneg
+#check Fintype.sum_ite_eq
+#check Fintype.sum_pos_iff_of_nonneg
+#check Equiv.subLeft
+#check Finset.sum_pos'
+#check Finset.single_le_sum
+#check Finset.sum_comm
+#check Finset.sum_mul_sum
+#check mul_self_le_mul_self
+#check Finset.sum_div
+#check sq_sum_le_card_mul_sum_sq
+#check Equiv.trans
+#check div_le_div_iff₀
+#check Finset.sum_pos
+

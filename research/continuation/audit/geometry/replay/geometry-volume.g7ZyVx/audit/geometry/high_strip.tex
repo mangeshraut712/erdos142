@@ -1,0 +1,253 @@
+\section{A second use of the strip in the torus construction}
+\label{geom:sec}
+We give a refinement of the construction in the 13 December working
+paper \emph{Convex envelopes and ordered lifts in a torus construction
+for three-term progressions}, here denoted by CE. References of the form
+CE~(5a) use the corrected text at commit \texttt{61362eb}. The proof
+uses its block, envelope and interpolation lemmas, with one change of
+input and a new finite comparison. The coefficient concerns the
+construction side only.
+
+\begin{theorem}\label{geom:theorem}
+Let $\lambda=560675/10^6$. For every sufficiently large integer $N$,
+\[
+ E_3(N)=\log\frac{N}{r_3(N)}
+ \le \sqrt{8\log(1/\lambda)}\,\sqrt{\log N},
+ \qquad
+ 2.1514903931<\sqrt{8\log(1/\lambda)}<2.1514903932 .
+\]
+\end{theorem}
+
+\paragraph{Two inputs for one floor.}
+In CE the circle is $\mathbb R/4\mathbb Z$, with probability measure.
+The block families are indexed by $v\in[-1,1]$.
+For every modular midpoint $x+z=2y$ with real midpoint indices,
+the potentials satisfy
+\begin{equation}\label{geom:convex}
+  f(x)+f(z)-2f(y)\ge \|x-z\|_{\mathrm{tor}}^2 .
+\end{equation}
+The norm uses shortest coordinate distances. The last coordinate of a
+block belongs to $[0,3)$ and no such triple has endpoint sum equal
+to twice the middle coordinate plus four in that coordinate. The
+unrestricted sets $F_j$ only need \eqref{geom:convex}.
+The input $T_j$ is the modified cut~0 of CE, with core $T_j^-$.
+Keep the ordinary cut~1 family $Z_j$ and construct another family
+$\widehat Z_j$ for $j\ge4$ on exactly the same earlier inputs
+$T_{j-1},F_{j-2}$. Both have the cut $V(t)=0.564+1.414t$.
+For $\widehat Z_j$ use the modification of CE, \S5, only in the bands
+\[
+ 0.022\le h=2-V(t)<0.19168,
+ \quad\text{equivalently}\quad 0.88<t\le1
+ \quad\text{on the low side }t<1.
+\]
+Here $t$ denotes the last coordinate of $Z_j$. Both endpoints in $h$
+are multiples of $10^{-5}$. Keep the deletion within
+$e=10^{-18}$ of every selected band boundary, on both sides.
+In particular the low input in an active band uses the core, the free
+input uses the translation of CE, and the additional region is exactly
+CE~(8b) with this outer cut.
+
+The argument of CE, \S5, applies because the inner cut is still
+$0.492+1.497s-0.080t$ at inner coordinate $s$.
+The estimates for the outer cut use $t>0.78$ on the active portion
+and $2(2-0.2424)-\max V>1$, both valid here.
+The exterior intervals on which the modification is inactive are
+treated as single bands. In each band all translations used in the
+midpoint proof are affine. Across distinct bands the deleted gaps give
+a positive lower bound for the quadratic defect in $h$. Thus
+$\widehat Z_j$ has the block property with the same type of uniform
+bound on its potential. The families $Z_j$ and $\widehat Z_j$ have
+identical slices for $t>1$.
+
+In the construction of $F_{j+1}$ use $\widehat Z_j$ in the high part
+$H$ only. Keep $Z_j$ everywhere in
+$Y=L\cup Q\cup Q_+\cup Q'$ with the deletions of CE.
+This separation of the inputs keeps the low windows in the convex
+envelope argument intact.
+
+\begin{lemma}\label{geom:separation}
+The resulting set satisfies \eqref{geom:convex}.
+\end{lemma}
+\begin{proof}
+Use CE~(8) with the corresponding input potentials, increasing their
+common bound if needed. Triples inside $H$ or inside $Y$ use a single
+input each. A center in $H$ with at least one endpoint in $Y$ is
+handled by the additive constant on $Y$. If both endpoints are high
+and the center is in $Y$, the cut $U(r)=0.676+1.169r$ forces
+$t_x+t_z=2\tau_y+4$, where $\tau_y=t_y\bmod 2$. Indeed
+$t_x+t_z\ge 2U(\omega_y)>2\tau_y$, and the sum is below six.
+Then $\tau_y<1$ and $t_x,t_z>1$. Both endpoint slices agree with
+the ordinary $Z_j$, so its wrap exclusion still gives the contradiction.
+
+It remains to consider $x,y\in Y$, $z\in H$. For $x\in L$ the
+argument of CE uses only $w_z\ge1+e$, where $w$ is the outermost
+coordinate. For $x\in Q'$ it forces $t_z>1$.
+For $x\in Q$ or $Q_+$ put $r=\omega_x$, $b=w_z-2$, $a=\tau_x$
+and $v=t_z$. The original congruences give
+\[
+ r+b=2\omega_y,\quad a+v=2\tau_y,\quad
+ a\ge U(r)-1,\quad v\ge U(b).
+\]
+The only change of membership to check is $0.88<v<1$.
+If the second envelope sum $\Phi_y$ in CE were positive, its support
+would require $\tau_y<1/2$. We would then have
+\[
+ 0.44\le\tau_y<1/2,\qquad
+ \omega_y\le (\tau_y-0.176)/1.169.
+\]
+Every listed plane $A+Br+Ct$ of CE, \S3, has $B\ge0$.
+Using the coefficients in their original units, the minimum of
+\[
+ 1.414t-0.436 - A - B(t-0.176)/1.169 - Ct
+\]
+over the 31 rows and $t\in\{0.44,0.50\}$ is
+$412791/292250000$. By affinity the planes are below
+$D(t)=1.414t-0.436$ throughout this region.
+At $y$ the ordinary window gives $\sigma_y\ge D(\tau_y)$,
+so $\Phi_y=0$. The comparison for $Q$ follows from
+$\Phi_x\ge0$, and the $p=0$ hinge at $x\in Q_+$ still contributes
+at least $10^{-6}$. All other bounds in the mixed case are unchanged.
+\end{proof}
+
+\paragraph{An extra integral in the scalar comparison.}
+Write $S=10^9$ and $\mu=\lambda+10^{-9}$. Use $X,Z,R$ for the
+comparison profiles and scalar of CE, \S7, recomputed below.
+The target of the core is $X-B_-$ with $B_-$ defined by CE~(10e)
+and the preceding paragraph there, using the new $\lambda$.
+For $0.88\le t\le1$ put
+\[
+ \mathcal D(t)=\tfrac12\int_{1-h}^1B_-(t,s)\,ds,\qquad
+ W(t)=1+\frac{t-0.676}{1.169},\qquad h=1.436-1.414t.
+\]
+Let $\mathcal E_\mu(h,t)$ denote CE~(10d) with $\mu$ in its denominator.
+In explicit terms, set
+\begin{align*}
+ G_h(u)&=\tfrac12(0.284+0.035h)u^2+0.22u^3+\tfrac{11}{240}u^4,\\
+ x&=0.38097-1.097h-0.080t,\qquad p=0.216-0.8h,\\
+ \mathcal E_\mu(h,t)&=
+ \frac{S(h-0.00002)}{8\mu(0.784-0.697h)}
+       \bigl(G_h(x)-G_h(x-p)\bigr).
+\end{align*}
+In the active slices the normalized comparison for
+$\widehat Z_j$ improves on that for $Z_j$ by at least
+$(\mathcal E_\mu-\mathcal D)/\mu$ before boundary losses.
+Indeed the lower estimate for the core input replaces the integrand
+$X$ by $X-B_-$ on $[1-h,1]$, and the translation of the free input
+preserves its mass. The strip integral uses $T_{j-2}$ via CE~(10c).
+This argument compares two prescribed lower integrals, without
+subtracting a lower estimate for any actual removed set.
+Inside $H$ the admissible parameter $b$ has
+$-1<b\le(t-0.676)/1.169$ before the gap at $w=1$.
+The lengths in $b$ and $t$ each carry the circle factor $1/4$.
+Thus the additional scalar credit before gaps is
+\begin{equation}\label{geom:bonus}
+ \frac1{16\mu}\int_{0.88}^1 W(t)
+      \bigl(\mathcal E_\mu(h,t)-\mathcal D(t)\bigr)\,dt.
+\end{equation}
+
+\paragraph{Two rational lower estimates.}
+First split the integral into intervals
+$[t,u]=[i/1000,(i+1)/1000]$, $880\le i<1000$.
+Write $h_0=h(u)$, $h_1=h(t)$. In the prefactor of $\mathcal E_\mu$
+and in $G$ use $h_0$. For the arguments use
+$x_0=0.38097-1.097h_1-0.080u$ and $p_0=0.216-0.8h_1$.
+These give a lower bound by monotonicity of the prefactor and of
+$G_h(x)-G_h(x-p)$ in $h,x,p$ for $0<p\le x$.
+For $\mathcal D$ extend its interval to $[1-h_1,1]$.
+The remaining integral of $B_-$ is affine in its first argument on
+this grid cell, so the larger endpoint integral bounds it above.
+The lower difference is positive on every interval. Use $W(t)$ for the
+width throughout. The resulting sum has integer part $2547$.
+
+Independently take $b_i$ to be the lower strip integer of CE, \S6,
+evaluated with outer cut~1 at $i/1000$ and rate $\lambda$.
+Direct trapezoids of the bilinear $B_-$ in its second variable give
+\[
+ \mathcal D(t)\le
+ \max_{88\le j\le100}\tfrac12\int_0^1B_-(j/100,s)\,ds
+ =\frac{49293493}{4000}<12324 .
+\]
+The curvature bound of CE, \S8, applies with
+$|h'|=1.414$ since $0.297\cdot1.414>0.080$.
+The chord loss is at most $0.132 S(1.5)^2/(8\cdot1000^2)$.
+Changing $\lambda$ to $\mu$ in the strip costs less than one
+unit, so a common allowance of $40$ suffices.
+Replacing the strip by this lower chord leaves a positive difference
+even at its endpoint minima. Therefore \eqref{geom:bonus} is at least
+\[
+ \sum_{i=880}^{999}
+ \frac{(i+493)\bigl(b_i+b_{i+1}-2(12324+40)\bigr)}
+      {32000\cdot1169\,\mu}>2570 .
+\]
+We use only $2500$ in the comparison.
+
+\paragraph{Finite verification and transfer.}
+At each simultaneous update in CE, \S7, use the present value of
+$\lambda$ everywhere, and add $2500$ to the scalar before subtracting
+$320$. Keep the two profile updates unchanged. The iteration
+only generates a candidate witness. The required inequalities are
+checked on the state after 40 updates, using the same addition on
+the final evaluation. The two programs give
+\[
+ \begin{array}{c|r}
+ R &801742426\\
+ M=\lfloor R/\lambda\rfloor&1429959291\\
+ \text{credit from CE (10a)}&555829\\
+ \text{cost from CE (10b)}&105935\\
+ \text{sum of cut 0 strip integers}&4028225416\\
+ \text{four times the total core charge}&1270894350
+ \end{array}
+ \quad
+ \begin{array}{c|r}
+ \text{target}&\text{minimum margin, floored}\\
+ X&434\\
+ Z&456\\
+ R&449
+ \end{array}
+\]
+The same checks give positivity, the bounds $2S,1.7S,S/10$ on
+values and absolute slice and parameter slopes, the three one-sided
+comparisons of CE~(12), and both affine or quadratic integrand bounds.
+Consequently the earlier interpolation and quadrature losses
+$149399/400$ and $25625/96$ still apply. These leave a surplus
+greater than $60$ in each comparison. The rate and gap losses are
+less than $10$ in total. Indeed the added cut uses fewer than
+$24241$ boundary points with slope $1.414$ and gap radius $10^{-18}$,
+so its discarded length is below $10^{-12}$. Even doubling the
+common gap allowance in CE, \S9, gives
+$200\cdot10^{-12}\cdot2S<1$. The extra integral already uses $\mu$.
+All earlier rate adjustments decrease in their upper bounds as
+$\lambda$ increases, using $M\le2S$.
+
+With $c=10^{-12}$ the initial estimates of CE, \S6, therefore
+start the same induction. At each step form $Z_j$ and $\widehat Z_j$
+from earlier inputs before forming $F_{j+1}$.
+Only the ordinary $Z_j$ is used on the deleted low slices.
+It follows that $|F_j|\ge c\mu^j$ and the potential height is at most
+$\exp(O_e(j))$. The integer transfer in CE, \S10, applies verbatim.
+For clarity, take $d=\lfloor(\log N)^{1/4}\rfloor$ and take $q$ to be
+a nearest integer to $\sqrt{2\log N/\log(1/\mu)}/d$.
+With $D=qd$ and $\delta=N^{-1/D}$, a random torus increment
+$\alpha$ has probability at most $(N-1)(\delta/2)^D<1$ of leaving
+some $2h\alpha$, $1\le h<N$, within distance $\delta$ of zero
+in every coordinate. Choose a good increment. A band of width
+$\delta^2/3$ of the sum potential on $F_d^q$ has measure at least
+$c^q\mu^D/(1+3q\exp(O_e(d))/\delta^2)$.
+Translation averaging gives at least $N$ times this many hits.
+Equation~\eqref{geom:convex} excludes a progression of hits.
+Rounding $D$ costs $O(1)$ in the optimized exponent, giving
+\[
+ E_3(N)\le\sqrt{8\log(1/\mu)\log N}+O_e((\log N)^{1/4}).
+\]
+The strict inequality $\mu>\lambda$ absorbs the remainder eventually.
+The decimal interval in Theorem~\ref{geom:theorem} follows by
+bounding the logarithmic series as in CE, \S11.
+
+\paragraph{Scope of verification.}
+The local replay \texttt{high\_replay.sh} compares the Python and
+C++17 integer calculations with \texttt{high\_witness.json}.
+The source digests in \texttt{high\_cert.py} pin the earlier
+inputs. The mixed-slice proof, the induction and the transfer are
+written arguments. They have no Lean certification here.
+The construction gives no upper estimate for $r_3(N)$, no
+uniform supersaturation theorem and no asymptotic equivalent.

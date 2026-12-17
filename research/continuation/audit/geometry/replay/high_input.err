@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/path/to/erdos142/.verification-runs/erdos142-private-20261214/audit/geometry/high_input_cert.py", line 265, in <module>
+    else: print(json.dumps(compute(),indent=2,sort_keys=True))
+                           ~~~~~~~^^
+  File "/path/to/erdos142/.verification-runs/erdos142-private-20261214/audit/geometry/high_input_cert.py", line 258, in compute
+    **rectangle_checks(X,M))
+      ~~~~~~~~~~~~~~~~^^^^^
+  File "/path/to/erdos142/.verification-runs/erdos142-private-20261214/audit/geometry/high_input_cert.py", line 125, in rectangle_checks
+    assert strip_gap>0
+           ^^^^^^^^^^^
+AssertionError

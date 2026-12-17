@@ -1,0 +1,318 @@
+% Private fragment after dual_powers.tex.
+\section{A free paraboloid with hereditary sumset bounds}
+\label{sec:paraboloid-spread}
+
+This construction tests the absolute sumset input to the spectral
+arguments. It also puts a lower limit on the number of powers
+needed from that input. Its size is on the classical Behrend scale.
+It does not attain a fixed fraction of the extremal size.
+
+\begin{theorem}\label{pb:main}
+There are absolute constants $c,C>0$ such that for every
+sufficiently large $N$ there is a three-term progression-free
+set $Y\subseteq[0,N)$ with
+\begin{align}
+ L_Y:=\log(N/|Y|)
+     &=\big(2\sqrt{2\log2}+o(1)\big)\sqrt{\log N},
+                                           \label{pb:size}\\
+ |S+S|&\ge cN\big(|S|/|Y|\big)^2
+                      \qquad(S\subseteq Y). \label{pb:spread}
+\end{align}
+For its uniform probability $\mu$, on the circle and on the
+dual of every cycle of size $P\ge2N$,
+\begin{equation}\label{pb:spectrum}
+ \log\!\left(N\left|\{|\widehat\mu|\ge e^{-a}\}\right|\right)
+       \ge c\,a\log(1+L_Y/a)
+                \qquad(C\le a\le cL_Y),
+\end{equation}
+where bars on the frequency set denote probability Haar measure.
+\end{theorem}
+
+\begin{proof}
+Let $h$ be a large integer, $d=h^2$, and $q$ a large integer
+with $\log q\sim d(\log2)/2$. Put $b=2q-1$,
+$E=(q-1)(2q-1)/6$, and $H=24h q^2$. We will arrange that
+\begin{equation}\label{pb:fit}
+                   H b^d\le N,\qquad H b^d\sim N.
+\end{equation}
+Write a digit vector as $x\in\{0,\ldots,q-1\}^d$, divided into
+$h$ consecutive blocks of $h$ digits. Let
+\[
+     F(x)=\sum_{i=1}^d x_i^2,\qquad
+     f(x)=\sum_{i=1}^d b^{i-1}x_i+
+       b^d\left(F(x)-\lfloor dE\rfloor+11h q^2\right).
+\]
+Keep only $|F(x)-dE|\le 10h q^2$, together with other restrictions
+below. The height in parentheses then lies in $[0,H)$.
+The encoding is injective and has no nonconstant three-term
+progression. Indeed $f(x)+f(z)=2f(y)$ implies
+$x_i+z_i=2y_i$ in every digit by uniqueness of the base $b$ digits
+of the sum. The heights then force $F(x)+F(z)=2F(y)$ and
+$\|x-z\|_2^2=0$. The same no-carry property shows that the two
+data $x+z$ and $F(x)+F(z)$ are determined by $f(x)+f(z)$.
+
+\paragraph{A comparison of two digit laws.}
+Consider a pair of digits $U,U'$ with values $0,\ldots,q-1$.
+Our first law $K$ gives probability $1/b$ to each $(i,i)$,
+and $1/(2b)$ to each ordered neighboring pair. Its sum is
+uniform on $0,\ldots,b-1$. The matrix of $K$ is positive
+semidefinite, since for a real vector $v$,
+\[
+       b v^\top K v=
+       \tfrac12(v_0^2+v_{q-1}^2)
+       +\tfrac12\sum_{i=0}^{q-2}(v_i+v_{i+1})^2 .
+\]
+The second law $K'$ is the independent uniform pair, also
+positive semidefinite. For $0\le s<b$ write
+\[
+      l(s)=\#\{(i,i'):\ i+i'=s\}=q-|s-q+1|,\qquad
+      w(s)=\frac{b\,l(s)}{q^2}.
+\]
+The sum under $K'$ has likelihood ratio $w(s)$ relative to
+that under $K$. Thus $0<w(s)\le2$ and
+$|w(s+1)-w(s)|\le 2/q$.
+
+
+For a sum vector $s$ and block $B_j$ set
+\[
+        W_j(s)=\frac1h\sum_{i\in B_j}w(s_i),\qquad
+        M_r(s)=\prod_{j=1}^r W_j(s)\quad(0\le r\le h).
+\]
+We retain a set $D$ of vectors satisfying the height condition,
+having all digits in $[1,q-2]$, at least $h/3$ digits in
+$[q/4,3q/4]$ in every block, and
+\begin{equation}\label{pb:mart}
+                        \max_{r\le h} M_r(2x)\le100 .
+\end{equation}
+For a vector $x$ of independent uniform digits the squared
+height fluctuation has expectation at most $d q^4$,
+so failure of the height condition has probability at most
+$1/100$. Endpoint digits cost at most $2d/q$, and the central
+digit condition fails with probability $O(h e^{-c h})$ by
+the binomial tail inequality. Finally
+$\alpha=\mathbb E w(2x_i)=1+O(1/q)$, comparing the average
+on even arguments with that on all arguments by the increment
+bound. Thus $M_r(2x)/\alpha^r$ is a nonnegative martingale
+of initial value one. Since $\alpha^r\le2$ for $0\le r\le h$,
+failure of \eqref{pb:mart} costs at most $2/100$, by stopping
+at the first crossing. In particular $|D|\ge q^d/2$.
+
+\paragraph{A joint law on digit vectors.}
+Choose $m$ uniformly from $6,\ldots,h$. In each of the first $m$
+blocks choose one digit uniformly and independently of all other
+choices. At each chosen digit use $K'$, and at every other digit
+use $K$, with all pairs independent given the choices. Write
+$(X,X')$ for the resulting pair of vectors. Its joint matrix is
+positive semidefinite, by taking tensor products and then averages.
+Every interior digit has marginal probability $2/b\ge1/q$ under
+$K$ and $1/q$ under $K'$. Consequently, for $A\subseteq D$,
+\begin{equation}\label{pb:psd}
+      \Pr(X,X'\in A)\ge\Pr(X\in A)^2\ge (|A|/q^d)^2 ,
+\end{equation}
+using Cauchy--Schwarz for the positive semidefinite form with
+the indicator of $A$ and the constant one.
+
+Conditional on $m$, the sum vector $s=X+X'$ has mass
+$b^{-d}M_m(s)$. Whenever $X\in D$ and a given choice of digits
+can produce $s$, we have
+\begin{equation}\label{pb:good}
+       \min_j W_j(s)\ge c_0,\qquad
+                      \max_{r\le h} M_r(s)\le C_0
+\end{equation}
+for absolute positive constants. Indeed $W_j(2X)$ is bounded
+below by a positive constant by the central digit condition.
+In each block $s_i$ differs from $2X_i$ by at most one except
+at the one possible chosen digit. Hence
+$|W_j(s)-W_j(2X)|\le 2/q+2/h$. The relative changes of the
+factors are $O(1/h)$ and their accumulated product is bounded.
+
+
+\paragraph{The height coordinate.}
+Fix any $s$ satisfying \eqref{pb:good}. In a first block
+$j\le m$, conditional on this $s$ and $m$, the chosen
+coordinate $i$ has probability $l(s_i)/\sum_{u\in B_j}l(s_u)$.
+Given $i$, its ordered pair is uniform among the $l(s_i)$
+possibilities, and the other coordinates use $K$ conditioned
+on their sums. Thus if $D_j$ is the signed difference at the
+chosen coordinate,
+\begin{equation}\label{pb:atom}
+       \Pr(D_j=v\mid s,m)
+                 \le\frac{h}{\sum_{u\in B_j}l(s_u)}\le C/q.
+\end{equation}
+Put $T_j=D_j^2-\mathbf1_{\{s_i\ {\rm odd}\}}$. These variables
+are nonnegative integers because $D_j$ has the parity of $s_i$.
+Also $T_j\le q^2$. The blocks are independent given $s,m$,
+and the law of a chosen block depends on $s$ but otherwise
+is the same for every $m\ge j$. We can therefore use a single
+independent sequence $T_1,\ldots,T_h$ for all the conditional
+computations with this $s$. Since every unchosen difference
+has square equal to the parity of its sum,
+\[
+          2(F(X)+F(X'))-\sum_i s_i^2
+                =\sum_i \mathbf1_{\{s_i\ {\rm odd}\}}
+                                  +\sum_{j=1}^m T_j .
+\]
+
+For every integer $u$,
+\begin{equation}\label{pb:six}
+        \Pr(T_1+\cdots+T_6=u)\le C'/q^2 .
+\end{equation}
+Indeed $D_1^2+\cdots+D_6^2$ must belong to
+$\{u,\ldots,u+6\}$. Each vector of six differences has
+probability $O(q^{-6})$ by \eqref{pb:atom}. To bound the number
+of vectors, let $r(t)$ count triples in $[-q,q]^3\cap\mathbb Z^3$
+of squared norm $t$. For each $v$,
+$\sum_t r(t)r(v-t)\le \sum_t r(t)^2$. The last sum counts pairs
+of triples of the same norm, and is $O(q^4)$ by the following
+elementary argument. Their difference $u'$ and sum $v'$ are
+orthogonal integer vectors of maximum norm at most $2q$, and
+determine the pair. For $u'=0$ there are $O(q^3)$ possibilities.
+Otherwise write $u'=a w$ with $a$ a positive integer and $w$
+primitive, and put $b'=\|w\|_\infty$. There are $O((b')^2)$
+choices of $w$ and at most $2q/b'$ choices of $a$. A coordinate
+with absolute value $b'$ determines the corresponding coordinate
+of $v'$ from the other two. Modulo $b'$ these other two
+coordinates lie in the kernel of a surjective linear map to
+$\mathbb Z/b'\mathbb Z$, since $w$ is primitive. There are
+$b'$ possible residue pairs and $O((q/b')^2)$ lifts per pair.
+This gives $O(q^2/b')$ choices for $v'$. Summing the product
+of the three bounds over $1\le b'\le 2q$ gives $O(q^4)$,
+as required.
+
+
+Let $R_m=T_7+\cdots+T_m$ with $R_6=0$. The expected number
+of $m\in[6,h]$ with $R_m$ in any fixed interval of length
+$6q^2$ is $O(1)$. In fact by \eqref{pb:atom} some absolute
+$\eta>0$ gives $\Pr(T_j\ge\eta q^2)\ge1/2$ for every $j$.
+On entering the interval it therefore takes in expectation
+at most $2(1+\lceil6/\eta\rceil)$ more trials to leave it,
+allowing further deterministic successful trials past $h$
+if needed. Nonnegativity prevents a return. Independence from
+the first six terms and \eqref{pb:six} now give
+\[
+ \sum_{m=6}^h\Pr(T_1+\cdots+T_m=u)
+       \le (C'/q^2)\sum_{m=6}^h\Pr(R_m\in[u-6q^2,u])
+       \ll q^{-2}.
+\]
+Multiplying by $b^{-d}M_m(s)/(h-5)$ inside the sum and using
+\eqref{pb:good} shows that each pair of values of
+$X+X'$ and $F(X)+F(X')$ arising with $X\in D$ has
+unconditional probability $O(1/(h q^2 b^d))$. Here the
+restriction $X\in D$ is needed only to ensure \eqref{pb:good}
+for its sum vector. For a fixed such vector the estimate used
+the full untrimmed conditional law.
+
+For $Y=f(D)$ and $S=f(A)\subseteq Y$, the probability in
+\eqref{pb:psd} is therefore at most $C|S+S|/(h q^2 b^d)$,
+using uniqueness of the sum data on $D$. Since $|Y|\ge q^d/2$,
+this proves \eqref{pb:spread} subject to \eqref{pb:fit}.
+To arrange that fit, choose $h$ nearest to
+$(2\log N/\log2)^{1/4}$, and take the largest integer $q$
+with $24h q^2(2q-1)^d\le N$. The real root satisfies
+$\log q\sim d(\log 2)/2$ with $q$ replaced by that root,
+by taking logarithms and using $d\sim\sqrt{2\log N/\log2}$.
+Rounding down changes the product by a factor $1+o(1)$.
+Finally
+\[
+       L_Y=d\log2+2\log q+\log h+O(1)
+          =\big(2\sqrt{2\log2}+o(1)\big)\sqrt{\log N}.
+\]
+
+
+\paragraph{Many large coefficients.}
+For $1\le i\le d$ and every retained $x$,
+$\{b^{-i}f(x)\}\in[0,1/2]$. If $x_i\in[q/4,3q/4]$
+then the sine of $2\pi b^{-i}f(x)$ is at least $1/2$
+for large $q$. Take a uniform $\ell$-subset $I$ of the digits,
+$1\le\ell\le d/6$, with independent fair signs $\sigma_i$
+on $I$, and form
+\[
+        \xi=\sum_{i\in I}\sigma_i b^{-i}\pmod 1 .
+\]
+Write $e(u)=\exp(2\pi i u)$. Averaging the quantity
+$e(-\sum_{i\in I}\sigma_i/4)\widehat\mu(\xi)$ over the signs
+first gives the mean over retained $x$ of
+$\prod_{i\in I}\sin(2\pi b^{-i}f(x))$. All factors are
+nonnegative, and at least $d/3$ of the digits of each $x$
+are central. On further averaging over $I$, the result is at
+least $12^{-\ell}$ by sampling without replacement. Hence a
+fraction at least $\delta_\ell=12^{-\ell}/2$ of the
+$2^\ell\binom d\ell$ choices have Fourier modulus at least
+$\delta_\ell$. All the associated frequencies are distinct
+and separated by at least $b^{-d}$, by positional uniqueness
+for digits $-1,0,1$ when $b>3$.
+
+On the circle each such coefficient gives an interval of
+length at least $c\delta_\ell/N$ on which the modulus is at
+least $\delta_\ell/2$, by the $2\pi N$ derivative bound.
+These intervals may be taken disjoint. For finite grids a
+sampling argument gives the corresponding measure bound.
+Let $M=\lfloor 2N/3\rfloor$ and write
+\[
+ F_m(\xi)=m^{-1}\left|\sum_{v=0}^{m-1}e(v\xi)\right|^2,
+           \qquad K_M=2F_{2M}-F_M .
+\]
+Set $g(\xi)=e(-\lfloor N/2\rfloor\xi)\widehat\mu(\xi)$.
+Its frequencies have absolute values at most $N/2$, so
+\[
+       g(\xi)=P^{-1}\sum_{t=0}^{P-1}g(t/P) K_M(\xi-t/P).
+\]
+Indeed the Fourier coefficients of $K_M$ are one through
+absolute frequency $M$ and zero at and above $2M$, and
+$N/2+2M<P$, excluding all aliases. The average absolute
+weight is at most three by the two nonnegative kernels,
+whose grid averages are each one. The total absolute weight
+at circular distance greater than $R/N$ is $O(1/R)$ for
+$R\ge1$, using $F_m(u)\le1/(4m\|u\|_{\mathbb R/\mathbb Z}^2)$
+away from zero and summing inverse squares.
+
+
+Take $R=C_1/\delta_\ell$ for a sufficiently large absolute
+constant. If $|g(\xi)|\ge\delta_\ell$, the total absolute
+contribution of terms in this neighborhood with
+$|g(t/P)|\ge\delta_\ell/8$ is at least $\delta_\ell/4$.
+Since each weight is $O(N/P)$, there are at least
+$c\delta_\ell P/N$ such grid points. For all
+$\ell\le c_2 d$ with $c_2$ sufficiently small the neighborhoods
+are disjoint, since $N/b^d\asymp h q^2$ and
+$\log q\sim d(\log2)/2$.
+
+In both settings it follows that
+\[
+ N\left|\{|\widehat\mu|\ge\delta_\ell/8\}\right|
+        \ge c_3\,\delta_\ell^2 2^\ell\binom d\ell
+                  \qquad(1\le\ell\le c_2d).
+\]
+Thus the log measure with the factor $N$ is at least
+$\ell\log(d/\ell)-O(\ell)$ at level $C_2\ell$, for a
+large enough absolute $C_2$. Taking
+$\ell=\lfloor a/C_2\rfloor$ and decreasing $c_2$ if needed
+gives \eqref{pb:spectrum}, since $L_Y\asymp d$.
+\end{proof}
+
+\paragraph{What the example precludes.}
+For every fixed $\epsilon>0$, the normalized law on each
+$S\subseteq Y$ of size at least $\epsilon |Y|$ obeys the same
+physical input with absolute constants depending only on
+$\epsilon$, since \eqref{pb:spread} applies to all subsets of
+$S$. It therefore has the paired spectral and moment bounds
+of Section~\ref{ps:sec} with $L_Y$ in place of $L$ and
+$O_\epsilon(1)$ in place of $J$. On prime cycles
+$2N\le P\le 8N$ the character gap follows as in
+Section~\ref{smx:sec}, so the same pointwise upper and lower
+estimates hold there. The absolute-constant dual relations
+of \eqref{dp:general} hold on those cycles as well. Yet
+$Y$ has only diagonal solutions of $x+z=2y$, even on these
+cycles, and hence no nonconstant progressions of any length.
+By \eqref{pb:spectrum} at a fixed large level,
+\[
+       \log(N\|\mu^{*s}\|_2^2)\ge c\log L_Y-C s .
+\]
+Thus under \eqref{pb:spread} alone, bounded log moments in
+general require at least order $\log L_Y$ summands. The
+upper bound from the paired descent has exponent
+$\log 2/\log(4/3)$ on this logarithm. The example rules out
+deducing positive short progression counts from these
+dispersion bounds alone. It leaves open the effect of the
+exact size requirement relative to $r_k(N)$.
+

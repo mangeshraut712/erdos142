@@ -1,0 +1,20 @@
+PowerLevels.lean:18:53: error: could not synthesize default value for parameter 'hs' using tactics
+PowerLevels.lean:18:53: error: Tactic `aesop` failed, failed to prove the goal. Some goals were not explored because the maximum rule application depth (30) was reached. Set option 'maxRuleApplicationDepth' to increase the limit.
+Initial goal:
+  t b : ℝ
+  I : Set ℝ := Set.uIoc 0 1
+  ⊢ volume I ≠ ⊤
+Remaining goals after safe rules:
+  t b : ℝ
+  I : Set ℝ := Set.uIoc 0 1
+  ⊢ volume I ≠ ⊤
+PowerLevels.lean:19:2: error: Type mismatch: After simplification, term
+  IntegrableOn.indicator h measurableSet_Iic
+ has type
+  @IntegrableOn ℝ ℝ Real.measureSpace.toMeasurableSpace PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    NormedAddCommGroup.toENormedAddCommMonoid.toContinuousENorm ((Set.Iic t).indicator fun x => b) (Set.Ioc 0 1) volume
+but is expected to have type
+  @IntegrableOn ℝ ℝ Real.measurableSpace PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    NormedAddGroup.toENormedAddMonoid.toContinuousENorm (fun z => if z ≤ t then b else 0) (Set.Ioc 0 1) volume
+'PowerPaths.threshold_mass' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PowerPaths.level_choice' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

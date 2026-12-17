@@ -1,0 +1,274 @@
+\section{The rank in the local Gaussian inverse}
+\label{ph:rankbarrier}
+
+The factor $H$ in the added dimension bound of
+Proposition~\ref{gi:inv} is necessary if one uses just its local
+hypotheses. This remains true for a constant multiple of an
+indicator with source mean tending to one, on a one-dimensional
+source lattice. We allow substantially more logarithmic volume
+loss than in that proposition or in \eqref{ph:pricevol}.
+
+\paragraph{Theorem.}
+For all sufficiently large integers $L$, take $H=10^6L^2$.
+There exist a source $\Lambda=N^{-1}\mathbb Z$ and a function
+$0\le f\le3$ proportional to an indicator, meeting
+\eqref{gi:trigger} with
+\[
+       \mathbb E_{{\cal G}_1^\Lambda(0)} f=1+o(1).
+\]
+Consider any full lattice $\Gamma$ in a Euclidean space of
+dimension $q\le L^{15}$ and any homomorphism $J:\Gamma\to\Lambda$
+satisfying
+\begin{align}
+ &\lambda(\Gamma)\ge L^{4600},\qquad
+        \det\Gamma\le e^{L^{50}}/N,\label{ph:rkhost}\\
+ & |Jx|\le |x|,\qquad
+   x\in\ker J\setminus\{0\}\ \Longrightarrow\ |x|\ge1 .
+                                                        \label{ph:rkmap}
+\end{align}
+If for any $z\in\Lambda$, center $c$ and $g\ge .01$,
+\[
+        \mathbb E_{X\sim{\cal G}_1^\Gamma(c)} f(z+JX)\ge e^g ,
+\]
+then $q\gg H g$ with an absolute implicit constant.
+
+The example uses no prohibition on progressions. The theorem
+restricts the possible strengthening of a local inverse. It
+leaves open a savings in an iteration using additional arithmetic
+information.
+
+\subsection{A central interval on a product of circles}
+
+Use the circle $\mathbb T=\mathbb R/\mathbb Z$ and let
+\[
+ S_n(x)=n^{-1/2}\sum_{j=1}^n\cos(2\pi x_j),\qquad
+ I_n(x)=1_{\{|S_n(x)|\le1/2\}},\qquad
+ p=\frac1{\sqrt\pi}\int_{-1/2}^{1/2}e^{-s^2}\,ds .
+\]
+In particular $.4<p<.6$, by bounding the exponential below by
+$e^{-1/4}$ and above by one. Under product Haar measure the
+summands are independent with mean zero and variance $1/2$.
+The central limit theorem gives convergence of $S_n$ in law to
+the Gaussian of density $\pi^{-1/2}e^{-s^2}$. Its distribution
+function is continuous, so the convergence of distribution
+functions is uniform. This last assertion follows by testing a
+finite grid of Gaussian quantiles and using monotonicity.
+
+We use the following observation. Let $\omega$ be any probability
+on $\mathbb T^n$ whose nonzero Fourier coefficients have indices
+in a real subspace $U\subset\mathbb R^n$ of dimension $s=o(n)$.
+For each fixed $a>0$,
+\begin{equation}\label{ph:rkbands}
+ \limsup_{n\to\infty}\Pr_\omega(|S_n|\le a)
+         \le \frac1{\sqrt\pi}\int_{-a}^{a} e^{-t^2}\,dt .
+\end{equation}
+Indeed choose a set $I$ of $s$ coordinate positions such that
+projection onto $I$ is injective on $U$, and put
+$J_0=\{1,\ldots,n\}\setminus I$. The coordinates in $J_0$ are
+independent uniform circles. This follows by testing all their
+nonconstant characters and using uniqueness of Fourier coefficients.
+Next choose $K\subset J_0$ of size at most $s$ so projection onto
+$K$ is injective on the image of $U$ in $\mathbb R^{J_0}$.
+Put $J_1=J_0\setminus K$. The coordinates in $J_1$ are independent
+of the entire vector on $I$. In fact a character on $I\cup J_1$
+with nonzero part on $J_1$ has zero part on $K$ and cannot have
+its index in $U$. This gives the product identity for all
+characters, hence the independence.
+
+The sum of the cosines on $K$, divided by $\sqrt n$, has second
+moment $|K|/(2n)=o(1)$. The sum on $J_1$, with the same
+normalization, has the preceding Gaussian limit, uniformly on
+intervals. Conditional on the coordinates in $I$ the contribution
+from those coordinates is a fixed translate and the $J_1$ law
+is unchanged. A centered interval maximizes the mass of the
+limiting Gaussian among intervals of the same length. Enlarge the
+interval by an arbitrary fixed positive amount on both ends to
+absorb $K$ by Chebyshev, then let that amount decrease to zero.
+This proves \eqref{ph:rkbands}. No independence of $K$ from $I$
+has been used.
+
+\subsection{A family of almost independent phases}
+
+Set
+\[
+ n=L^2,\qquad B=\lceil \exp(L^{100})\rceil,\qquad
+ N=B^{n+1},\qquad
+ \psi_j(x)=Nx/B^j\pmod1\quad(1\le j\le n).
+\]
+The function in the theorem is
+\[
+                     f(x)=p^{-1}I_n(\psi(x)).
+\]
+For $X\sim\mathcal G_1^\Lambda(0)$ the integer $NX$ is uniform
+modulo $B^n$ up to negligible relative errors. This follows from
+the theta comparison on every coset of $B^{-1}\mathbb Z$
+and on $\Lambda$. For a uniform residue, each $\psi_j$ agrees
+within $1/B$ with the rescaled $(j-1)$st base-$B$ digit, numbering
+from zero at the least significant digit. These digits are
+independent. Randomize within the same digit intervals to couple
+all the $\psi_j$ within $1/B$ of independent uniform circles.
+The resulting error in $S_n$ is at most $2\pi\sqrt n/B=o(1)$.
+The continuous limit gives the claimed mean.
+
+For the initial label law take $\mathcal G_1^\Lambda(0)$
+conditioned on $\|\psi_j\|_{\mathbb T}\le10^{-6}$ for all $j$,
+and call this law $P_0$. Requiring every base digit to be less
+than $10^{-6}B/2$ suffices when $L$ is large. Hence the probability
+of the conditioning event is at least $10^{-7n}$ and the
+domination cost is at most $7n\log 10$. For each such label $y$,
+\[
+ \mathbb E\big(S_n(\psi(X+y))-S_n(\psi(X))\big)^2
+                 \le 2\pi^2\,10^{-12}+o(1)
+\]
+uniformly. For the uniform residue the left side equals
+$n^{-1}\sum_j(1-\cos(2\pi\psi_j(y)))$ by orthogonality of
+the distinct frequencies and their negatives. The relative
+comparison just proved gives the bound for $X$.
+
+The two indicators can differ only if the change of $S_n$
+exceeds $.01$ or its original value lies within $.01$ of
+one of $\pm1/2$. The limiting probability of the latter event
+is at most $.04/\sqrt\pi$, and the former has probability
+at most $2\pi^2\,10^{-8}+o(1)$. Thus
+$\mathbb E|f(X+y)-f(X)|^2\le .04/p^2$ for large $L$.
+Translation does not affect the uniform residue, so the variance
+identity applied with $Y\sim P_0$ independent of $X$ gives
+\begin{align*}
+ \mathbb E_X(\mathbb E_Y f(X+Y))^2
+ &\ge \mathbb E f(X+Y)^2-\mathbb E|f(X+Y)-f(X)|^2\\
+ &\ge 1/p-.04/p^2-o(1)>1.3 .
+\end{align*}
+The floor in \eqref{gi:trigger} only increases this expectation.
+The price is at most $7(\log 10)/10^6$, proving the trigger.
+
+\subsection{Bounding the dimension of short phase relations}
+
+For $J$ as in the theorem, let $\chi$ be the linear functional
+extending $NJ$ to the span of $\Gamma$, identified with a vector.
+In particular $\chi\in\Gamma^*$. Write
+\[
+    R=L^{10},\qquad \gamma(k)=\sum_{j=1}^n k_j/B^j
+                                   \quad(k\in\mathbb Z^n).
+\]
+Let $U$ be the real span of the integer vectors $k$ satisfying
+\begin{equation}\label{ph:rkreln}
+ |k|_\infty\le R,\qquad
+  \operatorname{dist}(\gamma(k)\chi,\Gamma^*)\le R .
+\end{equation}
+We show that $\dim U\le q$.
+
+Choose $s=\dim U$ independent such vectors $k_1,\ldots,k_s$.
+Put $M=\lfloor\sqrt B\rfloor$. The $M^s$ sums
+\[
+             k=\sum_{j=1}^s a_j k_j,\qquad 0\le a_j<M
+                         \quad(a_j\in\mathbb Z)
+\]
+give distinct frequencies $\gamma(k)$ modulo one. For a
+difference of two sums every coordinate is smaller than $B$
+in absolute value, since $sMR\le nMR<B$. Multiplication by
+$B^n$ and successive reduction modulo $B$ show that an integer
+frequency then requires the zero difference. Linear independence
+identifies the two tuples. Also
+$\operatorname{dist}(\gamma(k)\chi,\Gamma^*)\le nMR$ for each sum.
+
+To count these frequencies, use an auxiliary Gaussian on $\Gamma$
+of standard deviation $1/D_1$, where $D_1=100nMR$.
+Let $\sigma$ be its image under $NJ$ modulo $N$.
+For every residue $b$ modulo $N$,
+\begin{equation}\label{ph:rkfour}
+ \left|\widehat\sigma(b)\right|
+       \ge \exp\left(-2\pi^2
+           \operatorname{dist}((b/N)\chi,\Gamma^*)^2/D_1^2\right).
+\end{equation}
+Here the Fourier transform of a probability is its characteristic
+function on the cyclic group. Indeed by the modulated Gaussian
+formula the coefficient is the ratio
+\[
+   \frac{\sum_{\lambda\in\Gamma^*}
+           \exp(-2\pi^2|\lambda-w|^2/D_1^2)}
+        {\sum_{\lambda\in\Gamma^*}
+           \exp(-2\pi^2|\lambda|^2/D_1^2)},
+\]
+where $w$ is the shortest representative of $(b/N)\chi$
+modulo $\Gamma^*$. Pair each term at $\lambda$ with the term
+at $-\lambda$ and use $\cosh x\ge1$ to get \eqref{ph:rkfour}.
+The Gaussian formula here holds at every positive variance by
+the Fourier expansion of the periodization. No small theta error
+is required at this very narrow scale.
+
+Every two different points in a fiber modulo $N$ differ by a
+vector of length at least one. Indeed its $J$ image is either
+a nonzero integer or zero, so use \eqref{ph:rkmap}. The total
+of $\exp(-D_1^2|x|^2/2)$ in any such fiber is at most two for
+large $L$. The open ball of radius $1/2$ contains at most one
+point. In the shells $j/2\le|x|<(j+1)/2$ for $j\ge1$ the number
+is at most $(j+2)^q$ by packing disjoint open balls of radius
+$1/2$. The weighted tail tends to zero since $D_1^2\gg q+1$
+with ratio tending to infinity. The unshifted Gaussian
+normalizer is at least one by its dual expansion. Thus
+\[
+                 \max_b\sigma\{b\}\le2 D_1^q\det\Gamma .
+\]
+Now $\gamma(k)$ is an integer multiple of $1/N$. At all our
+$M^s$ frequencies \eqref{ph:rkfour} gives a coefficient of
+modulus at least $1/2$. Parseval and \eqref{ph:rkhost} give
+\[
+    M^s/4\le \sum_{b\bmod N}|\widehat\sigma(b)|^2
+          =N\sum_{b\bmod N}\sigma\{b\}^2
+          \le2e^{L^{50}}D_1^q .
+\]
+Since $\log M\sim L^{100}/2$ and $q\le L^{15}$, this implies
+$s\le q$, as claimed.
+
+\subsection{Comparison with a measure on the torus}
+
+Suppose along some sequence $q=o(n)$, and let $\nu$ be the law
+of $\psi(z+JX)$ for the proposed unit-variance output
+$X\sim\mathcal G_1^\Gamma(c)$. If $|k|_\infty\le R$ and
+$k\notin U$, its Fourier coefficient obeys
+\begin{equation}\label{ph:rktiny}
+            |\widehat\nu(k)|\le 4 e^{-\pi^2 R^2}.
+\end{equation}
+Indeed the absolute modulated numerator is bounded by
+\[
+    \sum_{\lambda\in\Gamma^*}e^{-2\pi^2|\lambda-\gamma(k)\chi|^2}
+       \le e^{-\pi^2 R^2}
+          \sum_{\lambda\in\Gamma^*}e^{-\pi^2|\lambda|^2}.
+\]
+For the last step use that a shifted Gaussian sum is maximized
+at zero, by its Fourier expansion with positive coefficients.
+The centered sum is at most two by the dual minimum, and the
+unit-variance denominator at center $c$ is at least $1/2$
+by \eqref{gt:theta}. The translate $z$ changes only the phase.
+
+The space $U$ is spanned by integer vectors. Choose an integer
+matrix with columns spanning $U^\perp$ and add to a sample
+from $\nu$ the image under this matrix of independent uniform
+circles. Call the resulting law $\omega$. Its Fourier coefficients
+equal those of $\nu$ on $U$ and vanish off $U$.
+
+To compare the two band probabilities, fix $\epsilon>0$ and
+choose a function $h:\mathbb R\to[0,1]$ equal to one on
+$[-1/2,1/2]$, zero outside $[-1/2-\epsilon,1/2+\epsilon]$
+and linear on the intervening intervals. Approximate $h(S_n)$
+by convolution with the product of the one-dimensional Fej\'er
+kernels of order $R$. The resulting polynomial has frequencies
+$|k|_\infty\le R$ and coefficients of modulus at most one.
+Its uniform error is
+$O(\sqrt n\log R/(\epsilon R))=o(1)$.
+Indeed each coordinate displacement $t$ changes $S_n$ by at most
+$2\pi\|t\|_{\mathbb T}/\sqrt n$, and the Fej\'er kernel is bounded
+by $\min(R,1/(4R\|t\|_{\mathbb T}^2))$, giving first absolute
+moment $O(\log R/R)$. The polynomial has integrals under $\nu$
+and $\omega$ differing by at most
+$4(2R+1)^n e^{-\pi^2R^2}=o(1)$ by \eqref{ph:rktiny}. Consequently
+\[
+   \mathbb E_\nu I_n\le
+        \Pr_\omega(|S_n|\le1/2+\epsilon)+o(1).
+\]
+Since $\dim U\le q=o(n)$, apply \eqref{ph:rkbands} and then let
+$\epsilon$ decrease to zero. This gives
+$\limsup\mathbb E_\nu I_n\le p$. In particular no sequence of
+such outputs has $g\ge .01$ and $q=o(n)$. It follows that
+$q\gg n$ uniformly for the required gains. Since $g\le\log 3$
+and $H=10^6 n$, this proves the theorem.

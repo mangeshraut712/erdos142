@@ -1,0 +1,239 @@
+\section{Exact variational form of the convex first-moment obstruction}
+\label{geom:foldsec}
+
+Here is a formulation covering all folding integers.
+It shows that the search for the best coefficient in the
+preceding first-moment model is equivalent to a volume
+problem without a smoothness or a slab parameter. The volume
+problem itself is evaluated here for odd folding only.
+
+For $x\in(\mathbb R/\mathbb Z)^d$ put
+$\pi_m(x)=\{mx\}\in[0,1)^d$, coordinate by coordinate.
+Define $\Gamma_m$ to be the supremum over $d\ge1$ and
+measurable $U$ of $|U|^{1/d}$ subject to
+\begin{equation}\label{geom:foldreal}
+  \pi_m(x-h)+\pi_m(x+h)=2\pi_m(x)
+        \quad\text{in }\mathbb R^d
+        \quad\text{whenever } x-h,x,x+h\in U .
+\end{equation}
+In particular the condition includes equal endpoints.
+For a nonempty set $\mathcal M$ of positive integers put
+$\Gamma(\mathcal M)=\sup_{m\in\mathcal M}\Gamma_m$.
+
+\begin{theorem}\label{geom:foldrate}
+Consider all sequences in the model of
+Theorem~\ref{geom:gradientbound} with $m\in\mathcal M$ and
+\[
+     d(D+\log(m\Lambda))=o(\log N),\qquad
+                          Q(S)\le N^{-1+o(1)} .
+\]
+The infimum over these sequences of
+$\liminf \log(1/\beta)/\sqrt{\log N}$ equals
+\[
+                     \sqrt{8\log(1/\Gamma(\mathcal M))}.
+\]
+The same infimum results with a limsup in place of a liminf.
+Furthermore
+\[
+  \limsup_{N\to\infty}
+       \frac{\log(N/r_3(N))}{\sqrt{\log N}}
+             \le \sqrt{8\log(1/\Gamma(\mathbb N_{>0}))}.
+\]
+\end{theorem}
+
+\subsection{Equivalent definitions and bounds}
+
+\begin{proposition}\label{geom:foldpotential}
+One obtains the same $\Gamma_m$ using only open sets,
+or replacing \eqref{geom:foldreal} by the existence of
+a finite measurable potential $P$ on $U$ satisfying
+\begin{equation}\label{geom:folddefect}
+ P(x-h)+P(x+h)-2P(x)\ge\|mh\|_{\rm tor}^2
+                       \quad(x-h,x,x+h\in U).
+\end{equation}
+In particular $\Gamma_2$ is exactly the supremal volume
+rate for measurable torus blocks with a finite measurable
+midpoint potential of CE~(2).
+\end{proposition}
+\begin{proof}
+Under \eqref{geom:foldreal} the choice
+$P(x)=\|\pi_m(x)\|_2^2/2$ suffices.
+Conversely, under \eqref{geom:folddefect} choose a compact
+subset $K$ with measure arbitrarily close to $|U|$ on
+which $|P|\le A$ and all projected coordinates are in
+$[s_0,1-s_0]$ for some $s_0>0$. This uses finiteness,
+inner regularity and the nullity of the cut hyperplanes.
+Take $l$ copies and restrict $K^l$ to an interval of
+length $s_0^2/16$ for the sum of $P$. Some interval
+retains at least
+\[
+                   |K|^l/(1+32lA/s_0^2).
+\]
+For every progression in it,
+$\|mh\|_{\rm tor}^2\le s_0^2/8$. There can be no wrap in
+any projected coordinate since the center stays at distance
+at least $s_0$ from the cuts. Thus \eqref{geom:foldreal}
+holds. Take a compact subset retaining half this measure.
+A sufficiently small open neighborhood of that compact
+set still satisfies \eqref{geom:foldreal}. Otherwise by
+compactness a sequence of offending triples would limit to
+a triple there. The projected defect is integer valued and
+continuous off the cuts, so remains nonzero in the limit.
+Taking $ld$th roots and then limits proves the assertion.
+For $m=2$ the right side of \eqref{geom:folddefect}
+is the squared distance between the endpoints. Rescale
+the potential with the square of the period to pass
+between the unit circle and CE.
+\end{proof}
+
+This rate also has a description using finite tests.
+Fix $m,d,q\ge1$ and partition the torus into half-open
+cubes with index vectors $i\in\{0,\ldots,mq-1\}^d$ and
+edge length $1/(mq)$. Write $i^*$ for the least residues
+modulo $q$. Forbid three selected indices $i,j,k$, with
+repetitions allowed, if for some $c\in\{-1,0,1\}^d$,
+\[
+     i+k-2j+c\equiv0\pmod{mq},\qquad
+                            i^*+k^*-2j^*+c\ne0 .
+\]
+If $A_m(d,q)$ is the largest number of indices selected,
+then
+\begin{equation}\label{geom:foldfinite}
+            \Gamma_m=\sup_{d,q\ge1}\frac{A_m(d,q)^{1/d}}{mq}.
+\end{equation}
+Indeed the defect from the positions within the three
+cubes ranges over $(-2,2)^d$ in mesh units, so the
+possible integral defects are exactly those $c$.
+The second condition tests for a nonzero projected
+defect. Conversely, in any admissible open set take
+all cubes contained in it and let $q\to\infty$.
+Their total measure tends to that of the open set,
+proving \eqref{geom:foldfinite}.
+
+Dilation by $l$ gives $\Gamma_{lm}\ge\Gamma_m$ by
+taking inverse images. For odd $m$ one has $\Gamma_m=1/2$.
+Indeed two sites separated by nonzero order-two torsion
+give a violation with repeated endpoints, so averaging
+over translates of the order-two grid gives the upper
+bound. The inverse image of a half cube gives equality.
+For all $m$ the prime-grid estimate (T16) gives
+$\Gamma_m\le B<1$, with $B$ as in
+Section~\ref{geom:dyadicsec}. Use arbitrarily large
+primes not dividing $m$ and \eqref{geom:folddefect}
+to obtain strict positivity on all nonconstant grid
+triples. If $m$ is twice an odd integer then on a dyadic
+grid $mh\ne0$ whenever $2h\ne0$, giving
+$\Gamma_m\le0.833845$ by Theorem~\ref{geom:dyadic}.
+
+\subsection{From small progression probability to the real identity}
+
+Put $b=\log(1/\Gamma(\mathcal M))$.
+The reduction in Section~\ref{geom:gradientsec} gives a
+uniform bound \eqref{geom:gradient31} with this $b$.
+We justify the modification in detail because the
+projected coordinates could be arbitrarily close to
+a cut before passing to the common index set.
+
+Work again with $d\asymp\sqrt L$ on a subsequence with
+$\log(1/\beta)=O(\sqrt L)$. In all the definitions of
+Section~\ref{geom:gradientsec} change $c$ to
+\[
+                           c=\frac{s^2}{100d^4}.
+\]
+Thus $\sigma,\epsilon_0,\omega$ and subsequent parameters
+use this value as well. The packing estimate is unchanged
+at the exponential scale, since
+$k\log(dM/s)=o(d)$. The Gaussian estimate and the lower
+bound in \eqref{geom:direction} still hold, as the
+approximation error $c(3\sqrt d+1)$ only decreases.
+We still have $\log(1/\epsilon_0)=o(d)$ and
+$\log(1/\omega)=O(d)$.
+
+If \eqref{geom:gradient31} fails, the sites selected by
+Lemma~\ref{geom:gradientcommon} have mass at least
+$\exp((-b+\epsilon)d-o(d))$ for some fixed $\epsilon>0$.
+Here $0<b\le\log2$, so the common-direction lemma applies.
+Fix the physical coordinates outside $J$ by slicing to
+obtain a measurable section in dimension $n$ of mass
+greater than $\Gamma_m^n$. There is a progression in this
+section violating \eqref{geom:foldreal}. Extend its step
+by zero outside $J$.
+
+In the offending coordinate the two projected differences
+from the center sum to a nonzero integer. All projected
+coordinates there lie in $[s,1-s]$. Each difference has
+absolute value at most $1-2s$, so both have magnitude
+at least $2s$. Consequently both chords in the correction
+argument have length at least $2s$. The lower bound on
+their two oriented pairings now follows from
+\[
+           s^2/d-2\epsilon_0-2\omega/100-2MR\ge c ,
+\]
+since $\sqrt d\,R<s$ and $MR=o(s^2/d)$.
+This is the only use of a grid separation in that
+argument. The same rank estimate, correction and
+probability lower bound give $Q(S)\ge\exp(-o(d^2))$,
+a contradiction. This establishes
+\eqref{geom:gradient31} with the present $b$.
+Using the final contact and tangential estimates as
+in Section~\ref{geom:gradientsec} gives the lower bound
+$\sqrt{8b}$ on every indicated liminf.
+
+\subsection{Attainment to arbitrary precision and the integer bound}
+
+Take any fixed $m\in\mathcal M$, an admissible open
+set $U$ in dimension $d_0$ and a compact subset $K$
+away from the cuts, with $0<\gamma=|K|^{1/d_0}<1$.
+All sites of $K$ have a box of the same positive projected
+radius $r$ inside their support charts for $U$. Write
+$a=\log(1/\gamma)$ and take $d$ a multiple of $d_0$
+nearest to $\sqrt{2L/a}$. Use $H=U^{d/d_0}$ with
+$f(y)=\|y\|_2^2/d$ and $W=\exp(-2L/d)$.
+Pigeonholing $[0,1]$ in intervals of length $W$ gives
+one capturing a subset of $K^{d/d_0}$ of mass
+\[
+                    \beta\ge\gamma^d/(1+1/W).
+\]
+Use $D=\max(1,\log(1/r))$. All triples in the slab
+satisfy the real projected identity, giving
+$\|mh\|_{\rm tor}^2\le dW$. Hence
+$Q(S)\le(2\sqrt{dW})^d=\exp(-L+o(L))$.
+This yields a limsup coefficient at most $\sqrt{8a}$.
+Now take the infimum over the fixed choices, using
+Proposition~\ref{geom:foldpotential}. This proves
+the claimed equality without uniform regularity
+assumptions on an optimizing sequence of open sets.
+
+For the integer bound use the same $H$ and dimension $d$
+but take the interval of width $W/(4d)$.
+Some such interval retains mass at least
+$\gamma^d/(1+4d/W)$. A uniform rotation vector $\alpha$
+avoids
+\[
+        \|mh\alpha\|_{{\rm tor},\infty}\le\sqrt W/2
+                  \qquad(1\le h<N)
+\]
+simultaneously with positive probability. The sum of
+the individual probabilities is $(N-1)W^{d/2}<1$.
+For such a vector, hits of $j\alpha+\beta'$ in the slab
+are three-term-free for every translation $\beta'$ by
+the real projected identity. A uniform translation gives
+the asserted hit density in expectation. The extra cost
+$O(\log d)$ in the logarithm is negligible. Taking the
+supremum of the volume rates proves
+Theorem~\ref{geom:foldrate}.
+
+For reproducible checks, run \texttt{verify\_fold.sh}.
+The script compares the finite index condition with a
+doubled mesh realizing all three coordinate defects.
+It checks 42 small instances by exhaustive search and by
+branching on violated triples. Six Lean results check
+local inequalities and integral defects. The variational
+and asymptotic arguments are written proofs.
+
+The variational equality concerns the stipulated
+first-moment argument with a common convex function.
+It gives one direction of comparison with unrestricted
+three-term-free sets. It does not supply the opposite
+direction or an asymptotic equivalent for their maximum
+cardinality.

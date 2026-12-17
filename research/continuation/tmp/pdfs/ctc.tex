@@ -1,0 +1,38 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\renewcommand{\mathsf}[1]{\mathrm{#1}}
+\begin{document}
+\input{../../SPARSE_COUNTING.tex}
+\input{../../audit/sparse/greedy_entropy.tex}
+\input{../../audit/sparse/greedy_global.tex}
+\input{../../audit/sparse/fractional_entropy.tex}
+\input{../../MATCHING_COUNT.tex}
+\input{../../ENTROPY_SCALES.tex}
+\input{../../QUADRATIC_TEST.tex}
+\input{../../audit/sparse/countermodels.tex}
+\input{../../UNWEIGHTED_PROFILE.tex}
+\input{../../SAMPLE_OPTIMIZER.tex}
+
+\input{../../POWER_FLATTENING.tex}
+\input{../../MIXING_POWERS.tex}
+\input{../../SPARSE_MIXING.tex}
+\input{../../BAND_POWERS.tex}
+\input{../../audit/sparse/spectrum_energy.tex}
+\input{../../audit/sparse/spectral_bridge.tex}
+\input{../../PAIRED_SPECTRUM.tex}
+\input{../../CRITICAL_SCORE.tex}\input{../../SCALE_CONTACT.tex}
+\input{../../COLUMN_THRESHOLD.tex}\begin{thebibliography}{99}
+\bibitem{KP} Kwan and Pham, arXiv:2610.10233v2.
+
+\bibitem{small} Working paper on small sets.
+\bibitem{weightedpaths} Earlier weighted paths, Section E.
+\bibitem{asym} B.~Green. The asymmetric Balog--Szemer\'edi--Gowers theorem. Lecture notes.
+\bibitem{gmt} B.~Green, F.~Manners and T.~Tao. Sumsets and entropy revisited, arXiv:2306.13403.
+\end{thebibliography}
+\end{document}

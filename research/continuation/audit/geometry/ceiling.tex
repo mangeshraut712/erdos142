@@ -1,0 +1,448 @@
+\section{Different lower edges for two lifts of the same coordinate}
+\label{geom:ceilsec}
+
+The obstruction in the negative strip calculation depends on the lift
+of the low endpoint. For its lower lift the useful inequality is an
+upper bound, whereas the upper lift needs a lower bound. We exploit
+this distinction also in the ordinary low part of the recurrent block.
+
+\begin{theorem}\label{geom:ceiling}
+Let $\lambda_5=560716/10^6$. For every sufficiently large integer $N$,
+\[
+ r_3(N)\ge
+ N\exp\left(-\sqrt{8\log(1/\lambda_5)}\sqrt{\log N}\right),
+ \qquad
+ 2.1513544394<\sqrt{8\log(1/\lambda_5)}<2.1513544395 .
+\]
+\end{theorem}
+
+This changes the construction of Theorem~\ref{cl:bound} at the
+recurrent cut. We use the preceding notation, including the
+period four and the positive-wrap exclusion of CE. In particular
+all occurrences of a cut in its geometric argument and in its
+volume comparison change together.
+
+\subsection{The revised block}
+
+Use the cuts
+\[
+ U_0(v,w)=\tfrac12+\tfrac32 w-\tfrac1{10}v,\qquad
+ U_1(v,w)=0.564+1.414w,\qquad U_2(v,w)=0.676+1.169w .
+\]
+The last two are unchanged. Keep the order of construction and the
+distinct high and low calls to $T_j^+(v)$ and $T_j(v)$ from
+Section~\ref{geom:negsec}. The new cut $U_0$ also applies in the
+ordinary initial family $T_3$. The changes below in the low regions
+start in dimension four.
+
+\paragraph{A common upper edge.}
+Use $h=2-U_0(v,w)$ on the low side of cut~0, with $0\le w<1$.
+For $h<0.05$ replace the entire previous low window by the two rules
+\begin{equation}\label{geom:offset}
+\begin{aligned}
+  t&=\tau,       & 0.90+h+\gamma&\le\tau<1.95,\\
+  t&=2+\tau,     & 1-h&\le\tau<1.95,\qquad \gamma=10^{-9}.
+\end{aligned}
+\end{equation}
+As in the ordinary floor, require $|\tau-1|\ge e=10^{-18}$, take
+$T_{j-1}(w)$ at $\tau$ for $\tau<1$, and use the untranslated
+free input $F_{j-2}$ for $\tau>1$ when forming $T_j$.
+Divide $[-0.1,0.05)$ into intervals of length $\gamma$, deleting
+all low slices within $10^{-22}$ of a dividing point, including
+the two ends and both sides of each boundary. Here $h\ge-0.1$.
+
+For $h\ge0.05$ keep the ordinary window of CE, modifying it by the
+upper strip of CE, \S5, only for $0.1\le h<0.2424$.
+Use the same interval length $\epsilon=10^{-5}$ and gap radius $e$
+in the upper strip. In the variant $\widehat Z_j$ keep its
+own active range from Section~\ref{geom:sec}. For \emph{both}
+upper strips the inner rule is now
+\[
+ V_0(\omega,t)=U_0(\omega,t),\qquad m=1.5,\qquad
+ r_0=0.00002+p_0/2 .
+\]
+Here $p_0=0.216-0.8d$, $L=(1-p_0)/d$ and $a=(1+p_0)/2$
+on the band $d\le h<d+\epsilon$, using the corresponding outer
+cut in $h$. Keep the two translations and the extra points of
+CE~(8b) with these substitutions. The core omits only (8b).
+Throughout both active regions the outer slice $\omega$ is
+greater than $0.77$. In a call to the core there, the inner low
+window of residues still has the ordinary bounds since
+$U_0(\omega,t)<2-0.1(0.77)<1.95$ for $t<1$.
+Thus the width-one assertion used for $q$ in CE~(8c) holds.
+The new $r_0$ gives the same
+$2(m-1+r_0-a)=0.00004$, and $0<r<0.5$ in (8b) since
+$s=V_0(\omega,\tau-2)-r\ge0$ and $\tau<2$.
+In particular $1<m+r<2$ and $2<2m+r_x+r_z<4$ as required in (8c).
+For cut~0 any point of (8b) satisfies
+$\tau\le 2-0.52h\le1.948$.
+
+\paragraph{The negative representatives.}
+Use $T_j^+=T_j$ at $j=3$. For $j\ge4$ add to $T_j(v)$
+the following low region to form $T_j^+(v)$,
+\begin{equation}\label{geom:ceilneg}
+ w<0,\quad 0.475\le\tau<U_0(v,w),\quad
+ t\in\{\tau,2+\tau\},\quad (u,\tau)\in T_{j-1}(w).
+\end{equation}
+It has $w>-1/12$, $\tau<0.6$ and $h>1.4$.
+For the entire low part of $T_j^+$ we now have
+\begin{equation}\label{geom:liftbounds}
+ 0\le\tau<1.95,\qquad
+ \tau\ge
+ \begin{cases}
+ U_0(v,w)-1.3 &\text{if } t=\tau,\\
+ U_0(v,w)-1   &\text{if } t=2+\tau .
+ \end{cases}
+\end{equation}
+In \eqref{geom:offset} the first comparison uses $h\ge-0.1$.
+The other regions satisfy the stronger lower bound for both lifts.
+
+\subsection{Midpoints in the revised block}
+
+\begin{lemma}\label{geom:ceilmiddle}
+The families $T_j$, $T_j^+$, $Z_j$, $\widehat Z_j$ satisfy
+the midpoint inequality \eqref{geom:convex} and the positive-wrap
+exclusion, with the same type of uniform potential bound.
+\end{lemma}
+\begin{proof}
+Suppose first that $x$ is low, $z$ high and $y$ low with $w_y<0$.
+The outer congruence requires $w_x+w_z=2w_y+4$. Write $v_i$
+for the real indices. Since $t_z\ge U_0(v_z,w_z-2)$ and
+\[
+ U_0(v_x,w_x)+U_0(v_z,w_z-2)=2U_0(v_y,w_y)+3,
+\]
+the lower lift in \eqref{geom:liftbounds} gives
+\[
+          2\tau_y<t_x+t_z<4.95\le2\tau_y+4 .
+\]
+The upper lift gives
+\[
+          2\tau_y+4<t_x+t_z<6.95<2\tau_y+8 .
+\]
+Both contradict congruence modulo four. With $w_y\ge0$ the only
+possible equation is $w_x+w_z=2w_y$, giving
+$w_y-w_x\ge e/2$ as before.
+
+For two high endpoints and a low center the outer equation again
+has the positive wrap. At every low center except (8b), including
+\eqref{geom:offset} and \eqref{geom:ceilneg}, the actual cut is
+strictly above $\tau_y$. The inner endpoint sum is at least twice
+the cut and below six. Hence it equals $2\tau_y+4$,
+$\tau_y<1$ and both endpoints have $t>1$. The wrap exclusion in
+the common input $T_{j-1}^+$ gives the contradiction, since the
+center belongs to that input after projection to $\tau_y$.
+For a center in (8b), $1.75<\tau_y<2$. Each endpoint satisfies
+$t\ge2(2-0.2424)-2.1>1$, and their sum must equal $2\tau_y$.
+The next coordinate satisfies
+\[
+            s_x+s_z\ge2V_0(\omega_y,\tau_y-2)>2s_y .
+\]
+Its sum is below six and congruent to $2s_y$ modulo four, so
+equals $2s_y+4$. This is again excluded, now by the deeper input
+$T_{j-2}^+$ at the indices $t_x-2,\tau_y-2,t_z-2$, using $T_2$
+itself when $j=4$. Individual $s$ representatives may be negative.
+Only the sum bound and the common input exclusion are used.
+
+For three low points, $w$ and $h$ form real progressions.
+First suppose all three lie in a common small interval of
+\eqref{geom:offset}. The quantity
+$\Delta\tau=\tau_x+\tau_z-2\tau_y$ belongs to $\{-2,0,2\}$.
+A defect $-2$ would require opposite endpoint lifts. Their sum
+in $\tau$ is at least
+\[
+              1.90+h_{\rm lower}-h_{\rm upper}+\gamma\ge1.90 ,
+\]
+where the subscripts refer to the two lifts. But
+$2\tau_y-2<1.90$. This is the reason for the small intervals.
+If $\Delta\tau=0$, the endpoint lift bits agree and the ordinary
+potential comparison applies. Endpoints on opposite sides of one
+in $\tau$ are separated by the old gap. A sufficiently large
+positive multiple of $\tau$ on this band pays for the remaining
+case $\Delta\tau=2$.
+
+On a common ordinary inactive interval the cut is affine and the
+window still has width at most one, including
+\eqref{geom:ceilneg}. Use the ordinary low potential there.
+On a common active interval the verification in CE~(8c)--(8d)
+applies with the updated constants checked above. Across distinct
+intervals a sufficiently large multiple of $h^2$ covers the cost
+of all these terms, since the endpoint separation is at least
+$2\cdot10^{-22}$. The exponential in $w$ still covers the mixed
+case with a low center. A high center uses the additive constant
+on the low part or the common high input, as before. No high
+center can have a positive wrap. The new distances between cuts,
+translation slopes and number of intervals are fixed independently
+of $j$. Thus the bounds still grow by at most a fixed factor
+per step apart from an additive term linear in the dimension.
+\end{proof}
+
+\subsection{Compatibility with the final cut}
+
+Keep the high removal \eqref{cl:drop}, the two low deletions and
+the table of Section~\ref{cl:high}. In the part $Q''$ and its
+hinge $\Theta$ replace $B(a,u)$ by
+\[
+                 B(a,u)=0.5+1.5u-0.1a .
+\]
+The low windows used in the support proof are ordinary. For the
+third-lift argument $u<0.75$, so $B(a,u)\le1.625$ and neither
+the upper strip nor \eqref{geom:offset} occurs on the relevant
+inner slice. All support tests in Section~\ref{geom:third} are
+unchanged except the last. The minimum of
+$10^6(B-\max(C_i,G_i))$ on its twelve vertices is
+$2605815/1414$ for $i=1$ and $140207/50$ for $i=2$.
+
+In the mixed arguments from $Q,Q_+$ the high input uses its
+ordinary low window whenever a new hinge is positive at the
+center, by Lemma~\ref{cl:transfer} and \eqref{geom:thirdsupport}.
+Two high endpoints still use common slices of $\widehat Z_j,Z_j$
+above one. For $x\in Q'$ or $Q''$ we have
+$t_z=2+2a_y-a_x$ and $a_y<(1+a_x)/2<0.75$.
+For $Q'$ this gives $2u_y<2V(0.75)=3.249$, with
+$V(a)=0.564+1.414a$. Since $-1/12<s_z+u_x<4$,
+congruence forces $s_z+u_x=2u_y$ even if $s_z$ is negative.
+
+For $Q''$ the exclusion of $s_z=2u_y-u_x-2$ still follows from
+$s_z\ge V(2a_y-a_x)$ as in Lemma~\ref{geom:thirdmid}.
+Consequently $s_z=2+2u_y-u_x>1.625$ and $u_y<0.6875$.
+Thus $2\eta_y<2B(a_y,u_y)\le3.0625$ and
+$-1/12<l_z+\eta_x<4$. Again congruence forces the real identity.
+The proof of the strict gain for $\Theta$ now uses the new $B$
+throughout. These are all changes affecting the terminal
+comparisons. In particular the 918 linear tests in
+Lemma~\ref{cl:transfer} remain exactly the same.
+
+\subsection{The two changed integration regions}
+
+Use $S=10^9$, $\mu_5=\lambda_5+10^{-9}$ and the comparison state
+below. The new knot tests on $X$ are
+\begin{align}
+ X(w,\tau)/S&\ge1.256+0.35(\tau-1)
+       &&(0.90\le w\le1,\ 0.80\le\tau\le1^-),\label{geom:tailcap}\\
+ X(w,\tau)/S&\ge1.01+0.95(\tau-0.5)
+       &&(-0.10\le w\le0,\ 0.47\le\tau\le0.60).\label{geom:negcap}
+\end{align}
+The minimum gaps are $1025205/S$ and $1346048/S$, respectively.
+These affine estimates extend by interpolation.
+
+\paragraph{Exchanging part of the free region.}
+Use undivided outputs, four times the ordinary slice comparisons.
+Compare \eqref{geom:offset} with the ordinary clipped window
+of CE~(9), first without the tiny trim $\gamma$. For $h<0.05$
+it replaces a length $L$ of the free row by the same length
+of the input $T$ on
+\[
+ [0.90+h,1-h_+),\qquad
+ h_+=\max(h,0),\qquad L=0.10-h-h_+ .
+\]
+Indeed for $h\ge0$ the upper lift keeps the old lower edge and
+both lifts lose $0.05-h$ at their top. For $h<0$ the old window
+was entirely free. Throughout the exchange $w\ge0.9$, so
+\eqref{geom:tailcap} shows that the cost in the undivided
+comparison is at most
+\begin{equation}\label{geom:tailbill}
+ C(h)=L(M-1.256S)+0.175 S\big((0.10-h)^2-h_+^2\big).
+\end{equation}
+Set $C=0$ at $h\ge0.05$. This argument integrates comparison
+profiles directly on the prescribed pieces. The later trim costs
+at most $2S\gamma/4=1/2$ in the divided comparison.
+When replacing $M$ by $R/\mu_5$ the remaining free coefficient
+is nonnegative and at most one after division, as required by CE.
+
+\paragraph{The negative contribution at the actual high cut.}
+At a high slice $w=2+r$ take $u=U_j(v,r)$ for $j=0,1$.
+Put $z=(0.025-0.1r)_+$, $d_0=0.98625$ and
+\[
+       H(z)=\frac{S z^2(d_0+0.95z/3)}{4\cdot1.5\cdot0.561},
+       \qquad z'=\min(z,(z+1.5u)_+) .
+\]
+The extra credit in each undivided output is at least
+\begin{equation}\label{geom:partneg}
+                            H(z)-H(z').
+\end{equation}
+Indeed it is zero if $u\ge0$. Otherwise the negative representative
+$s$ in the high input ranges from $\max(u,-z/1.5)$ to zero.
+Writing $t'=\tau-0.475$, the allowed range is
+$0\le t'<z+1.5s$ and the affine comparison is
+$S(d_0+0.95t')$ by \eqref{geom:negcap}. There are two lifts of
+$\tau$, giving a factor $1/2$. The preceding $T$ slice is one
+dimension earlier, so divide also by $\mu_5$, rounded upward to
+$0.561$. Integration gives \eqref{geom:partneg}. No gap of the
+preceding $T$ meets the rectangle of \eqref{geom:negcap}.
+
+\subsection{Other terms of the comparison}
+
+\paragraph{The strip (8b).}
+In CE~(10c)--(10e) keep the lower comparison
+$0.284-0.070r+1.32s+0.55s^2$ and the primitive $G_h$.
+The minimum knot gap in (10c) is $12772463/S$.
+The updated arguments and prefactor of (10d) are
+\[
+ x=0.39197-1.1h-0.1\omega,\qquad
+ y=x-0.216+0.8h,\qquad
+ P(h)=\frac{h-0.00002}{0.784-0.7h}.
+\]
+In the notation of CE, \S6, we have
+$c_1<0.32-1.1d<0.48(0.784-0.7d)$ using $\omega>0.77$.
+Thus the same change of variables reaches zero before the end
+of the allowed range. The estimates $0<y<x<0.33$ hold even on
+$[0,0.2424]\times[0.77,1]$ by checking four corners.
+The bound $b_e\ge x$ uses $0.4\epsilon+e/\epsilon<10^{-5}$
+and $1/(L-m)=d/(0.784-0.7d)\ge P(h)$ with $L$ as in (8b).
+This proves the same lower estimate with the displayed substitutions.
+
+For the curvature estimate use $k=|h'|$ and
+$J=G_h(x)-G_h(y)$. The bounds $P\le0.454$,
+$P''\le5.2 k^2$ and $0\le J<0.027$ of CE, \S8, hold by the
+same differentiation with $0.784-0.7h>0.595$.
+The two argument velocities have sign opposite to $h'$,
+since $0.3\cdot1.414>0.1$ in the slice direction.
+Their absolute difference is $0.8k$ and $|x'|\le1.1k$.
+The same sign test gives $P'J'\le0$, and the upper bound for
+$J''/k^2$ becomes
+\[
+       (0.294+1.32\cdot0.34+0.55\cdot0.34^2)(1.1)^2<0.98 .
+\]
+Hence $0.132Sk^2$ still suffices in CE~(13).
+
+On cut~0 use a nonzero strip integer only at
+$0.1025<h<0.2399$, and apply (10e) on
+$0.0975\le h\le0.2449$. The change in $h$ across a profile
+rectangle is at most $1.5/1000+0.1/100=0.0025$.
+This preserves both switching arguments of CE, \S8.
+For $\widehat Z$, use the second, chord-based estimate of
+Section~\ref{geom:sec} with the new arguments of (10d).
+The maximum core integral there is $34556026/4000<8640$.
+Replace $12324$ by $8640$ throughout that estimate, keeping $40$
+for the chord and rate. The differences are positive at every knot.
+The sum has integer part $2408$, of which we use $2350$.
+
+\paragraph{The terminal costs and credits.}
+In \eqref{geom:prism} scale the quadratic cap by $203/200$.
+Its minimum knot gap times $10^{12}$, rounded down, is $1396063488$,
+still larger than the interpolation excess. With the unscaled
+polynomial the same tetrahedra give an upper integer of $103576$
+for the integral at $\lambda_5$. We therefore charge
+$\lceil203\cdot103576/200\rceil=105130$.
+Similarly in \eqref{cl:majorant} use $41P_0/40$.
+The scaled cap has minimum knot gap at least $2112759/S$.
+With this multiplier and $\lambda_5$, the ceiling of
+\eqref{cl:charge} is $13918$.
+
+In the fourth-coordinate boxes use the new $B$ in the definition
+of $v$. Now $v\le875000$, the maximum height is $421072$, and
+$B(a,u)\ge0.45$ there. The supporting comparison on $X$ in
+Section~\ref{geom:third} has minimum gap $9565329/S$.
+The $131215$ positive boxes give numerator $372753777786585298$,
+yielding $5789$ with $\mu_5$ in the denominator. Use $5750$.
+The $Q_+,Q'$ calculation is unchanged except for the new profile
+and rate.
+
+\subsection{Interpolation and the finite witness}
+
+The bounds in CE~(12) hold at all knots for $X,X^-,Z$.
+Use upper bounds $2S,1.7S,0.12S$ for their values, absolute
+slice slopes and absolute parameter slopes. For $Z$ the parameter
+slope is zero. The ordinary second derivative bounds in the slice
+and parameter directions are now $2.0925S,0.0085S$,
+using $(1.7\cdot1.5^2+0.24\cdot1.5)/2$ and $1.7\cdot0.1^2/2$.
+There are two additional derivative checks.
+
+First, $-C(h)$ from \eqref{geom:tailbill} has nonpositive second
+derivative on its smooth pieces. At $U_0=1.95$ the jump is
+downward since $M\ge1.4S$. At $U_0=2$ the total jump in the
+undivided output as a function of the cut is
+\[
+       2X(w,1^-)-M-1.256S\le0 .
+\]
+Indeed the largest knot value on the low edge $1^-$ at parameters
+in $[0.90,1]$ is $1260431989<1.27S$.
+This bound holds for the core as well.
+
+Second, on $u<0$ in \eqref{geom:partneg} the subtracted term
+$H((z+1.5u)_+)$ is convex along either coordinate. At $u=0$
+the combined jump in the undivided high output is
+\[
+       -X(r,0)+1.5H'(z)\le0,
+\]
+since the minimum zero-slice knot value is $211333793>0.2S$ and
+\[
+ \frac{1.5H'(z)}{S}
+       =\frac{2d_0 z+0.95z^2}{4\cdot0.561}<0.2
+                      \qquad(0\le z\le0.125).
+\]
+For $u>0$ the extra term vanishes. The only smooth positive
+curvature needed here is for $H(z)/4$ in the slice direction,
+bounded by
+\[
+     S\frac{(2d_0+1.9\cdot0.125)0.1^2}{16\cdot1.5\cdot0.561}
+                   <0.132 S\cdot1.5^2 .
+\]
+The high and low extras are on separate one-sided grids.
+Thus the CE chord estimate gives the profile allowance
+\[
+ \frac{(2.0925+0.132\cdot1.5^2)S}{8\cdot1000^2}
+ +\frac{(0.0085+0.132\cdot0.1^2)S}{8\cdot100^2}
+      =\frac{6743}{16}.
+\]
+The scalar allowance remains $25625/96$ since $Z$ is constant in
+its first variable and the terminal geometry is unchanged.
+
+Use the same 40 simultaneous steps, rounding \eqref{geom:tailbill}
+up and \eqref{geom:partneg} down at the knots. Replace the $400$
+subtraction before division in both profiles by $450$, thus
+subtracting $1800$ in undivided units. Keep $320$ for the scalar.
+Use these constants in place of the preceding allowances. The integers are
+\[
+\begin{array}{lr@{\qquad}lr}
+ R&801866631&M&1430076243\\
+ \text{low addition}&597727&\text{cut 0 strip sum}&2108700652\\
+ \text{negative sum in }X&353537223020&
+              \text{negative row in }Z&1682975118\\
+ \text{exchange sum}&128245392800&\text{fourfold core cost}&677887430
+\end{array}
+\]
+The final margins in the order $X,Z,R$ are $513,556,559$.
+The additional $150000001$ tiny band boundaries have total lost
+slice length below $3\cdot10^{-14}$. Together with the ordinary
+gaps and active bands the length remains below $10^{-12}$ at
+each fixed index. The rate and gap allowance of $10$ still
+suffices by the estimate of Section~\ref{geom:sec}. The trim
+of \eqref{geom:offset} is charged separately, so the remaining
+surplus is greater than $81$ by
+\[
+ \min\left\{513-\frac{6743}{16}-\frac12,\
+            559-\frac{25625}{96}\right\}-10
+             =\frac{1297}{16}.
+\]
+
+Take $c=10^{-13}$. The ordinary initial estimates use a high
+interval of length at least $0.9$ and a low window of length at
+least $0.4$ before the gaps. Thus the dimension-three lower
+bound $1/100$ still holds. In dimension four the two lifts of
+\eqref{geom:offset} together have free length at least $1.8$
+before the gaps. The other ordinary and core windows satisfy
+the same initial estimates. On either terminal deletion, where
+the stronger integral comparison is needed, the retained
+low input interval in the next coordinate has length above
+$0.5$ before gaps. This uses $\sigma<0.45$ on the right deletion
+and $\sigma<0.085$, $V(v)>0.69$ on the high removal.
+These bounds and the input lower bound $1/100$ exceed even
+$3Sc$ after the slice normalizations. In particular the extra
+high strip comparison in $\widehat Z_4$ is covered, since its
+active slices have free length greater than $0.8$ before lifting
+and the additional profile is below $S$ by the bounds on $P,J$.
+From dimension five the high comparison includes the full
+credit \eqref{geom:partneg}. With Lemma~\ref{geom:ceilmiddle},
+the rest of the induction and the final transfer are those of
+Sections~\ref{geom:negsec} and~\ref{cl:high}. This proves
+Theorem~\ref{geom:ceiling}.
+
+Run \texttt{ceiling\_replay.sh} to reproduce the saved values
+in \texttt{ceiling\_witness.json}. The Python and C++ programs
+check the integer comparisons and the numerical hypotheses of
+the written proof. The additional check
+\texttt{verify\_ceiling.py} tests 184 linear implications with Z3.
+The nine results in \texttt{Ceiling.lean} verify selected
+local inequalities and congruences over the reals and integers.
+The induction and its geometric interpretation are not formally certified.

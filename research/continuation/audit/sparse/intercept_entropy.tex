@@ -1,0 +1,359 @@
+% Private fragment. Uses AFFINE_CUTS and SPARSE_MIXING.
+\section{Collision probabilities and entropy of affine projections}
+\label{sec:intercept-entropy}
+
+Use the assumptions of Section~\ref{af:sec}, in particular
+\eqref{af:cut} and $|\mathcal H|\le Dn$. Take $P$ prime in
+$[2N,8N]$. Fix a positive integer $J$. Choose arbitrary pairs
+$(a_j,b_j)\in\mathbb F_P^2\setminus\{(0,0)\}$ for $1\le j\le J$.
+Assign each edge $(x,d)$ to any one of the pairs, and write
+$\nu$ for the law of the corresponding value $a_j x+b_j d$
+modulo $P$ on a uniformly random edge. This law can depend
+on all the coefficients and on the assignment.
+
+\paragraph{A moment estimate.}
+There are constants $C,c>0$ depending only on $k,D,\lambda,J$
+such that the following holds for all large $n$. For each list
+of pairs there is an integer $1\le s\le C$ such that
+\begin{equation}\label{ie:power}
+       \|\nu^{*t}\|_2^{2s}\le \frac{C}{n}+e^{-ct}
+                       \qquad(t\in\mathbb Z_{\ge1}).
+\end{equation}
+For the step law alone, take $s=1$. Thus each atom of the sum
+of $2t$ independent steps is $O(1/n)$ at $t\ge C'\log n$,
+by Cauchy--Schwarz. In general
+\[
+      -\log\|\nu^{*t}\|_2^2\gg_{k,D,\lambda,J}\min(t,\log n).
+\]
+For this last consequence use $e^{-ct}+C/n\le e^{-ct/2}$
+for $1\le t\le(\log n)/(2c)$ and all large $n$, then use
+monotonicity.
+
+With the additional assumptions $n\ge\eta r_k(N)$ and
+$e_k(Y)\le D'n$, the first term $C/n$ of \eqref{ie:power}
+can be replaced by
+\begin{equation}\label{ie:large}
+      \frac{1}{P}\exp\big(O_{k,D,\lambda,J,\eta,D'}
+                                   ((1+L)^{\theta_*})\big).
+\end{equation}
+For the step alone, these additional assumptions allow the
+stronger bound $P^{-1}+e^{-ct}$, changing $c$ as necessary.
+Indeed the approximate assertion of Theorem~\ref{af:main}
+bounds every nonzero Fourier modulus of the step law away
+from one, by testing a short circular arc around the direction
+of its mean. An arc at the boundary splits into two strips,
+so $J=2$ in that test suffices.
+
+\paragraph{Proof for mixed projections.}
+Use $H,S,A,\tau,\zeta$ and the multiplicative box of
+Section~\ref{af:sec} with the parameters of the exact assertion,
+and let $\mathcal R$ be the following set in $\mathbb F_P^\times$.
+Include $1$ and all $m/c_i$ for products in the support and
+indices of nondegenerate forms. Put $s=|\mathcal R|$.
+For the single form $0x+1d$ all products and all $c_i$ equal
+one, so $s=1$.
+
+We claim there is a set $\mathcal B$ of at most $CP/n$
+frequencies, and constants $\epsilon,\delta>0$, such that for
+$q\notin\mathcal B$ at least $\delta n$ edges satisfy
+\begin{equation}\label{ie:outside}
+  \text{for every }j\le J,\qquad
+    \max_{\beta\in\mathcal R}
+       \|q\beta(a_jx+b_jd)/P\|_{\mathbb T}>\epsilon .
+\end{equation}
+In fact the edges satisfying this test have a matching of
+size at least $\delta n$.
+
+Take $\mathcal B$ to include zero and the exceptions to the
+Fourier tests immediately after \eqref{af:dir}. For any
+degenerate form, include also the exceptions to
+\[
+          |\widehat\mu_Y(qla_j)|\le 1/K
+                  \qquad(1\le l<K),\qquad
+          K=\lceil100J/\tau\rceil ,
+\]
+with character arguments written as numerators modulo $P$.
+These are boundedly many families of tests at a fixed positive
+threshold. Each uses an invertible multiplier for sufficiently
+large $n$. Parseval gives $|\mathcal B|\le CP/n$.
+Under the additional assumptions, \eqref{smx:spec} with
+bounded size parameter there gives instead
+$|\mathcal B|\le\exp(O((1+L)^{\theta_*}))$, since $P/N$ is
+bounded. All constants in this paragraph may depend on the
+fixed parameters of the respective assertion.
+
+For $q\notin\mathcal B$, on vertices $y$ the mean square
+of $K^{-1}\sum_{l=1}^K e(lqa_jy/P)$ is at most $2/K$
+for each degenerate form. At distance at most $1/(10K)$
+from zero for the phase $qa_jy/P$, the modulus is at least
+$1/2$. Thus the sites so obtained over all degenerate forms
+number at most $8Jn/K\le\tau n$. Discard them. Take
+\[
+        0<\epsilon\le\min(1/(10K),\tau/(10kA\sqrt S)).
+\]
+Any edge failing \eqref{ie:outside} through a degenerate form
+meets the discarded sites, since $1\in\mathcal R$.
+For a nondegenerate form through which the test fails,
+\eqref{af:id} gives \eqref{af:align} with $q_m=qm$ directly.
+The two inner product tests follow from the remaining Fourier
+bounds exactly as in the proof of Theorem~\ref{af:main}.
+The reduction to unit vectors in that proof gives the claim
+about \eqref{ie:outside}. This step concerns the edges before
+any assignment has been made.
+
+Now set
+\[
+   \Lambda=\{q: |\widehat\nu(q\beta)|\ge1-\sigma
+                       \text{ for all }\beta\in\mathcal R\}.
+\]
+Here $\sigma>0$ is a sufficiently small fixed constant. Put
+$q$ in a cell according to the directions of the $s$ means
+$\widehat\nu(q\beta)$, using a bounded number of cells of
+angular diameter at most $\omega$ in each coordinate. Fix $q_0$
+in any occupied cell. For all $q$ in the same cell and
+$Z\sim\nu$ we have
+\[
+ \mathbb E |e((q-q_0)\beta Z/P)-1|^2
+       \le 3(4\sigma+\omega^2)
+                   \qquad(\beta\in\mathcal R).
+\]
+Indeed a unit random phase with mean of modulus at least
+$1-\sigma$ has mean squared distance at most $2\sigma$
+from the direction of that mean. Use this at $q$ and $q_0$
+and then the angular bound.
+By $|e(w)-1|\ge4\|w\|_{\mathbb T}$, Markov and the union
+bound, choose $\sigma,\omega$ so small that fewer than
+$\delta n$ edges violate the simultaneous bound by $\epsilon$
+for the assigned value $Z$ at multiplier $q-q_0$.
+This uses $|\mathcal H|\le Dn$. Necessarily $q-q_0\in\mathcal B$
+by \eqref{ie:outside}. Thus
+$|\Lambda|\ll|\mathcal B|$.
+
+Finally take independent copies $Z_\beta$ of a sum of $t$
+samples from $\nu$, and another independent family of copies.
+If the two copies agree for every $\beta$, then their sums
+weighted by $\beta$ also agree. Parseval therefore gives
+\[
+ \|\nu^{*t}\|_2^{2s}
+    \le\frac1P\sum_q\prod_{\beta\in\mathcal R}
+                          |\widehat\nu(q\beta)|^{2t}
+    \le \frac{|\Lambda|}{P}+(1-\sigma)^{2t}.
+\]
+This proves \eqref{ie:power} and \eqref{ie:large}.
+
+\paragraph{One matching.}
+In the induced bounded-degree case with $n\ge\eta r_k(N)$,
+the matching at the end of Section~\ref{af:sec} may be chosen
+so that \eqref{ie:power} and \eqref{ie:large} also hold for
+its uniform edge law for every fixed $J$, after changing the
+constants. The same holds for the stronger step estimate.
+Indeed for \eqref{ie:outside} the number of tests is polynomial
+in $N$ for fixed $J$, as the slope pairs, products and all
+frequencies are determined by the pairs and $P,q$.
+The assignment is not part of a test. Include these edge
+families in the simultaneous random selection and diagonalization
+there. Each retained test still has a fixed positive fraction
+of $n$ edges. The argument from the definition of $\Lambda$
+on applies with the same exceptional sets of frequencies,
+which are defined using $Y$. The stronger step estimate uses
+the simultaneous strip assertion.
+
+
+\subsection{A lower bound on the doubling of almost all intercepts}
+\label{sec:ie-doubling}
+
+A consequence of \eqref{ie:power} is that some fixed
+$\epsilon_1,c_1>0$ suffice for the following, depending only
+on the fixed parameters of that bound. Put
+$t=\lceil(\log n)/c\rceil$. For any set $T\subseteq\mathbb F_P$
+with $\nu(T)\ge1-\epsilon_1$ one has
+\begin{equation}\label{ie:support}
+     |tT|\ge n^{2c_1}.
+\end{equation}
+Here $tT$ denotes the sum of $t$ copies of the set.
+Indeed $(1-\epsilon_1)^{2t}\le |tT|\|\nu^{*t}\|_2^2$.
+Use \eqref{ie:power} and take $\epsilon_1$ sufficiently small.
+For the step and $s=1$, taking $\epsilon_1$ small enough
+allows any fixed $2c_1<1$.
+
+As a result, if $|T|\le n^{c_1}$ then
+\begin{equation}\label{ie:doubling}
+  \frac{\min(|T+T|,|T-T|)}{|T|}
+     \gg \frac{\log n}
+     {(\log\log n)^2(\log\log\log n)^2}.
+\end{equation}
+In particular both doubling ratios must be at least
+$(\log n)^{1-o(1)}$. For the selected family of
+Section~\ref{sec:step-sharpness}, the whole support of the
+step law has at most $O(\log n)$ elements and so each of
+its ratios is at most $O(\log n)$.
+
+We supply the sumset estimate used here. This is a recursive
+application of familiar results on sets with small doubling.
+The proof uses Petridis's argument for the Pl\"unnecke--Ruzsa
+bound, the sampling method of Croot and Sisask
+(arXiv:1003.2978), its use for bounded sums of almost-periods
+as in Sanders (arXiv:1011.0107), and Chang's covering argument.
+See also Schoen and Shkredov (arXiv:1404.2044, Lemmas 5 and 12
+and Theorem 17 in the preprint) for related iterated growth
+bounds using these methods. Here it is convenient to shorten
+the order of the sumset by a constant factor at each iteration.
+
+Let $T$ be a finite nonempty subset of an abelian group,
+$B=T$ or $B=-T$, and suppose $|T+B|\le K|T|$, $K\ge2$.
+For all positive integers $u$,
+\begin{equation}\label{ie:iterated}
+ \log\frac{|uT-uT|}{|T|}
+       \ll K(\log(2K))^2
+                  \big(\log(2+u/K)\big)^2 .
+\end{equation}
+To begin, $|iT-jT|\le K^{i+j}|T|$ for nonnegative integers
+$i,j$, with the zero-fold sumset $\{0\}$. For completeness,
+minimize $\kappa=|U+B|/|U|$ over nonempty $U\subseteq T$.
+Then $|U+B+C|\le\kappa |U+C|$ for every finite $C$.
+Add the translates by $C$ one at a time. If a new translate
+adds just the image of $U'\subseteq U$ to $U+C$, its additions
+to $U+B+C$ number at most
+$|U+B|-|(U\setminus U')+B|\le\kappa|U'|$.
+This proves the assertion, and gives $|U+iB|\le K^i|U|$.
+For each $w=x_w-y_w\in iB-jB$ fix one representation.
+The map $(z,w)\mapsto(z+x_w,z+y_w)$ on $U\times(iB-jB)$
+is injective, giving the desired bound for either sign of $B$.
+
+We next find $W\subseteq T$ with
+\begin{equation}\label{ie:periods}
+ |W|\ge |T|\exp(-O((\log(2K))^2)),\qquad
+                 16(W-W)\subseteq2T-2T.
+\end{equation}
+Put $F=\mathbf1_{T+B}$ and
+$\Phi(x)=\mathbb E_{b\in B} F(x+b)$ with uniform averaging.
+Thus $\Phi=1$ on $T$. Take the least positive even integer
+$p\ge\log(4K)$, and let $l=\lceil 10^5 p\rceil$.
+Using $l$ independent uniform elements $b_i$ of $B$, write
+$F_{\underline b}(x)=l^{-1}\sum_i F(x+b_i)$.
+For counting norms,
+\[
+       \mathbb E\|F_{\underline b}-\Phi\|_p^p
+             \le 2(p/l)^{p/2}|T+B|.
+\]
+Indeed replace $\Phi$ by an independent empirical average
+using Jensen. Exchange the two samples independently at each
+index. The resulting differences have independent uniform signs
+conditionally on the original samples. For fixed real numbers
+$u_i$ the signed $p$-th moment is at most
+$p^{p/2}(\sum_i u_i^2)^{p/2}$ by expanding and pairing indices.
+Apply this to $u_i=F(x+b_i)-F(x+b'_i)$, using
+$\sum_i u_i^2\le l$ at each $x$ and
+$\sum_{x,i}u_i^2\le2l|T+B|$.
+
+At least half the samples have
+$\|F_{\underline b}-\Phi\|_p\le|T|^{1/p}/64$ by the choices
+of $l,p$. By counting their simultaneous translates by $T$,
+some $\underline r\in(T+B)^l$ has
+\[
+  W=\{z\in T:\underline r-(z,\ldots,z)
+                   \text{ is such a sample in }B^l\}
+          \quad\text{of size at least } |T|/(2K^l).
+\]
+For $z\in W$ the function $\Phi(\cdot+z)$ is close to
+$F_{\underline r}$ with the same error.
+The triangle inequality now gives
+$\|\Phi(\cdot+v)-\Phi\|_p\le |T|^{1/p}/2$
+for $v\in16(W-W)$. Some $x\in T$ has $\Phi(x+v)>0$,
+so $v\in(T-T)+(B-B)=2T-2T$. This proves \eqref{ie:periods}.
+
+Set $b=\lceil2K\rceil$ and start with $V=W$.
+If there are $b$ disjoint translates $V+x$ with $x\in T$,
+record their set of shifts $S_i$ and replace $V$ by $V+S_i$.
+After $j$ replacements
+\[
+            b^j |W|=|V|\le |(j+1)T|\le K^{j+1}|T|.
+\]
+Thus $j=O((\log(2K))^2)$. At termination, a maximal disjoint
+family of such translates has a shift set $S_{j+1}$ of
+size less than $b$, with $T\subseteq V-V+S_{j+1}$.
+Consequently
+\[
+  uT-uT\subseteq
+    2u(W-W)+\sum_{i=1}^{j+1}2u(S_i-S_i).
+\]
+The last term may use $2u$ in place of $u$ since each difference
+set contains zero. Each $2uS_i$ has size at most
+$\binom{2u+b}{b}$, whose logarithm is
+$O(K\log(2+u/K))$ by counting multisets and the elementary
+binomial bound. By \eqref{ie:periods}, $2u(W-W)$ is contained
+in $u'T-u'T$ for $u'=2\lceil u/8\rceil$.
+This is at most $u/2$ for $u\ge8$. Iterate at most
+$O(\log(2+u/K))$ times until the index is at most
+$\max(8,K)$, then use the initial Pl\"unnecke--Ruzsa bound.
+Adding the logarithmic costs proves \eqref{ie:iterated}.
+
+To deduce \eqref{ie:doubling}, apply \eqref{ie:iterated} at
+$u=t$ with $K$ the larger of two and the smaller doubling
+ratio. Since $|tT-tT|\ge|tT|$, \eqref{ie:support} implies
+\[
+ t\ll K(\log(2K))^2\big(\log(2+t/K)\big)^2 .
+\]
+If $K\le t$, first use $\log^2(2+z)\ll\sqrt z$ for $z\ge1$
+to obtain $t/K\ll(\log(2t))^4$, then substitute this into the
+last logarithm. The case $K>t$ already suffices. This proves
+\eqref{ie:doubling}.
+
+\subsection{An entropy increment of the intercept law}
+
+For a discrete law $\nu$ write $H(\nu)$ for Shannon entropy
+in nats. Put $h=H(\nu)$ and
+$\Delta=H(\nu*\nu)-H(\nu)\ge0$. The sign follows by conditioning
+a sum of independent copies on one summand. For the laws in
+\eqref{ie:power}, with constants depending only on its fixed
+parameters, one has the alternative
+\begin{equation}\label{ie:entropy}
+           h\gg\log n,\qquad
+           \Delta\gg\log\log n .
+\end{equation}
+These alternatives concern the same law. In the selected example
+with $J=1$ and the step as projection, both $h$ and $\Delta$
+are therefore of order $\log\log n$, since
+$\Delta\le h\le \log\log n+O(1)$.
+
+We give the extraction explicitly. It is related to the
+passage from small entropy growth to structured sets in Tao's
+\emph{Sumset and inverse sumset theory for Shannon entropy}
+(arXiv:0906.4387). Take independent $X,Y$ with law $\nu$ and put
+\[
+    U=-\log\nu(X),\quad V=-\log\nu(Y),\quad
+    W=-\log(\nu*\nu)(X+Y).
+\]
+We have $\mathbb E e^{U-W}\le1$ by summing first in $X$.
+Hence $\mathbb E (U-W)_+\le1$, giving
+$\mathbb E |U-W|\le\Delta+2$.
+The same holds for $V$. By the triangle inequality and
+conditional Jensen,
+\[
+ \mathbb E |U-h|\le\mathbb E |U-V|\le2(\Delta+2),\qquad
+ \mathbb E |W-h|\le3(\Delta+2).
+\]
+
+Decrease $\epsilon_1$ below $1/2$ if needed, and take
+$M=100(\Delta+2)/\epsilon_1$. Let $A$ be the values for which
+$|U-h|\le M$ and $B$ the sums for which $W\le h+M$.
+Each of these events has probability at least
+$1-\epsilon_1/16$. In particular $|B|\le e^{h+M}$.
+Set
+\[
+      T=\{x\in A:\mathbb P(x+Y\in B)\ge 3/4\}.
+\]
+Then $\nu(T)\ge1-\epsilon_1$ by Markov. For $x,x'\in T$ there
+is probability at least $1/4$ of $Y\in A$ and both shifted
+values in $B$. This gives at least $e^{h-M}/4$ representations
+of $x-x'$ as a difference of two members of $B$. It follows
+that
+\[
+   |T-T|\le4e^{h+3M},\qquad
+      (1-\epsilon_1)e^{h-M}\le|T|\le e^{h+M}.
+\]
+If $h+M>c_1\log n$ then one alternative in \eqref{ie:entropy}
+holds directly. Otherwise apply \eqref{ie:doubling} and
+$|T-T|/|T|\le8 e^{4M}$, which proves the second alternative.
+No uniformity in a growing number $J$ is claimed.
+

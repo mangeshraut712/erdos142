@@ -1,0 +1,55 @@
+checking TwoLift
+'Signed.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking HaarLow
+HaarLow.lean:13:18: error: unexpected syntax
+  {_ : ℝ × ℝ × Torus n | k ≠ .signed}
+HaarLow.lean:13:59: error: unsolved goals
+case pos
+C : Chart
+n : ℕ
+k : Kind
+e : k = Kind.signed
+⊢ sorry ()
+
+case neg
+C : Chart
+n : ℕ
+k : Kind
+e : ¬k = Kind.signed
+⊢ sorry ()
+HaarLow.lean:14:39: error: This simp argument is unused:
+  e
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+HaarLow.lean:25:22: error: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+HaarLow.lean:47:18: error: unexpected syntax
+  {_ : ℝ × ℝ × ℝ × Torus n | k ≠ .signed ∧ k ≠ .plain}
+HaarLow.lean:47:76: error: unsolved goals
+case first
+C : Chart
+n : ℕ
+f : Continuous fun z => raw Kind.first z.1 z.2.1
+⊢ sorry ()
+
+case plain
+C : Chart
+n : ℕ
+f : Continuous fun z => raw Kind.plain z.1 z.2.1
+⊢ sorry ()
+
+case signed
+C : Chart
+n : ℕ
+f : Continuous fun z => raw Kind.signed z.1 z.2.1
+⊢ sorry ()
+
+case terminal
+C : Chart
+n : ℕ
+f : Continuous fun z => raw Kind.terminal z.1 z.2.1
+⊢ sorry ()
+HaarLow.lean:60:21: error: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+'Signed.low_volume' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

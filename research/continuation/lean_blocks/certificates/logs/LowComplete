@@ -1,0 +1,12 @@
+checking LowComplete
+Signed.Flow.lowComparison : LowComparison
+Signed.Flow.rateFromTerminal (step : TerminalStep) (m : ℕ) (hm : 2 ≤ m) :
+  ∀ᶠ (n : ℕ) in atTop, ∃ A, Good A ∧ (562123 / 1000000 * ↑m) ^ n ≤ ↑A.card
+'Signed.Flow.supportEstimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Flow.regularEstimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Flow.lowComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Flow.lowPropagation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Flow.initialLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Flow.sectionThrough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Flow.blockFromTerminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Flow.rateFromTerminal' depends on axioms: [propext, Classical.choice, Quot.sound]

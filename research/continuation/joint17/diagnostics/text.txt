@@ -1,0 +1,177 @@
+                Simultaneous restrictions at the prime-weight cutoff
+                       Private proof for review · joint17 · conditional rigidity
+
+Fix k ≥ 3, f = (k − 1)/k, X = log N and H = 2k ⌈log2 (2N )⌉4(k−1) . On [N ] = {0, . . . , N − 1} count
+increasing k-term progressions once. Let B maximize C = |B| − e(B)/H with smallest size m, put
+e = e(B), z = e/(Hm) and write r(n) for the largest free size on [n]. Then every degree is below
+H by deletion, z ≤ 1/k and C = m(1 − z).
+    Extend r by linear interpolation including r(0) = 0. For real 1 ≤ q ≤ N put
+
+                                R(q) = qr(N/q),       v(q) = R(q)/m.
+
+At integral q this is exactly the sum of the free ranks in the q residue classes, using both rounded
+lengths. Thus for eq edges with step divisible by q,∑eq ≥ (m − R(q))+ by one deletion per internal
+edge. Also v(q)/q is nonincreasing. Write L(S) = p∈S log p for primes.
+
+Hypothesis throughout. Fix f < ρ < 1 with λ = (ρ2 −f 2 )/(1−f 2 ) > (k −1)/(2k −1). Suppose
+along a sequence tending to infinity there are prime families P ⊆ [2, N ] with
+                                                           ∑
+            W = L(P), W/(HX) → λ/ρ,              R = W −1     R(p) log p ≤ (ρ + o(1))C.
+                                                             P
+
+This is the limiting case of the exclusion in bridge17. No existence is assumed elsewhere. Set
+T = W/ρ. We prove
+
+                  ρ2 − f 2
+       z → z∗ =            ,    v(tT ) → max(f, t) (0 < t ≤ 1),          inf    v(q) ≥ 1 − o(1).   (1)
+                    2ρ2                                                T ≤q≤N
+
+Convergence is uniform on compact subsets of (0, 1]. In particular the actual shorter density r(n)/n
+for N/n ≥ T must be at least (1 − o(1))m/N , exceeding C/N by a fixed factor. The profile also
+forbids two such sequences whose lengths have a fixed limiting ratio strictly between one and
+infinity, for the same k, ρ. These statements leave open isolated exceptions and families of smaller
+weight.
+
+
+
+
+                                                  1
+The equality argument
+We use the inequalities on pages 1–3 of bridge17 (source pinned in the manifest). For clarity,
+their inputs are ep , the number ℓp remaining after removing internal degrees at least D → ∞, and
+up = ℓp /m. For any fixed a near ρ put L = (a2 − f 2 )/(1 − f 2 ). The two bounds on v(p), up to
+errors ϵp = kep /(Dm), are 1 − up and f + L(1/k − up ). They follow respectively by∑
+                                                                                   deletion and the
+priority bound in that proof. Their total weighted error divided by W is o(1) since p ep log p ≤ Xe
+by factoring each step.
+    Here are the precise distributional facts used. Put G(s) = L{p ∈ P : v(p) ≤ s}/W and
+K = max(1, maxf ≤s≤1 G(s)/s). Inside P, averaging v(p) + Lup gives at least
+                                                   ∫ 1
+                          (1 − L)f + L + (1 − L)         (1 − G(s)) ds − o(1).
+                                                     f
+
+The integral exceeds or equals (1−Kf )2 /(2K) by G(s) ≤ Ks. Outside P the sum of (1−v(p))+ log p
+divided by W is at least (K − 1)2 /(2K) − o(1). Indeed if K > 1 take the maximizing s and
+largest qualifying p. Then p ≥ (Ks − o(1))W by the prime number theorem. For 1/K ≤ u ≤ 1
+primes in (p, pu/s] have v ≤ u and weight at least (K(u − s) − o(1))W , by the same theorem
+uniformly for bounded ratios (take the positive part before using the lower bound on p). Here
+p ≤ R(p) ≤ sm ≤ sN . Subtract at most (1 − Ks)W for family primes and integrate in u.
+    Adding with coeﬀicient L and using the divisor budget yields
+
+                       ρ(1 − z) + LzHX/W + o(1) ≥ (1/K + Ka2 )/2 ≥ a.
+
+At a = ρ equality holds in the limit, forcing K → 1/ρ. For any subsequential limit z0 the function
+ρ(1 − z0 ) + Lz0 ρ/λ − a has an interior minimum zero at a = ρ. Differentiation gives z0 = z∗ . Since
+1 − λ > 0, the integral bound must be tight up to o(1). Monotonicity of G then implies G(s) → s/ρ
+at every f < s < ρ (a fixed shortfall persists on a left interval). Taking s down to f suﬀiciently
+slowly gives sN → f and G(sN ) → f /ρ by a diagonal choice.
+
+
+
+
+                                                 2
+Where the divisor budget goes
+Let A = {p ∈ P : v(p) ≤ sN } and b = max A/T , meaning b = (max A)/T . Then L(A)/T → f
+and b ≥ f − o(1). Above bT monotonicity gives v(p) ≤ sN p/(bT ). Charge just A and (bT, bT /sN ],
+whose right endpoint is at most N . The prime number theorem by partial summation yields
+                                 ∑                                     (                  )
+         1 − f2            Xe       p ep log p                           (1 − sN )2
+                + o(1) =      ≥                ≥ f (1 − f ) + o(1) + b              + o(1) .
+            2              mT        mT                                     2sN
+
+The last error inside parentheses tends to zero even for unbounded b, since the prime sum is scaled
+by bT → ∞ over bounded ratios. Thus b is bounded and b → f by equality at b = f . Consequently
+A misses only o(T ) weight below f T . For p prime define
+                                                   ∑
+                    wp = (1 − max(f, p/T ))+ ,         |ep /m − wp | log p = o(T ).             (2)
+                                                     p≤N
+
+Indeed the lower charges 1 − sN on A, (1 − sN p/(bT ))+ above bT and zero elsewhere differ from
+wp by o(T ) in weighted absolute sum. The total remaining nonnegative slack is o(T ).
+    For t bounded away from zero up to f , a prime of A lies just below tT within o(T ) uniformly
+(every fixed relative window has positive limiting weight). Monotonicity of v(q)/q gives the upper
+bound f + o(1), and using a prime just below f T gives t + o(1) up to t = 1. If v(tT ) falls below
+min(1, max(f, t)) by fixed ϵ > 0 anywhere with t bounded away from zero, the same shortfall of at
+least ϵ/2 persists up to (1+ϵ/2)tT by monotonicity of the ratio. This endpoint is at most N because
+q ≤ R(q) and v(tT ) ≤ 1 − ϵ. The primes in this right window contradict (2) by ep /m ≥ 1 − v(p).
+This proves (1).
+    Suppose two sequences have N ′ /N → d > 1 finite. Then T ′ /T → 1. At n = ⌊N/(tT )⌋ we have
+N/(nT ) → t and N ′ /(nT ′ ) → dt. For 0 < t < f /d, (1) forces (m′ /N ′ )/(m/N ) → 1 by evaluating
+the same r(n)/n twice. Taking f /d < t < min(f, 1/d) instead gives distinct limits f and dt for that
+density in the same units, a contradiction.
+
+
+
+
+                                                 3
+Simultaneous matching and survival
+For a prime p set sp = ep +R(p)−m ≥ 0. In the graph of internal edges choose a maximal collection
+of pairs of intersecting edges, without reusing any edge. If there are a pairs, deleting one common
+site per pair and one site per unpaired edge costs at most ep − a, so a ≤ sp . Deleting just the
+common sites leaves a matching. It destroys at most 2sp edges, since the residual count is at least
+m − R(p) − a. A subsequent deletion of l sites destroys at most l further matching edges.
+    Fix 0 < α < f and D > 1. Draw primes independently by log weight in each of [αT, T ] and
+(T, DT ]. By (1)–(2) the mean of sp /m in the first band and of ep /m in the second tend to zero.
+For any suﬀiciently slowly growing number j → ∞ of draws per band, with probability tending
+to one all are distinct and the sum of these errors is o(1) (use Markov and j 2 log T /T = o(1)).
+Use the preceding matching deletions in the first band and delete one site per internal edge in the
+second, taking a single union Z. Thus |Z| = o(m) and B \ Z simultaneously has matchings of sizes
+mwp + o(m) for every first-band draw and no internal edge for any second-band draw. For the size
+claim also include |ep /m − wp | in the sampled errors using (2). The score remains C − o(m) by
+deletion and maximality.
+    Fix a deterministic deletion rule for every sample. Since |Z| ≤ m and |Z|/m → 0 in probability,
+E|Z| = o(m). Thus outside o(m) exceptional sites, each site has deletion probability o(1) uniformly
+(use a threshold tending to zero suﬀiciently slowly). For any one nonempty family of edges avoiding
+those sites, prescribed before sampling, the expected fraction touched by either band’s deletions is
+o(1) by a union bound over their k sites. This is not a simultaneous guarantee over all possible
+families.
+    There is such a family of disjoint edges of one step. Only o(e) edges meet exceptional sites since
+∆ < H and z∗ > 0. The budget equality and (2) imply that all but o(e) original edges carry at least
+(1 − o(1))X in distinct prime log divisors up to T , by averaging the nonnegative shortfall from X.
+Greedy selection leaves ≫ m disjoint
+                                   ∏ such edges.     For a = 4(k − 1) + 1 and 0 < u < 1/a, the possible
+steps number at most N    1−u+o(1)              u−1 ) = N 1−u+o(1) by counting multiples of squarefree
+                                     p≤T (1 + p
+products, since T = O(X a ) and the log product is O(T u ) = o(X). Since m ≥ r(N ) = N 1−o(1)
+by the elementary digit construction, one step occurs on at least N γ disjoint edges for each fixed
+0 < γ < 1/a eventually. A 1 − o(1) fraction of that chosen family survives with probability tending
+to one.
+
+
+
+
+                                                  4
+An induced matching test at every length in a band
+Write C2 (n) = maxU ⊆[n] (|U | − e(U )/2). A smallest maximizer has maximum degree at most one
+by deletion. With s disjoint edges and i isolates its score is (k − 1/2)s + i, while r(n) ≥ (k − 1)s + i
+by deletion. Therefore
+
+                        C2 (n) ≤ Ar(n) − (A − 1)i,       A = 1 + 1/(2(k − 1)).
+
+We claim that (1)–(2) force C2 (n)/r(n) → A uniformly for α ≤ N/(nT ) ≤ f for every fixed
+0 < α < f.
+    Indeed put q = N/n. Take a prime just above q with p/q = 1 + o(1) and ep /m = 1/k + o(1).
+This is possible uniformly by (2) and the prime number theorem, first using windows of any fixed
+small relative width and then letting the width go to zero slowly. Here wp = 1/k + o(1) even at the
+upper endpoint by continuity. All p classes have length at most n since ⌈N/p⌉ ≤ n. Their summed
+scores yield
+                   pC2 (n) ≥ m − ep /2,     pr(n) = (p/q)mv(q) = (f + o(1))m.
+The ratio gives the asserted lower bound. In every smallest maximizer i = o(r(n)) and s =
+(1 + o(1))r(n)/(k − 1). In particular [n] must contain an induced matching of this many edges after
+omitting isolates. A uniform fixed-factor improvement on this matching bound at even one selected
+length per band would contradict saturation.
+
+A finite exchange obstruction. For N = 8, k = 3 and denominator five, maximizing 5|B|−e(B)
+gives exactly two maximizers, [8] \ {4} and its reflection, both of score 29 by enumeration. In the
+first, delete 3. All internal edges for both 2 and 3 disappear, while (0, 1, 2) and (5, 6, 7) remain. The
+reduced score is 28. Inserting 3 back improves it, yet no exchange improves the original maximum.
+More generally if a move on B \ Z deletes S and adds Y outside B, its gain in integral score drops
+on restoration of Z by the change in the number of edges touching Z. Ignoring that term can
+invalidate a proposed improvement. This finite example does not test the limiting hypotheses. The
+saturation case at one isolated sequence and the other weight regimes remain open.
+
+
+
+
+                                                   5
+

@@ -1,0 +1,29 @@
+QuotientAddGroup.isOpenMap_coe.{u_1} {G : Type u_1} [TopologicalSpace G] [AddGroup G] [SeparatelyContinuousAdd G]
+  {N : AddSubgroup G} : IsOpenMap QuotientAddGroup.mk
+MeasureTheory.MeasurePreserving.measure_preimage.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α]
+  [MeasurableSpace β] {μa : Measure α} {μb : Measure β} {f : α → β} (hf : MeasurePreserving f μa μb) {s : Set β}
+  (hs : NullMeasurableSet s μb) : μa (f ⁻¹' s) = μb s
+BP.lean:5:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.real_mono`
+MeasureTheory.measureReal_mono.{u_1} {α : Type u_1} {x✝ : MeasurableSpace α} {μ : Measure α} {s₁ s₂ : Set α}
+  (h : s₁ ⊆ s₂) (h₂ : μ s₂ ≠ ⊤ := by finiteness) : μ.real s₁ ≤ μ.real s₂
+BP.lean:7:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.real_prod`
+MeasureTheory.measureReal_prod_prod.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {μ : Measure α} {ν : Measure β} [SFinite ν] (s : Set α) (t : Set β) : (μ.prod ν).real (s ×ˢ t) = μ.real s * ν.real t
+isOpen_set_pi.{u_2, u_3} {ι : Type u_2} {A : ι → Type u_3} [T : (i : ι) → TopologicalSpace (A i)] {i : Set ι}
+  {s : (a : ι) → Set (A a)} (hi : i.Finite) (hs : ∀ a ∈ i, IsOpen (s a)) : IsOpen (i.pi s)
+isOpen_pi_iff.{u_2, u_3} {ι : Type u_2} {A : ι → Type u_3} [T : (i : ι) → TopologicalSpace (A i)]
+  {s : Set ((a : ι) → A a)} : IsOpen s ↔ ∀ f ∈ s, ∃ I u, (∀ a ∈ I, IsOpen (u a) ∧ f a ∈ u a) ∧ (↑I).pi u ⊆ s
+Set.mem_univ_pi.{u_1, u_2} {ι : Type u_1} {α : ι → Type u_2} {t : (i : ι) → Set (α i)} {f : (i : ι) → α i} :
+  f ∈ univ.pi t ↔ ∀ (i : ι), f i ∈ t i
+Fin.prod_univ_succ.{u_2} {M : Type u_2} [CommMonoid M] {n : ℕ} (f : Fin (n + 1) → M) : ∏ i, f i = f 0 * ∏ i, f i.succ
+ENNReal.toReal_prod.{u_1} {ι : Type u_1} (s : Finset ι) (f : ι → ENNReal) :
+  (∏ i ∈ s, f i).toReal = ∏ i ∈ s, (f i).toReal
+Real.volume_real_Ioo {a b : ℝ} : volume.real (Ioo a b) = max (b - a) 0
+MeasureTheory.Measure.restrict_apply.{u_2} {α : Type u_2} {m0 : MeasurableSpace α} {μ : Measure α} {s t : Set α}
+  (ht : MeasurableSet t) : (μ.restrict s) t = μ (t ∩ s)
+BP.lean:16:7: error(lean.unknownIdentifier): Unknown constant `Equiv.piFinSuccAbove`
+MeasurableEquiv.piFinSuccAbove_apply.{u_8} {n : ℕ} (α : Fin (n + 1) → Type u_8)
+  [(i : Fin (n + 1)) → MeasurableSpace (α i)] (i : Fin (n + 1)) :
+  ⇑(MeasurableEquiv.piFinSuccAbove α i) = ⇑(Fin.insertNthEquiv α i).symm
+Fin.cons_self_tail.{u} {n : ℕ} {α : Fin (n + 1) → Sort u} (q : (i : Fin (n + 1)) → α i) :
+  Fin.cons (q 0) (Fin.tail q) = q

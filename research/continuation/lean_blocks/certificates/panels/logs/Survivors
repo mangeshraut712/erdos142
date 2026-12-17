@@ -1,0 +1,11 @@
+checking Survivors
+'Signed.Flow.lowPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Flow.highPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Flow.keptFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Flow.survivorVolume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Flow.stripEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Flow.stripBill' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.Flow.paidLift {C : Chart} {j i : ℕ} {t : ℝ} (hj : 3 ≤ j) (hi : i < 443) (l : 1 < t) (r : t < rightTime i)
+  (h : KeptEstimate C j i) (a : ℝ) :
+  unit (j + 3) * ↑Profiles.freeFloor - unit (j + 4) * (4000 * ↑(Scalar.Lval i)) ≤ signedIn C (j + 2) a 0 t
+'Signed.Flow.paidLift' depends on axioms: [propext, Classical.choice, Quot.sound]

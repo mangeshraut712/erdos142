@@ -1,0 +1,295 @@
+\section{From two shift experiments to one lattice restriction}
+\label{gt:main}
+
+We give a transfer estimate in a form that separates the number
+of new coordinates from the cost of tightening old ones.
+A new dimension can cost a factor at every future step. A large
+change of precision within a fixed space has to be paid for only
+once. It is important which of these costs contains a logarithm.
+
+We use the Gaussian notation of Section~\ref{pr:main}, allowing
+positive definite covariance matrices in place of scalars.
+In a Euclidean space $D$ of dimension $d$, write $g_S$ for the
+ordinary density with covariance $S$ and zero mean. On a translate
+$\mathcal L$ of a lattice $\Lambda$ let
+\[
+ {\cal G}^{\mathcal L}_S(c)\{z\}
+    =\frac{\det\Lambda\,g_S(z-c)}{\Theta^{\mathcal L}_S(c)},
+ \qquad
+ \Theta^{\mathcal L}_S(c)=\det\Lambda\sum_{z\in\mathcal L}g_S(z-c).
+\]
+Here $\det\Lambda$ denotes covolume in its span. The two notations
+$\mathcal G$ and $G$ agree for the scalar lattice laws above.
+A scalar covariance denotes that scalar times the identity.
+Write $\lambda(\Lambda)$ for the length of a shortest nonzero
+vector of the dual lattice, with phases measured in turns.
+In dimension zero use covolume one, a point mass, and
+$\lambda=+\infty$.
+
+Fix a sufficiently large $L$, and throughout this transfer put
+\begin{equation}\label{gt:pars}
+ \ell=\log L,\quad 1\le u\le 2L,\quad M=u+\ell^{500},\quad
+ \eta=M^{-1/4},\quad w=u/\eta,\quad \theta=w^{-6}/8,\quad
+ \theta_f=L^{-200}.
+\end{equation}
+In particular $\eta\le\ell^{-125}$,
+$w\le L^{3/2}$ and $L^{-10}\le\theta\le\ell^{-700}$.
+The large exponents keep apart a finite number of polynomial
+precisions. All implicit constants below are absolute.
+
+\begin{theorem}\label{gt:transfer}
+Suppose $\Lambda\subset D$ is a full lattice,
+$d\le L^{15}$ and $\lambda(\Lambda)\ge L^{4000}$.
+Let $0\le Q\le e^u$ on $\Lambda$ and put
+\[
+ v\in[1/2,1],\qquad a\in D,\qquad
+ b=\mathbb E_{Z\sim {\cal G}^{\Lambda}_v(a)} Q(Z)^2\ge e^{-2u}.
+\]
+Let $1\le K\le L^{13}$. For each of $t=\theta_f,\theta$ suppose
+there is an experiment with
+\[
+ T\sim{\cal G}^{\Lambda}_t(0),\qquad
+ X\sim{\cal G}^{\Lambda}_{v-t}(a),\qquad
+ X\text{ independent of }(C,T),
+\]
+where $C$ is an observation, and, for some measurable centers $z_C$
+and variances $t_C\in[t/2,t]$,
+\begin{align}
+ \mathbb E D\big({\cal L}(T\mid C)\mid{\cal G}^{\Lambda}_{t_C}(z_C)\big)
+       &\le K,\label{gt:cost}\\
+ \mathbb E\operatorname{Var}(Q(X+T)\mid X,C)
+       &\le 100\eta b .\label{gt:pred}
+\end{align}
+The experiments can be unrelated. Conditional laws are taken
+on standard Borel spaces.
+
+There are an integer $h\ll K$, a lattice $\Gamma$ in a subspace
+$E\subset D\oplus\mathbb R^h$ of dimension $d'$, and a covariance
+$\Sigma$ on $E$. Write $p$ for projection onto $D$. We have
+\begin{align}
+ &p(\Gamma)\subset\Lambda,\quad
+ \lambda(\Gamma)\ge L^{5000},\quad
+       d'\le d+O(K/\log w),\label{gt:rk}\\
+ &\log\frac{\det\Gamma}{\det\Lambda}
+                    \le 5000(d+h-d')\log L,\label{gt:vol}\\
+ &\Sigma=t_*\Pi_W+t_0\Pi_{E\ominus W},\quad
+    \theta/16<t_*\le\theta/8,\quad
+    L^{-600}\le t_0\le L^{-590},\label{gt:sig}\\
+ &W\subset D\cap E,\qquad
+       \dim(E\ominus W)\ll K\log L .\nonumber
+\end{align}
+Here and below $\Pi$ is orthogonal projection and the first
+summand is identified with $D$.
+Every nonzero $\gamma\in\Gamma$ with $p\gamma=0$ has
+$|\Sigma^{-1/2}\gamma|\ge L^{190}$.
+There exist a center $c\in E$ and a translate $z\in\Lambda$ with
+\begin{equation}\label{gt:out}
+ \mathbb E_{Z\sim{\cal G}_{v-2\theta}^{\Lambda}(a)}
+   \left(\mathbb E_{Y\sim {\cal G}_\Sigma^\Gamma(c)}
+                       Q(Z+z+pY)\right)^2
+                       \ge(1-\ell^{-10}) b .
+\end{equation}
+\end{theorem}
+
+We first use the small shift to retain energy at a very small
+scale. The new frequencies are lifted as lattice coordinates.
+We then use the larger shift, under the same function $Q$, to
+increase most widths to order $\sqrt\theta$. We measure partly
+predictable directions one at a time at a higher precision.
+Relative entropy pays for their number at each of a logarithmic
+number of scales. Passing to a sum of two Gaussian variables
+requires a matrix estimate uniform in the covariance directions.
+
+\subsection{Elementary Gaussian bounds}\label{gt:rules}
+
+Throughout, dimensions are at most $L^{16}$. We call an error
+negligible if its absolute value is bounded by $\exp(-L^2)$,
+and when comparing positive weights by factors we apply that
+convention to the logarithm of the ratio. The estimates giving
+such errors below have room to allow polynomial factors and $e^{O(L)}$.
+
+For covariance eigenvalues between $L^{-710}$ and $10^{12}$ on a
+lattice with $\lambda\ge L^{1000}$, we have
+\begin{equation}\label{gt:theta}
+              |\Theta^{\mathcal L}_S(c)-1|\le e^{-L^{30}}
+\end{equation}
+uniformly in the lattice translate and the center.
+The same bound holds with eigenvalues between $L^{-20}$ and
+$10^{12}$ when $\lambda\ge L^{100}$.
+It holds for the first two derivatives in the center as well,
+in operator norm, with the constant subtracted before differentiation.
+Expand the periodization of $g_S$ in its Fourier series on the quotient.
+The coefficient at a dual vector $\xi$ has absolute value
+$\exp(-2\pi^2\langle S\xi,\xi\rangle)$ by the Gaussian integral.
+The number of vectors of length within
+$[j\lambda,(j+1)\lambda)$ is at most $(2j+3)^d$, by disjoint
+balls of radius $\lambda/2$. Sum from $j=1$, allowing two powers
+of the frequency. This also justifies termwise differentiation
+and the Fourier expansion by absolute convergence.
+Completing squares shows that a sum of two independent
+lattice Gaussians on translates of the same lattice has point
+probabilities within negligible factors of the Gaussian of summed
+covariance and center, whenever the individual, total and parallel
+covariances obey these bounds. The parallel covariance is
+$(S^{-1}+R^{-1})^{-1}$ for inputs $S,R$. Sum the product at a
+fixed value of the sum.
+
+We use the following consequences repeatedly.
+\begin{enumerate}
+\item In standard-deviation coordinates the probability of distance
+larger than $L^{12}$ from the center is at most $\exp(-L^{22})$.
+Indeed, compare the density to that at twice the covariance,
+paying $2^{d/2}\exp(-L^{24}/4)$ and the ratio of normalizers.
+This also bounds tails with any fixed polynomial weight, with
+room in the exponent. The same proof holds for ordinary Gaussians.
+For $\lambda\ge L^{100}$ the covering radius is at most $L^{-60}$.
+Use the same Fourier estimate at scalar variance $L^{-150}$,
+where the exponent still dominates $L^{30}$, and the tail
+bound to obtain a lattice point within $L^{12}L^{-75}$ of any center.
+For $\lambda\ge L^{4000}$ the analogous choice $L^{-4000}$
+gives covering radius at most $L^{-1900}$.
+\item If $U\sim {\cal G}^{\mathcal L}_S(c)$ then
+$\mathbb E S^{-1/2}(U-c)$ and the difference of its standardized
+second moment from $I$ are negligible, by differentiating
+\eqref{gt:theta}. Integrating a polynomial of degree at most two
+against $\det\Lambda\, g_S(\cdot-c)$ on a lattice in place of
+Lebesgue measure gives negligible error for coefficients and
+$|c|$ at most a fixed power of $L$. The same rule applies to a
+product of Gaussian densities after completing squares. In this
+last assertion the error is measured relative to the integral
+of the product without the polynomial. Variables may first be
+translated by a common real vector.
+\item A continuous center can be introduced without any
+rounding choice. For $0<S<R$ in the positive definite order, take
+$B\sim c+G_{R-S}$ and then $U\sim{\cal G}^{\mathcal L}_S(B)$.
+The marginal is $\mathcal G^{\mathcal L}_R(c)$ to negligible
+factors, by Gaussian convolution and \eqref{gt:theta}.
+Alternatively, starting at that exact marginal, draw
+$B$ given $U$ by the ordinary Gaussian regression kernel
+from $B+(U-B)$ with independent parts of covariances $R-S,S$.
+The joint laws in the two descriptions differ by negligible
+factors. In this second description the conditional law of $U$
+given $B$ is exactly $\mathcal G^{\mathcal L}_S(B)$.
+\end{enumerate}
+For conditional variances of a bounded function a uniform
+multiplicative comparison of joint laws gives the same comparison
+of mean conditional variances. Take the infimum over all predictors
+of the mean squared error. In entropy estimates we keep the actual
+joint laws, or give a separate justification for their changes.
+
+\subsection{The small shift and the frequency list}
+\label{gt:fine}
+
+Put $f(n)=Q(n){\cal G}_v^\Lambda(a)\{n\}^{1/2}$, so that
+$\|f\|_{\ell^2(\Lambda)}^2=b$. In the experiment at $\theta_f$,
+choose a realization of $C$ with conditional law $\sigma$ for $T$
+such that
+\begin{align}
+ D(\sigma\mid {\cal G}^{\Lambda}_{t_C}(z_C))&\le 5 K,\quad
+   \sigma\{|T|>L^{12}\sqrt{\theta_f}\}\le e^{-L^3},\nonumber\\
+ \mathbb E_X\operatorname{Var}_{\sigma} Q(X+T)&\le 500\eta b .
+                                                      \label{gt:single}
+\end{align}
+Indeed apply Markov to all three quantities, using the exact
+marginal law of the shift for the tail. For $|t|\le L^{12}
+\sqrt{\theta_f}$, on $|n-a|\le2L^{12}$ the square roots of the
+two point weights $\mathcal G^{\Lambda}_{v-\theta_f}(a)\{n\}$ and
+$\mathcal G^{\Lambda}_v(a)\{n+t\}$ have ratio $1+O(L^{-60})$.
+Expand their logarithms, using $d\le L^{15}$. Outside this
+range the tail estimates apply even after multiplication by
+$e^{2u}$. Hence the $\ell^2$ distance between $f(\cdot+t)$ and
+$Q(\cdot+t)$ times the first square root is $O(L^{-60}\sqrt b)$.
+Averaging the squared distances also covers the bad $t$ by
+\eqref{gt:single}. Apply the triangle inequality for distance to
+functions independent of $T$, then Parseval, to obtain
+\begin{equation}\label{gt:four}
+ \int_{D/\Lambda^*}(1-|\widehat\sigma(\xi)|^2)
+                |\widehat f(\xi)|^2\,d\xi\ll\eta b .
+\end{equation}
+Here $\Lambda^*$ denotes the dual lattice, normalized Haar
+probability is used, and the transform of a point weight uses
+characters $\chi_\xi(t)=\exp(2\pi i\langle \xi,t\rangle)$.
+The identity follows first for finite sums from orthogonality
+and then in $\ell^2$ by approximation.
+
+Take $p_0=M^{1/32}$, $m=\lfloor\sqrt{p_0}\rfloor$ and
+\[
+ {\cal D}=\{\xi:|\widehat\sigma(\xi)|^2\ge1-p_0^{-2}\},
+ \qquad
+ {\cal T}=\{\xi:\operatorname{dist}(\xi,\Lambda^*)\le L^{130}\}.
+\]
+The mass of $|\widehat f|^2$ off $\mathcal D$
+is $O(\eta p_0^2 b)$. Off $\mathcal T$ the comparison Gaussian's
+Fourier transform is bounded by $e^{-L^{40}}$, uniformly in
+its center. Indeed the same periodization as in
+\eqref{gt:theta}, with a modulated Gaussian, gives a sum over
+the translated dual. The nearest possible length is $L^{130}$
+and the variance is at least $L^{-200}/2$. Use disjoint balls of
+radius $L^{130}/2$ and shells of thickness $L^{130}$.
+
+For clarity we give both frequency selections. They refine
+the elementary entropy test used in the earlier convolution
+bound. For a positive trigonometric polynomial $P$ with formal
+constant coefficient one and other frequencies outside
+$\mathcal T$, with sum of absolute coefficients at most
+$\exp(L^{20})$, Jensen and \eqref{gt:single} give
+\begin{equation}\label{gt:rp}
+                       \mathbb E_\sigma\log P\le5K+1.
+\end{equation}
+Take a maximal list $\xi_1,\ldots,\xi_h$ in $\mathcal D$ with
+no nonzero coefficient vector in $\{-1,0,1\}^h$ giving a sum
+in $\mathcal T$. Such a finite maximal list exists, since an
+initial list of $\lceil200(K+1)\rceil$ would contradict
+\eqref{gt:rp} with
+\[
+ P=\prod_j(1+\tfrac14\operatorname{Re}(\omega_j\chi_{\xi_j})).
+\]
+Choose the unit complex numbers $\omega_j$ to give real
+nonnegative expectations. Each logarithm has expectation at
+least $1/16$ by $\log(1+x)\ge x-x^2$ for $|x|\le1/4$.
+Consequently $h\ll K$ and every member of $\mathcal D$ is a
+signed sum of this list plus a member of $\mathcal T$.
+Within the list take a maximal sublist with the same exclusion
+for coefficients in $[-m,m]\cap\mathbb Z$. For the latter use
+\[
+ P=\prod_j\frac{1+m^{-1}|1+z_j+\cdots+z_j^{m-1}|^2}{2},
+                 \qquad z_j=\omega_j\chi_{\xi_j}.
+\]
+The formal constant coefficient is one, and both products meet
+the absolute coefficient requirement since $K\le L^{13}$.
+On $|1-z_j|\le1/(4m)$ the corresponding factor is at least
+$9m/32$. The complementary probability is at most
+$32m^2p_0^{-2}$ by the bound on
+$\mathbb E_\sigma |1-z_j|^2$, and the factor is always at
+least $1/2$. Thus each expected log is at least
+$(\log m)/2$ for large $L$. The sublist has size
+$h_0\ll K/\log w$, since $\log w\le(5/4)\log M$.
+For each entry outside this sublist there is a relation modulo
+$\Lambda^*$, involving only that entry and the sublist, with
+coefficients of size at most $m$, nonzero on that entry, whose
+sum has a representative of length at most $L^{130}$.
+This follows by adjoining the entry and using maximality.
+
+\subsection{Lifting and removing dimensions}
+\label{gt:lift}
+
+Choose real representatives and form the lattice
+\begin{equation}\label{gt:lifted}
+ \Lambda'=\left\{\left(y,\frac{(\langle \xi_j,y\rangle+n_j)_{j=1}^h}
+                                     {L^{100}}\right):
+                      y\in\Lambda,\ n\in\mathbb Z^h\right\}.
+\end{equation}
+Its covolume is $\det\Lambda\, L^{-100h}$.
+A dual vector is of the form
+\[
+ \left(\gamma-\sum_j b_j\xi_j,\ L^{100} b\right),
+        \qquad \gamma\in\Lambda^*,\quad b\in\mathbb Z^h.
+\]
+Thus $\lambda(\Lambda')\ge L^{100}$, and there are $h-h_0$
+linearly independent dual vectors of length at most $L^{140}$
+from the relations just proved. Projection of a scalar Gaussian
+on $\Lambda'$ onto $\Lambda$ has the expected Gaussian law up
+to negligible factors, for variances between $L^{-20}$ and
+$10^{12}$. Sum the auxiliary coordinates by
+\eqref{gt:theta} at mesh $L^{-100}$. In particular we may lift
+$Q$ to $Q'=Q\circ p$ at the broad scale.

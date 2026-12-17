@@ -1,0 +1,141 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\begin{center}
+{\Large A uniform range for the matching inequality}\\[4pt]
+Private proof for review $\cdot$ fixed17 $\cdot$ partial result
+\end{center}
+Fix $k\ge3$ and write $h=k-1$. In $[n]=\{0,\ldots,n-1\}$ count
+only increasing $k$-term arithmetic progressions. Write $r(n)$
+for the maximum size of a set with none and $M(n)$ for the
+largest number of disjoint progressions whose union contains
+no others. Introduce $D(n)$, the maximum size of a set whose
+progressions are pairwise disjoint, allowing isolated sites.
+
+\paragraph{Theorem.}
+For all integers $Q\ge2$ and $1\le m\le (k-1)p$, where $p$
+is the least prime factor of $k$,
+\[
+ kM(Qm)\le D(Qm)\le Qr(m).
+ \tag{1}
+\]
+More generally this holds at every $m$ with
+$r(m)=m-\lfloor m/k\rfloor$. In particular the range for a
+prime $k$ reaches $k(k-1)$. On this range the boxed inequality
+of band17 follows with $\epsilon=1/k$.
+
+\paragraph{Proof.}
+The function $D$ is subadditive by restricting to consecutive
+blocks. For $t=2,3$ take the $tk$ sites of $[tk]$ both as $t$
+consecutive blocks of length $k$ and as $t$ progressions of
+step $t$ and length $k$, one per residue modulo $t$.
+If fewer than $t$ sites are absent, one whole block and one
+whole residue progression remain. They are distinct since
+$t>1$, and meet since $k\ge t$. This violates the defining
+property of $D$. Thus $D(tk)\le t(k-1)$.
+Every integer $v\ge2$ is a sum of twos and threes, so
+$D(vk)\le v(k-1)$.
+
+Write $m=ak+c$ with $0\le c<k$. When $a\ge1$, take $v=Qa$
+and bound the remaining $Qc$ sites trivially. This gives
+$D(Qm)\le Q(m-a)$, also true for $a=0$. Always $r(m)\le m-a$
+by the $a$ disjoint blocks. If $m\le (k-1)p$, every possible
+step is at most $p-1$ and hence coprime to $k$. Each progression
+therefore visits every residue modulo $k$. Omitting a least
+frequent residue costs exactly $a$ sites and suffices. This
+proves the theorem.
+\newpage
+\section*{A subadditive criterion for the full question}
+Define
+\[
+ A_Q=\sup_{m\ge1}\frac{D(Qm)}{r(m)},\qquad
+ T_Q=\sup_{m\ge1}\frac{hM(Qm)}{Q r(m)} .
+\]
+The following comparison involves no numerical conjectures:
+\[
+ \frac{k}{h}T_Q\le\frac{A_Q}{Q}\le 1+\frac{T_Q}{h}
+ \le\frac{k}{h}. \tag{2}
+\]
+Indeed $kM(n)\le D(n)$. A set attaining $D(n)$ contains at
+most $M(n)$ progressions since discarding the isolated sites
+leaves an induced matching. Removing one site per progression
+gives $D(n)\le r(n)+M(n)$. Now use $r(Qm)\le Qr(m)$ and
+$hM(Qm)\le r(Qm)$.
+
+The sequence $A_Q$ is subadditive since each sequence inside
+the supremum is. Hence
+\[
+ L_k=\lim_{Q\to\infty} A_Q/Q=\inf_{Q\ge1} A_Q/Q
+\]
+exists. Indeed division with remainder by any fixed $q$ gives
+$A_Q\le\lfloor Q/q\rfloor A_q+O_{q,k}(1)$, taking $A_0=0$.
+Thus the following statements are equivalent.
+\begin{itemize}
+\item $L_k<k/h$.
+\item There is one fixed $Q\ge2$ and a fixed $\epsilon>0$
+with $hM(Qm)\le(1-\epsilon)Qr(m)$ for all $m$.
+\item Some fixed multiplicative interval factor admits a uniform
+strict matching gap at one length per sufficiently large interval
+in the sense of band17.
+\end{itemize}
+The first two follow from (2), using all sufficiently large $Q$
+in the forward direction. The last is the comparison theorem
+of band17. Under its failure $A_Q/Q=k/h$ for every $Q$.
+
+\paragraph{Stronger candidate.}
+Showing $D(2m)\le2r(m)$ and $D(3m)\le3r(m)$ at any particular
+$m$ proves (1) at that $m$ for all $Q\ge2$ by subadditivity.
+Either one alone, proved for all $m$, would suffice for the
+fixed-factor gap. These bounds on $D$ are sufficient tests.
+A counterexample involving isolated sites would not necessarily
+disprove the candidate on $M$.
+\newpage
+\section*{Finite challenge using the relaxed problem}
+The table gives contiguous ranges $1\le m\le m_0$ passing
+$D(tm)\le t r(m)$ for both $t=2,3$ using the local searches
+and subadditive upper bounds. The last column also includes
+the elementary range from page 1.
+\[
+\begin{array}{c|r|r|r}
+ k & (k-1)p & m_0 & \max((k-1)p,m_0)\\ \hline
+ 3&6&22&22\\
+ 4&6&21&21\\
+ 5&20&22&22\\
+ 6&10&20&20\\
+ 7&42&26&42\\
+ 8&14&21&21\\
+ 9&24&24&24\\
+ 10&18&18&18
+\end{array}
+\]
+Every successful base covers all $Q\ge2$, including unbounded
+multipliers. The first base beyond an enumerated range is not
+claimed to violate the bound.
+
+\paragraph{Search method.}
+Enumerate sets by adjoining sites in increasing order.
+The only newly completed progressions end at the new site.
+Reject if two new progressions occur or one meets a previously
+completed progression. These violations persist in supersets.
+Maintain the maximum accepted cardinality and the maximum
+cardinality without any completed progression. Running maxima
+over the last site give $D$ and $r$ on all shorter intervals.
+For larger lengths prune a partial set of size $z$ if
+$z$ plus the upper bound on $D$ in its remaining suffix is
+below the search threshold. The suffix bound is obtained by
+minimizing sums of smaller known bounds over partitions into
+consecutive blocks. This is valid even for labels crossing cuts,
+because the restriction has degree at most one.
+See the accompanying code and logs for ranges and checks.
+These are computational results without formal proof certificates.
+
+\paragraph{Open.}
+Neither the elementary range nor the computed cases control
+unbounded $m$ at fixed $k$. The grid argument only guarantees
+one omission per $k$ sites on average at the indicated block
+lengths. It does not track $r(m)/m$ as this density tends to zero.
+The strict bound on $L_k$ remains open here. It would eliminate
+the specific joint17 cutoff by band17. There is no proof that
+every possible isolated exception reaches that cutoff.
+\end{document}

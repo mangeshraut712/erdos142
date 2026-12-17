@@ -1,0 +1,140 @@
+% Private fragment. Uses the circle-chain rectifier and the entropy budget.
+\section{A uniform comparison as the progression length grows}
+\label{sec:large-k-degree}
+
+Here the integer set $V$ may be arbitrary and nonempty, with all its
+nonconstant $k$-term progressions. The constants will be independent
+of $|V|$, its diameter and the degree bound. Let $h=k-1$,
+$G>0$, $g=G^{1/h}$, $A=\lfloor G\rfloor$. Write $M_A$ for the
+largest cardinality of a subset of $V$ with induced maximum degree
+at most $A$. Recall the degree score $C_G=\max_B(|B|-e(B)/G)$,
+the entropy budget $U_g$ and the soft penalty
+\[
+ B_{1/G}=\max_{z\ge0}\left\{\sum f(z_x)-\mathcal P(z)/G\right\},
+ \qquad f(z)=z(1-\log z),\quad f(0)=0.
+\]
+
+\paragraph{Result.}
+As $k\to\infty$, uniformly in $G>0$ and $V$,
+\begin{equation}\label{ld:main}
+ (1-1/k)M_A\ \le\ C_G\ \le\ U_g\ \le\ B_{1/G}\
+ \le\left(1+O(1/\log k)\right) M_A.
+\end{equation}
+The constant in the last factor can be written
+$1+(2+o(1))/\log k$ using the prime number theorem. The quadratic
+budget $D_G$ and the constant-on-support entropy maximum
+$R_G^\circ$ are between $C_G$ and $U_g$, hence have the same
+uniform comparison. In particular, for $G=\lceil\log_2(2N)\rceil^{4h}$
+and $m=\lfloor N/G\rfloor$, taking $N\to\infty$ first,
+\begin{equation}\label{ld:interval}
+ \limsup_{N\to\infty}
+ \left|\log\frac{F_g(N)}{r_k(N)}
+             -E_k(N)+E_k(m)\right|
+ \le O(1/\log k)\qquad(k\to\infty).
+\end{equation}
+This two-limit assertion does not give the required additive $o(1)$
+for any fixed $k$.
+
+\subsection{Selecting a sparse set with large marginals}
+
+Take the circle set $S_k$ of \eqref{cc:result} with multiplier $M$
+and mass $\gamma=1-O(k^{-1/2})$. Its multiplier has no prime
+factor exceeding $O(\sqrt k)$. Choose a prime $p\le k$ with
+$p\gg k$. The elementary prime count from the small-set paper
+suffices. In particular $p\nmid M$ for all large $k$. Put
+\[
+ \lambda=\frac{-\log(1-1/p)}{\log p}=O(1/(k\log k)).
+\]
+For all integers $a,d\ge0$ we have
+\begin{equation}\label{ld:dilate}
+ M_d\le
+ \frac{(1+kd/(a+1))^\lambda}{\gamma(1-1/p)(1-1/k)}\, M_a .
+\end{equation}
+
+For a power $q=p^\ell$, $\ell\ge0$, take the residues
+$L\subseteq\mathbb Z/q$ with no base-$p$ digit equal to $p-1$.
+The proportion is $(1-1/p)^\ell=q^{-\lambda}$.
+No progression of length $k$ in $L$ has nonzero step modulo $q$.
+Indeed for a step of $p$-adic valuation $j<\ell$ the digit indexed
+by $j$ visits every residue modulo $p$ in the first $p$ terms.
+For $q=1$ the assertion is immediate.
+
+Give each integer site $x$ the phase
+$\theta_x=\{u x+v\}$ for independent uniform $u,v$ on the circle.
+Keep $x$ when
+\begin{equation}\label{ld:select}
+    \{q\theta_x\}\in S_k,\qquad
+    \lfloor Mq\theta_x\rfloor\bmod q\in L.
+\end{equation}
+Given $\{q\theta_x\}$, the residue of
+$\lfloor Mq\theta_x\rfloor$ is uniform because $M$ is a unit
+modulo $q$ and $\lfloor q\theta_x\rfloor$ is independent and
+uniform. Thus the retention probability is
+$\pi=\gamma q^{-\lambda}$. Two distinct sites have independent
+phases. In a retained progression the fractional parts
+$\{Mq\theta_x\}$ form an ordinary progression, by rectification
+of the phases $\{q\theta_x\}$. Since $Mq\theta_x$ has zero
+second differences modulo $q$, the integer labels in
+\eqref{ld:select} form a progression modulo $q$ and must all
+coincide. Using the first two sites shows that a progression
+survives with probability at most $\pi/q$.
+
+Start with a set attaining $M_d$ and take the smallest power
+$q=p^\ell$ with $q\ge kd/(a+1)$, including $q=1$.
+Having selected sites, remove every one of degree above $a$.
+For each site the probability of removal is at most
+$d\pi/(q(a+1))\le\pi/k$. The expected number left is at least
+$\pi(1-1/k)M_d$, and $q\le p(1+kd/(a+1))$.
+As $p^\lambda=(1-1/p)^{-1}$ this proves \eqref{ld:dilate}.
+In particular, uniformly for integer sets,
+\[
+ M_d/\alpha(V)\longrightarrow1
+ \quad\text{whenever}\quad k\to\infty,\quad
+ \log(1+d)=o(k\log k).
+\]
+The rectification of the fractional parts in \eqref{ld:select}
+allows this argument even when all physical steps are divisible by
+arbitrarily high powers of all primes through $k$.
+
+\subsection{Integrating the degree bound}
+
+For \eqref{ld:main} the first three comparisons follow by a
+degree sum, testing a constant weight on a set, and the entropy
+constraint. More explicitly, if $x=e(B)/(G|B|)<1$, then
+$(1-x){\bf1}_B$ is feasible both in the quadratic budget and
+in the entropy budget. This also proves the asserted comparisons
+for $D_G$ and $R_G^\circ$ using $1-z\le-\log z$.
+
+Take a maximizer $z$ of $B_{1/G}$. It exists by truncating
+coordinates above one to one. Each entry is positive since
+the derivative of $f$ tends to infinity at zero. Maximizing one
+entry at a time gives
+\[
+                   -\log z_x=G^{-1}\partial_x\mathcal P(z).
+\]
+In particular, among sites with $z_x\ge e^{-t}$ the maximum
+induced degree is at most $G t e^{h t}$, since each surviving
+link has weight at least $e^{-h t}$. Let $n(t)$ count these sites.
+Use \eqref{ld:dilate} with $d=\lfloor Gt e^{ht}\rfloor$, $a=A$.
+Since $G/(A+1)\le1$ and
+$1+kt e^{ht}\le(1+k)e^{k t}$ for $t\ge0$, we get
+\[
+ n(t)\le
+ \frac{(1+k)^\lambda e^{k\lambda t}}{\gamma(1-1/p)(1-1/k)}
+ M_A .
+\]
+The identity $f(e^{-u})=\int_u^\infty t e^{-t}\,dt$ now yields
+\[
+ B_{1/G}\le\sum_x f(z_x)
+    =\int_0^\infty n(t)t e^{-t}\,dt
+ \le\frac{(1+k)^\lambda}
+ {\gamma(1-1/p)(1-1/k)(1-k\lambda)^2}M_A,
+\]
+using $k\lambda<1$ for all sufficiently large $k$.
+This proves \eqref{ld:main}. With the largest prime through $k$,
+the prime number theorem gives $p\sim k$, hence
+$k\lambda\sim1/\log k$, giving the optional leading constant.
+Finally $F_g\sim U_g$ as $N\to\infty$ at each fixed $k$ for
+the given parameters. Combining \eqref{ld:main} with
+\eqref{is:high} proves \eqref{ld:interval}.
+

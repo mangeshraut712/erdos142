@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+shasum -a 256 -c SHA256SUMS
+tmp=$(mktemp)
+trap 'rm -f "$tmp"' EXIT
+../../../.venv/bin/python check.py > "$tmp"
+diff -u results.txt "$tmp"
+cat "$tmp"

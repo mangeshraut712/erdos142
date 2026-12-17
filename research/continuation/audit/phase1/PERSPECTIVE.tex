@@ -1,0 +1,221 @@
+\section{A linear moment loss for nonnegative overlaps}\label{ph:linear}
+
+For the counting application, the projections onto $m$ and the inner
+products on the supporting edges are nonnegative. Under these additional
+hypotheses one can improve \eqref{ph:moment} when the deficit is nearly
+one. The estimates below concern a single gain. Restoring the coupling
+after changing a marginal is a separate question.
+
+\paragraph{Statement.}
+Keep the finite probability spaces, the unit mean $m$, the even order
+$q$ and the raw self bound $M$ from Section~\ref{ph:gram}. Assume
+$\langle v_y,m\rangle,\langle w_z,m\rangle\ge0$ and
+$\langle v_y,w_z\rangle\ge0$ on the support of $R$. Suppose
+\[
+ \epsilon={\rm E}_R\langle v_y,w_z\rangle,\qquad
+ {\rm E}_{P\otimes C} r^2\le e^\ell,
+ \qquad r=\frac{dR}{d(P\otimes C)} .
+\]
+As shown earlier, $R\le e^\ell P\otimes C_0$ suffices even with a
+different column law $C_0$. For even $64\le j\le q/3$,
+\begin{equation}\label{ph:linearmain}
+ 2\sqrt{2/M}-2
+ \le \frac{\epsilon}{M}
+   +\frac{(4097e^\ell)^{1/j}-1}{2}
+   +\frac{2\sqrt 2}{q}.
+\end{equation}
+In particular $M\ge2-O(\epsilon+(\ell+1)/q)$ for $\ell=O(q)$.
+When $\ell\to\infty$, $\ell=o(q)$ and $\epsilon=o(\ell/q)$, we will
+obtain the sharp leading coefficient
+\begin{equation}\label{ph:linearsharp}
+ M\ge 2-(2+o(1))\frac{\ell}{q}.
+\end{equation}
+Sharpness here refers to the stated vector problem.
+
+\subsection{Controlling a rescaled orthogonal component}
+
+Consider one random vector $V=v_y/\sqrt M$ under $P$ and an independent
+copy $V'$. We have $ {\rm E}|\langle V,V'\rangle|^q\le1$. Define
+\[
+ X=\langle V,m\rangle,\quad x=\min(1,X),\quad
+ Z=V-Xm,\quad d(x)=\sqrt2-x,\qquad U=Z/d(x).
+\]
+Since $m$ has norm one, Cauchy--Schwarz between the mean tensor
+$ {\rm E}V^{\otimes q}$ and $m^{\otimes q}$ gives $ {\rm E}X^q\le1$.
+Thus $ {\rm E}(X-x)\le 1/q$ by $X^q\ge1+q(X-1)$ on $X\ge1$.
+For a subset $B$ of the rows put
+\[
+ T_j(B)={\rm E}_P\,1_B U^{\otimes j}.
+\]
+All tensors can be taken in the span of the finitely many vectors.
+Define the middle interval $I=[2/5,\sqrt{2/3}]$, the coordinate
+$w=x^2/(1-x^2)$ there, and, for $0<\delta\le1$, the event
+$B_\delta=\{x\in I,\ |w-1|\le\delta\}$.
+For every even $j\ge64$ the bounds below hold for arbitrary $B$.
+\begin{align}
+ \|T_j(B)\|&\le 64 &&(3j\le q),\label{ph:universal}\\
+ \|T_j(B\cap B_\delta)\|&\le 64 &&((2+\delta)j\le q),\label{ph:center}\\
+ \|T_j(B\setminus B_\delta)\|&\le 96\exp(-j\delta^2/200)
+          &&(3j\le q).\label{ph:outer}
+\end{align}
+
+\paragraph{Local moment orders.}
+Let $i=j(1+z)$ be even with $j\le i\le q$.
+For $z>0$ use
+\[
+ H(x,z)=\frac{z^z}{(1+z)^{1+z} x^{2z}d(x)^2}.
+\]
+At $z=0$ use $H(x,0)=1/d(x)^2$, including $x=0$.
+For any nonempty row subset $B$ on which this is defined,
+\begin{equation}\label{ph:vectorlocal}
+ \|T_j(B)\|^2\le 2\sup_B H(x,z)^j .
+\end{equation}
+Indeed, write $D_0=\langle Z,Z'\rangle$ and use primes for independent
+copies. For each integer $a$ with $0\le a\le i$,
+\[
+ {\rm E}\,1_B1_{B'}(XX')^{i-a}D_0^a
+   =\|{\rm E}\,1_B X^{i-a} Z^{\otimes a}\|^2\ge0 .
+\]
+Hence the integral of $(XX'-D_0)^i$ over $B\times B$ is at most that
+of $(XX'+D_0)^i$, which is at most one by the $q$-moment hypothesis.
+Since $i$ is even, the integral of $(XX'+|D_0|)^i$ is at most two.
+Weighted arithmetic--geometric mean with weights $j/i$ and $1-j/i$
+gives, using $X\ge x$ and $X'\ge x'$,
+\[
+ \left(\frac{|D_0|}{d(x)d(x')}\right)^j
+ \le (XX'+|D_0|)^i
+        \bigl(H(x,z)H(x',z)\bigr)^{j/2}.
+\]
+At $z=0$ this follows directly. Integration proves \eqref{ph:vectorlocal}.
+
+\paragraph{The two ends.}
+For $x<2/5$ take $z=0$. For $x>\sqrt{2/3}$ take $z=2$.
+Then $H(x,z)\le99/100$ on each end. For the second end,
+$H=4/(27x^4d(x)^2)$ and the denominator has concave logarithm.
+Evaluation at $x=\sqrt{2/3}$ and $x=1$ proves the claim. Thus the
+sum of the two norm bounds is at most $2\sqrt 2\,e^{-j/200}$.
+
+\paragraph{The middle.}
+On each side of $w=1$, divide the middle interval into pieces
+\[
+ n/\sqrt j\le |w-1| < (n+1)/\sqrt j,\qquad n=0,1,\ldots .
+\]
+Assign boundaries uniquely. Intersect first with any additional range
+restriction on $w$, such as the central band in \eqref{ph:center}.
+Let $w_*$ be the midpoint in $w$ of the resulting interval. Take
+$i-j$ to be an even integer nearest to $jw_*$. It may be chosen
+between $0$ and $q-j$ because $0\le jw_*\le q-j$ and both endpoints
+are even. In particular
+\[
+ |z-w|\le \frac1{2\sqrt j}+\frac1j\le\frac5{8\sqrt j},
+ \quad z\ge4/21-1/64.
+\]
+For fixed $x$, $F(z)=\log H(x,z)$ has $F'(w)=0$ and
+$F''(z)=1/(z(1+z))$. On the segment from $z$ to $w$ this is less
+than $5$. Thus
+\[
+ F(z)\le\frac1j+\log\frac{1-x^2}{d(x)^2}
+ \le\frac1j-\frac{(w-1)^2}{50}.
+\]
+For the last inequality use $d(x)^2-(1-x^2)=2(x-1/\sqrt2)^2$,
+$d(x)^2\le11/10$ and
+\[
+ |w-1|=\frac{2(x+1/\sqrt2)}{1-x^2}|x-1/\sqrt2|
+ \le (19/2)|x-1/\sqrt2|.
+\]
+Equation~\eqref{ph:vectorlocal} now bounds each norm by
+$\sqrt{2e}\,e^{-n^2/100}$. On $|w-1|>\delta$ one can instead use
+$\sqrt{2e}\,e^{-n^2/200}e^{-j\delta^2/200}$.
+Apply the triangle inequality and
+$\sum_{n\ge0}e^{-n^2/a}\le1+\sqrt{\pi a}/2$
+for $a=100,200$. Including the two ends when needed gives
+\eqref{ph:universal}--\eqref{ph:outer}.
+
+\subsection{The cross term and the sharp coefficient}
+
+Use $W=w_z/\sqrt M$, $Y,y$ and $\widetilde U$ for the second family,
+with the analogous definitions. Write $D=|\langle U,\widetilde U\rangle|$.
+The identity
+\[
+ xy-d(x)d(y)=\sqrt2(x+y-\sqrt2)
+\]
+is the reason for this normalization. Whenever $x+y\ge\sqrt2$ one has
+$d(x)d(y)\le1/2$, and $XY\ge xy$. Hence
+\begin{equation}\label{ph:point}
+ \sqrt2(x+y-\sqrt2)
+ \le \langle V,W\rangle+\tfrac12(D-1)_+ .
+\end{equation}
+For $x+y<\sqrt2$ the same holds on the edge set by nonnegativity.
+
+For any nonnegative $A$ on the pair space, H\"older and the bound
+on the second moment of $r$ give
+\begin{equation}\label{ph:holder}
+ {\rm E}_R A\le(e^\ell{\rm E}_{P\otimes C} A^j)^{1/j}
+ \quad(j\ge2).
+\end{equation}
+Indeed, $ {\rm E}_{P\otimes C}r^{j/(j-1)}={\rm E}_R r^{1/(j-1)}
+\le e^{\ell/(j-1)}$. By \eqref{ph:universal}, the independent
+$j$th moment of $D$ is at most $64^2$ by the inner product of the
+two mean tensors. Apply \eqref{ph:holder} to $\max(1,D)$.
+Averaging \eqref{ph:point} now proves \eqref{ph:linearmain}, since
+$ {\rm E}_R(x+y)\ge2/\sqrt M-2/q$.
+
+For \eqref{ph:linearsharp} take $\delta=((\ell+\log q)/q)^{1/4}$
+and denote by $A_0$ the event that both projections lie in their
+central bands. For large $q$ this has $0<\delta\le1$.
+Let $j_1$ be the largest even integer at most $q/(2+\delta)$ and $j_0$
+the largest even integer at most $q/3$. By \eqref{ph:center}
+and \eqref{ph:holder} applied to $\max(1,D1_{A_0})$,
+\[
+ {\rm E}_R\,1_{A_0}(D-1)_+
+ \le (4097e^\ell)^{1/j_1}-1
+ =(2+o(1))\,\ell/q.
+\]
+For the complement, use the union bound over the two sides and apply
+\eqref{ph:universal} and \eqref{ph:outer} to the mean tensors.
+This gives
+\[
+ {\rm E}_{P\otimes C}1_{A_0^c}D^{j_0}
+ \le 2\cdot64\cdot96\,e^{-j_0\delta^2/200}.
+\]
+Since $(D-1)_+\le D^{j_0/2}$, Cauchy--Schwarz bounds the corresponding
+$R$-mean of the positive excess by the square root of the last
+right side times $e^{\ell/2}$. This is $o(\ell/q)$ because
+$j_0\delta^2/(\ell+\log q)\to\infty$. Substitution into
+\eqref{ph:point} yields $2\sqrt{2/M}-2\le(1+o(1))\ell/q$,
+which rearranges to \eqref{ph:linearsharp}.
+
+\paragraph{Sharpness as a vector estimate.}
+For $n\to\infty$ take a centered regular simplex of unit vectors
+$u_i$, $1\le i\le n$, orthogonal to $m$. Use
+$v_i=m+u_i$, $w_i=m-u_i$ and the uniform law on the diagonal.
+All projections equal one, the edge inner products vanish, and
+$e^\ell=n$. Both raw self moments are
+\[
+ M^q=\frac{2^q}{n}+
+ \left(1-\frac1n\right)\left(1-\frac1{n-1}\right)^q.
+\]
+If $\log n=o(q)$, this gives $M=2-(2+o(1))\ell/q$. When $n$ is
+even the same configuration has a realization by nonnegative
+functions. On the uniform space of sign vectors with exactly $n/2$
+plus signs, take $m=1$ and $u_i$ the $i$th sign. Symmetry and
+$\sum_i u_i=0$ give the required off-diagonal inner product.
+This construction addresses only the Hilbert-space conclusion.
+
+\paragraph{Cost of a change of marginal.}
+In the notation of Section~\ref{ph:gram}, assume $\ell\le2L$,
+$\epsilon\le1/100$, and $B\le e^{3L}$ on either possible winning side.
+Take $q$ the least even integer at least $7L$ and $j$ the largest even
+integer at most $q/3$. As $L\to\infty$, \eqref{ph:linearmain} and
+$M\ge1$ imply
+\[
+ M\ge \frac{2}{(1+1/200+(e^{6/7}-1)/4)^2}-o(1)>1.10.
+\]
+The same biased sampling argument therefore gives a factor greater
+than $1.09$ in the mixed fourth moment, at cost at most
+$(q/2)\log B+(\log(100B))/2\le11L^2$ for large $L$ with the other
+marginal fixed. With $q\sim20L$ the corresponding lower bound for
+$M$ exceeds $1.66$. The gain is compatible with nonconstant row
+means. Iterating it would still require a bound on losses when
+passing to the actual new pair of marginals.
+

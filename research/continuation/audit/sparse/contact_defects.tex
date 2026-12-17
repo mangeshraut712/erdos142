@@ -1,0 +1,212 @@
+% Private fragment, after interval_defects.tex.
+\section{A lower bound on defects inside an interval score maximizer}
+\label{sec:contact-defects}
+For a real $t\ge1$ put
+\[
+ C_t(N)=\max_{B\subseteq[0,N)}\big(|B|-e_k(B)/t\big).
+\]
+In this section $B$ is any maximizer on integer sites in $[0,N)$,
+$m=|B|$, $e=e_k(B)$ and $C=C_t(N)$. Write $T=B\setminus S$ for
+$S\subseteq B$. Use the admissible sign words $\mathcal S_k$ and
+the areas $w_\sigma$ of Section~\ref{sec:interval-defects}.
+We count only words with distinct entries, denoting their ordered
+counts for $\Delta^2 a=d\sigma$ by $D^\circ_{d,\sigma}(T)$.
+The sums over $\sigma\in\mathcal S_k$ with weights $1$ and
+$w_\sigma$ are $D^\circ_d(T)$ and $\overline D^\circ_d(T)$.
+True progressions have ordered count $2e_k(T)$.
+
+\begin{theorem}\label{cd:finite}
+Fix an integer $K\ge2$ with $K^4\le N$ and let $P$ be the largest
+integer with $P!\le K$. For $1\le d\le N/K^4$, let $L_d$ count
+the increasing progressions in $B$ with step $s$ satisfying
+\[
+       |s|<K^5 d,\qquad d/\gcd(s,d)\le K^2 .
+\]
+Then $\sum_{d\le N/K^4}L_d\ll K^9 e$. Uniformly in $d$ in this range
+and $S\subseteq B$, write $F=2e-2t|S|-2e_k(T)/h$. We have
+\begin{align}
+ F &\le (1+O_k(K^{-1/2}))\overline D^\circ_d(T)
+       +O_k\big(K^9m+K^{-2}tC+K^{-1/2}e\big),\label{cd:weighted}\\
+ F &\le \tfrac14(1+P^{-1})D^\circ_d(T)+2L_d
+       +O_k\big(K^{-2}tC+K^{-1/2}e\big).\label{cd:unweighted}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Call a nonzero integer $s$ exceptional at $d$ when it satisfies both
+conditions in the theorem. Write $s/d=j/q$ in lowest terms. Then
+$q\le K^2$ and $|j|<K^5q$. There are $O(K^9)$ such ratios, which
+bounds the number of possible $s$ at each $d$ and the number of
+possible $d$ at each $s$. This proves the assertion on $L_d$.
+For any specified $d$ there are $O_k(K^9m)$ ordered words of the
+allowed types, including true progressions, with exceptional first
+difference, since the start, first difference and type determine
+the word.
+
+Set $\epsilon=K^{-4}$. Subadditivity of $C_t$ follows by splitting
+a maximizing set. Two disjoint copies of a maximizing set in
+intervals of length $M$ separated by a gap of $M$ give
+$C_t(3M)\ge2C_t(M)$. No triple in an increasing progression can cross
+the gap with two sites in one of the intervals. Hence by iteration,
+using $\epsilon N\ge1$ and $4\log_3 2>2$,
+\begin{equation}\label{cd:border}
+ C_t(N+\lceil3\epsilon N\rceil)-C\le
+ C_t(\lceil3\epsilon N\rceil)\ll K^{-2} C .
+\end{equation}
+
+Choose $u$ uniformly from the units modulo $d$ satisfying
+$u\equiv1\bmod p$ at every prime $p\le P$ dividing $d$.
+Use $u=1$ for $d=1$. Independently take $U,V$ uniform on $[0,\epsilon]$,
+$\beta$ uniform on $[0,1)$ and put $\lambda=1+|U-V|$.
+With braces denoting fractional parts, set
+\begin{align*}
+ z_x &=\{(u-\lambda)x/d+\beta\},\\
+ y(x)&=ux-d\lfloor (u-\lambda)x/d+\beta\rfloor+d
+      =\lambda x+d(z_x+1-\beta).
+\end{align*}
+This is an injection on $[0,N)$ into the integer sites in
+$[0,N+\lceil3\epsilon N\rceil)$. Indeed $y(x)\equiv ux\bmod d$
+and on each residue class the last expression is strictly increasing.
+Thus optimality and \eqref{cd:border} give
+\begin{equation}\label{cd:score}
+           e_k(y(T))\ge e-t|S|-O(K^{-2}t C).
+\end{equation}
+
+Every ordered progression in $y(T)$ has a source word $a$ of
+distinct entries with $\Delta^2a=d\sigma$ for some integer vector
+$\sigma$ and $\Delta^2z=-\lambda\sigma$, where $z_i=z_{a_i}$.
+Using $z/\lambda\in[0,1)^k$, we have $\sigma=0$ or
+$\sigma\in\mathcal S_k$. For a source word of first difference
+$s$, $z_0$ is uniform independent of $(u,\lambda)$ and
+$z_1=\{z_0+V_s\}$ with $V_s=\{(u-\lambda)s/d\}$. The remaining
+$z_i$ agree modulo one with the word generated from $z_0,z_1$
+by $\Delta^2 z=-\lambda\sigma$. Thus survival is equivalent to
+the generated entries all lying in $[0,1)$.
+
+We first claim that at any nonexceptional $s$, the discrepancy of
+$V_s$ on circle intervals is $O(K^{-1/2})$. For $|s|\ge K^5d$,
+condition on $u$ and write the law of $|U-V|$ as the mixture of
+uniform laws on $[0,w]$ with mixing measure $2w\,dw/\epsilon^2$,
+$0<w\le\epsilon$. Wrapping an interval gives discrepancy at most
+$d/(|s|w)$, so the average is $O(K^{-1})$.
+When $q=d/\gcd(d,s)>K^2$, condition instead on $\lambda$.
+The image of $u$ modulo $q$ is uniform on the units satisfying
+the same congruences for small primes, by the Chinese remainder
+theorem. Write $L=\prod_{p\mid q,\ p\le P}p\le P!\le K$ and
+$Q=q/L>K$. Then $u=1+Lj$ modulo $q$ with $j$ uniform modulo
+$Q$ except for one excluded residue at each prime $p>P$ dividing
+$Q$. Multiplication by the reduced numerator of $s/d$ is a unit
+permutation modulo $Q$ and preserves this description. We have
+a translate of a grid with mesh $1/Q$ after the exclusions.
+Inclusion-exclusion gives discrepancy at most
+$O(2^{\omega(Q)}/\varphi(Q))=O(Q^{-1/2})$, where $\omega$ counts
+distinct prime divisors and $\varphi$ is Euler's totient.
+Indeed each simultaneous residue restriction has interval count
+within two of its expected count before normalization, the allowed
+grid has size at least $\varphi(Q)$, and
+$\varphi(p^a)\ge2p^{a/2}$ for $p\ge7$, $a\ge1$.
+The primes $2,3,5$ cost at most an absolute factor.
+
+To use this discrepancy even though $\lambda$ and $V_s$ can be
+dependent, form a fixed region in $[0,1)^2$ of possible starts.
+Generate with $\lambda=1$ and relax all subsequent coordinate
+constraints to $[-c_k\epsilon,1+c_k\epsilon]$ for a sufficiently
+large constant $c_k$. This contains the starts of all surviving
+words. The area is at most $w_\sigma+O_k(\epsilon)$ with
+$w_0=1/h$, by covering the difference with finitely many strips of
+width $O_k(\epsilon)$ about lines. Vertical sections are intervals.
+Integrating the discrepancy bound in $z_0$ proves survival probability
+at most $w_\sigma+O_k(K^{-1/2})$ for nonexceptional $s$.
+The nonzero admissible areas have a positive minimum depending only
+on $k$. Summing and using \eqref{cd:score} proves \eqref{cd:weighted}.
+
+For \eqref{cd:unweighted} we also bound survival for every nonzero
+type without excluding any steps. Take a consecutive triple with
+$\sigma_i\ne0$, denote its first difference by $s$, and condition
+on $u,\lambda$. Put $v=V_s$ and $z=z_{a_i}$. If $\sigma_i=1$,
+then $2\{z+v\}-z-\lambda\in[0,1)$ requires $z<1-v$ and
+$z\ge\lambda-2v$. If $\sigma_i=-1$, we need $z\ge1-v$ and
+$z<3-2v-\lambda$. In both cases the total allowed length is at most
+$\min(v,1-v)=\|v\|_{\mathbb T}$.
+
+We show $\mathbb E\|V_s\|_{\mathbb T}\le(1+P^{-1})/4$ for every
+$s$. Write $\mathrm e(v)=\exp(2\pi i v)$.
+For each positive integer $\ell$ the expectation of
+$\mathrm e((u-1)\ell s/d)$ is either $1$ or has modulus at most
+$P^{-1}$. Reduce the denominator of $\ell s/d$ and use the Chinese
+remainder theorem. At a prime power $p^a$ in that denominator,
+$p\le P$, the local expectation is $1$ when $a=1$ and zero at
+higher powers by summing a nontrivial character over the lifts.
+For $p>P$ the uniform units give modulus $1/(p-1)$ when $a=1$
+and zero at higher powers by the same cancellation. In the case of
+expectation $1$ the additional independent shift
+$-|U-V|\ell s/d$ has real Fourier part
+$|\mathbb E\,\mathrm e(U\ell s/d)|^2\ge0$. Thus
+$\mathbb E\cos(2\pi\ell V_s)\ge-1/P$.
+The absolutely convergent Fourier series
+\[
+ \|v\|_{\mathbb T}=\frac14-\frac2{\pi^2}
+       \sum_{\ell\ge1,\ \ell\ {\rm odd}}\frac{\cos(2\pi\ell v)}{\ell^2}
+\]
+gives the claim. Use this bound for all nonzero types, the
+discrepancy estimate for true progressions of nonexceptional step
+and the trivial bound for the remaining $2L_d$ orientations.
+Equation~\eqref{cd:score} then proves \eqref{cd:unweighted}.
+\end{proof}
+
+\paragraph{Consequence of failure of the proposed profile.}
+Consider
+\[
+ A(t)=(1+\log t)(1+\log(1+\log t))^2,\qquad
+ H=2^k\lceil\log_2(2N)\rceil^{4h}.
+\]
+If the proposed lower bound $2^k\eta$ for the liminf fails at any
+fixed $0<\eta\le1$, then $C_H(N)\ge(1+2\delta)r$ on an unbounded
+sequence for some fixed $\delta>0$. The first contact used here follows
+directly by comparing $C_t(N)$ with
+$r(1+\delta W(t))$, $W(t)=2-1/(1+\log(1+\log t))$.
+At $t=1$ deleting at most one site per edge gives $C_1(N)=r$.
+Take the first $t\in(1,H]$ of equality and a maximizing $B$ there.
+For $u<t$ approaching $t$,
+\[
+ (1+\delta W(t))r-(1+\delta W(u))r
+             <e(1/u-1/t).
+\]
+Thus $e\ge\delta tr/A(t)$ and $C=(1+\delta W(t))r$.
+Every vertex of $B$ has degree at most $t$, by optimality, so
+$m\le kC/h$.
+
+If $t\to\infty$, take $K=\lceil A(t)\rceil$. Then $K^9m=o(e)$
+and $K^{-2}tC=o(e)$. Theorem~\ref{cd:finite} gives, uniformly
+for \emph{every} $1\le d\le N/K^4$ and every $S\subseteq B$,
+\begin{equation}\label{cd:large}
+  \overline D^\circ_d(B\setminus S)
+         \ge (2-2/h-o(1)) e-2t|S| .
+\end{equation}
+For $k=3$, the two weights are $1/4$, giving
+$D^\circ_d(B\setminus S)\ge(4-o(1))e-8t|S|$.
+For all $k$ there is a constant $c_k>0$ allowing
+$\lfloor c_k t\rfloor$ successive rounds, each prescribing any
+$d$ in the stated range, adaptively and with repetitions. In a
+round one can select a matching of $\lfloor c_k e/t\rfloor$
+defect words, with no unordered pair reused anywhere. Indeed take
+$S$ to consist of the sites used earlier in the current round.
+For small enough $c_k$ the remaining weighted count is at least
+$e/2$. A fixed pair lies in at most $k(k-1)|\mathcal S_k|$
+words at the prescribed $d$, since two positions determine the word.
+Summed over all previously selected pairs this costs
+$O_k(c_k^2e)$, so greedy selection works. Here $e/t\to\infty$
+by the elementary free-set lower bound and the range of $t$.
+
+On a bounded-$t$ subsequence, $e/(tC)$ is bounded away from zero.
+For any $\zeta>0$ we can take $K$ sufficiently large but fixed,
+depending only on $k,\zeta$ and that lower bound. Outside at most
+$O(K^{10})$ values of $d$ we have $L_d\le e/K$.
+Consequently \eqref{cd:unweighted} yields, on the remaining
+$1\le d\le N/K^4$, uniformly in $S\subseteq B$,
+\begin{equation}\label{cd:small}
+ D^\circ_d(B\setminus S)\ge
+          (8(1-1/h)-\zeta)e-8t|S|.
+\end{equation}
+These are necessary conditions on an actual maximizing set if the
+profile fails. They give no example of a failure.

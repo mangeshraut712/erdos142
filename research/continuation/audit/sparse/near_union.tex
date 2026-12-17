@@ -1,0 +1,220 @@
+% Private fragment after interval_growth.tex. Independent of the graphical constructions.
+\section{Two translated copies under physical equidistribution}
+\label{sec:near-union}
+
+This section concerns the actual interval problem at three terms.
+Write $r=R(N)=r_3(N)$ and work on the zero-based interval.
+We measure sumsets on the integers. In particular in a sumset
+of size $N$ there may still be about $N$ missing sums.
+
+Let $A\subset[0,N)$ be free, $|A|=n\asymp r$, and take any
+$B\subseteq A$. Put $w=|B|/n$, $S=B+B$, and write
+\[
+    e_N=\frac{|\{s\in S:s\text{ even}\}|}{N},\qquad
+    o_N=\frac{|\{s\in S:s\text{ odd}\}|}{N}.
+\]
+We first assume only that, for $i=0,1$, uniformly over intervals
+$I\subseteq [0,1]$,
+\begin{equation}\label{nu:macro}
+ \frac{1}{n}|\{x\in A:x/N\in I,\ x\equiv i\bmod 2\}|
+                           =\frac{|I|}2+o(1).
+\end{equation}
+Here $|I|$ is its length. A stronger hypothesis is
+\begin{equation}\label{nu:flat}
+       \sup_{\xi\in\mathbb T}
+          |\widehat{\mu_A}(\xi)-\widehat{\mu_{[0,N)}}(\xi)|
+                                                  =o(1).
+\end{equation}
+This implies \eqref{nu:macro}. Indeed test at $\xi=j/N$ and
+$\xi=1/2+j/N$ for each fixed integer $j$, then use trigonometric
+polynomial approximation and partition into a fixed fine grid.
+One may work on the unit circle since the limiting measure
+has no atom at zero. We prove no assertion here that all
+maximizers satisfy either hypothesis.
+
+\begin{theorem}\label{nu:main}
+Under \eqref{nu:macro} we have uniformly over $B\subseteq A$
+\begin{align}
+         |B+B|/N&\ge w-\frac r{2n}-o(1),             \label{nu:sum}\\
+  \min(e_N,o_N)&\ge
+       w-\frac{R(\lfloor tN\rfloor)}{t n}-o(1)
+                     \qquad(0<t\le2\ \text{fixed}). \label{nu:two}
+\end{align}
+Under \eqref{nu:flat} one also has
+\begin{equation}\label{nu:even}
+      e_N\ge 1-\sqrt{1-w+r/(2n)}-o(1).
+\end{equation}
+For $n\sim r$, taking $B=A$ gives
+$|A+A|\ge(1/2-o(1))N$. Under the stronger hypothesis
+the number of even sums is at least
+$(1-1/\sqrt2-o(1))N$. Consequently, if also
+$o_N\ge e_N-o(1)$, the total is at least
+$(2-\sqrt2-o(1))N$.
+\end{theorem}
+
+The parity qualification matters for this proof because the
+second displacement from a center is always even. Formula
+\eqref{nu:two} shows that a vanishing fraction of odd sums
+at a flat near maximum would force $R(\lfloor tN\rfloor)
+\ge(t-o(1))r$ for all fixed $0<t\le2$, including
+$R(2N)\sim2r$.
+
+\subsection{Two finite constructions}
+
+For a positive integer $d$, first take
+\begin{equation}\label{nu:pair}
+ \{x\in B: 2x-d,2x-2d\notin S\}
+             \ \cup\
+ \{x+d:x\in B,\ 2x+d,2x+2d\notin S\}.
+\end{equation}
+The same notation for two exclusions requires both exclusions
+to hold. These two sets are disjoint. Indeed if $x=x'+d$
+for $x,x'\in B$, then $2x-d=x+x'\in S$.
+They form a free set in $[0,N+d)$. If the center has label
+$i$ and the endpoints have labels $j,k$ in $\{0,1\}$,
+the original sum of the endpoints must equal
+$2x+(2i-j-k)d$. For common labels this is impossible on
+distinct sites by freeness of $B$. For other labels it is
+excluded at the center by \eqref{nu:pair}.
+
+For the second construction let $0<t\le2$, $0\le b<d$ real,
+and above each $x\in B$ take integer candidates
+\[
+              y\equiv x\bmod d,\qquad
+                  0\le v_y=y-tx-b<td .
+\]
+The lists for distinct sources in one residue are disjoint
+since their left endpoints differ by at least $td$.
+Each list has at most two sites. If $v_y<td/2$ keep this
+candidate only when $2x-d\notin S$. If $v_y\ge td/2$
+instead require $2x+d\notin S$.
+In a progression of retained sites with center $y$
+the second difference of the sources is divisible by $d$
+and has magnitude strictly less than $2d$. Zero would
+force a constant source and then there would be at most
+two sites. A positive value $d$ requires $2v_y\ge td$
+and a negative value $-d$ requires $2v_y<td$, by writing
+the endpoint displacements as two numbers in $[0,td)$.
+Neither case is allowed by the corresponding condition.
+Thus the candidate set is free. Averaging over uniform $b$
+in $[0,d)$ gives
+\begin{equation}\label{nu:scale}
+ R\big(\lceil tN+3d\rceil\big)
+    \ge t|B|-\frac t2
+       \sum_{x\in B}\big(1_S(2x-d)+1_S(2x+d)\big).
+\end{equation}
+Indeed the mean number of candidates per half of a list
+before the exclusions is $t/2$ by averaging the translation
+of the residue lattice.
+
+
+\subsection{Averaging the marks}
+
+Take a small fixed $\epsilon>0$, $H=\lfloor\epsilon N\rfloor$,
+and sample $d$ uniformly in $[1,H]$ of either prescribed
+parity. For each sign the average of $\sum_{x\in B}1_S(2x\pm d)$
+is at most $n(o_N+o(1))$ at odd parity and
+$n(e_N+o(1))$ at even parity.
+Indeed for a given $z\in S$ only the matching parity of $z$
+contributes. The possible $x$ in $A$ lie in an interval of
+length at most $H/2+1$ and there are $H/2+O(1)$ choices for
+$d$. Use \eqref{nu:macro} summed over both parities of $x$.
+Similarly $\sum_{x\in B}1_S(2x\pm2d)$ has average at most
+$n(e_N+o(1))$ at either parity of $d$. Now $z$ must be
+even, and the possible $x$ at each fixed $z$ lie in an
+interval of length $H+1$ and one prescribed parity.
+All estimates are uniform in $S$ at fixed $\epsilon$.
+
+For $j$ fixed and $\epsilon$ sufficiently small, the excess
+$R(\lceil 3\epsilon N\rceil+2)/r$ is at most $2^{-j}$,
+using $3^j(\lceil3\epsilon N\rceil+2)\le N$. Thus any
+length errors of this size have negligible relative cost
+by subadditivity as $N\to\infty$ and then $\epsilon\to0$.
+Average \eqref{nu:pair} at odd $d$, bounding the number
+of exclusions by the sum of the two costs on each side.
+This yields $r+o(n)\ge 2|B|-2n(e_N+o_N)$ in the iterated
+limit, proving \eqref{nu:sum}. Average \eqref{nu:scale}
+at each parity separately to prove \eqref{nu:two}.
+
+\subsection{The intersection of two exclusion tests}
+
+Assume \eqref{nu:flat}. Let $U,V$ be independent uniform
+on $[0,H)$ and put $h=U-V$ with law $\eta$.
+Define on the integers
+$g(y)=1_{\{0\le y<N,\ 2y\notin S\}}$.
+By symmetry of $h$ and the exact retention rule in
+\eqref{nu:pair} at $d=2|h|$,
+\begin{equation}\label{nu:good}
+    \mathbb E_h\mathbb E_{x\in A} g(x+h)g(x+2h)
+       \le 1-w+\frac{R(N+2H)}{2n}+\frac1H .
+\end{equation}
+Here the inner average is uniform. Restricting the complement
+to $[0,N)$ only decreases the left side. We bounded
+$A\setminus B$ trivially and included the error for $h=0$.
+
+For fixed $\epsilon$ we may replace the inner average by
+uniform $x\in[0,N)$ at a cost $o(1)$, uniformly over $S$.
+Indeed work on the cycle of length $P=8N+1$, extending
+$g$ by zero. There is no wrap in the tested ranges of values.
+Write $c_j$ for the normalized Fourier coefficients of $g$
+and $\tau$ for the Fourier supremum in \eqref{nu:flat}.
+Upon expansion the change in the left side of \eqref{nu:good}
+has absolute value at most
+\[
+   \tau \sum_{j,l}|c_j c_l|\,|\widehat\eta(j+2l)|
+       \le \tau \sum_u|\widehat\eta(u)|\sum_j |c_j|^2
+       \le \tau P/H .
+\]
+The first inequality after the sum uses Cauchy--Schwarz
+at fixed $u=j+2l$ and invertibility of two. The last
+uses $\widehat\eta\ge0$ and $\eta(0)=1/H$.
+
+For the uniform average substitute $y=x+h$ and extend
+the sum over $y$ to all integers at cost $O(H/N)$.
+This gives
+\[
+ \frac1N\sum_y g(y)\mathbb E_h g(y+h)+O(H/N)
+   =\frac1N\sum_y\big(\mathbb E_U g(y+U)\big)^2+O(H/N)
+   \ge \frac{N(1-e_N)^2}{N+H}-O(H/N)
+\]
+by Cauchy--Schwarz. Substitution in \eqref{nu:good}
+and the same two limits prove \eqref{nu:even}.
+This completes Theorem~\ref{nu:main}.
+
+\paragraph{A local refinement.}
+On any subsequence take weak limits on $[0,1]$ of the
+two indicator densities of $2y\in S$ and $2y+1\in S$
+at $y/N$, with each point weighted by $1/N$.
+Write $e(u)$ and $o(u)$ for the limiting densities,
+which exist on a further subsequence and lie in $[0,1]$
+almost everywhere by domination by the full grid.
+Take limits of $w,r/n$ as well.
+Under \eqref{nu:flat} the same argument gives
+\begin{equation}\label{nu:joint}
+   \int_0^1(1-e)^2,\qquad
+   \int_0^1(1-e)(1-o)
+              \ \le\ 1-w+\lim r/(2n),
+\end{equation}
+where the right side uses those limits.
+For the second integral take $d=|2h+1|$ and average the
+two signs. Now with $g_o(y)=1_{\{0\le y<N,\ 2y+1\notin S\}}$,
+the products replacing \eqref{nu:good} are
+\[
+         g_o(x+h)g(x+2h+1),\qquad
+         g_o(x-h-1)g(x-2h-1).
+\]
+The extra constants give phases of modulus one in the
+Fourier bound. After replacement and substitution this is
+the same expression with two different factors averaged
+over length $H$, up to the boundary error and a unit
+shift costing $O(1/H)$. At fixed $\epsilon$ the normalized
+interval averages converge to the corresponding averages
+of $1-e$ and $1-o$, using zero extensions on the real line.
+Indeed the grid cumulative masses converge uniformly to
+their continuous limits, by monotonicity and finite
+partition. The resulting integrals converge to the stated
+ones as $\epsilon\to0$ by continuity of translation on
+$L^2$ for bounded compactly supported functions, or by
+approximating by step functions. This proves
+\eqref{nu:joint}. In particular the bound \eqref{nu:sum}
+gains the term $\int_0^1 e(u)o(u)\,du$ in this limit.

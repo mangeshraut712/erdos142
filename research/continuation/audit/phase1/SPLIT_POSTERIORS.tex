@@ -1,0 +1,398 @@
+\section{Conditional entropy after revealing pairs}
+\label{ph:split}
+
+We sharpen the spectral energy exponent and obtain a second
+estimate with an unrestricted input on one side. The latter
+improves the power in \eqref{ph:fpsop} at the cost of a faster
+dependence on the spectral parameter $a$. We use the same
+hypotheses as in Theorem~\ref{ph:fpsmain}.
+
+\begin{theorem}\label{ph:splitmain}
+For $50/21\le\beta\le3$, the weighted energy estimate
+\eqref{ph:posthaar} and its quadruple bound hold with the
+same form of constants. In particular one may take
+$\beta=50/21<2.381$.
+
+Set $p_0=42/13$. For any permitted mixture $p$ and $f,g\in
+L^2(\Omega)$, with $f$ supported in
+$\{\xi:|\widehat p(\xi)|\ge e^{-a}\}$, one has
+\begin{equation}\label{ph:splitop}
+  \int_\Omega |f*g|^{p_0}
+       \le \frac{\exp(C_k(J+\exp(C_k a)))}{N}
+             \|f\|_2^{p_0}\|g\|_2^{p_0}.
+\end{equation}
+The norms and convolution use Haar probability. There is no
+spectral assumption on $g$.
+\end{theorem}
+
+\subsection{An information estimate from eighteen slots}
+
+Use Shannon entropy on finite supports, with natural logarithms.
+Let $X,W_1,\ldots,W_{18}$ be jointly distributed variables in
+an abelian group, $d=H(X)$. For any nonempty set $I$ of slots
+let $W_I=\sum_{i\in I}W_i$ and
+$g_I(j)=I(X;W_I+jX)$, using $I(\cdot\,;\cdot)$ for mutual
+information. Suppose there are $h,b,x\ge0$ such that
+\begin{align}
+ \#I\,h-b\le H(W_I\mid X)&\le \#I\,h ,
+          &&\text{for every nonempty } I,          \label{ph:splitent}\\
+ g_{\{i\}}(0)+g_{\{i\}}(1)&=2x,
+          &&\text{for each }i.                    \label{ph:splitsing}
+\end{align}
+We will show for an absolute $\varepsilon_0>0$ that
+\begin{equation}\label{ph:splitgoal}
+                 2x\ge (13/21+\varepsilon_0)d-O(b).
+\end{equation}
+
+For even numbers $2m$ of slots let $E_m$ be the maximum
+of $g_I(m)$ over all such sets. For $2m+1$ slots let $O_m$
+be the maximum of $(g_I(m)+g_I(m+1))/2$.
+In particular $O_0=x$. The adjacent-index inequality
+\eqref{ph:postadjacent} with error $2b$ follows from
+\eqref{ph:splitent} by the same chain rule proof. Splitting
+off a singleton gives
+\begin{equation}\label{ph:spliteven}
+             E_m\le 2x+2O_{m-1}-d+2b
+                      \qquad (1\le m\le9).
+\end{equation}
+
+We give the conditional argument used at odd lengths. For an
+odd set $A$ write
+\[
+               P_A=W_A+\tfrac{\#A-1}{2}X .
+\]
+First work on $2m$ slots with $m\ge2$, and with arbitrary
+side information $R$ which determines
+$\sum_{i=1}^{2m}W_i+(m-1)X$.
+Suppose $H(P_A\mid R)\le A_j$ for each odd set of size $2j+1$
+with $0\le j\le m-2$. Then
+\begin{equation}\label{ph:spliterase}
+            H(X\mid R)\le\sum_{j=0}^{m-2}c_{m,j} A_j .
+\end{equation}
+The nonnegative coefficients are given by
+\begin{align*}
+ c_{2,0}&=4,\qquad C_m=\sum_j c_{m,j},\\
+ c_{m+1,j}&=\frac{c_{m,j}+c_{m,j-1}
+                  +2(C_m-1)\mathbf1_{\{j=0\}}}{C_m},
+                   \qquad 0\le j\le m-1 ,
+\end{align*}
+using zero for indices outside a row. In particular
+$C_{m+1}=4-2/C_m>1$.
+
+Indeed, for four slots the four singletons and $R$ determine
+$X$. For the induction from $m$ to $m+1$, reveal
+$Q=W_1+W_2+X$ with $u=H(Q\mid R)$. Write $D=H(X\mid R)$.
+Then $u\ge D-2A_0$ since $Q,W_1,W_2$ determine $X$.
+The remaining $2m$ slots have the required known combination
+upon subtracting $Q$. For every odd $A$ of remaining slots,
+$P_A,Q$ determine $P_A,P_{A\cup\{1,2\}}$ and vice versa.
+Consequently
+\[
+       H(P_A\mid R,Q)\le A_j+A_{j+1}-u
+                  \qquad(\#A=2j+1,\quad j\le m-2).
+\]
+Apply the induction hypothesis with side information $(R,Q)$.
+We obtain
+\[
+ D\le u+\sum_j c_{m,j}(A_j+A_{j+1}-u)
+   \le\sum_j c_{m,j}(A_j+A_{j+1})-(C_m-1)(D-2A_0),
+\]
+which proves \eqref{ph:spliterase}. This argument does not
+use independence or \eqref{ph:splitent}.
+
+Return to the original hypotheses. Fix $2m+1$ slots attaining
+$O_m$. Adjoin an independent fair bit $B$. On one outcome
+keep the variables as given. On the other replace $X$ by $-X$
+and each $W_i$ by $W_i+X$. In what follows condition on $B$
+and use the changed variables to define $P_A$ and
+$Y=P_I$ for the whole set $I$ of those slots.
+The replacement exchanges the two central informations of
+each odd set and preserves the central one of each even set.
+Thus $H(X\mid B,Y)=d-O_m$.
+For every proper odd subset $A$ of size $2j+1$ the chain
+rule for $P_A,Y-P_A$ gives
+\begin{align}
+ H(P_A\mid B,Y)&\le H(P_A\mid B)+H(Y-P_A\mid B)-H(Y\mid B)
+          \nonumber\\
+        &\le B_j,\qquad B_j=O_j+E_{m-j}-O_m+b .  \label{ph:splitcost}
+\end{align}
+Indeed $Y-P_A$ is the even central sum on its complementary
+slots, and the multiples of $h$ cancel by \eqref{ph:splitent}.
+At $m=1$ the three singletons and $Y$ determine $X$.
+This yields $d-O_1\le3B_0$ or
+\begin{equation}\label{ph:splitthree}
+                  2O_1\le 3x+3E_1-d+3b .
+\end{equation}
+
+For $2\le m\le8$ distinguish slot 1, after relabeling, and
+reveal $U=Y-X-W_1$. Write $u=H(U\mid B,Y)$.
+Then $u\ge d-O_m-B_0$. For an odd subset $A$ of the
+remaining $2m$ slots, with complement $A'$ within these slots,
+$U=P_A+P_{A'}$. Therefore
+\[
+       H(P_A\mid B,Y,U)\le B_j+B_{m-1-j}-u
+                              \qquad(\#A=2j+1).
+\]
+Since $U$ is the sum of the remaining variables plus
+$(m-1)X$, the hypothesis on the side information in
+\eqref{ph:spliterase} is satisfied. That bound gives
+\[
+ d-O_m\le u+\sum_j c_{m,j}(B_j+B_{m-1-j}-u).
+\]
+Using the lower bound on $u$ and expanding the $B_j$ yields
+\begin{align}
+ (2C_m-1)O_m
+ &\le (C_m-1)(x+E_m)-C_m d+(3C_m-1)b \nonumber\\
+ &\quad+\sum_j c_{m,j}
+       (O_j+E_{m-j}+O_{m-1-j}+E_{j+1}) .
+                                             \label{ph:splitodd}
+\end{align}
+
+For clarity we include the finite arithmetic. Substitute the
+upper bounds as equalities successively in
+\eqref{ph:spliteven}, \eqref{ph:splitthree} and
+\eqref{ph:splitodd}. All coefficients on previously estimated
+quantities are nonnegative. At $x=13,d=42,b=0$ the formal
+upper bounds for $O_0,\ldots,O_8$ are
+\[
+\begin{gathered}
+ 13,\quad \frac{27}{2},\quad \frac{94}{7},\quad
+ \frac{559}{42},\quad\frac{11267}{861},\quad
+ \frac{108611}{8610},\\
+ \frac{3983458}{342965},\quad
+ \frac{22343287}{2351760},\quad
+ \frac{462002165531}{91728047040}.
+\end{gathered}
+\]
+The resulting bound on $E_9$ is
+$-271822210789/45864023520<0$.
+In general that bound has the form $A x-Dd+Cb$ with
+$A,D,C>0$ absolute. Since $E_9\ge0$ and $13A<42D$,
+this proves \eqref{ph:splitgoal}.
+
+\subsection{The energy estimate}
+
+Use the posterior copies from Section~\ref{ph:post}, with
+$t=32$, and take the first eighteen. To match the notation
+there let $V$ have support in $\Gamma_a$ on one sampled
+progression, let $X$ be arbitrary jointly with $V$, put
+$h=H(V\mid X)$, $K=J+a$ and
+\[
+              s=I(X;V)+I(X;V+X).
+\]
+By \eqref{ph:postsingle} and \eqref{ph:postentropy} the
+hypotheses above hold with $2x=s$ and
+$b=C_k(K+K^\alpha h^{1-\alpha})$. Hence
+\begin{equation}\label{ph:splitinfo}
+ s\ge (13/21+\varepsilon_0)H(X)
+            -C_k(K+K^\alpha h^{1-\alpha}).
+\end{equation}
+In the weighted energy argument of Section~\ref{ph:post}
+one has $h\le d=H(X)$. Substitution in that argument bounds
+the logarithm of the normalized energy by
+\[
+        (50/21-\varepsilon_0-\beta)d
+               +C_k(K+K^\alpha d^{1-\alpha})\le C'_k K
+                      \qquad (50/21\le\beta\le3).
+\]
+All sampling, mixture and Haar steps are unchanged.
+This proves the first assertion of Theorem~\ref{ph:splitmain}.
+
+\subsection{Making the Gram entries nearly constant in averages}
+
+For the second assertion we need a bound without $h$ in the
+error. The next argument gives that bound when $a$ is fixed.
+It is useful to keep track of the dependence on $a$.
+
+Fix one base law $\mu$ and $T\subset\Gamma_a$ on a sampled
+progression. Write
+\[
+   \lambda=e^{-a},\qquad \tau=\lambda^4/64,
+   \qquad D_*=(T-T)\cap\Gamma_{4a+\log 64}.
+\]
+We claim the following version of \eqref{ph:fpsweighted}.
+For every $h:T\to[0,\infty)$ and positive weights $w$ on $D_*$,
+\begin{equation}\label{ph:gramrest}
+ \left(\sum h\right)^4
+ \le \exp\big(C_k(J+e^{8a})\big)
+     \left(\sum_{d\in D_*}w(d)\right)
+     \sum_{\substack{\xi,\eta\in T\\\xi-\eta\in D_*}}
+            \frac{h(\xi)^2h(\eta)^2}{w(\xi-\eta)} .
+\end{equation}
+The new point is restricting the last sum to pairs whose
+difference remains in a controlled spectral level.
+
+Assume $\sum h>0$. In the complex Hilbert space
+$L^2(\mu)$, with inner product linear in the first argument,
+let $u_\xi(z)=b_\xi e(z\xi)$ for phases $b_\xi$ chosen so that
+$\mathbb E_\mu u_\xi\ge\lambda$. Each vector has norm one.
+Write $M_{\xi\eta}=\langle u_\xi,u_\eta\rangle$.
+Start with the probability $\rho=h/\sum h$ on $T$.
+We modify this probability until, writing
+$v=\mathbb E_\rho u_\xi$, we have
+\begin{equation}\label{ph:smallcenter}
+ \left\|\mathbb E_\rho f(\xi)(u_\xi-v)\right\|
+       \le\tau \qquad (|f|\le1).
+\end{equation}
+Indeed at a failure choose a real $f$ with $|f|\le1$ giving
+norm at least $\tau/2$, by taking a real or imaginary part.
+Replace $\rho$ by one of the two laws
+\[
+     \rho_\pm(\xi)=\rho(\xi)
+        \left(1\pm\tfrac14(f(\xi)-\mathbb E_\rho f)\right).
+\]
+Their mean vectors have average squared norm at least
+$\|v\|^2+\tau^2/64$ by expansion. Choose the larger.
+The squared norm never exceeds one, so at most $64/\tau^2$
+steps are used. The final $\rho$ satisfies
+\begin{equation}\label{ph:grampay}
+ \rho(\xi)\le (3/2)^{64/\tau^2} h(\xi)/\sum h.
+\end{equation}
+
+With this final law consider the function of two physical
+variables
+\[
+ G(x,y)=\sum_{\xi,\eta}
+          \rho(\xi)\rho(\eta)M_{\xi\eta} u_\xi(x)u_\eta(y).
+\]
+It is the inner product of $\mathbb E_\rho u_\xi(x)u_\xi$
+and $\mathbb E_\rho\overline{u_\eta(y)}u_\eta$.
+By \eqref{ph:smallcenter} it differs from
+$v(x)v(y)\|v\|^2$ by at most $2\tau+\tau^2$.
+Since $\mathbb E_\mu v\ge\lambda$ and $|v|\le1$, the set
+$S$ of support points of $\mu$ on which $|v(x)|\ge\lambda/2$
+has mass at least $\lambda/2$. Also $\|v\|\ge\lambda$.
+Omitting all terms in $G$ with $\xi-\eta\notin D_*$ changes
+it by at most $\tau$ since $|M_{\xi\eta}|=|\widehat\mu(\xi-\eta)|$.
+Thus the restricted expression has modulus at least
+$\lambda^4/8$ on $S\times S$.
+
+For each $s\in S+S$ use one representation $x+y=s$.
+Group the expression by $d=\xi-\eta\in D_*$, and for each
+such $d$ use $e(x\xi+y\eta)=e(xd)e(s\eta)$.
+Cauchy--Schwarz in $d$ with weights $w$, followed by
+\eqref{ph:sampling} in $s$, yields
+\[
+ \frac{\lambda^8}{64}\#(S+S)
+ \le (4+8\pi)N
+       \left(\sum_{d\in D_*}w(d)\right)
+       \sum_{\substack{\xi,\eta\in T\\\xi-\eta\in D_*}}
+                \frac{\rho(\xi)^2\rho(\eta)^2}{w(\xi-\eta)}.
+\]
+Here $|M_{\xi\eta}|\le1$ suffices on the right.
+Use \eqref{ph:fpsphysical} and \eqref{ph:grampay} to obtain
+\eqref{ph:gramrest}.
+
+\subsection{A weighted coupling argument}
+
+Let $p$ be a probability on a finite subset of $\Gamma_a$
+covered by $l$ sampled progressions. Call a pair eligible when
+its difference belongs to $\Gamma_{4a+\log64}$. Maximize the
+entropy of the difference using eligible pairs and two
+marginals $p$. As in Section~\ref{ph:hered}, choose a symmetric
+maximizer and write $Q$ for its difference law. Every eligible
+difference of support points has positive $Q$-mass. The
+directional derivative inequality \eqref{ph:heredcross}
+shows that the chosen coupling maximizes the linear cost
+$\log(1/Q(\xi-\eta))$ on the eligible entries. By finite
+linear programming duality and symmetry there exist real
+potentials $v_\xi$ with
+\[
+  v_\xi+v_\eta\ge\log(1/Q(\xi-\eta))
+     \quad\text{on eligible pairs},\qquad
+                   2\sum_\xi p(\xi)v_\xi=H(Q).
+\]
+Indeed the two optimal families of dual potentials can be
+averaged after transposition, since $Q$ is even.
+
+Set $h(\xi)=e^{-v_\xi}$ on the support. Choose a sampled
+progression containing a subset $T$ of the support carrying
+at least $1/l$ of $\sum h$. Apply \eqref{ph:gramrest} to
+$h$ on $T$ with $w=Q$. Since $Q(\xi-\eta)\ge h(\xi)h(\eta)$
+on eligible pairs and $\sum Q=1$, this gives
+\[
+ \left(\sum_{\xi\in T} h(\xi)\right)^4
+      \le \exp(C_k(J+e^{8a}))
+                     \left(\sum_{\xi\in T}h(\xi)\right)^2.
+\]
+Consequently
+\begin{equation}\label{ph:gramcouple}
+   2H(p)-H(Q)
+       =2\sum_\xi p(\xi)\log\frac{h(\xi)}{p(\xi)}
+       \le 2\log\sum_\xi h(\xi)
+       \le 2\log l+C_k(J+e^{8a}).
+\end{equation}
+In particular the error is independent of the entropy of $p$.
+
+Use the recursive coupling of Section~\ref{ph:hered}, now
+iterating \eqref{ph:gramcouple} for exactly five levels.
+At level $s\le5$ the number of covering progressions is at
+most $2^s+1$ and the spectral parameter evolves by
+$a_{s+1}=4a_s+\log64$, $a_0=a$. Thus the root sum of
+32 signed slots has entropy at least
+\[
+                  32H(p)-C_k(J+\exp(C_k a)).
+\]
+Apply the construction on each conditional law of $V$ given
+$X$ as in Section~\ref{ph:post}. The signed slots are
+recentered by multiples of $X$ as there. Given $X$, any
+subset of the slots satisfies the lower entropy bound in
+\eqref{ph:splitent}, after averaging over $X$, by subtracting
+the sum of the conditional entropies of all omitted slots
+from the root bound. Now $b=C_k(J+\exp(C_k a))$ suffices.
+For $V$ supported on the original single sampled progression,
+\eqref{ph:splitgoal} therefore gives
+\begin{equation}\label{ph:graminfo}
+ I(X;V)+I(X;V+X)\ge (13/21)H(X)-C_k(J+\exp(C_k a)).
+\end{equation}
+
+\subsection{Returning to functions}
+
+First work in counting measure with finite supports. Take
+nonnegative weights $f,g$ of second norm one, with $f$
+supported on the given sample of $\Gamma_a$. Write
+\[
+ r(x)=\sum_v f(v)g(v+x),\qquad
+ Z=\sum_x r(x)^{p_0}.
+\]
+Take $X$ with law $r^{p_0}/Z$, and conditionally take $V$
+with weights $f(v)g(v+X)/r(X)$. Since $f^2,g^2$ are
+probability masses,
+\begin{align*}
+ 2\mathbb E\log r(X)
+   &=2\mathbb E\log f(V)+2\mathbb E\log g(V+X)+2H(V\mid X)\\
+   &\le -I(X;V)-I(X;V+X).
+\end{align*}
+It follows from \eqref{ph:graminfo} that
+$\log Z=H(X)+p_0\mathbb E\log r(X)\le C_k(J+\exp(C_k a))$,
+since $p_0(13/21)=2$. Reflecting $g$ and the output if
+needed, and rescaling, yields the required counting estimate
+for $f*g$.
+
+Use the grid of Section~\ref{ph:post} with $Q=2N\lceil100e^a\rceil$
+cells. At the left endpoints of the cells meeting the level,
+the spectral parameter is at most $a+\log 2$.
+The grid counting estimate holds with the same form of
+constant by splitting $f$ into the $Q/N$ progressions and
+applying the triangle inequality. For the Haar functions
+let $w_i=\|f_i\|_2$, $w'_i=\|g_i\|_2$ be the norms of their
+restrictions to cell $i$. Then
+$\|f_i*g_j\|_\infty\le w_i w'_j$, and the output lies in
+cells $i+j$ and $i+j+1$. Since every cell has Haar mass
+at most $C/N$, we get
+\[
+       \|f*g\|_{p_0}^{p_0}\le (C/N)
+                  \sum_s |(w*w')(s)|^{p_0}
+\]
+with an absolute constant, using counting convolution on the
+right. The grid estimate proves \eqref{ph:splitop} for a
+base law. As in Section~\ref{ph:post}, affine changes preserve
+the estimate, and the bound for mixtures follows by domination
+of $|f|$ by $2e^a$ times its mean restriction to component
+levels at $a+\log 2$, followed by the triangle inequality.
+This completes the proof of Theorem~\ref{ph:splitmain}.
+
+Estimate \eqref{ph:graminfo} has no secondary entropy term.
+Its exponential dependence on $a$ still prevents substituting
+it at all levels of the paired frequency iteration with the
+error budget in \eqref{ph:fpsbudget}.

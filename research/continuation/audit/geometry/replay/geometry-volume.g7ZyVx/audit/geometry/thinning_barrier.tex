@@ -1,0 +1,306 @@
+\section{A sharp order obstruction for the box deletion budget}
+\label{geom:boxsec}
+
+We show that the first-moment budget of ER forces a coefficient
+of order at least $(\log k)^2$. The lower bound concerns this
+budget only.
+For example it does not apply to a deletion rule that saves
+exponentially many charges by removing a single box.
+
+Fix $1\le D<k/2$. Partition the unit $d$-torus into finitely
+many measurable cells. Suppose that for some symmetric convex
+neighborhood $U$ of zero in $\mathbb R^d$,
+\[
+       2^{D+1}U\cap\mathbb Z^d=\{0\}
+\]
+and every difference between two points of the same cell
+has a representative in $U$. For instance one can use boxes
+with $Q_i\ge2^{D+1}$ equal subdivisions in coordinate $i$
+and $U=(-2^{-D-1},2^{-D-1})^d$. Cell shapes, volumes and
+the number of cells may vary with $d$. Write $1/V$ for the
+largest cell volume.
+
+A word consists of $k$ points with coordinates
+$x_i(t)=\{P_i(t)\}$, $0\le t<k$, $\deg P_i\le D$.
+Retain each cell independently with probability $\omega>0$.
+For a specified family of unordered sets of cells, charge
+each set the volume of its smallest member if all its cells
+were retained. Require
+\begin{equation}\label{geom:boxbudget}
+      \mathbb E[\text{total charge}]\le e^{o(d)}\omega .
+\end{equation}
+This is weaker than requiring that the expected cost of one
+deletion per set be at most half the expected volume retained.
+
+\begin{theorem}\label{geom:boxfirst}
+Suppose the family includes the $k$ distinct cells of each
+word visiting $k$ distinct cells. Write
+$l=\lfloor(k-1)/D\rfloor$. Then \eqref{geom:boxbudget} implies
+\[
+       \log(1/\omega)\ge
+       \frac{D\log V+\binom{D+1}2 d\log l-Dd\log2}{k-1}-o(d).
+\]
+Here $V\ge2^{Dd}$, and for equal cell volumes one may omit
+the subtraction of $Dd\log2$. This remains true if charging is required only for words
+meeting all of the following additional restrictions:
+\begin{enumerate}
+\item Every coordinate at every time avoids the
+$\epsilon_d$-neighborhood of each point of a fixed finite
+set of cuts, where $\epsilon_d\to0$.
+\item For all $m$ in a fixed finite nonempty set $\mathcal M$
+of positive integers and all $t$,
+\[
+       \left|\sum_{i=1}^d \{m x_i(t)\}^2-a_{m,t,d}\right|<w_d,
+       \qquad a_{m,t,d}=d/3+o(d),\qquad
+                   0<w_d\le1,\quad \log(1/w_d)=o(d).
+\]
+\item For each $m\in\mathcal M$ at least one folded coordinate
+$\{m x_i(t)\}$ fails to be an ordinary real polynomial of
+degree at most $D$ on these times.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Volume of one recording}
+
+Choose the binomial coefficients of the polynomials independently
+and uniformly modulo one, writing
+$P_i(t)=\sum_{j=0}^D U_{ij}\binom tj$.
+For each $i$ the first $D+1$ values of $x_i$ are independent
+uniform variables by triangularity. Also any two values at
+distinct times are independent and uniform: the constant and
+linear coefficients already give a surjective map of tori
+in these two coordinates.
+
+The set $2^D U$ projects injectively to the torus since
+$2^D U-2^D U=2^{D+1}U$. Each cell lies in the projection
+of a translate of $U$, proving $V\ge2^{Dd}$.
+
+Fix a list of visited cells and a reference word realizing it.
+Take differences from the reference in $U$ at each time, with
+the unique representatives there denoted by $E(t)\in\mathbb R^d$.
+Their differences of order $D+1$ are lattice points belonging to
+$2^{D+1}U$ by symmetry and convexity. Hence $E$ is an ordinary
+polynomial of degree at most $D$. The real vectors $E(t)$
+at any $D+1$ times are a linear transformation of its first
+$D+1$ values. In each coordinate the absolute determinant at
+times $0,l,\ldots,Dl$ equals $l^{\binom{D+1}2}$ by the ratio
+of Vandermonde determinants.
+
+Write $v_*$ for the smallest of the cell volumes on the list.
+Include a time with volume $v_*$ in the grid by replacing the
+nearest grid point. In the determinant each of the $D$ affected
+distances loses at most a factor two. Indeed inside the grid
+interval the change is at most $l/2$, and outside it the
+distances can only increase. In the equal-volume case keep the
+original grid. Lifting differences in $U$ preserves volume.
+The allowed set at the selected times thus has volume at most
+$v_* V^{-D}$, and the initial $D+1$ points are independent
+uniform variables. It follows that the probability of the
+visited list is at most
+\begin{equation}\label{geom:boxvolume}
+                   2^{Dd} l^{-d\binom{D+1}2}v_* V^{-D},
+\end{equation}
+with the factor $2^{Dd}$ unnecessary in the equal-volume case.
+
+Without the additional restrictions, the probability of distinct
+cells is at least $1-\binom k2/V$ by pairwise independence.
+We next show that with those restrictions we still have
+probability $e^{-o(d)}$. Summing \eqref{geom:boxvolume}
+then gives a lower bound on the sum of the $v_*$ over ordered
+lists. Each unordered set gives at most $k!$ lists and has
+probability $\omega^k$ of being charged. Substituting into
+\eqref{geom:boxbudget} proves the theorem.
+
+\subsection{The cost of the additional restrictions}
+
+Use one scalar word and suppress the coordinate index.
+Enlarge the cuts to include every $j/m$ for $m\in\mathcal M$.
+Write $u$ for its vector of binomial coefficients modulo one,
+and $\Omega$ for the open full-measure set where no value
+lies on a cut. On $\Omega$ the vector
+\[
+          Y(u)=\big(\{m x(t)\}^2\big)_{t,m}
+                 \in\mathbb R^s,\qquad s=k|\mathcal M|,
+\]
+is smooth, with mean $\mu=(1/3,\ldots,1/3)$.
+Its covariance is positive definite, as is that of
+$\partial Y/\partial u_0=(2m\{m x(t)\})_{t,m}$.
+Indeed different times give zero cross covariance. At the same
+time no nonzero linear combination of the functions
+$\{m x\}^2$ is constant almost everywhere, and the same is true
+of $2m\{m x\}$. For the largest $m>1$ with nonzero coefficient
+there is a jump at $1/m$ in just that term. With only $m=1$
+the conclusion is immediate.
+
+Consequently finitely many values of $Y$ have convex hull
+containing a neighborhood of $\mu$. In every unit direction
+some $Y-\mu$ has strictly positive projection by the covariance
+claim, so one can take a finite subcover of the unit sphere
+and use separation. Also one can choose $s$ points of $\Omega$
+at which the indicated derivative vectors are independent.
+The map summing $Y$ on these $s$ inputs has full rank there.
+Furthermore for each $m$ we can choose a point of $\Omega$
+where the $m$-fold fails. For example take
+$mP(t)=a+bt$ with $0<a<1$, $b>0$,
+$a+bD<1<a+b(D+1)<2$. On the first $D+2$ slots the
+$(D+1)$st difference of its fractional parts is $-1$.
+This persists under small perturbations, so the cuts can
+be avoided.
+
+We claim that for a fixed number $b_0$ of independent coordinates
+there is a restriction to neighborhoods staying a fixed positive
+distance from all cuts, with a failure for every prescribed
+fold, such that the resulting subprobability law of the sum of
+$Y$ dominates a positive constant times Lebesgue measure on a
+ball about $b_0\mu$. First use the $s$ inputs giving full rank.
+Their sum can vary on an open ball about its initial value,
+with full rank maintained. This follows by fixing the other
+parameters and varying the $s$ constant coefficients.
+Take sufficiently many copies of this group so the combined
+radius exceeds the bounded rounding error below. Include also
+one of the fold failures for each $m$. For $b_0$ sufficiently
+large, the average needed from the remaining inputs to make
+the full sum $b_0\mu$ belongs to the convex hull above.
+Use the finitely many chosen values in the corresponding
+proportions, rounding the counts to integers with the given
+total. The resulting error in the sum is bounded by a constant
+depending only on those finitely many values. Correct that error
+by varying the full-rank groups in their open balls.
+We now have a full-rank point giving the desired sum, with
+all cuts avoided and every required failure present.
+On sufficiently small neighborhoods the claim follows by
+change of variables, using the sum coordinates in place of
+$s$ independent scalar parameters and retaining all other
+parameters. In particular the lower density bound concerns
+the full product measure on the coefficient vectors.
+
+For clarity, let $r=r(d)$ tend to infinity with $r=o(d)$,
+chosen large enough that
+\[
+     \sqrt d+d\epsilon_d+
+         \max_{m,t}|a_{m,t,d}-d/3|=o(r).
+\]
+On the first $d-b_0r$ coordinates require avoidance of the
+cut neighborhoods. This costs a factor $e^{-o(d)}$ by the union
+bound in each coordinate. Conditional on this event the scalar
+words remain independent, their means for $Y$ change by
+$O(\epsilon_d)$, and all variances are bounded. With conditional
+probability tending to one the remaining sum needed to reach
+the prescribed targets is $b_0r\mu+o(r)$, by Chebyshev's
+inequality.
+
+Split the remaining coordinates into $r$ groups of size $b_0$.
+The required average per group tends to $b_0\mu$.
+After each group except the last, require the running sum to
+be within a fixed small radius of the corresponding multiple
+of this average. One may take a tenth of the radius in the
+density claim. At each step the conditional probability is bounded
+below by a positive constant by that claim. For the last group
+require an error below $w_d$ as well. This costs at most an
+additional factor $O(w_d^{-s})$ in reciprocal probability.
+All these groups avoid the cuts and witness the specified
+failures. The total probability is at least $e^{-o(d)}$.
+Subtracting the unconditional collision probability
+$\binom k2/V$ proves the assertion used above.
+
+\subsection{A stronger charge for repeated cells}
+
+When the charge includes all the equality patterns in ER,
+there is a further constraint. This one uses periodic words,
+which can themselves be cleared by a common fold.
+
+\begin{proposition}\label{geom:boxperiod}
+If $4D<k$ and each unordered set visited by a word with no
+cell receiving more than $4D$ visits is charged, then for
+$q=\lceil k/(4D)\rceil$,
+\[
+             \log(1/\omega)\ge \frac{dD\log q}{q-1}-o(d).
+\]
+\end{proposition}
+\begin{proof}
+There are exactly $q^D$ scalar polynomial words of period
+dividing $q$ modulo one with value zero initially.
+Indeed $P(t+q)-P(t)$ is required to vanish modulo one.
+In binomial coefficients its map from the $D$ nonconstant
+coefficients to the $D$ output coefficients is triangular
+with diagonal $q$, giving $q^D$ solutions on the torus.
+All the words are distinct on the first $D+1$ sites.
+In each coordinate choose a uniform such word, independently,
+and shift the vector by a uniform torus point.
+The list of cells determines the normalized words.
+In fact the real difference between two realizations from
+the preceding volume proof is now an ordinary polynomial
+with period $q$ on the observed slots, since the lifted
+differences are unique. As $k-q\ge D$, this polynomial is
+constant. Subtracting the initial value modulo one therefore
+gives the same normalized words. With these words fixed, the
+shifts realizing a list have volume at most $v_*$. Thus the
+probability of the list is at most $q^{-Dd}v_*$.
+
+For two distinct times in a period, the scalar difference
+modulo one of a uniform word is uniform on a finite subgroup
+of order $u\ge2$, since the group includes $P(t)=t/q$.
+The difference vector is uniform on the $u$-torsion grid.
+There are at most $\lceil u/2^D\rceil^d$ grid points in the
+projection of $U$. Indeed integer points of $uU$ have
+distinct residues modulo $b=\lceil u/2^D\rceil$: dividing
+a congruent difference by $b$ gives a lattice point of
+$(2u/b)U\subseteq2^{D+1}U$. Thus a cell collision has
+probability at most $(2/3)^d$, since
+$\lceil u/2\rceil/u\le2/3$ for $u\ge2$.
+With probability at least $1-\binom q2(2/3)^d$ there are
+$q$ distinct cells. Each is visited at most
+$\lceil k/q\rceil\le4D$ times, and each unordered set gives
+at most $q!$ lists. Use \eqref{geom:boxbudget} with charge
+probability $\omega^q$.
+\end{proof}
+
+\subsection{Order of the resulting coefficient}
+
+Write $n=\lceil\log_2 k\rceil$. For $D=2^j$,
+$0\le j\le n-2$, take $a_D$ to be either $D\log2$ from
+the elementary single box or the limiting inferior of
+$d^{-1}\log(1/\omega)$ in a box calculation satisfying
+Theorem~\ref{geom:boxfirst}. Consider the coefficient
+\[
+             C_k=n\left(2^{n-1}\prod_{j=0}^{n-2}a_{2^j}\right)^{1/n}
+\]
+obtained by the stage optimization in ER.
+Then
+\begin{equation}\label{geom:boxorder}
+   \liminf_{k\to\infty}\frac{C_k}{(\log k)^2}
+                         \ge \frac{1}{4e\log2}.
+\end{equation}
+Indeed $l\ge2^{n-1-j}$ gives
+\[
+       a_D\ge\frac{D^2}k\cdot\frac{\log2}{2}(n-1-j).
+\]
+For the single box this also follows from
+$\log x/x\le1/e<\log2$ for $x=(k-1)/D$.
+The identity
+\[
+  2^{n-1}\prod_{j=0}^{n-2}\frac{(2^j)^2}k
+           =\left(\frac{2^{n-1}}k\right)^{n-1}
+           \ge 2^{1-n}
+\]
+and Stirling's estimate for $(n-1)!$ give
+\eqref{geom:boxorder}.
+
+If for $j\le n-3$ every stage other than the elementary
+single box also satisfies Proposition~\ref{geom:boxperiod}, then
+\[
+   \liminf_{k\to\infty}\frac{C_k}{(\log k)^2}
+                         \ge \frac{2}{e\log2}.
+\]
+In fact $q-1<k/(4D)$ and
+$q\ge\max(2,2^{n-3-j})$. Thus for these indices
+\[
+    a_D\ge\frac{D^2}k\cdot4(\log2)\max(1,n-3-j).
+\]
+This lower bound also holds for $D\log2$ by
+$k>2^{n-1}$. Use the previous bound for the last index
+and $(n-3)!$ for the product of the integer factors.
+Together with the construction in the preceding work,
+this shows that the order $(\log k)^2$ is optimal for
+this particular budget. Neither lower bound restricts
+the best possible density of progression-free sets.

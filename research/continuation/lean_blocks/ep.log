@@ -1,0 +1,25 @@
+checking SameForms
+'Signed.OrdinaryCells.same' does not depend on any axioms
+checking Endpoint
+Endpoint.lean:20:43: error: unsolved goals
+v l r p q : ℕ
+a : ¬v ≤ l + 2 * p
+n : ℕ := v - l - 2 * p
+d : ℕ := 2 * q + r - (2 * p + l)
+w : ℕ := r + 2 * q - v
+no : ¬(v ≤ r + 2 * q ∧ r < l ∧ 0 < 2 * q + r - (2 * p + l))
+pos :
+  0 <
+    if v ≤ r + 2 * q ∧ r < l ∧ 2 * p + l < 2 * q + r then
+      (l * (r + 2 * q - v) + r * (v - l - 2 * p)) / (2 * q + r - (2 * p + l))
+    else 0
+⊢ False
+Endpoint.lean:23:21: error: This simp argument is unused:
+  no
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [endpoint, a] at pos
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Signed.OrdinaryCells.feasible' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Signed.OrdinaryCells.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]

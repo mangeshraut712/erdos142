@@ -1,0 +1,656 @@
+\section{Encoding repeated labels by simultaneous derivatives}
+\label{geom:jets}
+
+For integer $k\ge3$ write $n=\lceil\log_2 k\rceil$ and
+\[
+ B_k=\limsup_{N\to\infty}
+ \frac{\log(N/r_k(N))}{(\log N)^{1/n}}.
+\]
+We use the local paper \emph{Encoding repeated values of a polynomial
+sequence on a product of circles}, dated 13 December, abbreviated ER.
+It gives $B_k\ll(\log k)^3$. Here we give a further saving.
+
+\begin{theorem}\label{geom:jetbound}
+There is an absolute constant $C$ such that
+\[
+                         B_k\le C\frac{(\log k)^3}{\sqrt{\log\log k}} .
+\]
+\end{theorem}
+
+For fixed $k$, this is still only a lower bound on $r_k$, with the
+same power of $\log N$ in the loss. Our argument changes the selection
+of boxes in ER. It uses the Fourier estimate of its Section 2, the
+counting lemma of Section 3, its binary tree in Section 4 for the
+largest groups, and its folding and iteration in Sections 6--9.
+
+\subsection{The counting problem}
+
+Suppose $k$ is sufficiently large. Put
+\[
+ S=\log k,\qquad A=\log S,\qquad
+ S^6\le D\le \sqrt k/1000,\qquad
+ Q=k^{2000000D},\qquad U=k^{20000}.
+\]
+Take $D$ integral. Use the largest power of two $R\le D/S^5$,
+and put $L=201R$. In particular $L=o(D)$. In counting finite
+lists we frequently take logarithms to base $k$.
+
+For a real polynomial $P$ its recording at precision $q$ on a time
+set is the list of integers $\lfloor q\{P(t)\}\rfloor$, with
+$\{x\}\in[0,1)$. Write $Q_i=QU^i$ for $0\le i<L$. A group comprises
+$R$ polynomials $P_s$ of degrees at most $D$ with the $s$th recording
+taken at precision $Q_{200R+s}$, $0\le s<R$. Suppose $\pi$ partitions
+$I=[0,k)\cap\mathbb Z$ into $m$ classes of size at most $4D$.
+For an interval $J$ of consecutive sites of $I$, let $m_J$ count
+the classes meeting $J$ and let $\mathcal K(\pi,J)$ count the lists
+of the $R$ recordings on $J$ constant on the restricted classes.
+We impose no inequalities between records of different classes.
+
+\begin{proposition}\label{geom:jetcount}
+For each such partition there exists a $J$ with $|J|\ge k/2$ for which
+\[
+ \frac{1}{R}\log_k\mathcal K(\pi,J)
+                \ll \frac{D^2 m_J}{k}\,\frac{S}{A}.
+\]
+\end{proposition}
+
+If $m\ge kA/D$, take $J=I$. The estimate before (5) in the
+addition of costs in ER gives $O(DS+D^2m/k)$ in base $k$ for
+each scalar recording. This applies separately at our different
+precisions. Indeed each lies between $Q$ and $k^{3000000D}$, so
+all bounds for the fine errors and the logarithm of the full
+alphabet in ER apply, up to absolute factors. We can therefore
+assume
+\begin{equation}\label{geom:jetfew}
+                           m< kA/D .
+\end{equation}
+The choice of the interval will help in counting real errors.
+
+For a polynomial $F$, denote by $F^{[i]}(x)$ the coefficient of $z^i$
+in $F(x+z)$. These Hasse derivatives satisfy
+\[
+ (F^{[a]})^{[b]}=\binom{a+b}{a} F^{[a+b]}.
+\]
+A simultaneous list of values of the derivatives of orders $0$
+through $d-1$ at a point will be called a jet of length $d$.
+Interpolation with jets of total length $l$ on distinct points
+determines a polynomial of degree $<l$. Indeed a polynomial in
+the kernel has zeros of the prescribed multiplicities.
+
+\subsection{A random block and a monic block}
+
+Choose $R$ polynomials
+\[
+ W_s(X)=X^{200R+s}+\sum_{v=0}^{128R-1}a_{vs}X^v,\qquad
+       0\le a_{vs}<k^{1000000R}
+\]
+with integer coefficients. In place of the $R$ input recordings
+we will count the $L$ successive recordings of
+\[
+            F_j(t)=\sum_{s=0}^{R-1}W_s^{[j]}(t)P_s(t)
+             \quad\text{at precision }Q_j,\qquad 0\le j<L.
+\]
+Each has degree $\le D+L$. Only the $W_s$ are differentiated here.
+
+\begin{lemma}\label{geom:jetweights}
+The $a_{vs}$ can be fixed with the following property. If $z_s$ are
+real and
+\[
+        \Big\|\sum_s W_s^{[i]}(t)z_s\Big\|\le 8/Q
+\]
+on jets with total length at least $128R$ at distinct sites of $I$,
+then there are rationals $u_s$ of common denominator at most
+$B=k^{41000R}$ with $|u_s-z_s|\le32/Q$. Here $\|x\|$ is the
+distance to the nearest integer.
+\end{lemma}
+\begin{proof}
+Shorten the jets to total length $128R$. Apply the random
+coefficient proof of ER, Section 2 with $r=R$ to these tests.
+We record the changes to that proof. For the low coefficients
+the evaluation matrix has entries $\binom vi t^{v-i}$ (zero for
+$v<i$), integers bounded by $k^v$ since $v<k$. It is nonsingular
+by jet interpolation. Thus the pushforward of Haar probability
+under this square matrix is again Haar probability. The high
+monic terms translate each test by a fixed amount for a fixed $z$.
+Consequently the bound $(192\tau)^{128R}$ of ER applies
+unchanged, with $\tau=k^{-40000R}$. There are at most $k^{128R}$
+jet systems, by listing the sites with repetitions in sorted order.
+For passage from the grid in ER, every entry of each weight vector
+in these tests is at most $k^{1000200R}$, including the monic term,
+using $\binom{200R+s}{i}\le k^i$. The same bounds thus apply to
+the union over grid points and to the subsequent approximation
+and multiplication arguments of ER. They give for every
+$v\in\mathbb Z^R$, $|v|_\infty\le V=k^{501000R}$, a rational
+of denominator at most $B$ within $32/Q$ of $\sum v_s z_s$.
+
+Take $u_s$ first from the coordinate vectors. For $|v|_\infty\le B^2$
+the rational $\sum v_su_s$ would have denominator at most $B^2$
+if the least common multiple on the support were at most $B^2$.
+In this case it equals the rational supplied for $v$, by separation
+by at least $B^{-3}$ and $(1+RB^2)32/Q<B^{-3}$.
+If the common denominator exceeds $B$, take a minimal subset
+for which it does. The least common multiple $q$ on it is
+at most $B^2$. Some integer combination of these fractions
+has order $q$ modulo one, by the greatest common divisor
+identity for their numerators after conversion to denominator
+$q$. Its coefficients can be taken between zero and $q-1$.
+This contradicts the denominator bound for that combination.
+\end{proof}
+
+Suppose two lists have the same earlier recordings of $F_i$,
+$i<j$, and each input recording is constant on a given class
+$T\subset J$. Take $z_s$ to be the input differences modulo one
+at one site of $T$. At any other site the differences agree with
+$z_s$ to within $2/Q_{200R+s}$ modulo one. Uniformly in $i<L$,
+\begin{equation}\label{geom:jeterror}
+ \sum_s |W_s^{[i]}(t)|\,Q_i/Q_{200R+s}\le 3 .
+\end{equation}
+In fact the monic terms sum to at most
+$\sum_{a\ge0}k^{2a}U^{-a}<2$. The low block occurs only for
+$i<128R$, and $R k^{1000200R}U^{-72R}<1$.
+Writing $Z(X)=\sum_s z_s W_s(X)$, we therefore have
+\[
+                       \|Z^{[i]}(t)\|\le7/Q_i,\quad i<j,\ t\in T .
+\]
+Call the class good at stage $j$ when $j|T|\ge10L$.
+On a good class use Lemma~\ref{geom:jetweights} and form
+$Y(X)=\sum_s u_s W_s(X)$. Since
+$32R k^{1000200R}/Q+7/Q<B^{-1}$, all $Y^{[i]}(t)$ for $i<j$
+are integers. The actual unwrapped errors consequently satisfy
+\begin{equation}\label{geom:jetlift}
+                |(Z-Y)^{[i]}(t)|\le7/Q_i,\quad i<j,\ t\in T .
+\end{equation}
+We treat the possible denominators in $Y^{[j]}(t)$ and the
+magnitudes of $(Z-Y)^{[j]}(t)$ separately.
+
+\subsection{The integer ambiguities}
+
+For this subsection fix $T\subset I$ of size $l$, using only
+$1\le j<L$ with $jl\ge10L$. For a prime $p$ let $v_p$ be the
+exponent of $p$ in a rational, with $v_p(0)=+\infty$. Write
+\[
+ E_p=\frac1{l^2}\sum_{t\ne u\in T}v_p(t-u),\qquad
+ s_p=|\{t\bmod p:t\in T\}|.
+\]
+We have $\sum_p E_p\log p\le S$.
+
+\begin{lemma}\label{geom:jetpadic}
+There are positive integers $d_{j,t}\le k^{C_0 L}$ depending
+only on $T,j,t,L$ such that every rational polynomial $Y$ of
+degree $<L$ with integral jets of length $j$ on $T$ satisfies
+$d_{j,t}Y^{[j]}(t)\in\mathbb Z$. Moreover
+\[
+              \sum_{j,t}\log_k d_{j,t}
+                 \ll L(l+LS)\frac{S}{A},
+\]
+where the sum uses the indicated stages and all sites of $T$.
+\end{lemma}
+\begin{proof}
+First, every coefficient of $Y$ has valuation at least $-C_0 L E_p$.
+To see this, put $n_0=\lfloor\min(l,2L)/2\rfloor$ and choose
+$2n_0$ sites uniformly without replacement. Their expected ordered
+pair sum of valuations is at most $4n_0^2 E_p$. Choose a set
+attaining at most that expectation and discard the $n_0$ largest
+row sums. Each remaining row sum is at most $4n_0 E_p$.
+Use multiplicities $m_a$ summing to $L$ on the remaining sites,
+each at most $\lceil L/n_0\rceil\le j$.
+The interpolating polynomial for derivative $u<m_a$ at $a$ is
+\begin{equation}\label{geom:jethermite}
+ (X-a)^u\prod_{b\ne a}\left(\frac{X-b}{a-b}\right)^{m_b}
+ \sum_{v=0}^{m_a-1-u} c_v(X-a)^v,\qquad
+ c_v=[z^v]\prod_{b\ne a}(1+z/(a-b))^{-m_b}.
+\end{equation}
+The jets verify this formula directly. Its denominator valuation
+cost is at most
+$\sum_{b\ne a} m_b v_p(a-b)+m_a\max_{b\ne a}v_p(a-b)$,
+which is $O(L E_p)$. This proves the claim.
+Let $b_{j,t,p}$ be the maximum possible value of
+$\max(0,-v_p(Y^{[j]}(t)))$. The coefficient bound proves
+$b_{j,t,p}\le C_0 L E_p$ and permits $d_{j,t}=\prod_p p^{b_{j,t,p}}$.
+
+We give two further bounds on the valuations. If some $b_{j,t,p}>0$,
+multiply a witnessing polynomial by the least nonnegative power
+of $p$ making its coefficients integral at $p$. This power is
+positive. Its nonzero reduction has a zero of multiplicity at least $j$
+at each of the $s_p$ residues, so
+\[
+                              j s_p\le L .
+\]
+For one polynomial put $b_t=\max(0,-v_p(Y^{[j]}(t)))$ and
+$H=1+\lfloor\log_p k\rfloor$. For $1\le r\le j$,
+\begin{equation}\label{geom:jetroots}
+             |\{t:b_t>Hr+\log_p L\}|\le L/r .
+\end{equation}
+Here is an elementary count. For a nonzero polynomial $P$ and
+a residue class $a$ modulo $p^h$, substitute $a+p^h X$ and scale
+by a power of $p$ to give a nonzero reduction. Its degree is
+independent of the representative. The sum of the degrees so
+obtained for the $p$ subclasses modulo $p^{h+1}$ is at most that
+degree. In fact at each residue of the reduced polynomial the
+new degree is at most the multiplicity of that residue as a zero,
+since after translation the term of that index is a unit and all
+higher terms acquire strictly more factors of $p$ under $X\mapsto pX$.
+Thus at depth $H$ the total degree is at most $\deg P$.
+Apply this to $P=Y^{[j-r]}$. In $P(t+p^H X)$ the terms below
+$r$ are integral at $p$. The term of order $r$ has coefficient
+$p^{Hr}\binom jr Y^{[j]}(t)$, which has negative valuation on
+the sites in \eqref{geom:jetroots}. Indeed $v_p\binom jr\le
+\lfloor\log_p L\rfloor$ by the factorial valuation formula,
+each power contributing at most one. The reduced degree is then
+at least $r$. These sites are distinct at depth $H$, proving
+\eqref{geom:jetroots}.
+
+Using the increasing thresholds in \eqref{geom:jetroots} and the
+coefficient bound for the excess above the last one gives
+\[
+       \sum_t b_t\ll (l+L\log L)\frac{S}{\log p}
+                                  +\frac{L^2E_p}{j}.
+\]
+This holds also for $\sum_t b_{j,t,p}$ up to a factor two.
+For each positive maximum choose a witnessing polynomial and take
+a sum with independent coefficients uniform in $\{0,\ldots,p-1\}$.
+At a given site, after multiplying by the corresponding power of
+$p$, the residue of its derivative is uniform, so its maximal cost
+is attained with probability at least $1/2$.
+
+Finally the contributing primes have $s_p\le l/10$. On these,
+$E_p\ge1/s_p-1/l\ge9/(10s_p)$ by counting residue coincidences.
+Thus $\sum(\log p)/s_p\ll S$ and $\sum 1/s_p\ll S/A$ by splitting
+at $p=\sqrt S$. Summing the first term over $j\le L/s_p$ and
+the second over $1\le j<L$, with weights $(\log p)/S$, proves
+the assertion.
+\end{proof}
+
+\subsection{Real interpolation with a bound on multiplicities}
+
+On a nonempty set $T\subset I$ put $x_a=a/U$ for $a\in T$.
+At each feasible integer $r\ge1$ with $r|T|\ge L$, define
+\[
+ H_{ab}=\log_k|x_a-x_b|\quad(a\ne b),\qquad
+ H_{aa}=-\log_k U-1/S,\qquad
+ V_r(T)=\max_{\substack{0\le m_a\le r\\\sum m_a=L}}
+                                \frac12 m^{\mathsf T}H m .
+\]
+Multiplicities in this maximum are real. To see that $-H$ is
+positive definite, put $K_s(d)=(1-|d|/s)_+$. We have
+\begin{equation}\label{geom:jetkernel}
+ -S H_{ab}=K_U(a-b)+\int_1^U K_s(a-b)\frac{ds}{s},\qquad
+ w^{\mathsf T}K_s w=\frac1s\int_{\mathbb R}
+             \left(\sum_{a\in [u,u+s]} w_a\right)^2du .
+\end{equation}
+The first identity follows by integration, and the second by
+overlap lengths. For nonzero $w$, intervals meeting just the
+leftmost site of its support give strict positivity.
+
+Write $m(r)$ for the maximizer and $h=H m(r)$. Transferring a
+small amount from a positive coordinate to one below the cap gives
+a $\lambda$ with
+\[
+ h_a\le\lambda\ \text{if }m_a<r,\qquad
+ h_a\ge\lambda\ \text{if }m_a>0.
+\]
+We may take $\lambda=\min_{m_a>0} h_a$. Write
+$\gamma_a(r)=(h_a-\lambda)_+$. All $|h_a|$, $|\lambda|$,
+$\gamma_a(r)$ are $O(L)$.
+
+\begin{lemma}\label{geom:jetreal}
+At a good stage $j$, let a real polynomial $g$ of degree $<L$
+satisfy $|g^{[i]}(x_a)|\le7$ for $i<j$, $a\in T$.
+There exist $e_{j,a}\ge0$ depending only on $T,j,a,k,L$, with
+$e_{j,a}=O(L)$, such that $|g^{[j]}(x_a)|\le k^{e_{j,a}}$
+and, with infeasible terms read as zero,
+\[
+ \sum_{\substack{1\le j<L\\j|T|\ge10L}}e_{j,a}
+ \ll L\left(1+\frac{L}{|T|}+
+           \sum_{\substack{r=1,2,4,\ldots\\r\le 2L}}m_a(r)\right)
+                 +\sum_{1\le j<L}\gamma_a(j).
+\]
+\end{lemma}
+\begin{proof}
+For any feasible $r\le j$, we claim
+\begin{equation}\label{geom:jetshift}
+                  |g^{[j]}(x_a)|\le k^{C_1r+\gamma_a(r)} .
+\end{equation}
+Apply \eqref{geom:jethermite} at the scaled sites to $g^{[j-r]}$.
+Use integer multiplicities obtained by rounding down successive
+partial sums of the real multiplicities in time order and taking
+their differences. These sum to $L$ and lie between zero and $r$,
+preserving every zero and saturated coordinate. The potentials
+$h_b$ change by $O(1)$, by summation by parts since each row of
+$H$ is monotone on either side of its diagonal with bounded total
+variation. The jets required for interpolation have magnitude at
+most $7 k^r$ by the Hasse identities.
+
+For clarity, use $b$ as the source in \eqref{geom:jethermite}
+and $a$ as the target. The base-$k$ logarithm of the absolute
+denominator in the product there is $h_b+O(r)$, the diagonal
+term accounting for at most $O(r)$. Also $h_b\ge\lambda$ for
+any used source. Each inverse series coefficient of index $v<r$
+has magnitude at most $k^{O(r)}$, since all inverse distances
+are at most $U$ and there are at most $(2L)^r$ products.
+For the derivative of order $r$ at the target, expand each
+linear factor. Each nonzero product of the remaining factors has
+base-$k$ logarithm at most $h_a+O(r)$. Indeed one may omit the
+at most $r$ diagonal terms and the at most $r$ source terms from
+the rounded potential and lose at most $r$ further factors in
+differentiation. The extra powers at the source have distance
+at most one. The number of expansion terms is bounded by
+$k^{O(r)}$. Summing and dividing by $\binom jr$ proves
+\eqref{geom:jetshift}.
+
+Let $\rho_a$ be the smallest feasible power of two with
+$m_a(r)<r$, allowing powers through $2L$. Such a power exists
+since the largest is greater than $L$ unless $L$ itself is a
+power of two, in which case $2L$ suffices. Its predecessor
+if present is either infeasible or saturated at $a$, so
+\[
+ \rho_a\le C\left(1+\frac L{|T|}+
+           \sum_{r=1,2,4,\ldots\le 2L}m_a(r)\right).
+\]
+For $j\ge\rho_a$ take $r=\rho_a$ in \eqref{geom:jetshift}, where
+$\gamma_a(r)=0$. For $j<\rho_a$ take $r=j$. These right sides
+define the exponents and prove the lemma.
+\end{proof}
+
+\subsection{Averaging the endpoints}
+
+Take $J=[a,b]\cap\mathbb Z$ with $a$ uniform among the first
+$\lfloor k/4\rfloor$ sites and $b$ independently uniform among the
+last $\lfloor k/4\rfloor$. For $t\in J$ put
+\[
+                    w_t(J)=\sqrt{\frac{k}{t-a+1}}
+                                  +\sqrt{\frac{k}{b-t+1}}.
+\]
+All class quantities in the preceding subsection will be used
+on $T=T_0\cap J$ for each original class $T_0$. Sums over
+empty $T$ are zero, including expressions with $1/|T|$.
+For infeasible $r$ use zero mass and zero $\gamma$.
+
+\begin{lemma}\label{geom:jetendpoint}
+For each $T_0$, and each $r,j$ used above,
+\begin{align*}
+ \mathbb E\sum_{t\in T} w_t &\ll |T_0|,&
+ \mathbb E\frac{\sum_{t\in T}w_t}{|T|}&\ll \sqrt S,\\
+ \mathbb E\sum_{t\in T} w_t m_t(r)&\ll L S^{3/2},&
+ \mathbb E\sum_{t\in T} w_t\gamma_t(j)&\ll L^2/j.
+\end{align*}
+\end{lemma}
+\begin{proof}
+For the first term of $w_t$ fix $b$ and vary $a$.
+For each $t$ the mean weight with the indicator of $t\in J$ is
+$O(1)$ by summing inverse square roots, giving the first estimate.
+Group left endpoints by $2^v\le |T|<2^{v+1}$. Within a group
+of size $l_v$ there are at most $2^{v+1}$ distinct sites by nesting.
+Each contributes at most $2\sqrt{k l_v}$ before the division
+by $|T|$. Thus the second expectation is at most
+$C\sum_v\sqrt{l_v/k}\ll\sqrt S$ by Cauchy's inequality.
+
+For fixed $r$, abbreviate $V_r(T_0\cap[a,b])$ by $V(a)$, using
+the value $-10^7 L^2$ whenever infeasible. This is nonincreasing
+in $a$ with total variation $O(L^2)$. For the maximizer $m$ at
+$a$ and one $m'$ on a smaller feasible set, extended by zero,
+stationarity gives
+\begin{align}
+ V(a)-\tfrac12(m')^{\mathsf T}H m'
+ &= h^{\mathsf T}(m-m')+\tfrac12(m-m')^{\mathsf T}(-H)(m-m')
+                                                        \notag\\
+ &\ge r\!\!\!\sum_{t\ \mathrm{removed}}\!\!\gamma_t(r)
+                    +\tfrac12(m-m')^{\mathsf T}(-H)(m-m').
+ \label{geom:jetstationary}
+\end{align}
+Indeed each summand of $(h-\lambda\mathbf1)^{\mathsf T}(m-m')$
+is nonnegative, and every positive excess on a removed site
+is at a saturated coordinate.
+
+For an integer $1\le x\le 2k$ let $M_x$ be the mass in $[a,a+x)$.
+Then
+\[
+                       V(a)-V(a+2x)\gg M_x^2/S.
+\]
+When the smaller set is feasible, use \eqref{geom:jetkernel}
+in \eqref{geom:jetstationary} with $4x\le s\le 8x$ and
+$a+x\le u+s<a+2x$. These intervals contain the first $x$ sites
+and no site supporting $m'$. When the smaller set is infeasible,
+the assertion follows directly from the assigned value and
+$M_x\le L$. Telescoping gives
+$\sum_a M_x^2\ll xL^2 S$. The mean of $M_x$ is therefore at most
+$CL\sqrt{xS/k}$. Summing on dyadic $x$ through the first power
+of two at least $k$, with weights $O(\sqrt{k/x})$, proves the
+third estimate.
+
+For the last estimate use $r=j$ and
+$V(a)-V(a+x)\ge j\sum_{t\in T\cap[a,a+x)}\gamma_t(j)$.
+This too holds in the infeasible case, since the sum times $j$
+is bounded by $L\max_t\gamma_t(j)$ and each entry of $H$ has
+magnitude at most $20001$. The mean of this unweighted sum of
+excesses is at most $C x L^2/(kj)$. This time the weighted dyadic
+sum is geometric, proving the fourth estimate. Reflection treats
+the right endpoint.
+\end{proof}
+
+\subsection{Global polynomial recordings}
+
+We spell out the interpolation lists used for degree $h-1$
+where $h=D+L+1\le 2D$. Write $\Delta(T)$ for the product of
+positive pairwise differences in a set of distinct integer sites
+and $\Delta^*$ for the largest such product over $h$ sites of $J$.
+
+\begin{lemma}\label{geom:jetcheb}
+For each $J$ as above there is a probability distribution on
+$h$-site lists $T_*$ in $J$ with
+\[
+   \Delta(T_*)\ge k^{-C h}\Delta^*,\qquad
+   \Pr(t\in T_*)\ll (h/k) w_t(J).
+\]
+\end{lemma}
+\begin{proof}
+Map $[0,\pi]$ onto $[a,b]$ by
+$x(\theta)=(a+b)/2+(b-a)\cos\theta/2$.
+At $\theta_i=(i+1/2)\pi/h$ for $0\le i<h$, the product of
+distances is at least $k^{-Ch}\Delta^*$. Indeed evaluate the
+polynomials $\cos(j\theta)$, $0\le j<h$, as polynomials of
+$\cos\theta$. Their columns are orthogonal on these nodes with
+squared lengths $h$ or $h/2$, by the geometric sum. At arbitrary
+nodes the lengths are at most $\sqrt h$. The common leading
+coefficient factors in the determinants cancel.
+
+Now move each $\theta_i$ independently and uniformly by up to
+$\pi/(20h)$ in either direction and round its image to the nearest
+integer. The unrounded distance of a pair is
+\[
+ (b-a)\sin((\theta_i+\theta_j)/2)
+                      |\sin((\theta_i-\theta_j)/2)|.
+\]
+After angular perturbation both factors stay within a fixed
+factor of the originals, with logarithmic changes bounded by
+$C/|i-j|$. This follows from the bound on the logarithmic
+derivative of sine by the reciprocal distance to its nearest
+zero. The distance before rounding is at least
+$(b-a)|i-j|^2/(4h^2)$ by the chord bound on sine.
+Since $h\le\sqrt{k}/500$, rounding keeps the sites distinct
+and costs at most $C/|i-j|^2$ in log distance. Summing proves
+the determinant estimate. The angular intervals are disjoint
+and have density $O(h)$ when their individual densities are
+added. Integration of $1/\sqrt{(x-a)(b-x)}$ on each rounding
+cell gives the claimed probability, including the two endpoint cells.
+\end{proof}
+
+Fixing the earlier records $F_0,\ldots,F_{j-1}$, we now count
+the possible recordings of $F_j$, $1\le j<L$, within one group.
+For $t$ in a good class $T$, put
+\[
+        c_{j,t}=\log_k d_{j,t},\qquad f_{j,t}=C_2+e_{j,t},
+\]
+with $C_2$ a sufficiently large absolute constant. On the remaining
+sites put $c_{j,t}=0$, $f_{j,t}=4D$. For a good class, compare
+every realization to a single reference realization. Apply
+Lemma~\ref{geom:jetreal} to
+$g(x)=Q(Z-Y)(Ux)$ using \eqref{geom:jetlift}. By
+\eqref{geom:jeterror} and Lemma~\ref{geom:jetpadic},
+the difference in the $F_j$ values at $t$ lies modulo one
+within $(6+k^{e_{j,t}})/Q_j$ of a multiple of $1/d_{j,t}$.
+In particular the number of possible labels there is at most
+$k^{c_{j,t}+f_{j,t}}$. On other sites this bound is replaced by
+$Q_j\le k^{3000000D}$. We will use an absolute factor on the
+exponent to cover both cases.
+
+For every list $T_*$ of Lemma~\ref{geom:jetcheb}, we claim that
+the base-$k$ logarithm of the conditional count is at most
+\begin{equation}\label{geom:jetanchor}
+ C\left(D+\frac Dk\sum_{t\in J}(c_{j,t}+f_{j,t})
+                         +\sum_{t\in T_*} f_{j,t}\right).
+\end{equation}
+Choose $h$ consecutive sites where the sum of the site costs is
+at most $C(D/k)$ times their total, by disjoint blocks. Fix the
+labels there. Subtracting from the difference of any two remaining
+realizations an integer-valued polynomial of degree at most $h-1$
+makes the resulting polynomial $E$ bounded by $1/Q_j$ on this
+block, by Newton interpolation. Hence $|E|\le h k^{h-1}/Q_j$
+throughout $J$ by interpolation. On a good site the two rational
+alternatives, measured against the common reference, must now be
+identical modulo one. Indeed each $c_{j,t}$ and $e_{j,t}$ is
+$O(L)=o(D)$, so the sum of the two error bounds and the displayed
+bound for $E$ is less than $1/d_{j,t}$. As $E$ is small in
+absolute value, this gives $|Q_jE(t)|\le k^{f_{j,t}}$ there.
+The same last bound holds on the other sites directly.
+
+Take one realization per fixed consecutive block as base and
+let $u$ be the vector of values of $Q_j E$ on a maximizing list
+for $\Delta^*$. The evaluation matrix $M$ from $u$ to $T_*$
+has entries of magnitude at most one by replacing one site in the
+maximizing determinant, and $|\det M|\ge k^{-C h}$. Each unit
+cube on the integer grid meeting the admissible set of $u$ is
+contained in $|(Mu)_t|\le k^{f_{j,t}}+h$ for $t\in T_*$. Hence
+the number of cubes is at most $k^{C h+\sum_{t\in T_*} f_{j,t}}$.
+Within each cube the count is at most $k^{O(h)}$, exactly as
+in ER, Section 3. Indeed the evaluation entries to all sites
+are bounded by one, so the floors are cut out on the enlarged
+cube by $O(hk)$ hyperplanes. Boundary labels can be realized by a
+small positive constant perturbation. This proves
+\eqref{geom:jetanchor}.
+
+Averaging \eqref{geom:jetanchor} first over the interpolation
+list and summing over $1\le j<L$, the contribution of all
+$c_{j,t}$ is at most
+\[
+               C\frac Dk L(k+m_J L S)\frac{S}{A}
+\]
+by Lemma~\ref{geom:jetpadic}. Since the weights $w_t$ are
+at least one, all terms involving $f_{j,t}$ together are bounded
+by $C(D/k)\sum_{j,t} w_t f_{j,t}$. The remaining term costs
+$O(DL)$. For any fixed original class $T_0$, after also averaging
+over $J$ we have
+\begin{equation}\label{geom:jetf}
+ \mathbb E\sum_{t\in T}\sum_{j=1}^{L-1}w_t f_{j,t}
+       \ll L|T_0|+L^2 S^{5/2}+D L\sqrt S .
+\end{equation}
+Indeed at most $10L/|T|$ stages are bad for the class, costing
+the last term by Lemma~\ref{geom:jetendpoint}. For the good
+stages use Lemma~\ref{geom:jetreal} and all four bounds in
+Lemma~\ref{geom:jetendpoint}. The dyadic sum has $O(S)$ terms
+and $\sum_{j<L}1/j=O(S)$. Choose one interval $J$ attaining
+at most this expectation summed over all classes. The estimates
+are independent of the earlier realizations. The same $J$ can
+be used for all groups.
+
+\subsection{Combining the counts}
+
+\begin{proof}[Proof of Proposition~\ref{geom:jetcount}]
+The largest power of two $R_0\le D/256$ is a multiple of $R$.
+Make $R_0/R$ independent group choices, using one list of
+polynomials for each possible group of recordings. Place them
+at the leaves of the ER tree in group order. At each node of
+size $r>R$ use the weights of ER, Section 2 on the $r$ original
+inputs and record at precision $Q$ on $J$. At size $R$ record
+$F_0$ as above, followed by all the remaining $F_j$.
+
+For the portion down through the $F_0$ rows, the root and
+conditional counting proofs in ER, Sections 3--4 give cost per
+input in base $k$ at most
+\[
+ C\left(\frac{D^2}{R_0}+
+ \sum_{r=2R,4R,\ldots,R_0}
+             \left(D+\frac{D^2}{kr}
+                |\{t\in J:|T(t)|<128r\}|\right)\right)
+             \ll D A+\frac{D^2m_J}k ,
+\]
+where $T(t)$ is the restricted class of $t$. Here we used
+$|J|\ge k/2$ and summed the geometric tails at each site.
+To check the use of ER, each input precision is at least $Q$
+and the size-$R$ child weights have magnitude
+$\le k^{1000200R}\le k^{501000(2R)}$.
+The tested polynomials still have degrees $\le2D$ and the
+consecutive-block and maximizing-list arguments in ER work on
+$J$, replacing its cardinality in denominators by a constant
+multiple of $k$. The union over site sets in its weight lemma
+already included all sites of $I$.
+
+For a group, after conditioning on its $F_0$ recording, use
+\eqref{geom:jetanchor} and \eqref{geom:jetf}. Dividing by $R$,
+the extra cost per input is
+\[
+ \ll D+\left(D+\frac{D m_J L S}{k}\right)\frac{S}{A}
+        +\frac Dk\big(k+m L S^{5/2}+m D\sqrt S\big).
+\]
+By \eqref{geom:jetfew} and $L\ll D/S^5$ this is $O(DS/A)$.
+In particular $A\sqrt S\ll S/A$. Since $m_J\ge k/(8D)$,
+the combined cost has the desired order.
+
+Finally the recorded rows recover the original inputs up to
+a harmless further count. At any site $t$, expand
+$\sum_s W_s(X)P_s(t)$ at $X=t$ and extract the coefficient of
+$X^{200R+s}$. For $a=200R+s$ this gives
+\[
+ P_s(t)=\sum_{i=a}^{L-1}\binom ia(-t)^{i-a} F_i(t).
+\]
+All weights are integers, and
+$\sum_{i\ge a}\binom ia k^{i-a} Q_a/Q_i\le2$ over this range.
+The known records leave $O(1)$ possible input labels per site,
+and the restricted-site lemma of ER, Section 3 costs $O(D)$
+in base $k$ per input. Multiplying the conditional counts
+bounds $\mathcal K(\pi,J)^{R_0/R}$, proving the proposition.
+\end{proof}
+
+\subsection{From the group count to the coefficient}
+
+\begin{proof}[Proof of Theorem~\ref{geom:jetbound}]
+Use a dimension $d$ divisible by $R$ and equal numbers of
+coordinates at the $R$ different precisions. These rectangular
+boxes have equal volume. Independently retain each with
+probability $\omega=\exp(-a_D d)$, where
+\[
+                     a_D=C_3\frac{D^2S^2}{k A}.
+\]
+For each partition with all classes of size at most $4D$ use its
+chosen $J$. Consider all lists of vector labels on $J$ from
+degree-$D$ modular polynomial words, with equality pattern
+exactly the restricted partition. Each uses $m_J$ boxes and the
+number of lists is at most $\mathcal K(\pi,J)^{d/R}$.
+Delete one box per such list if all its boxes were retained.
+For $C_3$ sufficiently large the expected deletion count per
+partition is $o(\omega)$ as $d\to\infty$ with $k$ fixed, since
+$m_J\ge2$. There are finitely many partitions. Some outcome
+therefore leaves volume at least $\omega/2$ and every surviving
+full word visits one box at least $4D+1$ times. Indeed a word
+violating this conclusion would have supplied a deleted list
+on the $J$ of its own equality partition.
+
+Every coordinate width is at most $1/Q$. The integral minor
+and projection proofs in ER, Sections 6--7 use only this upper
+bound on the widths, and the grid sampling in Section 8
+applies to each of these finitely many fixed widths for fixed
+$k,D$. Rounding $d$ to a multiple of $R$ changes no leading term.
+Consequently (10) of ER holds at the cost just proved for
+$S^6\le D\le\sqrt k/1000$. At the other doubled degrees use
+$a_D\ll D^2 S^2/k$ as in (9) of ER.
+
+With $n=\lceil\log_2 k\rceil$, formula (11) of ER gives
+\[
+ B_k\le n\left(2^{n-1}\prod_{j=0}^{n-2} a_{2^j}\right)^{1/n}.
+\]
+There are $n/2+O(\log S)$ improved stages, and
+$2^{n-1}\prod_{j=0}^{n-2}(2^{2j}/k)=(2^{n-1}/k)^{n-1}\le1$.
+Thus $B_k\ll S^3 A^{-1/2+O((\log S)/S)}\ll S^3/\sqrt A$.
+Increasing the absolute constant covers the remaining finite
+range of $k$.
+\end{proof}

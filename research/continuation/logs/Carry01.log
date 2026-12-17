@@ -1,0 +1,27 @@
+Carry.lean:37:8: error(lean.unknownIdentifier): Unknown identifier `sum_div`
+Carry.lean:35:39: error: unsolved goals
+t : ℕ
+h : 0 < den t
+⊢ ∑ r ∈ range t, 2 ^ r / den t = 1
+Carry.lean:43:8: error(lean.unknownIdentifier): Unknown identifier `sum_div`
+Carry.lean:41:62: error: unsolved goals
+t r : ℕ
+⊢ 2 ^ r / den t / 2 - (∑ i ∈ range r, 2 ^ i / den t) / 2 = 1 / (2 * den t)
+Carry.lean:56:8: error(lean.unknownIdentifier): Unknown identifier `sum_div`
+Carry.lean:49:45: error: unsolved goals
+t r : ℕ
+h : 8 ≤ den t
+hr : r < t
+h' : 0 < den t
+h1 : 1 ≤ 2 ^ r
+hb : 2 ^ r * 2 ≤ 2 ^ t
+ha : den t = 2 ^ t - 1
+⊢ 0 ≤ 2 ^ r / den t / 2 ∧
+    2 ^ r / den t / 2 ≤ 3 / 8 ∧ 0 ≤ (∑ i ∈ range r, 2 ^ i / den t) / 2 ∧ (∑ i ∈ range r, 2 ^ i / den t) / 2 ≤ 1 / 4
+'Carry.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.normalize' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Carry.positive_negative' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Carry.small' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Carry.leaf' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Carry.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.coin' depends on axioms: [propext, Classical.choice, Quot.sound]

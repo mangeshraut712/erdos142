@@ -1,0 +1,172 @@
+% Private fragment after SPARSE_MIXING.tex.
+\section{A fourth moment estimate on the large spectrum}
+\label{sec:spectrum-energy}
+
+We use the interval sumset transfer on the physical side
+directly on weighted Fourier polynomials. A second application
+of the weights, this time on the dual group, yields a sharper
+power estimate. Set
+\[
+     \vartheta_1=\log_2(4/3),\qquad
+     \beta_1=\frac{\log(3/2)}{\log(4/3)}
+                =\frac{1}{\vartheta_1}-1 .
+\]
+In particular $\vartheta_1<1/2$ and $\beta_1>1$.
+
+\begin{theorem}\label{se:main}
+In Theorems~\ref{mp:main} and \ref{smx:mixed} and
+\eqref{smx:asym}, one may replace $(\beta_*,\theta_*)$ by
+$(\beta_1,\vartheta_1)$. Moreover, for a single law $\mu$
+from the indicated classes, write $\Omega$ for the compact
+dual group with probability Haar measure, and use $J=1+H$
+in the free case. If $\Gamma\subset\Omega$ is measurable
+with positive measure $\nu$ and
+$|\widehat\mu|\ge e^{-a}$ on $\Gamma$, $a\ge0$, then
+\begin{equation}\label{se:energy}
+   \int_\Omega|\mathbf1_\Gamma*\mathbf1_\Gamma|^2
+         \le e^{C_k(J+a)}N^{-1/2}\nu^{5/2}.
+\end{equation}
+On a cycle of size $P$ this bounds the number of ordered
+additive quadruples in $\Gamma$ by
+$e^{C_k(J+a)}(P/N)^{1/2}|\Gamma|^{5/2}$.
+\end{theorem}
+
+\begin{proof}
+We may first take finite mixtures. The only physical input
+for \eqref{se:energy} is that whenever $\mu(B)\ge e^{-a}/2$
+one has
+\begin{equation}\label{se:physical}
+             |B+B|\ge N\exp(-C_k(J+a)).
+\end{equation}
+Indeed the size transfer in Section~\ref{smx:sec} gives the
+stronger factor $\mu(B)$ times
+$\exp(-O_k(J+\log^\gamma(1/\mu(B))))$.
+Write $e(x\xi)$ for evaluation of the character at $x$.
+
+\paragraph{The weighted estimate.}
+Let $h\ge0$ be bounded, measurable and supported on $\Gamma$.
+For any bounded measurable $w$ on $\Omega$ bounded below
+by a positive number, we claim
+\begin{equation}\label{se:weighted}
+ N e^{-C_k(J+a)}\left(\int h\right)^4
+ \le \left(\int w\right)
+       \iint \frac{h(\xi)^2h(\eta)^2}{w(\xi-\eta)}
+                     \,d\xi\,d\eta .
+\end{equation}
+Suppose $\int h>0$. Choose $c_\xi$ of modulus one with
+$c_\xi\widehat\mu(\xi)=|\widehat\mu(\xi)|$, measurably,
+and set $F(x)=\int h(\xi)c_\xi e(x\xi)\,d\xi$.
+The real part of $F$ has $\mu$-average at least
+$e^{-a}\int h$, while $|F|\le\int h$. Thus
+$B=\{x\in\operatorname{supp}\mu: |F(x)|\ge
+(e^{-a}/2)\int h\}$ meets \eqref{se:physical}.
+
+For $s=x+y$ with $x,y\in B$ use the identity
+\[
+ \begin{split}
+ F(x)F(y)&=\int_\Omega e(xd)G_d(s)\,dd,\\
+ G_d(s)&=\int_\Omega h(\eta+d)c_{\eta+d}
+                     h(\eta)c_\eta e(s\eta)\,d\eta .
+ \end{split}
+\]
+The notation $dd$ denotes integration in the difference variable.
+Cauchy--Schwarz with weight $w(d)$ bounds
+$(e^{-a}\int h/2)^4$ by
+$(\int w)\int |G_d(s)|^2/w(d)\,dd$.
+The latter depends on $s$ alone. Sum once over each element
+of $B+B$, extend the sum on the right to the entire physical
+group, and use Parseval on $G_d$ in the variable $s$.
+Nonnegative summation and translation invariance give
+\eqref{se:weighted}, with the factor $e^{-4a}/16$ absorbed
+in the constant.
+
+\paragraph{Using the estimate on all translates.}
+For any bounded nonnegative measurable $g$ on $\Omega$ put
+\[
+ \omega(d)=\int g(v+d)^2 g(v)^2\,dv,\qquad
+ h_v(\xi)=\mathbf1_\Gamma(\xi)g(\xi+v).
+\]
+Use $w=\omega+\epsilon$ in \eqref{se:weighted} for $h_v$
+and integrate in $v$. For each $\xi,\eta$ the numerator on
+the right integrates in $v$ to
+$\mathbf1_\Gamma(\xi)\mathbf1_\Gamma(\eta)\omega(\xi-\eta)$.
+Also $\int\omega=(\int g^2)^2$. Sending $\epsilon$ down to zero
+therefore proves
+\begin{equation}\label{se:restriction}
+ N e^{-C_k(J+a)}
+       \int\left(\int_\Gamma g(\xi+v)\,d\xi\right)^4 dv
+       \le\nu^2\left(\int g^2\right)^2.
+\end{equation}
+Choose $g=\mathbf1_\Gamma*\mathbf1_\Gamma$ and let
+$E=\int g^2>0$. Then
+\[
+           \int_{v\in\Gamma}\int_{\xi\in\Gamma}
+                         g(\xi+v)\,d\xi\,dv=E .
+\]
+H\"older gives a lower bound $E^4/\nu^3$ for the fourth
+moment on the left in \eqref{se:restriction}. Cancelling $E^2$
+proves \eqref{se:energy}.
+
+\paragraph{Returning to the original measure.}
+For each positive even $s$ let $p_s$ be as in
+Section~\ref{mp:sec}, with transform $|\widehat\mu|^s$.
+Put $X_j=\log^+(N\int|\widehat\mu|^{2j})$. For
+$G(x)=\int_\Gamma e(x\xi)\,d\xi$,
+Parseval gives $\sum |G|^4=E$. Hence H\"older and
+interpolation between $\ell^1$ and $\ell^2$ give
+\[
+       (\nu e^{-sa})^4\le
+       \left|\sum_x p_s(x)G(x)\right|^4
+          \le E\left(\sum_x p_s(x)^{4/3}\right)^3
+          \le E\sum_x p_s(x)^2.
+\]
+Since $\sum p_s^2\le e^{X_s}/N$, this proves the bound
+\begin{equation}\label{se:level}
+       \frac32\log(N\nu)\le X_s+4sa+C_k(J+a).
+\end{equation}
+It applies to the full superlevel set, without restricting
+the coefficients to a short band.
+
+\paragraph{The endpoint exponent.}
+Take a fixed $A\ge1$ large enough in terms of the constant
+in \eqref{se:level}. For each sufficiently large integer $M$
+let $s$ be the largest even integer at most $3M/4-A$
+and set $j=\lfloor M/2\rfloor$. Then $4s+C_k\le3M$.
+Decompose nonzero moduli according to
+$\ell\le -M\log|\widehat\mu|<\ell+1$ for $\ell=0,1,\ldots$
+and denote the respective Haar measures by $\nu_\ell$.
+Each term $N\nu_\ell e^{-2\ell}$ is at most
+$\exp((2/3)X_s+O_k(J))$ by \eqref{se:level} at
+$a=(\ell+1)/M$. Also $N\nu_\ell\le e^{X_j+\ell+1}$
+by the moment at $j$. The sum of the terms with
+$\ell>2X_j+5$ is thus at most one. Summing the other
+terms individually and taking logarithms gives
+\begin{equation}\label{se:rec}
+        X_M\le \tfrac23 X_s+C_k'(J+\log(2+X_j)).
+\end{equation}
+
+Put $b=4(A+2)$ and $Z_i=L/(i+b)^{\beta_1}$.
+We have $s+b\ge(3/4)(M+b)$, whence $Z_s\le(3/2)Z_M$,
+and also $Z_j\le 2^{\beta_1} Z_M$.
+Induct on positive integers with majorant
+$D_k(J+Z_M+\sqrt{Z_M})$. The bounded initial range follows
+by $X_1\le J+L$ on increasing $D_k$. In \eqref{se:rec}
+the $s$ term uses the full coefficient of $Z_M$ but at
+most a fraction $\sqrt{2/3}$ of the coefficients of
+$\sqrt{Z_M}$ and $J$. Under the induction hypothesis the
+remaining term is at most
+$O_k((1+\sqrt{D_k})(J+\sqrt{Z_M}))$, by bounding the
+logarithm by a constant times the square root of its
+argument. A sufficiently large $D_k$ therefore works.
+This proves $X_M\ll_k J+L/M^{\beta_1}$.
+
+As in Sections~\ref{mp:sec} and \ref{smx:sec}, H\"older in
+Fourier space gives the result for different laws. Approximation
+in total variation gives the countable-mixture case, including
+\eqref{se:energy} by lowering the threshold and passing to the
+limit. The superlevel, pointwise and mixed-collision estimates
+follow by the same optimizations in those sections. In the
+pointwise bound for primes, the factor $e^{2C_kJ}$ may have
+its constant increased.
+\end{proof}
+

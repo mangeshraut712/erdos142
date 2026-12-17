@@ -1,0 +1,226 @@
+\section{An obstruction with actual averages on cyclic neighborhoods}\label{ph:buffob}
+
+We strengthen the example in Section~\ref{ph:ob}. This version has
+a smaller global cap at a given order and uses actual averages of the
+input. In particular, even an estimate for the first of the two
+averages in TC (11), whenever it occurs in the product argument,
+does not by itself permit arbitrary reduction of the order.
+
+\subsection{Statement}
+
+Take $m$ sufficiently large, any integer $2\le p\le m$, and
+\[
+       K=m^8,\qquad T=4\log K,\qquad N=\lceil e^{10mT}\rceil.
+\]
+There are an odd cyclic group $G$, a normalized indicator
+$\varphi$ with $\beta=1$, regular neighborhoods $U_i$ for
+$1\le i\le N$, and regular common refinements $W_A$ for all
+nonempty sets $A$ of at most $m$ indices, with the following
+properties. Put
+\[
+  C_i=\mu_{U_i},\qquad
+  b_i=[(\varphi*C_i*\mu_{U_i})^2],\qquad
+  g_i=\log\|\varphi*\mu_{U_i}\|_\infty .
+\]
+Then
+\begin{align}
+  &\log\|\varphi\|_\infty\le 2+480p\log m,\quad
+              10\le b_i\le e^{g_i}<e^T,\label{ph:tagcap}\\
+  &[(\varphi*C_i*\nu)^2]\ge10
+                  &&(\nu\text{ any law on }U_i+U_i),\label{ph:taglower}\\
+  &\|\varphi*C_j*\mu_{W_A}\|_p\le1.001
+                  &&(j\notin A,\ |A|\le m).\label{ph:tagupper}
+\end{align}
+Use $W_\emptyset=G$. The lists of $W_A$ are just the concatenated
+lists of the $U_i$, $i\in A$, with smaller widths. The hypotheses
+of the finite lemma of Section~\ref{ph:prod}, apart from the lower
+bound on $p$, hold with the very same functions defined there from
+the laws $C_i$, neighborhoods $U_i$ and normalizations $b_i$.
+In particular $p=\lfloor10^{-5}m/\log m\rfloor$ still allows a
+log cap below $.006m$ for large $m$, contradicting
+\eqref{ph:prodgain} at that order.
+
+Here the costs of the laws, the inexpensive test in TC and the
+prohibition on progressions are not assumed. These omissions matter.
+For example, fixing one flag and all of its private coordinates in
+the construction is sufficient to obtain a large density increase
+with very few characters relative to the list of an entire candidate.
+
+\subsection{Observation lists}
+
+Use
+\[
+ n=K^{12p},\qquad r=n/K,\qquad D=24p,\qquad
+                   \ell=r K^{-8p},\qquad \sigma=(100DK^2)^{-1}.
+\]
+There are $r$-sets of tags $R_i\subseteq\{1,\ldots,n\}$ and vectors
+$l_{ia}\in\{1,\ldots,K\}^D$ for $a\in R_i$, such that for $j\notin A$,
+$|A|\le m$, fewer than $\ell$ tags in $R_j$ satisfy
+\eqref{ph:oldform}. Use the same independent choices as in
+Section~\ref{ph:ob} with heavy threshold $12p$. The bound for
+$\ell$ prescribed tags all satisfying \eqref{ph:oldform} becomes
+\[
+ ((m/K)^{12p}+K^{-12p})^\ell\le(2K^{-21p/2})^\ell.
+\]
+The union bound is at most
+$(N+1)^{m+1}(2eK^{-5p/2})^\ell=o(1)$ because
+$\ell=K^{4p-1}$. The proof there applies with the indicated
+threshold since the dimension is twice that threshold.
+
+\subsection{Continuous model}
+
+Use the product of $(D+1)n$ circles with uniform probability.
+Write $s_a$ for the first coordinate of tag $a$ and $z_a$ for
+its other $D$ coordinates. A flag means $\|s_a\|\le1/(2n)$ in
+turns. Let $E$ require exactly one flag and, for its tag $a$,
+$\|z_{ab}\|\le\sigma/2$ for all $b=1,\ldots,D$. Put
+\[
+       \alpha={\rm Pr}(E)=(1-1/n)^{n-1}\sigma^D,
+                 \qquad f=1_E/\alpha .
+\]
+The small private box is required only at the unique flag.
+Thus $\alpha\ge e^{-1}\sigma^D$. In particular
+$\log(1/\alpha)\le1+480p\log m$ for large $m$ because
+$\log(100DK^2)\le20\log m$.
+
+Candidate $i$ observes, for each $a\in R_i$, the two characters
+\[
+                     s_a,\qquad l_{ia}\cdot z_a .
+\]
+Write $U_i$ for a neighborhood requiring the distances to zero
+of these characters to be at most a common $u_i$, where
+$\delta_*/2\le u_i\le\delta_*=(1000nK)^{-1}$.
+The set $W_A$ uses the union of the indicated lists with a common
+width at most $\delta_*$ and positive. Widths for the finite model
+will be specified below. Write $\mu$ with a set subscript for
+the corresponding normalized restriction of uniform measure.
+
+\paragraph{A bounded maximum.}
+If $Y$ has law $\mu_{U_i}$, its coordinates in different tags are
+independent. Its scalar and private coordinates are independent.
+For a tag $a\in R_i$, under the condition on $l_{ia}\cdot z_a$
+the first $D-1$ private coordinates remain uniform independent.
+Indeed the last variable with its nonzero integer coefficient
+gives a uniform sum for every choice of the preceding ones.
+At every center $x$, after conditioning on all the scalar
+coordinates of $Y$, a unique flag in $x-Y$ therefore has probability
+at most $\sigma^{D-1}$ of meeting the private requirement.
+This also holds for tags outside $R_i$. It follows that
+\[
+             \|f*\mu_{U_i}\|_\infty\le e/\sigma < K^3
+\]
+for large $m$.
+
+\paragraph{Large square after arbitrary further shifts.}
+For each $i$ consider the event $B_i$ that for some $a\in R_i$,
+\[
+         \|s_a\|\le 1/n,\qquad \|l_{ia}\cdot z_a\|\le1/(100K).
+\]
+Its uniform probability is at most $r(2/n)(2/(100K))=.04/K^2$.
+A point with law $f$ has its flag in $R_i$ with probability $1/K$.
+On that event the private character has distance at most
+$DK\sigma/2=1/(200K)$ to zero. The point stays in $B_i$ after
+adding \emph{any} three points of $U_i$, by the upper bound on
+$u_i$. Thus the output of convolution with $\mu_{U_i}*\nu$ for
+any law $\nu$ on $U_i+U_i$ gives $B_i$ probability at least $1/K$.
+Cauchy--Schwarz gives a second moment at least $25$.
+
+\paragraph{Upper test for the previous lists.}
+Take $j\notin A$ and independent $Y,Y'$ of laws
+$\mu_{U_j},\mu_{W_A}$. Call a tag in $R_j$ retained if it satisfies
+\eqref{ph:oldform}. For one which is not retained the private
+vector of $Y+Y'$ in that tag is uniform. To see this, the new
+form applied to the private vector of $Y'$ is uniform under all
+its prior restrictions. Indeed if a real linear form with integer
+coefficients is outside the rational row span, it is outside the
+real span as well, by equality of ranks. The map on circles given
+by any full row rank integer matrix is onto, by solving a real
+linear system for representatives. Alternatively, translate
+$z_a$ along a real vector in the null space of all prior forms,
+on which the new form takes value one. This preserves the prior
+restrictions and gives arbitrary translations of the new form.
+The private component of $Y$ has density depending only on that
+form, and averaging its translates therefore gives density one.
+
+Given the scalar coordinates on the tags in $R_j$ of $x-Y-Y'$,
+the scalar coordinates outside $R_j$ remain independent uniform,
+because $Y$ is unrestricted on them. Every outside private vector
+is also uniform. If no selected flag occurs, the conditional
+probability of $E$ divided by $\alpha$ is
+$(1-r/n)(1-1/n)^{-r}$. If exactly one selected flag occurs on
+a nonretained tag, the ratio is $(1-1/n)^{1-r}$. More than one
+flag gives zero. A flag on a retained tag can occur only if
+$\|s_a(x)\|\le1/n$ on such a tag, since both shifts constrain
+that coordinate. The latter set of $x$ has measure at most
+$2\ell/n$. Consequently the preceding maximum estimate gives
+\[
+ \|f*\mu_{U_j}*\mu_{W_A}\|_p
+       \le(1-1/n)^{-r}+(e/\sigma)(2\ell/n)^{1/p}
+       \le e^{2/K}+2K^{-5}<1.0005
+\]
+for large $m$. This includes the empty prior.
+
+\subsection{Passage to an odd cyclic group}
+
+For this construction take any cap $R_*\ge2mr$,
+$\varepsilon=10^{-12}$ and $\lambda=\varepsilon/(100R_*)$.
+Require the common width of each nonempty $W_A$ to lie in
+$[\zeta/2,\zeta]$ for $\zeta=\lambda\delta_* /(4m)$. All widths
+used in the continuous estimates now vary in fixed compact
+intervals once $m,p$ are fixed.
+
+Write $d=(D+1)n$. Take $G$ cyclic of order $B^d$ for $B$
+arbitrarily large and odd. The map
+\[
+  \theta(x)=(x/B,\,x/B^2,\ldots,x/B^d)\pmod1
+\]
+is a homomorphism. Use the inverse images of $E,U_i,W_A,B_i$
+under $\theta$. We use the same letters for these sets in $G$.
+The following approximation is uniform in all allowed widths.
+Couple a uniform $x$ with a uniform point of the torus by using the
+$k$th digit of $x$ from the least significant end, plus an
+independent uniform real in $[0,1)$, divided by $B$, as coordinate
+$k$ of the torus point. The latter and $\theta(x)$ differ by at
+most $1/B$ per coordinate. Each character with bounded integer
+coefficient sum thus has phase error at most that sum divided by
+$B$. All characters in the tests are nonzero, with uniform
+continuous marginals. The probability of changing any tested
+indicator is bounded by the sum of the measures of these small
+boundary intervals, which tends to zero. The same bound holds
+for any fixed translates of the tests, uniformly in those translates.
+
+In particular all individual probabilities converge uniformly,
+including the probability of $E$ with its flag in $R_i$.
+The positive probabilities of the neighborhoods in the continuous
+model have a common lower bound for fixed $m,p$ by taking a small
+box about zero. For the single and double convolutions at an
+arbitrary center $x\in G$, use one or two independent copies of
+the coupling. The test on the translated difference from $x$
+has the same error bound with phase errors at most doubled, since
+the continuous difference from $\theta(x)$ is uniform. Dividing
+by the probabilities of the neighborhoods and of $E$ gives uniform
+convergence of the normalized convolutions at $x$ to the continuous
+ones at $\theta(x)$. For their $p$-norms, couple the center as well.
+The continuous convolutions vary uniformly little under these
+tiny changes of center, by the same boundary estimate for $E$
+before conditioning and the common lower bounds. Hence the norm
+upper bounds pass to the finite group with an error tending to
+zero. There are only finitely many lists at fixed $m,p$.
+
+Choose $B$ sufficiently large for all these estimates. Regularize
+each list within its given width interval by CB Section 2.
+The cap and \eqref{ph:tagupper} now hold for the normalized
+indicator $\varphi$ in the group. The shift inclusion for the
+flag event in $B_i$ remains exact by the homomorphism.
+The two probabilities in that argument are now at least
+$.9/K$ and at most $.05/K^2$, respectively, so the lower square
+bound in \eqref{ph:taglower} follows for every $\nu$. In particular
+$b_i\ge10$, and $b_i\le e^{g_i}$ by the first moment.
+
+Take $U_i(t)$ at widths $(1+t\lambda/m)u_i$ and use the same
+$X_i(t)$ as in the product argument. For $i\in A$, $W_A$ uses at
+most $\lambda/(2m)$ of the widths of $U_i$. Thus the translation
+and volume hypotheses hold. The remaining moment condition follows
+from \eqref{ph:tagupper} by convolution contraction and division by
+$b_i\ge10$. This proves the claimed examples.
+

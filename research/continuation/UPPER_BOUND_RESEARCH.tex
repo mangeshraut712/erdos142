@@ -1,0 +1,434 @@
+\section{Adding the gains from several restrictions}
+\label{ub:batch}
+
+We give a way to use the previous two-price comparison repeatedly in a
+\emph{single} host. The underlying indicator and the original scale of
+the tests need not change. The argument is specific to the
+three-term upper-bound problem in its application. Its first part is a
+finite information inequality, independent of progression counts.
+Neither part by itself improves the power in the interval estimate.
+
+\subsection{The order of the convolutions}
+
+Work on a finite abelian group, write $[f]=\beta^{-1}\mathbb E f$
+with $0<\beta\le1$ and the expectation uniform, and set
+\[
+ \mathcal Q(f)=[f^2],\qquad \mathcal H(f)=[f\log f].
+\]
+Here $0\log 0=0$. We always convolve with probability measures,
+$f*\nu(x)=\sum_y\nu(y)f(x-y)$.
+For $f\ge0$ of $[f]=1$ the second functional is the entropy deficit
+relative to mass $\beta$. It can be negative.
+For either functional $\mathcal D$ write
+\[
+ {\cal L}_{\rho,\mathcal D}(f)=\mathcal D(f)-\mathcal D(f*\rho).
+\]
+
+\begin{lemma}\label{ub:channel}
+For any probability laws $\rho,\pi$ and $[f]=1$, $f\ge0$,
+\[
+ {\cal L}_{\rho,\mathcal D}(f)\ \ge\
+ {\cal L}_{\rho,\mathcal D}(f*\pi)\ \ge\ 0
+ \qquad (\mathcal D=\mathcal Q,\mathcal H).
+\]
+If $f*\pi\le M$, then also
+\[
+ {\cal L}_{\rho,\mathcal H}(f)
+ \ \ge\ \frac{1}{2M}{\cal L}_{\rho,\mathcal Q}(f*\pi).
+\]
+\end{lemma}
+\begin{proof}
+Write $\tau_yf(x)=f(x-y)$. For the square, the loss equals
+$\mathbb E_{y\sim\rho}[(\tau_y f-f*\rho)^2]$.
+Convolution by $\pi$ commutes with translations and contracts the
+square norm. For entropy, the loss equals
+\[
+ \mathbb E_{y\sim\rho}
+ \left[(\tau_y f)\log\frac{\tau_y f}{f*\rho}\right].
+\]
+Each term of positive weight is a relative entropy of probability
+measures, since the common reference measure is uniform divided by
+$\beta$. A zero denominator on a summand of positive weight entails a
+zero numerator. The log-sum inequality, applied to the independent
+translations by $\pi$, proves contraction. Finally
+$x\log x-x^2/(2M)$ is convex on $[0,M]$ by its second derivative and
+continuity at zero. Jensen gives the last assertion.
+\end{proof}
+
+Suppose $\varphi\ge0$, $[\varphi]=1$. We have $m$ neighborhoods
+$U_i$ of zero, sets $V_i$ containing zero, probability measures
+$\pi_i,\rho_{i-1}$, and parameters $a_i>c_i\ge0$, $M_i>0$. Require
+\begin{align}
+ &\varphi*\pi_i\le M_i,\qquad
+   \mathcal Q(\varphi*\pi_i*\rho_{i-1})\le c_i,\label{ub:pair}\\
+ &\mathcal Q(\varphi*\pi_i*\nu)\ge a_i
+     \quad\text{for every probability law $\nu$ supported on $U_i$},
+                                                          \label{ub:buffer}\\
+ & V_i+\sum_{j>i}\big(\{0\}\cup\operatorname{supp}\rho_{j-1}\big)
+       \ \subseteq\ U_i .                                  \label{ub:sumsets}
+\end{align}
+The last sum is a sum of sets. In particular the $\rho_j$ need not
+be uniform on a nested chain, or even symmetric.
+
+\begin{theorem}[Simultaneous subfamilies]\label{ub:simultaneous}
+Take any $S\subseteq\{1,\ldots,m\}$ and any law $\sigma$ supported
+on $\bigcap_{i\in S} V_i$. Write $\bar\sigma$ for $\sigma$ convolved
+with all the $\rho_{i-1}$ for $i\in S$. Then
+\begin{align}
+ \mathcal Q(\varphi*\sigma)-\mathcal Q(\varphi*\bar\sigma)
+      &\ge \sum_{i\in S}(a_i-c_i),\label{ub:qgap}\\
+ \mathcal H(\varphi*\sigma)-\mathcal H(\varphi*\bar\sigma)
+      &\ge \sum_{i\in S}\frac{a_i-c_i}{2M_i}.\label{ub:hgap}
+\end{align}
+In particular, if $\varphi*\bar\sigma$ is supported on a set of
+uniform mass at most $(1+\epsilon)\beta$, then
+\begin{align}
+ \log\|\varphi*\sigma\|_\infty\ \ge\
+ \max\bigg\{&
+  \log\bigg(\frac{1}{1+\epsilon}+\sum_{i\in S}(a_i-c_i)\bigg),
+ \nonumber\\[-2pt]
+ &-\log(1+\epsilon)+\sum_{i\in S}\frac{a_i-c_i}{2M_i}\bigg\}.
+                                                        \label{ub:actual}
+\end{align}
+\end{theorem}
+\begin{proof}
+Introduce the laws $\rho_{i-1}$ in \emph{decreasing} order of $i$
+in $S$. Immediately before introducing the $i$th one, the law
+$\nu$ already convolved with $\varphi$ has support in $U_i$ by
+\eqref{ub:sumsets}. Its convolution with $\varphi*\pi_i$ has square
+moment at least $a_i$. After the next convolution this moment is at
+most $c_i$ by \eqref{ub:pair} and contraction, in either order of
+$\nu$ and $\rho_{i-1}$. Apply Lemma~\ref{ub:channel} with
+$f=\varphi*\nu$ and sum. The bound by $M_i$ survives all averaging.
+For the last assertion, Cauchy--Schwarz gives
+$\mathcal Q(\varphi*\bar\sigma)\ge(1+\epsilon)^{-1}$, and Jensen
+gives $\mathcal H(\varphi*\bar\sigma)\ge-\log(1+\epsilon)$.
+For any nonnegative $[f]=1$ both $\log\mathcal Q(f)$ and
+$\mathcal H(f)$ are at most $\log\|f\|_\infty$.
+\end{proof}
+
+There is a stronger entropy gain even when only a small
+part of the mass is responsible for the square moment. One may
+replace the summand in \eqref{ub:hgap} by
+\begin{equation}\label{ub:refined}
+ \frac{1}{2M_i}\max\{a_i-c_i,\ a_i(\log(a_i/(2c_i))-1)\}.
+\end{equation}
+In the notation of the proof put $A=\varphi*\nu*\pi_i$ and write
+$X=A(x-y)$, $Y=(A*\rho_{i-1})(x)$. Integrate in $x$ using the bracket
+measure and in $y$ using $\rho_{i-1}$. We have
+$\int X^2\ge a_i$ and $\int XY=\int Y^2\le c_i$.
+The region $Y\ge 2c_i X/a_i$ therefore carries at most $a_i/2$
+of the integral of $X^2$. On the complementary region the
+nonnegative integrand $X\log(X/Y)-X+Y$ is at least
+$X(\log(a_i/(2c_i))-1)$. When this last coefficient is positive,
+use $X\ge X^2/M_i$ there. The integral of the nonnegative
+integrand is precisely the entropy loss of $A$. Now apply
+Lemma~\ref{ub:channel}. This also avoids any restriction on the
+size of the support at intermediate stages.
+
+\subsection{Producing buffered gains on one host}\label{ub:produce}
+
+Our two inputs are CB, \emph{Convolution bounds from predicting
+several translates at once}, and TC, the two-price paper
+\texttt{twocost.tex} at the December 13 checkpoint. We use the
+second-moment case of CB Theorem~1, the sampling identity of CB
+Section~3, and the optimizations in TC Sections~1--4. We need a
+strengthening of the output of TC, proved below from its intermediate
+estimates.
+
+Take an odd cyclic group of order $M$, a list $\Gamma$, and
+\[
+ B(\Gamma,v)=\{x:\|\xi x/M\|_{\mathbb R/\mathbb Z}
+                   \le v_\xi\quad(\xi\in\Gamma)\},
+              \qquad 0<v_\xi\le 1/8.
+\]
+Use the regularity convention of CB with $\delta=10^{-3}$,
+$\epsilon=10^{-9}\delta$, $R_*=\lceil L^{20}\rceil$,
+$\lambda=\epsilon/(100R_*)$. Regularity means that the difference of
+the two neighborhoods $B^\pm$ at widths $(1\pm\lambda)v$ has size at
+most $\epsilon|B|$. A common factor in $[1/2,1]$ suffices to
+regularize a list. Take $L$ sufficiently large.
+
+Take regular $B=B(\Gamma,v)$, $|\Gamma|\le L^{10}$,
+$\beta=|B|/M$, and $\varphi$ supported on $B$ with $[\varphi]=1$,
+$0\le\varphi\le e^L$. Choose regular $V_o$ on the same list
+at widths $L^{-C}v\le w_o\le\lambda v/8$ for fixed $C$.
+Take the inner $V$ of TC Section~4 with the parameter
+$\lambda/1000$ for its enlargement. Thus
+\[
+ |V_o^+|\le2|V|,\qquad V^++B(\Gamma,\lambda w_o/10)\subseteq V_o .
+\]
+For a law $A$ on $V_o$ put $D_o(A)=\log(|V_o^+|\max_y A(y))$.
+Use $D$ with $V^+$ in place of $V_o^+$. Write $\mu_E$ for the
+uniform law on a nonempty set $E$.
+Our input, for an integer $L\le q\le 10^5 L$, is
+\begin{align}
+ Z(y,y')&=[\varphi(\cdot-y)\varphi(\cdot-y')],&
+ b_q(P)&=\big(\mathbb E_{P\otimes P}Z(y,y')^q\big)^{1/q},&
+ b_q(\mu_V)&\ge1.06 .                                   \label{ub:input}
+\end{align}
+Put
+\[
+ H=10^8 L^2,\qquad J=HL^{-\omega},\qquad 0\le\omega\le1/5.
+\]
+The low-cost test is
+\begin{equation}\label{ub:flat}
+ \log\mathcal Q(\varphi*A)\le .002+D_o(A)/(500J)
+      \qquad\text{for every }A\text{ on }V_o .
+\end{equation}
+If this fails, CB Theorem~1 at $s=2$, $\Lambda=500J$ gives
+a regular $U$ with log gain $g=\log\|\varphi*\mu_U\|_\infty
+\ge .002/8$, with $O(Jg\log L)$ additions, $O(Jg)$ distinguished.
+In rank estimates we use the distinguished entries and the short
+relations exactly as in CB Theorem~1. Inherited widths lose at most
+a fixed polynomial factor in $L$ and new widths are at least an
+inverse polynomial.
+
+\begin{lemma}[A buffered comparison]\label{ub:buffered}
+Suppose \eqref{ub:input} and \eqref{ub:flat} hold.
+Let $\rho$ be supported on $B(\Gamma,\lambda w_o/10)$ and suppose
+\begin{equation}\label{ub:prior}
+                 q\log b_q(\rho)\le 10^{-4}J .
+\end{equation}
+There are a regular $U$ with log gain $g\ge .01$, a law $C$ on
+$V^+$ and a number $a$ satisfying
+\[
+ e^{.04}\le a\le e^g,\qquad
+ \log\mathcal Q(\varphi*C*\rho)\le .004+.01\log a ,
+\]
+and
+\begin{equation}\label{ub:any}
+                 \mathcal Q(\varphi*C*\nu)\ge a
+              \quad(\operatorname{supp}\nu\subseteq U+U).
+\end{equation}
+The two rank costs of $U$ are $O((H^2/J)g\log L)$ and
+$O((H^2/J)g)$, respectively.
+\end{lemma}
+\begin{proof}
+Use the auxiliary price
+\[
+ R(P)=\tfrac12\max\bigg\{0,\log\left(
+            |V_o^+|\sum_z(P*\rho)(z)^2\right)\bigg\}.
+\]
+It does not increase on adding independent noise. A pointwise
+domination by $e^d$ increases it by at most $d$.
+By CB Section~3 the tilted experiment with $q$ positions and two
+copies, starting at $\mu_V$, gives a random law $P$. Two independent
+samples from $P$, after averaging over $P$, have joint density
+$Z^q/b_q(\mu_V)^q$ relative to $\mu_V^{\otimes2}$. Thus
+\[
+ \mathbb E |V_o^+|\sum_z(P*\rho)(z)^2
+ \le \frac{|V_o^+|}{|V|}\bigg(\frac{b_q(\rho)}{b_q(\mu_V)}\bigg)^q .
+\]
+Indeed for fixed offsets $t,t'$ from $\rho$ a collision
+$y+t=y'+t'$ leaves at most $|V|$ pairs, all with
+$Z(y,y')=Z(t,t')$. By \eqref{ub:prior} and Markov, $R(P)\le .001J$
+except with probability tending to zero. Also $D(P)\le3qL+\log2$
+with probability tending to one by the sampling identity,
+and the mean conditional probability of $Z<1.055$ is at most
+$(1.055/1.06)^q$. A realization therefore has both bounds and
+$\mathcal Q(\varphi*P)\ge1.05$. Its score
+$\log\mathcal Q(\varphi*P)-D(P)/H-R(P)/J$ exceeds $.044$.
+
+Use the proof of TC Theorem~1 with these two prices. We make one
+regularity convention explicit. Keep the inner parameter
+$\lambda/1000$ in all the width requirements on the provisional
+outputs. When choosing their final regularizing multiplier in
+$[1/2,1]$ use the outer parameter $\lambda$ before applying the
+stopping test to each provisional output. This is possible by CB
+Section~2 with the outer rank cap. Every small-phase and support
+bound there holds throughout this multiplier interval, and only
+these upper bounds on the widths are needed later in TC. Thus the
+final neighborhood is regular at the outer parameter without
+changing its widths after observing the gain.
+At the final spectral extraction in the stopping stage the input
+is $F=\varphi*\theta$ for a probability $\theta$, possibly a point
+mass. The selected law $C=P_Y$ has $Q=F*C$. In that proof
+$p=(J/u)^{1/60}$, $1/8000<u\le L$, and the
+moment before selection is $b$. One has
+\[
+ [Q^2]\ge b(1-2p^{-8}),\qquad
+ \frac1\beta\sum_{\xi\notin\mathcal D}|\widehat Q(\xi)|^2
+        \le24p^{-6}b,\qquad
+ \mathcal D=\{\xi:|\widehat\sigma(\xi)|^2\ge1-p^{-2}\},
+\]
+where $\sigma$ is the law from the posterior construction.
+Crucially CB Section~2 gives, before averaging,
+$|1-\chi_\xi(x)|\le5\epsilon p^{-8}$ on $U$ for each
+$\xi\in\mathcal D$. Its proof bounds the remainder character by
+$4\epsilon p^{-8}$ and the signed sum by
+$2\pi\epsilon p^{-8}/100$. Here $\chi_\xi(x)=\exp(2\pi i\xi x/M)$.
+Consequently $|1-\widehat\nu(\xi)|\le10\epsilon p^{-8}$ for
+\emph{every} law supported on $U+U$. Parseval and contraction
+by $\theta$ give
+\[
+ \log\mathcal Q(\varphi*C*\nu)
+       \ge\log [ (Q*\nu)^2]\ge \log b-100p^{-6}.
+\]
+This is the same lower estimate used for two uniform copies in
+TC. The score losses over the stages are $O(L^{-1/150})=o(1)$,
+including the change of the two prices at each selection. Hence we
+may set
+\[
+                 a=\exp(.04+D(C)/H+R(C)/J).
+\]
+The stopping gain and rank costs are those of TC. Taking
+$\nu=\mu_U$ gives $a\le e^g$ by the mean and maximum.
+
+Finally $C*\rho$ is supported on $V_o$. Remove atoms with density
+relative to $1/|V_o^+|$ greater than $\exp(2R(C)+3L)$.
+Their total mass is at most $e^{-3L}$ by the sum of squares.
+The normalized remainder has deficit at most $2R(C)+3L+1$.
+By \eqref{ub:flat} its convolution with $\varphi$ has log second
+moment at most $.002+(2R(C)+3L+1)/(500J)$.
+The removed part costs at most $e^{-2L}$ in norm. This gives the
+stated upper estimate since $J/L\to\infty$ and $R(C)/J\le\log a$.
+\end{proof}
+
+
+\subsection{When the prior test fails}
+
+We can cope with previous laws $\rho$ whose nominal deficit is
+much larger than $J$. We only require \eqref{ub:prior}. The
+following argument takes care of its failure for the laws we use.
+Fix a regular $W$ on a list containing $\Gamma$ and a regular $D_0$
+on the same extended list, with $W$ widths at most $\lambda/8$
+times the $D_0$ widths, and $D_0$ widths on $\Gamma$ at most
+$\lambda v/8$. Suppose $W\subseteq B(\Gamma,\lambda w_o/10)$.
+Use polynomial width comparisons with the original list for both
+and at most $L^{10}$ extra entries.
+
+If \eqref{ub:prior} fails for $\rho=\mu_W$, put
+$A_0=10^{-4}J/q\gg L^{1-\omega}$. The CB sampling identity at
+order $q$ now gives a law $P$ on $W$ such that
+\[
+ P\le \exp(3qL)\mu_W,\qquad
+                      \log\mathcal Q(\varphi*P)\ge A_0-o(1).
+\]
+The volume hypothesis in that identity uses just $B+W\subseteq B^+$.
+If some translate of $D_0$ already gives log gain $A_0/100$, keep it.
+Otherwise, averaging translations of $D_0^-$ gives a center $t$ with
+\[
+ \frac{1}{|D_0|}\sum_{x\in D_0^-}(\varphi*P)(t+x)^2
+       \ge \frac{1-\epsilon}{1+\epsilon}\exp(A_0-o(1)).
+\]
+Indeed it suffices to take $t\in B+W-D_0^-\subseteq B^+$, and
+each relevant term occurs $|D_0^-|$ times before normalization.
+Put
+\[
+ d=1+\mathbb E_{x\in D_0}\varphi(t+x),\qquad
+ f(x)=1_{D_0}(x)\big(1+\varphi(t+x)\big)/d .
+\]
+Thus $1\le d\le1+\exp(A_0/100)$, $f\le e^{L+1}$, and
+$x-W\subseteq D_0$ for $x\in D_0^-$. It follows that
+\[
+ \log\bigg(\frac{1}{|D_0|}\sum_{x\in G}(f*P)(x)^2\bigg)
+       -\frac{\log(|W^+|\max_y P(y))}{L^2}
+                  \ge .9 A_0 .
+\]
+Here $(3qL+1)/L^2$ is bounded while $A_0\to\infty$.
+CB Theorem~1 on $D_0,W$ with $\Lambda=L^2$ gives log gain
+$g'\ge .9A_0/8$ for $f$, with $O(L^2g'\log L)$ additional entries,
+$O(L^2g')$ distinguished. On the same neighborhood the actual
+log gain for $\varphi$ is at least $\log(d e^{g'}-1)\ge g'/2$.
+These bounds use no estimate on the deficit of $\mu_W$ relative
+to the original $V_o$.
+
+\subsection{A local alternative}\label{ub:alternative}
+
+\begin{theorem}\label{ub:many}
+Assume \eqref{ub:input}. Let
+$1\le T\le L^{1/4}$ and $m=\lfloor L^{1/3}\rfloor$.
+At least one of the following holds.
+\begin{enumerate}
+\item There is a log gain $g\ge .002/8$ at the two rank costs
+$O(Jg\log L)$ and $O(Jg)$.
+\item There is a log gain $g\ge T$ at the two costs
+$O((H^2/J)g\log L)$ and $O((H^2/J)g)$, allowing two successive
+lists of relations.
+\item There are $m$ regular neighborhoods $U_i$, each based on
+the same original list, with log gains $g_i$ and numbers $a_i$ such
+that $.04\le\log a_i\le g_i<T$. Each has the second alternative's
+costs with $g_i$ in place of $g$. For every nonempty subfamily
+$S$ one can make a regular common refinement $W_S$ using only the
+lists indexed by $S$ and the original list, with log gain
+\begin{align}
+ g_S\ \ge\ \max\bigg\{&
+    \log\bigg(\frac{1}{1+\epsilon}+.03\sum_{i\in S}a_i\bigg),
+    \nonumber\\
+    &-\log(1+\epsilon)+.015\sum_{i\in S}a_i e^{-g_i}
+                                  \bigg\}.             \label{ub:mainbatch}
+\end{align}
+The same bound holds for any averaging law supported on $W_S$.
+In the second entry the summand can be increased to
+\begin{equation}\label{ub:better}
+ d_i=\frac{a_i e^{-g_i}}{2}
+       \max\{.03,\ .99\log a_i-.004-\log 2-1\}.
+\end{equation}
+\end{enumerate}
+All width comparisons are polynomial in $L$, with fixed exponents
+independent of $m,T,S$.
+\end{theorem}
+\begin{proof}
+Assume the first two alternatives fail, in particular
+\eqref{ub:flat} holds. Before the $i$th selection form $D_0,W$ on
+the original list and \emph{all} additions from $U_j$, $j<i$.
+The widths on the original list can be taken as $v$ times fixed
+inverse powers of $L$, and those on the additions as fixed inverse
+powers. Pick the powers large enough to meet the preceding
+subsection's conditions and so that each $W$ summand uses at most
+$1/(10m)$ of every width of each preceding $U_j$. Also require that
+each such summand uses at most $\lambda v/(100m)$ on $\Gamma$.
+These are fixed polynomial requirements. Lemma~\ref{ub:buffered}
+always works from the original scale, with uniform polynomial
+lower bounds on its output widths, so the powers can be fixed before
+any selections. No repeated width reduction is involved.
+Use $\rho_{i-1}=\mu_W$.
+
+If \eqref{ub:prior} fails, the preceding subsection gives an actual
+gain $g\gg L^{1-\omega}$. All preceding lists together have at most
+$O((H^2/J)mT\log L)$ additions, $O((H^2/J)mT)$ distinguished.
+Since $mT\le L^{7/12}=o(L^{1-\omega})$, the total cost, including
+any new additions on $D_0$, fits the second alternative. The
+preceding lists combine in one stage since their relations all
+refer back to the original list. The test on $D_0$ uses at most
+one further stage. All provisional lists leave room under the
+cap, since $H^2/J=O(L^{11/5})$ and $g\le L$ for the actual gain.
+This proves that \eqref{ub:prior} must hold.
+
+Take $U_i,C_i,a_i$ from Lemma~\ref{ub:buffered}; $g_i<T$ by the
+failure of the second alternative. Set
+$\pi_i=C_i*\mu_{U_i}$ and $M_i=e^{g_i}$. The sumset assertion
+\eqref{ub:any} gives \eqref{ub:buffer}, and contraction gives
+\eqref{ub:pair} for $c_i=\exp(.004)a_i^{.01}$. Since
+$\log a_i\ge .04$,
+\[
+             c_i/a_i\le\exp(.004-.99\cdot .04)<.97 .
+\]
+Take $V_i$ to have half the widths of $U_i$. The $1/(10m)$
+condition proves \eqref{ub:sumsets}. Choose $W_S$ on just the
+required union of lists, with the same small-width rules as for
+$W$ above, so $W_S\subseteq\bigcap_{i\in S}V_i$.
+For any averaging law on $W_S$, all the convolutions in
+Theorem~\ref{ub:simultaneous} stay within $B^+$, including the
+ones that also use $\pi_i$. Indeed the accumulated widths of
+$W_S$ and all prior summands on $\Gamma$ are at most $\lambda v/20$
+while $C_i$ is supported on $V^+$ and $U_i$ has inherited widths
+at most the inner regularity parameter times those of $V$ divided
+by eight. Thus \eqref{ub:actual} and \eqref{ub:refined} give
+\eqref{ub:mainbatch} and \eqref{ub:better}.
+\end{proof}
+
+\paragraph{What the alternative implies.}
+For example, fix $0<\tau\le1$. If
+$a_i\ge \tau e^{g_i}$ on some subfamily, then $d_i\gg_\tau g_i$
+there. Indeed, for large $g_i$ we have $\log a_i\ge g_i+\log\tau$
+and for bounded $g_i$ the first term in the maximum suffices.
+Thus if a subfamily has $\sum g_i\gg T$ and achieves this efficiency,
+the second alternative follows up to constant factors by taking its
+common refinement. In general the cost involves $\sum g_i$ and
+the usable entropy bound involves $\sum d_i$. Their required
+comparison is open. Also the first alternative only gives a fixed
+gain. Applying this local statement in sequence can charge an
+expensive earlier list again during later small gains.
+

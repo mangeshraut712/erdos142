@@ -1,0 +1,163 @@
+% Private fragment after critical_lift.tex.
+\section{Joint role constraints at the same threshold}
+\label{sec:critical-cover}
+
+Assume the hypotheses of Theorem~\ref{clift:main} and
+$q r_k(m)/r\to X(c)$. Use any free $A\subseteq[0,m)$
+of size $n\sim r_k(m)$ and $1\le d=o(m)$.
+In an alternating defect word of distinct entries, assign
+alternating roles $L,U$ to the successive entries as follows.
+If $a_0-2a_1+a_2=d$, the roles start with $L,U,L$.
+For the other sign they start with $U,L,U$.
+Consequently every consecutive triple has second difference
+$d$ for a middle entry of role $U$ and $-d$ for role $L$.
+
+For \emph{each} such word $e$, arbitrarily choose
+two probability measures $\lambda_e,\nu_e$ on the positions
+$\{0,\ldots,h\}$ of the word, supported respectively on its
+$L$ and $U$ positions. Impose just
+\begin{equation}\label{cc142:slope}
+                \sum_i i\lambda_e(i)=\sum_i i\nu_e(i).
+\end{equation}
+We identify these two laws with their images on $A$ when
+speaking about the values in those positions.
+For example one may pick any consecutive triple in each word,
+giving weight one to its center on one side and half to each
+endpoint on the other. The choice of the triple can depend
+on the entire word.
+
+\begin{theorem}\label{cc142:main}
+For every such assignment there is a probability distribution
+$\pi$ on the ordered alternating defect words of distinct entries
+such that
+\[
+   \max_e\pi(e)=o\big(q/(nG)\big),\qquad
+   \left\|\sum_e\pi(e)\lambda_e-\mu_A\right\|_1+
+   \left\|\sum_e\pi(e)\nu_e-\mu_A\right\|_1=o(1),
+\]
+where $\mu_A$ is uniform on $A$. In particular the laws on
+the two roles must be approximately uniform simultaneously,
+despite the choices made before choosing $\pi$.
+\end{theorem}
+
+\begin{proof}
+Take any functions $\ell,u:A\to[-1,1]$ such that
+\[
+           v=\frac1n\sum_{a\in A}(u_a-\ell_a)\ge\epsilon
+\]
+for fixed $\epsilon>0$. We claim that the number of words $e$
+with
+\begin{equation}\label{cc142:good}
+           b_e=\sum_i\nu_e(i)u_{a_i}
+                    -\sum_i\lambda_e(i)\ell_{a_i}>0
+\end{equation}
+divided by $nG/q$ tends to infinity uniformly over these choices.
+
+Remove sources in the first and last $d$ sites at a total cost
+$o(n)$ in the source count. Use the same construction as in
+Section~\ref{sec:critical-lift}, with the normalized low
+label $z=(v_a+j)/q$ now ranging over the interval
+\[
+                t\ell_a\ \le z<1/2+t u_a
+\]
+for a small fixed $t>0$ with $1/2+2t<2/3$.
+The union of the ranges lies in $[-t,1/2+t)$, of length
+less than $2/3$. Thus the injection works without change,
+and the trimming keeps the images in $[0,N)$.
+
+For a nonconstant high word the low increments again alternate
+and each has magnitude larger than $1/2-2t$. The entries
+with role $L$ are the lower entries, those with role $U$
+the upper entries. In particular all $L$ entries lie in
+$[-t,3t]$ and all $U$ entries in $[1/2-3t,1/2+t]$.
+There are at most $(4tq+2)^2$ corresponding label choices for
+any fixed high word, by specifying the first two labels.
+Moreover
+\[
+      y_i=\big(z_i-\tfrac12{\bf1}_{i\text{ of role }U}\big)/t
+\]
+is affine in $i$ by the prescribed second differences.
+At positions of role $L$ it is at least $\ell_{a_i}$ and
+at positions of role $U$ it is strictly less than $u_{a_i}$.
+Equation~\eqref{cc142:slope} implies \eqref{cc142:good}
+for each such word with distinct entries.
+
+If the claim fails, along a subsequence the count in
+\eqref{cc142:good} is at most $K nG/q$ for a fixed $K$.
+The $O_k(n)$ repeated-entry words are absorbed by increasing
+$K$, since $q/G$ is bounded. Pass further so $v$ tends to
+a number $v_*\ge\epsilon$, and let $x=X(c)$.
+The constructed set $B$ satisfies
+$|B|/r\to x(1/2+t v_*)$. The mean squared width of the
+source lists before rounding is at most $1/4+t v+4t^2$.
+Therefore \eqref{clift:crop} and the two edge bounds give
+\[
+ \frac{2\Phi(x(1/2+t v_*))}{x}
+ \ \le\  \frac{c}{h}(1/4+t v_*+4t^2)+16K t^2.
+\]
+At zero there is equality. The right derivative of the left
+side minus the right side is strictly positive by the same
+calculation as in Theorem~\ref{clift:main}, now multiplied
+by $v_*$. A sufficiently small fixed $t$ contradicts the
+inequality, proving the claim.
+
+
+For fixed $\delta>0$ and $T>0$, let $\mathcal P$ be the
+convex hull of the marginal pairs obtained by averaging
+$(\lambda_e,\nu_e)$ uniformly over $\lceil T nG/q\rceil$
+different words. The claim with constant functions first
+ensures that this set is nonempty. If the distance of
+$(\mu_A,\mu_A)$ to $\mathcal P$ in combined $\ell^1$ norm
+exceeds $\delta$, separation from its closed $\ell^1$ ball
+gives $\ell,u$ bounded by one in absolute value and
+\[
+   v>\delta+s,\qquad
+   s=\max_{(p,p')\in\mathcal P}\left(\sum_a u_a p'_a
+                                      -\sum_a\ell_a p_a\right).
+\]
+Here $|s|\le2$. Replace $u$ by $(u-s/2)/2$ and $\ell$ by
+$(\ell+s/2)/2$. The new functions are still bounded by one
+and have average difference greater than $\delta/2$, whereas
+the maximum over $\mathcal P$ is now zero. The claim supplies
+at least $\lceil T nG/q\rceil$ words of strictly positive cost,
+a contradiction. Thus the required approximation holds for
+each fixed $\delta,T$ eventually. Each pair in the convex
+hull is attained by a distribution with maximum mass at most
+$q/(TnG)$. Taking $\delta$ to zero and $T$ to infinity
+sufficiently slowly gives the theorem.
+\end{proof}
+
+\paragraph{Consequences.}
+One can forbid an arbitrary $O(nG/q)$ words before the
+conclusion, since the resulting loss of mass under $\pi$
+is $o(1)$. In particular any $O(nG/q)$ unordered pairs
+of distinct sites can be avoided throughout: fixing two
+positions and the sign determines the entire word from
+the values at those positions. The probability of using
+any particular unordered pair is $o_k(q/(nG))$.
+
+In fact equality in \eqref{clift:necessary} is impossible for
+$k\ge5$. Take $d=1$. The sites at distance two in position
+in any defect word have opposite parities. If there are
+two interior positions of role $U$, choose a consecutive
+triple centered at such a position with an even value,
+which exists because the interior positions of the given
+role are spaced by two. Otherwise there are at least two
+interior positions of role $L$ since $k-2\ge3$. Choose a
+triple centered at such a position with an odd value.
+Use the center and endpoint distributions specified above.
+In the first case the $U$-probability of an odd value is
+zero and the $L$-probability is $1/2$. In the second
+these probabilities are $1/2$ and one, respectively.
+Every mixture retains a difference of $1/2$, contradicting
+Theorem~\ref{cc142:main}. This argument by itself supplies
+no uniform numerical separation from $X(c)$.
+
+For $k=3$ and odd $d$, suppose the word starts with role
+$L$ with probability $p$ under $\pi$. The $L$-probability
+of an odd value lies in $[p/2,1-p/2]$ and the $U$-probability
+in $[(1-p)/2,1-(1-p)/2]$. Thus the proportion of odd sites
+in $A$ belongs to $[1/4-o(1),3/4+o(1)]$. This observation
+and the balancing test leave the equality case open at three
+terms.
+

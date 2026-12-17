@@ -1,0 +1,195 @@
+\section{Simultaneous equations preserving the zero-sum plane}
+\label{ph:zerosumsec}
+
+A second use of entropy gives a variant in which each row
+retains a modular progression equation. It uses a change
+of roles and coefficients. The proof also gives a quantitative
+cost for requiring every original site in a representation
+to be distinct.
+
+\subsection{A contraction from a coupled difference}
+
+On any finite abelian group $G$ write
+$\mathcal D_G(Z)=\log|G|-\mathcal H(Z)$ for the entropy deficit.
+We use the coupled entropy triangle from the argument on tilts,
+arbitrary signs and noise entropy. The final independent sum
+below redraws the marginals of a possibly dependent pair.
+The finite inequality is also verified directly in
+\texttt{JointDifference.lean}.
+
+\begin{lemma}\label{ph:zscoupling}
+Let $(X,Y)$ be any coupling and let $W$ be independent of it.
+Write $X',Y'$ for independent variables with the two marginal
+laws, independent also of $W$. Then
+\begin{equation}\label{ph:zsdiff}
+   2\mathcal D_G(W+X'+Y')\le \mathcal D_G(W)+\mathcal D_G(X-Y).
+\end{equation}
+In particular if at each of $l$ stages one adds two independent
+marginals of a coupling with difference deficit at most $u$,
+using fresh variables each time, the final deficit is at most
+$u+2^{-l}\log |G|$.
+\end{lemma}
+\begin{proof}
+Adding independent noise cannot reduce entropy. Thus
+\begin{align*}
+ 2\mathcal H(W+X'+Y')
+ &\ge\mathcal H(W+X)+\mathcal H(W+Y)\\
+ &\ge\mathcal H(W+X,W+Y)\\
+ &=\mathcal H(X-Y)+\mathcal H(W+X\mid X-Y)\\
+ &\ge\mathcal H(X-Y)+\mathcal H(W).
+\end{align*}
+For the last step condition further on $(X,Y)$.
+Subtract from $2\log|G|$ and iterate.
+\end{proof}
+
+For example, suppose the individual coordinates of an arbitrary
+random vector $V\in K^d$ have deficits at most $\beta$, with
+$K$ of odd order. Use independent copies $V_1,\ldots,V_d$
+and let $\sigma_j$ negate coordinate $j$ alone. For
+\[
+       X=\sum_{j=1}^d V_j,\qquad
+       Y=\sum_{j=1}^d \sigma_j V_j
+\]
+the difference has deficit at most $d\beta$, since its
+coordinates are the independent variables $2(V_j)_j$.
+Taking $l$ stages and two lists gives the pointwise lower
+estimate in Section~\ref{ph:jointsec} with error at most
+$\sqrt{2d(\beta+2^{-l}\log|K|)}$ and $4dl$ vectors. The signs
+here include changes in the first coordinate.
+
+\subsection{A fixed list of role changes for arithmetic triples}
+
+Use the physical hypotheses \eqref{ph:jointassume} and the
+notation there, with $k\ge3$. Take any three equally spaced
+distinct positions of a progression, in order, and denote their
+sites by $a,b',c$. Map them into
+\[
+     G=\{(u,v,w)\in\mathbb F_P^3:u+v+w=0\},\qquad
+     E=(a,-2b',c).
+\]
+Let $\tau_1$ interchange coordinates 2 and 3, and $\tau_2$
+interchange coordinates 1 and 3. Our list of transformations is
+\begin{equation}\label{ph:zsroles}
+                I,\quad I,\quad -\tau_1,\quad -\tau_2 .
+\end{equation}
+Each transformation preserves $G$. After dividing the second
+coordinate by $-2$ again this is a modular arithmetic triple,
+possibly constant. The original sites of the rows belong to
+$B$. We do not require the three transformed values to lie in
+$B$.
+
+\begin{theorem}\label{ph:zscount}
+Let $\mathcal F$ be any family of $M_0\ge\rho M$ original
+progressions with $\rho>0$ fixed. Form a list of length
+$s=8lm$, using each transformation of \eqref{ph:zsroles} on
+$m$ consecutive rows and repeating this schedule $2l$ times.
+For every $y\in G$ the number of ordered lists from $\mathcal F$
+with all $ks$ original sites distinct whose transformed sum
+equals $y$ is at least
+\begin{equation}\label{ph:zsbound}
+ \left[1-C\left(
+     e^{-m/(C A(T)^C)}+2^{-l/2}\sqrt{\log P}
+                          +\frac{s^2T}{M_0}\right)\right]
+                            \frac{M_0^s}{P^2},
+\end{equation}
+provided $m\ge C\big((\log(2+L))^\kappa+A(T)^C\big)$,
+$l\ge1$ and $N$ is sufficiently large. The constant depends
+only on $k,\delta,\rho$. In particular there is a fixed power
+of $\log\log(3N)$ for the list length that gives relative lower
+error $o(1)$. With a length bounded by a fixed power of
+$\log(3N)$ the relative lower error can be $N^{-1+o(1)}$.
+\end{theorem}
+
+\begin{proof}
+First allow repetitions. For a block let $U,V$ be independent
+sums of $m$ rows $E$, drawn independently and uniformly from
+the family. On the \emph{same} $U,V$ take
+\[
+             X=U+V,\qquad Y=-\tau_1 U-\tau_2 V.
+\]
+As $U,V\in G$, the difference is
+\[
+       X-Y=(2,-1,-1)U_1+(-1,2,-1)V_2 .
+\]
+The two vectors form a basis of $G$, since their determinant
+on the first two coordinates is 3 and $P>3$. The two physical
+sums are independent. By the character gap and moment estimates
+used for \eqref{ph:jointcount}, their deficits are at most
+$\exp(-m/(C A(T)^C))$ after increasing $C$. Here multiplication
+by $-2$ is invertible. The indicated schedule realizes precisely
+the two \emph{independent} marginal laws of $X,Y$, by using
+fresh rows for each of the four terms. Lemma~\ref{ph:zscoupling}
+therefore gives total variation at most
+\begin{equation}\label{ph:zstv}
+ C\left(e^{-m/(C A(T)^C)}+2^{-l/2}\sqrt{\log P}\right)
+\end{equation}
+for either half by Pinsker's inequality.
+
+To remove repetitions use the same estimate uniformly for
+families with at least $M_0/2^{k+1}$ rows, choosing $C$ for
+that fraction. Independently color each site zero or one with
+equal probabilities. Let $m_i'$ count rows monochromatic in
+color $i$, write $w_i=2^k m_i'/M_0$, and let $\mathcal G$
+denote the event $w_0,w_1\ge1/2$. As before,
+\[
+    \mathbb E w_i=1,\qquad
+    \operatorname{Var}(w_i)\ll_k T/M_0,\qquad
+    \Pr(\mathcal G^c)\ll_k T/M_0 .
+\]
+The covariance bound and $w_i\le2^k$ give
+$\mathbb E[w_0w_1{\bf1}_{\mathcal G}]\ge1-O_k(T/M_0)$.
+Since $s/2\ge1$, Jensen gives
+\begin{equation}\label{ph:zscolors}
+     \mathbb E[(w_0w_1)^{s/2}{\bf1}_{\mathcal G}]
+                     \ge1-O_k(s T/M_0).
+\end{equation}
+
+In a coloring in $\mathcal G$ take each half from the family
+in its corresponding color. Conditioning on disjointness
+within each half increases its total variation bound by at
+most $O_k(s^2 T/M_0)$, which also bounds the probability
+lost. Indeed at most $kT$ rows meet a specified one.
+We may take the error in brackets in \eqref{ph:zsbound}
+to be below one, increasing $C$ if necessary, since otherwise
+the conclusion is trivial. In particular the conditioning
+events have positive probability. Apply the pointwise lower
+bound from Section~\ref{ph:jointsec} and account for these
+probabilities. The result is \eqref{ph:zsbound} with the
+numerator $M_0^s$ there replaced by
+$(m_0' m_1')^{s/2}$, namely the product
+of the two monochromatic counts raised to $s/2$. More
+explicitly this numerator is
+$2^{-ks}|\mathcal F|^s(w_0w_1)^{s/2}$. Each admissible list
+of distinct sites obeys its assigned colors with probability
+exactly $2^{-ks}$. Average over the coloring, use
+\eqref{ph:zscolors} and cancel this factor. This proves
+\eqref{ph:zsbound}.
+
+Finally $A(T)$ is bounded by a fixed power of
+$\log\log(3N)$ and $M_0\ge N^{1-o(1)}$ by the elementary
+digit construction. For the last assertion take
+$l\ge C\log N$ and $m\ge C A(T)^C\log N$, for example the
+least integers satisfying these inequalities with sufficiently
+large $C$.
+\end{proof}
+
+\paragraph{Using a single matching.}
+If the source family is instead a fixed matching of at least
+$\rho r_k(N)$ increasing progressions inside the same $B$,
+the proof uses the physical estimate with bounded atom
+parameter. The requirements on $m$ and the first error in
+\eqref{ph:zsbound} then use $A(T)=1$, and the collision term
+can use $T=1$ because no two distinct rows of the matching
+meet. Indeed in any fixed positive fraction of it each
+coordinate has mass bounded by a constant times $1/r_k(N)$.
+Fix $0<\lambda<1$. By choosing the constants for a remaining
+fraction $1-\lambda$, one may answer any successive
+$\lfloor\lambda|\mathcal F|/s\rfloor$ requests for values in
+$G$ with lists using no site twice throughout. Use the
+polylogarithmic length above and remove the $s$ used rows
+after each answer. This version applies in particular to the
+single matching from the first-contact criterion.
+
+These arguments preserve the zero-sum equation on the selected
+three positions. They do not yield an additional progression
+among the original sites of $B$.

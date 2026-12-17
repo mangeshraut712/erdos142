@@ -1,0 +1,142 @@
+% Private standalone fragment.
+\section{An unconditional matching at three prescribed magnitudes}
+\label{sec:three-errors}
+
+For $k=3$ the possible errors in the preceding unconditional test
+can be reduced further. Put $r=r_3(N)$, $[N]=\{0,\ldots,N-1\}$.
+For all sufficiently large $N$, every free set $A\subseteq[N]$
+with $|A|\ge0.999r$ has the following property. For each integer
+$1\le d\le10^{-8}N$ there are at least $r/1000$ disjoint triples
+$(x,y,z)$ of distinct sites of $A$ with
+\[
+             x-2y+z\in\{\pm d,\pm2d,\pm3d\}.
+\]
+In particular the same statement holds for $d=1$.
+We do not prescribe which magnitude occurs. The argument uses
+three different scalings of arithmetic pairs and an unequal
+partition of the interval.
+
+\paragraph{Reduction to adjacent pairs.}
+Suppose a free set $X\subseteq[N]$ contains no such triple.
+In any one residue modulo $d$, three distinct sites in a span
+of at most $5d$ in increasing order would have error of magnitude
+at most $3d$, since each gap is at least $d$. This is impossible.
+Consequently the pairs $(a,a+d)$ in $X$ are disjoint. Write
+$C$ for their starting sites and $S$ for the remaining sites.
+Join two sites at distance $2d$ or $d/2$,
+the latter possible only when $d$ is even. No such neighbor
+of a member of $S$ can be in an adjacent pair. At distance
+$2d$ this follows by the same three-site observation. At
+distance $d/2$, using the adjacent pair as endpoints and
+the member of $S$ as middle gives error $0$ or $\pm2d$.
+The graph on $S$ is a matching. Two neighbors at the same
+distance give a progression. For neighbors at different
+distances take as endpoints the common site and its neighbor
+at distance $2d$, with the other neighbor as the middle.
+The resulting error is $\pm d$ or $\pm3d$.
+
+For every $x\in S$ with neither $x+2d$ nor $x+d/2$ in $X$,
+add $x+d$ to $X$. There are at least $|S|/2$ such choices.
+The enlarged set in $[N+d]$ is free. An arithmetic triple
+using three distinct original sources would have original
+error at most $2d$ in magnitude and divisible by $d$.
+Otherwise it must use $x,x+d$ from one source and also
+$x-d$, $x+2d$ or $x+d/2$. None is original.
+The first could only be added from $x-2d$, which has $x$ two
+steps ahead. The second could only come from $x+d\notin X$,
+and the third from $x-d/2$, which has $x$ half a step ahead.
+Thus
+\begin{equation}\label{te:single}
+          \tfrac32|X|-|C|=|X|+\tfrac12|S|\le r_3(N+d).
+\end{equation}
+
+\paragraph{Errors among the pair starts.}
+For $a_i\in C$ put $e=a_0-2a_1+a_2$.
+If $e$ is a multiple of $d$ with $|e|\le5d$, then either
+all three starts agree or
+\begin{equation}\label{te:exception}
+                a_0=a_2,\qquad |a_0-a_1|=5d/2 .
+\end{equation}
+Indeed for three distinct starts the shifts $a_i\mapsto a_i+u_i d$
+with $u_i\in\{0,1\}$ permit every correction from $-2d$ to
+$2d$ in multiples of $d$. One reaches the prohibited range
+including zero while keeping the sites distinct. Two distinct
+starts in one residue at distance at most $5d$ are impossible
+by taking the earlier pair and the later start. This excludes
+the cases $a_0=a_1$ and $a_1=a_2$ with distinct third start.
+In the remaining case $a_0=a_2\ne a_1$, impose $u_0\ne u_2$
+to keep the endpoints distinct. A correction of $d$ or $-d$
+is then possible, leaving only \eqref{te:exception}.
+These exceptional pairs of starts form a matching, since two
+neighbors of a start would be at distance $5d$ from each other.
+
+\paragraph{Three scalings.}
+Let $D\subseteq C$, $t>0$, $\lambda=t/3$.
+For each $a\in D$ take all candidates
+\[
+      y\equiv a\bmod d,\qquad
+                \lambda a+b\le y<\lambda a+b+td,
+\]
+where the real offset $b$ is common. Distinct starts in one
+residue are more than $5d$ apart, so the candidate sets are
+disjoint. For any progression of candidate sites the original
+error is divisible by $d$ and satisfies $|\lambda e|<2td$,
+hence $|e|\le5d$. We can therefore apply the classification above.
+
+At $t=11/10$ or $2$, take all candidates, at most two per start.
+There is no progression of the exceptional type either.
+Its two endpoints would be separated by at least $d$ in the
+same candidate interval. Thus $|\lambda e|<(2t-1)d$ because
+the sum of their two displacements within that interval lies
+between $d$ and $(2t-1)d$. But $5\lambda=5t/3\ge2t-1$ in
+this range. The result is free. A uniform $b$ in $[0,d)$ gives
+mean $t$ candidates per start, so some choice retains at least
+$t|D|$ sites.
+
+At $t=5$, keep the positions $0,1,3,4$ among the five consecutive
+candidates in a residue. These four are internally free.
+An exceptional pair has starts $a,a'=a+5d/2$ and first candidate
+positions differing by $7d/2$ or $9d/2$. The mean difference
+under a uniform offset is $25d/6$, since each rounding displacement
+has mean $d/2$. Thus the shorter difference occurs with probability
+$1/3$. At the longer difference there is no overlap of the two
+candidate spans. At the shorter difference the two lists after
+translation and division by $d$ are
+\[
+            \{0,1,3,4\},\qquad
+            \{7/2,9/2,13/2,15/2\}.
+\]
+Removing $4$ kills every crossing progression, by checking
+the midpoints between sites in each list. Since the exceptional
+pairs form a matching, some offset leaves a free set of size
+at least $(4-1/6)|D|=23|D|/6$.
+
+\paragraph{Combining the inequalities.}
+Split $C=C_0\sqcup C_1$ at $2N/5$, with $C_0$ below the cut.
+A scaling on starts in a real interval of length $s$ gives a
+free set in at most $\lceil\lambda s+td\rceil+1$ consecutive
+integer sites. Put $R=r_3(N+12d+20)$.
+Applying $t=5$ to $C_1$ gives
+\[
+             (23/6)|C_1|\le R .
+\]
+Use $t=2$ on $C_0$ and $t=11/10$ on all of $C$,
+independently. The resulting intervals have lengths at most
+$4N/15+2d+2$ and $11N/30+11d/10+2$, respectively.
+They can be placed in $[N+12d+20]$ with a gap of at least
+the longer length, since $4/15+2(11/30)=1$ and
+$11/30>4/15$. No crossing triple then exists. Hence
+\[
+       2|C_0|+\tfrac{11}{10}|C|\le R,\qquad
+       |C|\le\frac{350}{713}R,\qquad
+       |X|\le\frac{2126}{2139}R
+\]
+by \eqref{te:single}. In the last bound we used monotonicity.
+For large $N$ one has $3^{12}(12d+20)\le N$ throughout
+the stated range. Since $r_3(3m)\ge2r_3(m)$ by the separated
+interval construction, subadditivity gives
+$R\le(1+2^{-12})r$. In particular $|X|<0.995r$.
+Delete all vertices of a maximal matching of the requested
+triples in $A$. The remainder can play the role of $X$,
+so at least $0.004r/3>r/1000$ triples were chosen.
+

@@ -1,0 +1,119 @@
+% Fragment. Uses amsmath/amssymb. Lemma numbers refer to the 13 December small-set paper.
+\section{The critical scale for random restrictions and counts}\label{sec:scaled-criterion}
+
+Throughout this section, $k\ge3$ is fixed, $r=r_k(N)$, $g=g(N)\to\infty$
+and $g=o(r)$. Write $h=k-1$. In particular $g=b_N^4$ is allowed.
+Use $V=[N]$ with the progression edges, $e(B)$ for their induced count,
+$M_D$ for the maximum size under degree bound $D$, and
+$Z_V(z)=\sum_{I\text{ free}}z^{|I|}$. Write $W_p$ for the independent
+Bernoulli restriction of $V$ and $r(W_p)$ for its maximum free size.
+All assertions may be restricted to any one infinite sequence of lengths.
+
+\paragraph{Scaled equivalence.}
+The following properties are equivalent.
+\begin{enumerate}
+\item For every fixed $\eta>0$, every $B$ of size at least $(1+\eta)r$
+has $e(B)/(r g^h)\to\infty$ uniformly.
+\item For every fixed $C>0$, $M_{Cg^h}/r\to1$.
+\item For every fixed $a>0$, $F_{ag}/r\to1$.
+\item For every fixed $a>0$, $\log Z_V(a/g)\sim a r/g$.
+\item For every fixed $a>0$, $r(W_{a/g})/(a r/g)\to1$ in probability.
+\end{enumerate}
+In (3) it suffices to test any fixed unbounded set of positive constants
+$a$. In (4) and (5) it suffices to test any fixed set of positive
+constants accumulating at zero. The direction of the quantifier change
+is reversed between the two parameterizations.
+
+\paragraph{Proof.}
+Failure of (1) allows deletion of all vertices of degree above
+$2k Cg^h/\eta$ from a witness with at most $C r g^h$ edges. At most
+$\eta r/2$ vertices are lost, contradicting (2). Conversely a failure
+of (2) gives a witness of size $\lceil(1+\eta)r\rceil$ and maximum
+degree at most $Cg^h$ for some fixed $C,\eta>0$ infinitely often.
+The degree sum gives $e(B)\le C g^h |B|/k$, contradicting (1).
+Taking exactly the indicated size in (1) is equivalent by restriction.
+
+Under (2), the fixed-multiplier upper estimate of Theorem 2 in the
+13 December small-set paper gives (3), with a multiplier depending on
+the target accuracy and $a$. Conversely, on any set $B$ of degree
+at most $C g^h$, the finite extension estimate gives
+$F_{ag}\ge1+(1-C/a^h)|B|$. Taking arbitrarily large fixed $a$ proves
+(2) from (3). For (4), apply the weighted partition bound, Lemma 5
+of that paper, with
+\[
+ D=\lfloor Cg^h\rfloor,\qquad \sigma=(\tbinom k2/D)^{1/h},
+ \qquad z=a/g .
+\]
+For fixed $\epsilon>0$ the cost divided by $r/g$ is at most
+$O_{k,\epsilon}((M_D/r)g\sigma\log(2+a/(g\sigma)))$.
+Taking the limit superior first in $N$, then $C\to\infty$, then
+$\epsilon\downarrow0$, proves the upper bound. The free maximizer
+gives the lower bound $\log Z_V(a/g)\ge r\log(1+a/g)$.
+If (2) fails use the bounded-degree witness just obtained, write
+$m=|B|$, $z=a/g$, $p=z/(1+z)$, and use positive association of the
+decreasing events that edges are absent. For completeness, two
+decreasing indicators of independent bits have nonnegative covariance
+by induction on the number of bits, conditioning on the final bit and
+using the same monotonicity of both conditional means.
+Repeatedly applying this inequality to intersections gives
+\[
+ \log Z_V(z)\ge m\log(1+z)+(C g^h m/k)\log(1-p^k).
+\]
+After division by $a r/g$ the right-hand side tends to
+$(1+\eta)(1-Ca^h/k)$, greater than one for small fixed $a$.
+This proves the reverse implication.
+
+\paragraph{A weighted record bound for random restrictions.}
+For $\epsilon\in(0,1/2]$, $D\ge\binom k2$, and
+$\sigma=(\binom k2/D)^{1/h}\le c'_k\epsilon$, the proof of Lemma 5
+in the small-set paper gives for every $\theta>0$
+\begin{align*}
+ \log\mathbb E\exp(\theta r(W_p))
+ &\le (1+\epsilon) M_D\log(1+p(e^\theta-1))\\
+ &\quad + C_k M_D\,\frac{\sigma}{\epsilon}
+           \log(2+p e^\theta/\sigma).
+\end{align*}
+In detail, at each shrinkage step remove the union of the recorded
+vertices from the child. For each leaf, let $T$ be the union of all
+records along that path and let $U$ be its final residual set. The
+unions from different steps are disjoint and $T\cap U=\varnothing$.
+Every independent $I$ has a path with $T\subseteq I\subseteq T\cup U$.
+In particular a maximizing $I$ in $W_p$ has $T\subseteq W_p$. Its
+exponential weight is bounded by the sum over all leaves of
+\[
+ {\bf1}_{T\subseteq W_p}\exp(\theta(|T|+|U\cap W_p|)).
+\]
+Taking expectations gives factors
+$(p e^\theta)^{|T|}(1+p(e^\theta-1))^{|U|}$.
+The size of $U$ is at most $(1+\epsilon)M_D$ and the total record
+weight with activity $p e^\theta$ is bounded by the same branching
+cost as in Lemma 5. This proves the bound. Charging the unweighted
+container count would introduce an unnecessary logarithm of $g$.
+
+Under (2) take $p=a/g$. For any $\delta>0$ choose $\epsilon,\theta>0$
+small with $(1+\epsilon)(e^\theta-1)<\theta(1+\delta/2)$.
+After dividing the bound by $pr$, its second term can be made less
+than $\theta\delta/4$ in limit superior by fixing $C$ large enough
+and taking $D=\lfloor Cg^h\rfloor$. Exponential Markov and $pr\to\infty$
+bound the upper tail at $(1+\delta)pr$ by a quantity tending to zero.
+The intersection with a single maximizer gives the lower tail by
+variance at most $pr$. If (2) fails, the size-$m$ witness retains
+at most $C a^h p m/k$ edges in expectation. Choose $a>0$ small with
+$Ca^h/k<\eta/(16(1+\eta))$. With probability at least $3/4$,
+deleting one site per retained edge costs no more than
+$pm\eta/(4(1+\eta))$. The sampled size is at least
+$pm(1-\eta/(4(1+\eta)))$ with probability tending to one.
+The remainder has size at least $(1+\eta/2)pr$ with probability
+bounded away from zero. This contradicts (5).
+
+\paragraph{What this equivalence does not imply.}
+The single choice $a=1$ in (3) does not follow from the growth bound
+on $r$ or from the existence of another slowly growing sampling
+parameter. Conversely, the deduction of (2) from (3) needs access to
+arbitrarily large constants $a$. A requirement of the form
+$\liminf e_{\min}(\eta)/(r g^h)\ge K(\eta)$ for every $\eta>0$ is
+as strong as (1) if $K$ is unbounded near zero. Indeed the minimum
+edge count is nondecreasing in the prescribed size by restriction.
+Fix any $\eta>0$ and test arbitrarily large constants at smaller
+positive excesses. Thus large finite constants cannot be called a
+weaker condition without checking their dependence on the excess.

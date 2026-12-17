@@ -1,0 +1,270 @@
+% Private fragment. Depends on Section sec:sparse-pressure.
+\section{A sharp lower bound and stability at small average degree}
+\label{sec:sharp-pressure}
+
+The maximum-degree restriction can be removed from the lower
+bound at small normalized edge density. The key is to compare the
+mean size of the conditioned sample with a low-degree reference
+model, and to exploit the overlap between edges through high-degree
+sites. Continue with fixed $k\ge3$, $h=k-1$, $m$, $j$,
+$d=m/j\to\infty$, $j\to\infty$ and bounded pair degree as in
+Section~\ref{sec:sparse-pressure}. No maximum-degree condition
+is imposed on the simple hypergraph $H$.
+
+\paragraph{Theorem.}
+Put $c=1/(32h)$, $D=c d^h$ and
+\[
+ E=\frac{e(H)}{m d^h},\qquad
+ H_1=\{F\in H:\text{ some }x\in F\text{ has }\deg_H(x)>D\},
+ \qquad H_0=H\setminus H_1 .
+\]
+Retain all $m$ vertices in each hypergraph, including isolated ones.
+Set $E_i=e(H_i)/(m d^h)$ and
+\[
+ V_0=\frac1m\sum_x\left(\frac{\deg_{H_0}(x)}{d^h}-kE_0\right)^2.
+\]
+There are explicit constants $\alpha_k,\beta_k>0$ such that when
+$E\le\alpha_k$,
+\begin{equation}\label{eq:sh-bound}
+ \frac1j\log(A_j(H)/m^j)
+ \ \ge\ -E+\beta_k E_1+\tfrac18 V_0+o(1).
+\end{equation}
+Equality in the weaker lower bound $-E+o(1)$ holds to $o(1)$
+if and only if
+\begin{equation}\label{eq:sh-regular}
+ \frac1m\sum_x\left|\frac{\deg_H(x)}{d^h}-kE\right|\to0.
+\end{equation}
+The sequence and uniformity conventions of the previous theorem
+are unchanged.
+
+For example take $S=\exp(1/(eh))$ as before and set
+\[
+ \begin{split}
+ v&=c/(2k),\qquad
+ \beta=\tfrac14\left(1-\frac{1-e^{-v}}v\right),\qquad
+ K=8kh,\qquad A=2k+4K,\\
+ \beta_k&=\beta/2,\qquad
+ \alpha_k=\min\left\{\frac{S-1}{4A},
+   \frac{\beta}{2(9K+2k)A},\frac c{2k}\right\}.
+ \end{split}
+\]
+The constants are chosen for simplicity.
+
+\paragraph{Occupancy after adding the high-degree edges.}
+Use the fixed point $q(s)$ and function $M_0(s)=s\sum_x q_x/m$
+from Section~\ref{sec:sparse-pressure} for $H_0$, for $0<s\le S$.
+Let $I$ now be the Bernoulli $p=s/d$ sample conditioned to be
+independent in the full graph $H$, and let $R_H(T)$ be its
+normalized probabilities. We claim
+\begin{equation}\label{eq:sh-means}
+ |\mathbb E_H |I|/j - M_0(s)|\le K E_1+o(1)
+\end{equation}
+uniformly in $s$. We give the required changes to the preceding
+recursion. It suffices to work on any subsequence where $E_1$ has
+a limit $\overline E_1$, since $0\le E_1\le\alpha_k$.
+
+Use trees embedded entirely in $H_0$ but compare the products of
+$q$ to $R_H$ throughout. The high edges introduce two possible
+errors at a frontier $T$ of size $u$ with old tree image $U$.
+First an edge of $H_1$ lying entirely inside $T$ would destroy its
+independence. Such embeddings have normalized count $O(1/D)$ by
+the extra-edge proof, with the extra edge taken in $H$. For clarity,
+in its common-link case sum only links with the first edge in $H_0$
+and the second in $H$. Their number is still $O(mD)$ since two
+members of the first edge's child set have bounded pair degree
+in $H$. For extra edges using two older sites the same pair
+degree argument applies. The low-tree count thus still saves
+a factor $D$.
+
+Second, in testing independence of $I\cup T$ discard from the
+recursion all high edges meeting $T$. Those meeting $U$ twice cost
+$O_U(p)$ as before, outside the exceptional embeddings. For all others
+the probability of the discarded event is at most
+\[
+ p^h\sum_{x\in T}\deg_{H_1}(x).
+\]
+This follows from $R_H\le1$ without any assumption of independence
+between the links. After summing over the low-tree embeddings
+and dividing by $mD^l$, the last bound is at most
+$u k s^h E_1$. Indeed fixing the label at any one frontier vertex
+leaves at most $D^l$ embeddings including the weights. All remaining
+inclusion-exclusion terms refer only to low edges, with $R_H$ used
+for their child events, so their previous counting estimates hold.
+
+Consequently the normalized limsup errors $L_F$ obey
+\[
+ L_F\le 2uk\overline E_1+
+       \sum_{a\ge1}\frac{(u\chi)^a}{a!}
+              \sup_{F':\,|\text{frontier}|=ha}L_{F'},
+ \qquad \chi=cS^h<1/(16h).
+\]
+With $\theta=\exp(1/h)$ the multiplier
+$\theta^{-u}(\exp(u\chi\theta^h)-1)$ is bounded by
+$(u/(4h))\exp(-3u/(4h))\le1/(3e)<1/4$.
+Since $\sup_{u\ge0}u\theta^{-u}=h/e$, we obtain
+\[
+ \sup_F\theta^{-|\text{frontier}|}L_F
+ \le (8kh/(3e))\overline E_1 .
+\]
+For a single root multiply by $\theta$ and then by $s$ to pass
+to the normalized mean. The product $S\theta<4$ gives
+\eqref{eq:sh-means} with the asserted $K$. The argument allows
+arbitrarily varying $s$, proving uniformity.
+
+\paragraph{A discount for the high edges.}
+Let $Z_H(p)$ and $Z_0(p)$ be the two partition functions.
+Uniformly for $1\le s\le S$ and all sufficiently large $d$,
+\begin{equation}\label{eq:sh-stars}
+ \frac1j\log Z_H(p)
+ \ge \frac1j\log Z_0(p)-(1-\beta)s^k E_1.
+\end{equation}
+To prove this, assign each high edge to one of its sites of
+degree above $D$, and write $a_x$ for the number assigned to $x$.
+There are at most $k e(H_1)/D$ high sites. Thus at least half the
+high edges belong to groups with $a_x\ge D/(2k)$.
+
+In the unconditioned Bernoulli measure the events of avoiding
+the low edges and of avoiding the separate groups of high edges
+are decreasing. Their intersection probability is at least the
+product of their probabilities. This elementary association follows
+by induction on the number of bits, conditioning on the last bit
+and using that two monotone functions of a single bit in the same
+direction have nonnegative covariance. The same argument applied
+to links conditional on the center being present shows that the
+probability of avoiding a group is at least
+$1-p(1-(1-p^h)^{a_x})$.
+For a positive integer $a$ the ratio
+\[
+ \frac{1-(1-p^h)^a}{a p^h}
+\]
+is at most one. If $a p^h\ge v$ it is at most
+$(1-e^{-v})/v+o(1)$ uniformly, since
+$-\log(1-p^h)/p^h\to1$ and $(1-e^{-t})/t$ decreases on $t>0$.
+Every large group satisfies $a_x p^h\ge v$ when $s\ge1$.
+Thus, summing the group costs and using
+$\log(1-z)\ge-z/(1-p)$ for $0\le z\le p$, the logarithm of
+the ratio $Z_H/Z_0$ is at least
+\[
+ -\frac{1-2\beta+o(1)}{1-p}\,p^k e(H_1)
+ \ \ge\ -(1-\beta)p^k e(H_1)
+\]
+eventually. Here the probability of independence in either graph
+is its partition function times $(1-p)^m$.
+Since $p^k e(H_1)=j s^k E_1$, this proves \eqref{eq:sh-stars}.
+
+\paragraph{Passing to the specified size.}
+Put
+\[
+ P_0(s)=\frac s m\sum_x q_x(s)
+           +\frac{h s^k}{m d^h}\sum_{F\in H_0}q(F).
+\]
+We have $j^{-1}\log Z_0(p)=P_0(s)+o(1)$ by
+\eqref{eq:sp-pressure}, with $P_0'(s)=M_0(s)/s\le1$ and
+$P_0(0)=0$. Let $s_0\in[1,S)$ solve $M_0(s_0)=1$.
+The derivative bounds in Section~\ref{sec:sparse-pressure} with
+$h\chi<1/16$ give $1/2\le M_0'\le2$. Also
+$M_0(1)\ge1-kE_0$, since $1-q_x(1)\le\deg_{H_0}(x)/d^h$.
+It follows that $s_0\le1+2kE_0$.
+
+Fix a sufficiently small $\varepsilon>0$ and use
+\[
+ s=s_0+4K E_1+\varepsilon\le1+A E+\varepsilon .
+\]
+Our choice of $\alpha_k$ keeps $s$ uniformly away from $S$.
+For the full graph $H$ at this parameter, with probability tending
+to one,
+\[
+ \left||I|/j-M_0(s)\right|\le K E_1+\varepsilon/4 .
+\]
+Indeed the logarithm of the moment generating function divided by
+$j$ is at most $u M_0(s)+|u|K E_1+O_k(u^2)+o(1)$ at small fixed
+$u$ of either sign. This follows by integrating \eqref{eq:sh-means}
+after multiplying the odds by $e^u$, as in the proof of
+\eqref{eq:sp-extract}. Taking the appropriate sign of $u$ and
+then its magnitude sufficiently small in terms of $\varepsilon$
+proves both tails. By the bounds on $M_0'$ this gives an integer
+$i$ with
+\[
+ 1\le y=i/j\le1+9K E_1+3\varepsilon,\qquad
+ \Pr_H(|I|=i)\gg_k1/j .
+\]
+By projection, the partition function term of this size, Stirling's
+bound and \eqref{eq:sh-stars}, we obtain
+\begin{align*}
+ \frac1j\log(A_j(H)/m^j)
+ &\ge\frac{P_0(s)-(1-\beta)s^k E_1}{y}
+                    -1-\log s+\log y+o(1)\\
+ &\ge P_0(s_0)-1-\log s_0
+       -(y-1)(s-1)-(1-\beta)s^k E_1+o(1).
+\end{align*}
+For the second line, $P_0(s)-\log s$ is minimized at $s_0$.
+Also $P_0(s)\le s$ and $\log y\ge1-1/y$ for $y\ge1$.
+These two observations avoid an error of order $E_1$ from the
+change in sample size.
+
+Since $s^k\le1+2k(s-1)$ on $[1,S]$, the last two costs, taken
+positively, sum to at most
+\[
+ (1-\beta)E_1+(9K+2k)A E E_1+O_k(\varepsilon)
+ \le (1-\beta/2)E_1+O_k(\varepsilon).
+\]
+Use \eqref{eq:sp-extract} for $H_0$ and let
+$\varepsilon\downarrow0$ after taking limits. The result is
+\begin{equation}\label{eq:sh-compare}
+ \frac1j\log(A_j(H)/m^j)\ge
+ \frac1j\log(A_j(H_0)/m^j)-(1-\beta/2)E_1+o(1).
+\end{equation}
+
+\paragraph{Degree stability.}
+In the functional of \eqref{eq:sp-count} for $H_0$ take
+\[
+ w_x=\deg_{H_0}(x)/d^h-kE_0,\qquad z_x=1-w_x/4.
+\]
+Here $\sum_x w_x=0$ and $|w_x|\le c$, so $0<z_x<S$.
+The functional at the all-ones vector is $-E_0$, and the
+linear gain on moving to $z$ is $V_0/4$. Along the segment the
+Hessian multiplied by $m$ has operator norm at most
+$(1-c/4)^{-1}+h c S^{h-1}<2$, by the previous row-sum estimates.
+The second-order cost is at most $V_0/16$, and in particular
+the gain is at least $V_0/8$. This and \eqref{eq:sh-compare}
+give \eqref{eq:sh-bound}.
+
+If the left side of \eqref{eq:sh-bound} equals $-E+o(1)$, then
+$E_1,V_0\to0$. The mean absolute deviation in \eqref{eq:sh-regular}
+is at most $2k E_1+\sqrt{V_0}$ and hence tends to zero.
+Conversely, if that deviation tends to zero, the sites of degree
+above $D$ contribute $o(1)$ total normalized degree after averaging,
+since $kE\le c/2$. Every edge in $H_1$ uses such a site, so $E_1=o(1)$
+and $m^{-1}\sum_x|w_x|=o(1)$. By concavity the gain of the
+maximizing $z$ over the all-ones vector for $H_0$ is at most
+$m^{-1}\sum_x |w_x|\,|z_x-1|=o(1)$. As $A_j(H)\le A_j(H_0)$
+this proves equality to $o(1)$ and completes the theorem.
+
+\paragraph{Consequences for the stopping statistic.}
+Let $r=r_k(N)$, $g\to\infty$, $g=o(r)$ and suppose
+$F_g/r\to1$ along a sequence. For every fixed $1<x<\exp(\alpha_k)$
+with $\lceil xr\rceil\le N$,
+\begin{equation}\label{eq:sh-critical}
+ \liminf\ \min_{|B|=\lceil xr\rceil}
+       \frac{e_k(B)}{r g^{k-1}}\ \ge\ x^k\log x .
+\end{equation}
+In fact take $j=t_g\sim r/g$ and $m=\lceil xr\rceil$.
+Then $d=m/j\sim xg$ and $A_j(B)^{1/j}\le gj\sim r$.
+If normalized $E>\alpha_k$ there is nothing to prove in the
+limit. Otherwise \eqref{eq:sh-bound} gives the assertion.
+The pair bound holds since two sites and their positions determine
+a progression. More generally the same argument gives
+$x^k\min(\alpha_k,\log x)$ as a lower coefficient for every
+fixed $x>1$, to be combined with other necessary lower bounds.
+
+For $1<x<\exp(\alpha_k)$, any asymptotic equality sequence in
+\eqref{eq:sh-critical} must satisfy
+\[
+ \frac1{|B|}\sum_{z\in B}
+ \left|\frac{\deg_B(z)}{(xg)^{k-1}}-k\log x\right|\to0.
+\]
+Indeed $E\to\log x$ along such a sequence, and the crossing upper
+bound forces equality in the count theorem. These results provide
+a finite critical coefficient and a stability conclusion. They do
+not prove divergence of the normalized minimum, or accuracy of the
+stopping statistic at exceptional lengths.

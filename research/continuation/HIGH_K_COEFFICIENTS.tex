@@ -1,0 +1,287 @@
+\section{Uniform counts at every cardinality for growing progression length}
+\label{hk:sec}
+
+We keep the notation of Sections~\ref{sec:large-k-degree}
+to~\ref{sec:large-k-pressure}. All estimates in this section
+are uniform in the nonempty finite integer set $V$. The parameter
+going to infinity is $k$. The conclusions apply even to a
+cardinality near the very last nonzero coefficient of $Z_V$.
+
+For $1\le j\le\alpha=\alpha(V)$ define the integer
+\begin{equation}\label{hk:def}
+    m_j=\max\left\{|B|: \varnothing\ne B\subseteq V,\
+       \Delta(H[B])\le (|B|/j)^{k-1}\right\}.
+\end{equation}
+In particular $m_j\ge\alpha$, and
+$m_j=M_{(m_j/j)^{k-1}}$. Indeed any larger set counted on the
+right would itself enter the maximum on the left.
+
+\begin{theorem}\label{hk:main}
+Put $m=m_j$. There are absolute constants in the lower bound
+below, and $o(1)$ in the upper bound depends on $k$ alone.
+As $k\to\infty$, for every $1\le j\le\alpha$,
+\begin{equation}\label{hk:estimate}
+   -O\!\left(\frac{\log k}{\sqrt k}\right)
+       \ \le\ \frac1j\log\frac{a_j}{\binom mj}\
+       \le\ \frac{\pi^2/6+o(1)}{\log k}.
+\end{equation}
+Here $a_j$ counts progression-free $j$-subsets. The upper constant
+uses the prime number theorem, and some absolute constant in its
+place follows by elementary estimates.
+\end{theorem}
+
+Thus the $j$th roots are asymptotically equal. The error in their
+logarithms can be much smaller than the error in the logarithms
+of the counts themselves. The use of a largest set with a variable
+degree bound in \eqref{hk:def} makes this a comparison between two
+finite problems.
+
+\subsection{Preparing a set for the lower bound}
+
+Write $h=k-1$, $u=j/m$ and $d=u^{-h}$.
+Let $\lambda$ be the exponent in \eqref{ld:dilate} with the
+largest prime $p_k\le k$, and $\nu=h\lambda$. Thus
+$\nu=(1+o(1))/\log k$, with $\nu\ll1/\log k$ sufficient for
+the lower bound. In particular \eqref{ld:dilate} gives, for all
+real $b,c\ge0$,
+\begin{equation}\label{hk:lift}
+ \log\frac{M_b}{M_c}
+   \le C_0 k^{-1/2}+\lambda\log^+\frac{b}{\lfloor c\rfloor+1}.
+\end{equation}
+Use $\log^+0=0$. This follows by bounding $1+kx$ by
+$(1+k)\max(1,x)$.
+
+If $|V|<k$ all counts in \eqref{hk:estimate} are equal.
+If $|V|=n\ge k$ and $j\le k/2$, then
+$(n/j)^h\ge kn$ for large $k$ since the inequality holds at
+$n=k$. The maximum degree is at most $kn$ by specifying
+the position of a given site and the value of an adjacent
+entry. Hence in this case too $m=n$ and the counts agree.
+Suppose henceforth $n\ge k$ and $j>k/2$.
+
+Fix $C_1=2C_0+5$ and $C_2=10(C_1+1)$, both independent of
+$k$. Applying \eqref{hk:lift} with $b=d$ and
+$c=d\exp(-C_2\sqrt k)$ gives a set $B$ of maximum degree
+at most $c$ and size $m'$ with
+\[
+      m e^{-C_1/\sqrt k}\le m'\le m
+\]
+for all sufficiently large $k$, since $C_2\sqrt k\,\lambda
+=o(k^{-1/2})$. If $u>1-3C_1/\sqrt k$, the elementary estimate
+$\binom mj\le (em/(m-j))^{m-j}$ for $j<m$ and $a_j\ge1$
+already prove the lower bound. At $j=m$ it is immediate.
+
+Otherwise let $t=j+\lceil j/k\rceil$. This is at most $m'$,
+and $t/j\le1+3/k$. A uniformly random $t$-subset of $B$
+has expected edge count at most
+\[
+    \frac{m'c}{k}\left(\frac t{m'}\right)^k
+      =\frac tk\, e^{-C_2\sqrt k}
+          \left(\frac{tm}{jm'}\right)^h
+      \le \frac tk\,e^{-\sqrt k}.
+\]
+Thus at least half the $t$-subsets have at most $t-j$ edges
+by Markov's inequality. Each has a free $j$-subset by deleting
+one point per edge and any surplus. A double count gives
+\[
+             a_j\ge \frac{\binom{m'}j}{2\binom tj}.
+\]
+Here $\log\binom tj=O(j\log k/k)$. Also
+\[
+  \log\binom mj-\log\binom{m'}j
+    =\sum_{i=m'+1}^m-\log(1-j/i)
+    \le (m-m')[-\log(1-j/m')].
+\]
+For $j/m'\le1/2$ this is $O(j/\sqrt k)$. Otherwise
+$m=O(j)$ and $1-j/m'\gg 1/\sqrt k$, giving
+$O(j\log k/\sqrt k)$. This proves the lower bound.
+
+\subsection{Extraction from the pressure}
+
+Choose $w=\min(u,1-1/k)$, $z=w/(1-w)$ and $A=\log(1+z)$.
+Use the tree in Section~\ref{sec:large-k-pressure} with
+$a=\lfloor u^{-h}\rfloor$, $m=M_a$, and $P=(\log k)^4$
+in the notation of that construction. The exact inequalities
+needed there are
+\[
+   (a+1)^{-1}\le u^h,\qquad w\le u\le\min(2w,z),
+                    \qquad 1\le z/u\le k .
+\]
+Thus there is no change when $w$ has been cut off strictly
+below $u$. To spell out the error from reaching leaves of size
+at most $2m$, at $x=s/m>2$ the record fraction is at most
+$2u/(x^2(\log k)^3)$. The size ratio of a child to its parent
+is at most $3/4$ as before since $\log P=O(\log\log k)$.
+The logarithm of the sum of outgoing weights is
+\[
+ O\!\left(\frac{mu}{x(\log k)^3}
+        (1+\log x+\log(z/u)+\log\log k)\right).
+\]
+The sum of these estimates on any branch is $O(j/(\log k)^2)$.
+
+On such a leaf the derivative argument of
+Section~\ref{sec:large-k-pressure} bounds its log partition
+function by
+\[
+      m\left[(1+O(k^{-1/2}))
+            \int_0^w (u/y)^\nu\frac{dy}{1-y}+2A/k\right].
+\]
+We separate the baseline before bounding the integral. By
+nonnegativity and the series for $1/(1-y)$,
+\begin{align*}
+  0\le\int_0^w\big((u/y)^\nu-1\big)\frac{dy}{1-y}
+     &\le \int_0^u\big((u/y)^\nu-1\big)\frac{dy}{1-y}\\
+     &=\sum_{i=1}^\infty
+              u^i \frac{\nu}{i(i-\nu)}
+        \le u\,\frac{\nu}{1-\nu}\,\frac{\pi^2}{6}.
+\end{align*}
+At $u=1$ take the integral at its upper endpoint as a limit.
+Since $A/u=O(\log k)$, summing the tree and leaf estimates
+gives
+\begin{equation}\label{hk:pressure}
+           \log Z_V(z)\le m A
+                  +(\pi^2/6+o(1))\,j/\log k .
+\end{equation}
+The subtraction of the baseline is useful when $j$ is near $m$.
+
+Use $a_j z^j\le Z_V(z)$. At $w=u$ the expression
+$m A-j\log z$ is $m[-u\log u-(1-u)\log(1-u)]$.
+At $w<u$ it exceeds this by at most $m\log(1/w)=O(j/k)$,
+as the term $m(1-u)\log((1-u)/(1-w))$ is nonpositive.
+Use $0\log0=0$ here. By Stirling's bounds the displayed
+entropy differs from $\log\binom mj$ by $O(\log(j+1))$,
+uniformly including the endpoints. Since $j>k/2$, all these
+errors are $o(j/\log k)$. This proves~\eqref{hk:estimate}.
+
+\subsection{The crossing at fixed or varying sample scale}
+
+For $0<x<1$ put
+\[
+ R(x)=\exp\!\left(\frac1x\int_0^x\log(1-y)\,dy\right)
+       =e^{-1}(1-x)^{-(1-x)/x}.
+\]
+Extend $R$ continuously to $[0,1]$.
+For every real $g\ge1$ let $u_g\in(0,1)$ be the unique
+solution of $R(u_g)=g u_g$. Existence and uniqueness follow
+from strict decrease, $R(0)=1$ and $R(1)=1/e$. In particular
+$u_g\le u_1<2/3$, and $u_1\le g u_g\le1$. The strict
+numerical bound at $2/3$ is equivalent to $e>3\sqrt3/2$.
+
+\begin{corollary}\label{hk:cross}
+Uniformly over $V$ and $1\le g<\infty$, for $m=M_{g^h}$,
+\[
+       t_g=u_g m+O\left(1+\frac{u_g m}{\log k}\right)
+                               \qquad(k\to\infty).
+\]
+In particular if $|V|\ge k$ and $\log g=o(\log k)$,
+then $t_g/u_g\sim\alpha(V)$, including every fixed $g\ge1$.
+\end{corollary}
+
+\begin{proof}
+Let $v=u_g m$. By \eqref{hk:lift},
+\[
+   \frac{v}{\alpha}
+       \le e^{C_0/\sqrt k} u_g\,g^\nu
+       \le e^{C_0/\sqrt k}(2/3)^{1-\nu}<3/4
+\]
+for large $k$. For integers $v/2\le j\le 11v/10$,
+we have $j\le\alpha$ and $m_j\ge\alpha$.
+Also $m_j\le m\exp(O(1/\log k))$. Indeed by \eqref{hk:lift},
+\[
+ \log(m_j/m)\le C_0 k^{-1/2}
+            +\nu\log^+\big(m_j/(jg)\big).
+\]
+Here $m/(jg)\le2/u_1$, so the assertion follows by absorption.
+When $j\le v$ we have $m_j\ge m$ as a set attaining $m$
+is admissible in \eqref{hk:def}.
+
+Write $R_j=(j!a_j)^{1/j}$. Uniformly for $j/m_j\le 9/10$,
+\begin{equation}\label{hk:sample}
+        R_j=m_j R(j/m_j)
+                   \exp\big(O(1/\log k+1/j)\big).
+\end{equation}
+Indeed the logarithm of the falling factorial differs from
+$j\log m_j+j\log R(j/m_j)$ by $O(1)$ by the upper and lower
+Riemann sums, and \eqref{hk:estimate} gives the other error.
+The factor $xR(j/x)$ increases with $x$ for $x\ge j$ and
+has bounded logarithmic derivative with respect to $\log x$
+on $j/x\le9/10$.
+
+For $v\le j\le 11v/10$, these estimates and monotonicity give
+$R_j\le g v\exp(O(1/\log k+1/v))$. For $v/2\le j\le v$ they
+give $R_j\ge g v\exp(-O(1/\log k+1/v))$. Taking integers on
+either side of $v$ at distance slightly larger than a suitable
+constant times $1+v/\log k$ proves the result for large $v$,
+since $R_j$ is nonincreasing. For $v$ in a bounded range,
+\eqref{lp:main} or \eqref{lc:main} at $z=1/g$ gives
+$\log Z_V(1/g)=O(m/g)=O(v)$, using \eqref{lc:main}
+directly. Thus $j!a_j/(gj)^j\le e^{O(v)}j!/j^j$
+is below one at a bounded $j$. Finally for $|V|\ge k$,
+$\alpha\ge k-1$ and $m/\alpha\to1$ if $\log g=o(\log k)$.
+This gives the last assertion.
+\end{proof}
+
+
+\subsection{A one-sided refinement at the crossing}
+
+The same estimates locate the two sides of the crossing more
+precisely. Set
+\[
+    \operatorname{Li}_2(u)=\sum_{i\ge1}u^i/i^2,\qquad
+    C(u)= -\log R(u)
+              +\frac{\operatorname{Li}_2(u)}{-\log(1-u)}
+                       \quad(0<u<1).
+\]
+In the notation of Corollary~\ref{hk:cross}, uniformly for $g\ge1$,
+\begin{equation}\label{hk:crossplus}
+ v-O(1+v/\sqrt k)\le t_g
+       \le v+\frac{C(u_g)+o(1)}{\log k}\,v+O(1).
+\end{equation}
+
+To see this, retaining the powers $u^i$ in the integral estimate
+in place of $u$ permits replacing $\pi^2/6$ in \eqref{hk:estimate}
+by $\operatorname{Li}_2(u)/u$. In its lower proof when $u\le9/10$
+the loss of order $(\log k)/\sqrt k$ is reduced to $O(1/\sqrt k)$,
+since $-\log(1-j/m')=O(j/m')$ there. Use these two conclusions
+in \eqref{hk:sample}. For the lower estimate take
+$j\le v$ as above, using $m_j\ge m$. The Riemann sum for the
+logarithm of the falling factorial is already on the upper side
+of the integral. Taking $j$ smaller than $v$ by a sufficiently
+large constant times $1+v/\sqrt k$ gives the strict inequality
+$R_j>g j$ when $v$ is large.
+
+For the upper estimate write $u=u_g$ for the remainder of the
+argument. Suppose $v$ is large and
+\[
+             j\ge v,\qquad \eta=\log(j/v)=O(1/\log k+1/v)
+\]
+with a fixed implied constant. Put $d=\log(m_j/m)$.
+Using \eqref{hk:lift} in both directions shows
+$|d|=O(1/\log k)$. For the lower bound on $d$ use
+$\log(m/m_j)\le C_0 k^{-1/2}+\nu\log^+(jg/m_j)$
+and absorb the term in $-d$ when it is positive.
+The upper comparison above gives
+\[
+              d\le\frac{-\log R(u)+o(1)}{\log k}
+\]
+since $j\ge v$ and $g u=R(u)$. With
+$A(u)=-\log(1-u)/u\ge1$, Taylor's formula now gives
+\begin{align*}
+ \log\frac{R_j}{gj}
+     &\le A(u)(d-\eta)+
+           \frac{\operatorname{Li}_2(u)/u+o(1)}{\log k}
+              +O\big(1/v+(|d|+\eta)^2\big).
+\end{align*}
+Indeed $j/m_j=u e^{\eta-d}$, the derivative of $\log R(u)$
+with respect to $\log u$ equals $1-A(u)$, and the functions
+used here have bounded first two derivatives up to $u=9/10$,
+with the continuous extensions at zero. The $o(1)$ term
+may be taken uniform by including an $O(1/v)$ contribution
+outside the fraction. Taking $j$ to be the ceiling of
+$v+(C(u)+\epsilon_k)v/\log k+C'$ with $\epsilon_k$ tending to
+zero sufficiently slowly and $C'$ sufficiently large gives
+$R_j\le gj$. In this choice the term $O(\eta^2)$ can be
+absorbed by increasing the fixed lower cutoff for $v$ after
+choosing $C'$. Bounded $v$ is handled as before. This proves
+\eqref{hk:crossplus}.
+

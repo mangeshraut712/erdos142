@@ -1,0 +1,490 @@
+\section{Following successive wraps into the free input}
+\label{geom:nestedsec}
+
+The two types of input used in a mixed wrap eventually use a
+common block. Following the successive coordinate sums up to
+that block admits a larger region in the negative strip. Each
+additional lift of the terminal construction requires one more
+inequality along part of the region.
+
+\begin{theorem}\label{geom:nested}
+Put $\lambda_6=560783/10^6$. For every sufficiently large integer $N$,
+\[
+ r_3(N)\ge N\exp\left(-\sqrt{8\log(1/\lambda_6)}\sqrt{\log N}\right),
+ \qquad
+ 2.1511322740<\sqrt{8\log(1/\lambda_6)}<2.1511322741 .
+\]
+\end{theorem}
+
+\subsection{The additional region}
+
+Use the cuts $U_0,U_1,U_2$ of Section~\ref{geom:ceilsec}. For
+this section abbreviate them by
+\[
+ W(v,w)=0.5+1.5w-0.1v,\qquad
+ V(r)=0.564+1.414r,\qquad U(r)=0.676+1.169r.
+\]
+Here $W$ is local notation for the recurrent cut. The rule of
+CE~(4) for the terminal cut is unchanged.
+
+In $T_j(v)$ for $j\ge4$, set the upper limit for the low
+projected coordinate $\tau$ to $1.934$. Use $h=2-W(v,w)$ as
+before. For $h<0.066$ use
+\begin{equation}\label{geom:largeroffset}
+\begin{aligned}
+ t&=\tau,    &0.868+h+\gamma &\le\tau<1.934,\\
+ t&=2+\tau,  &1-h &\le\tau<1.934,\qquad \gamma=10^{-9}.
+\end{aligned}
+\end{equation}
+Keep the gaps near $1$ in $\tau$ and at all boundaries of the
+$\gamma$-intervals in $[-0.1,0.066)$. At $h\ge0.066$ use just
+the ordinary low rule in CE~(3). Thus there is no CE~(8b) on
+cut~0 and the core is $T_j$ itself. Keep CE~(8b) in the high
+input $\widehat Z_j$ of the terminal construction. In all calls
+on cut~0 the free input is untranslated.
+
+To form $T_j^+(v)$ add points with $w<0$ satisfying
+\begin{equation}\label{geom:largerfull}
+ 0\le \tau<W(v,w),\qquad t\in\{\tau,\tau+2\},\qquad
+                    (u,\tau)\in T_{j-1}(w).
+\end{equation}
+Here $u$ stands for the remaining $j-2$ coordinates. Use all such
+points with $\tau\ge0.467$ starting at $j=4$. For $\tau<0.467$
+start at $j=9$ and use the following further restrictions.
+
+Order the coordinates from outside to inside as $w,t,s,a,b,c$,
+then the remaining coordinates. Let $\sigma,\eta,\phi,\chi$
+denote the residues in $[0,2)$ of $s,a,b,c$ respectively.
+Use
+\begin{align}
+ \sigma&<0.2495+1.5\tau,\label{geom:scap}\\
+ \eta &<1.5\sigma+
+ \begin{cases}
+   -0.04475&\sigma<0.75,\\
+    0.3725&\sigma\ge0.75 .
+ \end{cases}\label{geom:acap}
+\end{align}
+If $\eta<1$ impose
+\begin{equation}\label{geom:bcap}
+ \phi<1.5\eta+
+ \begin{cases}
+ -0.0395 & \sigma<0.75,\ \eta<0.75,\\
+  0.439  & \text{otherwise}.
+ \end{cases}
+\end{equation}
+Finally, if $\sigma,\eta<0.75$ and $\phi<0.6875$, impose
+\begin{equation}\label{geom:ccap}
+                    \chi<W(\eta,\phi)-0.5.
+\end{equation}
+All restrictions are by intersection with the projected block
+in \eqref{geom:largerfull}. There are two lifts at each projected
+ordinary low coordinate up to and including the one which
+first uses the free input.
+
+The negative coordinates satisfy $-0.4<w<0$ and $\tau<0.6$.
+At the successive steps needed above, the low projected
+windows are ordinary. Indeed $W(w,\tau)<1.25$ for $\tau<0.467$,
+and $\sigma<0.95$ gives $W(\tau,\sigma)<1.925$. When
+$\eta<1$ and $\sigma\ge0.6965$ we have
+$W(\sigma,\eta)<2-0.06965$. For $\sigma<0.6965$, substitute
+the first bound in \eqref{geom:acap} and maximize at $0.6965$
+to obtain the same estimate. Lastly, $\phi<0.6875$ gives
+$W(\eta,\phi)<1.532$ in \eqref{geom:ccap}. These are all below
+$1.934$. In particular, for $\sigma\ge0.75$ the condition
+\eqref{geom:bcap} holds automatically because
+$W(\sigma,\eta)\le 0.425+1.5\eta$.
+
+\subsection{Why a mixed wrap is impossible}
+
+\begin{lemma}\label{geom:successive}
+Let $x$ be low, $z$ high and $y$ low with $w_y<0$ in the
+construction of $T_j^+$. Suppose the input families have the
+positive-wrap exclusion. These three points cannot form a
+modular midpoint with real midpoint indices.
+\end{lemma}
+\begin{proof}
+We shall repeatedly use the following fact. If $d_x,d_z<3$,
+$D\ge0$ and $d_x+d_z\equiv2D\pmod4$ with $d_x+d_z>2D$,
+then
+\begin{equation}\label{geom:forcewrap}
+ d_x+d_z=4+2D,\qquad D<1,\qquad d_x,d_z>1 .
+\end{equation}
+Indeed the sum is below six, and both endpoints are below three.
+
+Use $\tau,\sigma,\eta,\phi,\chi$ for the projected coordinates
+of $y$. For the first congruence, $w_x+w_z>0.6$ and $w_y<0$
+give $w_x+w_z=4+2w_y$. As in Lemma~\ref{geom:ceilmiddle},
+\[
+ W(v_x,w_x)+W(v_z,w_z-2)=2W(v_y,w_y)+3 .
+\]
+The upper lift of $x$ has $t_x\ge W(v_x,w_x)+1$, so
+$4+2\tau<t_x+t_z<6.934$. This is impossible. The lower lift
+has $W(v_x,w_x)-1.4\le t_x<1.934$ since $h\ge-0.1$ in
+\eqref{geom:largeroffset}. Consequently $t_x+t_z>2\tau$,
+so \eqref{geom:forcewrap} gives
+\[
+ t_x+t_z=4+2\tau,\qquad
+ t_x>1,\qquad t_z>2.066+2\tau,\qquad \tau<0.467 .
+\]
+Thus all the restrictions in \eqref{geom:scap}--\eqref{geom:ccap}
+apply whenever their premises are met.
+
+The point $x$ now uses $F_{j-2}$ starting at $s_x$. At $z$ we
+have a high slice, so
+\[
+  s_z\ge W(w_z-2,t_z-2)>0.499+3\tau .
+\]
+Since $s_x\ge0$, inequality \eqref{geom:scap} forces
+$s_x+s_z=4+2\sigma$ with $s_x,s_z>1$. In $F_{j-2}$ the
+only possibilities are $H,Q,Q_+,Q',Q''$.
+Write $r=s_x-2$, so $r+s_z-2=2\sigma$.
+
+\paragraph{The $a$ coordinate.}
+We have $a_z\ge W(t_z-2,s_z-2)$. In $H$ the inequality
+$a_x\ge U(r)$ gives
+\[
+ a_x+a_z\ge 1.076+3\sigma-0.331r\ge0.745+3\sigma .
+\]
+Outside $H$ we have $r<0.5$, hence $\sigma<0.75$ since
+$s_z<3$. The weaker bound $a_x\ge U(r)-1$ gives
+\[
+ a_x+a_z\ge 0.076+3\sigma-0.331r\ge-0.0895+3\sigma .
+\]
+All four pieces outside $H$ obey this bound, including the
+two pieces that lift the $a$ coordinate by two.
+Consequently \eqref{geom:acap} and \eqref{geom:forcewrap}
+imply
+\[
+          a_x+a_z=4+2\eta,\qquad \eta<1,\qquad a_x,a_z>1 .
+\]
+The pieces $Q,Q_+$ are impossible, since they have $a_x<1$.
+
+\paragraph{The $b$ coordinate.}
+At $z$ use $b_z\ge W(s_z-2,a_z-2)$. In $H$ the input
+$\widehat Z_{j-3}$ has $b_x\ge V(a_x-2)$, and hence
+\[
+           b_x+b_z\ge0.964+3\eta-0.086(a_x-2)
+                     \ge0.878+3\eta .
+\]
+In $Q',Q''$ we have $a_x<2.5$ so $\eta<0.75$. In these
+pieces $b_x\ge V(a_x-2)-1$, giving
+\[
+           b_x+b_z\ge-0.036+3\eta-0.086(a_x-2)
+                     \ge-0.079+3\eta .
+\]
+By \eqref{geom:bcap} this forces
+$b_x+b_z=4+2\phi$, $\phi<1$, $b_x,b_z>1$. In $H$ this
+contradicts the exclusion in $T_{j-4}^+$ at the three indices
+$a_x-2,\eta,a_z-2$. Indeed the two endpoints use the high
+input there, and the projected center belongs to
+$T_{j-4}(\eta)$ at $\phi$ by the ordinary low rules.
+Also $Q'$ has $b_x<1$, so that piece is impossible.
+
+\paragraph{The $c$ coordinate.}
+Only $Q''$ remains. Now $b_x<2.375$ implies $\phi<0.6875$.
+At $x$ the projected low rule and at $z$ the high rule give
+\[
+ c_x+c_z\ge W(a_x-2,b_x-2)-1+W(a_z-2,b_z-2)
+                  =2W(\eta,\phi)-1 .
+\]
+By \eqref{geom:ccap} the sum is strictly larger than $2\chi$.
+This is impossible since $c_x<1$ and $c_z<3$.
+\end{proof}
+
+\subsection{The remaining midpoint comparisons}
+
+Use Lemma~\ref{geom:ceilmiddle} with the following changes.
+The lower bound $w>-0.4$ leaves the low range shorter than
+two. For one high endpoint and a low center with $w_y\ge0$ the only possible
+outer equation remains the real midpoint. For two high
+endpoints and a low center the only possible equation remains
+the positive wrap. The contradiction at an ordinary low center
+uses \eqref{geom:largerfull} as before. In $\widehat Z_j$ the
+upper strip proof still applies. Indeed its active $\omega>0.88$
+gives $W(\omega,t)<1.912$ for $0\le t<1$, and the sum bound
+on the deeper high endpoints needs only their upper bound three.
+
+For three low points in one $\gamma$-interval, opposite endpoint
+lifts in \eqref{geom:largeroffset} have sum in the projected
+coordinate at least $1.868$, while $2\tau_y-2<1.868$.
+Thus a defect of $-2$ remains impossible. The proof for the other
+defects and for crossing two intervals is unchanged.
+The part $h\ge0.066$ has just the ordinary width-one bound,
+also at all new negative points. Restrictions on the projected
+inputs there preserve the potential inequality.
+At the final cut, the two checks with a signed coordinate still
+work since $3.249<4-0.4$ and $3.0625<4-0.4$. The other
+terminal arguments from Section~\ref{geom:ceilsec} use
+unchanged cuts and ordinary low windows in the indicated
+ranges. This proves the midpoint properties required for the
+whole recursion, with the same exponential bound on potentials.
+
+\subsection{Lower integration along the projected coordinates}
+
+Put $S=10^9$, $D=10^6$, $K=2000$ and
+$\mu_6=\lambda_6+10^{-9}$. As in CE, a slice of dimension
+$j-1$ taken in a block of dimension $j$ has comparison in
+units of $c_0\mu_6^j$, with a common constant $c_0>0$.
+For the next calculation express the profile values as
+millionths of $S$. Let $p(t)$ be piecewise linear with the
+following values at $t=i/20$, in order, in thousandths:
+\[
+\begin{gathered}
+209,270,336,406,480,556,634,714,795,867,933,\\
+992,1044,1089,1127,1158,1185,1207,1226,1242,1250 .
+\end{gathered}
+\]
+The final witness satisfies
+\begin{equation}\label{geom:fixedprofile}
+ \frac{X(v,t)}{S}\ge p(t)+0.07(1-v)(1-t)
+ \quad (0\le v\le1,\ 0\le t\le1^-),\qquad
+ \frac{R}{\mu_6 S}\ge1.425 .
+\end{equation}
+The minimum gap in the profile at the knots, multiplied by $S$,
+is $1424102$. Both sides are bilinear on each rectangle.
+
+Let $I_i=[i/K,(i+1)/K)$, indexing nonnegative cells from zero.
+An initial row indexed by the parameter cell $I_i$ has entries
+\[
+ P_{ij}=\left\lfloor D\left(p(j/K)
+       +0.07\left(1-\frac{i+1}{K}\right)
+                \left(1-\frac{j+1}{K}\right)\right)\right\rfloor
+         \quad (0\le j<K).
+\]
+These are lower bounds by monotonicity of each summand in its
+own argument. For \emph{all} rows below extend the entries by
+$1425000$ at $K\le j<2K$. This is the value reserved for the
+free input by \eqref{geom:fixedprofile}. The extended entries
+are used only where the restrictions stop before a further
+coordinate is examined.
+
+For a row $L$ and an interval $[A,B)$ define
+\[
+ \mathcal I(L;A,B)=
+ \max\left(0,\left\lfloor\frac{500}{561K}
+      \sum_{\substack{0\le j<2K\\I_j\subset[A,B)}} L_j
+      \right\rfloor-1\right).
+\]
+Use the empty sum for $B\le A$. The two lifts give the factor
+$2/4$ and the earlier dimension contributes $1/\mu_6$, here
+rounded down by using $0.561$ in place of $\mu_6$.
+The subtraction of one millionth covers all boundary losses in
+a row. Indeed at fixed parameter their total length is below
+$10^{-12}$, and the entries used are bounded by $2D$.
+One can first impose all restrictions on the integration
+domain and then insert the prescribed lower values at each
+surviving point. Thus the argument uses no upper estimate on
+the actual measure of a removed slice.
+
+For a parameter cell $I_i$ and the next low coordinate in
+$I_j$, use
+\[
+ A_{ij}=\frac{5K+15j-i+15}{10K}-1,\qquad
+ B_{ij}=\frac{5K+15j-i-1}{10K}.
+\]
+These are the maximum bottom and minimum top of the ordinary
+low window on the rectangle. The cell procedure ignores any
+negative lower limit by using only nonnegative indices.
+The following rows integrate from inside to outside.
+Only entries reached by the next integration are used as
+lower bounds.
+
+\paragraph{The $\chi$ and $\phi$ integrations.}
+For $i<1500$ indexing $\eta$ and $j<K$ indexing $\phi$, use
+\[
+ C_{ij}=
+ \begin{cases}
+  \mathcal I(P_j; A_{ij},B_{ij}-0.5)&j<1375,\\
+  P_{ij}&j\ge1375 .
+ \end{cases}
+\]
+The first range uses \eqref{geom:ccap}, since $1375/K=0.6875$.
+Next, for $i<1500$ indexing $\sigma$ and $j<K$ indexing $\eta$,
+use
+\[
+ E_{ij}=
+ \begin{cases}
+ \mathcal I(C_j; A_{ij},\min(B_{ij},1.5j/K-0.0395))& j<1500,\\
+ \mathcal I(P_j; A_{ij},\min(B_{ij},1.5j/K+0.439))& j\ge1500 .
+ \end{cases}
+\]
+These are precisely the two cases of \eqref{geom:bcap} with
+$\sigma<0.75$, taking lower bounds over the parameter cells.
+
+\paragraph{The $\eta$ and $\sigma$ integrations.}
+Use $i<934$ for $\tau$ and $j<1900$ for $\sigma$. Set
+\[
+ T_{ij}=
+ \begin{cases}
+ \mathcal I(E_j; A_{ij},1.5j/K-0.04475)&j<1500,\\
+ \mathcal I(P_j; A_{ij},1.5j/K+0.3725)&j\ge1500 .
+ \end{cases}
+\]
+Both displayed tops are below $B_{ij}$, and in the second row
+\eqref{geom:bcap} is automatic. Finally put
+\begin{equation}\label{geom:series}
+ G_i=\mathcal I\left(T_i;
+       \frac{43(i+1)}{30K}-0.46,\quad
+           0.2495+\frac{1.5i}{K}\right)\qquad(0\le i<934).
+\end{equation}
+The lower endpoint uses $w>(\tau-0.6)/1.5$ from
+\eqref{geom:largerfull}, whence
+$W(w,\tau)-1\le43\tau/30-0.46$.
+The upper endpoint uses \eqref{geom:scap} and lies strictly
+below $W(w,\tau)$. The cutoff $934/K$ equals $0.467$.
+With $g(t)=G_i/D$ on $I_i$ in this range and zero elsewhere,
+$Sg(\tau)$ is therefore a lower comparison for the restricted
+slice of $T_{j-1}(w)$ at $\tau$, before the two lifts of $t$.
+Here $j$ denotes dimension again. In particular every factor
+$1/2$ in the integration is accompanied by a pair of lifts.
+A slice with one representative would contribute a factor $1/4$.
+
+The sequence in \eqref{geom:series} has minimum $190$, maximum
+$256895$ and sum $51191730$. As additional checks, the sums of
+the prefix sums up to and including each column $j<K$, over
+all rows and columns, are $870655599433931$ for $C$ and
+$477431349399830$ for $E$.
+
+\subsection{The high credit and interpolation}
+
+On the high side put $w_{\rm out}=2+r$, $z=0.5-0.1r$,
+and let $u$ be the raw outer cut at $r$. Use the nondecreasing
+convex functions
+\begin{align*}
+ H(v)&=\frac{S v_+^2(0.97865+0.95v_+/3)}
+                   {4\cdot1.5\cdot0.561},\\
+ J(v)&=\frac{S}{3\cdot0.561}
+             \int_0^{0.467}(v-t)_+g(t)\,dt,\\
+ L(v)&=H(v-0.467)+J(v).
+\end{align*}
+The extra term in the \emph{undivided} high output is at least
+\begin{equation}\label{geom:fullcredit}
+                   L(z)-L\big(z+1.5\min(u,0)\big).
+\end{equation}
+For $u<0$, fix $\tau$ in \eqref{geom:largerfull} and integrate
+over $w\in[u,0)$ with $\tau<z+1.5w$. The available length is
+$((z-\tau)_+-(z+1.5u-\tau)_+)/1.5$. For $\tau<0.467$,
+multiply by $Sg(\tau)/(2\mu_6)$ and integrate to obtain the
+$J$ contribution after lowering the rate factor. For
+$\tau\ge0.467$ use the affine right side of
+\eqref{geom:negcap}, now valid on
+$[-0.1,0]\times[0.467,0.60]$ with minimum gap $179248/S$.
+In this range $w>(0.467-0.6)/1.5>-0.1$. The affine
+value at $0.467$ is $0.97865$, yielding the $H$ term as in
+\eqref{geom:partneg}. If $u\ge0$ both contributions vanish.
+
+At each knot, round down each of the $H$ and $J$ differences
+separately. In integer units let $q=Dv$. To evaluate the
+$J$ difference use
+\[
+ T(q)=\sum_{i=0}^{933}G_i\big((q-500i)_+^2-(q-500(i+1))_+^2\big).
+\]
+For $v,v'$ the two arguments of $L$ in \eqref{geom:fullcredit},
+the required integer is
+$\lfloor (T(Dv)-T(Dv'))/3366000000\rfloor$.
+The arguments have integer scaled values on both grids.
+
+For the high output the jump at $u=0$ is nonpositive, since
+$X(r,0)\ge211157352$ and
+\[
+ \frac{1.5 L'(z)}{S}
+ \le \frac{2(0.97865)(0.133)+0.95(0.133)^2}{4\cdot0.561}
+       +\frac{51191730}{2\cdot0.561\cdot KD}<0.15 .
+\]
+The derivative of $L$ is continuous. On $u<0$ the subtracted
+term is convex along each coordinate. The upper bound on
+the additional positive second derivative of the divided
+output in the slice variable is
+\[
+ S(0.1)^2\left(
+   \frac{2(0.97865)+1.9(0.133)}{16\cdot1.5\cdot0.561}
+         +\frac{0.3}{12\cdot0.561}\right)<0.003S .
+\]
+There is no additional positive curvature in the parameter
+variable.
+
+For the exchange in \eqref{geom:largeroffset} use
+$X(w,\tau)/S\ge 1.258+0.39(\tau-1)$ on the rectangle
+$[0.88,1]\times[0.76,1^-]$ with minimum gap $160209/S$.
+Indeed $h<0.066$ implies $w>0.88$ and the new lower edge
+exceeds $0.768$. In \eqref{geom:tailbill} replace $0.10$ by
+$0.132$, $1.256$ by $1.258$ and $0.175$ by $0.195$. Use
+zero charge at $h\ge0.066$. The same jump proof applies since
+the maximum of $X(w,1^-)$ on this rectangle is $1260300949$
+and $M\ge1.4S$. With the strip on cut~0 absent, the profile
+allowance is now
+\[
+ \frac{(2.0925+0.003)S}{8\cdot1000^2}
+ +\frac{0.0085S}{8\cdot100^2}=\frac{5891}{16}.
+\]
+
+\subsection{The simultaneous comparison}
+
+In the chord estimate for $\widehat Z_j$ use the same $P,x,y$
+as in Section~\ref{geom:ceilsec}. The core deduction is zero.
+The chord floor is $2549$, of which we take $2540$. The knot
+gap times $S$ in CE~(10c) is $12526008$. The right-hand
+charge before multiplying by $203/200$ is $103563$, giving
+$105117$ after scaling and rounding up. The high removal
+charge with factor $41/40$ is $13916$. The two corresponding
+knot gaps are at least $1719291488/10^{12}$ and $2346391/S$.
+For $Q''$ the profile gap is $9136777/S$, and we take $5750$
+of the floor $5787$.
+
+The same 40 updates, including the subtractions $450$ and
+$320$, give
+\[
+\begin{array}{lr@{\qquad}lr}
+ R&801769226&M&1429731689\\
+ \text{CE (10a)}&597220&\text{exchange sum}&186628273341\\
+ \text{negative sum in }X&759561907442&
+       \text{negative row in }Z&3521037274\\
+ \text{part from }J\text{ in }X&347023860893&
+       \text{part from }J\text{ in }Z&1565501701
+\end{array}
+\]
+The profile bounds $2S,1.7S,0.12S$ and the one-sided checks
+of CE~(12) hold. The margins are $611,722,931$. With
+$166000001$ boundaries in the narrow bands of cut~0, their
+lost length is below $4\cdot10^{-14}$. The previous allowance
+of ten for gaps and rates still suffices. Taking out the
+separate trim leaves a surplus above $232$, since
+\[
+ \min\{611-5891/16-1/2,\ 931-25625/96\}-10=3717/16.
+\]
+
+To start the induction one can take $c_0=10^{-28}$.
+For each dimension $j\le9$ the ordinary blocks, their high-input
+variants and the free sets have lower bound $32^{-j}$ on
+their required slices or on their total free volume, respectively.
+Here required slices omit the boundary gaps. Indeed the initial
+sets of CE have this bound. In a high slice take the interval
+$[2.2,3)$ of the input. In an ordinary low slice the projected
+length before gaps is at least $0.4$, with two lifts, so one
+side of the cut at $1$ has length at least $0.2$. In
+\eqref{geom:largeroffset} and on the active part of
+$\widehat Z_j$ the free row alone suffices. The gaps remove
+less than $10^{-12}$ at fixed index. In the construction of
+$F_j$ for $j\ge5$, the two outer coordinates may both lie
+in $[2,3)$ on $H$, with no high removal. These estimates
+give the claimed induction with factor $1/32$ and dominate
+all initial profile claims, including the active strip in
+$\widehat Z_j$.
+
+The extra contribution \eqref{geom:fullcredit} is used for the
+first time in updating from dimension nine to ten. The deepest
+restricted slice uses $T_{j-5}$ with $j\ge9$. From these
+initial bounds the simultaneous induction, the comparison on
+retained integration domains and the integer transfer of CE
+apply as in Sections~\ref{cl:high} and~\ref{geom:ceilsec}.
+This proves Theorem~\ref{geom:nested}.
+
+Run \texttt{nested\_replay.sh} to check both integer computations
+against the saved results in \texttt{nested\_witness.json}.
+The comparison includes all 934 entries of \eqref{geom:series}.
+The separate linear check \texttt{verify\_nested.py} tests
+210 implications. The twelve results in \texttt{Nested.lean}
+and \texttt{NestedMixed.lean} include the successive mixed
+contradiction under explicit branch and induction assumptions.
+Geometric membership, the volume induction and the transfer to
+integers are written arguments.

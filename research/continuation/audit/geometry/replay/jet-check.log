@@ -1,0 +1,26 @@
+Polynomial.X_sub_C_pow_dvd_iff.{u} {R : Type u} [CommRing R] {p : R[X]} {t : R} {n : ℕ} :
+  (X - C t) ^ n ∣ p ↔ X ^ n ∣ p.comp (X + C t)
+Polynomial.le_rootMultiplicity_iff.{u} {R : Type u} [Ring R] {p : R[X]} (p0 : p ≠ 0) {a : R} {n : ℕ} :
+  n ≤ rootMultiplicity a p ↔ (X - C a) ^ n ∣ p
+Polynomial.count_roots.{u} {R : Type u} {a : R} [CommRing R] [IsDomain R] [DecidableEq R] (p : R[X]) :
+  Multiset.count a p.roots = rootMultiplicity a p
+Polynomial.card_roots'.{u} {R : Type u} [CommRing R] [IsDomain R] (p : R[X]) : p.roots.card ≤ p.natDegree
+Multiset.toFinset_sum_count_eq.{u_1} {ι : Type u_1} [DecidableEq ι] (s : Multiset ι) :
+  ∑ a ∈ s.toFinset, Multiset.count a s = s.card
+Multiset.sum_count_eq_card.{u_1} {ι : Type u_1} [DecidableEq ι] {s : Finset ι} {m : Multiset ι} (hms : ∀ a ∈ m, a ∈ s) :
+  ∑ a ∈ s, Multiset.count a m = m.card
+Finset.sum_le_sum_of_subset.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [AddCommMonoid M] [Preorder M]
+  [CanonicallyOrderedAdd M] {f : ι → M} {s t : Finset ι} (h : s ⊆ t) : ∑ x ∈ s, f x ≤ ∑ x ∈ t, f x
+Finset.sum_le_sum_of_subset_of_nonneg.{u_1, u_5} {ι : Type u_1} {N : Type u_5} [AddCommMonoid N] [Preorder N]
+  {f : ι → N} {s t : Finset ι} [AddLeftMono N] (h : s ⊆ t) (hf : ∀ i ∈ t, i ∉ s → 0 ≤ f i) : ∑ i ∈ s, f i ≤ ∑ i ∈ t, f i
+Multiset.count_eq_zero.{u_1} {α : Type u_1} [DecidableEq α] {s : Multiset α} {a : α} : Multiset.count a s = 0 ↔ a ∉ s
+Polynomial.natDegree_sub_le.{u} {R : Type u} [Ring R] (p q : R[X]) : (p - q).natDegree ≤ max p.natDegree q.natDegree
+Polynomial.hasseDeriv_comp.{u_1} {R : Type u_1} [Semiring R] (k l : ℕ) :
+  hasseDeriv k ∘ₗ hasseDeriv l = (k + l).choose k • hasseDeriv (k + l)
+LinearMap.congr_fun.{u_1, u_5, u_8, u_11} {R : Type u_1} {S : Type u_5} {M : Type u_8} {M₃ : Type u_11} [Semiring R]
+  [Semiring S] [AddCommMonoid M] [AddCommMonoid M₃] [Module R M] [Module S M₃] {σ : R →+* S} {f g : M →ₛₗ[σ] M₃}
+  (h : f = g) (x : M) : f x = g x
+Polynomial.taylor_coeff.{u_1} {R : Type u_1} [Semiring R] (r : R) (f : R[X]) (n : ℕ) :
+  ((taylor r) f).coeff n = eval r ((hasseDeriv n) f)
+Polynomial.taylor_taylor.{u_1} {R : Type u_1} [CommSemiring R] (f : R[X]) (r s : R) :
+  (taylor r) ((taylor s) f) = (taylor (r + s)) f

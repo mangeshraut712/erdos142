@@ -1,0 +1,321 @@
+\section{Clipping the high input in the three-term construction}
+\label{cl:high}
+
+The mixed comparison for the envelope in CE~(5c) uses the
+least possible third coordinate at the high endpoint. Its two
+bounds $v\ge U(b)$ and $\sigma_z\ge D(v)$ can both be tight.
+We cut away points close to both boundaries and change the
+envelope on the low part. This permits extra low points while
+charging a volume that is quadratic in the thickness of the cut.
+The new calculation includes all the changes through
+Section~\ref{geom:negsec}.
+
+\begin{theorem}\label{cl:bound}
+Set $\lambda_4=560684/10^6$. For all sufficiently large integers
+$N$ one has
+\[
+ r_3(N)\ \ge\
+ N\exp\left(-\sqrt{8\log(1/\lambda_4)}\sqrt{\log N}\right),
+ \qquad
+ 2.1514605495<\sqrt{8\log(1/\lambda_4)}<2.1514605496 .
+\]
+\end{theorem}
+
+\subsection{The two changes at the terminal cut}
+
+Use the circle of circumference four, with probability measure.
+In the final construction of $F_{d+1}$, the high input is
+$\widehat Z_d$ and the low input is $Z_d$. The first three
+coordinates from outside to inside are $w,t,s$. As before write
+\[
+ U(b)=0.676+1.169b,\quad V(v)=0.564+1.414v,\quad
+ D(v)=(V(v)-1)_+,\quad \sigma=s\bmod 2\in[0,2).
+\]
+For points of $H$ use $b=w-2$, $v=t$ with the actual
+representatives, so $v\ge U(b)$. When $b\ge-1/2$ and $v<1$,
+remove the points with
+\begin{equation}\label{cl:drop}
+ \sigma<D(v)+J(b,v),\qquad
+ J(b,v)=\big(0.055-0.65D(v)-0.28(v-U(b))\big)_+ .
+\end{equation}
+If $J>0$, then $0.0915\le v<0.37$ and $D(v)+J<0.085$.
+Here $\widehat Z_d$ is on an ordinary low slice. This removal
+is made only in the construction of the unrestricted block.
+There is no change in the input family itself.
+
+On the low part keep both deletions of
+Section~\ref{geom:shape}, including its \emph{original} 31 rows.
+Also keep $Q$ and $Q''$, the latter with the same two forms
+as in Section~\ref{geom:third}. For $Q_+,Q'$ and the potential
+$\Phi$ replace the envelope in CE~(5d) by the following one.
+At a knot $p$ of Table~\ref{cl:planes}, write
+\[
+ R_p(r,a)=\max_{(A,B,C)\text{ at }p}(A+Br+Ca),\qquad
+ E_p(r,a)=\max(D(a),R_p(r,a)).
+\]
+Interpolate the \emph{values} of $E_p$ affinely between successive
+knots in $p$. In particular each $E_p$ is convex in $(r,a)$.
+The two added parts have $w=2+r$, $0\le r,a<1/2$,
+$U(r)-1\le a<U(r)$, $a=t\bmod 2$ and $\sigma<1$.
+The ordinary $Z_d(r)$ slice at $a$ is used. With $q=V(a)-\sigma$,
+$h=1+a-U(r)$, $\nu=10^{-6}$, the remaining conditions are
+\begin{align*}
+ Q_+:\quad & t=a,\quad h\ge W(r),\quad E_0(r,a)\ge \sigma+\nu,
+      \quad\text{both lifts of }s,\\
+ Q':\quad & t=2+a,\quad s=\sigma,\quad
+       E_p(r,a)\ge \sigma+\nu,\quad p\ge q/2+\nu
+       \quad\text{for some }p\in[0,1/2].
+\end{align*}
+All members of $Y=L\cup Q\cup Q_+\cup Q'\cup Q''$ keep their old
+coordinate ranges. The two pieces above miss $H$ by the same
+inequalities $a<U(r)$ and $\sigma<V(a)$ as before.
+The opposite choices of lifts and the cut in $h$ ensure disjointness
+from the other low pieces. The existential condition is a finite
+union of feasibility tests for two affine inequalities in one
+variable, so all sets remain Borel.
+
+\input{GATE_TABLE.tex}
+
+\subsection{Exact inequalities for the new envelope}
+
+\begin{lemma}\label{cl:transfer}
+The following statements hold with the displayed rows in real units.
+\begin{enumerate}
+ \item On $Y$ with $a<1$, positivity of $E_p(r,a)-\sigma$ requires
+ $r,a<1/2$. On the polygon
+ \[
+ P=\{(r,a):0\le r,a\le1/2,\quad a\ge U(r)-1\}
+ \]
+ we have $E_p\le\min(0.563999,V(a)-p)$. The absolute values of
+ the slopes in $p$ on $P$ are less than two.
+ \item If $0.44\le a\le1/2$, $0\le r\le1/2$ and
+ $1.169r\le a-0.176$, then $E_p(r,a)\le D(a)$.
+ \item Suppose $0\le r\le1/2$, $a\ge\max(0,U(r)-1)$,
+ $a+0.3r\le0.68$, $b\ge-r$, $U(b)\le v\le1-a$.
+ For every knot $p$,
+ \begin{equation}\label{cl:mirror}
+ 2R_p\left(\frac{r+b}{2},\frac{a+v}{2}\right)+2\nu
+ \ \le\ E_p(r,a)+D(v)+J(b,v).
+ \end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We give details of a rational linear certificate. Every inequality
+is put in the form that a constant plus a linear combination of
+$r,a,b,v,S,T$ is nonnegative. The two last variables are epigraph
+heights. The files use $t,s,u$ in place of $a,S,T$. All tests
+use unrounded integers after clearing denominators.
+
+For the first assertion compare each form to both ceilings on $P$.
+The two other competitors $0,V(a)-1$ satisfy them directly.
+For each ordered pair of consecutive knots $p,p'$ impose
+$S\ge D(a)$ and $S\ge R_p(r,a)$. For every form $\ell$ at $p'$
+test
+\[
+ S+2|p-p'|-\ell(r,a)\ge\nu .
+\]
+The contribution of $D$ itself to the difference is nonpositive
+when compared to $S$. For the support condition at $r\le1/2$,
+$1/2\le a\le1$, compare every form to $V(a)-1$. The same test
+on the polygon in part 2 proves that part.
+
+On $r\ge1/2$ the first deletion gives $a\ge t_0(r)$ and
+the second gives $\sigma\ge D(a)$ and $\sigma$ at least every
+one of the original 31 forms. For each of the 12 segments of
+$t_0$ including the final segment to $r=1$, take $r$ between
+its endpoints and $t_0(r)\le a\le1$. Impose those same lower
+bounds on $S$ and test $S\ge\ell(r,a)$ for each new form.
+This is sufficient at all knots and hence between knots. At
+$r=1/2$ the strict left bound in the definitions of the additional
+pieces leaves only the right-hand rule.
+
+Finally $D(v)+J(b,v)$ is the maximum of four affine functions.
+With $d=1.414v-0.436$ and $j=0.055-0.28(v-U(b))$ these are
+$0,d,j,j+0.35d$. In part 3 impose that $T$ majorizes these four
+values, and that $S\ge\max(0,V(a)-1,R_p(r,a))$.
+For each row the test is
+\[
+ S+T-2A-B(r+b)-C(a+v)\ge 2\nu .
+\]
+It is sufficient because we may set $S,T$ equal to their least
+allowed values.
+
+The numbers of tests in order of ceiling, height, slope, left,
+inactivity, right and transfer are
+$49,49,85,49,49,588,49$. For every target coefficient vector
+$c$ the certificate gives an identity $c=\sum_i\lambda_i c_i$
+with $\lambda_i\ge0$, where the $c_i$ are the premise rows and
+the constant one. The file \texttt{gate\_duals.json} lists the
+nonzero multipliers as triples of a zero-based index, numerator
+and denominator. In the order specified in
+\texttt{gate\_duals.py}, the 918 equalities use 3362 such triples
+with numerators and denominators of at most 79 bits. Multiplying
+each row by the indicated fraction and adding gives the target
+in every coordinate. This verification uses no optimization
+oracle. A separate infeasibility check of all the negations gives
+the same answers. In addition, \texttt{GateCore.lean} proves the
+soundness of the integer checker, and \texttt{GateClosed.lean}
+proves all 918 implications over real variables by kernel
+reduction after clearing denominators. The translation from
+the geometric assertions to the rows is a written step.
+\end{proof}
+
+\subsection{The potential}
+
+The comparisons within $H$ and the exclusion of two high endpoints
+with a low center use restrictions of the earlier argument.
+The high additive separation and the comparison for $x\in L$ also
+persist. In the latter case $r_y\ge1/2$, so part 1 of
+Lemma~\ref{cl:transfer} makes every new hinge zero at the center.
+Within $Y$, if a new hinge is positive at $y$ then $a_y<1/2$
+and $a_x+a_z=2a_y<1$. At all three points the window of width one
+for $\sigma$ has affine top $V(a)$, so
+$\sigma_x+\sigma_z=2\sigma_y$. Convexity of the new hinge follows.
+The support and curvature arguments for the deeper term $\Theta$
+remain valid. In particular its right-hand support test still
+uses the original deletion, and its argument involving $x\in Q'$
+uses only $2q_y\le q_x\le1$.
+
+For the mixed case with $x\in Q\cup Q_+$ take $z$ high and $y$ low.
+If a new hinge is positive at $y$, the identities in the proof
+of Lemma~\ref{geom:separation} give
+\[
+ r+b=2r_y,\qquad a+v=2a_y<1,\qquad v\ge U(b).
+\]
+Here $r=r_x$, $a=a_x$ and $b=w_z-2$, $v=t_z$.
+They imply $a_y\ge0.176+1.169r_y$, so part 2 of
+Lemma~\ref{cl:transfer} gives $a_y<0.44$. In particular $v<0.88$
+and we may use the ordinary low window inside the high input.
+The third-coordinate identity is again real by those windows.
+We have $b\ge-r>-1/2$ and \eqref{cl:drop} supplies
+$\sigma_z\ge D(v)+J(b,v)$. Also $a+0.3r\le0.68$ by the first
+knot of Section~\ref{geom:shape} for $Q$ and by $a<1/2$ for $Q_+$.
+By convexity of $D$, \eqref{cl:mirror} holds with $R_p$ replaced
+by $E_p$ if the margin is dropped. Interpolation gives that
+comparison at every $p$. Subtracting the third-coordinate identity
+proves
+\[
+ 2(E_p(r_y,a_y)-\sigma_y)_+
+       \le (E_p(r,a)-\sigma_x)_+ .
+\]
+At $p=0$ with positive left side we retain $2\nu$ of slack,
+since the active branch then comes from $R_0$. If the left side
+vanishes and $x\in Q_+$, the right side at $p=0$ is at least
+$\nu$ by membership. Thus the two comparisons in CE~(8a) hold.
+
+For $x\in Q'$ the mixed congruences force $2q_y\le q_x$ as
+in CE. At $x$ the nearest $10^{-8}$-mesh point to a witness
+gives a hinge of height at least $0.9\nu$ at a parameter exceeding
+$q_x/2+0.9\nu$ by the slope estimate. Every positive term at $y$
+has parameter below $q_y$ by the ceiling. The finite exponential
+sum of CE~(5e) therefore still dominates the old terms. For
+$x\in Q''$ inequality \eqref{geom:thirdgain} in turn dominates
+the preceding terms by the same choice of a sufficiently large
+coefficient. The bound on the potential grows by at most a fixed
+factor per step apart from the additive dimension term.
+
+\subsection{Cost and comparison}
+
+Let $\mu_4=\lambda_4+10^{-9}$ and $S=10^9$ as in CE. In this
+subsection $S$ again denotes the integer profile scale.
+In the final comparison we have
+\begin{equation}\label{cl:majorant}
+ X(v,z)/S\le P_0(v,z)=0.29-0.07v+1.56z
+ \quad(0.09\le v\le0.37,\quad 0\le z\le0.085).
+\end{equation}
+The least slack at profile knots is $5687633/S$ and the bound
+extends by bilinear interpolation.
+
+For the removed volume we must subtract a comparison integrand
+on the omitted portion, since a lower comparison on the full
+slice gives no upper estimate on its actual loss. At $v$ in
+\eqref{cl:drop} with $J>0$, the comparison for $Z_d(b)$ is the
+ordinary integral using $X(v,\sigma)$ and the free input. First
+restrict that integral to the surviving part, then bound it
+below by the full comparison minus the comparison on the omitted
+interval. This is the argument of CE~(10b) with only one $t$
+representative and two $s$ representatives. The free part is
+unaffected. The divisor is $4^3/2=32$ and the earlier dimension
+gives the factor $1/\mu_4$, which we enlarge to $1/\lambda_4$.
+
+Write
+\[
+ v_0=0.0915,\quad \beta=0.436/1.414,\quad
+ A_0=0.055,\quad K=0.28,\quad L=0.65,\quad
+ f(v)=A_0-LD(v).
+\]
+Use $d=v-U(b)$ so that the absolute Jacobian in $b$ is $1/1.169$.
+For $v_0\le v\le v_3=\beta+A_0/(1.414L)$ the relevant interval
+in $d$ is $[0,m(v)]$, where
+$m(v)=\min(v-v_0,f(v)/K)$. The cap $v-v_0$ is the restriction
+$b\ge-1/2$. The upper charge is
+\begin{equation}\label{cl:charge}
+ \frac{S}{32\cdot1.169\lambda_4}
+ \int_{v_0}^{v_3}\int_0^{m(v)}\int_{D(v)}^{D(v)+f(v)-Kd}
+            P_0(v,z)\,dz\,dd\,dv .
+\end{equation}
+The inner two integrals reduce, with $m=m(v)$ and $f=f(v)$, to
+\[
+ m\left((f-Km/2)P_0(v,D(v))
+       +0.78\left(f^2-Kmf+(Km)^2/3\right)\right).
+\]
+This is cubic on each interval cut out by
+$v_0,v_0+A_0/K,\beta,v_3$, in that order. For an interval
+$[i,j]$ use its length times the endpoint values and four times
+the midpoint value, all divided by six. The three integrals are
+\[
+ \frac{327081271}{1505280000000},\qquad
+ \frac{42016675555041}{1279613440000000000},\qquad
+ \frac{11248223767}{324382007040000}.
+\]
+The ceiling of \eqref{cl:charge} is $13579$.
+
+\paragraph{Final witness.}
+Keep the same 40 simultaneous updates as in
+Section~\ref{geom:negsec}, changing the rate throughout.
+In the scalar update and the last evaluation subtract $13579$,
+and use Table~\ref{cl:planes} for CE~(10a) only.
+The old right-hand deletion still uses its old upper charge.
+The piecewise linear lower envelopes on the $1/10000$ grid in
+CE~(10a) use the new panel minima, and the needed segment
+inequalities are checked again on every admissible cell. All
+other updates, including the strip credits $2500$ and $5800$,
+are unchanged. The integers are
+\[
+\begin{array}{lr@{\qquad}lr}
+ R&801837031&M&1430105069\\
+ Q'\text{ cells}&39530464547 &Q_+\text{ cells}&1746591941\\
+ \text{low addition}&587161 &\text{right removal}&103582\\
+ \text{strip sum}&4028160689 &\text{fourfold core cost}&1270852044\\
+ \text{negative rectangle minimum}&1043991312 &
+     \text{fourth height slack}&1277372
+\end{array}
+\]
+The quadratic cap for the right-hand removal has minimum
+knot gap $99801200/10^{12}$. The two one-sided grid profile
+margins and the scalar margin are $542,630,846$. The three
+profiles satisfy the original size, slope and transition tests.
+The new charge uses no quadrature approximation. After the CE
+interpolation and quadrature losses, the negative-strip loss
+and the old rate and gap allowance, the minimum remaining surplus
+is greater than $158$, since
+\[
+ \min\{542-149399/400-104000/839817,\ 846-25625/96\}-10>158.
+\]
+The induction with $c=10^{-13}$ therefore gives
+$|F_j|\ge c\mu_4^j$. Its order and initial estimates are those
+of Section~\ref{geom:negsec}. At the scalar step one uses the
+stronger restricted integral comparison for both deleted regions,
+whose coordinates are disjoint. The terminal cut is used at every
+stage giving an unrestricted output. The transfer in
+Section~\ref{geom:sec} with $\mu_4>\lambda_4$ proves
+Theorem~\ref{cl:bound}. The decimal bounds use the rational
+series estimate of CE, \S11.
+
+The certificate directory contains \texttt{gates.json} with the rows
+and \texttt{gate\_volume.json} with the final state. The computation of
+\eqref{cl:charge} also uses the cubic $3/8$ rule independently
+on each of the three nested intervals. The signed integer
+computations of the two volume programs agree. This proves
+a one-sided estimate subject to the written geometric argument.
+No reverse bound on the integer maximum follows.

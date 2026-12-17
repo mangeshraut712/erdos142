@@ -1,0 +1,280 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\newcommand{\E}{\mathbb E}
+\newcommand{\e}{\mathrm e}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\poly}{\mathcal A}
+\newcommand{\ind}{1}
+\title{Keeping the progression penalty in interval counting}
+\author{Private research note for critical review}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Question.} Can the previous pressure upper bound be improved
+by paying for the progressions still present in the sets it counts?
+We retain that penalty to within an additive power saving relative to
+$r_k(N)$. Its leading term remains unevaluated. We also reduce the original
+linear test to a family of rational tests on short lists.
+
+Fix $k\ge3$, put $h=k-1$, and let $e(B)$ count increasing nonconstant
+$k$-term progressions in $B\subseteq[N]$. Write $r=r_k(N)$,
+$M_d=\max_{\Delta(B)\le d}|B|$ for the induced maximum degree cutoff,
+$\HH(p)=\sum_i h_2(p_i)$ for the sum of binary entropies in nats, and
+$\poly(p)=\sum_F\prod_{i\in F}p_i$ over progressions. Define
+\[
+ P(t)=\log\sum_B\exp(-e(B)/t),\qquad
+ C_t=\max_B (|B|-e(B)/t).
+\]
+The constants below may depend on $k$. As $t\to\infty$, uniformly for
+every integer $N\ge1$, with $c=1/(400h^2)$,
+\begin{equation}\label{main}
+ 0\le P(t)-\max_{p\in[0,1]^N}
+ \big(\HH(p)-\poly(p)/t\big)\ll_k r t^{-c}.
+\end{equation}
+The lower bound follows by the entropy variational identity applied to a
+product law. No assumption on density drops is used.
+
+\paragraph{Inputs.} We use the written dilation and weighted estimates from
+\texttt{small\_sets.tex}, the sparse tree from \texttt{SPARSE\_COUNTING.tex},
+and the layer recursion and sampling argument from the accompanying
+\texttt{pressure17} note. For every fixed $\nu>0$ and integers $d'\ge d$,
+\[
+ M_{d'}\ll_{k,\nu} M_d((d'+1)/(d+1))^\nu.
+\]
+In particular $M_{\lceil t^a\rceil}\le r t^{o(1)}$ for fixed positive $a$,
+uniformly in $N$. Also
+$(1-1/k) M_{\lfloor t\rfloor}\le C_t\le M_{\lfloor t\rfloor}$ for $t\ge1$,
+by the degree sum and deleting sites of degree greater than $t$.
+All statements using these inputs are mathematical deductions on paper.
+
+\newpage
+\section*{1. Keeping almost all the weighted mass on sparse pieces}
+Let $W(z,u)=\sum_B z^{|B|}u^{e(B)}$ and $Z(z)=W(z,0)$ with $0^0=1$.
+We will use, for $t\ge1$ and $0<z\le1$,
+\begin{equation}\label{tails}
+ \log W(z,\e^{-1/t})\ll_k M_{\lfloor t\rfloor}\sqrt z .
+\end{equation}
+Thin a random set $X$ independently at rate $a=t^{-1/h}$ to obtain $Y$.
+The inequality $h_2(ax)\ge a h_2(x)+ax\log(1/a)-ax$ follows by
+$-(1-x)\log(1-x)\le x$. Apply it to the successive conditional probabilities
+of $X$ as in the previous note. Since $a^k=a/t$, the variational identity
+and the layer recursion give
+\[
+ a\log W(z,\e^{-1/t})\le\log W(\e az,\e^{-1})
+ \le\sum_{i\ge0}\log Z(\e az\e^{-i}).
+\]
+Use the weighted lemma with tolerance $1/2$ and
+$D_i=\lceil K_k t z^{-h}\e^{ih}\rceil$, with $K_k$ sufficiently large.
+Then $\sigma_i=(\binom k2/D_i)^{1/h}\asymp_k az\e^{-i}$ is sufficiently
+small and the logarithm at index $i$ is $O_k(M_{D_i}az\e^{-i})$.
+Dilation with $\nu=1/(2h)$ proves \eqref{tails} by summation.
+
+Put $\epsilon=1/(100h)$, $D=\lceil t^{1+4\epsilon}\rceil$ and
+$\delta=t^{-\epsilon/(2h)}$. The sparse tree gives $K$ pairs $(E,U)$
+covering all free sets by $E\cup U$, with
+\[
+ \Delta(U)\le D,\qquad |E|\le2\delta M_D,\qquad
+ \log K\ll_k M_D\log(2D)/(\delta D^{1/h}).
+\]
+Here the tree uses $g=D^{1/h}$ and both initial shrink tests hold for
+large $t$. The weight of sets with $e(B)>rt^{1+\epsilon}$ is at most
+$\exp(-rt^\epsilon/2+P(2t))\le\exp(-rt^\epsilon/4)$ eventually by
+\eqref{tails}. For each remaining $B$, take a random subset with probability
+$u=t^{-(1+2\epsilon)/h}$ per site. Positive correlation of decreasing
+events gives free probability at least $(1-u^k)^{e(B)}\ge\exp(-2e(B)u^k)$.
+A union bound over the covering pairs therefore gives some $U$ with
+\[
+ |B\setminus U|\le m=(\log K)/u+2rt^{-\epsilon}+2\delta M_D
+ \le r t^{-\epsilon/(2h)+o(1)} .
+\]
+Drop edges meeting both parts. Set $z=t^{-\epsilon}$. The outside factor
+is at most $z^{-m} W(z,\e^{-1/t})$. Summing over leaves and using
+\eqref{tails} with the preceding tail bound gives
+\[
+ P(t)\le \max_U P_U(t)+O_k(rt^{-c}),
+\]
+where $P_U$ uses exactly the progressions induced on $U$. The maximum
+includes a contribution from the empty subset, so taking logs is safe.
+
+\newpage
+\section*{2. Estimating correlations inside a piece}
+Let $n=|U|>0$. Use the probability on subsets of $U$ proportional to
+$\exp(-e(B)/t)$, with indicators $X_i$. Independently generate
+$R=\lceil t^{1/(4h)}\rceil$ masks, each including sites independently with
+probability $q=t^{-1/(2h)}$. Reveal masks and their selected bits in order.
+Let $p_i$ and $p_i'$ denote the conditional means immediately before and
+after one deterministic round chosen so that
+\[
+ \sum_i\E(p_i'-p_i)^2\le n/(4R).
+\]
+Indeed, expected squared increments telescope in the second moments and
+the total is at most the sum of the original variances. The expected
+conditional entropy of $X$ before this round is at most $\E\HH(p)$.
+The loss from conditioning is at most $nRq\log 2$, since the masks are
+independent of $X$ and each revealed bit costs at most $\log2$.
+
+Order each edge by increasing site. Telescope its product to get
+\[
+ e(X)-\poly_U(p)=\sum_i (X_i-p_i)G_i,\quad
+ G_i=\sum_{F\ni i}\prod_{j\in F,\ j<i}X_j
+                         \prod_{j\in F,\ j>i}p_j.
+\]
+For the fresh mask $S$ replace each preceding $X_j$ by
+$X_j\ind_{j\in S}/q$ to obtain $\widehat G_i$. It is observable after the
+round and conditionally unbiased given $X$ and the past. Hence
+\[
+ \E[(X_i-p_i)G_i]=\E[(X_i-p_i)\widehat G_i]
+                =\E[(p_i'-p_i)\widehat G_i].
+\]
+Conditional on $X$ and the past, disjoint predecessor sets give zero
+covariance. Each incident edge meets at most $h\binom k2$ incident edges
+in a predecessor, counting itself when applicable, by the pair degree
+bound. Each joint expectation is at most $q^{-h}$, by counting the shared
+mask bits. Thus $\E\widehat G_i^2\le D^2+D h\binom k2 q^{-h}\ll_k D^2$.
+Cauchy--Schwarz bounds the absolute expected energy difference by
+$O_k(nD/\sqrt R)$. It follows that
+\[
+ P_U(t)\le\max_p\{\HH(p)-\poly_U(p)/t\}
+     +O_k\big(n(Rq+D/(t\sqrt R))\big).
+\]
+The error is $O_k(n t^{-17/(200h)})$ since
+$4\epsilon-1/(8h)=-17/(200h)$. Extend by zero and use
+$n\le M_D\le rt^{o(1)}$ to obtain \eqref{main}. An empty piece has zero
+pressure. This comparison does not assume independence of the original
+bits, or condition on a round selected from the realized masks.
+
+\newpage
+\section*{3. The remaining inequality}
+Let $b=\lceil\log_2(2N)\rceil$, $G=b^{4h}$ and $H=2^kG$.
+At $t=G/\log 2$, the pressure upper test is now equivalent to the uniform
+inequality
+\[
+ \HH(p)-(\log 2)\poly(p)/G\le(\log 2+o(1))r
+ \qquad(0\le p_i\le1).
+\]
+Testing $p=\ind_B/2$ shows why it would suffice for $C_H/r\to1$.
+At a maximizer all coordinates are interior, by the infinite one-sided
+entropy slopes and finite link weights. With $d_i(p)=\partial_i\poly(p)$,
+\[
+ \log((1-p_i)/p_i)=d_i(p)/t,\qquad
+ \HH(p)-\poly(p)/t=\sum_i\left[-\log(1-p_i)+
+ \frac{h}{k}p_i\log\frac{1-p_i}{p_i}\right].
+\]
+The last identity uses $\sum p_i d_i=k\poly(p)$. Thus the pressure
+approach needs a bound on a sum at these stationary points.
+
+\paragraph{An obstruction to reversing the test.}
+The pressure condition actually forces a strictly larger coefficient
+at every fixed excess $\eta>0$. For $x\in(0,1)$ test $p=x\ind_B$ to obtain
+\[
+ \liminf\min_{|B|=\lceil(1+\eta)r\rceil}\frac{e(B)}{rG}
+ \ \ge\ \frac{(1+\eta)h_2(x)/\log 2-1}{x^k}.
+\]
+At $x=1/2$ the right side equals $2^k\eta$ and its derivative is
+$-k2^{k+1}\eta<0$. Slightly decreasing $x$ improves the requirement.
+This is a stronger numerical demand. It gives no counterexample to
+either assertion on intervals.
+
+The distinction persists in growing-scale abstract examples with pair
+degree one. Take a prime $m>k$ and $k$ parts indexed by $j=0,\ldots,k-1$,
+each a copy of the field of order $m$. Use edges $(j,a+jd)$ over all $j$,
+with arbitrary $a$ and $d$ in a fixed set of $H\le m$ distinct slopes.
+Each site has degree $H$, and two sites in different parts determine
+at most one edge. The full score is $(k-1)m$ since there are $mH$ edges.
+Deleting a site never increases the score. Omitting one part gives
+a free set of that size, so $C_H=r=(k-1)m$. This holds even with
+$H=2^k\lceil\log_2(2km)\rceil^{4h}$ for all sufficiently large primes.
+At $t=H/(2^k\log2)$ the product objective for uniform $x$ equals
+$m[kh_2(x)-2^k x^k\log2]$. At $1/2$ this is $r\log2$ with strictly
+negative derivative, so a fixed smaller $x$ gives a fixed relative
+surplus. This example lacks the induced interval geometry.
+ 
+The next reduction addresses the exact linear test directly. It avoids
+having to prove this stronger pressure bound.
+
+\newpage
+\section*{4. A rational test for the exact linear criterion}
+Keep $b,H$ fixed for all prefixes $[j]$ of $[N]$. Put
+$L=\lceil\log_2(2b)\rceil$, $\lambda=1/L$, $a=L^{-2}$,
+$q=\lceil b^{1/h}\rceil L^6/b^4$. Take $N$ sufficiently large at fixed $k$
+so $a\le1/2$ and $q<1$. All parameters are rational.
+Let $R(0)=0$ with derivative interpolating linearly between
+$R'(2^{-\ell})=\ell$ for $\ell=0,\ldots,2b$ and constant $2b$ below
+$2^{-2b}$. Since $0\le R'(x)\le1+\log_2(1/x)$ for $0<x\le1$,
+\[
+ 0\le R(x)\le (1+1/\log2)x+h_2(x)/\log2 .
+\]
+Let $f(y)=1$ for $y\le0$, $f(y)=0$ for $y\ge2b$, and otherwise take
+the unique inverse of $R'$ on $[2^{-2b},1]$.
+
+\paragraph{Statistic.}
+Start at $A_0=0$. At prefix $j$ enumerate subsets $T\subseteq[j]$ of size
+at most $\lceil 8q(2A_{j-1}+1)\rceil$. For each $1\le i\le j$ compute
+\[
+ v_i=q^{-h}\#\{F\subseteq[j]: i\in F,\ F\setminus\{i\}\subseteq T\},
+ \quad u_i=\max(v_i+aH,v_i/(1-a)),\quad
+ w_i=f((u_i/H-1)/\lambda).
+\]
+Only progression edges enter $v_i$. Take $A_j$ to be the largest of
+one and $\sum w_i-\poly(w)/H$ over the trials. For the finitely many
+parameters with $q\ge1$ or $a>1/2$, use $A_j=1$ for $j>0$.
+The statistic uses no extremal input.
+
+\paragraph{Guarantee.}
+Uniformly in $1\le j\le N$ as $N\to\infty$,
+\begin{equation}\label{rational}
+ (1-O_k(1/L))C_H(j)\le A_j\le C_H(j).
+\end{equation}
+Indeed any vector score is an expected set score. For the converse let
+$p$ maximize $s-Q+\lambda\sum_i R(p_i)$ on the prefix cube, where
+$s=\sum p_i$, $Q=\poly(p)/H$. Write $C=C_H(j)$.
+By \eqref{tails} and the product entropy inequality,
+$\HH(p)\le P_j(H)+Q\ll_k C+Q$, and $s\le C+Q$. Thus $\sum R(p_i)\ll_k C+Q$.
+The maximum is at least $C$, while $s-Q/2\le C_{2H}(j)\le 2^{1/h} C$
+by thinning a maximizing set at rate $2^{-1/h}$. Combining,
+\[
+ (1/2-O_k(\lambda))Q\le (2^{1/h}-1+O_k(\lambda))C.
+\]
+Hence $s\le 2C$ eventually since $h\ge2$, $\HH(p)=O_k(C)$ and
+$s-Q\ge (1-O_k(1/L))C$.
+
+\newpage
+\section*{5. Simultaneous reconstruction and endpoints}
+Draw $T$ independently with probabilities $q p_i$. Then
+$\E v_i=d_i(p)$, and with probability $1-o(1)$ simultaneously
+\[
+ |v_i-d_i(p)|\le a\max(H,d_i(p)).
+\]
+Indeed the link indicators for each site can be split into at most
+$1+h\binom k2$ classes with disjoint supports within each class, by greedy
+coloring. Write $\mu=q^h d_i(p)$, $M=\max(q^h H,\mu)$ and let $J$
+be the number of classes, including empty classes if needed.
+For a class, the additive Bernoulli tail bound at deviation $aM/J$
+is at most $2\exp(-c_k a^2 M)$ since its mean is at most $M$.
+Sum over classes and sites using $a^2 q^h H\ge 2^k b L^{6h-4}$
+and $\log N\le b\log2$. By Markov, $|T|\le 8q C$ with probability
+at least $3/4$. Thus some trial has both properties if the cap suffices.
+
+For such a trial, $u_i\ge d_i(p)$ and when $d_i(p)\le2H$,
+$u_i\le d_i(p)+8aH$. Coordinate optimality gives
+$p_i=f(y_i)$ for $y_i=(d_i(p)/H-1)/\lambda$ except at $y_i=2b$,
+where any $p_i\in[0,2^{-2b}]$ is possible. Hence $w_i\le p_i$
+even at the tie. If $d_i(p)>2H$, then $p_i\le2^{-L}$ since $L<2b$
+eventually, so all such coordinates together have mass at most
+$\HH(p)/(L\log2)$. Otherwise $y_i\le L$, and its upward displacement
+is at most $8a/\lambda=8/L$. This stays below the cutoff for large $b$.
+On each inverse segment $|f'|\le f$ and $f$ is nonincreasing,
+so $p_i-w_i\le8p_i/L$. Thus the mass loss is $O_k(C/L)$ and the
+edge cost cannot increase, proving the required lower estimate.
+
+Finally $C_H(j)\le C_H(j-1)+1$ by deletion. The preceding lower estimate
+gives $A_{j-1}\ge C_H(j-1)/2$ for large $N$ with a single threshold
+valid for every prefix. Induction from zero now justifies every cap.
+No stopping rule based on a possibly poor current trial is used.
+
+The largest sample has size $O(1+qC_H(N))$. Since $C_H(N)\le r b^{o(1)}$
+by dilation, enumeration costs at most
+$\exp(r b^{-3+1/h+o(1)})$ times polynomial work in $N$.
+Inverse interpolation uses rational numbers of polynomial bit length.
+\end{document}

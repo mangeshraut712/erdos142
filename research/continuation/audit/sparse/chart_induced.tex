@@ -1,0 +1,292 @@
+% Private fragment after rankin_induced.
+\section{Using polynomial charts at every stage}
+\label{sec:chart-induced}
+
+We give a version of the induced result which also accepts the
+polynomial constructions with smaller costs at large fixed $k$.
+For $p\ge1$, a chart of degree $p$ will mean a set
+$B\subset(\mathbb R/\mathbb Z)^b$ of positive volume, with
+null boundary, and a fixed positive integer $m$, such that
+whenever a word of $k$ sites in $B$ satisfies
+$\Delta^{p+1} v=0$ on the torus, the vector of representatives
+\begin{equation}\label{ci:lift}
+                  \{m v_t\}\in[0,1)^b,\qquad 0\le t<k ,
+\end{equation}
+is an ordinary polynomial word of degree at most $p$.
+Braces denote coordinatewise fractional part.
+A word with vanishing torus differences is indeed the reduction
+of a real polynomial word. One may lift the initial differences
+and use the binomial basis, with uniqueness of the recurrence
+on the torus.
+
+\begin{theorem}\label{ci:main}
+Use $k\ge5$, $s,\gamma,p_j$ of Section~\ref{sec:rankin-grid}.
+For $1\le j<s$ let $a_j>0$ and suppose there is a chart
+$B_j$ of degree $p_j$ and dimension $b_j$ with
+$|B_j|>\exp(-a_j b_j)$. At $j=1$ one may instead use a
+torus block as in Theorem~\ref{rg:main} with this same
+volume bound.
+Put
+\[
+           C=s\left(2^{s-1}\prod_{j=1}^{s-1}a_j\right)^{1/s}.
+\]
+Then Theorems~\ref{rg:main} and~\ref{ri:main} hold with
+coefficient $C$ in place of $C_s(\log(1/\lambda))$.
+\end{theorem}
+
+The main detail is to stop ordinary cyclic representatives
+from obscuring the positive coefficient in \eqref{rg:norm}.
+We use a fixed number of additional digits, independent of
+the length. The coloring of shifted pairs still has cost
+$e^{o((\log T)^\gamma)}$.
+
+\subsection{The nested encoding}
+
+Choose a finite union $K_j$ of separated closed equal
+axis-parallel boxes inside each chart, with
+$1>|K_j|>\exp(-a_j b_j)$. One may take a common fine grid
+inside the interior and shrink the retained boxes slightly,
+by the null boundary. Make each box side less than $1/4$.
+For the alternative first stage use the boxes in
+Lemma~\ref{ob:flat} as in Section~\ref{sec:rankin-grid}.
+In either case define
+\[
+       \alpha_j=b_j^{-1}\log(1/|K_j|),\qquad
+       g=\left(2^{s-1}\prod_{j=1}^{s-1}\alpha_j\right)^{1/s}.
+\]
+Here $0<\alpha_j<a_j$ and $s g<C$.
+
+Use a target length $T$ and $D=(\log T)^\gamma$.
+Take $d_j$ a nearest multiple of $b_j$ to $gD/\alpha_j$.
+Let $B_*$ be a fixed sufficiently large integer for the extra
+digits, specified below. Put $N_1=\lfloor T/B_*\rfloor$.
+Given $N_j$, take
+\[
+ Q_j=\left(\frac{N_j}{C_*d_j}\right)^{1/(d_j+2)},\qquad
+                        N_{j+1}=\lfloor d_j Q_j^2\rfloor
+\]
+except that $N_2=\lfloor cQ_1^2\rfloor$ in the alternative
+first stage, with $c$ as in Section~\ref{sec:rankin-grid}.
+Here $C_*$ is a sufficiently large fixed constant.
+At each stage take $d_j$ distinct primes $q_{j,i}$ between
+$Q_j/10$ and $10Q_j$ with product $M_j\asymp Q_j^{d_j}$
+within a factor ten. The choices at distinct stages need
+not be disjoint. Indeed
+\begin{equation}\label{ci:widths}
+        \log Q_j\sim
+         \frac{2^{j-1}D^{s-j}}{\prod_{u=1}^j(g/\alpha_u)},
+           \qquad \log N_j=\log M_j+\log N_{j+1}+O(\log D)
+\end{equation}
+by the same induction as in \eqref{rg:widths}. Thus the
+prime selection of Section~\ref{ob:sec} applies and every
+prime exceeds $l$ and every fixed chart multiplier eventually.
+
+Identify $\mathbb Z/M_j$ with its product of prime cyclic
+factors. At a chart stage use the map to the torus by the
+coordinates
+\[
+          v_{j,i}(x_j)=\frac{x_j\bmod q_{j,i}}{q_{j,i}},
+\qquad
+          z_{j,i}(x_j)=q_{j,i}\{m_j v_{j,i}(x_j)\},
+\]
+where $m_j$ is the chart multiplier. Thus the integer $z_{j,i}$
+lies in $[0,q_{j,i})$ and equals $m_j x_j$ modulo $q_{j,i}$.
+Use the coordinates of $v_j$ in blocks of $b_j$.
+Select the product grid $X_j$ inside the copies of $K_j$
+by the rounding rule in \eqref{ob:grid}, with period one
+in place of four. For the alternative first stage use
+precisely the first stage of Section~\ref{sec:rankin-grid}.
+For all stages,
+\[
+         \log |X_j|=\log M_j-\alpha_j d_j+o(1).
+\]
+Set $X=\prod_{j=1}^{s-1} X_j$. By \eqref{ci:widths},
+\begin{align*}
+ \log(T/|X|)&=\sum_{j=1}^{s-1}\alpha_j d_j+
+                               \log N_s+O(\log D)\\
+             &=\sum_{j=1}^{s-1}\alpha_j d_j+
+                               2\log Q_{s-1}+O(\log D)
+                              =(s g+o(1))D .
+\end{align*}
+The same kernels \eqref{ob:dom} apply to each stage since
+they require only the fixed equal boxes, after rescaling
+the coordinate period. Use their products and restrict to
+the product of their good source sets. The logarithmic
+comparison cost is at most $\eta D$ for any fixed
+$\eta>0$ by choosing the refresh parameters sufficiently
+small. The first factor already gives maximum shift mass
+$T^{-1+o(1)}$. This proves the size and kernel parts
+of Lemma~\ref{rg:encoded} with coefficient $sg$.
+
+
+Put $A_s=0$ and at chart stages use
+\begin{equation}\label{ci:nest}
+       A_j(x)=\widetilde x_j+
+          M_j\big(\|z_j(x_j)\|^2+A_{j+1}(x)\big).
+\end{equation}
+Here $\widetilde x_j\in[0,M_j)$ denotes the ordinary cyclic
+representative. In the alternative first stage take $A_1$
+equal to the right hand side of \eqref{rg:map}, with $A_2$
+from the new recursion and the first-stage parameters.
+All $0\le A_j<N_j$ for sufficiently large fixed $C_*$ by
+descending induction, using
+$\|z_j(x_j)\|^2\le100d_j Q_j^2$.
+
+Choose an integer $L_0>l\,2^{p_{s-1}}$ and for each chart
+stage record
+\[
+                         \lfloor L_0\widetilde x_j/M_j\rfloor.
+\]
+Inject the tuple of these records into a fixed finite
+$k$-free set of nonnegative integers, denoting the code by
+$u(x)$. Such a set is available by \eqref{pf:sphere}.
+All its parameters are fixed before the choice of $T$.
+Take $B_*>2l\max u+1$ using the full code range in this
+bound and set
+\[
+                      f(x)=u(x)+B_* A_1(x).
+\]
+This lies in $[0,T)$, so we may take $P=T$.
+For fixed $h$ and $i$ the corresponding interpolation
+of $A_1$ can be read by division by $B_*$. At each chart
+stage its analogue for $A_j$ gives
+$l x_j+i h_j$ modulo $M_j$.
+This determines $x_j$ and then the two norm terms there,
+and hence the interpolation of $A_{j+1}$. In the alternative
+first stage use the injection argument of
+Section~\ref{sec:rankin-grid}. Thus the required fixed-shift
+injection holds.
+
+For nonzero $h$ color $(x,x+h)$ by both codes $u(x),u(x+h)$,
+the alternative first-stage color data if present, and the
+$k$-free colors of each chart norm increment
+\[
+                     w_j=\|z_j(x_j+h_j)\|^2-\|z_j(x_j)\|^2 .
+\]
+Use a common single color on all diagonal pairs. The log of
+the number of colors is $o(D)$ as in the earlier proof
+since $\log Q_1=O(D^{s-1})$ and all other log widths
+are smaller.
+
+\subsection{The polynomial degrees}
+
+Consider a progression test \eqref{rg:test} of common color.
+The low codes separate by the bound on $B_*$, leaving a
+progression of the interpolations of $A_1$. For $h=0$,
+the code of $x_t$ itself must be constant by $k$-freeness.
+For $h\ne0$ the colors already ensure the two code sequences
+are constant. In particular at every chart stage the two
+sequences of horizontal representatives lie in their own
+fixed bins. All increment color conditions hold in the
+diagonal case as well, since the increments vanish.
+
+As before write
+\[
+          V_{j,t}=(l-i_t)A_j(x_t)+i_t A_j(x_t+h).
+\]
+Thus $V_{1,t}$ has degree at most one. In the alternative
+first stage the proof at \eqref{rg:vertical} gives
+$\deg V_2\le2$, a constant height increment and the
+nonnegative source height second difference, strictly
+positive if $x_{1,t}$ varies. That proof used only the
+size bound $A_2<N_2$ and the first-stage tests.
+
+At a chart stage assume $\deg V_j\le p_j$. Let
+\[
+    Y_{j,t}=(l-i_t)\widetilde{x_{j,t}}+
+                                  i_t\widetilde{x_{j,t}+h_j}.
+\]
+Modulo $M_j$ this equals $l x_{j,t}+i_t h_j$. Hence
+$\Delta^{p_j+1}x_{j,t}=0$ in the cyclic group and
+the same holds for the shifted word.
+The chart condition makes both
+$z_j(x_{j,t})$ and $z_j(x_{j,t}+h_j)$ vector polynomial
+words of degree at most $p_j$.
+The difference of these two vectors is constant in $t$.
+In fact each coordinate difference is congruent to
+$m_j h_j$ modulo its prime, with at most two possible
+integer values. A polynomial of degree at most $p_j$
+taking only two values at $k>2p_j$ sites is constant,
+by taking the product of its differences from the two
+values.
+
+Write $r_j$ for the maximum degree of a coordinate of
+$z_j(x_{j,t})$, using zero for constant vectors, and put
+$r_j'=\max(1,r_j)$. We claim $\deg Y_j\le r'_j$.
+Indeed $\Delta^{r'_j+1}x_{j,t}$ vanishes modulo every prime
+by the congruence defining $z_j$ and invertibility of $m_j$,
+so $\Delta^{r'_j+1}Y_{j,t}$ is divisible by $M_j$.
+Subtract from $Y_{j,t}$ the affine interpolation of the
+left endpoints of its two bins. The remainder lies in
+$[0,l M_j/L_0)$, giving
+\[
+           |\Delta^{r'_j+1}Y_{j,t}|
+                       \le 2^{r'_j}l M_j/L_0<M_j.
+\]
+This proves the claim. Each norm interpolation is now
+of the form \eqref{rg:norm} with $x_{j,t}$ replaced by
+$z_j(x_{j,t})$ and $h_j$ by the constant vector difference.
+It has degree at most $2p_j$. Substitution in
+\eqref{ci:nest} yields $\deg V_{j+1}\le p_{j+1}$ as required.
+
+
+Let $r$ be the maximum of the $r_j$ at chart stages.
+If $r\ge2$, the expanded $V_1$ has strictly positive
+coefficient of degree $2r$ from the squared norms.
+All horizontal terms have degree at most $r$, including
+the first horizontal interpolation in the alternative
+case, which is affine. The alternative rounded height has
+degree at most two. As $2r<k$ this is impossible.
+If $r\le1$, each norm increment is affine and constant
+by its $k$-free color. Now all horizontal terms are affine
+and every norm term has nonnegative second difference,
+strictly positive for a varying vector. This forces every
+$z_j(x_{j,t})$ to be constant and, in the alternative case,
+the first-stage word to be constant. Invertibility of $m_j$
+and the Chinese remainder isomorphism give constancy of all
+the sources. Thus the full assertion of Lemma~\ref{rg:encoded}
+holds with $s g$ in its size calculation.
+
+\begin{proof}[Proof of Theorem~\ref{ci:main}]
+The diagonal test gives the free lower estimate since
+$s g<C$. For the induced version take $C$ and $s g$ in
+place of $C_s(a)$ and $C_s(a_0)$ respectively in
+\eqref{ri:choose}. All uses of Lemma~\ref{rg:encoded} have
+just been verified. The ambient product of the shifts has
+odd order, which suffices for the same sampling argument.
+All other steps of Theorem~\ref{ri:main} apply unchanged.
+\end{proof}
+
+\paragraph{How to use box-selection estimates.}
+Suppose a polynomial construction at degree $p$ supplies
+regions in arbitrarily large dimensions $b$ with volume
+at least $\exp(-a_p b-o(b))$, null boundary, and the lifting
+property \eqref{ci:lift}. One first fixes $k$ and then a
+single such dimension at each stage. Any $a_j>a_{p_j}$
+is then permitted in the theorem. In particular the folded
+coordinate step in Sections 6--8 of the private 13 December
+note \emph{Encoding repeated values of a polynomial sequence
+on a product of circles} gives such charts. To see the
+volume statement for that step directly, use the selected
+equal boxes before sampling a prime grid. Removing gaps
+of width $O_k(b^{-1/8})$ at a fixed number of cuts per
+coordinate costs $\exp(-o(b))$ of each box by its fixed
+side lengths. Impose a fullest norm interval of width
+$\exp(-b^{3/4})$ among $O(b\exp(b^{3/4}))$ possibilities
+on $[0,b]$, at another cost $\exp(-o(b))$.
+The same estimates hold for any fixed number of such norm
+restrictions on fixed folds, by partitioning one at a time.
+The boundaries of the remaining sets are contained in
+finitely many hyperplanes and pieces of spheres, hence null.
+The argument in that note gives the lifting property on
+all retained torus words before any sampling of primes.
+In a version with several possible repeated-visit levels,
+one needs a common final multiplier for all words, as in the
+folding argument of the geometric estimates. The ordinary
+box $[0,2^{-p})^b$ always works with multiplier one, since
+each difference of order $p+1$ has magnitude less than one.
+Consequently the same geometric-mean calculation as for
+the free constructions transfers their coefficients, with
+arbitrarily small fixed slack, to the obstruction and
+entropy conclusions. The constants in those conclusions
+need not be uniform in $k$.

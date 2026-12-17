@@ -1,0 +1,24 @@
+Nat.lt_mul_div_succ {b : ℕ} (a : ℕ) (hb : 0 < b) : a < b * (a / b + 1)
+Nat.lt_mul_div_succ {b : ℕ} (a : ℕ) (hb : 0 < b) : a < b * (a / b + 1)
+tendsto_pow_const_div_const_pow_of_one_lt (k : ℕ) {r : ℝ} (hr : 1 < r) :
+  Tendsto (fun n => ↑n ^ k / r ^ n) atTop (nhds 0)
+Nat.div_lt_iff_lt_mul {k x y : ℕ} (Hk : 0 < k) : x / k < y ↔ x < y * k
+Nat.div_mul_le_self (m n : ℕ) : m / n * n ≤ m
+Nat.le_div_iff_mul_le {k x y : ℕ} (k0 : 0 < k) : x ≤ y / k ↔ x * k ≤ y
+finProdFinEquiv {m n : ℕ} : Fin m × Fin n ≃ Fin (m * n)
+Fin.castLEEmb {n m : ℕ} (h : n ≤ m) : Fin n ↪ Fin m
+Function.Injective.extend_apply.{u_1, u_2, u_3} {α : Sort u_1} {β : Sort u_2} {γ : Sort u_3} {f : α → β}
+  (hf : Function.Injective f) (g : α → γ) (e' : β → γ) (a : α) : Function.extend f g e' (f a) = g a
+Function.extend.{u_1, u_2, u_3} {α : Sort u_1} {β : Sort u_2} {γ : Sort u_3} (f : α → β) (g : α → γ) (j : β → γ) : β → γ
+Nat.lt_succ_iff {m n : ℕ} : m < n.succ ↔ m ≤ n
+pow_le_pow_right₀.{u_2} {M₀ : Type u_2} [MonoidWithZero M₀] [Preorder M₀] {a : M₀} {m n : ℕ} [ZeroLEOneClass M₀]
+  [PosMulMono M₀] (ha : 1 ≤ a) (hmn : m ≤ n) : a ^ m ≤ a ^ n
+pow_succ.{u_2} {M : Type u_2} [Monoid M] (a : M) (n : ℕ) : a ^ (n + 1) = a ^ n * a
+Finset.card_image_of_injective.{u_1, u_2} {α : Type u_1} {β : Type u_2} {f : α → β} [DecidableEq β] (s : Finset α)
+  (H : Function.Injective f) : (Finset.image f s).card = s.card
+eventually_atTop.mp : (∀ᶠ (x : ?m.1) in atTop, ?m.4 x) → ∃ a, ∀ (b : ?m.1), a ≤ b → ?m.4 b
+Filter.Tendsto.eventually.{u_1, u_2} {α : Type u_1} {β : Type u_2} {f : α → β} {l₁ : Filter α} {l₂ : Filter β}
+  {p : β → Prop} (hf : Tendsto f l₁ l₂) (h : ∀ᶠ (y : β) in l₂, p y) : ∀ᶠ (x : α) in l₁, p (f x)
+gt_mem_nhds.{u} {α : Type u} [ts : TopologicalSpace α] [Preorder α] [OrderTopology α] {a b : α} (h : b < a) :
+  ∀ᶠ (x : α) in nhds b, x < a
+Nat.cast_add.{u_1} {R : Type u_1} [AddMonoidWithOne R] (m n : ℕ) : ↑(m + n) = ↑m + ↑n

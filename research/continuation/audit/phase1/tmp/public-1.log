@@ -1,0 +1,82 @@
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+BalanceOAI.lean:82:44: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?n * ?m * ?k
+in the target expression
+  LowDensityRelativeAbsoluteRule s n p ((1 - τ) * (1 - τ) ^ s * amplificationGain ((1 - τ) * (1 - τ) ^ s) H j ^ 2)
+    ((s + 1) ^ (j + 1) * D) (cost p C E j + (cost p C E j + 2) ^ E)
+
+case succ
+s n C E D : ℕ
+inst✝ : NeZero n
+τ H p : ℝ
+rel : RelativePatchPowerInductionRule s n s τ E
+hp : 2 ≤ p
+hn : ↑n ≤ p
+hk : 0 < (1 - τ) ^ (s + 1)
+hk1 : (1 - τ) ^ (s + 1) < 1
+hH : 1 < H
+hdisc : 1 ≤ ((1 - τ) ^ (s + 1)) ^ 2 * H
+h0 : LowDensityRelativeAbsoluteRule s n p H D ((p + 2) ^ (C + 1))
+j : ℕ
+ih : LowDensityRelativeAbsoluteRule s n p (amplificationGain ((1 - τ) ^ (s + 1)) H j) ((s + 1) ^ j * D) (cost p C E j)
+hx : p ≤ cost p C E j
+hg : 1 < amplificationGain ((1 - τ) ^ (s + 1)) H j
+hd : 1 ≤ ((1 - τ) ^ (s + 1)) ^ 2 * amplificationGain ((1 - τ) ^ (s + 1)) H j
+hstep :
+  LowDensityRelativeAbsoluteRule s n p ((1 - τ) ^ (s + 1) * amplificationGain ((1 - τ) ^ (s + 1)) H j ^ 2)
+    ((s + 1) * ((s + 1) ^ j * D)) (cost p C E j + (cost p C E j + 2) ^ E)
+⊢ LowDensityRelativeAbsoluteRule s n p ((1 - τ) * (1 - τ) ^ s * amplificationGain ((1 - τ) * (1 - τ) ^ s) H j ^ 2)
+    ((s + 1) ^ (j + 1) * D) (cost p C E j + (cost p C E j + 2) ^ E)
+BalanceOAI.lean:320:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+BalanceOAI.lean:326:8: error: Type mismatch
+  h✝
+has type
+  2 ≤ ?m.187 →
+    rexp (-?m.187) ≤ ?m.188 →
+      RelativePatchAbsoluteRule s n ((?m.187 + 2) ^ (C + 1)) ?m.188 ((1 + ξ) * ?m.188) ⌊(?m.187 + 2) ^ C⌋₊
+but is expected to have type
+  2 ≤ p✝ →
+    rexp (-p✝) ≤ a✝ →
+      RelativePatchAbsoluteRule s (VectorPolynomial.scalarNativeDimension s) ((p✝ + 2) ^ (C + 1)) a✝ ((1 + ξ) * a✝)
+        ⌊(p✝ + 2) ^ C⌋₊
+'BalancedReturn.large_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalancedReturn.exact_levels' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'BalancedReturn.build_source' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'BalancedReturn.return_to_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalancedReturn.failed_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalancedReturn.bound_of_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalancedReturn.for_each_power' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'BalancedReturn.all_lengths' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+def BalancedReturn.Bound : ℕ → ℕ → Prop :=
+fun k E =>
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (N : ℕ) in atTop,
+        have Y := log (log ↑N);
+        c * (Y / log Y) ^ (1 + log 2 / log ↑E) ≤ log (↑N / ↑(extremalNumber k N))
+BalancedReturn.all_lengths (k : ℕ) (hk : 3 ≤ k) : ∃ E, 2 ≤ E ∧ Bound k E
+       93.09 real         5.64 user        16.66 sys
+          3954262016  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              251876  page reclaims
+              752891  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   1  signals received
+               71018  voluntary context switches
+              774264  involuntary context switches
+            36341854  instructions retired
+            23500646  cycles elapsed
+             1638832  peak memory footprint

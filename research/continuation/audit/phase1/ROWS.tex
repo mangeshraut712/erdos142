@@ -1,0 +1,152 @@
+\section{Faster entropy growth from many simultaneous sums}
+\label{ph:rows}
+
+Consider the class and parameters of Section~\ref{ph:shannon}
+on $G=\mathbb Z/P\mathbb Z$, with $2N\le P\le8N$.
+Allow fully asymmetric and heterogeneous laws. For a random
+vector $W$ on $G^s$ write
+\[
+             {\mathcal D}_s(W)=s\log P-\mathcal H(W).
+\]
+For each summand $X_i$ we have
+$\mathcal D_1(X_i)\le A=L+J+\log 8$.
+
+\begin{theorem}\label{ph:binaryrows}
+For every $m\ge1$ and independent $X_i$ with the stated laws,
+\begin{equation}\label{ph:rowcontraction}
+       {\mathcal D}_1(X_1+\cdots+X_m)
+            \le C_k J + C A \exp(-c\sqrt{m\log(2+m)}).
+\end{equation}
+One may take $c=1/200$. Put $T=\log(2+L)$. Under the character
+gap assumption of \eqref{ph:tvblock}, the total variation
+and pointwise lower estimates there and in \eqref{ph:loweruniform}
+hold with
+\[
+                B\ll_k T^2/\log(2+T)+\exp(C_kJ).
+\]
+\end{theorem}
+
+\subsection{Replacing a random signed column}
+
+Let $v\in\{0,1\}^s$ and let $X$ have an admissible summand law.
+Let $U$ be uniform on $G$ and $\varepsilon$ a fair random sign,
+with $W,X,U,\varepsilon$ mutually independent. Then
+\begin{equation}\label{ph:erase}
+ \mathbb E_\varepsilon{\mathcal D}_s(W+\varepsilon vX)
+     \le \tfrac12{\mathcal D}_s(W)
+           +\tfrac12{\mathcal D}_s(W+vU)+C_kJ .
+\end{equation}
+The left side averages the two deficits for fixed signs.
+When $v\ne0$ take $j$ with $v_j=1$. Use the invertible
+coordinates $(W_j,(W_i-v_iW_j)_{i\ne j})$. Only the first
+coordinate changes under the addition. Conditional on the
+remaining coordinates the first is a scalar law $q$.
+Apply \eqref{ph:entstep} and use invariance of entropy under
+reflection, absorbing $\log(P/N)$ into the error. Averaging
+over the conditioning gives \eqref{ph:erase} by the entropy
+chain rule, since adding $vU$ makes the first coordinate
+conditionally uniform. The case $v=0$ is immediate.
+
+Given $n$ binary columns $v_i$ and independent summands $X_i$,
+take independent fair signs and an independent base $Z$ on $G^s$.
+Applying \eqref{ph:erase} to one column at a time gives
+\begin{equation}\label{ph:eraseall}
+ \mathbb E_\varepsilon {\mathcal D}_s
+     \left(Z+\sum_{i=1}^n\varepsilon_i v_iX_i\right)
+ \le \mathbb E_S {\mathcal D}_s
+     \left(Z+\sum_{i\in S}v_i U_i\right)+C_k n J ,
+\end{equation}
+where $S$ includes each column with probability $1/2$ independently
+and $U_i$ are independent uniforms, independent of $Z$.
+At each step fix the other signs and the decisions on previous
+columns. All random summands on the corresponding branch
+remain independent. This proves the comparison without
+choosing the columns in response to the decisions.
+
+\subsection{A choice of columns for all moduli}
+
+For each $s\ge1$ there are $n=32s$ binary columns $v_i$
+such that with probability at least $1-Ce^{-s}$ the selected
+columns indexed by $S$ generate $G^s$ for every $P$ at once.
+To prove this take independent uniformly random binary
+columns, then select them independently as above. Over
+any field a proper linear subspace contains at most half
+the binary vectors, by fixing all but one coordinate in
+a nonzero linear equation. As long as the selected rank
+is below $s$, the next trial thus increases it with
+probability at least $1/4$. If $R$ is the current rank,
+the conditional expectation of $2^{-R}1_{R<s}$ after one
+trial is at most $7/8$ times its present value. The
+probability of failure after $16s$ trials is at most
+\[
+             2^{s-1}(7/8)^{16s}\le 4^{-s}.
+\]
+First work over the rationals on the first $16s$ columns.
+On success fix an invertible selected minor of order $s$.
+Its nonzero integer determinant $\Delta$ satisfies
+$|\Delta|\le s!$. Only primes dividing $\Delta$ need further
+attention, and their number is at most $s^2$. Conditioned
+on the first half, apply the same rank estimate over each
+of these prime fields to the second half. Outside an event
+of probability at most $(1+s^2)4^{-s}\le Ce^{-s}$, there
+is full rank modulo every prime. For any $P$, each prime
+power dividing it therefore has an invertible selected
+minor, possibly depending on the prime. Combining solutions
+for the coefficients by the Chinese remainder theorem gives
+generation modulo $P$. Averaging over the original column
+choices proves existence of the desired deterministic array.
+
+\subsection{Returning to sums without signs}
+
+For $m\ge33s+1$ distinguish $s$ of the original slots as
+independent coordinates $Z_1,\ldots,Z_s$ of $Z$ and another
+$n=32s$ as $X_i$. Let $C_0$ be the sum over the remaining
+$m-33s$ slots. With the fixed columns above, for each sign
+choice form $s+1$ rows
+\begin{align*}
+        R_0 &= C_0+\sum_{\varepsilon_i=-1}X_i,\\
+        R_j &= C_0+Z_j+\sum_{\varepsilon_i=1}v_{ji}X_i
+              +\sum_{\varepsilon_i=-1}(1-v_{ji})X_i
+                              \qquad (1\le j\le s).
+\end{align*}
+Write $D$ for the scalar deficit of the full sum.
+Each row is a sum over a subset of the original slots.
+Adding the independent omitted terms can only increase
+entropy, so each row has deficit at least $D$. By
+subadditivity,
+\[
+    (s+1)D\le{\mathcal D}_{s+1}(R_0,\ldots,R_s).
+\]
+Pass to the invertible coordinates $R_0$ and
+$W=(R_j-R_0)_{j=1}^s=Z+\sum_i\varepsilon_i v_iX_i$.
+The conditional entropy of $R_0$ given $W$ is at least
+$\mathcal H(C_0)$, by conditioning further on $Z$ and
+all the $X_i$. This gives
+\[
+    (s+1)D \le {\mathcal D}_1(C_0)+{\mathcal D}_s(W).
+\]
+Average in the signs and use \eqref{ph:eraseall}. On success,
+the selected uniform columns sum to a uniform vector since
+a surjective homomorphism has equal size fibers. On failure
+the deficit is at most $\mathcal D_s(Z)\le sA$, using
+independence of its coordinates. Consequently
+\begin{equation}\label{ph:rowone}
+       D\le \frac{{\mathcal D}_1(C_0)}{s+1}
+                        + C_k J + C A e^{-s}.
+\end{equation}
+Take $s=\lfloor\sqrt{m\log(2+m)}\rfloor$ and iterate with
+this fixed $s$ for $b=\lfloor(m-1)/(33s)\rfloor$ steps.
+The remaining nonempty sum has deficit at most $A$. Hence
+\[
+          D\le A(s+1)^{-b}+2C_kJ+2 C A e^{-s}.
+\]
+Since $b\log(s+1)\sim\sqrt{m\log m}/66$, this gives
+\eqref{ph:rowcontraction} after enlarging constants for
+bounded $m$. A sufficiently large constant times
+$T^2/\log(2+T)$ summands now give deficit $O_k(J)$.
+The truncation and character argument after
+\eqref{ph:tvblock} and the two-block comparison proving
+\eqref{ph:loweruniform} apply verbatim. As in those arguments,
+the resulting pointwise estimate controls small values of
+the mass function. A bound on its largest values would
+require a further step.

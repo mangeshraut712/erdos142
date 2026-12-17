@@ -1,0 +1,289 @@
+% Private fragment after fiber_profile.tex.
+\section{Coupling two different laws and their conditional fibers}
+\label{sec:conditional-profile}
+
+For the obstruction with the stronger entropy estimate we will
+need two extensions of the reserve argument. They concern
+different laws on the two copies and lists with a variable
+number of points above each auxiliary index.
+
+\subsection{Lists on a paraboloid}
+
+Take the parameters $q,b,h,d$ of Theorem~\ref{pb:main}
+with auxiliary length $R$, and write $\mathcal C$ for
+the retained set of indices in $[0,R)$. Let $\Gamma$ be
+any finite abelian group and $A>0$ a fixed constant with
+$\log|\Gamma|\le A d^2$. A list consists of items
+indexed by the full digit cube $I_q^d$. At each word $x$
+there is a finite list of values $v\in\Gamma$, allowed
+to be empty or to have repetitions. The items remain
+distinct even with repetitions. Let $m>0$ be a real
+number such that
+\begin{equation}\label{cp:size}
+  \log^+(|\Gamma|/m)\le A d,\qquad
+           \text{multiplicity of each value at each word}
+                                      \ \le e^{A d}.
+\end{equation}
+For $r\le d$ and a fixed prefix of length $d-r$, write
+$y\in I_q^r$ for the suffix. Let $\mu$ be the list
+counting measure on
+\[
+        (y,\|y\|_2^2,v)\in
+        (\mathbb Z/b)^r\times\mathbb Z/(2r q^2+1)
+                                               \times\Gamma
+\]
+divided by $q^r m$. Let $\nu$ use the uniform suffix and
+an independent uniform value in $\Gamma$. We require
+\begin{equation}\label{cp:mask}
+     \|\widehat\mu-\widehat\nu\|_\infty\le q^{-r/3}
+\end{equation}
+for every $r_0\le r\le d$ and every prefix, for a sufficiently
+large fixed $r_0$ depending on $A$. In applications one may
+increase $r_0$ further. The measure $\mu$ need not have
+mass exactly one.
+
+Restrict each list arbitrarily to a sublist of its items
+whose words give indices $c\in\mathcal C$. Use as the output
+of each retained item the pair $(c,v)$ in
+$\mathbb Z\times\Gamma$. Put $T=2q^d m$, which bounds the
+number of items by the zero-frequency instance of
+\eqref{cp:mask} with $r=d$.
+
+\begin{lemma}\label{cp:cross}
+Use two such lists with the same auxiliary parameters and
+group. The numbers $m_j,T_j$ and all item lists may differ
+on the two sides $j=1,2$. For any probability laws $p_j$
+on the retained items, put $D_j=\log T_j-H(p_j)$.
+There is a coupling of items with those marginals whose
+outputs $Z_1,Z_2$ satisfy
+\begin{equation}\label{cp:result}
+ H(Z_1+Z_2)\ge
+   \log(R|\Gamma|)-\tfrac12(D_1+D_2)
+                     -O_{A,r_0}(\sqrt{1+D_1+D_2}).
+\end{equation}
+In particular the same conclusion holds for arbitrary
+laws on $\mathcal C$, with $T_j=|\mathcal C|$ and
+$\Gamma$ trivial.
+\end{lemma}
+
+\begin{proof}
+We first treat the uniform laws on any nonempty sublists.
+The Fourier bounds in Section~\ref{sec:fiber-profile}
+still hold in this setting. Here are the details needed
+to apply them. Lemma~\ref{fp:restriction} applies to
+$\nu$ unchanged, since on the last group the multiplier
+of the uniform law is the zero-frequency indicator and
+every three values determine the fourth in the additive
+energy expansion. In Lemma~\ref{fp:transfer}, use
+\[
+       \Lambda=|\mathcal G|\max_z\mu(z),
+       \qquad
+       \mathcal G=(\mathbb Z/b)^r\times\mathbb Z/(2r q^2+1)
+                                           \times\Gamma .
+\]
+Its logarithm is at most $O_A(d)$ by \eqref{cp:size},
+and Parseval still gives
+$\sum_\xi|E_\mu f(\xi)|^2\le\Lambda\alpha$ when
+$|f|\le1$ and $\alpha=\int |f|\,d\mu$. The other
+comparisons only use \eqref{cp:mask} and
+$\|f\|_{L^2(\mu)}^2\le\alpha$. Thus \eqref{fp:bound}
+holds for $0<\alpha\le1$, taking $r_0$ large enough.
+
+
+At a pair of prefixes of length $d-r$ consider the two
+remaining nonempty sublists $\mathcal A_1,\mathcal A_2$.
+Use for $f$ on each side half the fraction of the items at
+each point of $\mathcal G$ belonging to the corresponding
+sublist, and zero where there are no items. Then
+\[
+   \alpha_j=|\mathcal A_j|/(2q^r m_j)\le1,\qquad
+                      \tau_j=-\log\alpha_j .
+\]
+This bound again follows at zero frequency.
+The normalized laws are exactly those of the respective
+uniform items projected to $\mathcal G$. As in
+\eqref{fp:reserve}, independent draws give sum entropy
+on $\mathcal G$ at least
+\begin{equation}\label{cp:reserve}
+  r\log(2q)+2\log q+\log|\Gamma|
+   -\tfrac12(\tau_1+\tau_2)
+                 -O_A(r+(\tau_1+\tau_2)/r).
+\end{equation}
+Indeed each normalized fourth moment is at most
+$C_A^r\exp((1+C_A/r)\tau_j)$, and
+$\log|\mathcal G|=r\log(2q)+2\log q+
+\log|\Gamma|+O(r)$.
+
+Write $\tau=D_1+D_2$. If $\tau\ge d^2/64$, use
+independent items. One output has entropy at least
+$\max_j (H(p_j)-A d)$ by the multiplicity bound.
+Also $\log(R|\Gamma|)-\log T_j\le O_A(d)$ by
+\eqref{cp:size} and the length formula for $R$.
+Hence the sum entropy, which is at least either
+individual entropy, gives \eqref{cp:result} by
+$d=O(\sqrt\tau)$ and $\min_j D_j\le\tau/2$.
+
+Otherwise take $r=\max(r_0,\lceil\sqrt{1+\tau}\rceil)$
+and use the conditional digit coupling from the proof
+of Theorem~\ref{pp:main}. The conditional probabilities
+are computed for each separate marginal on the items.
+The sum of all expected prefix deficits on side $j$
+plus the expected value of $\tau_j$ is exactly $D_j$.
+This follows by the entropy chain rule, since
+$T_j=q^{d-r}(2q^r m_j)$. It holds even conditional on the
+distance target when $\tau\le d$ and that target is used.
+The digit bounds \eqref{pp:entropy} and \eqref{pp:mixture}
+already hold for two different marginals.
+For the last $r$ digits use \eqref{cp:reserve}, since
+adding the auxiliary indices recovers the digit sums
+and the total height, and the prefixes specify their own
+contributions. Thus the sum entropy, before the gain
+from recovering a target, is at least
+\[
+ d\log(2q)+2\log q+\log|\Gamma|-\tau/2
+                               -O_{A,r_0}(\sqrt{1+\tau}).
+\]
+The error uses the same bounds as in
+Theorem~\ref{fp:main} with this total $\tau$.
+The proof of \eqref{pp:read} uses only the total expected
+deficits, so for $\tau\le d$ it gives the further gain
+$\log h-O_{A,r_0}(1+\log(2+\tau))$. For $\tau>d$ this
+term can be omitted. This proves the result for uniform
+sublists.
+
+
+For the general case sort a law $p$ in decreasing order
+as $p_1,\ldots,p_s$ and put $p_{s+1}=0$. It is the mixture
+of the uniform initial segments of lengths $j$ with weights
+$j(p_j-p_{j+1})$. For $T\ge s$ and $D=\log T-H(p)$ the
+expected deficit of a segment obeys
+\[
+ \begin{split}
+ \sum_{j=1}^s j(p_j-p_{j+1})\log(T/j)
+    &\le\sum_{i=1}^s p_i\log(T/i)\\
+    &\le D+O(\log(2+D)).
+ \end{split}
+\]
+The first inequality uses $i\le j$ on the segment.
+For the second use $\beta=1-1/(2+D)$. Jensen gives
+\[
+ \beta\sum_i p_i\log(T/i)
+   \le D+\log\!\left(T^{-1}\sum_{i=1}^s (T/i)^\beta\right)
+   \le D+\log(1/(1-\beta)),
+\]
+using the integral from $0$ to $T$ for the last comparison.
+Dividing by $\beta$ gives the stated estimate.
+Choose the segment on each side and then the uniform
+coupling just proved for that pair of segments.
+Concavity of entropy and of the square root yields
+\eqref{cp:result}. For the special case of $\mathcal C$
+take one item of trivial value per word before trimming.
+Then $m=1$, \eqref{cp:mask} is exact, and
+$2q^d/|\mathcal C|\le4$, so replacing the reference
+count by $|\mathcal C|$ costs only an absolute constant.
+\end{proof}
+
+
+\subsection{Certifying the prefix conditions}
+
+One way to obtain \eqref{cp:mask} is to generate the
+lists at different full words independently. Suppose
+the expected counting measure at each word is $m$
+times the uniform law on $\Gamma$, and the size of
+each list is always at most $m e^{A d}$. With the
+same bounds on $|\Gamma|$ as above, \eqref{cp:mask}
+then holds simultaneously for all the prefixes with
+probability tending to one, even for $\exp(O(d^2))$
+different such experiments that need not be independent
+of each other. Indeed at a fixed frequency and prefix,
+the empirical transform is the average of $q^r$
+independent complex variables of magnitude at most
+$e^{A d}$ with mean transform $\widehat\nu$ after
+averaging. Applying the bounded-variable tail bound to
+real and imaginary parts gives failure probability at
+most
+\[
+       4\exp(-c q^{r/3}e^{-2A d}).
+\]
+Taking $r_0$ sufficiently large depending on $A$
+makes this sufficient for all the tests by a union
+bound, since $\log q\asymp d$.
+
+\subsection{Combining the conditional estimates}
+
+Let $s\ge0$ be fixed. For $j=1,\ldots,s$ use a
+paraboloid $\mathcal C_j$ of length $R_j$ as in
+Theorem~\ref{pb:main}, with all lengths tending to
+infinity. Let $\pi_j$ be the law on the integers of
+$a_j X_j+b_j X'_j$ with $X_j,X'_j$ independent uniform
+on $\mathcal C_j$, where $a_j,b_j$ are fixed integers
+not both zero. This includes the law of a single
+uniform index or its nonzero multiple. Put
+$\pi(y)=\prod_j\pi_j(y_j)$.
+
+\begin{lemma}\label{cp:combine}
+Suppose a finite family of items is grouped by
+$y=(y_1,\ldots,y_s)$ in the support of $\pi$.
+Each item has a further output in a common abelian
+group. Fix reference numbers $T,V>0$. Assume each
+group at $y$ has at most $T\pi(y)$ items. Suppose
+that for every two nonempty groups and arbitrary
+laws $p,p'$ on them there is a coupling with further
+output sum entropy at least
+\[
+     \log V-\tfrac12(\delta+\delta')
+                            -C\sqrt{1+\delta+\delta'},
+\]
+where $\delta=\log(T\pi(y))-H(p)$ and similarly
+for the other group. Then any two laws $P_1,P_2$
+on all the items admit a coupling in which the sum
+of the full outputs, including $y$, has entropy at
+least
+\[
+   \log\!\left(V\prod_{j=1}^s R_j\right)
+       -\tfrac12(D_1+D_2)-O_{C,s}(\sqrt{1+D_1+D_2}),
+                 \qquad D_i=\log T-H(P_i).
+\]
+\end{lemma}
+
+
+\begin{proof}
+For each side first take the marginal law of $y$.
+Its relative entropy with respect to $\pi$, plus the
+expected value of the conditional deficit $\delta$,
+equals the corresponding $D_i$. This is the chain rule
+written using the reference count $T\pi(y)$.
+
+Represent every $y_j$ by a pair $(x_j,x'_j)$ sampled
+uniformly among its representing pairs. The conditional
+choices can be made independently over $j$. The
+relative entropy of the lifted marginal with respect
+to the full product of the uniform pair laws is unchanged,
+since the two conditional laws on the representations
+agree. Relabel the two variables where necessary so
+that $a_j\ne0$.
+
+Generate the two lifted sequences in order $j=1,\ldots,s$,
+preserving the conditional marginals of each side given
+its own past. At step $j$ draw $x'_j$ on each side
+independently given the two pasts. Then couple the two
+conditional $x_j$ variables by the last assertion of
+Lemma~\ref{cp:cross}. Given the pasts and both $x'_j$,
+the new output sum determines the sum of the two $x_j$
+because $a_j\ne0$. At the end, given both full sequences,
+use the assumed coupling for the two further outputs
+with their prescribed conditional laws.
+
+By the entropy chain rule, summing the conditional
+entropy lower bounds just obtained gives a lower
+bound for the entropy of the total output sum.
+Indeed in each term we conditioned on at least all
+the previous output sums. The expected deficits for
+$x_j$ on each side sum to at most the relative entropy
+of its lifted marginal, by including also the nonnegative
+conditional deficits of the $x'_j$. Thus including
+the further outputs costs at most $(D_1+D_2)/2$ in the
+main terms. The square-root errors sum to the indicated
+bound by Jensen and Cauchy--Schwarz since $s$ is fixed.
+\end{proof}
+

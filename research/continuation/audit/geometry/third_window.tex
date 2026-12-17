@@ -1,0 +1,231 @@
+\section{A third lift compatible with the envelope deletion}
+\label{geom:third}
+One more lift can use the right-hand inequality in
+\eqref{geom:prismcut}. In the mixed case starting from $Q'$ we
+can force its new potential term to vanish at the center. This
+avoids the extra restriction on $Q'$ used in the earlier working
+paper \emph{Three lifts and a strip in a torus construction for
+three-term progressions}. We retain both earlier additions in
+Sections~\ref{geom:sec} and~\ref{geom:shape}.
+
+\begin{theorem}\label{geom:three}
+For $\lambda_2=560679/10^6$ and all sufficiently large integers $N$,
+\[
+ r_3(N)\ge N\exp\bigl(-\sqrt{8\log(1/\lambda_2)}\sqrt{\log N}\bigr),
+ \qquad
+ 2.1514771292<\sqrt{8\log(1/\lambda_2)}<2.1514771293 .
+\]
+\end{theorem}
+
+\paragraph{Projections and support tests.}
+The four final coordinates in order from outside to inside are
+$w,t,s,l$. Write $r=\omega=w\bmod 2$, $a=\tau=t\bmod 2$,
+$u=\sigma=s\bmod 2$, $\eta=l\bmod 2$, with residues in $[0,2)$.
+On the low part $Y$, whenever $a<1$ we have $D(a)\le u<V(a)$.
+For $u<0.75$ as well we have
+\[
+ B(a,u)-1\le\eta<B(a,u),\qquad B(a,u)=0.492+1.497u-0.080a .
+\]
+Indeed the preceding cut~0 strip and the deleted band boundaries
+are at slice coordinates above $0.78$. Set $q=V(a)-u$ and
+$q_*=B(a,u)-\eta$.
+
+Use two forms $C_i(r,a,u)=A_i+B_i r+C'_i a+D_i u$ with parameters
+$G_i$. The entries are in units of $10^{-6}$.
+\[
+\begin{array}{c|rrrrr}
+ i&A_i&B_i&C'_i&D_i&G_i\\ \hline
+ 1&-19340&573763&647914&-2182716&467300\\
+ 2&334950&566590&-564680&-7687500&460000
+\end{array}
+\]
+On $Y$, if $a<1$ and $C_i>0$ then
+\begin{equation}\label{geom:thirdsupport}
+ \begin{gathered}
+ r,a<1/2,\quad u<3/8,\quad q>1/2,\quad
+ \max(C_i,G_i)\le B(a,u),\\
+ a<0.44\quad\text{or}\quad 1.169r>a-0.176 .
+ \end{gathered}
+\end{equation}
+Also $C_i(b,v,s')\le0$ when
+$-1/2\le b\le1$, $U(b)\le v\le1$, $D(v)\le s'\le3$.
+
+Here are reproducible finite tests of these assertions. In
+$(r,a,u)$ let $\mathcal A$ be
+$0\le r,a\le1$, $a\ge U(r)-1$, $D(a)\le u\le V(a)$.
+Write $\mathcal B=\mathcal A\cap\{r,a\le1/2\}$.
+For each of the first six lines of the table below check $-C_i$
+at every vertex. In the last line check $B-\max(C_i,G_i)$.
+The minima over both rows are greater than nine in units of
+$10^{-6}$. The added inequality on the first line is a single
+plane of CE that survives in \eqref{geom:prismcut}.
+\[
+\begin{array}{l|r}
+ \text{polytope}&\text{vertices}\\ \hline
+ \mathcal A,\ r\ge1/2,\ u\ge0.166481+0.370778r-0.161750a&10\\
+ \mathcal A,\ r\le1/2,\ a\ge1/2 &8\\
+ \mathcal B,\ u\ge3/8&10\\
+ \mathcal B,\ u\le3/8,\ V(a)-u\le1/2&6\\
+ \mathcal B,\ a\ge0.44,\ 1.169r\le a-0.176&8\\
+ -1/2\le r\le1,\ U(r)\le a\le1,\ D(a)\le u\le3&8\\
+ \mathcal B&12
+\end{array}
+\]
+For example, enumerate triples of bounding planes with nonzero
+determinant, solve for their intersection, retain points satisfying
+all inequalities and remove duplicates. Each test follows by
+affinity, splitting the last test into its two affine comparisons.
+
+\paragraph{The new region.}
+Use $\nu=10^{-6}$ and the grid of multiples of $10^{-8}$ in
+$[0,G_i]$. Put $P_{ig}=(1-g/G_i)C_i$. Add the following part
+$Q''$ to $Y$ in forming $F_{d+1}$, for $d\ge4$.
+\begin{align*}
+ &w=2+r,\quad t=2+a,\quad s=2+u,\quad l=\eta,\\
+ &0\le r,a<1/2,\quad U(r)-1\le a<U(r),\quad
+  0\le u<3/8,\quad 0\le\eta<1,\\
+ &(\ldots,l,s,a)\in Z_d(r),\qquad
+ g\ge q_*/2+\nu,\quad P_{ig}\ge\eta+\nu
+       \quad\text{for some }i,g .
+\end{align*}
+Here $Z_d$ is the ordinary input. The lifts distinguish this region
+from $L,Q,Q_+,Q'$. At the lifted $t,s$, membership in $H$ would
+require $l\ge B(a,u)$, so the new part is disjoint also from $H$.
+Its projections satisfy all the low-part bounds above.
+Keep the earlier potential on $H$ and on $Y$ include a positive
+multiple of
+\[
+ \Theta=\mathbf1_{\{a<1\}}\sum_{i,g}
+        \exp(K''g)(P_{ig}-\eta)_+ .
+\]
+The sum is finite, hence Borel. A positive hinge implies
+\eqref{geom:thirdsupport} and $g<q_*$, since
+$P_{ig}\le (1-g/G_i)B\le B-g$. Each hinge is at most two.
+If $x\in Q''$ and either $\Theta_y=0$ or $q_{*,y}\le q_{*,x}/2$,
+a witness at $x$ gives
+\begin{equation}\label{geom:thirdgain}
+ \Theta_x-2\Theta_y
+ \ge \exp(K''q_{*,x}/2)\bigl(\nu\exp(K''\nu)-4n_*\bigr)>1
+\end{equation}
+for a sufficiently large fixed $K''$, where $n_*$ counts grid
+pairs. Here $q_{*,x}>0$.
+
+\begin{lemma}\label{geom:thirdmid}
+The enlarged set admits a potential satisfying \eqref{geom:convex}
+with the same type of uniform bound as in CE.
+\end{lemma}
+\begin{proof}
+For three points of $Y$ the earlier midpoint arguments are
+unchanged. If $\Theta_y>0$, the real midpoint in $a$ gives
+$a_x,a_z<1$. Affinity of $V$ and the windows of width one give
+$u_x+u_z=2u_y$ by congruence modulo two. Thus $u_x,u_z<3/4$.
+The same argument with $B$ gives $\eta_x+\eta_z=2\eta_y$.
+Every new hinge is convex along these midpoints. If $\Theta_y=0$,
+nonnegativity suffices. A center in $H$ is covered as before,
+and two high endpoints with center in $Y$ are still impossible
+by the argument in Lemma~\ref{geom:separation}.
+
+Suppose $x,y\in Y$, $z\in H$. First take $x\in L$. Then
+$r_y\ge1/2$ and $\Theta_y=0$. If $x\in Q'$ we have $2q_y\le q_x\le1$
+by CE, \S4. Thus $\Theta_y=0$ in this case as well.
+
+For $x\in Q\cup Q_+$ and $\Theta_y>0$ put
+$b=w_z-2$, $v=t_z$. Then $b\ge-1/2$, $r_x+b=2r_y$,
+$a_x+v=2a_y$ and $v\ge U(b)$. Since $a_x\ge U(r_x)-1$ we obtain
+$a_y\ge0.176+1.169r_y$. By \eqref{geom:thirdsupport} this forces
+$a_y<0.44$ and $v<0.88$. The unmodified low slice of the high
+input is in force. As above we obtain $u_x+u_z=2u_y$, so
+$u_x,u_z<3/4$ and $\eta_x+\eta_z=2\eta_y$.
+All hinges at $(b,v,u_z,\eta_z)$ vanish by the sixth vertex
+test. Convexity therefore gives $\Theta_x\ge2\Theta_y$.
+
+It remains to take $x\in Q''$. Write $b=2r_y-r_x$ and
+$v=2a_y-a_x$. As in the mixed case for $Q'$,
+$w_z=2+b$, $t_z=2+v>1$ and $a_y<(1+a_x)/2<1$.
+Indeed the alternative $t_z=v-2$ contradicts
+$2a_y\ge2+a_x+U(b)\ge1+2U(r_y)$ and $a_y<U(r_y)$.
+Now $V(v)\le s_z<3$ and
+$s_z\equiv 2+2u_y-u_x\pmod4$. The alternative
+$s_z=2u_y-u_x-2$ would imply
+\[
+ 2u_y\ge2+u_x+V(v)\ge1+2V(a_y),
+\]
+which is impossible. Hence $s_z=2+2u_y-u_x>1$ and
+$u_y<(1+u_x)/2<3/4$.
+Thus $B(v,2u_y-u_x)\le l_z<3$. Since $l_x=\eta_x<1$,
+congruence modulo four forces $l_z+\eta_x=2\eta_y$.
+Affinity gives $2q_{*,y}\le q_{*,x}$. Use
+\eqref{geom:thirdgain} and take the coefficient of $\Theta$
+larger than twice the supremum of the preceding terms plus the
+squared distance bound. This grows at most linearly in the
+previous potential bound plus the dimension. All preceding
+coefficients may use the enlarged low domain, since their uniform
+bounds only use the respective windows and input bounds.
+\end{proof}
+
+\paragraph{A lower sum in three variables.}
+Set $\mu_2=\lambda_2+10^{-9}$. At the new witness the knot test
+on $[0,1/4]\times[0,1/2]$ gives
+\[
+ X(u,\eta)/S\ge 0.276-0.081u+1.46\eta
+\]
+with minimum gap $1264864/S$. It extends by bilinearity.
+Use half-open cubes in $(r,a,u)$ of side $1/200$ in
+$[0,1/2)^2\times[0,1/4)$. Subscripts $-,+$ denote the coordinate
+extrema on their closures. Require $a_-\ge U(r_+)-1$ and
+$u_-\ge V(a_+)-1$. For each row set
+\begin{gather*}
+ p_i=\lfloor10^6\min C_i\rfloor,\qquad
+ v=10^6 B(a_-,u_+),\qquad g_i=10^6G_i,\\
+ h=\max\left(0,\max_i
+ \left\lfloor\frac{p_i(2g_i-v-4)-4g_i}{2g_i-p_i}\right\rfloor\right).
+\end{gather*}
+The minimum is over the cube. All denominators are positive.
+For $0\le\eta<h/10^6$ the attaining row has $p_i>0$.
+Indeed $v+4<2g_i$ on the grid, so a nonpositive $p_i$
+cannot yield positive height. We have $\eta<B$ directly, since
+$h\le422928$ by the calculation and
+$B\ge0.492-0.080/2=0.452$.
+Since $10^6B\le v\le866250$, we have $B-1\le\eta$.
+Use the real parameter $g=(B-\eta)/2+2\nu\in[0,G_i]$.
+The defining inequality for $h$ gives
+$P_{ig}\ge\eta+2\nu$. Rounding to the nearest grid point loses
+less than $\nu$ in both tests since $0<C_i\le B<0.87$ and
+$G_i\ge0.46$. All required low windows hold and the inner
+$T_{d-2}(u)$ slice at $\eta$ misses every discarded boundary.
+
+Write $k=1000u_+$. Integrating the affine comparison on
+$[0,h/10^6)$ at $u_+$ gives
+\[
+ \frac{h(27600000-8100k+73h)}{10^{14}} .
+\]
+There are $131215$ cubes with positive height. The numerators
+sum to $J=377420788147453364$. Each coordinate uses one lift and
+$T_{d-2}$ is two dimensions below $Z_d$. The guaranteed scalar
+credit in units of the profile comparison is therefore at least
+\[
+ \left\lfloor\frac{SJ}{10^{14}\cdot200^3\cdot256\mu_2^2}\right\rfloor
+ =5862 .
+\]
+The C++ calculation uses bisection on the equivalent linear
+inequality for $h$. The Python calculation uses division directly.
+
+\paragraph{Completion of the comparison.}
+Use $5800$ of this credit at each scalar update, in addition to the
+$2500$ in Section~\ref{geom:sec}. With the same $103583$ upper
+charge, the two 40-step computations give
+\[
+\begin{array}{c|r@{\qquad}c|r}
+ R&801775495& M&1430008070\\
+ \text{cut 0 strip sum}&4028196640& \text{four times core charge}&1270875056\\
+ \text{CE (10a)}&555405& \text{margins}&442,469,478
+\end{array}
+\]
+The quadratic cap test has minimum knot gap $115369200/10^{12}$.
+All earlier profile tests pass. The new credit already uses
+$\mu_2$ and costs no boundary loss. The earlier interpolation,
+quadrature and rate adjustments thus leave a surplus exceeding
+$58$. The induction and transfer from
+Section~\ref{geom:sec} prove Theorem~\ref{geom:three}.
+See \texttt{third\_replay.sh}, \texttt{third\_witness.json},
+\texttt{third\_bounds.py} and \texttt{verify\_third.py}.

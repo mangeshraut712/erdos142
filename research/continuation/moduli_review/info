@@ -1,0 +1,30 @@
+Fintype.exists_le_card_fiber_of_mul_le_card.{u, v} {α : Type u} {β : Type v} [DecidableEq β] [Fintype α] [Fintype β]
+  (f : α → β) {n : ℕ} [Nonempty β] (hn : Fintype.card β * n ≤ Fintype.card α) : ∃ y, n ≤ {x | f x = y}.card
+Fintype.card_fun.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [Fintype α] [Fintype β] :
+  Fintype.card (α → β) = Fintype.card β ^ Fintype.card α
+Fintype.card_congr.{u_3, u_4} {α : Type u_3} {β : Type u_4} [Fintype α] [Fintype β] (f : α ≃ β) :
+  Fintype.card α = Fintype.card β
+Finset.sum_fiberwise.{u_1, u_2, u_4} {ι : Type u_1} {κ : Type u_2} {M : Type u_4} [AddCommMonoid M] [DecidableEq κ]
+  [Fintype κ] (s : Finset ι) (g : ι → κ) (f : ι → M) : ∑ j, ∑ i ∈ s with g i = j, f i = ∑ i ∈ s, f i
+Finset.sum_fiberwise_of_maps_to.{u_1, u_2, u_4} {ι : Type u_1} {κ : Type u_2} {M : Type u_4} [AddCommMonoid M]
+  {s : Finset ι} {t : Finset κ} [DecidableEq κ] {g : ι → κ} (h : ∀ i ∈ s, g i ∈ t) (f : ι → M) :
+  ∑ j ∈ t, ∑ i ∈ s with g i = j, f i = ∑ i ∈ s, f i
+Finset.sum_fiberwise_of_maps_to'.{u_1, u_2, u_4} {ι : Type u_1} {κ : Type u_2} {M : Type u_4} [AddCommMonoid M]
+  {s : Finset ι} {t : Finset κ} [DecidableEq κ] {g : ι → κ} (h : ∀ i ∈ s, g i ∈ t) (f : κ → M) :
+  ∑ j ∈ t, ∑ i ∈ s with g i = j, f j = ∑ i ∈ s, f (g i)
+Finset.sum_lt_sum.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [AddCommMonoid M] [Preorder M] [IsOrderedCancelAddMonoid M]
+  {f g : ι → M} {s : Finset ι} [AddLeftStrictMono M] (hle : ∀ i ∈ s, f i ≤ g i) (hlt : ∃ i ∈ s, f i < g i) :
+  ∑ i ∈ s, f i < ∑ i ∈ s, g i
+Finset.card_filter_le.{u_1} {α : Type u_1} (s : Finset α) (p : α → Prop) [DecidablePred p] :
+  (Finset.filter p s).card ≤ s.card
+Nat.mul_div_le (m n : ℕ) : n * (m / n) ≤ m
+Finset.card_univ.{u_1} {α : Type u_1} [Fintype α] : Finset.univ.card = Fintype.card α
+Finset.sum_eq_card_nsmul.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s : Finset ι} [AddCommMonoid M] {f : ι → M} {b : M}
+  (hf : ∀ a ∈ s, f a = b) : ∑ a ∈ s, f a = s.card • b
+Finset.sum_const.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s : Finset ι} [AddCommMonoid M] (b : M) :
+  ∑ _x ∈ s, b = s.card • b
+Fintype.sum_fiberwise.{u_4, u_6, u_7} {M : Type u_4} {κ : Type u_6} {ι : Type u_7} [Fintype ι] [Fintype κ]
+  [AddCommMonoid M] [DecidableEq κ] (g : ι → κ) (f : ι → M) : ∑ j, ∑ i, f ↑i = ∑ i, f i
+Finset.sum_fiberwise'.{u_1, u_2, u_4} {ι : Type u_1} {κ : Type u_2} {M : Type u_4} [AddCommMonoid M] [DecidableEq κ]
+  [Fintype κ] (s : Finset ι) (g : ι → κ) (f : κ → M) : ∑ j, ∑ i ∈ s with g i = j, f j = ∑ i ∈ s, f (g i)
+Fintype.card_coe.{u_1} {α : Type u_1} (s : Finset α) [Fintype ↥s] : Fintype.card ↥s = s.card

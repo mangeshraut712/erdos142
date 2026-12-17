@@ -1,0 +1,48 @@
+/-- A tensor of disjoint invertible slices has the same bound as a
+    repeated diagonal.  The rows are changed separately in every block. -/
+theorem blocks {K Y I L J B : Type} [Field K] [Fintype Y] [Fintype B]
+    [Fintype I] [Fintype J] [Fintype L] [DecidableEq Y] [DecidableEq B]
+    (A R : Y → Matrix B B K) (inverse : ∀ y, R y * A y = 1)
+    (f : Y × B → I → K) (u : I → Y → Y × B → K)
+    (g : L → Y × B → K) (w : L → Y → Y × B → K)
+    (v : Y → J → K) (h : J → Y × B → Y × B → K)
+    (dec : ∀ (x z : Y × B) (y : Y),
+        (if x.1 = z.1 then if x.1 = y then A y x.2 z.2 else 0 else 0) =
+        (∑ i, f x i * u i y z) + (∑ l, w l y x * g l z) +
+        ∑ j, v y j * h j x z) :
+    card Y * card B ≤ card I + card L + card J * card B := by
+  let f' (x : Y × B) (i : I) := ∑ b, R x.1 x.2 b * f (x.1,b) i
+  let w' (l : L) (y : Y) (x : Y × B) := ∑ b, R x.1 x.2 b * w l y (x.1,b)
+  let h' (j : J) (x z : Y × B) := ∑ b, R x.1 x.2 b * h j (x.1,b) z
+  apply DyadicRank.slices f' u g w' v h'
+  rintro ⟨s,a⟩ ⟨t,k⟩ y
+  have work := Finset.sum_congr (s₁ := Finset.univ) (s₂ := Finset.univ)
+    (rfl : (Finset.univ : Finset B) = Finset.univ)
+    (fun b _ => congrArg (R s a b * ·) (dec (s,b) (t,k) y))
+  simp only [mul_add,Finset.mul_sum,Finset.sum_add_distrib] at work
+  have first : (∑ b, R s a b *
+    (if s = t then if s = y then A y b k else 0 else 0)) =
+      if (s,a) = (t,k) then if s = y then (1:K) else 0 else 0 := by
+    by_cases hst : s = t
+    · subst t
+      by_cases hsy : s = y
+      · subst y
+        simpa [Matrix.mul_apply,Matrix.one_apply] using
+          congrArg (fun M : Matrix B B K => M a k) (inverse s)
+      · simp [hsy]
+    · simp [hst]
+  rw [first] at work
+  rw [work]
+  simp only [f',w',h',Finset.sum_mul,Finset.mul_sum]
+  rw [Finset.sum_comm (f := fun b i => R s a b * (f (s,b) i * u i y (t,k))),
+    Finset.sum_comm (f := fun b l => R s a b * (w l y (s,b) * g l (t,k))),
+    Finset.sum_comm (f := fun b j => R s a b * (v y j * h j (s,b) (t,k)))]
+  simp only [mul_assoc]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro j _
+  apply Finset.sum_congr rfl
+  intro b _
+  exact mul_left_comm _ _ _
+
+#print axioms blocks

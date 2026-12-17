@@ -1,0 +1,323 @@
+\section{An inverse estimate retaining a family of centers}
+\label{ph:labels}
+
+In Section~\ref{ph:ensemble} the physical variance and center
+were allowed to depend on a random parameter. Here we permit
+mixtures in the reference law of the labels as well. The component
+of a label is included in the observations. At the end a clipping
+argument gives a set of centers of controlled probability at
+the gained height. This probability does not have a separate
+loss depending on the starting cap.
+
+\subsection{The estimate}
+
+Use the lattice hypotheses of Section~\ref{gi:inverse} on
+$\Lambda\subset D$ and $L^{3/2}\le H\le L^{10}$. Let
+$\pi:\Lambda\to\mathbb Z$ be a homomorphism. Take two standard
+Borel probability spaces with parameters $\alpha,\beta$ having
+laws $\rho,\nu$ respectively. Use measurable data
+\[
+ v_\alpha\in[3/4,1],\quad a_\alpha\in D,\quad b_\alpha\in\mathbb Z,
+ \qquad s_\beta\in[1/2,1],\quad c_\beta\in D,\quad
+ h_\beta\in\mathbb Z .
+\]
+For $a,c\in D$ and $0\le t,r\le1/8$ write
+\[
+ X_\alpha\sim{\cal G}_{v_\alpha-t}^\Lambda(a_\alpha+a),
+ \qquad
+ \mu_{r,c}(d\beta,dy)=\nu(d\beta)
+              {\cal G}_{s_\beta+r}^\Lambda(c_\beta+c)(dy).
+\]
+For a function $F$ on the integers and a probability $P$ on the
+space of $(\beta,y)$, put
+\begin{align*}
+ B(F;t,a,P)
+     &=\mathbb E_{\alpha,X_\alpha} Q_\alpha(X_\alpha)^2,\\
+ Q_\alpha(x)
+     &=\int F(b_\alpha+h_\beta+\pi(x+y))\,dP(\beta,y).
+\end{align*}
+The physical sample is independent of the label.
+
+\paragraph{Theorem.}
+Take $0\le f\le e^L$ on $\mathbb Z$ and $u_0=L+10$. Suppose
+there is a law $P_0$ with
+\begin{equation}\label{ph:mixtrig}
+       \log B(e^{-u_0}+f;0,0,P_0)
+               -d(P_0\mid\mu_{0,0})/H\ge .04 .
+\end{equation}
+There are a height $g\in[.01,L]$, a lattice $\Lambda_1$
+of dimension $d_1$ with $\lambda(\Lambda_1)\ge L^{4600}$
+and a homomorphism $J:\Lambda_1\to\Lambda$ meeting
+\eqref{gi:dimbd} and \eqref{ph:pricevol} with $h\ll Hg\ell$.
+As in Proposition~\ref{gi:inv}, $J$ is contractive and every
+nonzero point of its kernel has length at least $L^{190}$.
+There are centers $a\in D$ and $c_1$ in the space of
+$\Lambda_1$, a number $0\le t\le 1/8$ and an integer $z$
+such that
+\begin{equation}\label{ph:manycenters}
+ \Pr_{\alpha,X_\alpha}\left(
+     \mathbb E_{Y\sim{\cal G}_1^{\Lambda_1}(c_1)}
+       f(z+b_\alpha+\pi(X_\alpha+JY))\ge e^g\right)
+                 \gg \frac{e^{-2g}}{(1+g)^2}.
+\end{equation}
+In particular the law of $\alpha$ in this probability is the
+original $\rho$, all parameters of the restriction are common,
+and the change of every physical variance is the same $t$.
+
+\subsection{The comparison experiment for a mixture}
+
+Use the objective
+\[
+         \log B(F;t,a,P)-d(P\mid\mu_{r,c})/H
+\]
+with $e^{-u}\le F\le e^u$ and the parameters of
+\eqref{ph:strongpars}. At a given stage use the optimization
+over nested ranges from Section~\ref{gi:inverse} with the
+strengthened prices of Section~\ref{ph:price}. The two common
+centers range over $D$ and the two nonnegative parameters $t,r$
+range up to the current running limits. Both start at zero at
+the first stage. Enlargements use step $\theta$ in both parameters,
+and the extra $2\theta$ is reserved for the output. The total
+change in either parameter over all halvings is below $1/8$
+by taking $M_0$ large. At an adjacent pair with increase at
+most $\delta/4$ take an optimizer within $\delta/4$ on the
+earlier range, where $\delta=w^{-4}$. The proof of existence is
+unchanged since the suprema are in $[-2u,2u]$.
+
+For each of the two shifts of variance $\theta'\in
+\{\theta_f,\theta\}$ let $T\sim\mathcal G_{\theta'}^\Lambda(0)$.
+As in Section~\ref{ph:odd}, use the physical variances
+$v_\alpha-t-\theta'$ in the experiment, holding the centers
+fixed. At each observation use a fresh label $(\beta,Y)$ with
+the chosen law $P$, observing
+\[
+                         O=(\beta,Y+T).
+\]
+The comparison law uses fresh labels of law $\mu_{r,c}$
+instead. The information identities \eqref{pr:chain} still hold,
+since given $T$ subtracting it in the second coordinate recovers
+the entire label. In the comparison law the posterior given
+a history $(\beta_j,o_j)_{j\le i}$ has the form
+\begin{align*}
+ {\cal G}_{t_i}^\Lambda(z_i),\qquad
+ t_i&=\left((\theta')^{-1}
+             +\sum_{j=1}^i(s_{\beta_j}+r)^{-1}\right)^{-1},\\
+ z_i&=t_i\sum_{j=1}^i
+                 \frac{o_j-c_{\beta_j}-c}{s_{\beta_j}+r}.
+\end{align*}
+This follows by completing the square in the common shift.
+The latent component is observed even when the pushed integer
+label has many representations. Here $t_i\in[\theta'/2,\theta']$
+since $2n\le w^2$ and all the label variances are at least $1/2$.
+
+For completeness the pair comparison \eqref{pr:hyp} has the
+same bounds $w^{-6},w^{-8}$ in this experiment. First hold the
+new component $\beta$ fixed for both members of a pair.
+Apply the proof of Lemma~\ref{pr:latpair} with label variance
+$S=s_\beta+r\in[1/2,2]$ and shift variance $t_i$. The Gaussian
+exponent there is at most $1+2\theta'\le1+w^{-6}/4$, so the
+H\"older exponent is at most $4w^6$. Every covariance of the
+summed common variable in the square completions is at least
+$\theta'/3$. The covering radius is at most $L^{-1900}$,
+$\theta'\ge L^{-200}$, $w\le L^{3/2}$ and the dimension is at
+most $L^{15}$. Thus the logarithmic errors in the pointwise
+comparisons and density ratio norm remain $O(w^{-16})$, with
+room for any fixed factors coming from $S\ge1/2$. In detail
+the theta errors are $O(L^{-3800}/\theta')$, the rounding
+cost for the pair is $O(L^{-3800})$ since the minimum ordinary
+eigenvalue is $S$, and the additional log cost in the density
+ratio norm is $O(w^6 L^{-3800})$. The total is less than $w^{-8}$.
+
+Now let $h(\beta,o)$ be the nonnegative function in
+\eqref{pr:hyp} and, at fixed history, let
+\[
+ H_\beta(t_1)=
+      \mathbb E_{Y\sim{\cal G}_{s_\beta+r}^\Lambda(c_\beta+c)}
+                      h(\beta,Y+t_1).
+\]
+With $t_1$ distributed as the comparison posterior and
+$\lambda_{i,\beta}$ the conditional next predictive law of
+the second coordinate given the new component, we have
+\[
+ \left\|\int H_\beta\,d\nu(\beta)\right\|_2
+ \le\int \|H_\beta\|_2\,d\nu(\beta)
+ \le e^{w^{-8}/2}
+       \left(\iint h(\beta,o)^{1+w^{-6}}\,
+                    d\lambda_{i,\beta}(o)d\nu(\beta)\right)^{1/(1+w^{-6})}.
+\]
+Indeed use the triangle inequality, the fixed-component test
+and Jensen. The square of the left side is exactly the integral
+for two independent new components given the same shift.
+Truncation gives the result also for unbounded $h$.
+
+The predictive reference $\nu(d\beta)\lambda_{i,\beta}(do)$
+differs from $\mu_{r+t_i,c+z_i}$ by factors uniformly negligible
+in log, by the same Gaussian convolution estimate. Here and
+below one may use the exponential theta bounds from
+Section~\ref{gt:rules}. The change in the domination cost for
+any law is at most this uniform error whenever finite.
+The later optimization ranges therefore cover the comparison
+\eqref{pr:predict}. The comparison \eqref{pr:physical} uses
+the common shift of the physical center and the same variance
+reduction $\theta'$ for every $\alpha$. The law of the sum
+of that physical point and $T$ conditional on $\alpha$ agrees
+with the original physical law up to the same uniform relative
+errors. The unused $\delta/2$ absorbs the corrections in both
+comparisons.
+
+All other uses of convolution in the proof of
+Section~\ref{ph:odd} are pointwise evaluations of a function of
+the physical variable and the shifted label. Use that proof with
+physical variable $(\alpha,x)$, shifted label $(\beta,o)$ and
+value
+\[
+                 F(b_\alpha+h_\beta+\pi(x+o)).
+\]
+In particular the Gram moments use independent copies of the
+entire physical variable, the exact two-marginal sampler is on
+the space of $(\beta,o)$, and its lift by subtraction of $T$
+restores the joint shift and label. Thus \eqref{ph:mix} and
+\eqref{ph:mixkl} apply, and \eqref{ph:mixvar} at $\zeta=\eta$
+has right side at most $65\eta B(F;t,a,P)$ after the change of
+physical law. All the shift experiments and their observations
+are sampled independently of the new physical draw, including
+its parameter. Consequently Section~\ref{ph:ensemble} applies
+with $Q_\alpha$ as defined above and $K=6\cdot10^6 H u\log w$.
+
+\subsection{Selecting a height with many centers}
+
+At any stage retain an integer-valued random translation $R_0$
+in a pointwise bound
+\[
+       e^{-u}\le F(x)\le e^{-u}+\mathbb E f(x+R_0),
+                 \qquad F(x)\le e^u .
+\]
+Initially take equality in the first upper bound with $R_0=0$.
+At the present optimizer the transfer gives
+$\Gamma,p,\Sigma$ and a center $c_\Sigma$ as in
+Section~\ref{ph:matrixentropy}. Write
+\[
+                 f_1(j)=
+       \mathbb E_{Y\sim{\cal G}^\Gamma_\Sigma(c_\Sigma)}
+                          f(j+\pi(pY)).
+\]
+Replace $F$ by its convolution upper bound in the retained
+square and use Jensen on $R_0$. As in Section~\ref{gi:inverse},
+one can fix a single integer translate $z_0$, including the
+projected transfer shift, such that with $t'=t+2\theta$ and
+\[
+                F_1(j)=e^{-u}+f_1(j+z_0)
+\]
+the score $\log B(F_1;t',a,P)-d(P\mid\mu_{r,c})/H$
+is at least the stage-entry score less
+$\delta/4+C(M_0+u)^{-1/8}$ for an absolute $C$.
+The measure used in Jensen is independent of $\alpha$ and
+of the physical draw.
+
+If $u\ge20$, compare $F_1$ with
+\[
+              F_2(j)=e^{-u}+\min(f_1(j+z_0),e^{u/3}).
+\]
+Whenever replacing $F_1$ by $F_2$ costs at most
+\[
+                     \gamma_u=10^{-6}(1+u)^{-1/4}
+\]
+in the score, continue with cap exponent $u/2$ and replace
+the floor of $F_2$ by $e^{-u/2}$. This is within the new cap,
+and the required convolution upper bound holds with
+$R_0$ distributed as $z_0+\pi(pY)$. Retain the parameters
+$t',a,P,r,c$ for entry to the new stage. Otherwise stop,
+also stopping at the first $10\le u<20$.
+The sum of the $\gamma_u$ is below $10^{-4}$ by the geometric
+progression of $u^{-1/4}$. By Section~\ref{ph:price} choose the
+single constant $M_0$ so the sum of the other losses is below
+$.0009$. In particular the score using $F_1$ is at least
+$.039$ at every step.
+
+At the stopping stage put
+\[
+ d_*=\frac{d(P\mid\mu_{r,c})}{H},\qquad
+ U=f_1(z_0+b_\alpha+h_\beta+\pi(X_\alpha+y)),
+\]
+where $X_\alpha$ now uses the parameter $t'$ and $(\beta,y)$
+is sampled independently from $P$. If $u\ge20$ then
+\begin{align*}
+ \left(\mathbb E U^2 1_{\{U>e^{u/3}\}}\right)^{1/2}
+   &\ge \sqrt{B(F_1;t',a,P)}-\sqrt{B(F_2;t',a,P)}\\
+   &\ge (1-e^{-\gamma_u/2})\sqrt{B(F_1;t',a,P)}
+     \ge \tfrac14\gamma_u e^{d_*/2}.
+\end{align*}
+The first inequality uses the norm triangle and conditional
+Jensen. At the terminal cap, by Jensen and the norm triangle,
+\[
+       \big(\mathbb E U^2\big)^{1/2}
+                \ge e^{(.039+d_*)/2}-e^{-10}.
+\]
+Consequently in this case
+$\mathbb E U^2 1_{\{U>e^{.01}\}}\ge .01 e^{d_*}$.
+For instance subtract $e^{.02}$ from the square of the
+preceding lower bound and use $d_*\ge0$.
+
+Use the levels $g_j=.01+j$ for integers $j\ge0$ with
+$g_j\le L$. The intervals $[e^{g_j},e^{g_j+1})$ suffice for
+the relevant tails because $U\le e^L$. At the higher caps
+retain only those with $g_j+1>u/3$. On the union of the
+retained intervals the second moment is bounded below by
+\[
+                     c_0 e^{d_*}(1+u)^{-1/2}
+\]
+for an absolute $c_0>0$, by the preceding bounds.
+Since $\sum_{j\ge0}(1+j)^{-3/2}\le3$, some retained level
+$g=g_j$ satisfies
+\[
+ \Pr(U\ge e^g)
+       \ge \frac{c_0 e^{d_*}}{3 e^{2g+2}
+                     (1+u)^{1/2}(1+j)^{3/2}}
+       \gg \frac{e^{d_*-2g}}{(1+g)^2}.
+\]
+Indeed sum the level probabilities with the upper square
+weights $e^{2g_j+2}$. The last comparison uses $u\ll g$ at
+a retained level, also at the terminal cap since $g\ge.01$.
+
+Fix a single integer value of $h_\beta+\pi(y)$ giving at least
+this probability over the physical law, and absorb it into $z$.
+The final parameters are $a,t'$ and the last restriction
+rescaled to $\Lambda_1=\Sigma^{-1/2}\Gamma$,
+$J=p\Sigma^{1/2}$ and $c_1=\Sigma^{-1/2}c_\Sigma$.
+The price and dimension bounds follow from $u\ll g$ exactly
+as in Section~\ref{ph:price}. This proves \eqref{ph:manycenters},
+even with the additional factor $e^{d_*}$ on its right side.
+
+\subsection{Applying the estimate to a mixed arithmetic test}
+
+For a site law on $\mathbb Z$ use $b_\alpha+\pi(Z_\alpha)$
+with $\alpha\sim\rho$ and
+$Z_\alpha\sim{\cal G}_{v_\alpha}^\Lambda(a_\alpha)$.
+Suppose its largest atom is at most $e^{-6L}$, and that
+the law $\Theta$ made from these sites as in
+Section~\ref{pr:arithmetic}, plus an independent integer offset,
+assigns an integer progression-free set $\mathcal A$ probability
+$\delta_0\ge e^{-L}$.
+
+Either the translated site alternative of
+Proposition~\ref{pr:ap} applies, or \eqref{ph:manycenters}
+holds at $H=10^6 L^2$ for
+\[
+             f(j)=\delta_0^{-1}
+                       1_{\mathcal A}(j_0+2\varepsilon j)
+\]
+with some integer $j_0$ and $\varepsilon\in\{-1,1\}$.
+Indeed take the label reference to be an independent copy
+of the site law before pushing to the integers, with
+$s_\beta=v_\beta$, $c_\beta=a_\beta$, $h_\beta=b_\beta$
+and $\nu=\rho$. Lift the integer law supplied by
+Proposition~\ref{pr:ap} to this reference using its likelihood
+ratio at $h_\beta+\pi(y)$. The domination cost is unchanged.
+The stated initial square and cost there imply
+\eqref{ph:mixtrig}. This argument permits even a mixture of
+distinct translated cosets of the projected lattice.
+
+The output is a lower probability for many favorable centers
+under the initial parameter law. It does not assert that
+conditioning on those centers preserves either the initial law
+or an arithmetic test of comparable scale for the next step.

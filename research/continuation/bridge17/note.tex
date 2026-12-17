@@ -1,0 +1,267 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\newcommand{\E}{\mathbb E}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\RR}{\overline R}
+\title{Repeated steps, score exchanges and shorter intervals}
+\author{Private research note for review}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Status.} We exclude a range of the repeated-step case from
+the previous note, obtain restrictions on exchanges for the remaining case,
+and improve the uniform cost of cutting into shorter intervals. The required
+all-length upper bound remains open.
+
+Use $[N]=\{0,\ldots,N-1\}$, fixed $k\ge3$, $h=k-1$, $f=h/k$,
+$X=\log N$, $H=2^k\lceil\log_2(2N)\rceil^{4h}$ and $a=4h+1$.
+Each increasing nonconstant $k$-term arithmetic progression is one edge.
+Write $e(B)$ for the edge count and $r(n)$ for the free number. Set
+\[
+ C_t(n)=\max_{B\subseteq[n]}(|B|-e(B)/t),\quad C=C_H(N),\quad r=r(N).
+\]
+Every unit-cube score is at most $C$ by independent rounding.
+The rational statistic in product17 is asymptotic to $C$.
+For primes $p\le N$ define $R_p=\sum_{i=0}^{p-1}r(n_{pi})$ where
+$n_{pi}$ is the size of residue $i$ in $[N]$.
+For a nonempty prime family $\calP$ write
+$W=\sum_{p\in\calP}\log p$ and $\RR=W^{-1}\sum_{p\in\calP}R_p\log p$.
+
+\paragraph{The improved exclusion.}
+Fix $0<\rho<1$ with
+\[
+ \lambda=\frac{\rho^2-f^2}{1-f^2}\ \ge\ \frac{h}{2k-1},\qquad \rho>f.
+\]
+For any fixed $c>0$, uniformly over families with $W\ge cHX$,
+\begin{equation}\label{main}
+ \RR\ge \rho C+(\rho-\lambda/c)e/H-o(r+ C),
+\end{equation}
+where $e$ is the edge count in a smallest maximizer.
+If $\RR\le\rho C$ along an unbounded sequence, necessarily
+$c\le\lambda/\rho$. Indeed $\RR\ge m-Xe/W$ by one deletion per
+internal edge, where $m=C+e/H$. Thus $e\ge(1-\rho)cHm$.
+In the common range $\rho\ge1-1/(2k-1)$ the old threshold
+$k(\rho-f)/\rho$ is multiplied by $(\rho+f)/(1+f)<1$.
+For example at $k=3,\rho=9/10$, $7/9$ becomes $329/450$.
+These conclusions use the ambient residue ranks, not ranks of arbitrary
+induced subgraphs.
+
+\newpage
+\section*{1. Two estimates in each residue graph}
+Fix a smallest maximizing set $B$. Every degree is below $H$
+by deletion, so $ke<Hm$ and $m\le C/f$. If $e_p$ counts edges of
+$B$ whose steps are divisible by $p$, then
+\[
+ \sum_{p\le N}e_p\log p\le Xe
+\]
+by unique factorization. Here and below sums indexed by $p$ use primes.
+In each residue graph, delete all sites of internal degree at least
+$D=\lceil\log X\rceil$ for large $N$. At most $ke_p/D$ are deleted.
+Let $\ell_p$ count the surviving edges and set
+\[
+ v_p=R_p/m,\quad u_p=\ell_p/m,\quad \epsilon_p=ke_p/(Dm).
+\]
+Then
+\begin{equation}\label{lines}
+ v_p+\epsilon_p\ge1-u_p,\qquad
+ v_p+\epsilon_p\ge f+\lambda(1/k-u_p).
+\end{equation}
+The first bound deletes one site per remaining edge. For the second
+give sites independent uniform priorities. Keep a site unless it is
+last in some incident edge. At residual degree $d$ its retention
+probability is at least $F(d)=\int_0^1(1-x^h)^d\,dx$. Conditional on
+priority $x$, the survival events are increasing in independent bits
+indicating whether neighboring priorities exceed $x$. Their joint
+probability is at least the product by positive association, obtained by
+conditioning on one bit at a time. The retained set is free within each
+residue, so its size is at most $R_p$.
+
+Now $F(0)=1$, $F(1)=f$ and $F(1)-F(2)=h/(k(2k-1))$.
+Successive differences are nondecreasing by the integrand, so
+$F(d)\ge f+\lambda(1-d)/k$ for all integer $d\ge0$.
+Sum this inequality and use $f+\lambda/k\le1$ on deleted sites.
+This proves \eqref{lines}. In particular
+\[
+ v_p+\lambda u_p\ge (1-\lambda)f+\lambda+
+ (1-\lambda)(v_p-f)_+-\epsilon_p,\qquad
+ u_p\ge(1-v_p)_+-\epsilon_p.
+\]
+Use the first line of \eqref{lines} for $v_p\ge f$ and the second
+otherwise. Across all primes the weighted error divided by $W$ is
+at most $kXe/(DmW)\le1/(Dc)=o(1)$.
+
+\newpage
+\section*{2. Paying for primes outside the chosen family}
+Write $G(s)$ for the fraction by log weight of $\calP$ satisfying
+$v_p\le s$. Put $K=\max(1,\max_{f\le s\le1}G(s)/s)$, so
+$1\le K\le1/f$. The maximum exists since the distribution has finite
+support. The mean of $(v_p-f)_+$ on the family is at least
+\[
+ \int_f^{1/K}(1-Ks)\,ds=(1-Kf)^2/(2K).
+\]
+For primes outside the family we claim
+\begin{equation}\label{spill}
+ \frac1W\sum_{\substack{q\notin\calP\\q\le Y}}(1-v_q)_+\log q
+ \ \ge\ (K-1)^2/(2K)-o(1),
+ \qquad Y=\min(N,\max(\calP)/f).
+\end{equation}
+This is immediate for $K=1$. Otherwise choose $s$ with $G(s)=Ks$
+and the largest prime $p$ in the family with $v_p\le s$.
+Then $s\le1/K$ and $\theta(p)\ge Ks W$, where
+$\theta(x)=\sum_{q\le x}\log q$. By the prime number theorem
+$\theta(x)\sim x$, $p\ge(1-o(1))KsW$, uniformly since $Ks\ge f$.
+
+The function $R_q/q$ equals the linear interpolation of $r$ at $N/q$,
+so is nonincreasing in $q$. For $1/K\le v\le1$, all primes
+$p<q\le pv/s$ have $v_q\le v$. They lie below $Y$ or at its endpoint,
+since $p\le R_p\le sm$ and $s\ge f$. Their weight is at least
+$(K(v-s)-o(1))W$: the prime number theorem gives
+$p(v/s-1+o(1))$ uniformly on this compact ratio range. Take the
+positive part of the lower coefficient before inserting the lower
+bound for $p$; this avoids any assumption $p=O(W)$.
+At most $(1-Ks)W$ of that weight belongs to the family.
+Integrate the remaining lower bound $Kv-1-o(1)$ from $1/K$ to one
+to prove \eqref{spill}.
+
+Combining both costs gives
+\[
+ \begin{aligned}\frac{\RR}m+\frac{\lambda}{mW}\sum_{p\le Y}\ell_p\log p
+ &\ge (1-\lambda)f+\lambda+
+ \frac{(1-\lambda)(1-Kf)^2+\lambda(K-1)^2}{2K}-o(1)
+ \\&=\frac{1/K+K\rho^2}{2}-o(1)\ge\rho-o(1).\end{aligned}
+\]
+The full divisor budget proves \eqref{main}. Only the prime number
+theorem, without a short-interval rate, is needed in this comparison.
+
+\newpage
+\section*{3. Multiplicity and maximality}
+Under $\RR\le\rho C$ and $\max\calP\le X^{a+o(1)}$, the last inequality
+and the lower bound on $e$ give
+\[
+ \sum_{p\le Y}\ell_p\log p\ge(\eta-o(1))Xe,\qquad
+ \eta=c\rho/\lambda.
+\]
+Fix $0<\gamma<\eta/a$. Choose $\eta'<\eta$ and $z<1/a$ positive
+with $z\eta'>\gamma$. A fixed positive fraction of all edges contribute
+at least $\eta'X$ each, since each contributes at most $X$.
+Their steps are divisible by squarefree products of primes up to $Y$
+of size at least $N^{\eta'}$. For each contributing prime every site
+on the edge has internal degree below $D$. A greedy matching retains
+at least the selected edge count divided by $kH$, hence $\gg r$ edges.
+The number of possible steps is bounded by
+\[
+ N^{1-z\eta'}\prod_{p\le Y}(1+p^{z-1})=N^{1-z\eta'+o(1)}
+\]
+by counting multiples, since $\sum_{j\le Y}j^{z-1}=o(X)$.
+The elementary digit bound gives $r=N^{1-o(1)}$.
+Thus one step occurs in at least $M=\lceil N^\gamma\rceil$ disjoint
+edges eventually. The exponent improves the previous $c\rho/[ak(\rho-f)]$
+for $\rho\ge1-1/(2k-1)$ under the stated hypotheses.
+
+\paragraph{Excluded exchanges.}
+Among smallest maximizers minimize
+$\sum_d(n_d-M+1)_+$, where $n_d$ counts edges of step $d$.
+All preceding arguments apply to this choice.
+For $x\in B,y\notin B$ let $d_x$ be the internal degree, $d_y$
+the number of edges completed by $y$ in $B$, and $b_{xy}$ the number
+of those using $x$. A swap must satisfy
+$d_y-b_{xy}\ge d_x$. If equality holds and a destroyed edge had
+multiplicity at least $M$, some created edge has post-swap multiplicity
+at least $M$. Indeed deleting first decreases the minimized sum by
+at least one and insertion must restore it. Each new step occurs
+at most $k$ times through $y$, so that step had pre-count at least
+$M-k$. Also $H-\binom k2\le d_x<H\le d_y\le H-1+\binom k2$ since
+a pair fixes an edge once its positions are chosen.
+Thus no such tie can trade a repeated step solely for rare ones.
+Maximality alone supplies no tied exchange for a specified vertex.
+The replacement step may even equal the original one.
+
+\newpage
+\section*{4. Descent to a bounded denominator}
+For $T\ge1$ let $U_p(T)=\sum_i C_T(n_{pi})$.
+The restrictions of $B$ have combined score $m-e_p/T$, hence
+\[
+ \frac1W\sum_{p\in\calP}U_p(T)\log p
+ \ \ge\ m-Xe/(TW)\ \ge\ C
+ \qquad (TW\ge HX).
+\]
+Consequently if $\RR\le\rho C$, some residue length $n$ satisfies
+$C_T(n)\ge r(n)/\rho$. This holds for $T=\max(1,1/c)$.
+When $\max\calP\le X^{a+o(1)}$ these lengths tend to infinity.
+This gives a fixed-denominator obstruction whenever this branch persists.
+It does not identify the new optimizer with the original restriction.
+
+For $c\ge1/2$ take $T=2$. In a smallest optimizer $U$ on the short
+interval every internal degree is below two. Its edges form a matching
+with $s$ members, the other sites being isolated. Deleting one site
+per edge gives $r(n)\ge |U|-s$. Thus
+\[
+ s\ge2(C_2(n)-r(n))\ge2(1/\rho-1)r(n).
+\]
+An exterior site $y$ must complete at least two edges.
+Suppose it completes exactly two. Call sites in the matching active.
+If both links (edges with $y$ removed) contain active sites,
+their active parts are disjoint and contained in one matching edge.
+Indeed a shared active site could be exchanged for $y$, improving
+the score. Two active sites on distinct matching edges, one per link,
+could be replaced by $y$ at equal score and smaller size.
+In particular an optimizer without isolates admits no exterior
+site with just two completions, since $2(k-1)>k$.
+For a matching step of high multiplicity the tie restriction of
+page 4 also applies after the same choice of minimizer.
+
+\paragraph{Finite stress test.}
+For $k=3$ at denominator three on $[13]$ a smallest maximizer minimizing the
+threshold-two sum is $\{0,1,3,4,7,9,10,12\}$.
+Replacing 7 by 11 preserves the score. The two step-three edges
+are replaced by two step-one edges. The new step had pre-count zero.
+Thus one cannot require a pre-count of $M$ instead of a post-count
+of $M$. Exhaustive verification uses the small denominator as a test
+of the swap lemma only.
+
+\newpage
+\section*{5. A uniform estimate at exceptional lengths}
+Let $L$ be any sufficiently large fixed real number and $n$ any integer
+with $1\le n\le N/(LHX)$. Write $Q=N/n$. Uniformly over this entire
+range as $N\to\infty$,
+\begin{equation}\label{window}
+ C\le\left(1+\frac1{2L\log L}+o_{N;L}(1)\right)Q\,r(n).
+\end{equation}
+In particular if $C\ge(1+\delta)r$, all these shorter lengths have
+density at least
+\[
+ \frac{r(n)/n}{r/N}\ge
+ \frac{1+\delta}{1+1/(2L\log L)+o_{N;L}(1)} .
+\]
+This is an implication from failure. It does not show that the
+density ratio on the left is close to one.
+
+To prove \eqref{window}, use $\RR\ge C$ whenever $W\ge HX$,
+by ordinary deletion. For $Q>4L\log L\,HX$ take all primes up to
+$2HX$. Splitting each residue into blocks of at most $n$ sites gives
+$R_p\le (Q+p)r(n)$ because the sum of the rounded block counts is at
+most $N/n+p$. This gives the result in this range.
+
+Otherwise set $\epsilon=1/(L\log L)$ and $J=\lfloor1/\epsilon\rfloor$.
+Choose all primes in the disjoint windows
+\[
+          (Q/j,(1+\epsilon)Q/j],\qquad 1\le j\le J.
+\]
+Disjointness follows from $\epsilon(j-1)\le1$ and the open left
+endpoints. These primes are at most $N$ eventually.
+Each residue has size at most $\lceil N/p\rceil\le jn$,
+so $R_p\le pj\,r(n)$. By the prime number theorem and partial
+summation, the weight of window $j$ is $(\epsilon+o(1))Q/j$,
+and the log-weighted mean of $pj/Q$ there is
+$1+\epsilon/2+o(1)$. Indeed after rescaling by $Q/j$ the cumulative
+prime weight divided by $Q/j$ converges uniformly to length on
+$[1,1+\epsilon]$. The errors are uniform in the stated $Q$ range
+for fixed $L$, since the smallest endpoint tends to infinity
+and there are only $J$ windows. Total weight is eventually above
+$HX$, since $\sum_{j\le J}1/j\ge\log(J+1)>\log L$.
+Averaging proves \eqref{window}. A single block rounding bound would
+instead have a loss of order $1/L$. The unknown extremal densities
+themselves have not been replaced by an estimate with vanishing error.
+\end{document}

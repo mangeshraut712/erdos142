@@ -1,0 +1,9 @@
+# Private checkpoint survive17
+
+Base 61362eb1fac09d59f0da5765848fceede614be73. Ignored local directory. No publication, external review or novelty claim.
+
+The six-page note proves an obstruction to the attempted parity17 argument. At k=3 there are induced matchings for which every short odd shift leaves dense balanced components and no first removal. They have vanishing relative span, steps with any prescribed fixed divisibility or a growing common least common multiple, and can disperse among many steps. The dispersed examples deliberately grow the low radix so s=o(r_3(n)). The fixed-step variant can give s comparable in order to r_3(n), with no claim of approaching the ceiling. Neither gives an asymptotic counterexample to the target. Page 6 gives the additional modular restriction at isolated cutoff lengths and a separate unconditional gap on four test scales for two-class support. The unresolved case requires near-extremal size and sufficiently broad modular support.
+
+Run sh verify.sh from here. This checks pinned inputs, compiles and replays four Lean arithmetic lemmas, then runs the two independent finite certificates. verify.py and independent.cpp check the 502 graphs modulo 251 by different algorithms. The Python checks also include the exact digit table, small low-coordinate instances and ternary graphs through six digits. These are component checks. No large ambient example is enumerated in full. The proof of the unbounded construction, the parity obstruction and rank comparisons is on paper. Rebuild with tectonic -C note.tex and sh diagnostics/preview.sh.
+
+Two internal reviewers read the construction. Both located the same two omitted edges in the initial transition table. The corrected table is checked entry by entry in verify.py. The final elementary four-scale comparison is a separate calculation. Earlier exploration scripts are not part of verification.

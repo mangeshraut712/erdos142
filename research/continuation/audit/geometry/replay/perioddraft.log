@@ -1,0 +1,54 @@
+PeriodHits.lean:27:41: error(lean.unknownIdentifier): Unknown identifier `smul_eq_mul`
+PeriodHits.lean:53:17: error: Invalid simp theorem: Expected a proposition, but found
+  (x_0 : Type _abstMVar.0) → Fintype x_0 → (List x_0 → ℕ) → ℕ
+PeriodHits.lean:53:17: error: `simp` made no progress
+PeriodHits.lean:71:0: warning: automatically included section variable(s) unused in theorem `PeriodHits.hits_include`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PeriodHits.lean:91:45: error(lean.unknownIdentifier): Unknown identifier `smul_eq_mul`
+PeriodHits.lean:86:57: error: unsolved goals
+A : Type u_1
+R : Type u_3
+inst✝¹ : Fintype A
+inst✝ : DecidableEq R
+L h : ℕ
+f : A → Finset R
+hg : gain L h f
+T : Finset R
+ht : #T ≤ h
+hu : ∀ (a : A), #(T ∪ f a) = #(f a \ T) + #T
+⊢ L + #T * Fintype.card A ≤ ∑ x, #(f x \ T) + Fintype.card A • #T
+PeriodHits.lean:107:71: error(lean.unknownIdentifier): Unknown identifier `smul_eq_mul`
+PeriodHits.lean:118:14: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+PeriodHits.lean:145:39: error(lean.unknownIdentifier): Unknown identifier `smul_eq_mul`
+PeriodHits.lean:139:28: error: unsolved goals
+A : Type u_1
+B : Type u_2
+R : Type u_3
+inst✝³ : Fintype A
+inst✝² : Fintype B
+inst✝¹ : DecidableEq R
+inst✝ : Nonempty A
+L h r : ℕ
+hh : 0 < h
+hr : 4 * h * Fintype.card A ≤ r * L
+f : B → A → Finset R
+hc : ∀ (b : B) (a : A), #(f b a) ≤ h
+hg : ∀ (b : B), gain L h (f b)
+independent : ∀ (w : List A), w.length = r → Fintype.card B ≤ r + ∑ b, miss h (f b) ∅ w
+hi : Fintype.card B * Fintype.card A ^ r ≤ r * Fintype.card A ^ r + ∑ b, draws r (miss h (f b) ∅)
+hm : 2 * ∑ i, draws r (miss h (f i) ∅) ≤ Fintype.card B • Fintype.card A ^ r
+⊢ Fintype.card B ≤ 2 * r
+'PeriodHits.draws_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodHits.draws_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodHits.draws_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodHits.draws_sum' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PeriodHits.misses_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodHits.hits_include' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodHits.gain_card' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PeriodHits.misses_drift' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PeriodHits.misses_half' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PeriodHits.sample' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,412 @@
+\section{Separating repeated residues by a change of time}
+\label{geom:jettime}
+
+We improve the dependence on $k$ in Theorem~\ref{geom:jetbound}.
+We continue to write $S=\log k$, $n=\lceil\log_2 k\rceil$ and
+use ER for the paper named in Section~\ref{geom:jets}.
+\begin{theorem}\label{geom:jettimebound}
+With an absolute implied constant,
+\[
+                              B_k\ll(\log k)^{5/2}.
+\]
+\end{theorem}
+
+A large contribution to the denominator estimate in
+Lemma~\ref{geom:jetpadic} could come from classes which occupy
+few residues at many small primes. We evaluate the weights at
+an integer-valued polynomial $u(t)$ in place of the time $t$.
+The coefficients randomize many base-$p$ digits. A large linear
+term keeps the real distances well separated. To control the
+different precisions, we first encode several copies of each
+input position together and then combine the positions of each
+copy. We also use a determinant-weighted interpolation estimate
+to handle degrees beyond $\sqrt k$.
+
+\subsection{Parameters and the change of time}
+
+Take $k$ sufficiently large, with
+\[
+ a=\lceil\exp(\sqrt S)\rceil,\qquad
+ a^3\le D\le k/1024,\qquad
+ R=\text{largest power of two}\le D/a^2 .
+\]
+Put
+\[
+ H=k^{5a},\quad V=k^{3a},\quad K=H k^2,\quad U=Kk^4,\qquad
+ M=1000500R,\qquad L=M+R .
+\]
+The new $L$ satisfies $a L=o(D)$ as $k\to\infty$.
+Keep $Q=k^{2000000D}$ and $Q_j=Q U^j$ for $0\le j<L$,
+using $Q_{M+s}$ at input position $0\le s<R$.
+All precisions lie in $[Q,k^{3000000D}]$.
+Draw
+\begin{equation}\label{geom:jetnewu}
+           u(t)=Ht+\sum_{v=0}^{a-1}c_v\binom tv
+\end{equation}
+with independent uniform integers $0\le c_v<V$. On
+$I=[0,k)\cap\mathbb Z$ this is integer-valued and satisfies
+\[
+          t\le u(t)/H<t+1/4,\qquad 0\le u(t)<K .
+\]
+Indeed the sum in \eqref{geom:jetnewu} is bounded by
+$a k^{4a}$. The values are strictly increasing.
+
+\begin{lemma}\label{geom:jetspread}
+With probability $1-o(1)$, the following two statements
+hold simultaneously.
+\begin{enumerate}
+\item For every $p\le k^6$ prime and $t\ne t'$ in $I$,
+\[
+                    v_p(u(t)-u(t'))\log p\ll S .
+\]
+\item For every prime $p>k^6$ and $T\subset I$ of size $l\ge11$,
+the number $s_p(T)$ of residues of $u(T)$ modulo $p$ exceeds $l/10$.
+\end{enumerate}
+For any fixed $T$ of size $l\ge11$,
+\begin{equation}\label{geom:jetexp}
+     \mathbb E \!\!\sum_{\substack{p\le k^6\\s_p(T)\le l/10}}
+                        \frac{1}{s_p(T)}
+                     \ll \sqrt S .
+\end{equation}
+This last bound also holds conditionally on the two statements.
+\end{lemma}
+\begin{proof}
+Fixing the coefficients other than $c_1$ in the first statement,
+the probability of divisibility by $p^{\lceil16S/\log p\rceil}$
+is at most $k^{-15}+V^{-1}$, since $|t-t'|<k$. The union over
+primes and pairs still has probability $o(1)$.
+
+If the second assertion fails, five disjoint pairs of sites
+are equal in value modulo $p$, since one can take at least
+$(l-s_p(T))/2$ such pairs. The five linear tests in the $c_v$
+are independent over the field. Indeed the first ten binomial
+polynomials on those ten distinct sites give an invertible
+evaluation matrix modulo $p>k$. Choose five pivot columns.
+The probability for fixed pairs and prime is at most
+$(1/p+1/V)^5$. No $p\ge K$ can occur. For $k^6<p\le V$
+sum $(2/p)^5$ and for $V<p<K$ bound the sum by
+$K(2/V)^5$. Even after multiplying by $k^{10}$ their sum is
+$o(1)$.
+
+For each prime $p\le k^6$ put
+\[
+                    q_p=p^{\max(1,\lfloor\log_p a\rfloor)} .
+\]
+Then $\log q_p\ge\frac12\log a$. If $t,t'$ differ modulo $q_p$,
+one coefficient in \eqref{geom:jetnewu} separates them modulo
+$p$. In fact if the digits in position $i$ differ,
+$\binom{t}{p^i}$ and $\binom{t'}{p^i}$ differ modulo $p$.
+This follows by expanding $(1+X)^t$ over the field as the product
+of $(1+X^{p^i})$ raised to the base-$p$ digits. The relevant
+$p^i$ is less than $a$, including $i=0$ for $p>a$.
+The probability of an equal residue of $u$ is then at most
+$1/p+1/V$.
+
+When $s_p(T)\le l/10$, the proportion of ordered pairs in $T^2$
+of distinct sites with equal residues of $u$ is at least
+$1/s_p(T)-1/l\ge 9/(10s_p(T))$. For each fixed pair of distinct
+sites, at most $2S/\log a$ of the coprime $q_p$ can divide
+their difference. The remaining probabilities sum to
+$O(\log S)$, since $\sum_{p\le k^6}1/p\ll\log S$.
+For this last elementary estimate take $z=1+1/(6S)$,
+use $1/p\le e p^{-z}$ in the range, and bound the finite
+Euler product $\prod_{p\le k^6}(1-p^{-z})^{-1}$ by
+$\sum_{b=1}^\infty b^{-z}\le1+6S$. Taking expectations gives
+\eqref{geom:jetexp}. The high probability event in the lemma
+has probability at least $1/2$ for large $k$, proving the
+conditional version by nonnegativity.
+\end{proof}
+
+In what follows condition on the event in
+Lemma~\ref{geom:jetspread}, with the choice of the interval
+$J$ of Lemma~\ref{geom:jetendpoint} independent of $u$.
+
+\subsection{The changed recording estimates}
+
+Use new weight polynomials
+\[
+      W_s(X)=X^{M+s}+\sum_{v=0}^{128R-1}b_{vs}X^v,\qquad
+                 0\le b_{vs}<K^{1000000R}
+\]
+with integer coefficients. The observations of one group are
+\[
+                F_j(t)=\sum_s W_s^{[j]}(u(t))P_s(t)
+      \quad\text{at precision } Q_j,\qquad 0\le j<L .
+\]
+These polynomials have degree at most $D+aL$. We verify how
+the estimates of Section~\ref{geom:jets} change.
+
+\paragraph{Rational lifting.}
+Lemma~\ref{geom:jetweights} holds on distinct sites in $[0,K)$
+with $B=K^{41000R}$. Use $K$ instead of $k$ in the random
+coefficient proof, and increase the grid denominator from
+$K^{1041000R}$ to $K^{1043000R}$. The monic contributions
+to all tests have magnitude $\le K^{1000501R}$, by
+$\binom vi\le K^i$ for $v\le L$. Thus the weight magnitudes
+are $\le K^{1000600R}$, sufficient for the transfer off this
+grid, since $1043000-1000600>40000$. The union bound exponent
+in ER remains negative since
+$1043000+501002+128<39996\cdot128$. Also $K^{O(R)}=k^{o(D)}$,
+so the precision and common-denominator arguments apply.
+
+The analogue of \eqref{geom:jeterror} has the same upper bound
+three. For the monic terms use
+$\binom{M+s}{i}\le k^{M+s-i}$, $u(t)<K$ and $U=Kk^4$.
+The low-degree part occurs only for $i<128R$ and is bounded by
+$K^{1000200R}$, while $M-128R=1000372R$.
+Thus a good class $T$, defined by $j|T|\ge10L$, again gives
+\eqref{geom:jetlift}, now at the sites $u(t)$. In particular
+the rational polynomial has integral earlier jets at those sites.
+
+\paragraph{Denominators.}
+Set $l=|T|$ and
+$E_p=l^{-2}\sum_{t\ne t'\in T}v_p(u(t)-u(t'))$. Then
+$\sum_p E_p\log p\le\log K=O(a S)$. The proof of
+Lemma~\ref{geom:jetpadic} gives $d_{j,t}\le k^{O(aL)}$.
+For the sharper sum, all contributing primes are at most
+$k^6$ and have $s_p(T)\le l/10$ by Lemma~\ref{geom:jetspread}.
+In \eqref{geom:jetroots} we may use depth
+$1+\max_{t\ne t'}v_p(u(t)-u(t'))=O(S/\log p)$, since
+the only requirement was to separate the sites. Thus the
+first term in the per-prime bound, summed over
+$j\le L/s_p(T)$ and weighted by $(\log p)/S$, is
+$O(L(l+L S)/s_p(T))$. The second term summed over all primes
+and $1\le j<L$ is $O(a L^2 S)$. By \eqref{geom:jetexp},
+conditionally on any fixed $J$ the class therefore satisfies
+\begin{equation}\label{geom:jetnewpadic}
+ \mathbb E_u\sum_{\substack{1\le j<L\\jl\ge10L}}\sum_{t\in T}
+             \log_k d_{j,t}
+          \ll L(l+LS)\sqrt S +a L^2 S .
+\end{equation}
+\paragraph{Real errors.}
+For $g(x)=Q(Z-Y)(Ux)$ use sites $x_t=u(t)/U$.
+On writing $\theta_t=u(t)/H$, the kernel
+\eqref{geom:jetkernel} applies to $\theta_t-\theta_{t'}$
+with scales from $1/2$ to $U/H=k^6$ and diagonal
+$-\log_k(2U/H)-1/S$. Indeed the distinct $\theta_t$ have
+separation greater than $1/2$. Its entries have bounded magnitude
+and its rows are monotone on either side of the diagonal.
+Lemma~\ref{geom:jetreal} follows unchanged.
+For the left endpoint estimate in Lemma~\ref{geom:jetendpoint},
+the mapped sites with $a_0\le t<a_0+x$ lie in $[a_0,a_0+x)$,
+and sites with $t\ge a_0+2x$ map to $[a_0+2x,\infty)$, for
+integer $x$ and left endpoint $a_0$. The same intervals in
+the kernel proof therefore work. For the right endpoint one
+can reflect and translate the $\theta_t$ by $1/4$ so their
+offsets from reflected time are still between $0$ and $1/4$.
+The bounds hold uniformly for fixed $u$.
+
+\subsection{Encoding across copies}
+
+The size of $W_s(u(t))$ can now be much larger than the weight
+bound at the last binary split of ER. The following arrangement
+keeps the error estimates uniform.
+
+\begin{lemma}\label{geom:jettranspose}
+Take $R_0$ independent groups with $R_0$ the largest power of two
+at most $D/256$, and use a fixed $J$ and $u$. The base-$k$
+logarithm of the number of possible lists of the $R_0$ recordings
+of $F_0$ on $J$, divided by $R_0R$, is
+\[
+                            O(D\sqrt S+D^2 m_J/k).
+\]
+\end{lemma}
+\begin{proof}
+For each position $s$ independently, take the $R_0$ copies
+of $P_s$. Encode their full binary tree down to and including
+nodes of size $R$, all observations at precision $Q_{M+s}$,
+using the weights of ER for the corresponding node sizes.
+Use the very same weight vectors at size $R$ for every $s$,
+and align the groups of copies in the same order. The bound
+of ER, Sections 3--4 for these observations per original input is
+\[
+       O\big(D(1+\log(R_0/R))+D^2m_J/k\big)
+                          =O(D\sqrt S+D^2m_J/k).
+\]
+All input positions within each tree have common precision.
+
+Condition on these observations, fix a node of size $R$ across
+all positions, and compare any two realizations. Fix a site
+$t$ in a class of size at least $128R$. Let $z^{(s)}\in
+(\mathbb R/\mathbb Z)^R$ be the differences of the inputs in
+this node at $t$, at position $s$ in the groups. Write $V_R(v)$
+for the ER weight vector at a site $v$ in this class. We have
+\[
+         \|V_R(v)\cdot z^{(s)}\|
+              \le\eta_s=(1+2R k^{1000200R})/Q_{M+s}.
+\]
+For a fixed copy index, ER gives a fraction $f_s$ of denominator
+$\le B_0=k^{41000R}$ approximating that component of $z^{(s)}$
+modulo one within $4\eta_s$. In fact the $f_s$ have common
+denominator at most $B_0$. For any coefficients bounded by $B_0^2$
+apply the same ER lemma to the linear combination of the
+\emph{vectors} $z^{(s)}$, using error $R B_0^2\max_s\eta_s$.
+This is less than $k^{-40000R}$, and both resulting errors
+together are less than $B_0^{-3}$. The minimal-subset argument
+in Lemma~\ref{geom:jetweights} applies.
+
+Now $|W_s(u(t))|\le 2 U^{M+s}$, so for the fixed copy the
+difference of $F_0(t)$ is within $\sum_s 8 U^{M+s}\eta_s
+\le k^{C R}/Q$ of a fraction modulo one of denominator at most
+$B_0$. Comparing to one reference, at most $k^{C' R}$ labels
+are possible. The remaining sites number at most $128R m_J$.
+The partial-information estimate of ER with precision $Q$
+therefore costs at most
+$O(DR+D^2 Rm_J/k)$ for the entire $F_0$ per copy. Divide by $R$
+to finish.
+\end{proof}
+
+\subsection{Interpolation lists with no bad sites}
+
+We use the determinant-weighted interpolation argument from this
+audit for the new degree bound. Let $h=D+aL+1\le2D$.
+For $J=[a_0,b_0]\cap\mathbb Z$, $G\subset J$, $|G|\ge h$,
+write $\Delta_G$ for the maximum product of positive differences
+over $h$-subsets of $G$. For a list $B$ of $h$ sites abbreviate
+the product on it by $\Delta(B)$.
+
+\begin{lemma}\label{geom:jetleverage}
+Assign each $h$-subset $B$ of $G$ probability proportional to
+$\Delta(B)^2$. Denote the inclusion probabilities by
+$\ell_G(t)$ for $t\in G$. Then
+\[
+ \mathbb E\log_k(\Delta_G/\Delta(B))\le h,\qquad
+ \ell_G(t)\ge\ell_J(t)\quad(t\in G),\qquad
+ \ell_J(t)\ll (h/k) w_t(J).
+\]
+\end{lemma}
+\begin{proof}
+For the first estimate the ratio of the probability of a
+maximizing set to that of $B$ is the square of the product
+ratio. The mean log ratio is at most the entropy of the
+distribution, which in base $k$ is at most $h$.
+
+Let $v(t)=(1,t,\ldots,t^{h-1})^{\mathsf T}$,
+$M_G=\sum_{t\in G}v(t)v(t)^{\mathsf T}$. By Cauchy--Binet
+$\det M_G=\sum_B\Delta(B)^2$. Replacing the term at $t$ by
+$(1+x)v(t)v(t)^{\mathsf T}$ and comparing the coefficient
+of $x$ gives
+\[
+ \ell_G(t)=v(t)^{\mathsf T}M_G^{-1}v(t)
+       =\sup_{\substack{P\ne0\\\deg P<h}}
+                      \frac{P(t)^2}{\sum_{u\in G}P(u)^2}.
+\]
+Here the last equality is Cauchy's inequality with the
+positive definite matrix $M_G$, with equality for the
+coefficient vector $M_G^{-1}v(t)$. This proves monotonicity.
+
+Translate $J$ to $[0,N)\cap\mathbb Z$, $N=|J|$.
+On real vectors use the symmetric operator
+\[
+ (Af)(i)=p_i(f(i)-f(i+1))+p_{i-1}(f(i)-f(i-1)),
+              \qquad p_i=(i+1)(N-1-i)
+\]
+with vanishing terms at the boundaries omitted. Acting on $i^d$
+gives degree at most $d$ and leading coefficient $d(d+1)$ for
+$d\ge1$, by expanding the two differences. It kills constants.
+Thus on polynomials of degree below $h$ its largest eigenvalue
+is $h(h-1)$ by triangularity. Therefore
+\[
+       \sum_{i=0}^{N-2}p_i(P(i+1)-P(i))^2
+                             \le h(h-1)\sum_iP(i)^2 .
+\]
+At site $t$ put $W=\sqrt{(t+1)(N-t)}$. If $W\le8h$ the
+probability bound is immediate. Otherwise use the next
+$\lfloor W/(4h)\rfloor$ sites in the direction of the center,
+where the traversed $p_i$ are at least $c W^2$ for an absolute
+$c>0$. Some such site $v$ has $|P(v)|^2\ll(h/W)\sum_iP(i)^2$.
+Cauchy's inequality over the intervening differences gives
+$|P(t)-P(v)|^2\ll(h/W)\sum_iP(i)^2$ as well. Since
+$N\ge k/2$, the bound $O(h/W)$ implies the last assertion.
+\end{proof}
+
+In stage $j$ write $B_j$ for the bad sites and $b_j=|B_j|$,
+$G_j=J\setminus B_j$. On good sites define
+$c_{j,t}=\log_k d_{j,t}$ and $f_{j,t}=C_2+e_{j,t}$ as in
+Section~\ref{geom:jets}. In particular $f_{j,t}\ll L$.
+The base-$k$ logarithm of the conditional count for stage $j$
+is bounded by
+\begin{equation}\label{geom:jetnewanchor}
+ C\left(D+\frac{D^2 b_j}k+
+      \frac Dk\sum_{t\in G_j}(c_{j,t}+w_t f_{j,t})
+      +\frac{D L}k\sum_{t\in B_j} w_t\right).
+\end{equation}
+Indeed, if $b_j>|J|/2$ use the unrestricted $O(D^2)$ bound.
+Otherwise fix the consecutive block as in \eqref{geom:jetanchor},
+paying $O(D)$ per bad site of the block. Again all rational
+alternatives for the same site then coincide, since
+$c_{j,t}=O(a L)=o(D)$. Use an interpolation list from $G_j$.
+In the cube count the extra log cost of the determinant is
+$\log_k(\Delta_J/\Delta(B))$. Its expectation is
+$O(D+D^2 b_j/k)$ by Lemma~\ref{geom:jetleverage} and ER (4).
+The expected sum of real costs on the list is at most
+\[
+ C\left(\sum_{t\in G_j}\ell_J(t)f_{j,t}
+                         +L\sum_{t\in B_j}\ell_J(t)\right).
+\]
+In fact the increases in inclusion probabilities on $G_j$ are
+nonnegative and sum to the removed probabilities, since both
+lists have size $h$. Apply the last bound from
+Lemma~\ref{geom:jetleverage} and use $w_t\ge1$ for the consecutive
+block contribution. This proves \eqref{geom:jetnewanchor}.
+
+\subsection{Summation}
+
+\begin{proof}[Proof of Theorem~\ref{geom:jettimebound}]
+Use $\mathcal K(\pi,J)$ as before, now with the new $R$ and
+input precisions. We claim that for some $J$ of length at least
+$k/2$,
+\begin{equation}\label{geom:jetnewcount}
+          \frac1R\log_k\mathcal K(\pi,J)
+                    \ll \frac{D^2m_J}{k}\sqrt S.
+\end{equation}
+For $m\ge k\sqrt S/D$, use the direct ER bound on $I$ separately
+for each precision. Hence suppose $m<k\sqrt S/D$.
+Use the arrangement of Lemma~\ref{geom:jettranspose} and
+count the later rows within each group.
+For any fixed $J$ we have $\sum_j b_j\le10L m_J$.
+In \eqref{geom:jetnewanchor} the terms $D$ and $D^2 b_j/k$
+thus sum, after division by $R$, to
+$O(D+D^2m_J/k)$. The denominators in the same bound have total
+expected contribution after this division at most
+\[
+                 C\frac{D}{kR}
+                    \left(L(k+m L S)\sqrt S +m a L^2 S\right)
+                          \ll D\sqrt S ,
+\]
+by \eqref{geom:jetnewpadic}, $m<k\sqrt S/D$ and $R\le D/a^2$.
+
+For a fixed original class $T_0$, use the good-site part of
+\eqref{geom:jetf} and the bound $10L/|T|$ on its number of bad
+stages when $T\ne\emptyset$. Lemma~\ref{geom:jetendpoint}
+now gives
+\[
+ \mathbb E\left(\sum_j\sum_{t\in G_j\cap T_0} w_t f_{j,t}
+              + L\sum_j\sum_{t\in B_j\cap T_0}w_t\right)
+            \ll L|T_0|+L^2 S^{5/2}+L^2\sqrt S .
+\]
+Summing over classes and multiplying by $D/(kR)$ gives $O(D)$
+since $(m/k) R S^{5/2}\le S^3/a^2$. Thus $J,u$ can be fixed
+for which the expected-cost terms together are $O(D\sqrt S)$
+per input. All the estimates are uniform over earlier records.
+
+For recovery, extract the coefficient of $X^{M+s}$ by Taylor
+expansion around $u(t)$. The inverse with integer weights is
+the same as in Section~\ref{geom:jets} with $t$ replaced by $u(t)$.
+Its weighted sum is bounded by $\sum_{b\ge0}(kK/U)^b\le2$,
+so it costs $O(D)$ per input. The product of all the counts
+bounds $\mathcal K(\pi,J)^{R_0}$ since we used $R_0$ independent
+copies. Dividing its logarithm by $R_0 R$ and recalling
+$m_J\ge k/(8D)$ proves \eqref{geom:jetnewcount}.
+
+The random selection, folding and transfer in the proof of
+Theorem~\ref{geom:jetbound} give the new stage cost
+\[
+            a_D\ll D^2 S^{3/2}/k \qquad
+                      (a^3\le D\le k/1024).
+\]
+Of the $n-1$ doubled-degree stages, only $O(\sqrt S)$ lie
+outside this range. Using ER's $O(D^2 S^2/k)$ at those
+stages, the same product calculation gives
+$B_k\ll S^{5/2} S^{O(1/\sqrt S)}\ll S^{5/2}$.
+\end{proof}

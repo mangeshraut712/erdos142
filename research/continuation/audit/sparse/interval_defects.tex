@@ -1,0 +1,258 @@
+% Private standalone fragment. Uses the first-crossing estimate in the text.
+\section{From a density drop to many prescribed nonzero defects}
+\label{sec:interval-defects}
+
+Use zero-based intervals $[m]=\{0,\ldots,m-1\}$ and write
+$r(m)=r_k(m)$, $\rho(m)=r(m)/m$. As before, $k\ge3$ is fixed,
+$h=k-1$, $b=\lceil\log_2(2N)\rceil$, $g=b^4$, $G=g^h$,
+$r=r(N)$. Consider two hypotheses at lengths $N\to\infty$,
+possibly on a subsequence.
+\begin{itemize}
+\item[(S)] For each fixed $\epsilon>0$ the least number of edges
+on $\lceil(1+\epsilon)r\rceil$ sites, divided by $rG$, tends to
+infinity.
+\item[(F)] The original first crossing satisfies $F_g(N)/r\to1$.
+\end{itemize}
+These are hypotheses throughout this section. We obtain a
+necessary condition for either one to coexist with a local density
+drop. In particular, the condition for (S) is stronger than the
+existence of one linear-sized matching at each offset. The argument
+extends the two-image defect test of the previous work on prescribed
+errors and signed defects. The new comparison concerns counts,
+successive matchings and the sampling scale $G$.
+
+For a word $a=(a_0,\ldots,a_h)$ write
+$(\Delta^2 a)_i=a_i-2a_{i+1}+a_{i+2}$.
+A sign word $\sigma\in\{-1,0,1\}^{k-2}$ is admissible if there exists
+$v\in[0,1)^k$ with $\Delta^2v=-\sigma$. Let $\mathcal S_k$ consist
+of the admissible \emph{nonzero} sign words. The nonzero entries of
+each $\sigma\in\mathcal S_k$ alternate in sign. Indeed the successive
+first differences of $v$ lie in $(-1,1)$ and differ by integers, so
+they take two values a unit apart. The feasibility condition retains
+also the restrictions on the locations of the changes.
+
+A defect word at $d\ge1$ is any $a\in A^k$ with
+$\Delta^2a=d\sigma$ for $\sigma\in\mathcal S_k$. We count ordered
+words, including repetitions within a word until stated otherwise.
+For $k=3$ these are exactly the ordered triples of errors $d,-d$.
+Let $D_{d,\sigma}(A)$ denote the count for a given $\sigma$.
+
+\paragraph{Prescribed matchings.}
+Fix $\eta>0$. Suppose
+\begin{equation}\label{id:drop}
+ N\ge qm,\qquad q\ge2,\qquad q r(m)\ge (1+\eta)r(N).
+\end{equation}
+Then $m\to\infty$ if, as here, $q\le C G$ for some fixed $C$.
+The conclusions hold for every $k$-term-free $A\subseteq[m]$
+of size at least $(1-c)r(m)$, for a constant $c=c(k,\eta)>0$.
+Offsets are arbitrary integers $1\le d\le c m$.
+\begin{enumerate}
+\item Under (S), for every fixed $K>0$ and sufficiently large $N$
+one can answer any sequence of $\lceil K G/q\rceil$ offsets,
+even if each is chosen after the preceding answers.
+\item Under (F), if $q=o(G)$, the same holds with
+$\lfloor c' G/q\rfloor$ offsets for a constant $c'=c'(k,\eta)>0$.
+\end{enumerate}
+Each answer is a matching of at least $c'|A|$ defect words at the
+requested offset. All $k$ entries within a word are distinct.
+Within one matching no site is reused. Across the entire list of
+answers no unordered pair of sites is reused. In particular the
+same offset can be requested throughout. In the first conclusion
+$c'$ depends only on $k,\eta$ and can be taken the same for all $K,C$.
+When $N=qm$, condition \eqref{id:drop} is the literal density drop
+$\rho(m)/\rho(N)\ge1+\eta$. The result applies in particular to
+ordinary doubling. It does not require an offset to be coprime to $q$.
+
+\paragraph{A finite lift.}
+Let $A\subseteq[m]$ be free, $d\ge1$, and suppose
+$q(m+d)\le N$. Choose an integer $l$ such that $q+l$ is
+invertible modulo $d$, and put
+\[
+ v_a=\frac{la\bmod d}{d},\qquad
+ B=\{qa+d(v_a+j): a\in A,\ 0\le j<q,\ j\text{ integral}\}.
+\]
+One may always take $l=1-q$. When $(q,d)=1$ the choice $l=0$ is
+also available. Every image belongs to $[N]$ and determines its
+source modulo $d$. Sources in one residue have equal $v_a$ and
+their $qa$ values differ by multiples of $qd$, so all images are
+distinct. Thus $|B|=q|A|$.
+
+An ordered arithmetic progression of images has source second
+differences divisible by $d$. They are of magnitude strictly less
+than $2d$, since the image minus $qa$ lies in $[0,qd)$.
+Consequently $\Delta^2a=d\sigma$ with $\sigma$ admissible, witnessed
+by $(v_{a_i}+j_i)/q$. If $\sigma=0$, all sources coincide by
+freeness, and the labels $j_i$ form an ordinary progression.
+For a defect word write $J_q(\sigma,v)$ for the number of choices
+of its labels, where $v=(v_{a_i})_{i=0}^h$. Equivalently these
+satisfy
+\[
+ \Delta^2j=-q\sigma-\Delta^2 v .
+\]
+The right side is integral. A label word with a nonzero defect
+always gives a nonconstant image progression, by injectivity.
+Counting both orientations gives the exact identity
+\begin{equation}\label{id:exact}
+ 2e_k(B)=2|A|e_k([q])+
+  \sum_{\sigma\in\mathcal S_k}
+   \sum_{a:\,\Delta^2a=d\sigma} J_q(\sigma,v).
+\end{equation}
+The inner sum is over $A^k$. One always has $J_q\le q^2$ since
+the first two labels determine the rest.
+If $k=3$ and $(q,d)=1$, choosing $l=0$ gives exactly
+\begin{equation}\label{id:three}
+ 2e_3(B)=2|A|\left\lfloor (q-1)^2/4\right\rfloor+
+ \left\lfloor q^2/4\right\rfloor
+       (D_{d,1}(A)+D_{d,-1}(A)).
+\end{equation}
+For general $d$ the right side with the last coefficient enlarged
+to $\lfloor(q+1)^2/4\rfloor$ is still an upper bound. Indeed the
+absolute second difference of labels is at least $q-1$.
+For positive value $t\ge q-1$, sum
+$(2q-1-t-2j)_+$ over middle labels $0\le j<q$ to get the count,
+and use reversal of the label alphabet for negative values.
+
+
+\paragraph{The exact leading weights.}
+For $\sigma\in\mathcal S_k$ define $w_\sigma$ as the area of the
+set of pairs $(x_0,x_1)\in[0,1)^2$ for which the word defined by
+$\Delta^2x=-\sigma$ stays in $[0,1)^k$. This is a polygon cut out
+by fixed affine inequalities and $w_\sigma>0$. A feasible point can
+be translated a little upwards in all coordinates to make every
+inequality strict. Every point of the shifted grid
+$((v_0,v_1)+\mathbb Z^2)/q$ inside this polygon yields exactly one
+label word, since $\Delta^2 v$ is integral. Hence
+\[
+ J_q(\sigma,v)=q^2 w_\sigma+O_k(q),\qquad
+ \sum_{\sigma\in\mathcal S_k} w_\sigma=1-1/h.
+\]
+The grid error follows by covering each boundary segment by $O_k(q)$
+grid squares. For the sum, given the first two entries there is a
+unique word modulo one. The region of zero defect has area $1/h$
+by taking the two endpoints as coordinates. Thus with
+$\overline D_d(A)=\sum_{\sigma\in\mathcal S_k}
+ w_\sigma D_{d,\sigma}(A)$ one has, uniformly in $d,l$,
+\begin{equation}\label{id:asym}
+ \frac{2e_k(B)}{q^2 |A|}
+ =\frac1h+O_k(q^{-1})+
+       (1+O_k(q^{-1}))\frac{\overline D_d(A)}{|A|}.
+\end{equation}
+
+For example let $x=q|A|/r\ge1+\eta$ and $q\to\infty$. Condition
+(F) implies the explicit necessary inequality
+\begin{equation}\label{id:F}
+ \frac1h+\frac{\overline D_d(A)}{|A|}
+     \ \ge\ (2-o(1))x^h\frac Gq \log x .
+\end{equation}
+Indeed under (F) the entropy optimum of the preceding sections
+satisfies $U_g/r\to1$. A uniform weight of total $U_g$ on $B$
+cannot have strict slack in the entropy budget, since one could
+scale it up. Thus
+\[
+ \frac{e_k(B)}{rG x^k}\ge
+   (r/U_g)^h\log(xr/U_g)=(1-o(1))\log x .
+\]
+This gives \eqref{id:F}. The same argument applies to
+\eqref{id:three} at fixed $q$. In particular for $k=3$ and
+$(q,d)=1$, fixed $q\ge2$, it yields
+\[
+ \frac{D_{d,1}(A)+D_{d,-1}(A)}{|A|}
+       \ \ge\ (2-o(1))\frac{q G x^2\log x}{\lfloor q^2/4\rfloor}.
+\]
+These constants concern full fibers of $q$ labels. In the
+coprime case one can equally use any set $J\subseteq[q]$ and
+replace $J_q(\sigma,0)$ by the count of sign words on $J$, namely
+$\#\{j\in J^k:\Delta^2j=-q\sigma\}$. One then uses $x=|J||A|/r$.
+
+\paragraph{Uniform growth in the excess.}
+We record a quantitative strengthening which does not require the
+entropy calculation. With $\gamma=1/\lceil\log_2 k\rceil$, take
+a sufficiently small $a_k>0$ and set
+\[
+ L(x)=\left\lfloor\exp\big(a_k(\log x)^{1/\gamma}\big)\right\rfloor
+        \qquad(x\ge1).
+\]
+For \emph{every} $B\subseteq[N]$ of size $x r$ with $x\ge1+\eta$,
+the following lower bounds hold uniformly:
+\begin{equation}\label{id:allB}
+ \frac{e_k(B)}{|B| G L(x)}
+ \begin{cases}
+    \longrightarrow\infty &\text{under (S)},\\
+    \ge c_{k,\eta}>0 &\text{under (F), eventually}.
+ \end{cases}
+\end{equation}
+For bounded $x$ the first follows by taking a subset at the fixed
+smaller excess $\eta/2$. The second follows from
+$F_g\ge1+|B|-k e_k(B)/G$.
+For all sufficiently large $x$, the elementary repeated sphere
+construction $\rho(m)\ge\exp(-C_k(\log(2m))^\gamma)$ gives
+$\rho(L(x))\ge16/x$ on choosing $a_k$ small.
+Use the affine circle selection at length $L=L(x)$, as in the
+degree comparison, with retention probability $p=\rho(L)/4$.
+The expected size is $p|B|\ge4r$, and the expected edge count
+is at most $p e_k(B)/(4L)$. For clarity, select the arcs
+$(j+[0,1/2))/(2L)$ for labels $j$ in a free subset of $[L]$.
+On a retained progression the labels must form a constant word
+by the second difference test. Two sites have independent uniform
+images, which gives the edge bound.
+Under (S), if the ratio in \eqref{id:allB} were at most some
+fixed $H\ge1$, delete vertices of degree above $HG$ until none
+remain. Expected deletions are at most $p|B|/4$, leaving an outcome
+of size at least $3r$ and degree at most $HG$, contrary to (S).
+Under (F), apply the linear first-crossing bound to each selected
+set and average to get $F_g\ge p|B|-k p e_k(B)/(4L G)$.
+This proves \eqref{id:allB}.
+
+Combining \eqref{id:exact} with \eqref{id:allB} shows that for
+$q\le C G$, $x=q|A|/r\ge1+\eta$, $q(m+d)\le N$, one has
+\begin{equation}\label{id:general}
+ \frac{q\overline D_d(A)}{G |A|L(x)}
+ \begin{cases}
+    \longrightarrow\infty &\text{under (S)},\\
+    \ge c''_{k,\eta}>0 &\text{under (F) if }q=o(G L(x)).
+ \end{cases}
+\end{equation}
+Indeed $2e_k([q])\le q^2$, $J_q\le q^2$, and the finitely many
+positive $w_\sigma$ are bounded below in terms of $k$.
+The same conclusions hold if one restricts $\overline D_d(A)$
+to words with all sites distinct. There are only $O_k(|A|)$
+other words. To see this, specifying a sign pattern and the
+values at two different indices determines the whole word.
+For a repetition choose those two indices and their common value.
+
+\paragraph{Proof of the assertion on matchings.}
+Choose $c>0$ so small that, with $s=\lfloor cm\rfloor$,
+\[
+ r(s)\le \frac{\eta}{16(1+\eta)}r(m),\qquad
+ c\le\frac{\eta}{16(1+\eta)} .
+\]
+Here $r(0)=0$. Such a choice follows from
+$r(2Ls)\ge r(L)r(s)$ by taking $L$ a fixed large integer and
+$c\le1/(2L)$. For $d\le s$ keep only $A\cap[m-s]$, so there
+is room for the lift. For any further deletion of at most
+$\eta |A|/(8(1+\eta))$ sites, the remaining set $A'$ satisfies
+$q|A'|\ge(1+\eta/2)r$ and $|A'|\gg_\eta |A|$.
+Consequently the number of distinct-site defect words of $A'$
+is $\omega(|A|G/q)$ under (S), or $\gg_{k,\eta}|A|G/q$ under
+(F) with $q=o(G)$, uniformly over all these choices and all $d$.
+
+For each offset request, exclude every word using a previously
+used unordered pair. After $t$ matchings this costs $O_k(t|A|)$
+words, since each pair occurs in $O_k(1)$ words at the current
+offset, by the same two-index determination. In the remaining
+family take a maximal matching. If it has fewer than
+$\eta |A|/(8k(1+\eta))$ words, delete its sites. The resulting
+$A'$ has only excluded words, impossible by the preceding bound
+for $t<\lceil K G/q\rceil$ under (S), or $t<c'G/q$ under (F)
+for $c'$ small enough. This proves both assertions, including
+the stated freedom to choose the offsets.
+
+\paragraph{A direct way to disprove the hypotheses.}
+Thus a density drop as in \eqref{id:drop} combined with a sequence
+of near-extremizers having just $O(|A|G/q)$ admissible defect
+words at one of the indicated offsets would disprove (S).
+When $q=o(G)$, a bound $o(|A|G/q)$ would also disprove (F).
+The earlier matching tests at one offset only demand
+$\Omega(|A|)$ words. No suitable near-extremizers or actual
+density drops are exhibited here.
+

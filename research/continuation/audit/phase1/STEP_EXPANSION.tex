@@ -1,0 +1,74 @@
+\section{Expansion of the arithmetic steps of a family of edges}
+\label{ph:steps}
+
+The entropy comparison \eqref{ph:entstep} transfers a cut
+condition on the original vertices to a translation inequality
+for every sufficiently small set in the ambient group.
+It suffices to use the comparison with one input uniform on
+that set. The two possible signs have identical boundary sizes.
+
+Use $Y,n,D,J$ from Section~\ref{ph:shannon}, with $h=0$.
+Let $P$ be any integer in $[2N,8N]$, and write $G=\mathbb Z/P$.
+Fix $0<\lambda<1/2$ and a family $\mathcal E$ of progressions
+of length $k$ in $Y$. Write $d_e$ for the positive step of an
+edge $e$. Suppose each $S\subset Y$ with $0<|S|\le\lambda n$
+has at least $\lambda|S|$ edges in $\mathcal E$ crossing
+$(S,Y\setminus S)$. A matching of this size suffices.
+
+\begin{theorem}\label{ph:stepcut}
+For every nonempty $B\subset G$ with
+\begin{equation}\label{ph:steprange}
+             \log(P/|B|)\ge C_k\big(J+\log(1/\lambda)\big)
+\end{equation}
+and any subfamily $\mathcal E'$ omitting at most
+$\lambda n/(16(k-1))$ edges of $\mathcal E$, one has
+\begin{equation}\label{ph:stepgrowth}
+   \sum_{e\in\mathcal E'} |B\setminus (B+d_e)|
+                 \ge\frac{\lambda n}{16(k-1)}|B|.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $p$ be uniform on $Y$ and $q$ uniform on $B$. Put
+$b=|B|$, $d=\log(P/b)$. For a law $r$ write
+$D_P(r)=\log P-\mathcal H(r)$ here. By \eqref{ph:entstep},
+for some sign the law $r$ of the sum of a uniform point in
+$Y$ and an independent uniform point of $B'=\pm B$ has
+\[
+                     D_P(r)\le (d+C_k'J)/2
+\]
+since $\log(P/N)\le\log 8$. For $t\in G$ put
+$S_t=Y\cap(t-B')$, so $r(t)=|S_t|/(nb)$.
+Where $|S_t|>\lambda n$ we have
+$\log(Pr(t))\ge d-\log(1/\lambda)$. Hence the $r$-mass
+of these exceptional $t$ is at most
+\[
+       \frac{(d+C_k'J)/2+1/e}{d-\log(1/\lambda)}
+                  \le\frac34
+\]
+by \eqref{ph:steprange}, taking its constant sufficiently
+large. Here again the negative part of $\log(Pr)$ has mean
+at most $1/e$. It follows that the sum over $t$ of the
+numbers of crossing edges is at least $\lambda n b/4$.
+
+Whenever a progression crosses the cut, at least one of its
+$k-1$ adjacent pairs crosses. For a fixed adjacent pair of
+step $d_e$, the number of such $t$ equals
+$|B'\mathbin{\triangle}(B'+d_e)|=2|B\setminus(B+d_e)|$,
+unchanged by reflection. Thus
+\[
+        2(k-1)\sum_{e\in\mathcal E}|B\setminus(B+d_e)|
+                         \ge\lambda n b/4 .
+\]
+Removing each omitted edge costs at most $b$ in the sum,
+which proves the assertion.
+\end{proof}
+
+For bounded $D$, $n\gg_k r_k(N)$ and fixed $\lambda$,
+this tests every set of size below a fixed positive fraction
+of the group, with constants also depending on these bounds.
+For $D\le(\log N)^{O_k(1)}$ the allowed size still reaches
+$P\exp(-O((1+\log\log N)^\gamma))$.
+The assertion uses neither upper bounds on vertex degrees
+nor the primality of $P$.
+

@@ -1,0 +1,5 @@
+import ProgramBridge
+open Signed.NestedCheck
+set_option maxHeartbeats 1500000
+set_option maxRecDepth 18000
+example : valid (compute 886) = true := by decide +kernel

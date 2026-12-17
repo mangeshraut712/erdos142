@@ -1,0 +1,44 @@
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+a23d9146c2ae7389416f9dd92b7d1ffdf38725b71f8c03b5a1ef88a5a8199a4f  LocalCuts.lean
+'LocalCuts.rank_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalCuts.maximal_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+3b3203383aa87053ec8b02b4e77160fc25b7a61838b1dc4a05c76f0c30b4082a  FractionalRounding.lean
+'FractionalRounding.pin_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FractionalRounding.pin_payoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FractionalRounding.pin_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FractionalRounding.delete_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FractionalRounding.alter' depends on axioms: [propext, Classical.choice, Quot.sound]
+07616c424bbf2c95d61df17e4455d3c076250fafb020b58a31c79a09cf0b2470  QuadraticBudget.lean
+'FractionalRounding.scale_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FractionalRounding.scale_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FractionalRounding.scale_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FractionalRounding.boost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FractionalRounding.budget_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FractionalRounding.rank_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+b7a3b9ad89f304a8c2d8e7d3dd38e625bd792ab0f293b863e210e6d8920d558e  FlatBridge.lean
+'FlatBridge.objective_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatBridge.pin_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatBridge.integral_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatBridge.cap_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatBridge.extraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatBridge.flat_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+FlatBridge.flat_bridge.{u_1} {α : Type u_1} [DecidableEq.{u_1 + 1} α] {E : Finset.{u_1} (Finset.{u_1} α)}
+  {V : Finset.{u_1} α} {k : ℕ} {G U : ℝ}
+  (size : ∀ (e : Finset.{u_1} α), Membership.mem.{u_1, u_1} E e → Eq.{1} (Finset.card.{u_1} e) k)
+  (inc : ∀ (e : Finset.{u_1} α), Membership.mem.{u_1, u_1} E e → e ⊆ V) (hg : LT.lt.{0} 0 G)
+  (all :
+    ∀ B ⊆ V,
+      LE.le.{0}
+        (HSub.hSub.{0, 0, 0}
+          (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} 2 k) G) ↑(Finset.card.{u_1} B))
+          ↑(FlatBridge.edges.{u_1} E B))
+        (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} 2 k) G) U)) :
+  FractionalRounding.LargeUpper.{u_1} E V G U
+def FractionalRounding.LargeUpper.{u_1} : {α : Type u_1} → Finset (Finset α) → Finset α → ℝ → ℝ → Prop :=
+fun {α} E V G U =>
+  ∀ (p : α → ℝ),
+    (∀ x ∈ V, 0 ≤ p x) →
+      FractionalRounding.edgeSum E p ≤ G * FractionalRounding.slack V p → FractionalRounding.mass V p ≤ U
+def FlatBridge.edges.{u_1} : {α : Type u_1} → [DecidableEq α] → Finset (Finset α) → Finset α → ℕ :=
+fun {α} [DecidableEq α] E S => {e ∈ E | e ⊆ S}.card
+'FlatBridge.flat_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]

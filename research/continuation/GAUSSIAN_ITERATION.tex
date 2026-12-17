@@ -1,0 +1,304 @@
+\section{Cost of the lattice iteration on integers}
+\label{gi:main}
+
+We give an application of the transfer estimate and isolate an
+additional loss at the input to a new iteration. We use
+Proposition~\ref{pr:ap}, the refinement in Section~\ref{ph:odd}
+and Theorem~\ref{gt:transfer}. In particular the proof of the first
+bound below does not use an earlier upper estimate for $r_3$.
+
+\begin{theorem}\label{gi:int}
+For some absolute $c>0$ and all sufficiently large integers $N$,
+\[
+       \log (N/r_3(N))
+              \ge c(\log N/\log\log N)^{1/4}.
+\]
+\end{theorem}
+
+The rate in this theorem also follows from the earlier convolution
+argument, and the December 13 short-grid estimate gives a stronger
+iterated logarithmic factor. The point of this proof is the
+different cost of shrinking the old directions in the inverse
+step. We give the dependence on the scale at the next arithmetic
+test.
+
+\subsection{A local inverse with a fixed starting price}
+\label{gi:inverse}
+
+Use $L$ sufficiently large and put $\ell=\log L$.
+For this subsection fix a full lattice $\Lambda\subset D$ with
+$d\le L^{15}$ and $\lambda(\Lambda)\ge L^{4000}$.
+Let $L^{3/2}\le H\le L^{10}$, $0\le f\le e^L$.
+Suppose that for a law $P_0$ and $u_0=L+10$ we have
+\begin{equation}\label{gi:trigger}
+ \log\mathbb E_{X\sim{\cal G}_1^\Lambda(0)}
+  \left(\mathbb E_{y\sim P_0}
+                  (e^{-u_0}+f(X+y))\right)^2
+         -d(P_0\mid {\cal G}_1^\Lambda(0))/H\ge .04 .
+\end{equation}
+In domination costs $d(\cdot\mid\cdot)$ has the meaning from
+Section~\ref{pr:main}, independently of the dimension symbol.
+
+\begin{proposition}\label{gi:inv}
+There are $g\ge .01$, $z\in\Lambda$, a lattice $\Lambda_1$
+of dimension $d_1$ with $\lambda(\Lambda_1)\ge L^{4600}$,
+a homomorphism $J:\Lambda_1\to\Lambda$ and a real center $c$
+in its source space with
+\[
+       \mathbb E_{Z\sim{\cal G}_1^{\Lambda_1}(c)}
+                                  f(z+JZ)\ge e^g .
+\]
+There is an integer $h\ll Hg\ell$ such that
+\begin{align}
+ d_1&\le d+h,\qquad d_1\le d+O(Hg),\label{gi:dimbd}\\
+ \log\frac{\det\Lambda_1}{\det\Lambda}
+      &\ll d(\log(2+g)+\log\ell)
+                    +(d+h-d_1)\ell+Hg\ell^3 .\label{gi:volbd}
+\end{align}
+For $z_1\in\Lambda_1$ we have $|Jz_1|\le|z_1|$.
+Every nonzero element of the kernel has length at least $L^{190}$.
+\end{proposition}
+
+\begin{proof}
+Maintain a cap exponent $u$ initially $u_0$, and a function
+\[
+ F(x)=e^{-u}+\mathbb E_{r_0\sim R_0} f(x+r_0)\le e^u
+\]
+with $R_0$ initially the unit mass at zero. A score is
+\[
+ \log\mathbb E_{X\sim{\cal G}_v^\Lambda(a)}
+             \left(\mathbb E_{y\sim P}F(X+y)\right)^2
+                       -d(P\mid{\cal G}_s^\Lambda(c_0))/H .
+\]
+Begin with the score in \eqref{gi:trigger}, and allow the two
+centers to vary freely. We use at most $O(\ell)$ stages with
+$u$ halved until $10\le u<20$, where the last test is made.
+
+Here are the details of the optimization so that the same
+$P$ works at both shift sizes and so that earlier changes of
+variance can be retained. At the present $u$, take the parameters of
+\eqref{gt:pars} and $\delta=w^{-4}$. Limit the variances initially to
+$1\le s\le 1+\omega$, $1-\omega\le v\le1$, where
+$\omega$ starts at zero and will increase. Enlarge both ranges
+in steps of $\theta$ for $\lceil20u/\delta\rceil$ steps.
+The score suprema are between $-2u$ and $2u$. As in
+Section~\ref{ph:odd}, there is an adjacent pair of ranges with
+increase at most $\delta/4$. Choose a law, variances and centers
+in the earlier ranges within $\delta/4$ of their supremum.
+Increase the running $\omega$ by the total scheduled change
+plus $2\theta$ for the transfer. This costs at most $4u/w^2$
+at this stage. Its sum over the $O(\ell)$ stages is $o(1)$
+since $w=u M^{1/4}$, $M\ge\ell^{500}$. Thus all choices stay
+in $[1/2,1]$ and $[1,2]$ as needed.
+
+With $Q(x)=\mathbb E_{y\sim P}F(x+y)$, apply
+Section~\ref{ph:odd} with $\zeta=\eta$ to both shift variances
+$t=\theta_f,\theta$. We spell out the uniform hypotheses.
+The price lower bound in \eqref{ph:oddparams} is
+$O(L^{5/4}\log L)\le H$, and $d(P\mid{\cal G}_s^\Lambda(c_0))
+\le5Hu$ by the score bounds. The covering radius is at most
+$L^{-1900}\le t^2w^{-12}$ by Section~\ref{gt:rules}. At each
+shift size the later variance ranges contain $v-t$ and $s+t'$
+for $0<t'\le t$. The comparisons \eqref{pr:physical} and
+\eqref{pr:predict} therefore hold at both sizes for this one
+optimizer, with $\delta/2$ to spare for normalizer errors.
+Indeed the first uses an arbitrary new physical center, and
+the second uses the translated label Gaussian with the added
+posterior variance. The comparison predictions at the observed
+histories obey \eqref{pr:hyp} by the lattice proof there.
+All statements can be taken on common full-measure sets, since
+the supremum includes every trial law and the Gaussian reference
+comparison is pointwise.
+
+Now use the whole mixture of \eqref{ph:mix}--\eqref{ph:mixvar}
+in each case. Draw $C$ and then $T$ using its indicated conditional
+law, independently of the new physical draw $X$ of variance
+$v-t$. Its exact shift marginal gives \eqref{gt:cost} and
+\eqref{gt:pred} with
+\[
+ K=6\cdot10^6Hu\log w\le L^{13},\qquad
+                 b=\mathbb E_{{\cal G}_v^\Lambda(a)}Q^2 .
+\]
+Apply Theorem~\ref{gt:transfer}. For the resulting $\Gamma,p,\Sigma$
+put
+\[
+           f_1(x)=\mathbb E_{Y\sim{\cal G}_\Sigma^\Gamma(c)}
+                                        f(x+pY)
+\]
+using the new center from that theorem. By Jensen we can fix a
+translate from $R_0$ in \eqref{gt:out}, including the shift $z$
+there, to get a score with function $e^{-u}+f_1$, the same $P$
+and label reference, and a translated physical center of variance
+$v-2\theta$. Its loss from the score at entry to the stage is at
+most $\delta/4+2\ell^{-10}$. This follows by applying Jensen to
+the outer square after commuting the independent averages.
+In particular the cumulative loss is $o(1)$, and every score so
+obtained is at least $.039$.
+
+When $u\ge20$ and $\sup f_1\le e^{u/3}$, use $u/2$ next,
+with the new function $e^{-u/2}+f_1$. It satisfies the cap
+and can only increase the score. This operation discards all
+earlier provisional restrictions. If the supremum is greater
+than $e^{u/3}$ take a point with gain $g\ge u/3$. In the terminal
+case $10\le u<20$, a score of $.039$ implies
+$\sup f_1\ge e^{.039/2}-e^{-10}>e^{.01}$, so a gain $g\ge.01$
+is available there as well. We always have $u\ll g$ for the
+last stage.
+
+Use only that last lattice. Put
+$\Lambda_1=\Sigma^{-1/2}\Gamma$, $J=p\Sigma^{1/2}$,
+transform the center accordingly, and absorb the selected
+translate of $f_1$ into $z$. The dual lattice is
+$\Sigma^{1/2}\Gamma^*$, so its minimum is at least
+$L^{-300}L^{5000}$. The norm and kernel claims follow from
+\eqref{gt:sig} and the kernel statement of the transfer.
+The two rank bounds follow from \eqref{gt:rk}.
+For the covolume, the change from $\Gamma$ to $\Lambda_1$ costs
+at most
+\[
+        O\big((d+h)\log w+K\ell^2\big)
+\]
+in its logarithm, since at most $O(K\ell)$ coordinates pay
+$O(\ell)$ and all the others pay $O(\log w)$.
+Use $\log w\ll\log(2+g)+\log\ell$, $K\ll Hg\ell$ and
+\eqref{gt:vol}. This proves \eqref{gi:volbd}.
+\end{proof}
+
+\subsection{An arithmetic step and its scale}
+\label{gi:step}
+
+Let $\mathcal A\subset[1,N]\cap\mathbb Z$ contain no nonconstant
+three-term progression. At a stage we have a lattice $\Lambda$
+with
+\[
+ d\le L^{15},\quad\lambda(\Lambda)\ge L^{4500},
+ \qquad \pi:\Lambda\to\mathbb Z\quad\hbox{a homomorphism}.
+\]
+Every nonzero point in the kernel of $\pi$ has length at least
+$L^{180}$. Our density is
+\[
+   \alpha=\Pr(b_0+\pi(Z)\in\mathcal A)\ge e^{-L+1},\qquad
+       Z\sim{\cal G}_1^\Lambda(a),\quad b_0\in\mathbb Z .
+\]
+Stop if $\det\Lambda\ge e^{-10L}$.
+
+Otherwise take a number $L^{-40}\le \sigma\le1$. On the
+rescaled lattice $\Lambda_s=\sigma^{-1}\Lambda$ use
+$\pi_s(y)=\pi(\sigma y)$ and $\mu={\cal G}_1^{\Lambda_s}(0)$.
+Require that each atom of $(\pi_s)_*\mu$ have mass at most
+$e^{-6L}$. Also require an independent offset $x_0$ on
+$\Lambda_s$ such that
+\begin{equation}\label{gi:base}
+       \alpha'=\Pr(b_0+\pi_s(x_0+\Theta)\in\mathcal A)
+                         \ge(1-10^{-9})\alpha ,
+\end{equation}
+where $\Theta$ is the mixture from Section~\ref{pr:arithmetic}
+using $\mu$. We may instead stop early if
+$\det\Lambda_s\ge e^{-9L}$ at the chosen scale.
+In the absence of that stop the atom condition is automatic.
+Indeed at most one point of each fiber lies in the ball of
+radius $L^{12}$. The remaining probability is negligible,
+and each point has mass at most $2\det\Lambda_s$ by
+\eqref{gt:theta}, since $\lambda(\Lambda_s)\ge L^{4460}$.
+The terminal lattice at an early stop has incurred the cost
+$d\log(1/\sigma)$ of this rescaling.
+
+The conditions hold or an early stop is available with
+$\sigma=L^{-40}$. For \eqref{gi:base} use $x_0=Z/\sigma$.
+Except for negligible probability $|\Theta|\le L^{14}$,
+by the tail estimate on each of the bounded number of summands.
+For any $h\in\Lambda$ of length at most $L^{-26}$, translation
+of $\mathcal G_1^\Lambda(a)$ by $h$ preserves its weights to
+factors $1+O(L^{-14})$ throughout $|z-a|\le 2L^{12}$.
+The tail outside this ball costs a negligible amount relative
+to $\alpha$. Average over $h=\sigma\Theta$.
+
+Apply the proof of Proposition~\ref{pr:ap} to the indicator
+$I(y)=1_{\mathcal A}(b_0+\pi_s(y))$, with $\alpha'$ in place
+of $\alpha$. There is one change because $I$ can have
+progressions inside a fiber. If both indicators on an edge are
+one, the three integer images coincide. It follows that
+$2\pi_s(X)=-\pi_s(y+z)$, which specifies at most one integer
+value of $\pi_s(X)$. The atom bound therefore gives exactly the
+same small inner product on edges. All other steps use means,
+translation and the identity of the three sites.
+
+In the first alternative a translate of a law of $\pm Y$ or
+$\pm2Y$ already gives density at least $(1+10^{-7})\alpha'$.
+To restore the dual minimum, cut $\Lambda_s$ by successive
+primitive dual vectors of length below $L^{4500}$ as in
+Section~\ref{gt:lift}. Condition the Gaussian on a coset of the
+remaining lattice retaining at least the average density.
+Its conditional law in the new space is a unit Gaussian with
+a possibly translated center after subtracting a coset
+representative. Absorb the old translate and the representative
+into the integer offset, and the scalar into $\pi_s$.
+The kernel length bound is preserved, and the additional
+logarithmic covolume cost is at most $4500(d-d_1)\ell$.
+
+In the other alternative use $H=10^6 L^2$ in
+Proposition~\ref{gi:inv} on $\Lambda_s$ with
+\[
+        f(x)=(\alpha')^{-1}I(a_0+2\varepsilon x)
+\]
+for the supplied lattice point $a_0$ and sign $\varepsilon$.
+Here $\alpha'\ge e^{-L}$, and
+$\log(1.1)-450(L+10)^2/H>.04$.
+The proposition provides density at least $\alpha'e^g$.
+Use the supplied translated center, adjust the integer offset
+and take the new homomorphism $2\varepsilon\pi_s J$.
+If a nonzero point maps to zero, either its $J$ image is zero
+or that image has length at least $L^{180}$. The proposition
+gives the required length in either case.
+
+Consequently at each successful step the actual log density gain
+$g_i$ is at least $10^{-8}$. In the second case $g\le 2g_i$.
+Denoting successive dimensions by $d_i,d_{i+1}$, with $d_i$ the
+dimension before this step, we have
+\begin{align}
+ d_{i+1}&\le d_i+O(L^2 g_i),\qquad
+   d_{i+1}\le d_i+h_i,\quad 0\le h_i\ll L^2 g_i\ell,\nonumber\\
+ \log\frac{\det\Lambda_{i+1}}{\det\Lambda_i}
+   &\ll d_i\big(\log(1/\sigma_i)+\log(2+g_i)+\log\ell\big)
+                      \label{gi:charge}\\
+   &\hspace{7mm}+(d_i+h_i-d_{i+1})\ell+L^2g_i\ell^3 .\nonumber
+\end{align}
+Use $h_i=0$ in the direct alternative. The rescaling contributes
+exactly $d_i\log(1/\sigma_i)$ in each case.
+
+\subsection{Summing the costs}
+
+Take $|\mathcal A|=r_3(N)$ and
+$L=\max(L_0,\log(100N/|\mathcal A|))$ for a sufficiently large
+absolute $L_0$. If $N<L^{4500}$ we already have
+$\log N\le4500\log L$. Otherwise start with
+$\Lambda_1=N^{-1}\mathbb Z$, $\pi(y)=Ny$, center zero and
+integer offset zero. The minimum dual length is $N$. The
+probability of $\mathcal A$ is at least $|\mathcal A|/(10N)$
+by \eqref{gt:theta} and the ordinary Gaussian density on $[0,1]$.
+In particular it is at least $e^{-L+1}$.
+
+Through every successful prefix the gains sum to at most $L$,
+so there are $O(L)$ steps and all $d_i\ll L^3$. This verifies
+inductively the dimension bound required at every application,
+including the last. A stop must occur. The total of
+$d_i+h_i-d_{i+1}$ through the successful steps is at most
+$1+\sum h_i\ll L^3\ell$. Summing \eqref{gi:charge} from
+initial log covolume $-\log N$ to the stop, we conclude
+\begin{equation}\label{gi:sum}
+ \log N\ll L^4\log\ell+L^3\ell^3+
+                  L^3\sum_i\log(1/\sigma_i) .
+\end{equation}
+The scale sum includes any last rescaling. We used
+$\sum_i\log(2+g_i)\ll L$. Taking $\sigma_i=L^{-40}$
+gives $\log N\ll L^4\ell$. Thus $L$ tends to infinity.
+As $L\le\log(100N)$ for all sufficiently large $N$, subtracting
+$\log 100$ proves Theorem~\ref{gi:int}.
+\qed
+
+In particular, a choice with
+$\sum_i\log(1/\sigma_i)=O(L\log\ell)$ would suffice to replace
+$\log\log N$ in Theorem~\ref{gi:int} by $\log\log\log N$.
+This remains conditional. It concerns the scale of the new
+arithmetic test, even after the two-shift transfer has enlarged
+most directions.

@@ -1,0 +1,377 @@
+\section{Progressions with a smooth greatest common divisor}
+\label{ph:smooth}
+
+The enlargement used in the short-grid argument is governed by
+a common multiple of the required scalar steps. There is freedom in
+choosing those steps. An integral linear form on a vector progression
+can make its scalar step equal to the greatest common divisor of the
+coordinates of its vector step. We show that it suffices to test a
+collection of progressions for which all prime factors of that
+greatest common divisor are small. This permits a larger index set
+at a given cost for the common multiple.
+
+We use the 13 December proofs \emph{Convolution bounds from predicting
+several translates at once} (CB) and \emph{Common shifts and short
+grids in a three-term progression bound} (SG). The first input is CB
+Theorem~1 and its order-two application in Sections~7--8. The second
+is the argument in SG through the volume estimate, including CB
+Theorem~1 at order eight. The changes to their hypotheses, integer
+parameters and counting steps are detailed below.
+
+\paragraph{Claim.}
+For all sufficiently large $N$, writing $E=\log(N/r_3(N))$,
+\begin{equation}\label{ph:smoothclaim}
+   \log N\ll E^4(\log E)^{3/4}(\log\log E)^{1/4}.
+\end{equation}
+Thus
+\[
+ E\gg\left(
+ \frac{\log N}{(\log\log N)^{3/4}(\log\log\log N)^{1/4}}
+       \right)^{1/4}.
+\]
+All constants are absolute. The proof is a written argument. In
+particular, the inputs from CB and SG are needed at their stated
+strength.
+
+\subsection{A grid estimate with restricted steps}
+
+Let $X$ be a sufficiently large integer. There exist absolute
+constants $C_1,C_2\ge 1$ such that for
+\[
+ n=\lceil C_1 X^3\rceil,\qquad
+ e^{C_2 X\log X}\le q\le 2e^{C_2 X\log X},\qquad q\ \text{odd},
+\]
+every subset $A$ of $\{1,\ldots,q\}^n$ of density at least
+$e^{-X+2}$ contains a nonconstant three-term progression whose
+vector step $d$ satisfies
+\begin{equation}\label{ph:smoothstep}
+     p\mid\gcd(d_1,\ldots,d_n),\ p\ \text{prime}
+                          \quad\Longrightarrow\quad p\le X^2 .
+\end{equation}
+The greatest common divisor is positive for a nonzero vector and
+the condition permits greatest common divisor one.
+
+Use pairwise coprime odd moduli $M_i>100q$, and embed the centered
+grid into the cyclic group $G$ of order $M=\prod_i M_i$ by Chinese
+remaindering. We denote by $A$ the translated image too. All
+modular progressions on this grid are integer progressions in every
+coordinate. The starting list consists of $x\mapsto x_i/M_i\bmod1$
+with widths $q/(2M_i)$. Use the regularity of CB with
+$\delta=1/50$, $\varepsilon=10^{-9}\delta$ and
+$R_*=\lceil X^{10}\rceil$, $\lambda=\varepsilon/(100R_*)$.
+The grid is precisely the initial neighborhood and is regular.
+In fact if $\lambda q<1$ the two perturbed side lengths are unchanged.
+Otherwise they are between $(1-2\lambda)q$ and $(1+2\lambda)q$,
+so their relative volume difference is at most
+$4n\lambda(1+2\lambda)^{n-1}\le\varepsilon$ for large $X$.
+
+Suppose the conclusion fails. Use the iteration of CB Section~7
+at the fixed height bound $L=X$. At any stage the relative
+density $a$ on a translate is at least $e^{-X+2}$. Denote the
+current neighborhood by $B_{\rm old}$. Form the trial
+$B=2B_0$ and $V$ as in that section. It suffices to have
+$|B|\ge100/a^3$ and, for every $z,h\in G$ with $z+h\in A$,
+\begin{equation}\label{ph:smalledge}
+  \frac1{|B|}\#\{t\in B:z+t,\ z+(t+h)/2\in A\}
+                    \le e^{-4X}.
+\end{equation}
+Indeed let $I$ equal the indicator restricted to the current
+translate and $K$ the difference law on $V$. In CB notation
+$f(t)=1_B(t)I(z+t)$, $g(t)=1_B(t)I(z+t/2)$ and
+$\beta=|B|/M$. When the three direct mean tests have selected
+a center $z$ with $b=\mathbb E_K I(z+h)\ge.999a$, the
+$K(h)I(z+h)/b$ average of $f\circ g(h)$ is now at most
+$e^{-4X}\beta$. This is less than $.011 a^2\beta$. The only use of
+the prohibition in that step was the corresponding upper bound for
+this average. The remaining shell estimates and tensor comparison
+therefore give the same moment $b_{q_*}\ge1.06$, using the least even
+$m_0\ge1000X$ and $q_*=32m_0$. The selected law has deficit at most
+$10^5X^2$, exactly within the fixed price of the argument. The
+normalized function is bounded by $(.999a)^{-1}\le e^X$.
+
+Consequently the same direct or inverse changes of host apply,
+with actual log gain $u$ at least an absolute positive constant, at
+most $O(X^2u\log X)$ additions and $O(X^2u)$ distinguished additions.
+The sum of all gains is at most $X$. In particular $R_*$ leaves
+room for all the tests and the number of changes is $O(X)$.
+We next prove the size and counting conditions for every possible
+trial along such a prefix. Since otherwise the changes would
+continue past density one, this proves the grid estimate.
+
+\subsection{Recording residues at several scales}
+
+Include the current trial $B$ as the final change in a list of
+length $t=O(X)$. At change $i$ all inherited characters are
+multiplied by $c_i=1$ or $1/2$ in the dual group, by inspection of
+$B_0,2B_0,V,V/2$ and the two inverse outputs in CB Section~7.
+Write $\prod_{i\le t}c_i=2^{-s}$, where $0\le s\le t$.
+The change to the trial itself has no additions.
+A common $P\ge100$ polynomial in $X$ has the following properties,
+including at the final trial.
+\begin{itemize}
+\item Inherited widths are at least the preceding widths divided
+by $P$. New widths are at least $1/P$.
+\item Every undistinguished addition $\xi$ of width $a_\xi$ has
+a relation to the distinguished additions of the same change,
+\[
+   k_\xi\xi=\gamma+\sum_\eta b_\eta\eta,\quad
+   \sum_\eta |b_\eta|\le P,\quad
+   1\le k_\xi\le X^2,\quad k_\xi a_\xi\le1/8 .
+\]
+Here $\|\gamma(y)\|_{\mathbb R/\mathbb Z}\le1/10$ whenever the
+inherited characters after the change of frequency have phases
+at $y$ bounded by their preceding widths divided by $P$.
+\end{itemize}
+These are CB Theorem~1 and its width comparisons. In particular its
+bound on $k_\xi$ is $O(X^{1/60})$ at this price. Increase $P$ so
+that $1/P\le\lambda$. Put $Q=100P^3$ and
+$D=\lceil e^{X\log X}\rceil$. Choose $C_2$ large enough that
+\begin{equation}\label{ph:room}
+            D\le (q/2)Q^{-t-1},\qquad 2^t D<q .
+\end{equation}
+The prefix bounds and $P$ have absolute constants independent of
+$C_1,C_2$ for all sufficiently large $X$, since the rank cap was
+fixed independently of them.
+
+Fix any prime $p>X^2$. If $p\le D$, take
+$k=\lfloor\log D/\log p\rfloor$ and $R=p^k$.
+Otherwise take $k=1$, $R=D$. In both cases
+$\sqrt D\le R\le D$. In the box
+$\mathcal C=\{0,\ldots,R-1\}^n$ we partition points $v$ by the
+following records. Carry each addition at step $i$ forward by
+$c_{i+1}\cdots c_t$ and evaluate it at the group element with
+integer coordinates $2^s v$.
+For each distinguished addition use a real linear representative
+of this evaluation as a function of $v\in\mathbb Z^n$.
+One can take arbitrary real representatives of the values on the
+coordinate vectors and extend linearly. Reduce this real number
+modulo $R$ and record an interval of length at most $Q^{-t-2}$,
+using $\lceil R Q^{t+2}\rceil$ equal half-open intervals.
+For every undistinguished addition record just the ordinary
+circle arc of length at most $a_\xi$, among
+$\lceil1/a_\xi\rceil$ equal arcs.
+
+Let $v,v'$ be in the same cell. For $0\le j<k$ such that
+$p^j$ divides $v-v'$ coordinatewise, put
+\[
+                x=2^s (v-v')/p^j\in\mathbb Z^n .
+\]
+We claim that its image belongs to $B(\Gamma_B,\lambda v_B)$,
+where $\Gamma_B,v_B$ are the final list and widths. More precisely,
+every character present at step $i$ with width $w_i$, carried to
+step $t$, has phase at $x$ bounded by
+\begin{equation}\label{ph:digit}
+                 w_i Q^{-(t-i+1)}/p^j .
+\end{equation}
+For the initial characters this follows from \eqref{ph:room}
+because the scalar $2^s$ cancels the carried multiplier.
+The inherited case follows from the width bound. For a distinguished
+addition the recorded difference, divided by $p^j$, gives phase at
+most $Q^{-t-2}/p^j$, since $p^j\mid R$ when $j>0$.
+This is enough by the new width bound.
+
+For an undistinguished addition at step $i$, put
+$z=c_{i+1}\cdots c_t x$ in $G$ and $r=Q^{-(t-i+2)}/p^j$.
+The induction hypothesis makes the inherited phases at $z$ at most
+$r$ times the preceding widths. Therefore $\|\gamma(lz)\|\le1/10$
+for $1\le l\le\lfloor1/(Pr)\rfloor$. Signed representatives from
+$l=0$ have constant successive difference, by congruence and
+the interval $[-1/5,1/5]$. This gives $\|\gamma(z)\|\le2Pr$.
+The distinguished terms together cost at most $Pr$, so
+\[
+       \|k_\xi \xi(z)\|\le 3Pr,\qquad
+       \|p^j\xi(z)\|\le a_\xi .
+\]
+The second bound uses the coarse arc at the original difference.
+With any real representative $u$ of $\xi(z)$, choose nearest
+integers $b,c$ to $k_\xi u,p^j u$. Then
+\[
+        |p^j b-k_\xi c|\le 3Prp^j+k_\xi a_\xi<1 .
+\]
+Thus $p^j b=k_\xi c$. Since $p>X^2$, $k_\xi$ divides $b$.
+It follows that $\|u\|\le3Pr/k_\xi\le a_\xi Qr$, proving
+\eqref{ph:digit}. At $i=t$ this is at most $\lambda$ times the
+trial width. This finishes the claim.
+
+The log of the number of cells is at most
+\[
+ O\left(X^3\big(\log R+(t+2)\log Q\big)
+                       + X^3\log X\log P\right)
+                     \ll X^3\log R .
+\]
+Choose $C_1$ large enough that this is at most $(n/2)\log R$.
+The largest cell $\mathcal C_0$ thus has size at least $R^{n/2}$.
+Let $S$ consist of the integer vectors $x$ above, using all pairs
+in $\mathcal C_0$ and all permitted $j$. Each coordinate of every
+such vector has magnitude below $q$. Write $A_p$ for the number
+of different residues of $S$ modulo $p$.
+
+If $p\le D$, partition $\mathcal C_0$ successively by its
+base-$p$ digits from the least significant up. In a class fixed
+modulo $p^j$, choose one point $v'$ and compare all others to it.
+The next digit vector has at most $A_p$ possibilities, since
+$2^s$ is invertible modulo $p$. Hence
+$R^{n/2}\le|\mathcal C_0|\le A_p^k$, so $A_p\ge p^{n/2}$.
+If $p>D$, already at $j=0$ all the points compared to a fixed
+$v'$ give different residues and $A_p\ge R^{n/2}$. In particular
+take one representative per residue to form $S_p\subset S$ with
+\[
+           |S_p|\ge2^{n/2}.
+\]
+The image in $G$ is injective, and belongs to the narrow trial
+neighborhood just proved. This alone gives $|B|\ge100/a^3$.
+
+For fixed $z,h$ with $z+h\in A$ let $T_p$ consist of those $t\in B$
+with $z+t\in A$ and with the integer coordinate vector of $z+t$
+congruent to that of $z+h$ modulo $p$. Use the representatives in the
+centered grid. The sum map $T_p\times S_p\to B^+$ is injective.
+Indeed an equality would equate the difference of two centered grid
+points to the difference of two members of $S_p$ modulo all $M_i$.
+The magnitudes are below $2q$ on either side, so the equality is
+integral. Reducing modulo $p$ equates the two members of $S_p$
+and then the two members of $T_p$. By regularity,
+\[
+                   |T_p|\le (1+\varepsilon)|B|\,2^{-n/2}.
+\]
+Every nonconstant progression counted in \eqref{ph:smalledge}
+has some prime divisor of its vector step between $X^2$ and $q$,
+by the assumed failure of \eqref{ph:smoothstep}. Its endpoints
+are congruent modulo this prime. To include the constant cases
+one may also use any single prime above $q$. Thus the normalized
+count is at most $(q+1)(1+\varepsilon)2^{-n/2}\le e^{-4X}$.
+This proves \eqref{ph:smalledge}, completing the proof on the grid.
+
+\subsection{Choosing the scalar step separately for each test}
+
+Take $L$ large and put
+\[
+ T=\left\lfloor c_0
+       \left(\frac{\log L}{\log\log L}\right)^{1/4}\right\rfloor,
+       \qquad X=1000T+2,\qquad
+       \mathcal I=\{1,\ldots,q\}^n,\qquad m=q^n,
+\]
+using the grid just constructed. Take $c_0>0$ sufficiently small
+so that $\log m=O(T^4\log T)\le10^{-9}\log L$. Let $\Pi$ consist
+of one orientation of each nonconstant three-term progression in
+$\mathcal I$ satisfying \eqref{ph:smoothstep}. There are at most
+$m^2$ such progressions. Any set of at least $e^{-1000T}m$ indices
+contains one of them.
+
+For $\pi=(a_0,a_1,a_2)\in\Pi$ put $d_\pi=a_1-a_0$ and
+$b_\pi=\gcd((d_\pi)_1,\ldots,(d_\pi)_n)$. Choose
+$u_\pi\in\mathbb Z^n$ with
+\[
+                 u_\pi\cdot d_\pi=b_\pi,\qquad
+                 |u_\pi|_\infty\le 1+nq.
+\]
+Indeed solve the equation on the primitive vector $d_\pi/b_\pi$
+with right side one. Retain a nonzero coordinate and reduce the
+coefficients on all others modulo the absolute value of that
+coordinate to least nonnegative residues. The retained coefficient
+can then be adjusted to give the equation with magnitude at most
+$1+nq$. Use the coefficients
+\[
+       c_a^\pi=u_\pi\cdot(a-a_0),\qquad
+       |c_a^\pi|\le nq(1+nq),\qquad c_{a_i}^\pi=i b_\pi .
+\]
+They are integer affine in $a$, so the points
+$X_a=x+\sum_{\pi\in\Pi}c_a^\pi t_\pi+w+u$ of SG still respect
+every vector progression.
+
+Use the common multiple
+\[
+ D_0=\prod_{\substack{p\le X^2\\p\ \mathrm{prime}}}
+                  p^{\lfloor\log(2q)/\log p\rfloor}.
+\]
+Both $b_\pi$ and $2b_\pi$ divide $D_0$. We have
+$\log D_0\le X^2\log(2q)=O(T^3\log T)=o(\log L)$, and
+$nq(1+nq)=L^{o(1)}$.
+
+\subsection{Quantitative verification of the outer argument}
+
+For clarity we check the substitutions in SG. Work in an odd cyclic
+group of order coprime to $D_0$ and use SG's notation for its local
+argument. In the translated lemma of SG Section~5 require the
+hypotheses for $jB$ only when
+$j\in\{b_\pi,2b_\pi:\pi\in\Pi\}$. The proof uses these laws in
+Sections~6--8 only for the two conditional sites of a fixed $\pi$.
+Indeed after exposing all other step variables, the first site has
+coefficient zero and the other two have precisely these coefficients.
+The same exposure keeps the other tests hidden when needed.
+The bound on the number of tests at an index is still $2m^2$.
+
+Here are the size checks, including the places where SG had
+$m=L^{o(1)}$. Keep the choices
+\[
+ K=e^{20T},\quad\rho=K^{-20},\quad p_*=m^{-4},\quad
+ \theta=m^{-5},\quad\tau=m^{-12},\quad
+ \kappa=m^{-200},\quad J=m^{204}.
+\]
+In particular $K\le m^{1/50}$, $K=L^{o(1)}$, $T=o(\log L)$
+and $e^{-1000T}<\rho$. The energy optimization and the posterior
+in SG Sections~6--7 require
+\[
+ (J+1)L^{9/5}\le L^{19/10},\qquad
+ 2L+2m^2(JL^{9/5}+\log 2)\le L^{19/10}.
+\]
+Both follow from $206\cdot10^{-9}<1/10$. For the stability
+step, $4K^2/J<\kappa/2$ and
+$K^4L^{-1/2}=o(L^{-1/3})=o(\kappa)$.
+The lower probability for good indices is still
+\[
+       \frac1{10K^2}-2m^2\tau/\theta\ge2\rho.
+\]
+The new grid estimate supplies a member of $\Pi$ among those
+indices on the same event as in SG. Thus the probability for a
+fixed such member is at least $\rho/m^2\ge p_*$.
+The edge deletion error $4m^{-47}$ is below $\tau/2$.
+The overlap argument needs
+\[
+ \begin{gathered}
+  L^{-1/8}=o(m^{-50}),\qquad
+  20K m^{-50}<\tau^2p_*/4,\qquad
+  b_0=\tau^2p_*/4\ge L^{-10^{-4}},\\
+  K+1\le L^{10^{-4}}.
+ \end{gathered}
+\]
+These hold since $28\cdot10^{-9}<10^{-4}$. The conditioning
+and disintegration bounds of SG Section~8 add at most
+$(J+1)L^{9/5}+1+2L$ to the larger cost of order $L^2\log L$,
+within its factor-two allowance. In the smaller range one adds
+this to at most $L^{17/10}$, still inside $L^{19/10}$.
+Hence the finite obstruction in SG Sections~2--4 applies unchanged.
+
+In the physical realization of SG Section~9 replace $(2q)!$ by
+$D_0$. Every use of division by $j$ on a frequency list has
+$D_0/j$ integral and at most $L$, so the phase comparisons and
+the eighth moment tests there are unchanged. In particular the
+new $\delta=e^{-20T}$ and price $\Lambda=10^{40}L^2$ still satisfy
+the order-eight hypothesis of CB since $\delta^{-1}=L^{o(1)}$.
+For the initial mean the total movement on an old coordinate
+of width $v$ is at most
+\[
+       \big(m^2 nq(1+nq)L^{-60}
+                    +D_0 L^{-120}+D_0 L^{-300}\big)v .
+\]
+It is below $\lambda v/4$ since $\lambda\ge L^{-35}$. The
+boundary estimate there therefore still gives the required mean.
+No estimate in the finite obstruction depends on $n$ or $q$
+separately.
+
+Consequently each successful physical step has actual log gain
+at least $T$ with the same two rank bounds and polynomial
+comparisons as in SG. Starting with the full group and rank one,
+the volume argument of SG Section~10 gives
+\[
+     \log M\ll L+L^3\log^2 L+(1+L^3)(L/T+2)\log L
+                    \ll L^4\log L/T .
+\]
+Finally choose any prime $2N<M<4N$ by Bertrand's theorem.
+Then $L=\log(M/r_3(N))$ tends to infinity by CB Section~8 and
+$D_0=L^{o(1)}<M$ for large $N$. An extremal interval set embeds
+without any new nonconstant progression. Substitution of $T$ and
+$L=E+O(1)$ proves \eqref{ph:smoothclaim}.
+
+The change improves a logarithmic factor in the upper bound for
+$r_3$. The exponent of $\log N$ in the lower estimate for $E$
+is still $1/4$. No assertion of an equivalent for $r_3$ follows.

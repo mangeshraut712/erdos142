@@ -1,0 +1,223 @@
+\section{How much can the sign affect entropy growth?}
+\label{ph:asymmetry}
+
+Write $H$ for Shannon entropy in natural units on a finite abelian
+group of order $P$. For independent variables $V,X$ with laws
+$q,p$, respectively, put
+\[
+ D(Y)=\log P-H(Y),\qquad d=D(V),\qquad
+ \Delta_\pm=H(V\pm X)-H(V).
+\]
+In this section the reference size is the order of the group.
+Thus changing from $P$ to an interval length $N$ with $P\asymp N$
+would change a deficit by $O(1)$. Reflection interchanges the
+two increments, so every comparison below has a second version.
+
+\subsection{A sharp logarithmic comparison}
+
+For probabilities $a,b$ let $K(a\mid b)$ denote relative entropy.
+Write $\operatorname{kl}(s\mid t)$ for the corresponding binary
+divergence of $(s,1-s)$ from $(t,1-t)$, with the usual endpoint
+conventions. Put
+\[
+ D_\lambda(Y)=\frac{\log(P^{\lambda-1}\sum_y\Pr(Y=y)^\lambda)}
+                        {\lambda-1}\qquad (\lambda>1).
+\]
+
+\begin{proposition}\label{ph:asymcompare}
+For $R>0$ write
+\[
+ U_R=\mathbb E_q\min\{R,\log^+(Pq(V))\},\qquad
+ M=D(V-X)+\log 2.
+\]
+Whenever $U_R>M$ one has
+\begin{equation}\label{ph:asymbinary}
+ \Delta_+\ \ge\
+       \operatorname{kl}\!\left(U_R/R\mid M/R\right).
+\end{equation}
+In particular, for $V$ uniform on a subset and $d>0$,
+\begin{equation}\label{ph:asymflat}
+           d-\Delta_-+\log 2 \ \ge\ d\exp(-\Delta_+).
+\end{equation}
+For arbitrary $V$ and $\lambda>1$,
+\begin{equation}\label{ph:asymrenyi}
+ \Delta_+\ge(1-1/\lambda)\big(d-D_\lambda(V-X)\big).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Set $a=q*p*\widetilde p$, where the tilde denotes reflection.
+For $x$ in the support of $p$, the translate $(q*p)(v+x)$ is
+positive whenever $q(v)>0$. Thus Jensen's inequality gives
+\begin{equation}\label{ph:asymreverse}
+ \Delta_+=\mathbb E_{V,X}\log\frac{q(V)}{(q*p)(V+X)}
+                   \ge K(q\mid a).
+\end{equation}
+Here $a$ is a mixture of translates of the law of $V-X$. In
+particular $D(a)\le D(V-X)$, where we use the same notation
+for the deficit of a law and that of a variable.
+
+Let $f(v)=R^{-1}\min\{R,\log^+(Pq(v))\}$, setting $f=0$ at
+zeros. Since $\sum_v e^{Rf(v)}\le2P$, comparison with the
+probability proportional to $e^{Rf}$ yields
+$R\mathbb E_a f\le D(a)+\log 2\le M$.
+Apply data processing to the binary test accepting $v$ with
+probability $f(v)$. Its two acceptance probabilities are
+$U_R/R$ and at most $M/R$, respectively, which proves
+\eqref{ph:asymbinary} by monotonicity. For the uniform case
+set $R=d$, so $U_R=d$. The conclusion also holds for $M\ge d$
+since $\Delta_+\ge0$. Finally comparison of $q$ with the law
+proportional to $a^\lambda$ gives
+\[
+ \lambda\mathbb E_q\log(Pa)\le d+(\lambda-1)D_\lambda(a).
+\]
+Use $K(q\mid a)=d-\mathbb E_q\log(Pa)$ and the convexity
+bound $D_\lambda(a)\le D_\lambda(V-X)$.
+\end{proof}
+
+\subsection{Examples on prime cyclic groups}
+
+Even for uniform $V$, the logarithm in \eqref{ph:asymflat}
+has the right leading coefficient when $D(V-X)$ is bounded.
+For general $V$ there is no positive lower bound on $\Delta_+$
+based on $d$ and a small positive upper bound on $D(V-X)$
+alone. Both statements hold with $X$ uniform on a free interval
+subset. We specify carefully the loss in size.
+
+\begin{theorem}\label{ph:asymexample}
+Fix $k\ge3$ and any $\omega(N)\to\infty$. Along a sequence
+of primes $P=2N+1$ there are $k$-progression-free
+sets $A\subset[0,N)$ and independent variables $X,V$ on
+$\mathbb Z/P\mathbb Z$ with the following properties.
+\begin{enumerate}
+\item One has $|A|\ge r_k(N)/\omega(N)$, and $X$ is uniform on $A$.
+The variable $V$ is uniform on a subset. Along this sequence
+\begin{equation}\label{ph:asymsequence}
+ d\to\infty,\qquad D(V-X)=O(1),\qquad
+                         \Delta_+=\log d+O(1).
+\end{equation}
+\item For any fixed $d_*>0$, keeping $X$ and replacing $V$ by a
+suitable independent variable $V_*$ for all sufficiently large
+members of the sequence gives
+\[
+ D(V_*)=d_*,\qquad D(V_*-X)\to0,\qquad
+                  H(V_*+X)-H(V_*)\to0.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+First work in $n$ coordinates for large $n$, and put
+\[
+ t=\lfloor n/\log n\rfloor,\qquad
+ \mathcal B=\{v\in\mathbb Z_{\ge0}^n:\textstyle\sum_j v_j=t\},
+ \qquad m=|\mathcal B|=\binom{n+t-1}{t}.
+\]
+Let $e_i$ be the $i$th unit vector, and set
+$\mathcal C=\{v-e_i:v\in\mathcal B,\ 1\le i\le n\}$. At a uniform
+pair $(v,i)$ from $\mathcal B\times[1,n]$ the probability of
+$v_i>0$ is $t/(n+t-1)$. If $v_i=0$, the negative coordinate of
+$v-e_i$ uniquely identifies $i$. On the other hand all $v+e_i$
+belong to the next layer, of size $m(n+t)/(t+1)$.
+
+\paragraph{Projection.}
+Take a prime $Q$ between $nm$ and $2nm$ by Bertrand's postulate,
+and choose independent uniform $a_i$ in $[0,\lfloor Q/3\rfloor)$.
+Write $\phi(v)=\sum_i a_i v_i\bmod Q$. Distinct points in
+$\mathcal B$, or distinct points in $\mathcal C$, collide with
+probability at most $4/Q$ by conditioning on all but one
+coefficient. Indeed some differing coordinate has nonzero
+difference modulo $Q$. For $z\in\mathcal C$ let
+$c(z)=|\{w\in\mathcal C:\phi(w)=\phi(z)\}|$. We have
+\[
+ \mathbb E_\phi\frac{1}{nm}
+   \sum_{v\in\mathcal B,i} c(v-e_i)\le 1+\frac{4nm}{Q}\le5.
+\]
+The expected number of unordered colliding pairs from
+$\mathcal B$ is at most $2m/n$. With probability $1-O(n^4/Q)$
+all $a_i$ are distinct and form a Sidon set modulo $Q$,
+by the same one-coefficient test on pair sums. This probability
+tends to one, since $m\ge2^t$ for large $n$. By Markov's
+inequality fix a Sidon choice for which the displayed average
+is at most $20$ and the collision count at most $8m/n$.
+
+Choose one representative per image point of $\mathcal B$, obtaining
+$\mathcal B'$ of size $m'\ge(1-8/n)m$. Take $U$ uniform on
+$\mathcal B'$ and $I$ independent uniform on $[1,n]$. Put
+$V_0=\phi(U)$ and $X_0=a_I$. With the group order here equal to
+$Q$, we have
+\begin{align*}
+ H(V_0)&=\log m',\\
+ H(V_0+X_0)&\le \log m+\log((n+t)/(t+1)),\\
+ H(V_0-X_0)&\ge\log(nm')-
+       \frac{m}{m'}\frac{t}{n+t-1}\log n-\log(20m/m').
+\end{align*}
+Indeed $Z=U-e_I$ loses at most $\Pr(U_I>0)\log n$
+in entropy relative to $(U,I)$, since the exceptional event
+is visible in $Z$. The loss on projecting $Z$ is at most
+$\mathbb E\log c(Z)\le\log(20m/m')$. This proves
+$D(V_0)=\log n+O(1)$, $D(V_0-X_0)=O(1)$, and a positive-sign
+increment at most $\log\log n+O(1)$.
+
+\paragraph{Lifting to a large interval.}
+For each $n$ choose an arbitrarily large odd prime $P$, write
+$N=(P-1)/2$ and $B=\lfloor P/Q\rfloor$, and take a largest
+free set $T$ in $[0,\lfloor B/4\rfloor)$. Use least nonnegative
+representatives of $V_0,X_0$ and let
+\[
+          V=BV_0+J,\qquad X=BX_0+F,
+\]
+where $J,F$ are independent uniform variables on $[0,B)$
+and $T$, independent also of the coarse variables. Thus
+$V,X$ are uniform on their respective supports. The support
+$A$ of $X$ lies in $[0,N)$. Any three consecutive terms of a
+progression in $A$ force the second difference of the fine
+digits to vanish by reduction modulo $B$. The coarse digits
+would then form a progression as well. They are constant
+by the Sidon property, and $T$ is free. Moreover, covering
+$[0,N)$ by at most $4Q$ intervals of length $\lfloor B/4\rfloor$
+gives
+\[
+           r_k(N)\le4Q|T|,\qquad |A|=n|T|.
+\]
+Take $P$ large enough for $\omega(N)\ge4Q/n$.
+
+We have $H(V)=\log B+H(V_0)$ and
+\[
+ \begin{split}
+ H(V+X)&\le H(V_0+X_0\bmod Q)+\log(4B),\\
+ H(V-X)&\ge H(V_0-X_0\bmod Q)+\log B-\log 2.
+ \end{split}
+\]
+Here the left sides use reduction modulo $P$. For the first
+bound the coarse residue, a carry in $\{0,1\}$ and the ordinary
+fine sum specify the output. For the second, first form the
+ordinary integer difference. Conditional on $F$, the digit
+$J-F$ has entropy $\log B$ and is determined without ambiguity
+from that difference modulo $B$ and $F$. The ordinary coarse
+difference is then known, and its entropy is at least that of
+its reduction modulo $Q$. Reduction of the full difference
+modulo $P$ costs at most $\log 2$, as the interval of possible
+differences has length less than $2P$. Since $BQ\le P<(B+1)Q$,
+these bounds and \eqref{ph:asymflat} give \eqref{ph:asymsequence}.
+
+\paragraph{Dilution.}
+Take $V_*$ with law the mixture of $V$ of weight $\epsilon$
+and a uniform group element of weight $1-\epsilon$, independent
+of $X$. By continuity choose $\epsilon$ to give $D(V_*)=d_*$.
+Writing $h_2$ for binary entropy, the entropy bounds for a
+mixture give
+\[
+ \epsilon d-h_2(\epsilon)\le d_*\le\epsilon d,\qquad
+ D(V_*-X)\le\epsilon D(V-X).
+\]
+In particular $\epsilon\le(d_*+\log 2)/d\to0$. Finally
+$H(V_*+X)-H(V_*)\le\epsilon\Delta_++h_2(\epsilon)\to0$.
+\end{proof}
+
+The role of $\omega$ is essential to the interpretation. Here
+$|A+A|\le n^2 B$ so $|A+A|/P\le n^2/Q\to0$. These sets violate
+the uniform sumset lower bound for any fixed positive fraction
+of $r_k(N)$. In particular the examples leave open a
+constant-factor comparison with an additive error depending
+on the logarithmic size loss in that stronger regime.

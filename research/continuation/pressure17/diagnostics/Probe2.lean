@@ -1,0 +1,12 @@
+import Mathlib.Data.Finset.Powerset
+import Mathlib.Data.Finset.Max
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Positivity
+open Finset
+#check Finset.sum_le_sum_of_ne_zero
+#check Finset.single_le_sum
+#check Finset.sum_fiberwise_of_maps_to
+#check mul_mul_mul_comm
+#check Finset.sum_comm

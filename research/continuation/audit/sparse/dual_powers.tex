@@ -1,0 +1,193 @@
+% Private fragment after PAIRED_SPECTRUM.tex.
+\section{High moments of a polynomial on the large spectrum}
+\label{sec:dual-powers}
+
+Here the ambient group is a cycle of size $P\ge 2N-1$, and
+$\mu$ is a law as in Theorem~\ref{smx:mixed}, allowing mixtures
+of invertible affine images. Use the counting convention for
+frequency sets and ordinary Shannon entropies in this section.
+Put
+\[
+ J'=J+\log(P/N),\qquad
+ \kappa=\frac{\log2}{\log(4/3)},\qquad
+ T(t)=\log^\kappa(2+t).
+\]
+
+\begin{theorem}\label{dp:main}
+Let $\Sigma\subseteq\Gamma_a=\{|\widehat\mu|\ge e^{-a}\}$
+have cardinality $m\ge1$. For every integer $t\ge1$ and
+independent uniform $Z_1,\ldots,Z_t$ on $\Sigma$,
+\begin{equation}\label{dp:sum}
+ \max_u\mathbb P\bigg(\sum_{i=1}^t Z_i=u\bigg)
+    \le \exp\left(C_k t\left(a+\frac{J'}{T(t)}\right)
+                           -\frac{c_k t}{T(t)}\log m\right).
+\end{equation}
+The same bound holds for
+\begin{equation}\label{dp:poly}
+ \frac1P\sum_x
+       \left|\frac1m\sum_{\xi\in\Sigma}c_\xi e(x\xi)\right|^{2t},
+                 \qquad |c_\xi|\le1 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The argument uses a further convolution of the physical law,
+chosen after conditioning on the terminal sum in the dual group.
+
+\paragraph{A filtered physical law.}
+Suppose $w\ge0$ has $\sum_\xi w(\xi)^2=1$. Set
+\[
+ \rho(x)=P^{-1}\left|\sum_\xi w(\xi)e(x\xi)\right|^2,\qquad
+ \nu=\mu*\rho,\qquad H_0=\log|\operatorname{supp} w|.
+\]
+Orthogonality gives $\sum_x\rho(x)=1$ and
+$\widehat\rho(y)=\sum_\xi w(\xi)w(\xi-y)$. Cauchy gives
+$\max\rho\le e^{H_0}/P$, hence $P\|\nu\|_2^2\le e^{H_0}$.
+
+We need the following finite version of the horizon bound in
+Section~\ref{ps:sec}. For every integer $j\ge1$,
+\begin{equation}\label{dp:filtered}
+ \log\sum_\xi|\widehat\nu(\xi)|^{2s}
+     \le C_k(J'+2^{-j} H_0)
+              \quad\text{for integers }s\ge C_k j^\kappa .
+\end{equation}
+Indeed, use $P$ as the normalization parameter in place of $N$
+and $J'$ in place of $J$. The weighted estimate
+\eqref{se:weighted} holds with these changes on every superlevel
+of $\nu$, because $|\widehat\nu|\le|\widehat\mu|$ and the factor
+$P/N$ is absorbed by $e^{C_kJ'}$. The same holds for
+\eqref{sb:op} and \eqref{sb:info}. Take each frequency cell
+to be a singleton. In probability Haar measure,
+$|G-G|\le P|G|^2$ for every $G$, so no spatial support
+restriction or derivative estimate for $\nu$ is needed.
+The initial Parseval bound on $\log|\{|\widehat\nu|\ge e^{-b}\}|$
+in counting notation is $H_0+2b$. These are the only changes
+in the descent and subsequent integration giving
+\eqref{dp:filtered}.
+
+
+\paragraph{Conditioning on a terminal sum.}
+For $t\ge3$, fix a value $u$ with positive probability $e^{-R}$
+and condition all $Z_i$ on $\sum Z_i=u$. Denote the resulting
+variables by $Y_i$ and their partial sums by $S_i$, with $S_0=0$.
+The variables $Y_i$ are exchangeable and satisfy
+\[
+ H(Y_1,\ldots,Y_t)=t\log m-R,\qquad
+ H(Y_1)\ge\log m-R/t,\qquad
+ D:=tH(Y_1)-H(Y_1,\ldots,Y_t)\le R .
+\]
+The sequence $d_i=I(Y_i;Y_1,\ldots,Y_{i-1})$ is nondecreasing
+by exchangeability, and $\sum_i d_i=D$. Since $S_i$ is
+determined by the variables after position $i$ and the fixed sum,
+\begin{equation}\label{dp:halves}
+ I(Y_i;S_{i-1})\le d_i\le\frac{D}{t-i+1},\qquad
+ I(Y_i;S_i)\le d_{t-i+1}\le\frac{D}{i}.
+\end{equation}
+
+Let $q=\lfloor t/3\rfloor$ and take $l$ uniform on
+$\{q,\ldots,2q\}$ independently of the vector. Put
+\[
+ X=Y_l,\qquad U=S_l,\qquad V=S_{l-1},\qquad
+ w(\xi)^2=\frac{1}{q+2}\sum_{i=q-1}^{2q}
+                                      \mathbb P(S_i=\xi).
+\]
+Then $U-V=X$. The variable $l$ is independent of $X$ by
+exchangeability, so revealing $l$ in \eqref{dp:halves} gives
+$I(X;U)+I(X;V)\le C D/t$. Both marginal masses $p_U,p_V$
+are bounded pointwise by $(1+1/(q+1))w^2$. Also $H_0\le
+\log(t+1)+t\log m$, by counting all possible partial sums.
+
+As in the proof of \eqref{sb:info}, conditional Jensen gives
+\[
+ \mathbb E\log\frac{1}{\widehat\rho(X)}
+       \le \log(1+1/(q+1))+\tfrac12 I(X;U)+\tfrac12 I(X;V).
+\]
+In detail, the affinity $\sum_\xi\sqrt{p_U(\xi)p_V(\xi-x)}$
+is bounded above by $(1+1/(q+1))\widehat\rho(x)$, and its
+logarithm is bounded below by minus half the sum of the two
+conditional divergences given $X=x$. The adjacent partial sums
+in the definition of $w^2$ keep the extra term of order $1/t$.
+Since $X$ is supported on $\Gamma_a$, we obtain
+\[
+          \mathbb E\log\frac1{|\widehat\nu(X)|}
+                       \le a+C(R+1)/t .
+\]
+
+
+\paragraph{Absorption.}
+For $s=\lceil C_k j^\kappa\rceil$ use Jensen on
+$|\widehat\nu(X)|^{2s}/p_X(X)$ and apply \eqref{dp:filtered}.
+It follows that
+\[
+ \log m-R/t\le H(X)
+     \le C_k(J'+2^{-j}(\log(t+1)+t\log m))
+                    +2s\left(a+C(R+1)/t\right).
+\]
+Take $j=\lceil\log_2(C_k' t)\rceil$ with $C_k'$ sufficiently
+large. The coefficient of $\log m$ on the right is at most
+$1/2$, and $s\ll_k T(t)$. Since $T(t)/t$ is bounded, this gives
+\[
+          \log m\ll_k J'+T(t)(a+R/t),
+\]
+equivalent to \eqref{dp:sum} with suitable constants. For
+$t=1,2$ use the trivial $1/m$ bound. Expanding
+\eqref{dp:poly} by orthogonality and bounding the absolute
+values of all coefficients by one gives an upper bound of
+$\sum_u p(u)^2$ where $p$ is the unconditioned sum law.
+This is at most $\max_u p(u)$.
+\end{proof}
+
+\paragraph{Consequence for signed equations.}
+For any fixed signs $\epsilon_i\in\{-1,1\}$ and any $u$, the
+number of solutions in $\Sigma^{2t}$ to
+$\sum_i\epsilon_i \xi_i=u$ is at most $m^{2t}$ times the
+right hand side of \eqref{dp:sum}. Indeed Fourier inversion
+and the triangle inequality reduce every sign choice to
+\eqref{dp:poly} with $c_\xi=1$. No symmetry of $\Sigma$ is
+required. This counts dual relations and does not give a
+new lower bound on the number of physical progressions.
+
+
+\paragraph{A form with absolute constants.}
+For any probability $\mu$ on a finite abelian group of order $P$,
+define the numerical quantity
+\[
+ A(\mu)=1+\max_{\mu(S)>0}\log\frac{P\mu(S)^2}{|S+S|}.
+\]
+In the applications above $A(\mu)\ll_k J'$ by the physical
+transfer of Section~\ref{smx:sec}, using
+$C_k u^\gamma\le u+O_k(1)$ at $u=\log(1/\mu(S))$.
+A mixture inherits the bound by choosing a component giving
+at least half the mass of $S$. In \eqref{dp:sum} and
+\eqref{dp:poly} one can use $A(\mu)$ in place of $J'$ and
+absolute $c,C$. Indeed, on sets of mass at least $e^{-b}/2$
+the physical sumset bound is then
+$|S+S|\ge P e^{1-A(\mu)-2b}/4$. This gives
+\eqref{se:weighted} with absolute constants at normalization $P$.
+The proof above only uses that estimate together with identities
+and inequalities on finite abelian groups.
+
+Let $\mu_1,\ldots,\mu_t$ be such laws on the same group.
+For each $i$ take an independent dual variable $Z_i$ with law
+$p_i$ supported where $|\widehat\mu_i|\ge e^{-a_i}$. Put
+$h_i=\log(1/\max p_i)$. For any prescribed signs $\epsilon_i$,
+\begin{equation}\label{dp:general}
+ \log\max_u\mathbb P\left(\sum_i\epsilon_i Z_i=u\right)
+   \le C\sum_i a_i+
+         \frac{1}{T(t)}\sum_i\big(C A(\mu_i)-c h_i\big).
+\end{equation}
+To see this, let $m_i=\lfloor e^{h_i}\rfloor$.
+The vector $m_i p_i$ has entries in $[0,1]$ with sum $m_i$.
+It is a convex combination of incidence vectors of sets of size
+$m_i$, since two fractional entries permit a perturbation in
+both directions and one fractional entry is impossible.
+By convexity the moment \eqref{dp:poly} therefore bounds the
+same moment for $\sum_\xi p_i(\xi)e(x\xi)$. Losing $\log 2$
+when replacing $\log m_i$ by $h_i$ is absorbed in $A(\mu_i)$.
+For $t\ge2$, use that bound at order $2\lfloor t/2\rfloor$,
+which also bounds the $t$-th absolute moment since the modulus
+is at most one. Fourier inversion and H\"older with exponents
+$t$ now give \eqref{dp:general}, as
+$T(\lfloor t/2\rfloor)\asymp T(t)$. For $t=1$ the claim is
+immediate from the definition of $h_i$.
+

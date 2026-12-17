@@ -1,0 +1,7 @@
+checking SignedMesh
+Signed.Flow.rateFromRegular (p : RegularEstimate) (step : TerminalStep) (m : ℕ) (hm : 2 ≤ m) :
+  ∀ᶠ (n : ℕ) in atTop, ∃ A, Good A ∧ (562123 / 1000000 * ↑m) ^ n ≤ ↑A.card
+'Signed.Flow.signedPaid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Flow.fromRegular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Flow.rateFromRegular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Flow.removeSigned' depends on axioms: [propext, Classical.choice, Quot.sound]

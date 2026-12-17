@@ -1,0 +1,165 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\begin{center}
+{\Large Exterior completions can be abundant at all three residues}\\[4pt]
+Private working proof $\cdot$ abundance17 $\cdot$ obstruction
+\end{center}
+Use $[n]=\{0,\ldots,n-1\}$ and let $r(n)$ denote the maximum
+size of a set with no increasing three-term arithmetic progression.
+An induced matching is a family of disjoint triples with no other
+progressions on their union $U$. For $n=3b$, empty one row $i$
+modulo three and delete one arbitrary site of every internal label
+in the other rows. Let $F_i(S)$ be the sites of row $i$ outside $U$
+that form a triple with two remaining sites after $S$ is also erased.
+
+\paragraph{Claim.}
+For arbitrarily large $n$ there are induced matchings of size $s$
+with all labels internal, equal label counts in the three rows, and
+\[
+ c\,r(n)\le s,\qquad 2s/r(n)\le 3/8
+\]
+for an absolute $c>0$. For every target row and every choice of
+initial deletions, uniformly for $|S|\le n^{1/30}$,
+\[
+ |F_i(S)|/b\ge 296/840-o(1)>1/3.
+ \tag{1}
+\]
+Yet an additional deletion of $o(s)$ sites suffices to make
+$|F_i(S)|/b\le27/840$ for each target. Thus the numerical
+one-third threshold alone, even with balanced rows and the right
+order of growth, cannot rule out induced matchings. This does not
+meet the near-equality requirement of transfer17.
+
+\paragraph{High coordinates.}
+Take $m$ even tending to infinity, $L=(3^m-1)/2$, $q=2520$,
+$n=q(L+1)$. Let $C$ consist of the numbers with $m$ ternary digits
+from $\{0,1\}$. This set of size $2^m$ is free by reduction modulo
+three and induction. For all but $o(L)$ integers $1\le t<L$,
+$t=2u-v$ has at least $2^{m/16}$ representations with $u,v\in C$,
+$u\ne v$. Indeed among the $m/2$ disjoint consecutive digit pairs
+of a uniform integer in $[3^m]$, the number with lower digit 2
+and upper digit 0 or 1 has mean $m/9$ and variance $O(m)$.
+Chebyshev's inequality gives the assertion about at least $m/16$
+such pairs except on $o(L)$ integers. For each such pair independently
+one can replace 2 by $-1$ and increment the upper digit.
+Each digit in $\{-1,0,1,2\}$ has a unique form $2e-f$ with
+$e,f\in\{0,1\}$. This gives distinct representations. Exclude
+$t\in C$ as well, costing $o(L)$.
+\newpage
+\section*{Labels and separation}
+For each $u\in C$ choose an integer $d_u$ from $[594]$. Place
+one label at $qu+d_u+3\{0,1,2\}$. For each good $t$ from page 1
+we require every ordered pair $(d,e)\in[594]^2$ to occur as
+$(d_u,d_v)$ on at least $2^{m/16}/(6\cdot594^2)$ disjoint
+representations of $t$. Such choices exist for all large $m$.
+Indeed the representation graph for each $t$ has at most one
+edge entering and one leaving each vertex. Greedily choose at least
+$2^{m/16}/3$ disjoint edges. Independent uniform choices give
+binomial counts with mean at least $2^{m/16}/(3\cdot594^2)$.
+The probability of falling below half this lower bound is at most
+$\exp(-2^{m/16}/(24\cdot594^2))$ by the binomial lower tail bound.
+The union bound over $L\cdot594^2$ trials tends to zero.
+Moreover $2^{m/16}/n^{1/30}\to\infty$ since $2^{30}>3^{16}$.
+
+\paragraph{Adding size and balancing.}
+Let $Z=\{1200,1201,1205\}$, one tag per residue modulo three.
+In high coordinates take a maximum free set $A$ in
+$[\lfloor(L+1)/5\rfloor]$. The triples $5a+\{0,1,2\}$ for
+$a\in A$ form an induced matching, since low second differences
+have magnitude below 5. At each tag $z$ one may use any subset
+of those labels mapped by $x\mapsto qx+z$.
+Writing $M=|A|$, choose enough to reach $M$ labels in
+each residue including its first family. This is possible since
+$2^m=o(M)$. See the size estimates on page 4.
+
+All sites fit in $[n]$. The first family has low digits in $[600]$.
+In any triple the low second difference is a multiple of $q$
+of magnitude at most $2410<q$, hence zero. Two digits below
+600 cannot extrapolate beyond 1198. Two tags cannot extrapolate
+below 1195. Taking a midpoint between the two ranges cannot
+give a low digit below 600 or a tag. Thus the ranges do not mix.
+The tags are free, so a triple on them stays at one tag. A triple
+in the first family has high second difference zero, hence equal
+high coordinates and is the single label there. Disjointness
+is immediate from the coordinates.
+\newpage
+\section*{Completion count after arbitrary deletions}
+Fix target $i$, and write $j,l$ for the other two residues in
+either fixed order. Take a good $t$ and any
+$d=3x+j$, $e=3y+l$ for $0\le x,y\le197$. Even after the
+extra deletions some disjoint representation from page 2 with
+these starts has both labels unaffected by the extra deletions.
+Each erased point can spoil at most one representation in this
+disjoint list. After the initial deletions those labels retain
+two indices each, say $A',B'\subseteq\{0,1,2\}$.
+Taking a retained center from the first and an endpoint from
+the second yields the other endpoint
+\[
+ qt+2j-l+3(2x-y+2a-c),\qquad a\in A',\quad c\in B'.
+\]
+The original two sites are distinct by their residues, so each
+completion is nonconstant. This endpoint has residue $i$.
+For each $z=2x-y$ in the full integer interval $[-197,394]$
+the available indices thus contain $z-2+P$ where
+\[
+ P=\{2a-c+2:a\in A',\ c\in B'\}\subseteq\{0,\ldots,6\}.
+\]
+The interval is full since the intervals $[2x-197,2x]$ overlap.
+The two retained sets can depend arbitrarily on the representation.
+
+Every eight consecutive indices within $[-199,398]$ contain at
+least four available indices. Indeed the first and last seven
+each contain one of the prescribed patterns relative to their
+own left endpoint. Each pattern has at least three entries,
+and a three-entry pattern must be $\{0,2,4\}$ or $\{2,4,6\}$:
+a collision of the four choices requires $A'$ consecutive and
+$B'=\{0,2\}$. Two such patterns offset by one have opposite parity.
+Partitioning into 74 disjoint blocks of eight, ignoring six
+leftover indices, gives at least 296 distinct sites per good $t$.
+
+These sites are inside $[n]$ since $1\le t<L$ and their offsets
+are between $-599$ and $1198$. Different $t$ give disjoint ranges.
+Any completed endpoint in $U$ would make an original crossing,
+which is impossible. Consequently $|F_i(S)|\ge296(L-o(L))$,
+and $b=840(L+1)$ gives (1).
+\newpage
+\section*{Size and the additional deletion test}
+Put $B=\lfloor(L+1)/5\rfloor$. For completeness, $r(B)$ grows
+faster than $2^m$. Take $D=\lfloor B^{1/8}/2\rfloor$ and use
+eight digits in $[D]$ in base $2D$. They fit in $[B]$ and
+there are no carries in sums of two points. A largest class of
+fixed squared norm has size at least $D^8/(1+8D^2)\gg B^{3/4}$.
+It is free since a midpoint of two distinct vectors of the same
+norm has strictly smaller norm. As $3^3>2^4$ this proves
+$M=r(B)\gg B^{3/4}\gg 2^m$ with $2^m/M\to0$.
+
+For all large $m$, $n\le 6qB$, so partition gives $r(n)\le6qM$.
+Conversely take all 16 ternary numbers with four digits in
+$\{0,1\}$ as low digits, and high digits in $A$ in base $q$.
+Both sets are free and low second differences are below $q$
+in magnitude, giving $r(n)\ge16M$. With $s=3M$ this yields
+\[
+ \frac{1}{2q}\le\frac{s}{r(n)}\le\frac{3}{16}.
+\]
+
+Now erase the surviving sites of the entire first family.
+This costs at most $2\cdot2^m=o(s)$ after the initial deletions.
+The remaining sites have low digits in $Z$. Each ordered pair
+of low digits allows at most one residue for an extrapolated
+endpoint $2y-z$ modulo $q$ and at most two for a midpoint
+since $\gcd(2,q)=2$. Thus at most $27$ residues suffice, even
+before restricting the target. This proves the stated upper
+bound of $27/840$.
+
+\paragraph{Scope.}
+If a balanced internal matching at the hypothetical cutoff
+satisfied $s\sim r(b)$, transfer17 (3) would require a fraction
+at least $1/3-o(1)$ even after \emph{every} extra deletion of
+$o(s)$ sites. The present example fails that stronger requirement.
+Its construction separates numerical abundance from persistence
+at the necessary scale. No contradiction for near-saturated
+matchings, unrestricted fixed-factor gap or exclusion of isolated
+exceptions follows.
+\end{document}

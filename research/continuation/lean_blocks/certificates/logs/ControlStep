@@ -1,0 +1,6 @@
+checking ControlStep
+Signed.Flow.rateFromControls (q : Controls) (step : TerminalStep) (m : ℕ) (hm : 2 ≤ m) :
+  ∀ᶠ (n : ℕ) in atTop, ∃ A, Good A ∧ (562123 / 1000000 * ↑m) ^ n ≤ ↑A.card
+'Signed.Flow.nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Flow.fromControls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Flow.rateFromControls' depends on axioms: [propext, Classical.choice, Quot.sound]

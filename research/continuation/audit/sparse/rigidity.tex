@@ -1,0 +1,113 @@
+% Fragment. Uses amsmath and amssymb.
+\section{A necessary condition near an independent core}\label{sec:nearcore}
+
+This section concerns arbitrary finite simple $k$-uniform hypergraphs
+with $k\ge3$ fixed. Let $r\to\infty$ be their independence numbers,
+$g\to\infty$, $g=o(r)$ and $h=k-1$. Write $\alpha(B)$ for the largest
+independent size in $B$.
+
+\paragraph{Proposition.}
+Suppose the first-crossing statistic satisfies $F_g/r\to1$.
+For every fixed $C,\eta>0$ there exists $\delta>0$ such that, eventually,
+every set $B$ with
+\[
+ |B|\ge(1+\eta)r,\qquad e(B)\le C r g^h
+\]
+satisfies $\alpha(B)\le(1-\delta)r$.
+Thus the divergent edge-count condition is necessary on any sequence
+of larger sets containing a free core of size $(1-o(1))r$.
+No maximum-degree or codegree bound is needed.
+
+\paragraph{Proof.}
+If the assertion fails, there is a subsequence with such $B$ and
+independent $A\subset B$ of size $(1-o(1))r$. Retain only
+$m=\lceil\eta r\rceil$ sites $S$ of $B\setminus A$ and discard
+the rest. Then $m\le2\eta r$ eventually, and the edge bound persists.
+Write $t=t_g$, so $t\sim r/g\to\infty$. We will count independent
+ordered $t$-tuples using $u=\lfloor\beta t\rfloor$ sites of $S$ for
+a sufficiently small fixed $\beta>0$.
+
+\paragraph{Surviving single-site extensions.}
+At least $m/2$ sites $x\in S$ occur in at most $2C g^h/\eta$ edges
+whose other sites all belong to $A$, by the edge bound. Take a
+Bernoulli sample of $A$ with $p=3/g$, eventually less than one.
+For any such $x$ the probability of completing no such edge is at least
+\[
+ (1-p^h)^{2C g^h/\eta}\ge v,\qquad
+ v=\exp(-4C 3^h/\eta)>0.
+\]
+Indeed the absent-link events are decreasing on independent bits and
+hence positively associated. The second inequality uses
+$\log(1-y)\ge-2y$ for $0\le y\le1/2$.
+
+Now let $T$ be a uniform $(t-u)$-subset of $A$ and let $S_T$ contain
+the sites of $S$ that complete no edge with $T$ alone. Sample a uniform
+permutation of $A$ and an independent binomial variable of parameters
+$|A|,p$. Its initial segment of that random length is a Bernoulli sample.
+Take $T$ from the first $t-u$ positions of the same permutation.
+The random length has mean asymptotic to $3r/g$ and variance at most
+its mean. It is therefore less than $t-u$ with probability $o(1)$.
+By monotonicity under restriction every tested $x$ belongs to $S_T$
+with probability at least $v-o(1)$. Consequently
+$\mathbb E |S_T|\ge vm/4$ eventually and
+$\Pr(|S_T|\ge vm/8)\ge v/8$, using $|S_T|\le m$.
+
+\paragraph{Edges involving several outsider sites.}
+For $2\le j\le k$ let $E_j(T)$ count edges with exactly $j$ sites
+in $S$ and all $k-j$ remaining sites in $T$. Sampling without
+replacement gives
+\[
+ \mathbb E E_j(T)
+   \le C r g^h \big((t-u)/|A|\big)^{k-j}
+   \le 2^k C r g^{j-1}
+\]
+eventually. Take $K=16 k 2^k(C+1)/v$. By Markov and a union bound
+there is a family of at least a fraction $v/16$ of all $T$ for which
+simultaneously
+\[
+ M=|S_T|\ge a r,\qquad
+ E_j(T)\le K r g^{j-1}\quad(2\le j\le k),\qquad
+ a=v\eta/8.
+\]
+Each original edge with $j$ outsider sites and other sites in $T$
+forbids its outsider $j$-set. Treat repeated forbidden sets with
+multiplicity. Fix
+\[
+ 0<\beta<\min(1/4,\ a/32,\ a^2/(256K)).
+\]
+This choice is independent of the subset $T$. Eventually one has
+$\beta r/(2g)\le u\le2\beta r/g$ and $2u\le M$. A uniform $2u$-subset
+of $S_T$ contains in expectation at most
+\[
+ \sum_{j=2}^k K r g^{j-1}(2u/M)^j
+ \le (Kr/g)\sum_{j=2}^k (4\beta/a)^j
+ \le (32K\beta^2/a^2)r/g
+ \le u/2
+\]
+forbidden sets. At least half the samples contain at most $u$.
+Deleting one point from each retained forbidden set leaves at least
+$u$ sites that can be combined with $T$. Each such $u$-set has at
+most $\binom{M-u}{u}$ extensions to a $2u$-set. Thus the number of
+ordered compatible $u$-tuples is at least
+\[
+ \frac{(M)_u}{2\binom{2u}u}\ \ge\ \frac12(a r/8)^u .
+\]
+
+\paragraph{Interleaving and the contradiction.}
+The choices of $T$, its ordering, the compatible outsider ordering
+and the positions of the outsider sites are all recoverable from
+the final tuple. The independent ordered count in the ambient graph
+therefore satisfies
+\[
+ A_t(V)\ \ge\ \frac v{32}\binom tu (|A|-t)^{t-u}(a r/8)^u .
+\]
+Using $\binom tu\ge(t/u)^u$, $u/t\to\beta$ and $t=o(r)$,
+we find
+\[
+ \liminf \frac{A_t(V)^{1/t}}r
+ \ge \left(\frac{a}{8\beta}\right)^\beta>1 .
+\]
+The crossing itself gives $A_t(V)^{1/t}\le gt\sim r$, a contradiction.
+The proof shows why near-maximum independent cores are a special case.
+It supplies no lower bound on the independence number of an arbitrary
+set with only $O(r g^{k-1})$ edges.

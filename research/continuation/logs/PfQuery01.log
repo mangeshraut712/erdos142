@@ -1,0 +1,62 @@
+IntervalIntegrable.{u_3} {ε : Type u_3} [TopologicalSpace ε] [ENormedAddMonoid ε] (f : ℝ → ε) (μ : Measure ℝ)
+  (a b : ℝ) : Prop
+PfQuery.lean:10:7: error(lean.unknownIdentifier): Unknown constant `IntervalIntegrable.indicator`
+intervalIntegrable_const.{u_5} {E : Type u_5} [NormedAddCommGroup E] {a b : ℝ} {μ : Measure ℝ}
+  [IsLocallyFiniteMeasure μ] {c : E} : IntervalIntegrable (fun x => c) μ a b
+intervalIntegral.integral_indicator.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : ℝ → E}
+  {μ : Measure ℝ} {a₁ a₂ a₃ : ℝ} (h : a₂ ∈ Icc a₁ a₃) :
+  ∫ (x : ℝ) in a₁..a₃, {x | x ≤ a₂}.indicator f x ∂μ = ∫ (x : ℝ) in a₁..a₂, f x ∂μ
+intervalIntegral.integral_mono_on {f g : ℝ → ℝ} {a b : ℝ} {μ : Measure ℝ} (hab : a ≤ b)
+  (hf : IntervalIntegrable f μ a b) (hg : IntervalIntegrable g μ a b) (h : ∀ x ∈ Icc a b, f x ≤ g x) :
+  ∫ (u : ℝ) in a..b, f u ∂μ ≤ ∫ (u : ℝ) in a..b, g u ∂μ
+intervalIntegral.integral_mono_interval {f : ℝ → ℝ} {a b : ℝ} {μ : Measure ℝ} {c d : ℝ} (hca : c ≤ a) (hab : a ≤ b)
+  (hbd : b ≤ d) (hf : 0 ≤ᵐ[μ.restrict (Ioc c d)] f) (hfi : IntervalIntegrable f μ c d) :
+  ∫ (x : ℝ) in a..b, f x ∂μ ≤ ∫ (x : ℝ) in c..d, f x ∂μ
+intervalIntegral.integral_mono_on_of_le_Ioo {f g : ℝ → ℝ} {a b : ℝ} {μ : Measure ℝ} (hab : a ≤ b)
+  (hf : IntervalIntegrable f μ a b) (hg : IntervalIntegrable g μ a b) [NullSingletonClass μ]
+  (h : ∀ x ∈ Ioo a b, f x ≤ g x) : ∫ (u : ℝ) in a..b, f u ∂μ ≤ ∫ (u : ℝ) in a..b, g u ∂μ
+intervalIntegral.integral_finsetSum.{u_5, u_8} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b : ℝ}
+  {μ : Measure ℝ} {ι : Type u_8} {s : Finset ι} {f : ι → ℝ → E} (h : ∀ i ∈ s, IntervalIntegrable (f i) μ a b) :
+  ∫ (x : ℝ) in a..b, ∑ i ∈ s, f i x ∂μ = ∑ i ∈ s, ∫ (x : ℝ) in a..b, f i x ∂μ
+IntervalIntegrable.sum.{u_1, u_8} {ι : Type u_1} {a b : ℝ} {μ : Measure ℝ} {ε : Type u_8} [TopologicalSpace ε]
+  [ENormedAddCommMonoid ε] [ContinuousAdd ε] (s : Finset ι) {f : ι → ℝ → ε}
+  (h : ∀ i ∈ s, IntervalIntegrable (f i) μ a b) : IntervalIntegrable (∑ i ∈ s, f i) μ a b
+MeasureTheory.integrableOn_const.{u_1, u_4} {α : Type u_1} {ε' : Type u_4} {mα : MeasurableSpace α} {s : Set α}
+  {μ : Measure α} [TopologicalSpace ε'] [ESeminormedAddMonoid ε'] {C : ε'} (hs : μ s ≠ ⊤ := by finiteness)
+  (hC : ‖C‖ₑ ≠ ⊤ := by finiteness) : IntegrableOn (fun x => C) s μ
+intervalIntegrable_iff.{u_3} {ε : Type u_3} [TopologicalSpace ε] [ENormedAddMonoid ε]
+  [TopologicalSpace.PseudoMetrizableSpace ε] {f : ℝ → ε} {a b : ℝ} {μ : Measure ℝ} :
+  IntervalIntegrable f μ a b ↔ IntegrableOn f (uIoc a b) μ
+MeasureTheory.IntegrableOn.indicator.{u_1, u_4} {α : Type u_1} {ε' : Type u_4} {mα : MeasurableSpace α} {s t : Set α}
+  {μ : Measure α} [TopologicalSpace ε'] [ESeminormedAddMonoid ε'] {f : α → ε'} (h : IntegrableOn f s μ)
+  (ht : MeasurableSet t) : IntegrableOn (t.indicator f) s μ
+CompactIccSpace.isCompact_Icc.{u_1} {α : Type u_1} {inst✝ : TopologicalSpace α} {inst✝¹ : Preorder α}
+  [self : CompactIccSpace α] {a b : α} : IsCompact (Icc a b)
+IsCompact.exists_isMinOn.{u_2, u_3} {α : Type u_2} {β : Type u_3} [LinearOrder α] [TopologicalSpace α]
+  [TopologicalSpace β] [ClosedIicTopology α] {s : Set β} (hs : IsCompact s) (ne_s : s.Nonempty) {f : β → α}
+  (hf : ContinuousOn f s) : ∃ x ∈ s, IsMinOn f s x
+IsLocalMinOn.hasFDerivWithinAt_nonneg.{u} {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : E → ℝ}
+  {f' : StrongDual ℝ E} {s : Set E} {a y : E} (h : IsLocalMinOn f s a) (hf : HasFDerivWithinAt f f' s a)
+  (hy : y ∈ posTangentConeAt s a) : 0 ≤ f' y
+IsLocalMinOn.fderivWithin_nonneg.{u} {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : E → ℝ} {s : Set E}
+  {a y : E} (h : IsLocalMinOn f s a) (hy : y ∈ posTangentConeAt s a) : 0 ≤ (fderivWithin ℝ f s a) y
+PfQuery.lean:25:7: error(lean.unknownIdentifier): Unknown constant `IsLocalMinOn.right`
+PfQuery.lean:26:7: error(lean.unknownIdentifier): Unknown identifier `hasDerivAt_finsetSum`
+HasDerivAt.sum.{u, v, u_1} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {x : 𝕜} {ι : Type u_1} {u : Finset ι} {A : ι → 𝕜 → F} {A' : ι → F}
+  (h : ∀ i ∈ u, HasDerivAt (A i) (A' i) x) : HasDerivAt (∑ i ∈ u, A i) (∑ i ∈ u, A' i) x
+HasDerivAt.tendsto_slope.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {f : 𝕜 → F} {f' : F} {x : 𝕜} : HasDerivAt f f' x → Tendsto (slope f x) (𝓝[≠] x) (𝓝 f')
+HasDerivAt.tendsto_slope_zero_right.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {f : 𝕜 → F} {f' : F} {x : 𝕜} [Preorder 𝕜] (h : HasDerivAt f f' x) :
+  Tendsto (fun t => t⁻¹ • (f (x + t) - f x)) (𝓝[>] 0) (𝓝 f')
+HasDerivAt.tendsto_slope_zero.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {f : 𝕜 → F} {f' : F} {x : 𝕜} :
+  HasDerivAt f f' x → Tendsto (fun t => t⁻¹ • (f (x + t) - f x)) (𝓝[≠] 0) (𝓝 f')
+Finset.sum_sq_le_sum_mul_sum_of_sq_le_mul.{u_1, u_2} {ι : Type u_1} {R : Type u_2} [CommSemiring R] [LinearOrder R]
+  [IsStrictOrderedRing R] [ExistsAddOfLE R] (s : Finset ι) {r f g : ι → R} (hf : ∀ i ∈ s, 0 ≤ f i)
+  (hg : ∀ i ∈ s, 0 ≤ g i) (ht : ∀ i ∈ s, r i ^ 2 ≤ f i * g i) : (∑ i ∈ s, r i) ^ 2 ≤ (∑ i ∈ s, f i) * ∑ i ∈ s, g i
+Finset.sum_mul_sq_le_sq_mul_sq.{u_1, u_2} {ι : Type u_1} {R : Type u_2} [CommSemiring R] [LinearOrder R]
+  [IsStrictOrderedRing R] [ExistsAddOfLE R] (s : Finset ι) (f g : ι → R) :
+  (∑ i ∈ s, f i * g i) ^ 2 ≤ (∑ i ∈ s, f i ^ 2) * ∑ i ∈ s, g i ^ 2
+PfQuery.lean:33:7: error(lean.unknownIdentifier): Unknown constant `Fintype.sum_comp`

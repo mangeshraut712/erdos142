@@ -1,0 +1,23 @@
+import BonusFubini
+open MeasureTheory Set Filter
+#check intervalIntegral.integral_mono_ae
+#check intervalIntegral.integral_mono_on_of_le_Ioo
+#check ae_restrict_mem
+#check ae_neq
+#check Ioo_ae_eq_Ioc
+#check ae_restrict_iff'
+#check ae_restrict_iff
+#check Measure.restrict_congr_set
+#check IntegrableOn.integral_prod_left
+#check Integrable.integral_prod_left
+#check Measure.prod_restrict
+#check intervalIntegrable_iff_integrableOn_Ioc_of_le
+#check IntegrableOn.mono'
+#check IntegrableOn.mono
+#check Integrable.mono'
+#check intervalIntegral.integral_mono_interval
+#check intervalIntegral_intervalIntegral_swap
+#check intervalIntegral.integral_of_le
+#check MeasureTheory.integrableOn_compact
+#check intervalIntegrable_const
+#check Signed.Flow.paramA

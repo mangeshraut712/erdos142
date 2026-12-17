@@ -1,0 +1,407 @@
+\section{Simultaneous obstruction for a list of maps}
+\label{geom:menus}
+
+Keep the notation of Section~\ref{geom:pullback}. Here $k\ge3$,
+$\delta>0$ and $C\ge1$ are fixed. Suppose $n\ge(1+\delta)m$.
+Call a map $f:[n]\to[m]$ balanced if each label has at most
+$Cn/m$ preimages. Periodic repetition and partition into
+nearly equal consecutive intervals both meet this condition
+with $C=2$.
+
+\begin{theorem}\label{geom:menusmain}
+Fix $0<\sigma<(k-2)/(k-1)^2$. For $m$ sufficiently large take
+any list $\mathcal L$ of $H\ge1$ balanced maps with
+$\log H\le m^\sigma$. There is a free set $B\subseteq[m]$
+whose cardinality $s$ satisfies
+\begin{equation}\label{geom:menusbase}
+ s\asymp\frac{r_k(m)}{(1+\log H)^{1/(k-2)}}.
+\end{equation}
+For every $f\in\mathcal L$ its inverse image satisfies
+\begin{equation}\label{geom:menussize}
+ e_k(f^{-1}(B))\ge c n^2(s/m)^k.
+\end{equation}
+One can count only progressions with $k$ distinct labels here.
+For $2k\le j\le s$, a uniform $j$-subset $A$ of $B$ satisfies
+\begin{equation}\label{geom:menusthin}
+ \Pr\left(\min_{f\in\mathcal L} e_k(f^{-1}(A))
+               < c' n^2(j/m)^k\right)
+ \le H\exp\!\left(-c''m(j/m)^{2k-1}\right).
+\end{equation}
+All constants are positive and depend only on the fixed
+parameters.
+\end{theorem}
+
+\begin{corollary}\label{geom:menulayer}
+Let $0\le\beta<4(k-2)$ and $\log H=O((\log m)^\beta)$.
+Write $t=t_{b_m^4}(m)$ for the first crossing in
+\eqref{geom:stopping}. At least
+\[
+ \exp\!\left(\left(4-\frac{\beta}{k-2}-o(1)\right)
+                         t\log\log m\right)
+\]
+distinct free $t$-subsets $A\subseteq[m]$ have
+$e_k(f^{-1}(A))\ge c' n^2(t/m)^k$ for all maps on the list.
+\end{corollary}
+\begin{proof}
+By \eqref{geom:stopping} and \eqref{geom:menusbase},
+$t=m^{1-o(1)}$ and
+$s/t\ge(\log m)^{4-\beta/(k-2)-o(1)}$. The bound in
+\eqref{geom:menusthin} tends to zero. Count the successful
+subsets using $\binom{s}{t}\ge(s/t)^t$.
+\end{proof}
+
+For $k=3$ a list of polynomial size in $m$ is covered with
+$\beta=1$. Even if the map can be chosen from this list after
+seeing $A$, every choice in the corollary has at least
+$n^{2-o(1)}$ progressions in its inverse image. One must delete
+at least $n^{1-o(1)}$ sites to bring the maximum degree below
+any fixed power of $\log n$. The balance hypothesis matters,
+since $k$ constant maps taking successive labels ensure
+an empty inverse image for at least one map on every free set.
+The corollary supplies no assertion about a typical free set
+in the full layer, or about all near-maximizers.
+
+\paragraph{Outline of the proof.}
+After reduction modulo a prime many progressions can have free
+image sets of $k$ distinct residues. If few do, the map must be
+nearly affine modulo the prime. We then find many progressions
+with free images in individual residue classes. Random sets
+inside each class retain a definite proportion of the expected
+count with probability bounded below. We select the classes
+by conditioning independent bits on cyclic freeness. A weighted
+estimate for the probability of failure makes this work
+simultaneously for the whole list.
+
+\subsection{Finding the progressions}
+\begin{lemma}\label{geom:modaff}
+For all sufficiently large primes $q$, the following holds for
+$g:[n]\to\mathbb F_q$. If at most $\varepsilon n^2$ of the
+$k$-term progressions of $[n]$ fail to
+have $k$ distinct labels forming a modular progression in some
+order, then $g$ agrees with $x\mapsto ax+b$ on all but
+$O_k(\varepsilon n)$ sites for some $a\ne0$. Here $n$ is
+sufficiently large and $\varepsilon$ sufficiently small in terms
+of $k$.
+\end{lemma}
+\begin{proof}
+First transfer Lemma~\ref{geom:rigid} to $\mathbb F_q$. The rational
+version applies to rational labels, by scaling to integers.
+For each of the finitely many choices of order for the labels
+on every progression of the fixed length-$T$ template, a
+counterexample is specified by integer homogeneous linear
+equations and finitely many linear forms required to be
+nonzero. Use one system for each failure of the first or last
+midpoint identity. Distinctness there already follows from a
+progression containing the triple.
+If no such rational counterexample exists, one of the forms
+must vanish identically on the rational kernel of the equations.
+Indeed finitely many proper subspaces cannot cover a rational
+vector space, as the product of their nonzero defining forms
+would be a nonzero polynomial vanishing everywhere. Express
+that form in the rational row span and clear denominators.
+The same obstruction holds modulo every sufficiently large
+prime.
+
+Now repeat the interval argument of Lemma~\ref{geom:affine}
+with these modular labels. All comparisons of increments and
+row counts through the construction of the common affine
+function are valid over $\mathbb F_q$. The nonzero increment
+$d_1$ gives slope $d_1/2$, using the inverse of two. Two
+overlapping intervals agree on a consecutive parity interval
+up to at most $48\varepsilon' h$ exceptions, where
+$\varepsilon'=O_k(\varepsilon)$ is the parameter of that proof.
+For large $h$ the agreements include adjacent points of that
+parity, hence points with distinct residues. The same holds
+when identifying the two parity functions on the shorter
+central interval, where at most $28\varepsilon' h$ positions
+are exceptional. Thus the common affine function is well defined
+also for $n>q$. The $O_k(1)$ windows together have
+$O_k(\varepsilon n)$ exceptions.
+\end{proof}
+
+Choose a prime
+\begin{equation}\label{geom:menuprime}
+ q\asymp K(1+\log H)^{(k-1)/(k-2)}
+\end{equation}
+with $K$ a sufficiently large fixed constant to be specified.
+For example $[x,8x]$ contains a prime for large $x$. To see
+this, the product of primes through $x$ has logarithm between
+$x/2$ and $4x\log 2$ eventually. For the lower bound the middle
+binomial coefficient at $\lfloor x\rfloor$ divides the least
+common multiple of $1,\ldots,\lfloor x\rfloor$, since each
+prime power contributes zero or one to its prime valuation.
+Its logarithm is at least $\lfloor x\rfloor\log2-\log(x+1)$,
+and powers beyond the first contribute at most $\sqrt x\log x$
+to the logarithm of the least common multiple. For the upper
+bound sum over dyadic intervals $(2^{i-1},2^i]$, using the
+middle binomial coefficient at $2^i$ on each interval.
+By the restriction on $\sigma$ and \eqref{geom:stopping},
+\begin{equation}\label{geom:menuerror}
+ q=o(m),\qquad q^{k-1}/m=o(\rho(m)^{2k}).
+\end{equation}
+
+Fix a map $f\in\mathcal L$. We will group selected
+progressions of $[n]$ by their sets $S$ of label residues
+modulo $q$, called their supports. The multiplicity $w_S$
+is the number in the group. Every selected progression
+will have $k$ distinct labels forming a free set in $[m]$,
+and every support will be cyclically free. We obtain one of
+the following two alternatives, with $d$ the common support
+size and $W=\sum_S w_S$.
+\begin{align}
+ d=k,&\qquad W\gg n^2,\qquad w_S\gg n^2/q^k,
+ \label{geom:menutype1}\\
+ d=1,&\qquad W\gg n^2/q,\qquad w_S\gg n^2/q^2 .
+ \label{geom:menutype2}
+\end{align}
+Only nonempty groups are listed. In both cases
+\begin{equation}\label{geom:menuload}
+ \sum_{S\ni v}w_S\ll n^2/q,\quad
+ \sum_{S\supseteq\{v,z\}}w_S\ll n^2/q^2\ (v\ne z),\quad
+ w_S\ll n^2/q^2 .
+\end{equation}
+The first two bounds hold because every residue has
+$O_C(n/q)$ preimages and a specified pair of positions
+determines a progression. The last follows by the same
+argument, using two positions in one residue for $d=1$.
+
+Here is the construction. At most $O_{k,C}(n^2/q)$
+progressions have a repeated label residue. If at least
+$\epsilon n^2$ progressions have $k$ distinct residues
+forming a cyclically free set, keep these, discarding groups
+of weight below $\epsilon n^2/(2q^k)$. There are at most
+$q^k$ groups. This gives \eqref{geom:menutype1}, since an
+ordinary progression of $k$ distinct labels in any order
+would give a modular one.
+
+Otherwise the number failing the hypothesis of modular
+progression preservation is at most
+$(\epsilon+O_{k,C}(1/q))n^2$. Here $q>k$, so nonconstant
+modular progressions have distinct terms. By
+Lemma~\ref{geom:modaff}, $f$ modulo $q$ agrees with a
+nonconstant affine map on all but $\xi n$ sites, where
+$\xi$ can be made arbitrarily small by first fixing
+$\epsilon$ sufficiently small and then taking $K$ large.
+The affine map permutes the residues. For any small fixed
+$\kappa>0$, at least $q/2$ domain residues have agreement on
+at least a proportion $1-\kappa$ of their sites if
+$\xi<\kappa/4$. Use these classes. In each, index its
+sites and the corresponding label class in increasing
+order. The two lengths are $L=n/q+O(1)$ and $M=m/q+O(1)$,
+with $L\ge(1+\delta/2)M$ for large $m$.
+On the agreeing sites we have a map into $[M]$.
+Complete it arbitrarily and use Lemma~\ref{geom:affine}.
+We obtain at least $c_k' L^2\delta/(2+\delta)$ progressions
+with free image in $[M]$. At most $k\kappa L^2$ use a
+disagreeing site. At most $O_{k,C}(L n/m)=o(L^2)$ among
+the rest have repeated labels, by the fiber bound and the
+position argument. Choose $\kappa$ so that
+$k\kappa<c_k'\delta/(2(2+\delta))$. This gives
+\eqref{geom:menutype2}. Reindexing arithmetic classes
+preserves ordinary progression relations in both directions.
+
+\subsection{Random marks inside a residue}
+
+Take a prime $P\in[2m,16m]$ and a free set $A_0\subseteq[m]$
+of size $r_k(m)$. This set is cyclically free modulo $P$,
+since integer second differences have magnitude below $P$.
+Write $\nu=|A_0|/P\asymp\rho(m)$.
+
+We give each residue $v\in\mathbb F_q$ an independent random
+mark specifying a free subset of the labels in that residue.
+Use the random phases and fixed digit count from
+Lemma~\ref{geom:distribution} separately in each residue,
+with the digit count denoted here by $P_0$. Choose uniformly
+an admissible digit set of size between one and $k$. In this
+application omit the size check and the spare digit. For
+each retained digit independently choose $a\ne0,b$
+uniformly in $\mathbb F_P^*\times\mathbb F_P$.
+Mark a label $x$ in this digit exactly when
+$ax+b\in A_0$ modulo $P$. The cell is free by cyclic
+freeness, and the entire marked part of one residue is
+free by admissibility.
+
+Call a selected progression from \eqref{geom:menutype1} or
+\eqref{geom:menutype2} successful at this stage if its labels
+are all marked and, within each residue, use distinct phase
+digits. For one such progression this has probability at
+least $c_0\nu^k$. Indeed in each residue its labels form a
+free set. By the difference test in
+Lemma~\ref{geom:distribution} the digits are distinct and
+retained with probability bounded below, and the affine
+choices are then independent.
+
+For two of these progressions sharing no label the joint
+probability is at most $\nu^{2k}$. To see this, condition
+on all digits and all choices of admissible digit sets. If
+the distinctness tests pass, at most two labels are tested
+against any one affine map. Its ordered images of two
+distinct labels are uniform distinct points in $\mathbb F_P$,
+so the chance that both lie in $A_0$ is
+$|A_0|(|A_0|-1)/(P(P-1))\le\nu^2$. Multiply over the
+independent choices. This is the purpose of requiring
+distinct phase digits within one tuple.
+
+Let $Z_S$ count the successful progressions among the $w_S$
+in one support. Each given label occurs on at most
+$O_{k,C}(n^2/(mq))$ of these progressions. Indeed the first
+specified site has at most $Cn/m$ choices, and a second
+site in one of the at most $k$ possible residues has
+$O_{k,C}(n/q)$ choices. Thus
+\[
+ \mathbb E Z_S\ge c_0 w_S\nu^k,\qquad
+ \mathbb E Z_S^2\le w_S^2\nu^{2k}
+                 +O_{k,C}(w_S n^2/(mq))
+            \le 2w_S^2\nu^{2k}
+\]
+eventually, by \eqref{geom:menuerror} and
+$w_S\gg n^2/q^k$. Call $S$ good if
+$Z_S\ge c_0w_S\nu^k/2$. By Cauchy--Schwarz its probability
+of being good is at least $c_0^2/8$. The event depends only
+on marks in $S$.
+
+\subsection{A weighted conditional probability estimate}
+
+Select residues by independent bits of probability
+$p=c_* q^{-1/(k-1)}$ independently of all marks. Use the
+conditional law given the event $\mathcal G$ that the
+selected residues are cyclically free. The constant $c_*>0$
+will be sufficiently small. For this fixed map put
+\[
+ X=\sum_S w_S\mathbf1_{\{S\text{ good and selected}\}},
+\]
+where selection requires all bits of $S$ to be one.
+We claim
+\begin{equation}\label{geom:menucond}
+ \Pr(X<c_1p^d W\mid\mathcal G)
+       \le\exp(-c_2 q^{(k-2)/(k-1)}).
+\end{equation}
+The constants are uniform in the map.
+
+To prove it give each support a further independent
+activation coin of probability
+$u_S=\lambda q^2 w_S/n^2$, with fixed $\lambda>0$ small
+enough that $u_S\le1/2$ by \eqref{geom:menuload}.
+Order the supports and for each let $A_S$ be the event that
+it is activated, good and selected. The forbidden events
+are that all vertices of a nonconstant modular progression
+are selected, one event per distinct progression set.
+At the step for $S$, let $\mathcal D$ consist of all
+forbidden events and all earlier events $A_T$. Split it into
+$\mathcal D_0$ disjoint from $S$ and $\mathcal D_1$ meeting
+$S$, by residue supports. Write $D^-$ for avoidance of
+every event in a collection $D$. Independence from
+$\mathcal D_0^-$ and a union bound give
+\[
+ \Pr(A_S\mid\mathcal D^-)
+ \ge \Pr(A_S)\left(1-\sum_{E\in\mathcal D_1}
+                       \Pr(E\mid A_S,\mathcal D_0^-)\right).
+\]
+For a forbidden event on $J$ the summand is at most
+$p^{|J\setminus S|}$. For an earlier event $A_T$ it is
+at most $u_T p^{|T\setminus S|}$. Indeed fix all marks.
+Then $\mathcal D_0^-$ is decreasing in the bits outside
+$S$ and the activation coins it uses. Forcing specified
+new bits to one can only decrease its probability.
+The activation coin of a support meeting $S$ is untouched
+by $\mathcal D_0^-$. The bounds are uniform in the fixed
+marks and so remain true after averaging.
+
+A residue lies in $O_k(q)$ forbidden sets and a pair in
+$O_k(1)$, by specifying positions in a progression.
+Those meeting $S$ in one place cost $O_k(qp^{k-1})$ in
+the sum. Every other intersecting forbidden set requires
+at least one new bit since $S$ is cyclically free, so their
+cost is $O_k(p)$. For the earlier events there is no
+overlap if $d=1$. If $d=k$, the sum of the $u_T$ for
+supports meeting $S$ is $O(q)$, and for those meeting it in
+at least two places it is $O(1)$, by
+\eqref{geom:menuload}. Each of these latter supports
+requires at least one new bit because $T\ne S$.
+Thus the whole conditional sum is at most
+$O(p+qp^{k-1})\le1/2$ upon choosing $c_*$ small enough.
+
+Consequently the conditional probability of success at
+each step is at least $c_3 u_S p^d$ for some $c_3>0$.
+Multiplying successive failure probabilities gives
+\[
+ \Pr(\text{no }A_S\mid\mathcal G)
+     \le \exp(-c_3\lambda q^2 p^d W/n^2).
+\]
+On the other hand, given the marks and selected residues,
+this probability over the activation coins is the product
+of $1-u_S$ over good selected supports, at least
+$\exp(-2\lambda q^2 X/n^2)$. Take $c_1=c_3/4$.
+Comparison proves \eqref{geom:menucond}, since
+$q^2 p^d W/n^2\gg q^{(k-2)/(k-1)}$ in either alternative.
+The activation coins serve only to prove this bound.
+
+\subsection{Cardinality and sampling}
+
+Let $Y$ be the number of selected residues. One has
+\begin{equation}\label{geom:menuscount}
+ \Pr(Y\notin[pq/2,2pq]\mid\mathcal G)\le2\exp(-pq/16).
+\end{equation}
+Indeed the probability of $\mathcal G$ is at least the
+product of the individual avoidance probabilities, by
+the same decreasing-event comparison applied successively.
+Thus $\Pr(\mathcal G)\ge\exp(-O_k(q^2p^k))\ge\exp(-pq/16)$
+after decreasing $c_*$ if necessary. Before conditioning,
+Markov's inequality applied to $2^{-Y}$ and $2^Y$ gives
+a combined bound $2\exp(-pq/8)$, using
+$\mathbb E 2^{-Y}=(1-p/2)^q$ and
+$\mathbb E 2^Y=(1+p)^q$. Division proves the assertion.
+
+For a fixed choice of residues meeting this size condition,
+let $B$ be the union of their marked labels.
+It is free because a progression must be constant in
+residue and the marks within each residue form a free
+set. The number of available labels lies between
+$p m/4$ and $4p m$ for large $m$. Each is marked with
+probability between $c_4\nu$ and $\nu$ and each pair
+with probability at most $\nu^2$, by the affine-map
+calculation. Hence
+\[
+ \mathbb E |B|\asymp p r_k(m),\qquad
+ \mathbb E |B|^2\ll (p r_k(m))^2
+\]
+using $p r_k(m)\to\infty$. The conditional law of the
+marks is unaffected by $\mathcal G$. By Cauchy--Schwarz
+for the lower bound and Markov for the upper, with
+probability at least some fixed $c_5>0$ the size is
+between two fixed positive multiples of $p r_k(m)$.
+
+Choose $K$ in \eqref{geom:menuprime} sufficiently large
+in terms of the fixed parameters. All bounds above are
+uniform once $q$ exceeds a fixed threshold and $m$ is
+large. By \eqref{geom:menuscount} and a union bound in
+\eqref{geom:menucond}, the two failure probabilities
+together, the latter summed over $H$ maps, are below
+$c_5/2$. Thus some choice achieves the required size
+and all the weighted counts. For every map the selected
+good supports contribute at least
+\[
+  (c_0\nu^k/2)c_1 p^d W\gg n^2(p\rho(m))^k
+\]
+progressions with distinct labels, using
+$p^{k-1}=c_*^{k-1}/q$. This proves
+\eqref{geom:menusbase} and \eqref{geom:menussize}.
+
+Finally sample $j$ labels uniformly without replacement
+from $B$. For a fixed map count the retained progressions
+among the ones with distinct labels. Each survives with
+probability at least $(j/(2s))^k$ for $j\ge2k$, so the
+mean is at least $c_6 n^2(j/m)^k$. Changing one sampled
+label changes the count by at most $D=2Ck n^2/m$ by the
+fiber bound. Expose the sample in order. The successive
+conditional expectations form a martingale with increments
+of magnitude at most $D$, by coupling two possible current
+choices via the transposition of these labels in the
+remaining sample. A centered increment in $[-D,D]$
+has conditional exponential moment at parameter $z$ at most
+$\cosh(zD)\le\exp(z^2D^2/2)$ by convexity and the power
+series. Iterating and optimizing Markov's inequality bounds
+the probability of falling by half the mean $M$ by
+$\exp(-M^2/(8jD^2))$. A union bound over the list gives
+\eqref{geom:menusthin} and completes the proof of
+Theorem~\ref{geom:menusmain}.

@@ -1,0 +1,168 @@
+\section{A smaller deletion at the outer cut}
+\label{geom:shape}
+The strip in Section~\ref{geom:sec} can be retained while varying the
+two deletions in the outermost low part. In the second deletion we can
+remove exactly the points that violate an envelope inequality.
+A calculation with tetrahedra bounds its cost without requiring a
+piecewise formula for all the intersections of the planes.
+
+\begin{theorem}\label{geom:shaped}
+For $\lambda_1=560678/10^6$ and all sufficiently large integers $N$,
+\[
+ r_3(N)\ge N\exp\bigl(-\sqrt{8\log(1/\lambda_1)}\sqrt{\log N}\bigr),
+ \qquad
+ 2.1514804452<\sqrt{8\log(1/\lambda_1)}<2.1514804453.
+\]
+\end{theorem}
+This result uses the block construction in Section~\ref{geom:sec}.
+It is independent of the optional terminal construction.
+
+\paragraph{The admissible region.}
+Keep $U(r)=0.676+1.169r$, $V(t)=0.564+1.414t$ and
+$D(t)=\max(0,V(t)-1)$. Replace the knots of CE~(4) by
+the following pairs, in units of $10^{-3}$.
+\[
+\begin{array}{c|rrrrrr}
+1000r&500&505&520&535&540&555\\
+1000g&159&151&130&111&105&88\\ \hline
+1000r&565&580&600&620&640&645\\
+1000g&77&61&41&22&4&0
+\end{array}
+\]
+Interpolate $g$ linearly and extend it by zero on the right.
+Use these same pairs in the minimum defining the width in CE~(4)
+and in the maximum defining the slope in CE~(6).
+The first deletion discards $t<t_0(r)=U(r)-1+g(r)$ on the low
+part $L$ where $r=\omega\ge1/2$ and $t=\tau$.
+For $t_0(r)\le t<1$, remove precisely
+\begin{equation}\label{geom:prismcut}
+ \sigma<D(t)+H(r,t),\qquad
+ H(r,t)=\max\left(0,\max_{(A,B,C)}(A+Br+Ct-D(t))\right)
+\end{equation}
+using the 31 rows of CE, \S3, in their original real units.
+This replaces CE~(5a). Only the points in the relevant input window
+are affected.
+
+On this right half the envelope at every knot is now at most
+$\sigma$ on the surviving set. Linear interpolation in the envelope
+parameter preserves that inequality. On the left half the earlier
+support tests are unchanged. The first new knot gives
+$W(r)\le 1-1.682r$ for $0\le r\le1/2$ in CE~(4), by the chord of
+its convex quotient. Thus $t\le0.676-0.513r$ on $Q$, which still
+implies $t+0.3r\le0.68$. The lower bound
+$W(r)\ge(0.5-r)/(0.5+r)$ is preserved. The slope function in
+CE~(6) is nondecreasing and its defining lines obey the updated
+knot constraints, so the comparison in CE~(7) holds with the same
+proof. No coefficient of the three-coordinate envelopes changes.
+In particular the mixed argument of Lemma~\ref{geom:separation}
+still applies. For quadrature, all the new corners are grid nodes,
+$0.4<t_0<1$, and $|t_0'|\le1.5$ on every smooth piece.
+In the width formula every denominator is at least $1/2$ and
+all the derivative bounds of CE, \S9, continue to hold.
+
+\paragraph{A quadratic upper comparison.}
+Use $\mu_1=\lambda_1+10^{-9}$ and the new witness below.
+Its $X$ profile satisfies $X(t,s)/S\le P(t,s)$ on
+$[0.4,0.6]\times[0.12,0.45]$, with
+\begin{align*}
+ 10^6P(t,s)={}&278692+1404124s-75628t\\
+              &{}+396183s^2-50737ts+1743t^2 .
+\end{align*}
+At the knots the minimum of $10^{12}(P-X/S)$ is $118313200$.
+The mixed term interpolates bilinearly. The interpolation excess
+of the two squares is at most
+$(0.396183\cdot0.001^2+0.001743\cdot0.01^2)/4<10^{-6}$,
+which proves the bound throughout the rectangle. The polynomial
+is positive there.
+
+As in CE~(10b), apply the lower slice comparison directly on the
+surviving integration domain. An upper charge for the additional
+deletion is
+\begin{equation}\label{geom:prism}
+ \frac{S}{16\lambda_1}
+ \int_{1/2}^1\int_{t_0(r)}^1
+        \int_{D(t)}^{D(t)+H(r,t)} P(t,s)\,ds\,dt\,dr.
+\end{equation}
+The two pairs of lifts give the same factor $1/16$ as before.
+The use of $\lambda_1$ in place of $\mu_1$ increases the charge.
+We next verify both the required domain and a rigorous upper estimate.
+
+\paragraph{A rational integration rule.}
+All planes have $C<1.414$. Testing the knots and $r=0.757,1$
+shows that $H=0$ for $r\ge0.757$ above $t_0$, and for
+$t\ge t_0(r)+0.112$ on the rest. This uses affinity of each plane
+minus $D$ along the piecewise linear lower edge.
+Set $u=t-t_0(r)$. On each strip of affinity of $t_0$ the change
+has Jacobian one and $H(r,t_0(r)+u)$ is a maximum of affine functions.
+
+Take the 12 horizontal knots above followed by
+$0.649,0.653,\ldots,0.757$. In $u$ take the 57 knots from zero
+to $0.112$ in steps of $0.002$. Split each rectangle by the diagonal
+from its top left to its bottom right corner. At each vertex round
+$H$ up to a multiple of $10^{-9}$. The affine interpolant of these
+three heights majorizes $H$ on the triangle by convexity.
+Of the 4368 triangles, 2616 have nonzero upper height.
+For each of the latter, at each vertex both the bottom $D$ and
+the enlarged top $D+H_{\rm up}$ lie in $[0.12,0.45]$, and
+$t\in[0.4,0.6]$. Affinity now verifies the entire required domain.
+
+Over a triangle of area $A_0$, number its vertices $0,1,2$ and
+write $L_i,U_i$ for the lower and upper spatial vertices above $i$,
+with vertical difference $h_i$. Divide the solid into the three
+tetrahedra on
+\[
+    L_0,\ldots,L_i,\ U_i,\ldots,U_2\qquad (i=0,1,2).
+\]
+Indeed at barycentric position $(a_0,a_1,a_2)$ their vertical
+intervals run from $\sum_{j>i}a_j h_j$ to
+$\sum_{j\ge i}a_j h_j$ above the bottom. They tile the full
+interval up to shared endpoints, and the $i$th volume is
+$A_0 h_i/3$. On each nondegenerate tetrahedron the mean of a
+quadratic $P$ is
+\[
+      \frac{\sum_{i=0}^3 P(v_i)+16P(\bar v)}{20},
+      \qquad \bar v=\tfrac14\sum_{i=0}^3 v_i.
+\]
+This follows by integrating barycentric monomials, with second
+moments $(1+\mathbf1_{i=j})/20$. Equivalently these moments follow
+by two successive integrations of powers on a simplex.
+The ceiling of the resulting upper estimate of
+\eqref{geom:prism} is $103583$. The Python calculation uses
+the centroid formula and integer arithmetic. The C++ calculation
+uses the second moments directly and rounds the accumulated
+numerator upward in each grid rectangle. It gives the same ceiling.
+
+\paragraph{Witness and conclusion.}
+Repeat the 40 updates of Section~\ref{geom:sec}, changing the rate,
+the first deletion and the width formula as specified above,
+and using $103583$ for \eqref{geom:prism}. Recompute the $Q_+$
+cells with the new width. The two estimates of the high strip
+still exceed $2547$ and $2570$ respectively, so retain the scalar
+addition of $2500$. The following are the resulting integers.
+\[
+ \begin{array}{c|r}
+ R&801762088\\
+ M&1429986708\\
+ \# Q'\text{ cells}&37701609230\\
+ \# Q_+\text{ cells}&1636654133\\
+ \text{credit from CE (10a)}&555402
+ \end{array}
+ \quad
+ \begin{array}{c|r}
+ \text{cut 0 strip sum}&4028203903\\
+ \text{four times core charge}&1270881364\\
+ X\text{ margin}&422\\
+ Z\text{ margin}&436\\
+ R\text{ margin}&403
+ \end{array}
+\]
+The profile slope, transition, positivity and strip-integrand
+conditions pass on the new state. The same interpolation and
+quadrature losses leave a minimum surplus greater than $48$.
+Changing the rate to $\mu_1$ and accounting for the gaps costs less
+than $10$. Thus the induction and the torus-to-integer transfer of
+Section~\ref{geom:sec} prove Theorem~\ref{geom:shaped}.
+The implementation is \texttt{outer\_replay.sh} with
+\texttt{outer\_witness.json} and the additional linear tests in
+\texttt{verify\_outer.py}. The finite comparison uses no output of
+a numerical optimizer.

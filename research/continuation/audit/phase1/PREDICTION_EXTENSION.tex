@@ -1,0 +1,238 @@
+\section{Larger Gaussian shifts and a weaker lattice hypothesis}
+\label{ph:prediction}
+
+We use the two prediction experiments and the notation of
+Section~\ref{pr:main}. The conditional cost of a prediction can be
+large at an individual time. Averaging it with the same weights as
+the entropy difference allows a larger correlation in the comparison
+law. A separate smoothing argument then admits coarser lattices.
+These are changes to the local statement. The arithmetic iteration
+remains open.
+
+\subsection{An average of the predictive costs}
+
+Keep $u\ge1$, $0<\eta\le10^{-10}$, $w=u/\eta$ and
+$n=\lceil10^5w\log w\rceil$. Put
+\[
+ H_0=\frac{100(u^2+\log w)}{\eta},\qquad
+ \Delta=\frac1{1000w},\qquad r_*=\frac1{100w^2},
+ \qquad \kappa_*=\frac{Hu}{10w^2}.
+\]
+We have $100uw\le H_0\le w^2$. Indeed
+$H_0/w^2\le100\eta(1+\log(1/\eta))$ since
+$\log u\le u^2-1$.
+
+\paragraph{Claim.}
+Theorem~\ref{pr:thm} holds with $H\ge H_0$,
+$\delta$ replaced by $\Delta$ in \eqref{pr:physical}
+and \eqref{pr:predict}, and the bounds on $r,\kappa$ replaced
+by $r\le r_*$, $\kappa\le\kappa_*$. The conclusion is unchanged.
+
+\paragraph{Proof.}
+In the estimate for \eqref{pr:logmean} the same variance calculation
+gives
+\[
+ 20u(2\Delta+4u/H)\le(.04+.8)\eta<\eta .
+\]
+The mean absolute bin index in the proof of \eqref{pr:bins}
+is at most $5Hu w^2+2\le H^4$, since $H\ge100uw$.
+The entropy term causes no difficulty. By monotonicity in $H$,
+\[
+ \frac{1+6\log H}{H}\le\frac{1+12\log w}{H_0}\le .13\eta,
+ \qquad
+ \Delta+\frac{1+6\log H}{H}+12r_*u\le3\eta .
+\]
+Keep the actual marginal cost $A_i=D-e_i\ge0$ in the estimate.
+The analogue of \eqref{pr:step}, from \eqref{pr:relative} and its
+direct companion, is
+\begin{align}
+ J_i&\ge m e_i/H-4m\eta-6m^2u/H-C_i,\label{ph:predstep}\\
+ J_i&\ge-C_i,\qquad C_i=2r_* A_i+\kappa_*.\nonumber
+\end{align}
+For $e_i\ge16\eta H$ we have $A_i\le D\le5Hu$. Thus
+$C_i\le.2Hu/w^2$. As $H/w\ge100$ we can again choose
+$m=\lfloor e_i/(24u)\rfloor$. Write $x=e_i/(\eta H)$ and
+$y=mw/H$. Then $x/48\le y\le x/24$ and
+\[
+       \frac{J_iw^2}{Hu}\ge yx-4y-6y^2-.2
+                           \ge x^2/96-.2\ge x^2/200 .
+\]
+For $e_i<16\eta H$ use
+\[
+      e_{i+1}\le (1-2r_*)e_i+2r_*D+\kappa_*
+               \le16\eta H+.2Hu/w^2 .
+\]
+The coefficient of $e_i$ is nonnegative, so this bound holds even
+for negative $e_i$. This preserves the barrier at $20\eta H$.
+The same reciprocal and summation argument gives
+$K_j\le5\cdot10^6Hu\log w$ for $j\le2n+1$ and
+\[
+   \sum_{i=n}^{2n-1}(2n-i)J_i\le10^7Hu\log w.
+\]
+The costs $A_i$ have a better average than their individual bounds
+suggest. Indeed
+\[
+ \sum_{i=0}^{2n-1}A_i=2nD-K_{2n}\le 2nD .
+\]
+The weights $2n-i$ for $n\le i<2n$ have total $W=n(n+1)/2$.
+Consequently
+\begin{align*}
+ \frac1W\sum_{i=n}^{2n-1}(2n-i)(J_i+C_i)
+   &\le\frac{10^7Hu\log w}{W}+8r_*D+\kappa_*\\
+   &\le\left(\frac{.002}{\log w}+.4+.1\right)\frac{Hu}{w^2}
+         \le\frac{Hu}{w^2}.
+\end{align*}
+Choose an index with $J_i+C_i\le Hu/w^2$ and take
+$m=\lfloor H/w\rfloor$ in Lemma~\ref{pr:couple}.
+The loss in the lower estimate for the mean log kernel under $R$ is
+at most $\eta+(J_i+C_i)/m+12r_*u\le4\eta$.
+In restoring the original labels we use
+$e^{\Delta+12\eta}-1\le14\eta$, which follows from
+$e^a\le(1-a)^{-1}$ for $0\le a<1$.
+All subsequent estimates hold as before, proving the claim.
+
+\subsection{Periodic Gaussians}
+
+For a full lattice in Euclidean space let $R>0$ be the covering
+radius. Retain the normalization $\Theta_s$ from
+Lemma~\ref{pr:theta}. For $s\ge R^2$ one has
+\begin{equation}\label{ph:torus}
+ \sup_c|\Theta_s(c)-1|\le
+                    2\cdot2^{-(\lfloor s/R^2\rfloor-1)}.
+\end{equation}
+To prove this, any two points modulo the lattice admit representatives
+at separation at most $R$. The total variation distance of the ordinary
+Gaussian laws at these centers with covariance $R^2 I$ is at most
+$1/\sqrt{2\pi}<1/2$. Indeed the region of larger density is a half
+space, and the one-dimensional difference of probabilities integrates
+a standard normal density over an interval of length at most one.
+It follows that smoothing a bounded periodic function by $G_{R^2}$
+contracts its oscillation by at least a factor of two.
+Gaussian convolution sends $\Theta_a$ to $\Theta_{a+R^2}$, by
+integrating the nonnegative sum. The upper estimate from Voronoi
+Jensen in Lemma~\ref{pr:theta} applies for every $a>0$ and gives
+$0\le\Theta_a\le e^{1/2}<2$ when $a\ge R^2$. Begin with
+$a\in[R^2,2R^2)$ and iterate, using the mean one.
+The zero-dimensional case has $\Theta_s=1$ directly.
+
+Set
+\[
+    \theta=\frac1{400w^2},\qquad
+    R\le\frac1{1000 w\sqrt{\log w}},\qquad \epsilon=w^{-16}.
+\]
+For $s\ge\theta/3$ we have $s/R^2\ge800\log w$ when $R>0$.
+Hence \eqref{ph:torus} gives $|\log\Theta_s(c)|\le\epsilon$ uniformly.
+
+\paragraph{Lattice pair comparison.}
+Take the pair in Lemma~\ref{pr:latpair} with
+$1\le s\le2$ and $\theta/2\le t\le\theta$.
+Its marginal $\lambda$ and joint law $\gamma$ satisfy
+\eqref{pr:hyp} with $r=r_*$ and $\kappa=14\epsilon\le\kappa_*$.
+To see this let $\lambda_0,\gamma_0$ denote the values of the
+continuous densities at the lattice points, multiplied by the cell
+volume and its square respectively. Completing the square as in
+\eqref{pr:pt} incurs losses
+\[
+ \left|\log(\lambda/\lambda_0)\right|\le3\epsilon,\qquad
+ \left|\log(\gamma/\gamma_0)\right|\le4\epsilon .
+\]
+Indeed the smallest variance needed for the periodic bounds is
+$(1/t+2/s)^{-1}\ge\theta/3$. The single marginal comparison also
+holds for $1/3\le s\le2$.
+
+At each continuous point sample from a lattice Gaussian centered there.
+More precisely, take a continuous Gaussian pair $(X_1,X_2)$ with
+the prescribed means, marginal variance $s+t-a$ and cross covariance
+$tI$, where $a=1/4$. Given this pair, sample independently
+from the laws $G_a^\Lambda(X_1)$ and $G_a^\Lambda(X_2)$.
+Write $\bar\lambda,\bar\gamma$ for the resulting marginal and pair.
+Each conditional mass at $o$ is
+\[
+             v_C g_a(o-X_j)/\Theta_a(X_j).
+\]
+Without the denominators, integrating gives exactly
+$\lambda_0,\gamma_0$ by continuous convolution. Thus
+$\gamma\le e^{6\epsilon}\bar\gamma$ and
+$\bar\lambda\le e^{4\epsilon}\lambda$.
+For a nonnegative function $h$ on the lattice put
+$H_a(x)=\int h\,dG_a^\Lambda(x)$.
+Since $t/(s+t-a)\le r_*$, the continuous comparison with
+$p=1+r_*$ and then conditional Jensen give
+\[
+ \int h(o)h(o')\,d\bar\gamma
+   ={\mathbb E}H_a(X_1)H_a(X_2)
+   \le ({\mathbb E}H_a(X_1)^p)^{2/p}
+   \le\left(\int h^p\,d\bar\lambda\right)^{2/p}.
+\]
+The logarithmic cost of both comparisons is at most
+$6\epsilon+8\epsilon/p\le14\epsilon$.
+
+\subsection{Consequences for the optimized laws}
+
+Corollaries~\ref{pr:gauss} and \ref{pr:lattice} now hold with the
+following parameters. Use $H\ge H_0$, the above lattice condition
+when applicable, $X$ at variance $v-\theta$ in both versions and
+$\theta/2\le v'\le\theta$ for the comparison law of the shift.
+Keep the original objective tolerance $w^{-4}$ and all the stated
+entropy, retention and variance bounds.
+
+Indeed, increase the variance ranges by step $\theta$ for
+$\lceil20u/\Delta\rceil$ steps. The total change is at most
+$50\eta+\theta<1/2$. There is an adjacent increase at most
+$\Delta/4$. Take the earlier optimizer within $w^{-4}<\Delta/4$.
+The comparison posterior variance lies in $[\theta/2,\theta]$
+because its reciprocal is $\theta^{-1}+i/s$ with
+$i\le2n\le w^2$. For ordinary Gaussians take $T\sim G_\theta$ and
+use the exact comparison. For the lattice take
+$T\sim G_\theta^\Lambda(0)$. The single marginal comparison above
+and the periodic estimate give log error at most $4\epsilon$ both
+for the physical variance decomposition and for the predictive
+reference. The sum $4\epsilon+4\epsilon/H$ is covered by the remaining
+$\Delta/2$. This proves the required hypotheses of the first claim.
+Converting the lattice second moment to the target variance again
+uses a factor at most $e^{4\epsilon}$, within the stated margins.
+For the arithmetic consequence one may retain $H=w^2$.
+
+\subsection{Using both signs in the initial arithmetic estimate}
+
+The price $450u^2$ in Proposition~\ref{pr:ap} can be replaced
+by $1.9u^2$. Keep the two retained label laws of that proof and
+denote the edge probability under their product by
+$\gamma\ge.99\alpha$. Denote the two centered self kernels by $K_+,K_-$
+and the uncentered versions by $Z_+,Z_-$. The notation
+$\mathbb E K_\pm^j$ uses a pair of independent retained labels
+with the indicated sign. For every positive even $j$, the inner product
+of the two mean $j$th tensor powers gives
+\[
+ \tfrac12\left({\mathbb E} K_+^j+{\mathbb E} K_-^j\right)
+          \ge\mathbb E\langle f_y-1,g_z-1\rangle^j
+          \ge\gamma\cdot .99^j .
+\]
+Both odd self moments are nonnegative. Take the least odd integer
+$q\ge1.9L$ and expand using $Z_\pm\ge .998+K_\pm$.
+Retaining all positive even degrees gives
+\begin{align*}
+ \tfrac12\left(\mathbb E Z_+^q+\mathbb E Z_-^q\right)
+ &\ge (1-\gamma).998^q+
+         \tfrac\gamma2\left(1.988^q+.008^q\right)\\
+ &\ge .495e^{-L}\cdot1.988^q>1.11^q.
+\end{align*}
+For the last comparison use
+$1.9\log(1.988/1.11)>1+\log(1/.495)/10$.
+Choose the sign with larger moment. Form the product $h$ of
+$q$ sampled functions and let $a$ be its mean over the retained law.
+Under the bias by $a^2$ the posterior expected second moment
+exceeds $1.11$ by the same successive-moment ratio.
+The probability of $a<e^{-u/2}$ after bias is at most $e^{-u}$.
+Every posterior second moment is at most $2e^L$, since its average
+function is at most $e^L+e^{-u}$ pointwise and has mean at most
+$1+10^{-7}+e^{-u}$ by the translate bounds.
+The exceptional contribution is at most $2e^{-10}<.01$.
+Thus some posterior with $a\ge e^{-u/2}$ has second moment at
+least $1.1$. Its domination cost from $\mu$ is at most
+\[
+      \log(1/.998)+(q+1/2)u \le 1.9u^2 ,
+\]
+using $q<1.9L+2$ and $u=L+10$. No symmetry of the original law is
+required.
+

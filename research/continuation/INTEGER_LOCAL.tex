@@ -1,0 +1,321 @@
+\section{Individual sums in the integers}
+\label{il:sec}
+
+We give consequences at ordinary integer targets. Exponential
+tilting lets the target range over an interval whose length is
+proportional to the number of summands times $N$. We use three
+different inputs for the high frequencies, according to whether
+we want an expansion, a lower estimate, or positivity at a
+bounded number of summands. No limiting distribution of the
+individual extremal sets is assumed.
+
+Fix $k\ge3$, $\kappa_0>0$, and take $N$ sufficiently large.
+Write $r=r_k(N)$ and $L=\log(N/r)$. For $1\le i\le s$, suppose
+$A_i\subset[0,N)$ are free and
+\begin{equation}\label{il:large}
+           |A_i|\ge r_k(\lfloor N/2\rfloor)+\kappa_0r .
+\end{equation}
+This includes every maximizing set when $\kappa_0<1/7$.
+Let $X_i$ be independent uniform draws from $A_i$, choose
+fixed signs $\epsilon_i\in\{-1,1\}$, and put
+\[
+        Z=\sum_{i=1}^s\epsilon_iX_i,\qquad
+        \psi(t)=\log\mathbb E \exp(t Z/N).
+\]
+All constants in this section may depend on $k,\kappa_0$.
+Use $\kappa=\log2/\log(4/3)$ from Section~\ref{ps:sec} and set
+\[
+      T=\log(2+L),\qquad
+      B_1=T\,\frac{\log(2+T)}{\log(2+\log(2+T))},\qquad
+      B_2=T^\kappa .
+\]
+
+\begin{theorem}\label{il:main}
+There are $c,C>0$ with the following properties. Suppose
+$x\in\mathbb Z$ and $|x-\mathbb EZ|\le c s N$.
+There is a unique $t\in[-1,1]$ with $\psi'(t)=x/N$.
+At this parameter write $v=\psi''(t)$, $c_j=\psi^{(j)}(t)$,
+$I=t x/N-\psi(t)$ and
+\[
+        W=\frac{e^{-I}}{N\sqrt{2\pi v}},\qquad
+        Q=1+\frac{c_4}{8v^2}-\frac{5c_3^2}{24v^3}.
+\]
+Here $v\asymp s$, $0\le I\le 2s$ and $Q=1+O(1/s)$.
+Uniformly over the displayed data,
+\begin{align}
+ \mathbb P(Z=x)&= W\big(Q+O(s^{-2})\big)
+                                     &&(s\ge C B_2),\label{il:two}\\
+ \mathbb P(Z=x)&\ge W\big(Q-O(s^{-2})\big)
+                                     &&(s\ge C B_1).\label{il:one}
+\end{align}
+For $s\le r^{1/4}$ both estimates hold also for
+$\mathbb P(Z=x,\ X_i\text{ all distinct})$.
+\end{theorem}
+
+\begin{proof}
+Tilt by $\exp(tZ/N-\psi(t))$ for $|t|\le1$. This retains
+independence and each marginal mass is between $e^{-2}$ and
+$e^2$ times the original. For the signed integer variable in
+any slot let $\phi_i(\xi)$ be its tilted transform with phase
+$2\pi \xi$. Then
+\begin{equation}\label{il:gap}
+       |\phi_i(\xi)|\le \exp\big(-c_0\min(1,N^2\xi^2)\big)
+                                   \quad(-1/2\le\xi\le1/2).
+\end{equation}
+Indeed $1-|\phi_i|^2$ is the expectation of
+$1-\cos(2\pi\xi(X_i-X_i'))$ with an independent tilted copy
+$X_i'$. It is at least $e^{-4}$ times the original expression,
+to which \eqref{pf:char} applies. Letting $\xi\to0$ and using
+the support shows that each tilted variance on division by $N^2$
+is between two positive constants. Consequently
+$\psi''(t)\asymp s$ throughout the range, and the asserted
+choice of $t$ follows by the intermediate value theorem and
+strict convexity. Convexity also gives $I\ge0$. Bounded support
+gives $I\le 2s$. Every fixed derivative of order at least two
+is $O_j(s)$, by independence and boundedness after scaling.
+
+It suffices to prove the probability estimates at $x$ under
+the chosen tilt, omitting the factor $e^{-I}$ throughout. The
+same change of measure holds on every subevent of $\{Z=x\}$.
+
+\paragraph{Small frequencies.}
+Consider the integral over $|\xi|\le 1/N$ in the inversion
+formula, including the factor $\exp(-2\pi i x\xi)$. Put
+$y=2\pi N\sqrt v\,\xi$. By \eqref{il:gap} the integrand
+is bounded by $\exp(-c'y^2)$ on this range. For
+$|y|\le s^{1/16}$ its logarithm, with branch continuous at zero,
+is
+\[
+      -y^2/2+\sum_{j=3}^5 z_j + O(s^{-2} |y|^6),
+     \qquad z_j=\frac{c_j(iy)^j}{j! v^{j/2}} .
+\]
+Indeed for each centered, scaled summand the expectation of
+its complex exponential differs from one by at most $1/2$
+in a fixed disk about zero, by boundedness. Taylor's formula
+for the logarithm there gives a uniform sixth order remainder.
+The linear term cancels at the tilted mean.
+
+After factoring out $e^{-y^2/2}$ and exponentiating, the terms
+through order $s^{-3/2}$ are
+\[
+          1+z_3+z_4+\tfrac12 z_3^2
+                         +z_5+z_3z_4+\tfrac16 z_3^3 .
+\]
+The rest is $O(s^{-2}(1+|y|^{20}))$ on this range. This follows
+from $|z_j|\ll s^{1-j/2}|y|^j$ and the bounded exponential series
+remainder after the third power. The odd terms integrate to
+zero. The fourth and sixth moments of the standard normal
+distribution are 3 and 15 by integration by parts.
+The omitted Gaussian tails are smaller than any fixed negative
+power of $s$. Thus the displayed arc contributes
+\begin{equation}\label{il:major}
+                 \frac{1}{N\sqrt{2\pi v}}\big(Q+O(s^{-2})\big).
+\end{equation}
+
+\paragraph{The complementary arc for an upper and lower estimate.}
+All the tilted laws are covered by \eqref{ps:mom} with $J=O(1)$.
+The independent sum in each of two disjoint groups of
+$\lfloor s/3\rfloor$ slots therefore has squared norm $O(1/N)$
+for $s\ge C B_2$. Cauchy--Schwarz and Parseval bound the integral
+of the product of the absolute values of those two transforms
+by $O(1/N)$. The other slots give $e^{-c_0 s/3}$ on the
+complementary arc. This proves \eqref{il:two}.
+
+\paragraph{A minorant at the shorter length.}
+Take four disjoint groups of $\lfloor s/5\rfloor$ slots and
+leave the last group of at least $s/5$ slots untouched.
+Let $p_i$, $1\le i\le4$, be the integer sum laws of the four
+groups. For $s\ge C B_1$ their reductions modulo $P=2N+1$ have
+entropy deficit bounded by an absolute constant depending on
+$k,\kappa_0$, by \eqref{ph:matrixrate}. No character estimate
+on the tilted laws is needed for this entropy bound.
+
+Fix $0<\epsilon<c_0/10$. For each $i$ discard the atoms with
+$p_i(z)>e^{\epsilon s}/N$. Their total mass is $O(1/s)$.
+Indeed this event implies that the projected atom has normalized
+mass above $e^{\epsilon s}$, and under the projected law the
+expected positive part of the log normalized mass is bounded.
+This follows as in Section~\ref{ph:shannon}, using the bound
+$1/e$ on the mean negative part. Write $p_i=a_i+b_i$ for
+the kept and discarded subprobabilities.
+
+In the first two groups retain the sum law
+$R_1=a_1*p_2+b_1*a_2$, and define $R_2$ the same way in
+groups three and four. Each $R_j$ has mass $1-O(s^{-2})$
+and maximum at most $2e^{\epsilon s}/N$. Replacing the first
+four groups by $R_1*R_2$ gives a subprobability bounded above
+by the actual law at every target. On the small arc its
+integrand differs from the original by
+$O(s^{-2})\exp(-c_0s N^2\xi^2/5)$ because of the untouched
+slots. On the complementary arc the integral of its modulus
+is at most
+\[
+    e^{-c_0s/5}\|R_1\|_2\|R_2\|_2
+                                 \le 2e^{-(c_0/5-\epsilon)s}/N .
+\]
+Using \eqref{il:major} proves~\eqref{il:one}.
+
+\paragraph{Repeated sites.}
+Under the tilt any specified equality $X_i=X_j$, $i\ne j$,
+has probability $O(1/r)$. For $s\le N^{1/5}$ expose all
+slots except a third one. Its maximum atom is $O(1/r)$,
+so the probability of the equality and the target together
+is $O(1/r^2)$. Summing costs $O(s^2/r^2)=o(1/(Ns^{5/2}))$
+as $r=N^{1-o(1)}$ by \eqref{pf:sphere}. For $s>N^{1/5}$ the
+remaining $s-2$ slots are more than enough for the absolute
+two-arc bound since $B_2\ll(\log(2+\log N))^\kappa$.
+They give a maximum atom of $O(1/(N\sqrt s))$, by integration
+in absolute value with no assumption on the new target.
+The total relative error after summing the equalities is
+$O(s^2/r)=O(s^{-2})$ for $s\le r^{1/4}$.
+\end{proof}
+
+\subsection{A lower estimate starting at a bounded length}
+\label{il:bounded}
+
+A dependent pair with small sum moments can have very little
+joint entropy. For counting independent draws this might appear
+to cost a whole factor $|A|$ per pair. We reduce that cost by
+adding independent summands to just one member of each pair,
+then comparing two laws with identical marginals.
+
+Write
+\[
+   F_0(s)=\frac{\log(2+s)}{\log(2+\log(2+s))},\qquad
+   D_s=1+L\exp(-c_3 s/F_0(s)).
+\]
+Here $c_3>0$ can be taken sufficiently small, depending at
+most on $k,\kappa_0$.
+
+\begin{theorem}\label{il:basis}
+Under the assumptions of Theorem~\ref{il:main}, assume also that
+there are three disjoint pairs of slots such that within each
+pair the sets and signs agree. They need not agree across pairs.
+Then there are $c,C>0$ and an integer $s_0$ such that
+\begin{equation}\label{il:all}
+   \mathbb P(Z=x)\ge W\exp(-C D_s)
+   \quad(s\ge s_0,\ |x-\mathbb EZ|\le c s N).
+\end{equation}
+The same bound holds with all sites distinct for $s\le r^{1/4}$.
+
+In particular, if $A$ satisfies \eqref{il:large}, for every
+fixed $s\ge s_0$ and arbitrary signs, each integer
+\[
+     \left|x-\bar a\sum_i\epsilon_i\right|\le c s N,
+                 \qquad \bar a=\frac{1}{|A|}\sum_{a\in A}a ,
+\]
+has at least
+\begin{equation}\label{il:count}
+        c_s\frac{r^s}{N}
+                  \exp\!\left(-C L e^{-c_3 s/F_0(s)}\right)
+\end{equation}
+ordered representations $x=\sum_i\epsilon_i x_i$ by distinct
+elements of $A$, where $c_s>0$ may depend also on $k,\kappa_0$.
+Among them at least $c'_s r$ have pairwise disjoint sets of
+sites.
+\end{theorem}
+
+\begin{proof}
+As before, work under the tilt at which the target is the
+mean. All laws in the following argument are tilted. We use
+three pairs as in the hypothesis. Within each, let $X,Y$
+denote the two \emph{signed} variables. Replace their independent
+law by a coupling from Theorem~\ref{tc142:main}. Each of the
+three sum laws has squared norm at most $C_1/N$. Keep all
+pairs and singletons independent of one another. The mean
+is unchanged.
+
+\paragraph{The target under the coupled law.}
+The variance after scaling by $1/N$ is between $c_1s$ and
+$C_2s$ for large enough $s$, by the unaffected slots and
+the bounded ranges of the pairs. On $|\xi|\le1/N$ the proof
+of~\eqref{il:major} applies to the $s-3$ independent blocks,
+three with scaled diameter at most two. The unaffected slots
+give the Gaussian majorant. On the complementary arc use
+Cauchy--Schwarz and Parseval on two coupled pairs, then
+\eqref{il:gap} on all singletons. The integral of the modulus
+is at most $C_1e^{-c_0(s-6)}/N$. Thus the target has probability
+at least $b_0/(N\sqrt s)$ for every $s\ge s_0$ with $b_0>0$
+and $s_0$ sufficiently large. The same arc estimates in
+absolute value show that the sum of \emph{any two} coupled
+pairs and at least $s/4$ singletons has maximum atom at most
+$B_0/(N\sqrt s)$.
+
+\paragraph{A bound on a large part of an independent sum.}
+Assign $m=\lfloor s/6\rfloor$ separate singletons to each of
+the three pairs, leaving at least $s/4$ others for large $s$.
+Let $U$ denote the sum of the $m$ assigned to a particular
+pair. For any fixed $0<\delta<1/4$ there is a subprobability
+$u$ of its law of mass at least $1-\delta$ with
+\begin{equation}\label{il:u}
+               \|u\|_\infty\le \frac{\exp(C_\delta D_s)}{N\sqrt m}.
+\end{equation}
+Indeed take two groups of $\lfloor m/3\rfloor$ slots each.
+By \eqref{ph:matrixrate} on $P=2N+1$ their projected sum
+laws have Shannon deficit $O(D_s)$, on taking $c_3$ small.
+The positive log density bound used for \eqref{il:one}
+allows the removal of at most $\delta/2$ mass from each
+integer group law so the remaining atoms are bounded by
+$\exp(C_\delta D_s)/N$. Take $u$ to be the convolution of
+these two subprobabilities with the unaltered sum of the
+remaining slots in $U$. On the small arc this last sum gives
+the integral bound $O(1/(N\sqrt m))$ by \eqref{il:gap}.
+On the complementary arc Parseval and Cauchy--Schwarz give
+$\exp(C_\delta D_s-c_0m/3)/N$. This proves \eqref{il:u}.
+
+\paragraph{Removing the dependence.}
+Write $q$ for the ordinary marginal law of $X+U$ and $p$
+for that of $Y$. The law $q$ is the same whether or not
+the pair was coupled. Its variance is at most $(m+1)N^2$,
+so all but $\delta/2$ mass lies in an interval of
+$O_\delta(N\sqrt m)$ integers. Hence at a sufficiently small
+$b_\delta>0$,
+\begin{equation}\label{il:q}
+          \sum_{v:q(v)< b_\delta/(N\sqrt m)}q(v)\le\delta .
+\end{equation}
+Let $\pi$ be the coupling of $X,Y$. In the joint law of
+$(X+U,Y)$ replace the law of $U$ by $u$ and retain only
+$v$ above the threshold in~\eqref{il:q}. The result is a
+subprobability $R$ of mass at least $1-2\delta$. Pointwise,
+\begin{equation}\label{il:dom}
+          R(v,y)\le\sum_z \pi(z,y)u(v-z)
+                \le p(y)\|u\|_\infty,\qquad
+          R(v,y)\le e^{C'_\delta D_s}q(v)p(y).
+\end{equation}
+The last inequality uses the threshold whenever $R(v,y)>0$.
+Crucially $q\otimes p$ gives the block output under fully
+independent draws.
+
+Make the three restrictions separately. The total loss at
+the target is at most $6\delta B_0/(N\sqrt s)$, by the union
+bound for lost mass in each block and the maximum atom bound
+for the other two pairs with the untouched singletons. Choose
+$\delta$ so this is at most $b_0/(2N\sqrt s)$. The product
+comparison in \eqref{il:dom} proves \eqref{il:all} after
+undoing the tilt.
+
+For $s\le N^{1/5}$ the discarded diagonals cost
+$O(s^2/r^2)$ under independence. Relative to the tilted lower
+bound this is $O(Ns^{5/2}e^{C D_s}/r^2)=o(1)$ since
+$L=o(\log N)$. For $N^{1/5}<s\le r^{1/4}$ use
+\eqref{il:two} directly. When all sets agree, three pairs can
+always be chosen for $s\ge7$. Multiplication by $|A|^s$,
+using $I\le2s$ and $|A|\ge\kappa_0 r$, proves \eqref{il:count}.
+
+For disjointness first apply this result with $\kappa_0/2$
+and take $c$ at most half the permitted constant, increasing
+$s_0$ as needed. Deleting at most $\delta' r$ sites preserves
+the size requirement and moves the mean of $A$ by at most
+$2\delta' N/\kappa_0$ for $\delta'\le\kappa_0/2$.
+Choose a fixed sufficiently small $\delta'>0$. Greedy removal
+of the sites of each tuple can then continue for at least
+$\lfloor\delta' r/s\rfloor$ rounds.
+\end{proof}
+
+For example, for a sufficiently large fixed even $s$, the
+sum of $s/2$ positive and $s/2$ negative copies of a maximizing
+set contains every integer in $[-c s N,c s N]$, even with
+the disjointness assertion. The bounded number here may be
+large. The proof does not apply to the three variables of
+the progression equation.
+

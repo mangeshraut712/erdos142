@@ -1,0 +1,206 @@
+\section{Localizing a possible failure in both length and cost}
+\label{st:sec}
+
+We retain the notation of Section~\ref{cs:sec}. The length of an
+interval in the following result is an integer. The cost parameter
+need not be integral. The comparison is uniform, including in the
+position of the interval on the logarithmic axis.
+
+\begin{theorem}\label{st:selection}
+If \eqref{cs:target} fails, the contacts of Theorem~\ref{cs:first}
+can be chosen so that, with
+\[
+       X=\log N,\qquad \lambda=1+\delta W(t),
+       \qquad \beta=\frac{e(B)}{tC_t(N)},
+\]
+one has for \emph{all} integers $m\ge1$ with
+$|\log(m/N)|\le X^{1/3}$
+\begin{equation}\label{st:local}
+ \frac{C_t(m)}{r_k(m)}
+ \le \lambda\exp\left(
+       O_k\left(\frac{1+|\log(m/N)|}{\sqrt X}\right)\right).
+\end{equation}
+Here $\beta\ge \delta/((1+2\delta)A(t))$.
+The exponent on the right of \eqref{st:local} is $o(\beta)$
+uniformly throughout this range.
+\end{theorem}
+
+\begin{proof}
+Use $\tau(m)$ for the least $u\ge1$ with
+$C_u(m)=(1+\delta W(u))r_k(m)$, or $+\infty$ if none exists.
+For $0<u\le v$ the following comparison will suffice:
+\begin{equation}\label{st:slope}
+             C_v(m)\le (v/u)^{1/h} C_u(m).
+\end{equation}
+Indeed, on a maximizing set for $C_v$ select independently
+with probability $p=(u/v)^{1/h}$. The expected score at $u$
+is exactly $p C_v$ because $p^k/u=p/v$.
+
+Take failed lengths $M\to\infty$ with $\tau(M)\le H(M)$,
+where $H(m)=2^k\lceil\log_2(2m)\rceil^{4h}$. Set
+$\sigma=1/\sqrt{\log M}$. Minimize
+\[
+        \frac{\tau(n)}{H(n)}
+              \exp\big(\sigma|\log(n/M)|\big)
+                \qquad(n=1,2,\ldots).
+\]
+A minimizer $N$ exists as $n^\sigma/H(n)\to\infty$
+for each fixed $M$. Its value is at most one. In particular
+$t=\tau(N)\le H(N)$, and
+$\sigma|\log(N/M)|\le\log H(N)\ll_k \log(2+\log N)$.
+This gives $\log N\sim\log M$. In detail, for
+$\log N\le(\log M)/2$ the inequality would give
+$\sqrt{\log M}\ll_k\log(2+\log M)$, and for
+$\log N\ge2\log M$ it would give the same impossibility
+with $N$ replacing $M$. Within the resulting two-sided range
+the log ratio has magnitude $O_k(\sqrt{\log M}\log\log M)$.
+
+By the triangle inequality
+\[
+       \tau(m)\ \ge\
+        t\frac{H(m)}{H(N)}\exp(-\sigma|\log(m/N)|).
+\]
+This is valid also for an infinite threshold. The ceiling
+changes the logarithm of the ratio of $H$'s by at most
+$O_k(1/X)$ in the claimed range, and the log ratio before
+rounding is $O_k(|\log(m/N)|/X)$. Set $v=\min(t,\tau(m))$.
+Then $C_v(m)\le (1+\delta W(v))r_k(m)\le\lambda r_k(m)$
+by continuity and by the definition of the first contact.
+Use \eqref{st:slope} to go from $v$ to $t$. This proves
+\eqref{st:local}. Since $A(H)=O_k(\log X(1+\log\log X)^2)$,
+the worst allowed error $O_k(X^{-1/6})$ is $o(\beta)$.
+\end{proof}
+
+\subsection{What every partition has to pay}
+
+Let $I_i$ partition $[0,N)$ into arithmetic progressions of
+lengths $m_i$ in the range of \eqref{st:local}. Write $F$ for a
+uniform random edge of $B$ and $D$ for its positive step.
+For $p$ the probability that $F$ meets at least two parts,
+\begin{equation}\label{st:cost}
+       \frac{\sum_i r_k(m_i)}{r_k(N)}
+               \ge 1+\beta p-o(\beta).
+\end{equation}
+Indeed the sum of the scores of $B\cap I_i$ is exactly
+$C_t(N)+p e(B)/t$. An increasing affine parametrization
+preserves all edges inside each part, so the scores are bounded
+by $C_t(m_i)$. Divide by $\lambda r_k(N)$ and use
+\eqref{st:local}. The relative error is uniform in the number of
+parts. We used $\beta\le1/h$ when converting it to an additive
+error. The same inequality holds for an average of partitions
+with any fixed lower bound on their part lengths in this range.
+
+For example, with $\rho(m)=r_k(m)/m$ and any integer
+$2\le q\le \exp(X^{1/3}/2)$, take the residue classes modulo $q$
+or successive intervals of nearly equal lengths. Uniformly,
+\begin{equation}\label{st:two}
+ \frac{\rho(\lceil N/q\rceil)}{\rho(N)}
+ \ge 1+\beta\max\left\{
+     \Pr(q\nmid D),\
+     \Pr(hD\ge\lceil N/q\rceil)\right\}-o(\beta).
+\end{equation}
+The step event for the first partition is exact. In the
+second, an edge of span at least the maximum part length
+cannot fit. Each sum of ranks is at most $q r_k(\lceil N/q\rceil)$
+by monotonicity. The factor $q\lceil N/q\rceil/N$ is
+$1+O(q/N)=1+o(\beta)$.
+
+
+\paragraph{A simultaneous divisibility test.}
+The following inequalities retain information lost in choosing
+one modulus. For $2\le q\le\exp(X^{1/3}/2)$ let
+\[
+  R_q=\frac{\rho(\lceil N/q\rceil)}{\rho(N)}-1,
+  \qquad a_q=(1-R_q/\beta-\epsilon_N)_+ ,
+\]
+where a single $\epsilon_N=o(1)$, nonnegative and enlarged
+if necessary, absorbs the uniform error in \eqref{st:two}
+divided by $\beta$. Then $0\le a_q\le1$ and
+\begin{equation}\label{st:log}
+ \sum_{\substack{p^j\le Q\\p\ {\rm prime},\ j\ge1}}
+            a_{p^j}\log p\le\mathbb E\log D
+ \le\log(N/h)-\max_{2\le q\le Q}
+           a_q\log\!\left(\frac{N}{\lceil N/q\rceil}\right)
+\end{equation}
+for any $Q$ in this range. Indeed $\Pr(p^j\mid D)\ge a_{p^j}$
+and $\Pr(hD<\lceil N/q\rceil)\ge a_q$ by \eqref{st:two}.
+Use unique factorization on the left and $hD<N$ on the right.
+
+For instance take $Q$ with $X=o(Q)$ in this range. For all
+prime powers up to $Q$ apart from a set of total weight $o(Q)$,
+we have
+\begin{equation}\label{st:many}
+       \frac{\rho(\lceil N/q\rceil)}{\rho(N)}
+                    \ge 1+(1-o(1))\beta ,
+\end{equation}
+where $p^j$ has weight $\log p$. This follows from
+\eqref{st:log} by excluding $a_q>(X/Q)^{1/2}$. No prime
+asymptotic is necessary to see that the total available weight
+is at least $(\log 2-o(1))Q$. For $n=\lfloor Q/2\rfloor$ use
+$\binom{2n}{n}\ge4^n/(2n+1)$. Every power $p^j\le2n$ contributes
+at most one to the valuation of this binomial since
+$\lfloor 2n/p^j\rfloor-2\lfloor n/p^j\rfloor\in\{0,1\}$.
+
+\paragraph{All sufficiently short lengths.}
+For an integer $m\ge1$ in the range of \eqref{st:local} put
+$Q=N/m$. Uniformly when $Q\ge X/\beta$ one has
+\begin{equation}\label{st:all}
+  \frac{\rho(m)}{\rho(N)}
+       \ge 1+\beta-O_k\left(\sqrt{\frac{\beta X}{Q}}\right)
+                    -o(\beta).
+\end{equation}
+Put $P_0=\sqrt{\beta X Q}$. The valuation sum and binomial
+estimate just used give a prime power $p^j=u\le P_0$
+for which $\Pr(u\mid D)\ll X/P_0$, since $P_0\ge X\to\infty$.
+Split the residue classes modulo $u$ into progressions of length
+at most $m$. There are at most $Q+u$ parts in total.
+At most a fraction $\Pr(u\mid D)$ of the edges stay inside parts,
+and monotonicity of $C_t$ bounds each part's score by $C_t(m)$,
+even if a terminal part is very short. Consequently
+\[
+        (1+\beta(1-O(X/P_0)))\lambda r
+                  \le(Q+u) C_t(m).
+\]
+Use \eqref{st:local} at $m$, $Qm=N$ and
+$P_0/Q=\beta X/P_0$. This proves \eqref{st:all}.
+
+For comparison, if $Q/(tX)\to\infty$, one can use
+$P_0=\sqrt{tXQ}$ and delete one site per internal edge
+instead. In that case
+\begin{equation}\label{st:deletion}
+  \frac{\rho(m)}{\rho(N)}
+ \ge \lambda(1+\beta)-O_{k,\delta}\left(\sqrt{\frac{tX}{Q}}\right).
+\end{equation}
+Indeed the total sizes after deletion are at least
+$|B|-O(e(B)X/P_0)$, and $|B|=\lambda r(1+\beta)$.
+This last comparison holds also outside the range of
+\eqref{st:local}. It uses only the size and edge bounds
+at the selected length. The difference in the intermediate
+range is that \eqref{st:all} has no factor $t$ in the
+scale of $Q$. Its gain $\beta$ is allowed to tend to zero.
+Neither estimate excludes a sparse sequence of drops.
+
+\paragraph{A stability conclusion.}
+If a partition as in \eqref{st:cost} satisfies
+$\sum_i r_k(m_i)=(1+o(\beta))r$, then $p=o(1)$.
+In addition, writing $B_i$ for the rescaled parts and
+$\nu$ for the probability of Section~\ref{cs:sec}, one has
+\begin{align*}
+ \sum_i\left(C_t(m_i)-|B_i|+e(B_i)/t\right)&=o(\beta r),\\
+ \sum_i\left|\nu(I_i)-\frac{r_k(m_i)}r\right|&=o(\beta).
+\end{align*}
+For the first assertion subtract the sum of the scores of
+$B_i$ from the sum of \eqref{st:local} and use nonnegativity
+of every slack. For the second, each $\nu(I_i)$ is at most
+$C_t(m_i)/(\lambda r)$ by \eqref{cs:share}.
+Thus the positive deviations sum to $o(\beta)$ and the total
+signed deviation is also $o(\beta)$.
+For instance, if $\rho(\lceil N/q\rceil)/\rho(N)=1+o(\beta)$
+for a fixed $q$, then almost all steps, under the uniform edge
+law, must be divisible by $q$ and have span below
+$\lceil N/q\rceil$. If this happens for all fixed $q$, then
+$D/N\to0$ in probability and each fixed integer divides $D$
+with probability tending to one. The two conclusions are
+compatible for integer steps. Their simultaneous occurrence is
+a restriction on a proposed obstruction, not a contradiction.
+

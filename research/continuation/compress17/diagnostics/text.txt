@@ -1,0 +1,138 @@
+              Compressing induced matchings with two related steps
+                      Private proof for review · compress17 · three terms only
+
+On [n] = {0, . . . , n − 1} let r(n) be the largest size avoiding nonconstant three-term progressions.
+An induced matching consists of disjoint triples {x − b, x, x + b}, b > 0, with no other increasing
+arithmetic triples on their union. Its size s satisfies 2s ≤ r(n).
+
+Compression. Suppose every step belongs to {d, 2d} for one positive integer d. Set λ = 8/7 and
+fix a real shift σ. For each triple take all integers y satisfying
+
+                            y≡x      (mod b),       −λb ≤ x − λy − σ < λb.                             (1)
+
+The interval is half open of length 2b, so exactly two integers in the indicated class occur. All 2s
+outputs are distinct and free.
+    Indeed, consider a collision between labels or an arithmetic triple of distinct  ∑ outputs. ∑ Use
+coeﬀicients c = (1, −1) or (1, −2, 1) respectively. Write aj = bj /d ∈ {1, 2}. Since   c j yj =  cj =
+0, we have                  ∑                                        ∑
+                       Z=       cj xj /d ∈ Z,     |Z| < λS,     S=       |cj |aj .
+Both inequalities on Z are strict since the coeﬀicients have both signs. If both end steps are 2d, Z
+is even by the congruences. In that case S ≤ 8 and |Z| < S     ∑+ 2. Otherwise S ≤ 7 and |Z| < S + 1.
+In each case one can choose ij ∈ {−1, 0, 1} to cancel Z by        cj aj ij . For both ends 2, divide by two
+to get end weights 1 and possible middle weight 1 or 2. For unequal ends the two weights 1 and 2
+cover all integers from −3 to 3. For both ends 1 they cover −2 to 2. In either case a middle weight
+of 2 or 4 leaves no gap. This proves the cancellation for pairs as well.
+    Thus the original sites xj + ij bj coincide in the collision case or form a progression in the triple
+case. The latter uses at least two labels since each gives only two outputs. Disjointness rules out
+a constant progression and inducedness rules out a mixed one, even if the order reverses. For one
+step alone the same proof allows λ = 5/4 since then S ≤ 4 in units of that step.
+
+
+
+
+                                                    1
+A strict gap in every factor-three range
+Let s2 (n) be the largest such matching with steps in {d, 2d} for any common d and every span
+2b ≤ n/16. The bound below also applies if all steps are required to be divisible by any specified
+integer. For every suﬀiciently large integer n there is an integer n ≤ m ≤ 3n with
+
+                                        2s2 (m) ≤ 2−1/9 r(m).                                       (2)
+
+For a nonempty matching in [m] put B∗ = max b. From b ≤ x ≤ m − 1 − b in (1), its image has
+diameter at most
+                          (m − 1)/λ + 2(1 − 1/λ)B∗ ≤ 113m/128.
+After translation it fits in ⌊113m/128⌋ + 1 sites. Let mj = ⌊3j/9 n⌋ for 0 ≤ j ≤ 9. As 3 · 1139 < 1289 ,
+the image at mj fits in [mj−1 ] for every 1 ≤ j ≤ 9 once n is large, uniformly over the nine indices.
+Hence 2s2 (mj ) ≤ r(mj−1 ). Two copies of a free set in [n], shifted by 0 and 2n, are free together
+since an edge meeting both would have one gap at most n − 1 and another at least n + 1. Therefore
+
+                                      ∏
+                                      9
+                                        2s2 (mj )         r(n)  1
+                                                     ≤         ≤ .
+                                            r(mj )       r(3n)  2
+                                      j=1
+
+
+This proves (2). At that same length, a matching with at least a fraction β > 2−1/9 of its edges in
+any such pair and span range has 2s/r(m) ≤ 2−1/9 /β < 1 by taking just that subfamily.
+
+Scope. The argument requires the two allowed steps for the selected subfamily. Short spans and
+divisibility by a common modulus alone do not give this condition. Page 4 shows why the mapping
+itself can fail even when steps are close in ratio. We do not infer a universal induced-matching gap
+from (2).
+
+
+
+
+                                                     2
+An exclusion at a single exceptional length sequence
+Assume the cutoff hypotheses of joint17 at k = 3. We use its notation X = log N , f = 2/3,
+T ≍ HX, B a smallest score maximizer, m = |B|, e its edge count and ep the count at steps divisible
+by prime p. We use Xe/(mT ) → (1 − f 2 )/2 and v(q) = qr(N/q)/m, with linear interpolation,
+satisfying v(tT ) → max(f, t) locally uniformly on 0 < t ≤ 1.
+    For each prime p < f T and each residue class choose an arbitrary pair {d, 2d} in class coordi-
+nates. Call a p-internal edge captured if its step divided by p lies in the chosen pair for its class.
+No single choice must work across primes or classes. Let Mp count internal edges missed by these
+choices. We claim                ∑
+                                      Mp log p ≥ (3/32 − o(1))Xe.                                  (3)
+                                  p<f T
+
+Thus at least (3/32 − o(1))e distinct edges are missed for at least one prime dividing their step,
+since each edge contributes at most X.
+    Put u = p/(f T ) in any fixed compact subinterval of (0, 1). By joint17 (2) and span17 page
+3, outside o(T ) log weight ep = m/3 + o(m), and trimming loses o(m) internal edges to leave a
+matching in each class. Each fixed grid cut whose longer side has fraction at least u up to rounding
+crosses o(m) internal edges by span17 (5) and its consequence. After omitting o(m) more edges
+each remaining edge either has span o(N ) or is inside [1 − u − o(1), u + o(1)] in units of N . Indeed
+all grid cuts strictly outside the central overlap qualify. An edge longer than twice the mesh with
+an endpoint more than twice the mesh outside it crosses such a cut. For u < 1/2 all cuts qualify.
+Take the mesh to zero suﬀiciently slowly, using uniform bounds for each fixed grid.
+    Write l = N/p. Apply (1) with shift zero separately to the captured surviving edges of each
+class. For a short edge, |y − 7l/16| ≤ 7l/16 + o(l). For a central edge, |x − l/2| + b ≤ (u − 1/2 + o(1))l
+in class coordinates (conversion costs at most one site), so |y − 7l/16| ≤ ul/2 + o(l). Thus with c =
+max(7/8, u) the images in each class fit in a common integer length L = (c + o(1))l. Consequently
+2(ep − Mp ) ≤ pr(L) + o(m) = (cf + o(1))m by applying v at N/L. Summing by the prime number
+                                                                ∫1
+theorem and exhausting the compact bands gives (3) since 0 (1 − max(7/8, u)) du = 15/128 and
+(f /3)(15/128)/((1 − f 2 )/2) = 3/32.
+
+
+
+
+                                                    3
+Counterexample to the unrestricted mapping
+Fix any real λ > 1. Choose an arbitrarily large odd integer a > 3 with (λ − 1)a > λ, and put
+b = a + 2. The two triples
+
+                          {0, a, 2a},    {2a + 1, 2a + 1 + b, 2a + 1 + 2b}
+
+form an induced matching. Two lower sites extrapolate above 2a only to 3a, 4a, neither in the
+upper triple. Two upper sites extrapolate below 2a + 1 only to 2a + 1 − b, 2a + 1 − 2b, both absent.
+By coprimality take y0 congruent to both centers modulo their respective steps. In the translate
+by t, the candidate y = y0 + t + abh collides for the two labels whenever
+
+                         |λy0 + σ + (λ − 1)t + λabh − (2a + 1/2)| < λ/2.
+
+Indeed the distances of 2a + 1/2 from the centers are a + 1/2 and b + 1/2, and a + 1/2 + λ/2 < λa,
+likewise for b.
+    A finite collection of widely separated translates forces a collision for every shift. Modulo
+P = λab, positive integer multiples of λ − 1 form either a dense orbit or a finite equally spaced
+grid of spacing at most λ − 1. In the latter case use every grid point. In the former use a finite
+set with successive circular gaps less than λ, attainable by density of every tail of the irrational
+rotation. Choose the realizing integers t successively so large that each translated block starts
+above twice the previous maximum and the gap exceeds the new block diameter. For the dense
+case first prescribe suﬀiciently small open neighborhoods around an equally spaced fine grid so the
+strict gap bound persists. No mixed progression is introduced, by comparing gaps. For every shift
+the nearest chosen circular point is within λ/2 strictly, as required.
+    Finally multiply all sites and steps by any positive integer Q. Every output in (1) must be a
+multiple of Q, reducing to the old obstruction at shift σ/Q. One may let Q be a growing least
+common multiple and take the ambient length arbitrarily large relative to the spans. This is a
+counterexample to the rule (1) for unrestricted steps. It supplies no comparison with the true
+extremal size at these lengths. Dispersed steps at isolated exceptions remain unresolved.
+
+
+
+
+                                                 4
+

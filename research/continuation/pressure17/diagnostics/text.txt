@@ -1,0 +1,168 @@
+      Counting subsets of an interval under a progression budget
+                                   Private working note for review
+
+                                          17 December 2026
+
+
+Scope. These estimates are uniform in the interval length. They do not evaluate the extremal
+number or prove the supersaturation conjecture. All logarithms are natural. Fix k ≥ 3, put
+h = k − 1, and let e(B) count increasing nonconstant k-term arithmetic progressions in B ⊆ [N ].
+Write r = rk (N ), and let Md be the largest size of an induced set with maximum progression degree
+at most d. Define
+                         ∑
+            W (z, u) =       z |B| ue(B) ,   Z(z) = W (z, 0),      P (s) = log W (1, e−1/s )
+                       B⊆[N ]
+
+with 00 = 1 and s > 0. Each progression contributes one factor, regardless of how many other
+progressions share its sites.
+
+Results.     Uniformly for s ≥ 1 and m ≥ 0,
+
+                                               P (s) ≍k M⌊s⌋ ,                                  (1)
+                             log #{B : e(B) ≤ m} ≍k inf (M⌊s⌋ + m/s).                           (2)
+                                                         s≥1
+
+For any sequence t = t(N ) ≥ 1, the following are equivalent:
+
+  1. For every fixed 0 < η ≤ 1, the minimum of e(B)/(rt) at |B| = ⌈(1 + η)r⌉ tends to infinity.
+     Empty minima equal infinity.
+
+  2. For every fixed L > 0, P (Lt)/r → log 2.
+
+  3. For every fixed L > 0, log #{B : e(B) ≤ Lrt}/r → log 2.
+
+The third criterion uses the unknown r in its cutoff. It is a comparison statement only. None of
+these three assertions is assumed in (1) or (2).
+
+Inputs. We use two estimates from output/erdos142_sparse_counts/small_sets.tex, labels
+dilate and weighted. For integers D ≥ d ≥ 0 and fixed δ > 0,
+
+                                   MD ≪k,δ Md ((D + 1)/(d + 1))δ .
+           (k )                    1/h , 0 < ϵ ≤ 1/2, σ ≤ c′ ϵ and z > 0,
+With b =    2 , D ≥ b, σ = (b/D)                           k
+
+                     log Z(z) ≤ MD [(1 + ϵ) log(1 + z) + Ck (σ/ϵ) log(2 + z/σ)] .
+
+These inputs are written mathematical arguments. The Lean file accompanying this note proves
+the next finite layer comparison only.
+
+                                                    1
+Layers and random sampling
+For 0 ≤ u ≤ 1, z ≥ 0,
+                                      W (z, u) ≤ Z(z)W (zu, u).
+Indeed, select a largest free I ⊆ B with fixed tie breaking and put R = B \ I. Each x ∈ R completes
+a progression in I ∪ {x}. These witnesses are distinct and none lies in R, so e(B) ≥ |R| + e(R).
+The pair (I, R) recovers B. Summing over all pairs can only increase the bound. Iterating, for
+0 < u < 1,                                          ∑
+                                    log W (z, u) ≤      log Z(zui ).                            (3)
+                                                    i≥0
+
+Here the residual W (zun , u) tends to one at each fixed N , and the series converges by log Z(v) ≤ N v.
+
+Entropy inequality. Write H for entropy and h2 (x) = −x log x − (1 − x) log(1 − x) with the
+continuous endpoint values. Given 0 < p ≤ 1, put
+
+                               z = p/(2 − p),      c = log(1 + z)/ log 2.
+
+Then p/(2 log 2) ≤ c ≤ p by the tangent and chord bounds for − log(1 − p/2). We claim
+
+                             h2 (px) + px log z ≥ ch2 (x)       (0 ≤ x ≤ 1).                        (4)
+
+For p = 1 this is equality. Otherwise the difference f vanishes at 0, 1/2 and f ′ (1/2) = 0. Its second
+derivative has sign c − p + p(1 − c)x, with positive denominator x(1 − x)(1 − px). Rolle’s theorem
+gives an earlier zero of f ′ in (0, 1/2) and hence a zero of f ′′ between it and 1/2. The sign changes
+once from negative to positive. Thus f ′ is positive, negative and positive successively, giving the
+assertion by continuity.
+    For a random B, retain its sites independently with probability p to form Y . Given the past
+of both indicator sequences, the next site of Y has probability px, where x is its probability
+in B given the past of B alone. Conditioning reduces entropy, so the chain rule and (4) give
+H(Y ) + E|Y | log z ≥ cH(B). Also Ee(Y ) = pk Ee(B). For A > 0 and 2As ≥ 1, choose
+
+                                            p = (2As)−1/h .
+                                                                               ∑
+Then Apk = p/(2s) ≤ c/s. Applying the finite variational identity log              exp w = maxν (H(ν) +
+Eν w) first to Y , then maximizing over laws of B, proves
+                                                        ∑
+                             cP (s) ≤ log W (z, e−A ) ≤   log Z(ze−iA ).                            (5)
+                                                          i≥0
+
+The identity follows by subtracting relative entropy to the normalized exponential weights. The
+factor two in p ensures the required direction of the penalty inequality.
+
+
+
+
+                                                   2
+Uniform estimates
+Take A suﬀiciently large depending only on k, 2As ≥ 1, and set
+
+                     ϵ = A−1/2 ,     Di = ⌈A2h p−h eiAh ⌉,      σi = (b/Di )1/h .
+
+Then Di ≥ b, σi ≍k A−2 pe−iA ≤ c′k ϵ for suﬀiciently large A, and ze−iA /σi ≪k A2 . Dilation
+with δ = 1/(2h) gives MDi ≪k eiA/2 MD0 . Use the weighted estimate in (5), keeping the main
+term for i = 0 exactly.
+                     ∑  For i ≥ 1 use log(1 + ze−iA ) ≤ pe−iA . The sum of errors is at most
+Ok (MD0 pA−3/2 log A) i≥0 e−iA/2 . Dividing by c yields
+                                   [                                              ]
+                P (s) ≤ M⌈2A2h+1 s⌉ (1 + A−1/2 ) log 2 + Ok (A−3/2 log A + e−A/2 ) .             (6)
+
+Conversely the uniform law on subsets of any B gives
+
+                                   P (s) ≥ |B| log 2 − e(B)/(2k s).                              (7)
+
+At fixed large A, dilation in (6) and (7) with a maximizing host of degree at most ⌊s⌋ give (1),
+since log 2 − 1/(k2k ) > 0.
+    For (2), each counted set contributes at least e−m/s . For the reverse bound choose the largest
+integer d ≥ 0 with dMd ≤ m. This exists since 1 ≤ Md ≤ N for N ≥ 1. Every subset of
+such a maximizing host qualifies by the degree sum. Evaluate the infimum at s = d + 1. Since
+m/(d + 1) < Md+1 ≪k Md , this proves the lower bound, including d = 0.
+
+Equivalence. Under assertion 1, for each fixed C > 0 we have M⌈Ct⌉ /r → 1. Otherwise restrict
+a maximizing host to exactly ⌈(1 + η)r⌉ sites along a subsequence with fixed positive excess. Its
+edge count is at most (2r + 1)(C + 1)t/k, a contradiction. Apply (6) with s = Lt, first fixing A
+suﬀiciently large for 2AL ≥ 1, then taking the limsup in N and finally sending A to infinity. A
+free set of size r gives the matching lower bound. For the reverse implication use (7) to obtain a
+liminf at least 2k Lη log 2 for each L, then let L grow. Assertion 2 gives assertion 3 by bounding
+the logarithm of the count by P (Kt) + Lr/K for arbitrary fixed K > 0, then letting K grow.
+Conversely one violating host for assertion 1 would supply all its subsets to the count in assertion
+3 for some fixed L, violating that limit.
+
+
+
+
+                                                  3
+What this leaves open
+Take t = ⌈log2 (2N )⌉4(k−1) . Even the single upper bound
+
+                                     P (t/ log 2) ≤ (log 2 + o(1))r
+
+would suﬀice for the earlier linear test. Indeed (7) then gives the liminf at least 2k η in the nor-
+malization e(B)/(rt). Equivalently for this implication, writing CH = maxB (|B| − e(B)/H), one
+has
+                                    r ≤ C2k t ≤ P (t/ log 2)/ log 2.
+The private estimator comparison in BRIDGE_LEDGER.md would then apply. The upper bound (6)
+still involves Md at an enlarged scale. There is no proof here that this is (1 + o(1))r.
+
+Why a seemingly explicit formula is insuﬀicient. For q ≥ 2, put S(q) = W (q, 1/q). The
+layer comparison yields
+                          r log q ≤ log S(q) ≤ r log q + Ok (r).
+Indeed Z(q) ≤ q r Z(1), and Z(1) ≤ W (1, e−1 ) has logarithm Ok (r) by (1) and dilation. For
+0 < v ≤ 1, the weighted estimate with ϵ = 1/2 and D = ⌈Ck v −h ⌉ for a suﬀiciently large constant
+                   √
+gives log Z(v) ≪k r v by dilation from zero with δ = 1/(2h). Sum this at v = q 1−i for i ≥ 1. The
+lower bound is the contribution of a largest free set.
+    Thus log S(q(N ))/ log q(N ) is asymptotic to r for arbitrarily slowly diverging q(N ). Yet deleting
+a site from each progression proves maxB (|B| − e(B)) = r exactly. The sum smooths this very
+maximum over all subsets. It supplies no independent evaluation of the growth rate. In particular
+we withhold any claim that this resolves Erdős problem 142.
+
+Checks and limitations. The comparisons involving entropy, dilation and the weighted estimate
+are pen-and-paper deductions. The finite layer step and its iteration have separate Lean proofs.
+The small interval tests are regression checks. The work is private, with priority unassessed and no
+submission authorized.
+
+
+
+
+                                                   4
+

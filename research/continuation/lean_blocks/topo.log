@@ -1,0 +1,34 @@
+scratch/TopoProbe.lean:3:7: error(lean.unknownIdentifier): Unknown constant `Homeomorph.piFinSuccAbove`
+scratch/TopoProbe.lean:4:7: error(lean.unknownIdentifier): Unknown constant `Homeomorph.piFinSucc`
+scratch/TopoProbe.lean:5:7: error(lean.unknownIdentifier): Unknown constant `Homeomorph.piFinSuccAbove_symm_apply`
+MeasurableEquiv.piFinSuccAbove_symm_apply.{u_8} {n : ℕ} (α : Fin (n + 1) → Type u_8)
+  [(i : Fin (n + 1)) → MeasurableSpace (α i)] (i : Fin (n + 1)) :
+  ⇑(MeasurableEquiv.piFinSuccAbove α i).symm = ⇑(Fin.insertNthEquiv α i)
+IsOpenMap.prodMap.{u, v, u_1, u_2} {X : Type u} {Y : Type v} {W : Type u_1} {Z : Type u_2} [TopologicalSpace X]
+  [TopologicalSpace Y] [TopologicalSpace Z] [TopologicalSpace W] {f : X → Y} {g : Z → W} (hf : IsOpenMap f)
+  (hg : IsOpenMap g) : IsOpenMap (Prod.map f g)
+scratch/TopoProbe.lean:8:7: error(lean.unknownIdentifier): Unknown constant `IsOpenMap.prod_map`
+IsOpenMap.comp.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} {f : X → Y} {g : Y → Z} [TopologicalSpace X]
+  [TopologicalSpace Y] [TopologicalSpace Z] (hg : IsOpenMap g) (hf : IsOpenMap f) : IsOpenMap (g ∘ f)
+IsOpenMap.id.{u_1} {X : Type u_1} [TopologicalSpace X] : IsOpenMap id
+scratch/TopoProbe.lean:11:7: error(lean.unknownIdentifier): Unknown identifier `isOpenMap_id`
+IsOpenMap.preimage_interior_eq_interior_preimage.{u_1, u_2} {X : Type u_1} {Y : Type u_2} {f : X → Y}
+  [TopologicalSpace X] [TopologicalSpace Y] (hf₁ : IsOpenMap f) (hf₂ : Continuous f) (s : Set Y) :
+  f ⁻¹' interior s = interior (f ⁻¹' s)
+scratch/TopoProbe.lean:13:7: error(lean.unknownIdentifier): Unknown constant `IsOpenMap.mem_image_nhds`
+scratch/TopoProbe.lean:14:7: error(lean.unknownIdentifier): Unknown identifier `isOpenMap_mul_left₀`
+scratch/TopoProbe.lean:15:7: error(lean.unknownIdentifier): Unknown identifier `isOpenMap_div_const`
+intervalIntegral.integral_mono_on {f g : ℝ → ℝ} {a b : ℝ} {μ : Measure ℝ} (hab : a ≤ b)
+  (hf : IntervalIntegrable f μ a b) (hg : IntervalIntegrable g μ a b) (h : ∀ x ∈ Icc a b, f x ≤ g x) :
+  ∫ (u : ℝ) in a..b, f u ∂μ ≤ ∫ (u : ℝ) in a..b, g u ∂μ
+intervalIntegral.integral_mono_interval {f : ℝ → ℝ} {a b : ℝ} {μ : Measure ℝ} {c d : ℝ} (hca : c ≤ a) (hab : a ≤ b)
+  (hbd : b ≤ d) (hf : 0 ≤ᵐ[μ.restrict (Ioc c d)] f) (hfi : IntervalIntegrable f μ c d) :
+  ∫ (x : ℝ) in a..b, f x ∂μ ≤ ∫ (x : ℝ) in c..d, f x ∂μ
+scratch/TopoProbe.lean:18:7: error(lean.unknownIdentifier): Unknown constant `intervalIntegral.integral_mono_interval_of_nonneg`
+scratch/TopoProbe.lean:19:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.measurable_measure_prodMk_left`
+IntervalIntegrable.mono_fun.{u_5, u_6} {E : Type u_5} {F : Type u_6} [NormedAddCommGroup E] {a b : ℝ} {μ : Measure ℝ}
+  {f : ℝ → E} [NormedAddCommGroup F] {g : ℝ → F} (hf : IntervalIntegrable f μ a b)
+  (hgm : AEStronglyMeasurable g (μ.restrict (uIoc a b)))
+  (hle : (fun x => ‖g x‖) ≤ᵐ[μ.restrict (uIoc a b)] fun x => ‖f x‖) : IntervalIntegrable g μ a b
+MeasureTheory.integrable_const.{u_1, u_2} {α : Type u_1} {β : Type u_2} {m : MeasurableSpace α} {μ : Measure α}
+  [NormedAddCommGroup β] [IsFiniteMeasure μ] (c : β) : Integrable (fun x => c) μ

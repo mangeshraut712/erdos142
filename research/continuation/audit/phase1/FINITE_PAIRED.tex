@@ -1,0 +1,487 @@
+\section{A finite proof of the paired frequency estimate}
+\label{ph:fps}
+
+We give a second proof based on sampling and fractional powers.
+This permits the use of ordinary finite Shannon entropy throughout,
+including for input laws on the integers. Put
+\[
+               \alpha=\log_2(4/3),\qquad \kappa=1/\alpha .
+\]
+Use the integers or the cyclic group of order $P\ge 2N-1$,
+and identify the dual $\Omega$ with the circle or its subgroup of
+order $P$. Write $|\cdot|$ for Haar probability on $\Omega$ in
+the theorem. The notation $\#$ always denotes cardinality.
+Take $N\ge2$.
+
+\begin{theorem}\label{ph:fpsmain}
+Let $J\ge1$ and $L\ge0$. Suppose that each base probability
+$\mu$ is supported on the integers in $[0,N)$ and satisfies
+\begin{align}
+       N\max_x\mu(x)&\le e^{L+J},\label{ph:fpsatom}\\
+       \#(S+S)&\ge N e^{-C_k(J+a)}
+         \quad\text{whenever }\mu(S)\ge e^{-a}/2,\quad a\ge0.
+                                                \label{ph:fpsphysical}
+\end{align}
+Here the sumset in \eqref{ph:fpsphysical} is taken in the
+integers. These are the atom and projection estimates already
+obtained for the sparse laws. Allow laws $p$ which are mixtures
+of invertible affine images of the base probabilities. For
+$a\ge0$ and positive integers $j,s$,
+\begin{align}
+ \log^+\!\left(N|\{\xi:|\widehat p(\xi)|\ge e^{-a}\}|\right)
+       &\ll_k J+j^\kappa a+2^{-j}L,              \label{ph:fpslevel}\\
+ \log\big(N\|p_1*\cdots*p_s\|_2^2\big)
+       &\le C_k\big(J+L\exp(-c_k s^\alpha)\big). \label{ph:fpsmoment}
+\end{align}
+Use $\log^+0=0$. On cycles of size $P\le8N$ where all
+nontrivial Fourier moduli of the input laws are at most
+$1-e^{-C_k J}$, one has, after increasing constants,
+\begin{equation}\label{ph:fpspoint}
+  \max_x|P(p_1*\cdots*p_s)(x)-1|
+       \le \exp(-s e^{-C'_kJ})
+       \quad\big(s\ge C''_k(\log(2+L))^\kappa+e^{C''_kJ}\big).
+\end{equation}
+\end{theorem}
+
+\subsection{Sampling the dual}
+
+Fix a base law $\mu$, write $\Gamma_a=\{\xi:|\widehat\mu(\xi)|
+\ge e^{-a}\}$, and fix a step
+\[
+ \delta=
+ \begin{cases}
+     1/(2N)&\text{on the circle},\\
+     \max(1,\lfloor P/(2N)\rfloor)/P&\text{on the finite dual}.
+ \end{cases}
+\]
+Thus $1/(4N)\le\delta\le1/(2N-1)$. Each progression
+$\theta+\{i\delta:0\le i<N\}$ has $N$ distinct points whose
+circle separation is at least $1/(4N)$. Put
+\[
+    M(a)=\max_{\theta\in\Omega}
+       \#\big(\Gamma_a\cap(\theta+\{i\delta:0\le i<N\})\big),
+    \qquad m(a)=\log M(a).
+\]
+The counts belong to a finite set of integers and the maximum
+is positive since $0\in\Gamma_a$. Averaging over $\theta$
+gives $N|\Gamma_a|\le M(a)$.
+
+For frequencies $T$ with the stated separation,
+\begin{equation}\label{ph:sampling}
+  \sum_{s=0}^{2N-2}\left|\sum_{\xi\in T} c_\xi e(s\xi)\right|^2
+                 \le (4+8\pi)N\sum_{\xi\in T}|c_\xi|^2,
+          \qquad e(t)=\exp(2\pi i t).
+\end{equation}
+To see this, for $F(t)=\sum_{s=0}^{2N-2}d_s e(st)$ take
+disjoint arcs of length $1/(4N)$ centered at the sample points.
+Bound $|F(\xi)|^2$ by its average over that arc plus the
+integral there of $2|FF'|$. Sum the bounds and use
+Cauchy--Schwarz and Parseval on the circle. Since
+$\|F'\|_2\le4\pi N\|F\|_2$, this proves the dual estimate
+with the displayed constant, and hence \eqref{ph:sampling}.
+Applying the dual estimate to the Fourier transform of
+$\mu$ and using \eqref{ph:fpsatom} gives
+\begin{equation}\label{ph:sampleterminal}
+                     m(a)\le L+J+2a+\log(4+8\pi).
+\end{equation}
+
+\subsection{A finite form of the fourth moment estimate}
+
+All sums in this subsection use counting measure on finite
+supports. Suppose $T\subset\Gamma_b$ has separation at least
+$1/(4N)$. We will use two consequences of the same estimate,
+\begin{align}
+    \#(T-T)&\ge e^{-C_k(J+b)}(\#T)^2,             \label{ph:fpsdiff}\\
+    \sum_v\left(\sum_\xi f(\xi)g(\xi-v)\right)^4
+      &\le e^{C_k(J+b)}\|f\|_2^4\|g\|_2^4,
+                                                        \label{ph:fpsop}
+\end{align}
+for nonnegative $f,g$ of finite support with $f$ supported on
+$T$. The second sum in \eqref{ph:fpsop} is a finite
+convolution even on the circle.
+
+For a nonnegative function $h$ supported on $T$ and a
+weight $w>0$ on $T-T$, we claim
+\begin{equation}\label{ph:fpsweighted}
+ e^{-C_k(J+b)}\left(\sum h\right)^4
+ \le\left(\sum w\right)
+           \sum_{\xi,\eta\in T}\frac{h(\xi)^2h(\eta)^2}{w(\xi-\eta)}.
+\end{equation}
+As in the weighted Fourier estimate, align phases $c_\xi$
+of modulus one so that $F(x)=\sum h(\xi)c_\xi e(x\xi)$
+has $\mu$-mean at least $e^{-b}\sum h$. When $\sum h>0$,
+the set $S$ of support points with $|F(x)|\ge e^{-b}\sum h/2$
+has mass at least $e^{-b}/2$. For $s=x+y$, $x,y\in S$,
+write
+\[
+ F(x)F(y)=\sum_d e(xd)G_d(s),\qquad
+ G_d(s)=\sum_\eta h(\eta+d)c_{\eta+d}h(\eta)c_\eta e(s\eta).
+\]
+Cauchy--Schwarz bounds the squared modulus by
+$(\sum w)\sum_d|G_d(s)|^2/w(d)$. Sum once over each
+$s\in S+S\subset[0,2N-2]$. For every fixed $d$ the support
+in $\eta$ is still separated. Thus \eqref{ph:sampling}
+bounds the right side after summation by $(4+8\pi)N$ times
+the right side in \eqref{ph:fpsweighted}.
+The lower bound on the left comes from
+\eqref{ph:fpsphysical} and the threshold defining $S$.
+This proves \eqref{ph:fpsweighted} after division by $N$,
+including the trivial zero case.
+
+Taking $h=1_T$, $w=1_{T-T}$ gives \eqref{ph:fpsdiff}.
+For the other consequence take $h_v(\xi)=f(\xi)g(\xi-v)$,
+$\omega(d)=\sum_u g(u+d)^2g(u)^2$ and
+$w=\omega+\epsilon$ on $T-T$. Sum \eqref{ph:fpsweighted}
+over all translates $v$ contributing nonzero terms.
+The numerators on the right sum to
+$f(\xi)^2f(\eta)^2\omega(\xi-\eta)$.
+Since $\sum_d\omega(d)=\|g\|_2^4$, letting $\epsilon$
+decrease to zero proves \eqref{ph:fpsop}.
+
+Let $H$ denote Shannon entropy in natural units. For any
+finite pair $(U,X)$ with $U$ supported on $T$ we have
+\begin{equation}\label{ph:fpsinfo}
+        H(X)\le C_k(J+b)+2I(X;U)+2I(X;U-X).
+\end{equation}
+Indeed apply \eqref{ph:fpsop} with the square roots of
+the two mass functions of $U$ and $V=U-X$. For
+$A(x)=\sum_u\sqrt{p_U(u)p_V(u-x)}$, Jensen's inequality
+under $U$ conditional on $X=x$ gives
+\[
+  2\log A(x)\ge-\operatorname{KL}(p_{U\mid x}\Vert p_U)-\operatorname{KL}(p_{V\mid x}\Vert p_V),
+\]
+where $\operatorname{KL}(\cdot\Vert\cdot)$ is relative entropy.
+Use $H(X)+4\mathbb E\log A(X)\le\log\sum_x A(x)^4$
+to obtain \eqref{ph:fpsinfo}.
+
+We need a conditional version. Suppose $U$ has finite
+support in a union of $l$ progressions of the stated length
+and step, with $\widehat\mu(U)\ne0$ almost surely. For any
+finite side information $W$,
+\begin{align}
+ H(X\mid W)&\le 2I(X;U\mid W)+2I(X;U-X\mid W)\nonumber\\
+       &\quad + C_k\big(J+\log l+
+                    \mathbb E[-\log|\widehat\mu(U)|]\big).
+                                          \label{ph:fpsconditional}
+\end{align}
+Condition further on the label $Z$ consisting of the first
+progression containing $U$ and the integer
+$\lceil-\log|\widehat\mu(U)|\rceil$. Apply
+\eqref{ph:fpsinfo} on each fiber. Removing $Z$ costs
+at most $3H(Z)$, since $Z$ is a function of $U$, so
+$I(X;U\mid W,Z)\le I(X;U\mid W)$, while its removal from
+the entropy and the other information costs at most $H(Z)$
+each before their coefficients. For a nonnegative integer
+variable $K$, comparison with probabilities $2^{-i-1}$
+gives $H(K)\le(1+\mathbb E K)\log 2$. Thus this label cost
+is included in \eqref{ph:fpsconditional}.
+
+\subsection{A pair of frequencies with a common offset}
+
+For $a\ge0$, $0<\epsilon\le1/4$, let
+\[
+  b=2(1+\epsilon)a,\qquad
+  d=2a+\log(2/\epsilon),\qquad K=J+d,\qquad M=M(a).
+\]
+Choose $\Lambda$ of size $M$ on one maximizing progression
+in $\Gamma_a$. Start with $X,V$ independent uniform on
+$\Lambda,-\Lambda$. Then
+\begin{equation}\label{ph:fpsevent}
+                   \mathbb P(X+V\in\Gamma_b)\ge e^{-d}.
+\end{equation}
+For aligned phases the mean under $\mu$ of the squared modulus
+of $M^{-1}\sum_{\xi\in\Lambda} c_\xi e(x\xi)$ is at least
+$e^{-2a}$. Expansion and the triangle inequality bound this
+by $\mathbb E|\widehat\mu(X+V)|$. For $a>0$ the probability
+in \eqref{ph:fpsevent} is thus at least
+\[
+ \frac{e^{-2a}-e^{-b}}{1-e^{-b}}
+     \ge e^{-2a}\frac{\epsilon}{1+\epsilon}
+\]
+by concavity of $1-e^{-t}$. For $a=0$ it is one.
+
+We now change the joint law. Choose $V$ uniformly among
+$v\in-\Lambda$ with
+\[
+             T_v=\{x\in\Lambda:x+v\in\Gamma_b\},
+                  \qquad \#T_v\ge M e^{-d}/2 .
+\]
+There are at least $M e^{-d}/2$ choices by
+\eqref{ph:fpsevent}. For each such $v$, \eqref{ph:fpsdiff}
+at level $a$ gives $\#(T_v-T_v)\ge M^2 e^{-C_kK}$.
+Choose a uniform difference from this support and use
+one fixed ordered representative $Z=(X,X')$ per difference.
+The triple $(Z,V)$ has atoms at most $e^{C_kK}/M^3$ and
+$D=X-X'$ has atoms at most $e^{C_kK}/M^2$.
+
+Restrict to those $z$ with $\mathbb P(Z=z)\ge1/(2M^2)$
+and renormalize, retaining at least half the mass. This
+preserves the preceding atom bounds after adjusting constants,
+and gives the following properties.
+\begin{align}
+ H(D)&\ge 2m(a)-C_kK,\qquad
+          \max_z\mathbb P(Z=z)\le e^{C_kK}/M^2, \label{ph:fpsD}\\
+ \max_v\mathbb P(V=v\mid Z=z)&\le e^{C_kK}/M
+                                  \quad\text{for every retained }z.
+                                                 \label{ph:fpsposterior}
+\end{align}
+Throughout the posterior support, $X+V$ and $X'+V$ belong
+to $\Gamma_b$.
+
+\subsection{Fractional tilts on a tree of differences}
+
+Take an integer $r\ge1$, set $n=2^r$ and use a complete
+binary tree with $n$ leaves. For now fix $Z=z$. At each
+leaf $i$ take two independent copies $A_i,A'_i$ of the
+posterior law \eqref{ph:fpsposterior}, independently across
+leaves. Write $\Pi_0$ for this product law, and define
+\[
+        B_i=A_i-A'_i,\quad B_I=\sum_{i\in I}B_i,\qquad
+        \varphi(v)=|\widehat\mu(v)|^2 ,
+\]
+where $I$ is the leaf set below any node. A node of height
+$h$ has $2^h$ leaves. Put $\lambda_h=(3/4)^{r-h}$.
+Change the conditional law $\Pi_0$ to the law $\Pi$ given by
+\begin{equation}\label{ph:fpstilt}
+     \frac{d\Pi}{d\Pi_0}=\frac1{\mathcal Z}
+          \prod_I\varphi(B_I)^{\lambda_{h(I)}} .
+\end{equation}
+The product includes leaves and root. This normalization
+is conditional on $z$ and leaves the law of $Z$ unchanged.
+
+We prove
+\begin{equation}\label{ph:fpsnorm}
+                   -\log\mathcal Z\le20nb.
+\end{equation}
+Construct \eqref{ph:fpstilt} recursively from the leaves.
+At height $h$, take the original leaf law if $h=0$ and
+otherwise the product of two independent copies of the
+fully changed child law. Let $p_h$ be the expectation of
+$\varphi$ of the node sum at this stage, $z_h$ the
+expectation of $\varphi^{\lambda_h}$, and $t_h$ the
+expectation of $\varphi$ after weighting by that power
+and normalizing.
+
+The initial estimate is $p_0\ge e^{-4b}$. Indeed fix the
+first coordinate $x$ of $z$ and use
+$\mathbb E\varphi(x+A_i)\ge e^{-2b}$. Since $\varphi$
+is the Fourier transform of the probability
+$\sigma=\mu*\widetilde\mu$, Cauchy--Schwarz under $\sigma$
+bounds the square of this expectation by
+\[
+   \sum_y\sigma(y)|\mathbb E e(y A_i)|^2
+                       =\mathbb E\varphi(A_i-A'_i).
+\]
+Every node sum has a symmetric law before and after its
+change, by symmetry of the initial differences and evenness
+of the weights. In particular the characteristic function
+of a changed child sum is real. Integrating its square under
+$\sigma$ and applying Jensen gives
+$p_h\ge t_{h-1}^2$ for $h>0$. These estimates guarantee
+positive normalizers throughout. Also $t_h\ge p_h$ by
+nonnegative covariance of increasing functions of the same
+real variable.
+
+Write $u_h=-\log p_h$, $v_h=-\log t_h$ and
+$w_h=-\log z_h$. Jensen gives
+$z_h t_h\ge p_h^{1+\lambda_h}$, so
+\[
+ w_h\le u_h-v_h+\lambda_h u_h,\qquad
+ u_h\le 2v_{h-1}\ (h>0),\qquad
+ 0\le v_h\le u_h\le4b\,2^h .
+\]
+There are $n/2^h$ factors $z_h$ in $\mathcal Z$. Summing
+the first two terms telescopes and yields
+\[
+    -\log\mathcal Z
+       =n\sum_{h=0}^r 2^{-h}w_h
+       \le 4nb\left(1+\sum_{h=0}^r\lambda_h\right)
+       \le20nb .
+\]
+This proves \eqref{ph:fpsnorm}. No Fourier positivity of a
+nonintegral power has been presumed.
+
+The choice of powers controls both relative entropy and
+the cost of locating a sum in a spectrum. Indeed
+\begin{equation}\label{ph:fpsbudget}
+ \operatorname{KL}(\Pi\Vert\Pi_0)+
+ \sum_I\lambda_{h(I)}\,\mathbb E_\Pi[-\log\varphi(B_I)]
+                   =-\log\mathcal Z .
+\end{equation}
+The automorphisms of the rooted tree preserve $\Pi$ and act
+transitively on the nodes at each height. In particular
+\begin{equation}\label{ph:fpslocalb}
+        \mathbb E_\Pi[-\log\varphi(B_I)]
+                          \le20\,2^{h(I)}b/\lambda_{h(I)} .
+\end{equation}
+By \eqref{ph:fpsposterior} and \eqref{ph:fpsbudget}, the
+relative entropy of $\Pi$ with respect to $2n$ independent
+uniforms on $-\Lambda$ is at most $C_k nK$. Relative entropy
+against a product reference is at least the sum of its
+marginal relative entropies on disjoint blocks, by entropy
+subadditivity. Apply this to all the subtrees at the same
+height and use transitivity again. Averaging over $Z$ and
+using \eqref{ph:fpsD}, the joint law of
+\[
+                   (Z,(A_i,A'_i)_{i\in I})
+\]
+has relative entropy at most $C_k 2^{h(I)} K$ from the
+product of two uniforms on $\Lambda$ and the corresponding
+uniforms on $-\Lambda$. This last assertion uses the chain
+rule, including the relative entropy of $Z$ itself.
+We use the resulting unconditional joint law below.
+
+\subsection{Propagating the information estimate}
+
+Put
+\[
+       \Delta_I=H(D\mid D+B_I),\qquad
+       i_I=I(D;D+B_I)=H(D)-\Delta_I.
+\]
+At a leaf $i$, replace the coordinates
+$(X,X',A_i,A'_i)$ by $(X,X',X+A_i,X'+A'_i)$.
+This is invertible and the last two coordinates belong to
+$\Gamma_b\cap(\Lambda-\Lambda)$, of size at most $2M(b)$
+because the difference progression has length $2N-1$.
+Comparing the new law with the four corresponding independent
+uniforms costs at most
+\[
+           C_k K+2\log(2M(b)/M).
+\]
+Indeed entropy is unchanged and this logarithmic correction
+is the change of log reference size, bounded above using
+$2M(b)$. Mutual information between the first and last
+pairs is at most that cost. Passing to differences gives
+\begin{equation}\label{ph:fpsleaf}
+              i_{\{i\}}\le 2(m(b)-m(a))+C_kK .
+\end{equation}
+
+At a node $I$ of height $h\ge1$ with child sets $I_0,I_1$,
+write $U=B_{I_0}$, $V=B_{I_1}$ and $W=D+U+V$.
+The support of $U$ lies in at most $2^h+1$ progressions
+of length $N$ and step $\delta$, since it is a sum of
+$2^{h-1}$ differences from one such progression.
+By \eqref{ph:fpslocalb}, the conditional information
+estimate \eqref{ph:fpsconditional} with slot $-D$ gives
+\begin{equation}\label{ph:fpssplit}
+      \Delta_I\le 2I(D;U\mid W)+2I(D;D+U\mid W)
+                       +C_k 2^h K/\lambda_{h-1}.
+\end{equation}
+The two information terms satisfy the exact identities
+\begin{align*}
+  I(D;U\mid W)&= i_{I_1}-i_I+I(D;U\mid D+V),\\
+  I(D;D+U\mid W)&= i_{I_0}-i_I+I(D;V\mid D+U).
+\end{align*}
+For instance $(U,W)$ and $(U,D+V)$ determine one another,
+as do $(D+U,W)$ and $(D+U,V)$. The last terms in these
+identities are bounded by $I((D,V);U)$ and $I((D,U);V)$
+respectively. Both are at most $C_k 2^h K$ by the local
+product comparison following \eqref{ph:fpslocalb}, since
+$D,U,V$ are functions of disjoint blocks under that reference.
+Substituting into \eqref{ph:fpssplit} gives
+\[
+       2\Delta_{I_0}+2\Delta_{I_1}
+                       \le3\Delta_I+C_k 2^h K/\lambda_{h-1}.
+\]
+Thus if $\bar\Delta_h$ denotes the mean over height $h$,
+\[
+       \bar\Delta_{h-1}\le\tfrac34\bar\Delta_h
+                              +C_k 2^h K/\lambda_{h-1}.
+\]
+The total cost in the bound for $\bar\Delta_0$ is at most
+\[
+ C_k K\sum_{h=1}^r
+       \frac{(3/4)^{h-1}2^h}{\lambda_{h-1}}
+                       \ll_k K(3/2)^r ,
+\]
+since the summands increase with ratio $9/8$.
+Use $\bar\Delta_r\le H(D)$ and \eqref{ph:fpsleaf}
+at the other end to obtain
+\[
+       (1-(3/4)^r)H(D)
+                 \le 2(m(b)-m(a))+C_k K(3/2)^r .
+\]
+Together with \eqref{ph:fpsD} and the definitions of $b,K$
+this proves
+\begin{equation}\label{ph:fpsrec}
+  m(a)\le \frac{m(2(1+\epsilon)a)}{2-(3/4)^r}
+        +C_k(3/2)^r\big(J+a+\log(2/\epsilon)\big).
+\end{equation}
+
+\subsection{A finite number of levels}
+
+Fix $j\ge1$ and use \eqref{ph:fpsrec} successively with
+$\epsilon_i=(i+2)^{-2}$ for $i=1,\ldots,j$.
+Take $r_i$ the least positive integer with
+\[
+                     (4/3)^{r_i}\ge\min(i^2,j).
+\]
+Then $\sum_{i=1}^j(3/4)^{r_i}$ is bounded absolutely by
+$\sum_{i\ge1}i^{-2}+1$. Consequently the product of the
+first $i$ coefficients of the recursive term is $O(2^{-i})$.
+The threshold after $i$ steps is $O(2^i a)$ since
+$\sum_i\epsilon_i<\infty$. Also
+\[
+              (3/2)^{r_i}\ll \min(i^2,j)^{\kappa-1}
+\]
+because $\log_{4/3}(3/2)=\kappa-1$.
+The terms in $J+\log(2/\epsilon_i)$ therefore cost
+$O_k(J)$ in total, by summability of a polynomial times
+$2^{-i}$. The terms in the threshold cost
+$O_k(a j^\kappa)$. Apply \eqref{ph:sampleterminal}
+to the last term to get
+\[
+                  m(a)\le C_k(J+j^\kappa a+2^{-j}L).
+\]
+This proves \eqref{ph:fpslevel} for the base laws by
+the sampling comparison.
+
+For $s\ge C'_k j^\kappa$, integration of that bound gives
+\[
+  N\int_\Omega|\widehat\mu(\xi)|^{2s}\,d\xi
+      =2s\int_0^\infty e^{-2sa}N|\Gamma_a|\,da
+      \le 2\exp\big(C_k(J+2^{-j}L)\big).
+\]
+The integral on the left is unchanged by invertible affine
+images. Convexity gives the same estimate for mixtures,
+and H\"older permits different input laws in the moment
+of their convolution. Taking $s=\lceil C'_k j^\kappa\rceil$
+in the resulting single-law estimate and using Markov gives
+\eqref{ph:fpslevel} for all the stated mixtures as well.
+Taking $j$ comparable to $s^\alpha$ with a sufficiently
+small constant gives \eqref{ph:fpsmoment} by Parseval.
+For bounded $s$ use \eqref{ph:fpsatom}, which also holds
+for all the mixtures.
+
+For \eqref{ph:fpspoint}, at the indicated length the
+moment estimate for $\lfloor s/4\rfloor$ factors has
+right side $O_k(J)$ after increasing constants. In Fourier
+inversion split off two such blocks and apply
+Cauchy--Schwarz. Using the character gap on the remaining
+factors bounds the relative error by
+\[
+               (P/N)\exp\big(O_k(J)-(s/2)e^{-C_kJ}\big).
+\]
+Since $P/N\le8$ and $J\ge1$, increasing the constants in
+\eqref{ph:fpspoint} proves the claim.
+
+For example, for a uniform base law on $Y$ and a finite
+set $B$ of size at most $N$, let $R=\log(N/\#B)$.
+Writing $\mu_B$ for its uniform probability, Jensen under
+the measure on $\Omega$ with density
+$(\#B)|\widehat\mu_B|^2$ gives
+\[
+        \big((\#B)\|\mu*\mu_B\|_2^2\big)^s
+                      \le(\#B)\|\mu^{*s}\|_2^2 .
+\]
+If $R\ge C_k J$ then taking
+$s=\lceil C_k'(\log(2+L/R))^\kappa\rceil$ bounds the
+right side by $e^{-R/2}$. The resulting mixed collision
+bound is
+\[
+       (\#B)\|\mu*\mu_B\|_2^2
+           \le\exp\left(-\frac{c_kR}{(\log(2+L/R))^\kappa}\right).
+\]
+The argument concerns mixed collisions and long additive
+sums. A direct estimate of the required progression count
+in a near-extremal set remains a separate problem.

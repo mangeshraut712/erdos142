@@ -1,0 +1,366 @@
+\section{Repeated sums of large progression-free sets}
+\label{pf:sec}
+
+There is a quantitative form of dispersion which holds through
+\emph{every} interval length. Write
+\[
+ L=\log(N/r_k(N)),\qquad \gamma=1/\lceil\log_2 k\rceil,\qquad
+ \beta=\log_2(3/2),\qquad \theta=(1+\beta)^{-1}=\log_3 2 .
+\]
+Here $k\ge3$ is fixed. Our measures are probability \emph{masses},
+and all norms and convolutions use counting measure. The ambient
+group is either $\mathbb Z$ or $\mathbb Z/P\mathbb Z$ with $P\ge 2N-1$.
+Use $\mu_A$ for the uniform law on $A$ and put
+$\widehat p(\xi)=\sum_x p(x)\exp(2\pi i x\xi)$ at a character $\xi$.
+
+\begin{theorem}\label{pf:main}
+Suppose $A\subset[0,N)$ is nonempty and free, and
+$|A|\ge e^{-H}r_k(N)$ with $H\ge0$. For every integer $t\ge1$,
+$j=\lfloor\log_2 t\rfloor$, $Z=(2/3)^j L$, one has
+\begin{equation}\label{pf:rec}
+ \log\big(N\|\mu_A^{*t}\|_2^2\big)
+       \le Z+O_k\big(1+H+Z^\gamma\big).
+\end{equation}
+The same conclusion holds for a probability mixture of translations
+and invertible dilations of such laws, allowing the underlying set
+to change, and for sums of $t$ independent variables with possibly
+different such mixtures.
+
+If $P=2N+1$ and $|A|\ge r_k(\lfloor N/2\rfloor)+\kappa r_k(N)$
+for fixed $\kappa>0$, there are $c,C>0$ depending only on $k,\kappa$
+such that
+\begin{equation}\label{pf:mix}
+ \max_z\big|P\mu_A^{*t}(z)-1\big|
+     \le \exp(-ct),\qquad t\ge C(1+L)^\theta
+\end{equation}
+for all sufficiently large $N$. This also holds with a distinct
+such mixture in each slot if the same size requirement holds
+in each component.
+\end{theorem}
+
+The first assertion applies to sets of an arbitrary fixed fraction
+of $r_k(N)$. They might be contained in one residue class.
+The second requires a stronger size hypothesis. This includes
+maximizers, by the elementary growth comparison below.
+The logarithmic exponent $\theta=0.630929\ldots$ in the sufficient
+number of summands improves a direct use of a gap at individual
+frequencies, which gives order $L$. It concerns the uniformity of
+the counts of representations. Mere coverage admits other arguments.
+
+\subsection{An inverse estimate for a probability law}
+
+The earlier weighted path estimate for sets \cite{weightedpaths}
+uses a capacity constraint and variation of a fourth moment.
+We need to allow probability masses highly nonuniform on their
+support. We sum the cost of choosing a translate with respect to
+\emph{counting} measure, and charge the second endpoint with one
+inverse density. These choices give the following cubic bound on
+the absolute size of a sumset.
+
+\begin{lemma}\label{pf:extract}
+Let $p$ be a finitely supported probability on an abelian group.
+Write
+\[
+ m=1/\|p\|_2^2,\qquad
+ \alpha=m\|p*p\|_2^2 .
+\]
+There exists a set $S\subseteq\operatorname{supp}p$ with
+\[
+        p(S)\ge\alpha/16,\qquad
+        |S+S|\le 2^{20}m\alpha^{-3}p(S).
+\]
+\end{lemma}
+
+\begin{proof}
+Put $f=mp$, so $\sum f=\sum f^2=m$. For nonnegative finitely
+supported $h$ put
+\[
+  r_h=h*h,\quad Q(h)=\sum_s r_h(s)^2,\quad
+  q_h(y)=\sum_x h(x)r_h(y+x).
+\]
+Then $Q(f)=\alpha m^3$, $0<\alpha\le1$ by contraction, and
+$\sum h q_h=Q(h)$. We will use
+\begin{equation}\label{pf:holder}
+     \sum h q_f\le Q(h)^{1/4}Q(f)^{3/4}.
+\end{equation}
+Indeed the left hand side is $\langle h*f,f*f\rangle$.
+The squared norm of $h*f$ is the inner product of the two
+difference convolutions of $h$ and $f$, with squared norms
+$Q(h),Q(f)$, by rearrangement. Two applications of
+Cauchy--Schwarz suffice.
+
+Use the functions and sets
+\[
+ \begin{gathered} g=r_f/m,\qquad
+ U=\{x:f(x)>0,\ q_f(x)\ge\alpha m^2/2\},\\
+ h_c(x)={\bf1}_U(x) f(x)g(x+c),\quad b_c=m^{-1}\sum_x h_c(x).
+ \end{gathered}
+\]
+We have $0\le g\le1$ by Cauchy--Schwarz and
+$\sum g^2=\alpha m$. The following weights use \emph{all} group
+elements $v$:
+\[
+ \omega(x,y)=\frac1m\sum_v g(x+v)^2g(y+v)^2,\qquad
+ V_c=\sum_{x,y\in\operatorname{supp} h_c}
+       \frac{h_c(x)^2h_c(y)^2}{f(y)\omega(x,y)} .
+\]
+All denominators in this last sum are positive, by taking $v=c$.
+For every fixed pair in $U^2$, summing its cost over $c$ and
+dividing by $m$ gives at most $f(x)^2 f(y)$, by the definition of
+$\omega$. Also the $q_f$ mass lost outside $U$, weighted by $f$,
+is at most $\alpha m^3/2$. Thus
+\[
+  \frac1m\sum_c V_c\le m^2,\qquad
+  \frac1m\sum_c f(c)b_c=\frac{1}{m^3}\sum_{x\in U} f(x)q_f(x)
+      \ge\alpha/2 .
+\]
+The second sum with $b_c\ge\alpha/4$ retained is at least
+$\alpha/4$. Since $\sum f^{4/3}\le m$ by interpolation, H\"older's
+inequality gives
+\[
+    \frac1m\sum_{c:\,b_c\ge\alpha/4}b_c^4\ge(\alpha/4)^4 .
+\]
+Hence we may choose a $c$ with
+\begin{equation}\label{pf:select}
+     b=b_c\ge\alpha/4,\qquad V=V_c\le (4b/\alpha)^4 m^2 .
+\end{equation}
+All sums have finite support, including the sum over $c$.
+
+Let $B=bm/2$. Minimize $Q(h)$ under $0\le h\le h_c$ and
+$\sum h=B$. This is feasible and compact. Write $Q=Q(h)>0$,
+$u=h_c-h$. Equation \eqref{pf:holder} and the support constraint
+give
+\[
+       Q\ge \frac{(B\alpha m^2/2)^4}{Q(f)^3}
+         =\alpha(b/4)^4m^3.
+\]
+At every $y$ with $u(y)>0$ we have $q_h(y)\ge Q/B$.
+In fact the partial derivative of $Q$ at coordinate $y$ is
+$4q_h(y)$. Transferring mass from any occupied $x$ to such a
+$y$ gives $q_h(y)\ge q_h(x)$, including equality when $x=y$.
+Average using $h(x)/B$.
+
+For $y$ with $u(y)>0$ put
+$V_y'=\sum_{x\in\operatorname{supp}h} h(x)^2/\omega(x,y)$.
+Then $\sum_y u(y)^2 V_y'/f(y)\le V$ on these sites.
+For $0<z\le1$ retain in $S_z$ those satisfying both
+\[
+      u(y)V_y'/f(y)\le 4V/B,\qquad u(y)/f(y)\ge z .
+\]
+The $u$ mass lost at the first test is at most $B/4$.
+As $\sum u=B$ and $u\le f$, we obtain
+\[
+          \int_0^1 p(S_z)\,dz\ge 3B/(4m)=3b/8 .
+\]
+The levels with $p(S_z)\ge b/4$ contribute at least $b/8$.
+Every site retained at level $z$ has $V_y'\le4V/(Bz)$.
+
+Finally set
+\[
+ W(w)=\sum_{s-d+e=w}r_h(s)^2g(d)^2g(e)^2,\qquad
+ \sum_w W(w)=Q\alpha^2m^2 .
+\]
+For $y,y'\in S_z$, use in $W(y+y')$ the triples
+$(s,d,e)=(y+x,x+v,y'+v)$ over $x\in\operatorname{supp} h$ and
+all $v$. They are distinct, since the first two coordinates
+recover $x,v$. Cauchy--Schwarz gives
+\[
+ W(y+y')\ge m\sum_{x\in\operatorname{supp}h}
+                     r_h(y+x)^2\omega(x,y')
+      \ge \frac{m q_h(y)^2}{V_{y'}'}
+      \ge \frac{m Q^2 z}{4 B V} .
+\]
+Each sum $w$ is therefore counted only for $z\le 4BV W(w)/(mQ^2)$.
+Summing the lengths of these intervals gives
+\[
+        \int_0^1|S_z+S_z|\,dz\le 4BV\alpha^2m/Q.
+\]
+Some level $S=S_z$ with $p(S)\ge b/4\ge\alpha/16$ satisfies
+\[
+ \frac{|S+S|}{p(S)}\le\frac{32 B V\alpha^2 m}{Q b}
+       \le 2^{20} m\alpha^{-3},
+\]
+as asserted.
+\end{proof}
+
+\subsection{Transferring the extracted set back to the interval}
+
+We include the two input comparisons. First, a nonempty finite free
+$T\subset\mathbb Z$ satisfies
+\begin{equation}\label{pf:project}
+                   r_k(5|T+T|)\ge |T|/2 .
+\end{equation}
+Put $s=5|T+T|$. For independent uniform $a,b\in\mathbb R/\mathbb Z$
+use bins $j_x=\lfloor s\{ax+b\}\rfloor$ and write
+$w_x=s\{ax+b\}-j_x$. Distinct sites have independent uniform
+images on the circle, so the mean number of collisions is at most
+$\binom{|T|}2/s$. For a possible sum $v\in T+T$ and center
+$y\in T$ with $v\ne2y$, mark $y$ when
+\[
+   sa(v-2y)\ \bmod s\ \in [-2w_y,2-2w_y)\ \bmod s .
+\]
+This costs at most $2/s$ in probability since $w_y$ is independent
+of $a$. After deleting marked sites and keeping just one per bin,
+a nonconstant progression of bins would have distinct original
+sites. Some consecutive triple has original sum $v\ne2y$ at its
+ends, since otherwise the sites form a progression. The bin
+equation for that triple gives the marking test, a contradiction.
+The total expected loss is at most $|T|/2$ as $|T+T|\ge |T|$.
+This proves \eqref{pf:project}.
+
+Second, the separated digit product gives
+$r_k(2ab)\ge r_k(a)r_k(b)$ for positive integers $a,b$.
+Take $x+2ay$ on two free sets inside $[0,a)$ and $[0,b)$.
+Reduction forces the consecutive second differences of the low
+digits to vanish. Both digit words must then be constant. We also
+use the elementary iterated sphere bound
+\begin{equation}\label{pf:sphere}
+       \log(q/r_k(q))\ll_k(1+\log q)^\gamma
+\end{equation}
+of the earlier small-set paper \cite{small}. To recall the induction,
+take $s=\lceil\log_2 k\rceil$. For $2\le j\le s$ exclude all
+nonconstant polynomial words of length $k$ and degree at most
+$D=2^{s-j}$, allowing repeated entries. On an interval of length
+$q$ use $d=\lceil(\log q)^{1/j}\rceil$ digits in $[0,u)$ in base
+$2^{D+1}u$, $u=\lfloor q^{1/d}/2^{D+1}\rfloor$. Work at large
+$q$, absorbing bounded lengths into constants. Consecutive differences
+of order $D+1$ vanish separately in each digit by reduction.
+A varying digit then makes the sum of squares a nonconstant
+polynomial of degree at most $2D<k$, by positivity of the leading
+coefficient at the highest degree. There are at most $R=du^2+1$
+possible heights. For $j=2$ retain one most frequent height, and
+otherwise a translate of the set at $j-1$ on $R$ sites retaining
+at least half its density, by averaging. Since
+$\log R=O_k((\log q)^{1-1/j})$, the total log loss, including the
+digit restriction, is $O_k((\log q)^{1/j})$. This proves
+\eqref{pf:sphere} at $j=s$.
+
+Suppose now that $p$ is a finite mixture as in the theorem, with
+any further independent finitely supported shift. For the following
+argument it suffices that one summand has this mixture law.
+Some component places mass at least $w=p(S)$ in the set $S$ of
+Lemma~\ref{pf:extract}. Undo its translation and dilation. There
+results a free subset $T\subset[0,N)$ satisfying
+\[
+    |T|\ge w e^{-H} r_k(N),\qquad
+    D=|T+T|\le 2^{20}m\alpha^{-3} w .
+\]
+The sumset of $T$ is taken in the integers. The cyclic comparison
+is valid since reduction is injective on $[0,2N-2]$.
+
+For $D\le N/10$ put $q=\lfloor N/(10D)\rfloor$.
+By \eqref{pf:project} and the digit product,
+$r_k(q)\le 2 e^H/w$. Write $u=\log(1/\alpha)$.
+First \eqref{pf:sphere} gives $\log q=O_k(1+H+u)$ since
+$w\ge\alpha/16$, then
+$\log q\le H+\log(1/w)+O_k((1+H+u)^\gamma)$.
+Using $N\le20qD$, the terms in $\log w$ cancel to give
+\begin{equation}\label{pf:step}
+       \log(N/m)\le 3u+H+O_k((1+H+u)^\gamma).
+\end{equation}
+When $D>N/10$ the estimate follows directly from the upper bound
+on $D$. Here it is essential that the extracted sumset bound
+retains its factor $w$. Simply using $w\le1$ there and
+$w\ge\alpha/16$ in the size estimate would give coefficient four.
+
+\subsection{Iteration and the mixing estimate}
+
+Let $\mu$ be a mixture as above. Apply \eqref{pf:step} with
+$p=\mu^{*2^j}$ and put
+$X_j=\max\{0,\log(N\|p\|_2^2)\}$. Contraction gives
+$X_{j+1}\le X_j$. When $X_{j+1}>0$, $u=X_j-X_{j+1}\le X_j$.
+Thus, writing $a=2/3$ and $D_0=1+H$, we have
+\[
+ X_0\le L+H,\qquad
+ X_{j+1}\le a X_j+C_k(D_0+X_j^\gamma).
+\]
+The same inequality is valid when $X_{j+1}=0$. Induction yields
+\[
+ X_j\le Z_j+M_k(D_0+Z_j^\gamma),\qquad Z_j=a^jL .
+\]
+Indeed $X_j^\gamma\le(1+2M_k^\gamma)(D_0+Z_j^\gamma)$ by
+subadditivity of the power, and $M_k$ can be chosen so that
+$M_k\min(1-a,a^\gamma-a)\ge C_k(2+2M_k^\gamma)$, increasing it
+also to be at least one. Contraction gives \eqref{pf:rec} at
+all intermediate lengths. For $t$ different summands with
+laws $\mu_i$, integrate $\prod_{i=1}^t|\widehat\mu_i|^2$
+against probability measure on the dual group. H\"older followed
+by Parseval bounds this by the geometric mean of
+$\|\mu_i^{*t}\|_2^2$, proving the heterogeneous assertion.
+Finite mixtures suffice by approximation in total variation.
+
+Here are details for the size condition in the second assertion.
+Write $R_j=r_k(jM)$ for $M$ a positive integer.
+The four collections of intervals
+\[
+ \begin{array}{ll}
+ [0,2),[4,6),[15,24) & [0,2),[5,8),[16,24)\\
+ {}[0,4),[14,24) & [0,8),[16,24)
+ \end{array}
+\]
+may all be scaled by $M$. In each collection every arithmetic
+triple stays in one interval. The adjacent gaps are at least
+the lengths of both adjacent intervals, and in the first two
+collections the minimum sum across the outside intervals exceeds
+twice any site in the middle interval. Thus each collection
+permits independent placement of free sets. Weight the four
+resulting inequalities by $1,1,3,1$ in row order, to get
+\[
+       6 R_{24}\ge 3(R_{10}+R_2)+(R_9+R_3)+3(R_8+R_4)
+                 \ge 7R_{12}.
+\]
+Taking $M=\lfloor N/24\rfloor$ costs $O(1)$ sites by rounding.
+In particular a maximizing set meets the hypothesis for every
+fixed $\kappa<1/7$ once $N$ is sufficiently large.
+
+Under that hypothesis there is a uniform $c_0=c_0(k,\kappa)>0$
+with
+\begin{equation}\label{pf:char}
+        1-|\widehat\mu_A(\xi)|\ge
+          c_0\min(1,N^2\|\xi\|_{\mathbb R/\mathbb Z}^2)
+          \qquad(\xi\in\mathbb R/\mathbb Z)
+\end{equation}
+for all large $N$. We give the argument, based on the modulus
+comparison of the earlier notes. Put
+$\delta=1-|\widehat\mu_A(\xi)|$. For each integer $q$ in
+$[N/3,N/2]$, take a maximal matching in $A$ of collision pairs
+modulo $q$ or $k$-tuples projecting to a nonconstant ordinary
+progression in $[0,q)$. The remaining sites project injectively
+to a free set. There are at least $\kappa r_k(N)/k$ disjoint
+configurations. Each yields a signed integer $d$ with
+$0<|d|<2N$ divisible by $q$, using a pair difference or a nonzero
+consecutive second difference. Thus $|d|/q$ divides $60$.
+
+The sum over $A$ of squared distances from the phases
+$\exp(2\pi i x\xi)$ to the direction of their mean is
+$2|A|\delta$, with an arbitrary direction at zero mean.
+Telescoping within each configuration and using
+$|1-e^{2\pi i v}|\ge4\|v\|_{\mathbb R/\mathbb Z}$ gives
+$\|60 q\xi\|_{\mathbb R/\mathbb Z}\ll_{k,\kappa}\sqrt\delta$
+for every such $q$. Indeed the error for $d$ uses coefficients
+with sum of squares at most six, and passing to $60q$ multiplies
+it by at most $60$. If $\delta$ is sufficiently small,
+representatives of all $60q\xi$ lie in $(-1/8,1/8)$. Their
+successive differences are then identical, proving
+$N|\xi-v/60|\ll_{k,\kappa}\sqrt\delta$ for some integer $v$,
+with a suitable lift of $\xi$. If $v/60$ is nonintegral, no
+residue modulo its reduced denominator has more than
+$r_k(\lfloor N/2\rfloor)+1$ sites of $A$. At most one root has
+angular distance strictly less than $\pi/60$ from the direction
+of the mean. This bounds $|\widehat\mu_A(v/60)|$ away from one,
+a contradiction for sufficiently small $\delta$ by the
+$2\pi N$ Lipschitz bound. Thus $v/60$ must be integral. This
+proves \eqref{pf:char}, including the case of larger $\delta$
+by adjusting $c_0$.
+
+At $P=2N+1$ this gives a uniform gap at nonzero characters,
+preserved by the allowed mixtures. In Fourier inversion for the
+sum of $t$ variables use $\lfloor t/2\rfloor$ factors for the
+gap, and H\"older and \eqref{pf:rec} on the remaining factors
+with power $2\lfloor t/4\rfloor$. We can discard excess factors
+of modulus at most one. The relative pointwise error is bounded by
+\[
+    \exp\big(-c_1t+O_{k,\kappa}(1+L/t^\beta)\big)
+\]
+for $t\ge8$, since $P/N$ is bounded. Choosing $C$ sufficiently
+large proves \eqref{pf:mix} and finishes Theorem~\ref{pf:main}.

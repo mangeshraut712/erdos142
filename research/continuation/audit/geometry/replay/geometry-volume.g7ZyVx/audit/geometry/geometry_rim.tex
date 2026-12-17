@@ -1,0 +1,1170 @@
+\section{Three-term progressions from signed torus coordinates}
+\label{geom:main}
+
+\begin{theorem}\label{geom:mainrate}
+Put $\lambda=562123/10^6$. For every sufficiently large $N$,
+\[
+ r_3(N)\ge N\exp\big(-\sqrt{8\log(1/\lambda)}\sqrt{\log N}\big),
+ \qquad
+ 2.1466897154<\sqrt{8\log(1/\lambda)}<2.1466897155 .
+\]
+\end{theorem}
+
+We give one construction and its finite comparison. We use
+the torus method of the earlier manuscript CE,
+\emph{\texttt{envelopes.tex}}, including its envelope ordering,
+31 original linear forms and profile quadrature.
+Two different recurrent inputs allow us to keep negative
+coordinates in the construction. A translation, a moving plane and two short exclusions
+at the edges of the terminal set rule out mixed midpoints.
+On an interval of the terminal projection seven different
+choices of lifts can then be retained.
+
+\subsection{Sets and representatives}
+
+Write $\mathbb T=\mathbb R/4\mathbb Z$ with measure $dt/4$.
+Each family $B_j(v)\subset\mathbb T^j$, $-1\le v\le1$,
+will have nonnegative potentials $f_v$ such that for real
+indices $v_x+v_z=2v_y$ and a modular midpoint $x+z=2y$
+of points in the corresponding members,
+\begin{equation}\label{geom:mainconvex}
+ f_{v_x}(x)+f_{v_z}(z)-2f_{v_y}(y)\ge\|x-z\|_{\rm tor}^2 .
+\end{equation}
+Use shortest coordinate distances and include equal endpoints.
+On the specified representatives of the last coordinate $w$
+require also that $w_x+w_z=4+2w_y$ be impossible. Call this
+equation a positive wrap. The unrestricted sets $F_j$ need
+only \eqref{geom:mainconvex} for a single member.
+All constructions are Borel. Potential bounds uniform in the
+parameters will grow at most exponentially in $j$.
+
+List coordinates from outside to inside, starting with the
+last. Our three cuts are
+\[
+ W(v,w)=0.510+1.5w-0.1v,\qquad V(w)=0.564+1.414w,\qquad
+ U(w)=0.676+1.169w .
+\]
+Put $e=10^{-18}$, $\gamma=10^{-9}$, $C=1.886$.
+We use three recurrent families $T_j,P_j,Z_j$. They have
+outer representatives $0\le w<3$ except that $P_j$ also
+allows $-0.41<w<0$. The notation for an input at $t$ means
+the slice on that representative of its last coordinate.
+
+\paragraph{Initial dimensions.}
+Take $F_j=[0,2)^j$ through $j=4$ with potential twice the
+sum of squares. Start $T_2=P_2=Z_2$ by CE~(3) with cut
+$0.5+w$, constant one-dimensional input $[0,2)$ and
+the singleton zero-dimensional free input. In dimension
+three use CE~(3) with cuts $W,V$ on $(T_2,F_1)$ to give
+$T_3=P_3,Z_3$, respectively. These are the ordinary rules
+of CE, without signed additions, using the low upper
+cut clipped at two. Their midpoint proof uses the
+concavity of this clipped cut and the raw affine cut at
+a high endpoint, as in CE, \S\S2 and 4.
+
+\paragraph{Recurrent families in dimension $j\ge4$.}
+Write $w,t,s,a,b$ for the successive coordinates when present.
+Use cut $c=W$ for $T_j,P_j$ and $c=V$ for $Z_j$, suppressing
+the first argument of $V$. The high part of each family has
+$1+e\le w<3$. All remaining coordinates together belong
+to $P_{j-1}(w-2)$, with $t\ge c(v,w-2)$.
+
+At $0\le w<1$ put $h=2-c(v,w)$. Use lifts
+$t\equiv\tau$ or $\tau+2\pmod4$ and require $|\tau-1|\ge e$.
+For $Z_j$, and for the other two families at $h\ge0.114$,
+use
+\begin{equation}\label{geom:mainwindow}
+         c(v,w)-1\le\tau<c(v,w)
+\end{equation}
+on both lifts. Only from $j=10$ are $\tau<0$ allowed,
+and then require $\tau\le-e$. For $T_j,P_j$ at $h<0.114$
+use instead
+\begin{equation}\label{geom:mainoffset}
+ \begin{aligned}
+ t&=\tau,   &0.772+h+\gamma&\le\tau<C,\\
+ t&=2+\tau, &1-h&\le\tau<C.
+ \end{aligned}
+\end{equation}
+Divide $[-0.110,0.114)$ into intervals of length $\gamma$.
+For $T_j,P_j$ discard the low slices where $h$ lies within
+$10^{-22}$ of a dividing point, including the outside ends
+and both sides of each dividing point. At fixed $v,w$
+the window determines the real $\tau$ and the lift uniquely.
+
+For $\tau<0$ take the input $P_{j-1}(w)$ at $\tau$, and for
+$0\le\tau<1$ take $T_{j-1}(w)$ at $\tau$. At $\tau>1$ use
+the free input $F_{j-2}$ in $T_j,Z_j$. In $P_j$ use $F_{j-2}$
+on the upper lift and its subset $F_{j-2}^{(\tau)}$ defined
+below on the lower lift. On both of these free lifts in $P_j$
+translate the last coordinate $s_0$ of the input to
+$s\equiv s_0+d(\tau)\pmod4$, where
+\begin{equation}\label{geom:maind}
+     d(t)=1.5(t-C)+0.410,\quad A(t)=2.15t-2.9185,\quad
+     \delta_0(t)=(d(t)-0.140)_+ .
+\end{equation}
+
+In $P_j(v)$ only, also allow $w<0$ with
+$0\le\tau<W(v,w)$, the same two lifts, and the input
+$T_{j-1}(w)$ at $\tau$. Necessarily $w>-0.41$ and
+$\tau<0.610$. Use the whole part $\tau\ge0.443$.
+Starting at $j=9$ include $\tau<0.443$ subject to the
+following conditions on the residues $\sigma,\eta,\phi$
+of $s,a,b$ in $[0,2)$. Put
+\[
+      \psi_*(y)=\max\left(0.444+1.5 y,\frac{1423+4300y}{3000}\right).
+\]
+Require
+\begin{equation}\label{geom:mainnegative}
+ \begin{aligned}
+ 0.070&\le\sigma<\min(1,0.4955+1.5\tau),&
+ \eta&<W(\tau,\sigma),\\
+ \phi&<\min(W(\sigma,\eta),\psi_*(\eta))&&\text{if }\eta<1 .
+ \end{aligned}
+\end{equation}
+Only the last inequality is conditional. These projections
+use ordinary nonnegative representatives. Indeed a negative
+representative $t'$ in \eqref{geom:mainwindow} has residue
+$t'+2\ge c+1$ for its cut $c$, exceeding both $c$ and one.
+
+\paragraph{The unrestricted set in dimension $j\ge5$.}
+For this construction alone use $w,t,s$ as outer coordinates
+and $r,a,\sigma$ for their low projections. Write
+$D(a)=(V(a)-1)_+$, $\nu=10^{-6}$. In the high part $H$
+take $w=2+b$, $1+e\le w<3$ and the input $Z_{j-1}(b)$
+at $v=t\ge U(b)$. When $v<1$ write $\sigma$ for its real
+projected coordinate of $s$ in \eqref{geom:mainwindow}.
+If also $b\ge-1/2$, retain only
+\begin{equation}\label{geom:maingate}
+ \sigma\ge D(v)+J(b,v),\qquad
+ J(b,v)=\big(0.055-0.65D(v)-0.28(v-U(b))\big)_+ .
+\end{equation}
+This excludes all negative $\sigma$ there.
+
+The other part $Y$ has $0\le r<1$ and uses
+\[
+  U(r)-1\le a<U(r),\qquad a\ge0,\qquad |a-1|\ge e .
+\]
+At $a>1$ take the input $F_{j-2}$. At $a<1$ use $Z_{j-1}(r)$
+at $a$ with its real projection $\sigma$ of $s$. Allow the
+nonnegative projections and precisely the following signed
+interval among negative ones,
+\begin{equation}\label{geom:mainterminal}
+     \ell(a)\le\sigma<-2\nu,\qquad
+     \ell(a)=\max(-0.218,V(a)-1+2\nu).
+\end{equation}
+There is no signed input here before $j=11$.
+Put $h_0=1+a-U(r)$ and, for $a<1$, $q=V(a)-\sigma$.
+The knots $(y,z)$ for a function $g$ are
+\[
+\begin{array}{c|rrrrrr}
+1000y&500&505&520&535&540&555\\
+1000z&159&151&130&111&105&88\\ \hline
+1000y&565&580&600&620&640&645\\
+1000z&77&61&41&22&4&0
+\end{array}
+\]
+Interpolate $g$ linearly and extend by zero on the right.
+For $r<1/2$ put $B(r)=\min_{(y,z)}(y-r+2rz)/(y+r)$.
+Use the original 31 real forms $A_0+B_0r+C_0a$ of CE,
+\S3, for the deletion
+\[
+ H_0(r,a)=\max(0,\max(A_0+B_0r+C_0a-D(a))).
+\]
+For additions use Table~\ref{cl:planes}. At its knots $p$
+put $R_p(r,a)=\max(A_0+B_0r+C_0a)$ over its rows and
+$E_p=\max(D,R_p)$. Interpolate the values $E_p$ linearly
+in $p$, keeping convexity in $(r,a)$.
+
+The four parts of $Y$ are as follows.
+\begin{itemize}
+\item In $L$ take $w=r$, $t=a$ or $2+a$. At $r\ge1/2$
+require $h_0\ge g(r)$ and, when $a<1$,
+$\sigma\ge D(a)+H_0(r,a)$.
+\item In $Q$ take $w=2+r$, $r<1/2$, $t=a<1$ and
+$h_0\le B(r)-e$.
+\item In $Q_+,Q'$ take $w=2+r$, $r,a<1/2$, $\sigma<1$.
+In $Q_+$ use $t=a$, $h_0\ge B(r)$, $E_0(r,a)\ge\sigma+\nu$.
+In $Q'$ use $t=2+a$, $s\equiv\sigma\pmod4$ and require
+$E_p(r,a)\ge\sigma+\nu$, $p\ge q/2+\nu$ for some
+$p\in[0,1/2]$.
+\end{itemize}
+Keep both lifts of $s$ where available except in $Q'$.
+The pieces are disjoint. At $w=2+r$, $t=a$ lies below the
+high threshold, and $t=2+a$ in $Q'$ would in $H$ require
+$V(a)\le s<3$, incompatible with the indicated lift.
+The feasibility condition in $Q'$ is piecewise affine in
+one parameter and gives a Borel set.
+
+Define $F_j=H\cup Y$. For $1<t<C$ let $F_j^{(t)}$ be the
+subset obtained by the following restrictions. Drop
+$Q_+,Q'$. Write $s_0,a_x$ for the first two outer
+coordinates of $F_j$, before the translation
+\eqref{geom:maind}. Require
+\begin{equation}\label{geom:mainclip}
+\begin{aligned}
+    s_0&<1-\delta_0(t) &&\text{in }L,\\
+    s_0&<3-\delta_0(t) &&\text{in }H,\\
+    a_x&\ge A(t)+1.5(s_0-2) &&\text{in }H,Q .
+\end{aligned}
+\end{equation}
+The two edges removed have width at most $0.270$.
+For $j\le4$ set $F_j^{(t)}=F_j$.
+
+\subsection{Excluding a positive wrap}
+
+We use a simple observation. If $u,v<3$, $y\ge0$ and
+$u+v>2y$ with $u+v\equiv2y\pmod4$, then
+\begin{equation}\label{geom:maincarry}
+             u+v=4+2y,\qquad u,v>1,\qquad y<1.
+\end{equation}
+
+\begin{lemma}\label{geom:mainwrap}
+The recurrent families exclude positive wraps, assuming
+this property in earlier dimensions.
+\end{lemma}
+\begin{proof}
+In such a wrap the center is low. With two high endpoints
+the indices $w_x-2,w_y,w_z-2$ have real midpoint $w_y$,
+and affinity gives
+\[
+   2\tau_y<2c(v_y,w_y)\le t_x+t_z<6<8+2\tau_y .
+\]
+Hence $t_x+t_z=4+2\tau_y$. If $\tau_y<0$, the endpoints
+and projected center lie in $P_{j-1}$, violating its
+exclusion. For $\tau_y\ge0$ use \eqref{geom:maincarry}.
+Both endpoint coordinates exceed one, where $P_{j-1}$
+and $T_{j-1}$ agree. Now use $T_{j-1}$ at the center.
+Two low endpoints have sum below two, too small for a wrap.
+
+Let $x$ be low and $z$ high. A positive wrap requires
+$w_y<0$, hence the family is $P_j$. Abbreviate the
+projections at $y$ by $\tau,\sigma,\eta,\phi$.
+We have
+\[
+ W(v_x,w_x)+W(v_z,w_z-2)=2W(v_y,w_y)+3 .
+\]
+On the upper lift $W(v_x,w_x)+1\le t_x<C+2$, so
+$4+2\tau<t_x+t_z<8+2\tau$, impossible.
+On the lower lift $W(v_x,w_x)-1.45\le t_x<C$ even
+in \eqref{geom:mainoffset}. Thus \eqref{geom:maincarry}
+forces
+\[
+ t_x+t_z=4+2\tau,\qquad
+ 1+2\tau<t_x<C,\qquad \tau<0.443.
+\]
+In particular $j\ge9$ and we have
+\eqref{geom:mainnegative}. The input at $x$ is the
+translation of $F_{j-2}^{(t_x)}$.
+
+Write $t=t_x$ and
+$u=\sigma-d(t)/2$, so $2u\ge-\delta_0(t)$.
+Undoing the translation gives $s_0+s_z\equiv2u\pmod4$.
+Since $t_z>1$ its high input gives
+\[
+ s_z\ge W(w_z-2,t_z-2)>0.581+3\tau+1.5(C-t)>2u .
+\]
+Hence $2u<s_0+s_z<6<8+2u$, forcing $s_0+s_z=4+2u$.
+In particular $s_0>1-\delta_0(t)$, so $L$ is excluded.
+Now $1<s_0<3-\delta_0(t)$ by \eqref{geom:mainclip}
+and $s_0<2.5$ in $Q$. Therefore $s_z>1$ as well.
+Only $H,Q$ remain at $x$. By \eqref{geom:mainclip},
+\begin{align*}
+ a_x+a_z
+ &\ge A(t)+1.5(s_0-2)+W(t_z-2,s_z-2)\\
+ &=A(t)+3u+0.510-0.1(t_z-2)
+   =2W(\tau,\sigma)>2\eta .
+\end{align*}
+This cancellation explains the choice of plane. Now
+$a_x+a_z=4+2\eta$ with $a_x,a_z>1$, $\eta<1$, so
+$Q$ is impossible. Write $R_0=a_x-2$ and $Q_0=s_z-2$. Both are
+less than one. Since $a_z\ge W(t_z-2,Q_0)>0.410+1.5Q_0$,
+we also have $R_0+1.5Q_0<1.590+2\eta$. Thus
+\begin{align*}
+ b_x+b_z&\ge V(R_0)+W(Q_0,a_z-2)\\
+ &=1.074+3\eta-0.086R_0-0.1Q_0\ge2\psi_*(\eta)>2\phi .
+\end{align*}
+For the two branches of $\psi_*$, first use $R_0,Q_0<1$,
+then decompose $0.086R_0+0.1Q_0$ as
+$(0.086-1/15)R_0+(R_0+1.5Q_0)/15$.
+Consequently
+$b_x+b_z=4+2\phi$, $b_x,b_z>1$, $\phi<1$.
+The endpoints are now in the high slices of $P_{j-4}$
+at indices $a_x-2,a_z-2$. The projected center is in
+$T_{j-4}(\eta)$ by \eqref{geom:mainnegative}, following
+the three ordinary projections in order. The high slices
+agree with those of $T_{j-4}$, whose exclusion contradicts
+this last wrap.
+\end{proof}
+
+\paragraph{Potentials in the recurrent families.}
+Use the input potential plus $2w^2$ on the high part.
+Here three high points have real midpoint in $w$.
+On the low part let $R$ be the appropriate input potential
+before any translation. Use
+\[
+ B_1+2R+B_2 w^2+B_3\tau^2+
+        B_4\mathbf1_{\rm offset}\tau+B_5 h^2+B_6\exp(-l w),
+\]
+where the indicator is one only on \eqref{geom:mainoffset}.
+Choose the positive constants in the following order.
+Let $M_0\ge1$ bound all input potentials and $D_0=16(j+1)$
+bound squared distances. Take $B_1>2(M_0+18)+D_0$.
+This covers a high center with a low endpoint.
+
+For three low points the $w$ interval has width below
+two, so $w,h$ have real midpoints. On the ordinary part
+$1+\tau-c\in[0,1)$, also for the negative $w$ region.
+The defect $\tau_x+\tau_z-2\tau_y$ is even, so must vanish.
+On one common short interval of \eqref{geom:mainoffset}
+the defect is $-2,0$ or 2. The first possibility needs
+opposite endpoint lift bits. The endpoint sum in $\tau$
+is then at least $1.772+h_{\rm lower}-h_{\rm upper}+\gamma
+\ge1.772$, while $2\tau_y-2<1.772$. Hence it cannot occur.
+
+With zero defect the endpoint lift bits agree, so the
+squared distance in $t$ is at most $(\tau_x-\tau_z)^2$.
+For endpoints in the same one of the ranges
+$\tau<0$, $0\le\tau<1$, $\tau>1$, the center is in that
+range too. Apply the appropriate earlier inequality at real
+indices $w$ or in the free set. In the translated case
+the preimages form a midpoint by affinity and belong to the
+same $F_{j-2}$. The squared distance in $s$ after translation
+is at most twice the old square plus $2(1.5)^2
+(\tau_x-\tau_z)^2$. For endpoints in different ranges the
+$\tau$ separation is at least $e$. Hence $B_2=2$ and
+$B_3$ large enough that $B_3 e^2/2>4M_0+D_0+10$ suffice.
+Take $2B_4$ above twice the supremum of the earlier terms
+plus $D_0$ to pay for defect 2. For endpoints in different
+intervals, counting the ordinary part as one, the defect in
+$h^2$ is at least $2\cdot10^{-44}$. Choose $B_5$ to cover
+all costs there. The exponential is convex for these triples.
+
+With one high endpoint and a low center, the exclusion and
+the ranges force $w_x+w_z=2w_y$, so for $x$ low,
+$w_y-w_x\ge e/2$. Choose $\exp(le/2)\ge3$ and then
+$B_6$ sufficiently large to dominate twice the preceding
+low bound and $D_0$, since $w_y<1$. The fixed lower
+bound $w>-0.41$ keeps the exponential uniformly bounded.
+The new supremum is $O(M_0+D_0)$ with an absolute
+constant.
+
+\subsection{The terminal midpoint inequality}
+
+We specify the finite linear assertions used with
+Table~\ref{cl:planes}. For $a<1$ on the nonnegative part
+of $Y$, $E_p(r,a)>\sigma$ implies $r,a<1/2$.
+On
+\[
+       0\le r,a\le1/2,\qquad a\ge U(r)-1,
+\]
+$E_p\le\min(0.563999,V(a)-p)$ and its slopes in $p$
+have absolute value below two. For
+$0\le r\le1/2$, $a\ge\max(0,U(r)-1)$,
+$a+0.3r\le0.68$, $b\ge-r$, $U(b)\le v\le1-a$,
+every knot satisfies
+\begin{equation}\label{geom:mainmirror}
+  2R_p((r+b)/2,(a+v)/2)+2\nu
+            \le E_p(r,a)+D(v)+J(b,v).
+\end{equation}
+
+Here is a reproducible certificate description.
+Test each row against both ceilings. For each ordered
+neighboring pair of knots $p,p'$ and each form $f$ at $p'$,
+test $S_1+2|p-p'|-f\ge\nu$ under
+$S_1\ge D(a),R_p(r,a)$, with all bounds on a maximum imposed
+separately. For the support on the left half with $a\ge1/2$
+compare every row to $V(a)-1$. On the right half
+take each segment of $g$ including its zero extension to one,
+with $U(r)-1+g(r)\le a\le1$. Compare every row to $S_1$
+under $S_1\ge D(a)$ and $S_1$ above the original 31 forms.
+For \eqref{geom:mainmirror} use $S_1$ as above and
+$S_2\ge0,d,j_0,j_0+0.35d$ with $d=1.414v-0.436$ and
+$j_0=0.055-0.28(v-U(b))$. Their maximum is $D(v)+J(b,v)$.
+Test each row against $S_1+S_2$, keeping the margin.
+These tests are included in the 918 integer implications of
+\texttt{gate\_duals.json} and \texttt{GateClosed.lean}.
+After denominators are cleared, each target vector equals a
+nonnegative rational combination of its hypothesis vectors
+and the constant one. All 3362 nonzero terms of the full
+certificate are checked, including the redundant inactivity
+test on a smaller polygon. The certificate concerns these
+linear assertions. The geometric interpretation follows here.
+
+For the additional signed part, $\sigma<0$ forces
+$a<0.309$ by \eqref{geom:mainterminal}, and $r<1/2$
+because $U(r)-1+g(r)>0.4$ throughout the right half.
+So the support conclusion persists. On all low projections
+$V(a)-1\le\sigma<V(a)$, giving $0<q\le1$.
+Define
+\[
+ \Phi=\mathbf1_{a<1}\sum_{p\in\mathcal D}
+             \exp(K'p)(E_p(r,a)-\sigma)_+,
+\]
+where $\mathcal D$ has spacing $10^{-8}$ on $[0,1/2]$,
+including the ends. Use zero when $a>1$.
+On $Q'$ a nearest mesh point to the witness has hinge
+height at least $0.9\nu$ and parameter exceeding
+$q/2+0.9\nu$. All contributing parameters are below $q$
+and each hinge has height below one even for signed
+$\sigma$. With $K'$ sufficiently large,
+$\Phi_x-2\Phi_y>1$ follows for $x\in Q'$ if $\Phi_y=0$
+or $q_y\le q_x/2$.
+
+For the first hinge use the formula of CE~(6) with the
+new knots,
+\[
+ \kappa(u)=\max(0,\max_{(y,z)}(u-z)/y),\qquad
+ \Psi=\sum_{u\in\mathcal S} \exp(-ku)
+             (u-h_0-\kappa(u)r)_+,
+\]
+with mesh at most $e/8$ on $[0,1]$.
+This vanishes on $r\ge1/2$ by interpolation at the knots.
+For $x\in Q$ and $h_{0,y}\ge(1+h_{0,x})/2=\theta$,
+$\Psi_x-2\Psi_y\ge\exp(-k)$ for sufficiently large $k$.
+Indeed at $u=\theta$ the hinge at $x$ has height at least
+$e/2$ by the inequalities defining $B(r)$. Move left by
+between $e/8$ and $e/4$ to a mesh point. Its height
+remains at least $e/4$ by monotonicity of $\kappa$, while
+the terms at $y$ have parameters at least $\theta$.
+
+Use the input potential plus $2w^2$ on $H$. On $Y$ take
+\[
+ B_1+B_2 a^2+R+2r^2+B_3\exp(-lr)+B_4\Psi+B_5\Phi,
+\]
+using the input potential $R$ before lifting.
+Three high points use the input inequality. A high center
+with a low endpoint uses the same choice of $B_1$ as above.
+Two high endpoints and a center in $Y$ force
+$t_x+t_z=4+2a_y$ and $a_y<1$ by
+\eqref{geom:maincarry}, contradicting the exclusion in $Z$.
+
+Within $Y$ we have real midpoints in $r,a$ by the
+width-one intervals and affinity of $U$. Endpoint lift
+bits in both coordinates agree. With $B_2$ as large as
+$B_3$ of the recurrent argument, the first four terms
+give the desired inequality, using the gap at one for
+different input types. The exponential and $\Psi$ are
+convex. For $\Phi_y>0$ we have $a_x+a_z=2a_y<1$.
+Then the width-one windows at $V$ imply a real midpoint
+in $\sigma$, so the hinge is convex here too.
+
+It remains to take $x,y\in Y$, $z\in H$.
+For $x\in L$ the outer congruence gives
+$w_z=2r_y-r_x$, so $r_y>1/2$ and $r_y-r_x\ge e/2$.
+Both hinges vanish at $y$. Choose $l,B_3$ as in the
+recurrent construction. Otherwise $x\in Q\cup Q_+\cup Q'$
+and the first congruence gives
+$r_x+b=2r_y$, in particular $b>-1/2$.
+
+For $x\in Q\cup Q_+$ write $r=r_x,a=a_x,v=t_z$.
+Then $a+v=2a_y$ by the ranges, and $v\ge U(b)$ gives
+$2h_{0,y}\ge1+h_{0,x}$. For $x\in Q$ the preceding
+strict gain in $\Psi$ pays for all earlier terms by
+choosing $B_4$ large enough. We claim
+$\Phi_x-2\Phi_y\ge0$ on $Q$ and at least $\nu$ on $Q_+$.
+For a positive hinge at $y$ we have $a_y<1/2$, hence
+$v<1$. The width-one windows again give the real identity
+$\sigma_x+\sigma_z=2\sigma_y$. The first knot implies
+$B(r)\le1-1.682r$ by the chord of its convex quotient.
+Thus $a\le0.676-0.513r$ on $Q$ and $a+0.3r\le0.68$
+on both pieces. By \eqref{geom:maingate},
+\eqref{geom:mainmirror}, convexity of $D$ and
+interpolation,
+\[
+         2E_p(r_y,a_y)\le E_p(r,a)+\sigma_z .
+\]
+At $p=0$ with a positive hinge at $y$ we retain $2\nu$
+of slack. For $\sigma_y\ge0$ the active branch exceeds
+$D(a_y)$ since $\sigma_y\ge D(a_y)$. For $\sigma_y<0$
+the first listed form exceeds $0.14>D(a_y)$.
+Subtract the real identity in $\sigma$. This proves the
+claim, since on $Q_+$ the zero-parameter hinge at $x$
+has height at least $\nu$ even when that at $y$ vanishes.
+
+For $x\in Q'$ the alternative $t_z=2a_y-a_x-2$
+would imply $2a_y\ge 2+a_x+U(b)>2U(r_y)$.
+Therefore $t_z=2+2a_y-a_x>1$ and $a_y<0.75$.
+Here $-0.218\le\sigma_x\le0.563999$, $-0.41<s_z<3$,
+so
+\[
+ -0.628<s_z+\sigma_x<3.564,\qquad
+ -0.436\le2\sigma_y<2V(0.75)=3.249.
+\]
+Only $s_z+\sigma_x=2\sigma_y$ is possible modulo four.
+Hence $s_z\ge V(2a_y-a_x)$ gives $2q_y\le q_x$.
+The strict gain in $\Phi$ on both $Q_+$ and $Q'$ now
+pays for the earlier terms by choosing $B_5$ large enough.
+The potential of $F_j$ restricts to $F_j^{(t)}$.
+All meshes, gaps and exponential parameters are fixed.
+The coefficient choices cost at most a fixed multiple of
+the preceding bound plus dimension, so the exponential
+bound follows.
+
+\ifdefined\GeometryPrintedGateTable\else
+\input{GATE_TABLE.tex}
+\fi
+
+\subsection{Comparison profiles and the ordinary terms}
+
+Put $S=10^9$, $D_*=10^6$, $\mu=\lambda+10^{-9}$,
+$c_*=10^{-28}$. The comparison for a slice in dimension
+$j$ is in units of $c_*\mu^j$, including the last
+coordinate of the block in the dimension count.
+Use bilinear profiles $X(v,w),Z(v,w)$ for the nonnegative
+slices of $T_j,Z_j$, respectively, and a scalar $R$ for
+$F_j$. The $Z$ profile is independent of its first
+variable and counts only the ordinary contributions in
+its low part. Keep separate estimates below for $P_j$,
+$F_j^{(t)}$ and the signed part of $Z_j$. Use the CE
+grids, with steps $1/100$ in the parameter and $1/1000$
+in the slice, separate edges at $1^-,1^+$. A slice bound
+is needed only off discarded boundaries. For now omit
+all tiny gaps, including the trim $\gamma$.
+
+Here is the ordinary calculation from CE~(9)--(10).
+For a profile $Y$ let $I_Y(r,b)=\int_0^bY(r,t)\,dt$
+and $M=\lfloor R/\lambda\rfloor$. In a profile update
+use \emph{undivided} values, four times the comparison
+before dividing by the rate. At $w=2+r$ with raw cut
+$u=c(v,r)$ use
+\[
+          I_Y(r,3)-I_Y(r,u_+).
+\]
+At $0\le w<1$ put $r=w$, $u=\min(2,c(v,r))$,
+$A_0=(u-1)_+$, $B_0=\min(u,1)$ and use
+\[
+       2\big(I_Y(r,B_0)-I_Y(r,A_0+\Delta)+M A_0\big).
+\]
+For the $X,Z$ updates take $Y=X$, $c=W,V$, respectively,
+and $\Delta=0$. For the ordinary scalar take $Y=Z$,
+$c=U$ and $\Delta=g(r)$ on the right half, zero elsewhere.
+To these last undivided values add on the low left half
+\[
+          I_Z(r,\min(1,U(r)-1+B(r)))-I_Z(r,A_0)
+\]
+for $Q$. The upper limit exceeds $A_0$ since
+$B(r)\ge(0.5-r)/(0.5+r)$ and $U(r)-1+(0.5-r)/(0.5+r)>0$.
+Integrate in $w$ by trapezoids with the two limits at
+$1/2$ and at one kept separate, then divide by 16 for
+the scalar. For integer arithmetic at the knots floor
+each primitive value, subtract an extra one in every
+primitive difference, round $g$ up and $B$ down in
+millionths, floor each $MA_0$ and the scalar result.
+The same rounding conventions are used throughout the
+finite comparison.
+
+\paragraph{The exchange at large cuts.}
+For \eqref{geom:mainoffset}, $w>0.85$ and
+$0.772+h\ge0.662$. Compared to the ordinary clipped
+window the rule exchanges a length
+$L_0=0.228-h-h_+$ of free inputs for ordinary inputs
+in $[0.772+h,1-h_+)$. This follows directly by separating
+$h\ge0$ and $h<0$. Use the knot-verified minorant
+\begin{equation}\label{geom:maintail}
+ X(w,t)/S\ge1.249+0.430(t-1)
+       \quad(0.85\le w\le1,\quad0.66\le t\le1^-).
+\end{equation}
+Thus subtract, rounded up, in the undivided low $X$ update
+\begin{equation}\label{geom:mainexchange}
+ L_0(M-1.249S)+0.215S\big((0.228-h)^2-h_+^2\big)
+\end{equation}
+for $h<0.114$, and zero elsewhere.
+
+\subsection{The negative region}
+
+Take $K=2000$ and $I_i=[i/K,(i+1)/K)$.
+Use the following interior comparison on $[0,1]\times[0,1^-]$,
+\begin{equation}\label{geom:mainprofile}
+  X(v,t)/S\ge p(t)+0.08(1-v)(1-t),\qquad
+                    R/(\mu S)\ge1.420 ,
+\end{equation}
+where $p$ interpolates these thousandths at $i/20$,
+\[
+\begin{gathered}
+ 262,324,390,461,534,608,682,753,822,890,951,\\
+ 1005,1053,1094,1129,1159,1184,1205,1223,1239,1243 .
+\end{gathered}
+\]
+Both sides are bilinear on each profile rectangle.
+For $0\le i,j<K$ put
+\[
+ P^0_{ij}=\left\lfloor D_*\left(p(j/K)+
+    0.08\left(1-\frac{i+1}{K}\right)
+        \left(1-\frac{j+1}{K}\right)\right)\right\rfloor.
+\]
+The separate minima give lower bounds in millionths
+of $S$. Extend each row below by $1420000$ at
+$K\le j<2K$, used only when the projected input is free.
+For a row $L$ let
+\[
+ \mathcal I(L;A,B)=\max\left(0,
+ \left\lfloor\frac{500}{563K}
+ \sum_{\substack{0\le j<2K\\ I_j\subset[A,B)}}L_j\right\rfloor-1\right).
+\]
+The factor is from two lifts and $1/\mu>1/0.563$.
+For parameter cell $I_i$ and low coordinate in $I_j$ put
+\[
+ A_{ij}=0.510+\frac{15j-i+15}{10K}-1,\qquad
+ B_{ij}=0.510+\frac{15j-i-1}{10K}.
+\]
+These are the maximum bottom and minimum top in
+\eqref{geom:mainwindow} across the rectangle.
+
+Integrate the restrictions of \eqref{geom:mainnegative}
+from inside to outside by
+\begin{align*}
+ E_{ij}&=\mathcal I(P^0_j;A_{ij},\min(B_{ij},C,\psi_*(j/K))),\\
+ T_{ij}&=\mathcal I(E_j;A_{ij},\min(B_{ij},C)),\\
+ G_i&=\mathcal I\left(T_i;
+   \max\left(0.070,\frac{43(i+1)}{30K}-\frac{337}{750}\right),
+   \min\left(1,0.4955+\frac{1.5i}{K}\right)\right).
+\end{align*}
+In $E$ the indices stand for $\sigma,\eta$, integrating
+$\phi$, and only $140\le i<K$ is needed.
+In $T$ they stand for $\tau,\sigma$, integrating $\eta$.
+Use only entries reached in forming $G_i$, $0\le i<886$.
+For the bottom in the last line, $\tau<W(v,w)$ implies
+$w>(\tau-0.610)/1.5$, hence
+$W(w,\tau)-1\le43\tau/30-337/750$. Its upper limit lies
+below $W(w,\tau)$ since $w<0$. Here $W(w,\tau)<1.25$.
+In the two inner integrals the used cuts are below two.
+When $\sigma\ge0.1$ and $\eta<1$ we have $W(\sigma,\eta)<2$.
+When $\sigma<0.1$ we have $\eta<W(\tau,\sigma)<0.66$.
+For $W(\tau,\sigma)<2$ use $\sigma<0.4955+1.5\tau$
+when $\tau<0.1$, or $\sigma<1$ otherwise. Where
+\eqref{geom:mainoffset} occurs, both bottoms are at most
+$W-1+\gamma$. The extra length $\gamma$ and gaps of
+length below $10^{-12}$ are covered by the subtraction
+of one in $\mathcal I$, since the entries are bounded
+by $2D_*$ and $2D_*(\gamma+10^{-12})<1$.
+
+Put $g_*(t)=G_i/D_*$ on $I_i$, $i<886$, zero elsewhere.
+For $0\le t<0.443$ this gives a lower bound $Sg_*(t)$
+on the restricted $T_{j-1}(w)$ slice at $t$ before the
+two lifts of that coordinate, off its gaps. For the rest
+of the negative region use
+\begin{equation}\label{geom:mainfull}
+ X(w,t)/S\ge1.017+0.9(t-0.5)
+       \quad(-0.12\le w\le0,\quad0.443\le t\le0.610).
+\end{equation}
+Here $w>(0.443-0.610)/1.5>-0.12$.
+
+\paragraph{Integrating the preceding negative input.}
+Define
+\begin{align*}
+ H_1(v)&=\frac{S v_+^2(0.9657+0.3v_+)}
+                        {4\cdot1.5\cdot0.563},&
+ J_1(v)&=\frac{S}{3\cdot0.563}
+            \int_0^{0.443}(v-t)_+g_*(t)\,dt,\\
+ L_1(v)&=H_1(v-0.443)+J_1(v),&
+ N(r,u)&=L_1(z)-L_1(z+1.5\min(u,0)),\quad z=0.510-0.1r .
+\end{align*}
+For $i\ge9$ the integral of the negative slice comparison
+of $P_i(r)$ on $[u,0)$ with respect to Lebesgue measure,
+in units of $c_*\mu^i$ before gaps, is at least $N(r,u)$.
+Indeed for each projected $t$ the available negative
+coordinate has length
+$((z-t)_+-(z+1.5\min(u,0)-t)_+)/1.5$. Multiply by the
+corresponding lower comparison above and by $1/(2\mu)$
+from the two lifts and the preceding dimension. Integration
+gives the formula since the affine bound at $0.443$ is
+$0.9657$.
+
+For knot computations let $N_*$ use the sum of the separately
+floored differences in $H_1,J_1$. For $v$ in millionths,
+$q=D_*v$, use the differences of the following numerators
+before dividing and flooring,
+\[
+ \begin{array}{c|l|r}
+    &\text{numerator}&\text{divisor}\\ \hline
+ H_1& q_+^2(60\cdot965700+18q_+)&202680000000\\
+ J_1& \displaystyle\sum_{i=0}^{885}G_i
+      ((q-500i)_+^2-(q-500(i+1))_+^2)&3378000000 .
+ \end{array}
+\]
+Add $N_*(r,u)$ in both undivided high updates with $u$
+the raw cut. Add $2N_*(w,W(v,w)-1)$ in the undivided
+low $X$ update, since both lifts use $P$ there.
+These profile updates already compare with rate times
+the next target.
+
+\paragraph{The two scalar additions.}
+In $Z_i$ at low coordinate $v$ there is also a signed
+input. For the terminal high comparison use it for
+$0\le v\le0.308$ and
+$-1<b<\min(-1/2,(v-0.676)/1.169)$. Here $v>U(b)$,
+$V(v)<1$ and \eqref{geom:maingate} is absent. There
+is a separate contribution $2N(v,V(v)-1)/(4\mu)$
+to the normalized $Z_i$ slice, where $1/\mu$ is for
+the intervening cut~1. The function $N(v,V(v)-1)$
+decreases in $v$ by the signs of the two argument slopes.
+The admissible $b$ length increases weakly. Use right
+endpoints $v_j=j/1000$ for $N$ and left endpoints for
+the length. With the remaining two factors $1/4$ this gives
+\[
+ \left\lfloor\frac{\displaystyle\sum_{j=1}^{308}
+       \min(1169,2(j+492))
+       \left\lfloor2000N_*(v_j,V(v_j)-1)/563\right\rfloor}
+       {128000\cdot1169}\right\rfloor=233250.
+\]
+Use $233250$ in the scalar.
+
+For the low terminal part use \eqref{geom:mainterminal}
+when $0\le a\le0.308$ and
+$0\le r<\min(1/2,(a+0.324)/1.169)$.
+Then $U(r)-1\le a<U(r)$. Both lifts of $t$ and both
+of $s$ give four points in $L$. With $w=2+r$ the lower
+lift of $t$ gives both lifts of $s$ in $Q$ or $Q_+$ off
+the gap $B(r)-e<h_0<B(r)$, since $E_0\ge0>\sigma+\nu$.
+For $Q'$ use $p=1/2$ since $q\le1-2\nu$ and
+$E_{1/2}\ge0$. This gives seven choices in all.
+
+The comparison $N(a,\ell(a))-N(a,-2\nu)$ is nonincreasing.
+Indeed the length decreases and $L_1$ is increasing and
+convex. Use the same one-sided endpoint rule. Put
+$b_j=N_*(v_j,\ell(v_j))-N_*(v_j,-2\nu)-3$ where the
+three covers both floors in the subtracted term.
+These are positive. Each choice of lifts contributes
+at least
+\[
+  \left\lfloor\frac{\displaystyle\sum_{j=1}^{308}
+                  \min(1169,2(j+323)) b_j}
+                       {128\cdot1169\cdot563}\right\rfloor
+          =88045
+\]
+before gaps. This uses three circle factors, $1/\mu$,
+and the admissible $r$ length with mesh width $1/1000$.
+Use $88045$ for each choice.
+
+\subsection{Pricing the terminal restrictions}
+
+\paragraph{Ordinary additions and removal charges.}
+On nonnegative $\sigma$ count $Q',Q_+$ by the cell rule
+of CE~(10a) with our $g,B,E_p$. For clarity, use cells
+of side $1/m$, $m=10000$, in $r,a,\sigma$, retaining
+only rectangles with $r,a<1/2$ and $a\ge U(r)-1$
+throughout. Use millionths for the remaining coordinates.
+Let $v$ be the upper endpoint value of $V(a)$ rounded up.
+The bottom of the $\sigma$ cell must be at least
+$v-D_*+2$. At each $p$ knot take the maximum of
+the individual minima of the forms, including $0,V-1$,
+on the rectangle, floor it and subtract one. Interpolate
+these numbers to get $l(p)$, with $p$ also in millionths.
+For $Q'$ the top $z$ of the cell must satisfy
+$z\le l(p)$ and $v+2-z\le2p$ for some $p$.
+These suffice throughout by increasing $p$ by half
+the decrease in $z$, capped at $D_*/2$. The bottom
+test and the certified strict slope bound $l'>-2$
+on each segment justify this step. For $Q_+$ require
+$z\le l(0)$ and $a\ge U(r)-1+B(r)$ with $a$ taken
+at the left endpoint, $U$ at the right and $B$ at the
+left. The accepted cells have $\sigma<0.564$, away from
+the short bands of $T$. With $m_{ij}$ the exact midpoint
+value of $X(a,\sigma)$, which equals its bilinear average,
+add
+\[
+   \left\lfloor
+       \frac{\sum_{Q'}m_{ij}+2\sum_{Q_+}m_{ij}}
+            {64 m^3\lambda}\right\rfloor .
+\]
+
+For either terminal removal, insert the lower integrands
+directly on the surviving domain. A full slice lower bound
+alone does not control actual removed volume. In the low
+part of $Z_i$ the integral giving its comparison can be
+restricted to a smaller $\sigma$ set, paying only the
+integral of its comparison on the removed interval.
+We need this stronger assertion in the same induction step.
+
+On $[0.4,0.6]\times[0.12,0.45]$ use $X(a,s)/S\le1.16P(a,s)$
+where
+\[
+ 10^6P=278692+1404124s-75628a+396183s^2-50737as+1743a^2 .
+\]
+The verified minimum knot gap exceeds $10^{-6}$, more than
+$1.16(0.396183\cdot0.001^2+0.001743\cdot0.01^2)/4$ for
+the interpolation excess. For $t_0(r)=U(r)-1+g(r)$ the
+right removal costs at most
+\begin{equation}\label{geom:mainright}
+ \frac{1.16 S}{16\lambda}
+ \int_{1/2}^1\int_{t_0(r)}^1
+           \int_{D(a)}^{D(a)+H_0(r,a)} P(a,s)\,ds\,da\,dr .
+\end{equation}
+The two pairs of lifts give the divisor 16 and replacing
+$\mu$ by $\lambda$ enlarges the cost.
+
+All 31 slopes in $a$ are below $1.414$.
+Testing their differences from $D$ at the knots of $t_0$
+and $r=0.757,1$ shows $H_0=0$ above $t_0$ for $r\ge0.757$,
+and above $t_0+0.112$ elsewhere. In $(r,a-t_0(r))$ take
+the twelve $r$ knots and $0.649,0.653,\ldots,0.757$,
+and steps of $0.002$ from zero to $0.112$ in the second
+coordinate. Split each rectangle by the descending diagonal.
+The affine interpolant of $H_0$ rounded up to billionths
+at the three vertices majorizes it by convexity on that
+triangle. Of 4368 triangles, 2616 have some positive
+upper height. On them both spatial endpoints at every
+vertex are in the stated rectangle, so the entire solid is.
+
+For projected area $A_1$, let $L_i,U_i$ be the bottom
+and top spatial vertices over each corner, with vertical
+difference $h_i$. Use tetrahedra
+$L_0,\ldots,L_i,U_i,\ldots,U_2$ of volumes $A_1h_i/3$.
+At barycentric coordinates $a_i$ the three vertical
+intervals go from $\sum_{k>i}a_k h_k$ to
+$\sum_{k\ge i}a_k h_k$ above the bottom. The average of
+$P$ on a tetrahedron with vertices $v_i$ and centroid $v_*$
+is $(\sum_i P(v_i)+16P(v_*))/20$, by the barycentric
+second moments $(1+\mathbf1_{i=j})/20$.
+The sum with the factor $S/(16\lambda)$ has ceiling
+$103317$, so charge $\lceil1.16\cdot103317\rceil=119848$.
+
+For the gate \eqref{geom:maingate} use
+$X(v,s)/S\le1.24P_0(v,s)$, $P_0=0.29-0.07v+1.56s$,
+on $[0.09,0.37]\times[0,0.085]$, verified at the knots.
+When $J>0$ the interval removed from the ordinary comparison
+lies there. Indeed $v\ge v_0=0.0915$, $D(v)<0.055/0.65$
+and $D(v)+J<0.085$. Set $d=v-U(b)$, $\beta=0.436/1.414$,
+$f=0.055-0.65D(v)$, $m_0=\min(v-v_0,f/0.28)$ and
+$v_3=\beta+0.055/(1.414\cdot0.65)$. Use the ceiling
+of
+\[
+ \frac{1.24 S}{32\cdot1.169\lambda}
+ \int_{v_0}^{v_3}\int_0^{m_0}\int_{D(v)}^{D(v)+f-0.28d}
+               P_0(v,s)\,ds\,dd\,dv.
+\]
+Here there is one lift of $t$ and two of $s$. The inner
+two integrals give a cubic on each interval cut out by
+$v_0,v_0+0.055/0.28,\beta,v_3$. Integration by the two
+endpoints and midpoint with weights $1,4,1$ over six
+gives the charge $16795$.
+
+\paragraph{The moving plane.}
+We estimate the cost of \eqref{geom:mainclip} in the opposite
+integration order. For each fixed $a$, the admissible $r$
+coordinates of the removed set lie in simple intervals.
+Partition $(1,C]$ at $t_j=1+0.002j$, $0\le j\le443$.
+On $t_{j-1}<t\le t_j$ use $A_j=A(t_j)$ and
+$d_j=\delta_0(t_j)$.
+For $0\le k<3000$ put $l=k/1000$, $u=l+0.001$.
+Let $Z_k^+$ be the larger endpoint value on this interval,
+using the proper one-sided value at one. Denote rounding
+up and down to millionths by $\lceil\ \rceil_*$ and
+$\lfloor\ \rfloor_*$. Set
+\begin{align*}
+ b_{jk}&=\left\lfloor(l-A_j)/1.5\right\rfloor_*,\\
+ h_{jk}&=\left(\min\{1,\lceil(u-0.676)/1.169\rceil_*\}
+                         -\max\{-1,\min(b_{jk},1-d_j)\}\right)_+,\\
+ q_{jk}&=\left(\min\{1/2,\lceil(u+0.324)/1.169\rceil_*,
+                      \lceil(0.676-l)/0.513\rceil_*\}
+                         -\max\{0,b_{jk}\}\right)_+ .
+\end{align*}
+The failed plane gives $r>b_{jk}$ for $r=s_0-2$.
+In $H$ the edge removal can also occur for $r\ge1-d_j$.
+Use $a\ge U(r)$ for the upper end.
+In $Q$ use $a\ge U(r)-1$ and $a\le0.676-0.513r$.
+Thus $h_{jk},q_{jk}$ are upper bounds for the interval
+lengths. The formula uses only the ordinary $Z$ profile.
+
+In units of $S$ before rate division a valid charge on
+the $j$th interval is
+\begin{equation}\label{geom:mainbill}
+ \mathcal D_j=0.00120+1.44d_j/8+
+           \frac{\sum_{k=0}^{2999}Z_k^+(h_{jk}+q_{jk})}{16000S}.
+\end{equation}
+Indeed all four signed lift choices in $L$ have $r<1/2$
+and survive. In the deleted region of $L$, the ordinary
+window for $a$ has length one and two lifts. The comparison
+on each is at most $1.44S$, since $M$ and $Z$ obey this
+bound. Two circle factors give $1.44d_j/8$.
+Drop all other extra credits, bounded in total by
+$663671+233250+3\cdot88045<0.00120S$ in the final comparison.
+Keep both terminal removal charges in full. For the remaining
+$H,Q$ integrals the two circle factors and the cell length
+in $a$ give the divisor 16000. This directly bounds the
+decrease of the prescribed ordinary integral, leaving its
+quadrature error unchanged. Thus in addition to the ordinary
+comparison the scalar induction gives, for $t$ in this interval,
+\[
+       |F_i^{(t)}|\ge c_*\mu^i(R-S\mathcal D_j/\mu).
+\]
+Only earlier input comparisons are needed.
+
+Put $D_+(t)=\lceil\mathcal D_j/0.710\rceil_*$
+on the $j$th interval. We have $4\mu^3>0.710$.
+The low comparison for $P_i(v)$ at $0\le w<1$ is
+\begin{equation}\label{geom:mainP}
+       X(v,w)-S\int_1^{\min(C,W(v,w))}D_+(t)\,dt ,
+\end{equation}
+using zero for the integral with upper limit below one.
+Only one free lift is restricted, and its lower edge in
+\eqref{geom:mainoffset} is below one. The single circle
+factor and two dimension steps in addition to the $1/\mu$
+in the restricted scalar justify the divisor $4\mu^3$.
+Keep $X$ on high slices of $P_i$.
+
+Define $\mathcal B(y)=\int_1^C(y-t)_+D_+(t)\,dt$.
+In the next undivided high profile at $2+r$ with raw cut
+$u$ subtract the ceiling of
+\begin{equation}\label{geom:mainhighloss}
+ \frac{2S}{3}\left(\mathcal B(W(r,1))-
+                  \mathcal B(W(r,\min(1,u)))\right).
+\end{equation}
+Indeed integrate the loss in \eqref{geom:mainP} in $w$
+over $0\le w<1$ and $w\ge u$. The lower endpoint causes
+no change for $u<0$, since $W(r,0)\le0.610<1$.
+The function $\mathcal B$ is a sum of differences of
+positive-part squares over the 443 intervals, with
+coefficient half the corresponding step value. In particular
+it is convex, continuously differentiable and
+$0\le\mathcal B''\le0.230$ on its smooth pieces in
+the final state.
+
+\subsection{The finite comparison and interpolation}
+
+In the undivided low update on cut $W$ subtract an additional
+$460000$ at every knot with $|W-1|\le0.0025$.
+Its purpose is to pay for a derivative jump localized to
+rectangles crossing $W=1$.
+
+Start all entries of $X,Z,R$ at $1003000000$ and perform
+40 simultaneous updates. Use the preceding state throughout,
+including in \eqref{geom:mainbill}. Take the two profile
+outputs divided by four and the scalar output. Subtract
+$600,600,400$, respectively, divide by $\lambda$ and floor.
+The state after 40 repetitions is the witness.
+Evaluate its outputs once without these last subtractions,
+division by $\lambda$ or final floors. From the outputs,
+with the profile factors $1/4$ retained, subtract
+$\lambda$ times the witness. Use the floors of the
+resulting minimum margins. No convergence claim is needed.
+
+The entries of $X,Z,M,R$ are positive and at most $2S$.
+In particular $X>0.230S$ on low slices,
+and $R/S>4\mu^2(0.230)$, so the restricted
+comparisons stay positive. Both profiles $Y$ satisfy
+\[
+   Y(v,1^-)\le Y(v,1^+),\qquad
+   Y(v,1^-)\le M\le Y(v,0)+Y(v,1^-),\qquad
+   |Y_w|\le1.7S,\qquad |Y_v|\le0.13S
+\]
+on the indicated pieces, by the knot comparisons and
+adjacent differences. The $Z$ parameter slope is zero.
+We give details of the error bounds to handle the two
+new interpolation issues.
+
+\paragraph{Smooth pieces and one-sided derivatives.}
+For a function with upper second derivative bound $B\ge0$
+on smooth pieces and no upward derivative jumps, subtracting
+$Bx^2/2$ makes the function concave. On an interval of
+length $d_0$ the lower error from its chord is at most
+$Bd_0^2/8$, and integrated error at most $Bd_0^3/12$.
+Apply this separately along the two coordinate directions.
+For the primitive $I_Y(r,u)$ on a smooth piece of an
+affine path the second derivative is
+$2r'u'Y_r+(u')^2Y_t$, since the parameter is on one
+affine piece. Only one limit moves at a time in an
+ordinary profile. The ordinary upper curvature bounds
+in the slice and parameter are therefore $2.1075S$ and
+$0.0085S$, using $(1.7\cdot1.5^2+0.26\cdot1.5)/2$
+and $1.7\cdot0.1^2/2$. The ordinary jumps are downward
+by the displayed one-sided conditions. Traversing the cut
+backwards preserves this sign.
+
+The negative of \eqref{geom:mainexchange} has nonpositive
+curvature. Its jump at $W=C$ is downward since $M\ge1.4S$.
+At $W=2$ the combined jump in undivided units is
+$2X(w,1^-)-M-1.249S<0$, since the first profile value
+is at most $1.27S$ on this range.
+For $L_1$ set $s=(z-0.443)_+$. Then
+\[
+   \frac{1.5L_1'(z)}{S}\le
+      \frac{2(0.9657)s+0.9s^2}{4\cdot0.563}
+            +\frac{497981927}{2\cdot0.563\cdot KD_*}.
+\]
+At the high cutoff $u=0$, $-0.41\le r\le-0.26$ gives
+$s\le0.108$, hence the right side is below $0.36$.
+On this range $X(r,0)\ge0.36S$. The combined jump
+$-X(r,0)+1.5L_1'(z)$ is nonpositive in undivided units.
+The negative of \eqref{geom:mainhighloss} has a downward
+derivative jump at $u=1$ since the argument of its
+positive term is capped there.
+
+At the low cutoff $W=1$ we have $s\le0.067$.
+The additional jump in divided units with respect to $W$
+is at most $1.5L_1'(z)/2<0.18S$. For an upward jump,
+subtract a multiple of the positive part before applying
+the chord bound. The maximum excess of the chord of that
+positive part on $[-a,b]$ is $ab/(a+b)\le(a+b)/4$.
+Thus interpolating first in $w$ and then in $v$ costs
+at most $0.18S(0.0015+0.001)/4<460000/4$ extra.
+Every corner of a rectangle meeting $W=1$ pays this
+charge because the variation there is at most $0.0025$.
+
+For the remaining smooth terms put
+\[
+ b_0=0.1^2\left(
+     \frac{2(0.9657)+1.8(0.167)}{16\cdot1.5\cdot0.563}
+          +\frac{1}{12\cdot0.563}\right).
+\]
+Here $1$ bounds $g_*$ and $0.167$ bounds $s$.
+For the high profile $b_0S$ bounds the positive curvature
+from $L_1(z)/4$ along the slice, with zero in the parameter.
+The other $L_1$ is subtracted and convex on either branch.
+For low signed contributions double these bounds.
+In the negative of \eqref{geom:mainhighloss} the first
+term is concave and the second has argument speeds at
+most $2.15$ and $0.15$. Thus in units of $S$ extra
+curvature bounds are $0.19,0.0009$, since
+\[
+ b_0+0.230(2.15)^2/6<0.19,\qquad
+ 2b_0<0.008,\qquad 0.230(0.15)^2/6<0.0009.
+\]
+The total profile allowance is
+\[
+       \frac{(2.1075+0.19)S}{8\cdot1000^2}
+       +\frac{(0.0085+0.0009)S}{8\cdot100^2}
+       =\frac{6475}{16}.
+\]
+
+The scalar trapezoids use $|t_0'|\le1.5$ with all
+deletion corners on the grid. Each quotient defining
+$B(r)$ has first and second derivatives
+$-2y(1-z)/(y+r)^2$ and $4y(1-z)/(y+r)^3$.
+For the upper limit of the $Q$ integral the speed is
+at most three and the second derivative at most 16.
+The minimum has only downward derivative jumps and the
+lower limit is a subtracted maximum. Hence the same
+bound $53S$ for the $Q$ integral as in CE follows from
+$1.7(3^2+1.5^2)+2\cdot16<53$ and independence of $Z$
+from its parameter. The scalar error is below
+$(3\cdot2.1075/4+53/32)S/(12\cdot1000^2)<270$.
+
+\paragraph{The numerical witness.}
+\input{rim_summary.tex}
+
+\subsection{Induction and transfer}
+
+\paragraph{Rates, gaps and margins.}
+The comparison at a step to dimension $j$ uses
+$c_*\mu^{j-1}$ as the mass unit before comparison with
+$\mu$ times the target. A free input has comparison
+$R/\mu$ in these units. Replacing $M$ by it costs
+at most $M(\mu-\lambda)/\mu<4$, since the coefficient
+is at most one after the exchange. In the nonnegative
+$Q',Q_+$ credits changing $1/\lambda$ to $1/\mu$
+costs in total at most $6/(64\lambda\mu)<1$, using the
+unit cube and both multiplicities. All new negative
+credits already use $0.563>\mu$. Raising the target
+rate costs at most $2S(\mu-\lambda)=2$. The small
+trim of \eqref{geom:mainoffset} costs at most
+$\gamma\cdot2S/4=1/2$ separately.
+
+At fixed parameter the intervals removed from a slice
+integral because of the short bands have total length
+at most $224600001\cdot2\cdot10^{-22}$, since the
+slope in the slice coordinate has magnitude at least one.
+Other gaps about zero and one, or at the two cuts for $Q$,
+cost at most $2e$ each. For the inner three negative
+projections the subtraction in $\mathcal I$ covers the
+gaps. The additional nonnegative cells for $Q',Q_+$
+have $\sigma<0.564$, so avoid the bands. In each of
+the ordinary high and low integrals, the $Q$ integral,
+the remaining negative projections and the two signed
+terminal integrals, charge only the lost lengths of
+their prescribed comparisons. Even allowing twenty
+contributions of length $2\cdot10^{-12}$ each, times
+$2S$ and a factor eight for multiplicities, rates and
+outer integrals, costs less than one. Thus ten units
+in addition to the separate trim suffice.
+
+\paragraph{Order of the induction.}
+On the required nonnegative slices of $T_j,P_j,Z_j$
+and the whole free volumes, including $F_j^{(t)}$, we
+have lower bound $32^{-j}$ through dimension ten.
+Indeed, for the dimension two high slices take
+$[1.6,2)$, and for later high slices take the interval
+$[2.2,3)$ of the input. An ordinary low window has
+nonnegative length at least $0.41$ before gaps, with
+both lifts, so an interval of length at least
+$0.205$ lies on one side of $\tau=1$. In \eqref{geom:mainoffset} use the free interval
+$[1.2,C)$. For a free block in dimension at least five
+use $2\le s_0<2.5$, $2\le a_x<3$ in $H$.
+There is no gate there, $2.5<3-0.270$ and
+$A(C)+1.5/2<2$, so \eqref{geom:mainclip} holds.
+Integrating these intervals gives the stated bound,
+and $32^{-10}>3Sc_*$.
+
+The negative estimates for $P_i$ with $i\ge9$ follow
+directly from the earlier ordinary inputs, with the
+deepest free input at dimension $i-5$. The signed
+comparison for $Z_i$ is available at $i=10$ using
+$P_9$. On its low slice retain the ordinary comparison
+by the one-dimensional integral of the earlier inputs,
+including on any prescribed subintervals after charging
+the omitted integral. This also holds at $i=10$ since
+the low $Z$ formula uses only the earlier nonnegative
+ordinary and free inputs. For each succeeding dimension,
+establish the profiles from the earlier ones and the
+earlier free volumes. In particular the restricted free
+volume gives \eqref{geom:mainP}, and the earlier
+\eqref{geom:mainP} gives the high loss
+\eqref{geom:mainhighloss}. The free and restricted free
+estimates follow from the earlier profiles, with the
+same restricted one-dimensional comparisons for both
+terminal removals. Thus every comparison is available
+in the required order, proving in particular
+\[
+                     |F_j|\ge c_*\mu^j R .
+\]
+
+\paragraph{Selection of the integers.}
+We recall the argument of CE, \S10. Set
+$L_*=\log N$, $a_*=\log(1/\mu)$, $d=\lfloor L_*^{1/4}\rfloor$,
+choose $q$ nearest to $\sqrt{2L_*/a_*}/d$, and put
+$n=qd$, $\delta=N^{-1/n}$. In $\mathbb T^n$ the set
+$F_d^q$ has measure at least $c_*^q\mu^n$. The sum of
+the potentials satisfies \eqref{geom:mainconvex} and
+takes values in $[0,H]$ with $1\le H=q\exp(O(d))$.
+For uniform $\alpha$ and each $1\le h<N$, the chance
+that every coordinate of $2h\alpha$ is within $\delta$
+of zero is $(\delta/2)^n$. The union bound gives a choice
+avoiding all such events, since $(N-1)(\delta/2)^n<1$.
+
+Fix such an $\alpha$. Partition the range into at most
+$1+3H/\delta^2$ intervals of width at most $\delta^2/3$.
+For the most populous inverse image a uniform translate
+of $k\alpha$, $1\le k\le N$, has expected hit count
+at least $Nc_*^q\mu^n/(1+3H/\delta^2)$. A progression
+of positive step would have endpoint distance at least
+$\delta$, contradicting \eqref{geom:mainconvex} because
+the left side is at most $2\delta^2/3$. Consequently
+\[
+ \log(N/r_3(N))\le a_*n+2L_*/n+O(q+d+\log q)
+                =\sqrt{8a_*L_*}+O(L_*^{1/4}).
+\]
+For the equality use
+$a_*n+2L_*/n-\sqrt{8a_*L_*}=a_*(n-\sqrt{2L_*/a_*})^2/n$.
+The strict inequality $\mu>\lambda$ absorbs the error
+for sufficiently large $N$. The decimal endpoints in
+Theorem~\ref{geom:mainrate} follow by squaring and
+bounding $\log(1/\lambda)$ by the first 20 terms of
+$2\sum_{i\ge0}z^{2i+1}/(2i+1)$, with
+$z=(1-\lambda)/(1+\lambda)$ and remaining tail at most
+$2z^{41}/(41(1-z^2))$. This proves the theorem.
+
+\paragraph{Reproduction and scope.}
+Run \texttt{verify\_rim.sh} to check the integer
+comparison in Python and C++17 against
+\texttt{rim\_witness.json}. It includes 198 local
+linear implication checks and the arithmetic lemmas
+in \texttt{RimInput.lean}. The 49 forms of
+Table~\ref{cl:planes} have separate certificates in
+\texttt{gate\_duals.py} and \texttt{GateClosed.lean}.
+The geometric interpretation of the inequalities,
+the volume induction, and the passage to integers are
+written proofs. This is a one-sided result. It gives
+the same lower bound for longer progressions but leaves
+the square-root power, the search for a matching upper
+bound and the asymptotic equivalent open. No priority
+claim is made.

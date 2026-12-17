@@ -1,0 +1,343 @@
+\section{Comparing two entropy budgets}
+\label{es:scales}
+
+The unknown maximum can be removed from both sides of the test in
+Corollary~\ref{mc:test}. We then examine how accurately the more
+restrictive budgets approximate the maximum, uniformly over all
+integer sets. This gives a quantitative comparison and a limitation
+of this particular relaxation. Sending a penalty to infinity is a
+way to encode the independent-set problem and does not in itself
+identify the growth law requested in problem 142.
+
+\subsection{A finite comparison with no arithmetic assumptions}
+
+Let $H$ be any simple $k$-uniform hypergraph on a nonempty finite set
+$V$, $k\ge3$, $h=k-1$, $\alpha=\alpha(V)$ and
+$\mathcal P(z)=\sum_F\prod_{x\in F}z_x$. Recall the entropy budget
+\[
+ U_c=\max\left\{\sum z_x:
+ z_x\ge0,\qquad c^{-h}\mathcal P(z)\le\sum z_x\log(1/z_x)\right\}.
+\]
+The coordinates may exceed one. By testing a free indicator,
+$\alpha\le U_c$ for all $c>0$.
+
+\begin{theorem}\label{es:comparison}
+If $g\ge4c>0$, then
+\begin{equation}\label{es:gap}
+ 0\le U_g-U_c\le U_g-\alpha\le
+ \left(1+\tfrac43(h+c^h)\right)(U_g-U_c).
+\end{equation}
+For integer sites and $g\to\infty$, $g=o(\alpha)$ it follows that
+\begin{equation}\label{es:single}
+ F_g\sim\alpha\quad\Longleftrightarrow\quad U_g/U_1\to1 .
+\end{equation}
+The denominator in this test can be replaced by any one fixed
+positive budget parameter.
+\end{theorem}
+
+\begin{proof}
+Take a probability vector $p$ attaining $T_{U_c/c}=\log U_c$ and put
+$W=(U_c/c)^h\mathcal P(p)$. The first-order identity
+\eqref{gg:stationary} is valid for every finite hypergraph at all
+positive real parameters. It gives $z_x=U_c p_x\le e^{hW}$.
+Select sites independently with probabilities $e^{-hW}z_x$.
+Deleting one site per surviving edge gives
+\begin{equation}\label{es:delete}
+ \alpha\ge U_c(e^{-hW}-c^h W e^{-khW})
+            \ge U_c(1-(h+c^h)W).
+\end{equation}
+At the larger parameter evaluate the functional on the same vector.
+Writing $u=U_g/U_c$, this gives
+\begin{equation}\label{es:ratio}
+ \log u\ \ge\ \big(1-(uc/g)^h\big) W.
+\end{equation}
+For $u\le2$ we have $W\le\frac43\log u\le\frac43(u-1)$.
+Together with \eqref{es:delete} this proves \eqref{es:gap}.
+For $u>2$ use $U_c-\alpha\le U_c<U_g-U_c$. The left inequalities
+are immediate from monotonicity and feasibility. The statement about
+$F_g$ follows from \eqref{mc:stop}.
+\end{proof}
+
+For example $k=3$, $c=1$ gives the factor five. The simultaneous test
+$U_{a g}/U_1\to1$ for every fixed $a>0$ is equivalent to the full
+normalized supersaturation assertion in the question by the scaled
+comparison. The single test \eqref{es:single} is the one needed for
+the original estimator. Neither comparison presupposes that it passes.
+
+\paragraph{Derivative and integral versions.}
+Put $v(t)=\log U_{e^t}$. Since $U_{a c}\le a U_c$ for $a\ge1$
+by the fixed point, $v$ is nondecreasing and $1$-Lipschitz.
+At every point of differentiability take any optimizer $p$ at $c=e^t$.
+Use \eqref{es:ratio}, valid for any $g>0$, with $g=e^{t+s}$.
+Expanding at $s=0$ for both signs gives
+\begin{equation}\label{es:derivative}
+ v'(t)=\frac{hW}{1+hW},\qquad
+ W=(U_c/c)^h\mathcal P(p).
+\end{equation}
+Thus $W$ has the same value for all such optimizers at almost every
+$t$. The logarithm of the ratio in \eqref{es:single} is exactly the
+integral of \eqref{es:derivative} from $0$ to $\log g$. In particular
+pointwise control of the derivative near the right endpoint alone
+does not give this criterion.
+
+\subsection{The cost of replacing a free set by a large penalty}
+
+For $a>0$ define the finite-dimensional maximum
+\[
+ B_a(V)=\max_{z_x\ge0}
+       \left(\sum_{x\in V} f(z_x)-a\mathcal P(z)\right),\qquad
+ f(z)=z(1-\log z),\quad f(0)=0.
+\]
+Both $B_a$ and $U_{a^{-1/h}}$ are bounded below by $\alpha$.
+The latter is at most the former by the budget inequality.
+We give uniform error estimates and examples on all integer
+sets. In the following theorem the hypergraph of $V$ consists of
+all its nonconstant $k$-term progressions.
+
+\begin{theorem}\label{es:strong}
+For every fixed $k\ge3$, as $a\to\infty$,
+\begin{align}
+ \exp\!\left(-(2\sqrt2+o(1))\sqrt a\right)
+ &\le\sup_{\varnothing\ne V\subset\mathbb Z\ {\rm finite}}
+       \left(\frac{U_{a^{-1/h}}(V)}{\alpha(V)}-1\right)
+       \notag\\
+ &\le\sup_{\varnothing\ne V\subset\mathbb Z\ {\rm finite}}
+       \left(\frac{B_a(V)}{\alpha(V)}-1\right)
+ \le\exp\!\left(-(\sqrt2-o(1))\sqrt a\right).
+ \label{es:uniform}
+\end{align}
+The constants in the two exponent bounds differ. The examples in
+the lower bound are induced subsets, with no claim of failure
+of either approximation on full intervals.
+\end{theorem}
+
+There are two obstacles to direct independent rounding. Several
+small coordinates in an edge can lead to a large ratio between
+the product of the rewards $f(z_x)$ and that of the masses $z_x$.
+Also, when just two coordinates are small, paying for every surviving
+edge by a separate deletion incurs a loss in the leading constant.
+We use independent affine maps to control the first issue and a
+random priority rule for the second.
+
+\subsection{An affine selection with prescribed small marginals}
+
+For the next construction call a site with $t_x=-\log z_x\ge T$
+\emph{low}. We use only $0<z_x\le1$. Constants are chosen in the
+order specified below. Fix $0<\epsilon<1/4$. A remaining site
+is called \emph{high} if $t_x<\epsilon$ and \emph{intermediate}
+if $\epsilon\le t_x<T$.
+
+\begin{lemma}\label{es:affine}
+For sufficiently large $T=T(k,\epsilon)$ there is a random
+preselection which keeps every high site and keeps each intermediate
+site with probability at least $f(z_x)$. No edge with an intermediate
+site and at least two low sites is preselected in full. Low sites have
+marginals $p_x\ge \delta\exp(-C_k\sqrt{t_x})$, where
+$\delta=\delta(k,\epsilon)>0$, and are pairwise independent.
+If an edge contains $l\ge3$ low sites with decreasing values
+$t_1\ge\cdots\ge t_l$, their joint preselection probability is at most
+\begin{equation}\label{es:third}
+ e^{-t_3/4}\prod_{i=1}^l p_i .
+\end{equation}
+Here $p_i$ denotes the marginal of the indicated low site.
+\end{lemma}
+
+\begin{proof}
+For an affine map into the circle we always take
+$\phi(x)=\theta x+\beta\bmod 1$ with $\theta,\beta$ independent
+and uniform on $[0,1)$. Two distinct sites have independent uniform
+images. First require all low sites to pass $\phi(x)\in[0,\delta)$.
+If two images from a $k$-term progression pass, then each other
+image lies in a set $D$ on the circle of length at most $C_k\delta$.
+Indeed if the two indices are $i<j$ and the third is $s$, then
+\[
+ (j-i)\phi(x_s)=(j-s)\phi(x_i)+(s-i)\phi(x_j)\pmod1 .
+\]
+The right side lies in $[-2k\delta,2k\delta]$ modulo one.
+Multiplication by $j-i$ preserves uniform measure, so taking the
+union over triples of indices proves the bound. Remove intermediate
+sites with image in $D$. Choose $\delta>0$ so small that
+$1-C_k\delta\ge(1+\epsilon)e^{-\epsilon}$, which is possible since
+$\epsilon>0$. This meets the required marginal bound. The remaining
+tests are only for low sites.
+
+For each $\ell\ge0$ with $u_\ell=2^\ell T\le\max_x t_x$, take
+$n_\ell=\lceil e^{u_\ell}\rceil$. In $[0,n_\ell)\cap\mathbb Z$
+choose a set of relative size at least $\exp(-C_k\sqrt{u_\ell})$
+with no distinct triple satisfying any of the three-position
+relations of a $k$-term progression. More precisely, if
+$A,B>0$ are integers with $A+B\le k-1$, the only solutions
+to $A x+B z=(A+B)y$ in the set have $x=y=z$.
+The digit sphere proof of \eqref{sc:elementary} works with base
+$k v$ on digits $0,\ldots,v-1$ and
+$v=\lfloor n_\ell^{1/d}/k\rfloor$, $d=\lceil\sqrt{\log n_\ell}\rceil$.
+All digit sums on either side are below the base. Strict convexity
+then forces equality of the vectors. Taking $T$ large absorbs the
+rounding and the polynomial factor in the number of norms.
+
+Independently at each level take a new affine map. Require every
+low site with $t_x\ge u_\ell$ to have image in
+\[
+ \bigcup_{j\ {\rm chosen}}\frac{j+[0,1/(2k))}{2k n_\ell}\,,
+\]
+of measure $p_\ell^*\ge\exp(-C_k\sqrt{u_\ell})$ after increasing
+$C_k$. For any three selected positions of a progression tested
+at this level, their labels satisfy the corresponding integer
+three-position relation. Indeed the fractional errors after
+scaling add in absolute value to less than one, and the integer
+difference has absolute value less than $2kn_\ell$. Thus all
+three labels coincide. If $b\ge3$ positions are tested, all must
+have the same label to survive. By the first two images, the joint
+probability is at most $p_\ell^*/(4k^2n_\ell)$. Relative to
+$(p_\ell^*)^b$ this is at most $e^{-u_\ell/2}$ for $T$ large.
+For one or two tested sites the joint probability equals the
+product. Independence of the maps across levels and
+$\sum_{u_\ell\le t}\sqrt{u_\ell}\ll\sqrt t$ prove the marginal
+and pairwise assertions. For \eqref{es:third} use the last level
+with $u_\ell\le t_3$, for which $u_\ell>t_3/2$.
+The first interval test also has joint probability at most
+$\delta^2$ on three or more sites. Its ratio to the product can
+be as large as $\delta^{2-k}$. To absorb this constant, choose
+$T$ so large that the level ratio just estimated is at most
+$\delta^{k-2}e^{-u_\ell/2}$, which follows from the same
+$\exp(-u_\ell+O_k(\sqrt{u_\ell}))$ bound.
+\end{proof}
+
+\subsection{A graph selection among the low sites}
+
+We prove the upper bound in \eqref{es:uniform}.
+Fix $0<b<\sqrt2$ and choose $\epsilon>0$ small enough that
+\begin{equation}\label{es:coeff}
+ \frac{(1+2\epsilon)^2}2 e^{(k-2)\epsilon} b^2<1 .
+\end{equation}
+All subsequent constants may depend on these choices and on $k$.
+Put $A=b\sqrt a$. A maximizer for $B_a$ exists by truncating entries
+above one to one. No entry vanishes since its one-site objective
+has derivative tending to positive infinity at zero. Maximizing in
+one coordinate gives
+\begin{equation}\label{es:stationary}
+ t_x=-\log z_x=a\,\partial_x\mathcal P(z).
+\end{equation}
+For fixed $T$ an edge with no low sites is impossible for all
+sufficiently large $a$, since it would give
+$t_x\ge a e^{-hT}>T$ at each site of the edge.
+
+Use Lemma~\ref{es:affine}, taking $T$ sufficiently large.
+For each low site put
+\[
+ f_x^*=\min(f(z_x),A z_x),\qquad
+ w_x=\frac{(1+2\epsilon) f_x^*}{2p_x}.
+\]
+The marginal bound allows $T$ so large that $w_x\le\epsilon$
+uniformly, since $f(z_x)=(1+t_x)e^{-t_x}$.
+On preselected low sites form the simple graph joining two sites
+if they are the two low sites of some edge all of whose other
+positions are high. High sites are retained. Every preselected
+intermediate site is also retained.
+
+For the moment fix the preselection. Give low sites independent
+exponential clocks of rates $w_x$ and each its own independent
+extra clock of rate $\epsilon$. Select a low site if its clock
+rings before its extra clock and all its graph neighbors' clocks.
+This selects a graph independent set. With
+$D_x=\epsilon+w_x+\sum_{y\sim x} w_y$, its probability is
+$w_x/D_x$, by integrating the first-arrival density.
+Since $D_x^{-1}\ge2-D_x$, the conditional expected number selected
+is at least
+\[
+ (2-2\epsilon)\sum_x w_x-2\sum_{xy\ {\rm adjacent}}w_x w_y .
+\]
+Here the first sum uses preselected low sites and graph edges are
+unordered. Averaging the first term gives at least $\sum f_x^*$
+on the low sites by $(1-\epsilon)(1+2\epsilon)>1$.
+Pairwise independence bounds the second term by the sum, over
+the original edges with two low and $k-2$ high sites, of
+\[
+ \frac{(1+2\epsilon)^2}{2} f_i^* f_j^*
+ \ \le\ \frac{(1+2\epsilon)^2}{2} A^2 e^{(k-2)\epsilon}
+                \prod_{x\in F} z_x
+ \ \le\ a\prod_{x\in F} z_x ,
+\]
+by \eqref{es:coeff}. Repeated pairs only increase the upper bound
+on this cost.
+
+It remains to delete one site per surviving progression of the other
+types. For any specified low sites, conditional on their preselection,
+they must beat their private extra clocks, events of joint probability
+at most the product of $w_x/\epsilon$. An edge with just one low
+site therefore survives with probability at most
+\[
+ \frac{1+2\epsilon}{2\epsilon}A e^{hT}\prod_{x\in F} z_x
+        \le a\prod_{x\in F}z_x
+\]
+for all sufficiently large $a$. Edges with at least two low sites
+and an intermediate site were already excluded. With $l\ge3$ low
+sites and the rest high, \eqref{es:third} bounds the survival
+probability by
+\[
+ \left(\frac{1+2\epsilon}{2\epsilon}\right)^l
+ e^{k\epsilon} e^{-t_3/4} A^2 (1+t_3)^{l-2}
+             \prod_{x\in F}z_x \ \le\ a\prod_{x\in F}z_x .
+\]
+Indeed use $f_i^*/z_i\le A$ for the first two and
+$f_i^*/z_i\le1+t_3$ thereafter. Increase the fixed $T$ once more
+so the last inequality holds for all $t_3\ge T$. This choice
+precedes the limit $a\to\infty$.
+
+Taking the expectation after these deletions proves
+\[
+ \alpha(V)\ \ge\
+ B_a(V)-\sum_{t_x>A-1}(1+t_x)e^{-t_x}.
+\]
+For integers $j\ge0$, the sites with $j\le t_x<j+1$ have maximum
+induced degree at most $(j+1)e^{h(j+1)}/a$ by \eqref{es:stationary}.
+By arithmetic dilation from degree zero, for $a\ge1$ there are
+at most $\alpha(V)\exp(O_k(\sqrt{1+j}))$ such sites.
+The displayed tail is at most
+$\alpha(V)\exp(-A+O_k(\sqrt A))$. This follows by summing over
+$j\ge\lfloor A-1\rfloor$, absorbing $j+2$ in the exponential
+correction. Letting $b$ increase to $\sqrt2$ proves the upper
+bound in the logarithmic sense of \eqref{es:uniform}.
+
+\subsection{Examples giving the same power of the penalty}
+
+Take $m$ coordinate vectors $e_1,\ldots,e_m$ and let
+\[
+ S=\{h e_i:1\le i\le m\},\quad
+ Q=\{(h-j)e_i+j e_l: i<l,\ 1\le j<h\},\quad
+ n=|Q|=(k-2)\binom m2 .
+\]
+Use base $2h+1$ to encode $S\cup Q$ by positive integers $V$.
+Digit second differences do not wrap. In a nonconstant progression
+of $h+1$ vectors with nonnegative integer entries summing to $h$,
+at least one coordinate has positive step. Its total increase is
+at least $h$, so the last vector is a corner. The same argument
+on a negative step gives the first corner. Thus the edges are
+exactly the segments between two different corners, with private
+interiors. Choosing $l$ corners forces at least $\binom l2$ omissions
+from $Q$. It follows that $\alpha(V)=n+1$.
+
+Fix $b>\sqrt2$ and $1<D<b^2/2$. For large $a$ take
+$m=\lceil e^{b\sqrt a}\rceil$, weight $1+D/n$ at each interior
+site and $b/(m\sqrt a)$ at each corner. Directly,
+\[
+ a\mathcal P(z)\longrightarrow b^2/2,\qquad
+ \sum z_x\log(1/z_x)\longrightarrow b^2-D .
+\]
+Indeed each edge has two corner sites and $k-2$ interior sites.
+The corner entropy is
+$(b/\sqrt a)\log(m\sqrt a/b)$ and the interior entropy is
+$-(n+D)\log(1+D/n)$. The budget is therefore feasible eventually,
+and $U_{a^{-1/h}}(V)\ge n+D$. The resulting relative gap is at
+least $(D-1)/(n+1)$. Letting $b$ decrease to $\sqrt2$ proves the
+lower bound of \eqref{es:uniform}.
+
+\paragraph{Scope.}
+The quantitative comparison in Theorem~\ref{es:comparison} makes
+the remaining target an inequality between two independently
+defined entropic optimizations. Theorem~\ref{es:strong} controls
+the opposite end of the parameter range. Evaluating a global
+maximum with an increasingly punitive coefficient can still
+entail resolving nearly integral choices on the original
+hypergraph. No evaluation of this kind is used to claim the
+asymptotic law for $r_k(N)$.

@@ -1,0 +1,33 @@
+WeightedCuts.lean:50:56: error: Invalid argument name `s₁` for function `Finset.sdiff_subset`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `α`: s̵₁̵α̲
+  • `s`: s₁̵
+  • `t`: s̵₁̵t̲
+  • `x`: s̵₁̵x̲
+WeightedCuts.lean:30:35: error: unsolved goals
+α : Type u_1
+inst✝ : DecidableEq α
+E : Finset (Finset α)
+u : α → ℚ
+a : ℚ
+W S C : Finset α
+ne : ∅ ∉ E
+sub : S ⊆ W
+an : 0 ≤ a
+localRank : ∑ x ∈ S, u x ≤ ↑(rank E S)
+csub : C ⊆ W \ S
+drop : weightedScore E u a (W \ (S ∪ C)) < weightedScore E u a W
+hc : Covers E W S C
+nc : S ⊆ W \ C
+cut : Covers E (W \ C) S ∅
+eq : (W \ C) \ S = W \ (S ∪ C)
+hcut : rank E S + rank E (W \ (S ∪ C)) ≤ rank E (W \ C)
+I : Finset α
+subI : I ⊆ W \ C
+freeI : Free E I
+cardI : rank E (W \ C) = I.card
+⊢ a * ↑(rank E S) < ∑ x ∈ C, u x
+'LocalCuts.weighted_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalCuts.weighted_boundary' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LocalCuts.weighted_critical' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

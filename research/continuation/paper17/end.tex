@@ -1,0 +1,85 @@
+\appendix
+\section{Affine data}\label{old}
+Each row gives $10^6(p,A_0,B_0,C_0)$ in that order. For deletion
+take all the following forms together, ignoring the $p$ column.
+For additions in Table~\ref{cl:planes} take maxima separately at each $p$.
+\input{deletion}
+\input{additions}
+\clearpage
+\section{Reproducing the finite comparisons}\label{check}
+Extract \texttt{AllModuli.zip} with
+\texttt{pdfdetach -saveall AllModuli.pdf} or use the separate ZIP.
+The supplement contains the full integer witness, the two tables
+as typeset here and a standalone verification script. Run
+\texttt{sh verify.sh} with Python 3 and Clang supporting C++17,
+signed 128-bit integers and the undefined-behavior sanitizer.
+No optimizer, network access or external mathematical library is required.
+All reported bounds use integers or rational arithmetic.
+The following steps specify the computation independently of its output log.
+\begin{enumerate}
+\item \texttt{unpack.py} checks the decompressed witness digest and
+shape, then extracts the first profile for the cell calculation.
+\texttt{gates.py} reads both tables, performs the polygon checks
+of Section~\ref{scores} and writes the cell parameters.
+\item \texttt{comparisons.py} checks the pointwise bounds at grid
+vertices, adjacent differences and the curvature allowances. It
+constructs the 886 lower steps and 443 loss steps by the indicated
+sums. It also checks the two terminal signed contributions.
+\item \texttt{deletions.py} computes both terminal debits. An equivalent
+way to integrate the triangular solids is to take the polynomial
+primitive in the vertical coordinate and subtract its bottom value
+from its top value. On the base triangle replace each barycentric
+monomial of exponents $i,j,k$ by its average
+$2i!j!k!/(i+j+k+2)!$, obtained by two integrations.
+\item \texttt{cells.cpp} scans $22095093$ admissible base rectangles.
+On each one, test the clipped left endpoint and the remaining knots
+of the allowed $p$ interval, since the interpolant is affine between
+knots. Feasibility is monotone down to the bottom cutoff by the
+slope check, so binary search gives the last accepted top.
+For $Q_+$ use its direct test. The counts for $Q'$ and $Q_+$ before
+multiplicities are $39530464547$ and $1746591941$.
+The largest top indices are $5634$ and $2990$.
+Midpoint interpolation has denominators 200 and 20 in the two
+coordinates. Prefix sums in the second coordinate thus give
+$4000$ times the weighted sum exactly, namely
+$95504669097619953346909$. Dividing as in Section~\ref{profiles}
+gives $663671$ after flooring.
+\item \texttt{endpoints.py} evaluates the profile and scalar
+inequalities using the verified integer credits and debits.
+An affine segment with endpoint values $a,b$ has integral equal
+to its length times $(a+b)/2$. Apply this also on the last partial
+segment of each primitive, splitting at the two traces at one.
+\end{enumerate}
+The finite computations check the specified inequalities. The geometric
+reductions, error estimates and induction are mathematical arguments
+requiring separate review. This draft makes no claim of complete
+proof-assistant verification or priority.
+
+\paragraph{Provenance.}
+The construction builds on the tower literature, including the
+geometric refinements of \cite{lv,kaw} and the earlier envelope
+construction \cite{env}. AI assistance was used for construction,
+drafting, programming and internal checks. This working draft awaits
+author approval and independent review.
+
+\begin{thebibliography}{9}
+\bibitem{ep} C. Elsholtz and P. P. Pach,
+\emph{Caps and progression-free sets in $\mathbb Z_m^n$},
+\href{https://arxiv.org/abs/1903.08266}{arXiv:1903.08266}.
+\bibitem{eps} C. Elsholtz, L. Proske and L. Sauermann,
+\emph{New lower bounds for three-term progression free sets in $\mathbb F_p^n$},
+\href{https://arxiv.org/abs/2401.12802}{arXiv:2401.12802}.
+\bibitem{er} C. Elsholtz and A. Roth,
+\emph{A tower of reducible sets and new lower bounds for three-term
+progression-free sets in $\mathbb F_p^n$ and in the integers},
+\href{https://arxiv.org/abs/2611.40206}{arXiv:2611.40206}.
+\bibitem{str} Strijker,
+\href{https://github.com/dhrstrijker/roth-cone-tower-diamond/blob/3eafa7520bcba2c56e42603ef81edb311c1f1283/paper/main.tex}{tower construction manuscript}, revision 3eafa75.
+\bibitem{lewis} Z. J. Lewis,
+\href{https://github.com/ZachL111/erdos-142/blob/dc667f61a2e989ef78614d9cdd39870755c26dce/signed-tower/manuscript.md}{\emph{Signed displacements in a torus construction for three-term progression-free sets}}, revision dc667f6.
+\bibitem{lv} A. LaVerdi,
+\href{https://github.com/alexanderlvdi/verified-results/blob/main/17-behrend-apex-notch-25857/PROOF_COMPLETE.md}{apex-notch construction}, online manuscript.
+\bibitem{kaw} R. R. Kawane, \href{https://doi.org/10.5281/zenodo.24898979}{Zenodo research record 24898979}.
+\bibitem{env} M. Raut,
+\href{https://github.com/mangeshraut712/erdos142/blob/15c2c02730ae9cc857ace212cde9e4451140e0c0/output/erdos142_dec13/envelopes.tex}{\emph{Convex envelopes and ordered lifts in a torus construction for three-term progressions}}, revision 15c2c02.
+\end{thebibliography}

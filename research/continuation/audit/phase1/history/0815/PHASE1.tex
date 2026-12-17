@@ -1,0 +1,378 @@
+\section{What the reciprocal-sum proof establishes}\label{ph:phase1}
+
+We separate two public arguments in OpenAI's \emph{Quasipolynomial
+Bounds for Arithmetic Progressions}, dated 23 September 2026, and its
+accompanying Lean development. Numbered references in this section
+without a local equation tag refer to that article. Fix $k\ge3$
+and set $s=k-2$. With $E_k(N)=\log(N/r_k(N))$, their endpoints are
+\begin{align}
+ E_k(N)&\ge c_k(\log N)^{\varepsilon_k}-\log C_k
+    &&\text{(Theorem 1.1, $N\ge2$)},\label{ph:paper}\\
+ E_k(N)&\ge c'_k(\log\log N)^{1+\eta_k}-\log C'_k
+    &&\text{(Lean, $N\ge3$)}.\label{ph:lean}
+\end{align}
+All constants are positive and may depend on $k$. The second bound
+is asymptotically weaker for every fixed choice of the exponents.
+We check the deductions below from the stated analytic inputs. The
+full triangular increment of the article remains an external input
+to \eqref{ph:paper}.
+
+\subsection{The certificate and the two kinds of complexity}
+
+A site $u$ lies in an integer box. Give its coordinates weight one.
+A cell introduces integer blocks $b_j$ of dimensions $d_j$ and
+weights $j=1,\ldots,D$, where $D$ depends only on $k$.
+A polynomial $C_j(u,b_{<j})$ has weighted degree at most $j$.
+The strict test $B^-$ requires a tuple satisfying
+\[
+ \|b_j-C_j(u,b_{<j})-l_j\|_\infty\le w_j,\qquad
+ 0<w_j\le 1/32.
+\]
+The enlarged test $B^+$ multiplies the radii by $1+\gamma$, with
+$0<\gamma\le1$. Each tuple is unique if it exists. Indeed, at the
+first differing block the two integer vectors would differ by less
+than one in every coordinate. With $0\le f\le1$ supported on a
+progression-free set, the certificate at target $a$ is the strict
+inequality
+\begin{equation}\label{ph:certificate}
+ {\rm E}f B^->a\,{\rm E}B^+.
+\end{equation}
+Its positive excess may be arbitrarily small. For $a\ge1$ the
+inequality fails pointwise after moving the right side inside the
+average.
+
+Two preservation checks are essential. First, a polynomial
+substitution into a weight-$j$ slot preserves every destination
+weight if the replacing expression has weighted degree at most $j$.
+It must return the actual integer there. Replacing an integer by a
+nearby real in an unrestricted later polynomial has no uniform
+error bound. Second, suppose a family of refinements satisfies
+$\int B^-_{\rm new}\ge c_- B^-$ and
+$\int B^+_{\rm new}\le c_+ B^+$ sitewise, $c_\pm>0$.
+Integrating the signed score at target $a c_-/c_+$ gives a strict
+positive value. Some refinement works, regardless of the original
+excess. If there are $m$ coordinates in a box and the inflation is
+$1+\gamma$, a coverage ratio $(1+\gamma)^m$ costs at most $m\gamma$
+in log target. The same argument works with a fixed multiple of
+$\gamma$ in each factor.
+
+Here is a concrete check of the final compression in Lemma~10.1.
+Within one weight a same-weight monomial is necessarily linear with
+constant coefficient. Triangular integral substitutions reduce those
+coefficients to bounded size without an approximation in later
+targets. The residual block becomes $T(b-\widetilde C)$ with
+unitriangular $T$. If $P$ is the inverse image under $T$ of the old
+strict box, average centers over $P+[-\rho,\rho]^m$ where
+\[
+ \rho=\min\{1/32,\gamma w_{\min}/(4\max(1,\|T\|_\infty))\}.
+\]
+Every old strict point has full small coverage $(2\rho)^m$. Every
+new enlarged point is within $(2+\gamma)\rho$ of $P$, so its image
+stays in the old enlarged box. This uses the induced matrix norm.
+The inverse of a bounded unitriangular matrix is a sum of $m$
+powers of its strictly triangular part, up to signs. Hence the
+logarithms of both norms are polynomial in $m$, and the logarithmic
+loss beyond the narrowest old width is polynomial in $m$ and
+$\log(1/\gamma)$.
+
+\subsection{Where the analytic inputs enter}
+
+The following are the specific interfaces needed by the iteration.
+They make clear which estimates require more than a volume or
+dimension count.
+
+\paragraph{Fixed and variable dimensions.}
+Theorem~C.1 lowers testing degree after multiplication by a positive
+translate. Its exceptional shifts are chosen before the new test.
+This order permits conditioning on every shift but one in a grid,
+then choosing a translated test after observing the remaining shift.
+Lemma~D.1 compresses at most $s$ grid axes. With side length $q=O_k(p)$,
+the number of entries is polynomial in the log density parameter $p$.
+Proposition~D.2 eliminates $l\le s$ pivots at even moment $q$.
+At step $i$, a product of $q^i$ capped factors costs $e^{pq^i/q}$
+under H\"older. The preceding roots reduce this to $e^{p/q}$.
+Thus all pivots cost $e^{lp/q}$, while the terminal grid has at most
+$2q^l$ entries. A large fixed multiple of $p$ makes the first cost
+close to one. The two-site test below examines this step separately.
+
+Proposition~D.3 uses a fixed-dimensional prime box. Coprimality
+makes slope differences invertible. A smooth weight restricted to a
+no-wrap range of starts and positive steps removes modular false
+positives and the zero step. Its mean is positive for each fixed
+dimension but need not be bounded below as dimension grows.
+Lemma~D.5 converts the resulting nilsequence test into a polynomial
+patch. Theorem~I.15 supplies relative lifting (Proposition~D.7), with
+rank at most the old rank plus the absolute rank. Lemma~2.2 needs
+only the zero-old-rank branch of that theorem. The base branch still
+needs the comparison between local and ambient scores and the
+globalization of local tests. Applied with the constant old test and
+threshold $(1-c)a$, the old score is at least $ca$. One may enlarge
+the resource to cover this score and the variable dimension without
+enlarging the rank bound $(2+p)^{O_k(1)}$ for new slots. The inverse
+and orbit arguments of Appendices~A--C and the sampling and lifting
+arguments of Appendices~E--I are substantive inputs here.
+
+\paragraph{Rank cuts and forward mass.}
+In Proposition~4.1 a rank failure at layer $h$ is transferred to a
+rational relation at the root. Lemma~4.2 separates a small real part,
+measured in normalized residual coordinates, from a rational part
+whose denominator is controlled in the raw integer variables.
+A bound on the numerator is unnecessary for clearing residues.
+Lemma~4.3 cuts the value space by one dimension and can add a copy
+at weight $h-1$ if $h>1$. In the notation of that proof,
+$b_h^{\rm old}=b_h^{\rm new}+b_{\rm in}+I$ is an exact substitution,
+where the copy has weight $h-1$ and $I$ has weight at most $h$.
+The real error is used only in the old gap at $h$. It need not be
+smaller than the new width at $h-1$. Access to this distinction
+prevents the new precision from feeding back into its own cost.
+
+To check Proposition~6.2's mass calculation, let $e_j>0$ denote a
+feasible-center proportion. Divide both incoming masses by
+$\prod_{i\ge j}e_i$, writing $s_j$ for the strict input and $t_j$
+for the enlarged test. Failed paths retain zero mass. A stop just
+before layer $j$ costs its probability divided by $\prod_{i\ge j}e_i$.
+After that layer the denominator becomes $\prod_{i>j}e_i$.
+Given the one-site and flag estimates in Lemmas~3.2 and~6.1,
+the recurrences after adjusting the error parameter are
+\[
+ s_{j+1}\ge (1-\delta)s_j-\delta a,\qquad
+ t_j\ge(1-\delta)t_{j+1}-\delta.
+\]
+As $t_{D+1}\ge1-O(D\delta)$, descending induction gives
+$t_1\ge1-O(D\delta)$. The starting inequality $s_1>a t_1$
+and the forward recurrence give $s_{D+1}\ge(1-O(D\delta))a$.
+A random variable $Y\in[0,1]$ with mean at least $(1-\zeta)a$ has
+$\Pr(Y\ge(1-2\zeta)a)\ge\zeta a$ for $0<\zeta<1/2$,
+by bounding its mean from above by the threshold plus this probability.
+There is no dependence on the inverse excess in \eqref{ph:certificate}.
+
+\paragraph{Return from a sampled box.}
+For testing degree below the current weight, Theorem~3.4 and
+Lemma~5.2 use a normalized chart measure. Replacing sparse factors
+by bounded ones before the inverse theorem protects the relative
+width estimate. The sampled absolute patch returns by Proposition~7.8
+at passive layers $j>s$ and by Theorem~8.2 at active layers $j\le s$.
+The latter keeps an exact projection to the old determining equations.
+Proposition~9.1 then solves the integer, real and residue restrictions
+before localization. Its score may pay for the chart mass, whereas
+$\log(w_j/r'_j)$ for the returned width $r'_j$ may only depend on
+structural data and strictly higher precision budgets. At most $s$
+active returns inflate the weights of the new patch by fixed factors.
+Old weights stay fixed. Hence the required weight bound $D$ can be
+chosen before any density round.
+
+\subsection{The finite calculation that closes the article}
+
+Assume the triangular increment, Theorem~2.1. For a set of density
+$\alpha>0$, take $a_0=\alpha/2$, no initial slots, and use one parameter
+$p=C_k(2+\log(1/\alpha))$ throughout. If the net gain factor after
+discounts is $1+\xi_k>1$, it suffices to reserve
+\[
+ T=\left\lceil\frac{\log(2/\alpha)}{\log(1+\xi_k)}\right\rceil+1
+   =O_k(p)
+\]
+rounds. This makes $a_T>1$ if the rounds all succeed, an impossibility.
+We verify how the size requirement stays polynomial on the log scale.
+
+Within a round put $H_{D+1}=0$ and $H_i=d_i+H_{i+1}^2$ downwards.
+There are at most $H_i$ cuts at weight $i$, since that many dimensions
+are available in total, including imports. Each cut exports at most
+$H_i$ dimensions. A restart of a rank test leaves earlier cuts in
+force. With fresh rank at most $d_0=(2+p)^{C_k}$, this gives
+$d_i'\le d_i+d_0+H_{i+1}^2$. Forecast the maximum dimension at each
+weight downwards by replacing each higher dimension by its forecast
+and multiplying the resulting increment bound by $T$. This is a
+fixed-depth composition of polynomials. Call the resulting common
+structural bound $d_*$.
+
+Write $Q_i=\log(2/w_i)$. Propositions~10.2--10.3 give bounds
+$Q_i'\le Q_i+P_i(p,d_*,Q_{>i})$, with nondecreasing polynomial
+majorants $P_i$. Thus
+\[
+ V_i=Q_i(0)+T P_i(p,d_*,V_{>i})
+\]
+dominates $Q_i$ at every time, by the same descending argument.
+The exclusion of $Q_i$ on the right inside $P_i$ matters. Even
+$Q'\le2Q$ alone permits exponential growth over $T$ rounds.
+The largest log-side cutoff, total logarithmic cost of the root
+slices, and endpoint rounding reserves are polynomial in $p$.
+The original interval consequently cannot have
+$\log N\ge A(2+\log(1/\alpha))^B$ for appropriate $A,B>0$.
+At $\alpha=r_k(N)/N$ this gives the strict lower bound
+$E_k(N)>A^{-1/B}(\log N)^{1/B}-2$, proving \eqref{ph:paper}
+conditional on the analytic increment. Conversely, to force a
+progression at density \emph{at least} $\alpha$, choose the cutoff
+in \eqref{ph:paper} so that the upper estimate for $r_k(N)$ is
+at most $\alpha N/2$.
+
+\subsection{What the Lean proof actually iterates}
+
+In the \texttt{OAI.Erdos3} namespace the public declarations are
+\begin{center}
+\texttt{manuscriptQuantitativeDensityTheorem}\\
+\texttt{manuscriptReciprocalProgressionTheorem}.
+\end{center}
+The definition of the first conclusion,
+in \texttt{Model.lean}, is \eqref{ph:lean}. The selected comparator
+in the scope note \texttt{lean/docs/159.md} concerns the second
+conclusion. The finite definition takes a supremum over free subsets
+of $\{1,\ldots,N\}$. A word starts at a natural number and has positive
+step. The December correspondence proof identifies this extremum with
+the Formal Conjectures set convention for $k>1$. In the infinite
+statement the zero term contributes zero by the inverse convention
+in Lean. Removing zero from a set preserves divergence.
+
+The formal route uses amplification followed by a return to a genuine
+subprogression. Put $p=\max(2,\log(2/\alpha))$ and let $E\ge2$
+be a relative-lifting exponent for the fixed discount in that
+development. At $s$ stages the rank allowance for a patch of rank
+$d$ and an absolute rank bound $d_0$ is $d_0+s d$.
+Choose $H_0>1$, $0<\kappa<1$ with $\kappa^2H_0\ge1$ as in the
+amplification lemmas. The gains satisfy
+\[
+ H_{j+1}=\kappa H_j^2,\qquad
+ H_j=\kappa^{-1}(\kappa H_0)^{2^j}.
+\]
+For $K=E+1$ the public proof uses
+$j=\lfloor\log p/(4\log K)\rfloor$. The amplification resource
+starts polynomially in $p$ and updates by $x\mapsto(2+x)^K$.
+Its logarithm is $O(K^j\log p)=O(p^{1/4}\log p)$.
+Ranks grow by at most $s+1$ per level as a multiplier, hence
+their logarithms are $O(\log p)$. On return to an interval the
+new density exceeds $\alpha\kappa H_j/2$. The log density parameter
+decreases by at least $c p^\nu$ for large $p$, with
+$\nu=\log 2/(4\log K)$. The return costs $O(\log p)$ in
+$\log\log N$, using the rank bound. The proof propagates
+$\log\log N\ge A p^{1-\nu/2}+B$. The potential drop has order
+at least $p^{\nu/2}$, enough for the return. A fixed positive density
+theorem handles bounded $p$. Inverting the failed invariant yields
+\eqref{ph:lean}, with exponent $1/(1-\nu/2)$ in this schedule.
+
+\subsection{Rescheduling the return to intervals}\label{ph:schedule}
+
+A different choice of amplification level gives the following
+\emph{consequence of intermediate public lemmas}. Fix the same
+admissible lifting exponent $E$ as above. Then, for large $N$,
+\begin{equation}\label{ph:rescheduled}
+ E_k(N)\ \ge\ c
+  \left(\frac{\log\log N}{\log\log\log N}\right)^{1+\log 2/\log E}.
+\end{equation}
+The comparison is with the preceding schedule at the \emph{same}
+$E$. No numerical value of $E$ is needed. Equation~\eqref{ph:paper}
+is stronger. The point is to identify how much the interval return
+itself costs.
+
+\paragraph{Proof.}
+The public amplification lemma before the increase from $E$ to
+$E+1$ permits the recursion
+\[
+ x_0=(p+2)^{C+1},\quad x_{j+1}=x_j+(x_j+2)^E,\qquad
+ d_j\le (s+1)^j(p+2)^C .
+\]
+Here $C$ is the exponent for the initial absolute rule. This use of
+\texttt{LowDensity\allowbreak{}Relative\allowbreak{}AbsoluteRule.\allowbreak{}amplify} is valid at every
+level because $x_j\ge p$ dominates the fixed base dimension for large
+$p$, and $\kappa^2 H_j\ge1$. The rule applies at a threshold
+$a\ge e^{-p}$ satisfying $H_j^2 a\le1$.
+Put
+\[
+ \lambda=\frac{\log 2}{\log(2E)},\qquad
+ \beta=1-\lambda,\qquad
+ j=\left\lfloor\frac{\log p}{\log(2E)}\right\rfloor .
+\]
+Then $\tfrac12p^\lambda\le2^j\le p^\lambda$ and
+$E^j\le p^\beta$. Since
+$x_{i+1}+2\le 2(x_i+2)^E$,
+iteration of the logarithm gives
+$\log(x_j+2)\le E^j(\log(x_0+2)+\log 2)$.
+In particular $U=(x_j+2)^E$ satisfies
+$\log U=O(p^\beta\log p)$ and $\log(1+d_j)=O(\log p)$.
+The identity for $H_j$ gives $\log H_j=O(p^\lambda)=o(p)$.
+Consequently $a=e^{-p}=\alpha/2$ meets the threshold condition.
+
+The interval specialization of relative lifting gives a patch
+of rank at most $d_j$, on a slice of length at least $N e^{-U}$,
+with Lipschitz constant plus one at most $e^U$ and score at least
+$e^{-U}$ at target $\alpha\kappa H_j/2$, provided $\log N\ge U$.
+The scored patch density step has the additional requirement
+\[
+ \log\log N\ \ge\
+ C_1+(2s^2+1)\log(1+d_j)+\log U
+\]
+after enlarging a fixed constant. It yields a genuine subprogression
+of length $M>1$ with
+$\log\log M\ge\log\log N-C_2-2s^2\log(1+d_j)$
+and mean above that target. The reindexed support stays free.
+As $\kappa H_0>1$, the new parameter $p'$ satisfies
+$2\le p'\le p-c_0p^\lambda\le p-1$ for all sufficiently large $p$
+and some $c_0>0$. The cutoff at two is harmless since
+$p-c_0p^\lambda\to\infty$.
+
+Take $\Phi(p)=p^\beta\log p$ on $p\ge2$. By monotonicity of
+the logarithm and concavity of the power,
+\[
+ \Phi(p)-\Phi(p')
+ \ge (p^\beta-(p')^\beta)\log p
+ \ge \beta p^{\beta-1}(p-p')\log p
+ \ge \beta c_0\log p .
+\]
+Thus $\log\log N\ge A\Phi(p)+B$ supplies the full cutoff and
+persists for the reindexed set, for sufficiently large fixed $A,B$.
+The parameter drops by at least one until it reaches the fixed
+terminal range, impossible for large enough $B$ by the fixed-density
+theorem. Therefore the invariant fails for every free set. Put
+$Y=\log\log N$. For an extremizer and large $Y$, either $p\ge
+Y^{1/\beta}$, which suffices, or $\log p\le(\log Y)/\beta$.
+In the latter case $Y/2\le A p^\beta\log p$ gives
+$p\ge(\beta Y/(2A\log Y))^{1/\beta}$. Since
+$p=E_k(N)+\log 2$ for large $N$ and
+$1/\beta=1+\log 2/\log E$, this proves \eqref{ph:rescheduled}.
+
+\subsection{The reciprocal sum and the missing precision}
+
+For a free set $A$ of positive integers, translation and positivity
+give
+\[
+ \sum_{a\in A\cap[2^j,2^{j+1})}\frac1a
+ \le 2^{-j}r_k(2^j).
+\]
+For large $j$ the right side is $O(j^{-2})$ under either
+\eqref{ph:paper} or \eqref{ph:lean}, since
+$j^{\varepsilon_k}/\log j\to\infty$ and
+$(\log(j\log 2))^{1+\eta_k}/\log j\to\infty$.
+The finitely many initial shells cause no problem. A divergent
+reciprocal sum therefore forces a progression separately for each
+fixed $k$, and infinitude supplies lengths one and two.
+
+The proof uses only a one-sided density criterion. Every fixed
+proportional discount, each use of a worst-case polynomial bound,
+and the final inversion lose the precision needed to predict an
+extremum. Even an exact leading coefficient in a term growing like
+$\sqrt{\log N}$ would leave open a bounded oscillating correction.
+The condition for an equivalent is an additive error tending to
+zero in $E_k(N)$, together with a matching construction at every
+length. Nor can one apply the free-support increment directly to a
+set with a few progressions. The underlying positivity test first
+compares a normalized progression count to a constant. Near the
+putative threshold, counts separated by a polylogarithmic factor
+can both tend to zero after that normalization.
+
+\paragraph{Source and verification boundary.}
+The Progressions subtree, article subtree and scope note of the
+inspected OpenAI revision \texttt{0a7d702b} have the same Git object
+identities as in \texttt{adc7f124}. Source provenance was checked
+against the pinned tree. The earlier elaboration grouped modules
+and added namespace openings. Checking the resulting proof terms
+in a new Lean kernel environment uses that same kernel implementation.
+Only \eqref{ph:lean} and the reciprocal statement are the quantitative
+and qualitative public endpoints in this replay. Neither the
+stronger article iteration nor \eqref{ph:rescheduled} is a conclusion
+of the two public declarations.
+
+The private development \texttt{BalanceCore.lean} and
+\texttt{BalanceOAI.lean} verifies \eqref{ph:rescheduled}
+directly for $\log(N/r_k(N))$. In the
+\texttt{BalancedReturn} namespace, \texttt{for\_each\_power}
+works for every exponent admissible for a given initial rule and
+discount. The theorem \texttt{all\_lengths} applies this to the public
+intermediate lemmas for every $k\ge3$, with $E$ existential.

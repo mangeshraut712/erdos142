@@ -1,0 +1,120 @@
+% Private supplement to interval_growth.tex.
+\section{A strict extension past the quadratic growth threshold}
+\label{sec:strict-endpoint}
+
+Fix $k\ge3$ and use $n=k-2$, $R(N)=r_k(N)$.
+For the recurrence
+\[
+   Q_0=0,\qquad Q_1=1,\qquad
+      Q_{i+1}=(n+2)Q_i-Q_{i-1}\quad(i\ge1)
+\]
+put $v(m)=1-Q_m/Q_{m+1}$ for $m\ge1$.
+We obtain a deterministic finite test.
+
+\begin{theorem}\label{sendpt:main}
+If $2q\le Q_{m+1}$ and $[0,q)$ contains a free set
+of size strictly larger than $(n+1)^m$, then
+\begin{equation}\label{sendpt:bound}
+ \limsup_{N\to\infty}\frac{R(\lfloor v(m)N\rfloor)}{R(N)}<1 .
+\end{equation}
+Such $q,m$ exist for every fixed $k$, and every $v(m)$
+is strictly above the number $v_k$ of \eqref{ig:strict}.
+For three terms the separate estimate \eqref{sv:main}
+gives a much larger explicit range than the existence argument here.
+\end{theorem}
+
+\begin{proof}
+Suppose \eqref{sendpt:bound} fails and take a subsequence with
+ratio tending to one. By further restriction we may take
+simultaneous limits
+\[
+     h(t)=\lim_{N\to\infty}\frac{R(\lfloor tN\rfloor)}{R(N)}
+                     \quad(0\le t\le1).
+\]
+Indeed take a diagonal subsequence on rational $t$.
+Monotonicity and subadditivity of $R$, together with
+$R(3u)\ge2R(u)$, give a continuous extension and convergence
+everywhere. To see the uniform modulus used here, if arguments
+differ by at most $3^{-j}$ then the rank difference before
+normalization is at most $2^{-j}R(N)+1$, for fixed $j$.
+The limit function is increasing in the weak sense and
+subadditive for sums in the domain.
+
+Suppose $h(s)=h(s-b)$, with
+$0<b<s\le1$ and $s=(n+1)b+a$, $0<a\le b$.
+We claim
+\begin{equation}\label{sendpt:plateau}
+ h(b)=h(a),\qquad h(s)\le(n+1)h(b).
+\end{equation}
+The second inequality follows by partitioning $s-b$ into
+$n$ lengths $b$ and one of length $a$. The first is immediate
+for $a=b$. Otherwise fix $a<u<b$ and choose a small $\delta>0$
+with
+\[
+             u+\delta<b-\delta,\qquad
+                   s-b-u<n(b-\delta).
+\]
+In an interval of asymptotic length $sN$ put two free
+sets in intervals of lengths $(u+\delta)N$ and $(s-b-u)N$,
+separated by a gap of $(b-\delta)N$. Rounding all three
+lengths down suffices for large $N$.
+Any crossing progression has step exceeding the gap, so
+there is room for at most one site on the first side and
+$n$ on the second, fewer than $k$ in total. Thus
+\[
+    h(u+\delta)+h(s-b-u)\le h(s)=h(s-b)
+                              \le h(u)+h(s-b-u).
+\]
+It follows that $h$ is constant on a right neighborhood of
+each $u\in(a,b)$. By continuity $h$ is constant on $[a,b]$.
+Indeed the right endpoint of a maximal interval of constancy
+starting in the interior cannot itself be interior. This proves
+\eqref{sendpt:plateau}.
+
+Write $x_i=Q_{m+1-i}/Q_{m+1}$ for $0\le i\le m+1$.
+These points decrease strictly from one to zero.
+We start with $h(x_0)=h(x_0-x_1)=1$.
+For $0\le i<m$ set
+\[
+          s=x_i,\qquad b=x_{i+1},\qquad
+          a=x_i-(n+1)x_{i+1}=x_{i+1}-x_{i+2}.
+\]
+Thus $0<a\le b$, and \eqref{sendpt:plateau} gives the next
+equality $h(x_{i+1})=h(x_{i+1}-x_{i+2})$ and
+$h(x_{i+1})\ge h(x_i)/(n+1)$.
+In particular $h(1/Q_{m+1})\ge(n+1)^{-m}$.
+But if $D$ is the free set from the hypothesis and
+$u=\lfloor N/Q_{m+1}\rfloor$, the separated product
+of a free low digit in $[0,u)$ and a high digit $2u d$
+with $d\in D$ gives $R(N)\ge |D|R(u)$.
+Indeed $2qu\le N$ and each second difference of the low
+digits is a multiple of $2u$ of smaller magnitude, hence zero.
+Consequently $h(1/Q_{m+1})\le1/|D|<(n+1)^{-m}$,
+a contradiction.
+
+
+For existence let $\rho$ be the smaller root of
+$X^2-(n+2)X+1=0$. Thus $\rho=1-v_k$,
+$0<\rho<1/(n+1)$, and
+\[
+ Q_{m+1}=\rho^{-m}\frac{1-\rho^{2m+2}}{1-\rho^2}
+                    >\rho^{-m},\qquad
+ Q_m/Q_{m+1}<\rho .
+\]
+In particular $v(m)>v_k$.
+Take $t\ge6$ sufficiently large, $m=t^2$, $z=(n+1)^{t+4}$
+and $q=(2z)^t$. Then $2q\le Q_{m+1}$ since
+$2[2(n+1)^4]^t[(n+1)\rho]^{t^2}\to0$.
+The ordinary sphere construction on $t$ digits in $[0,z)$
+in base $2z$ gives a free set of size at least
+\[
+      \frac{z^t}{1+t(z-1)^2}
+                    \ge\frac{z^{t-2}}{t}>(n+1)^{t^2}.
+\]
+Here the last strict inequality holds since
+$(n+1)^{2t-8}>t$. A most frequent squared norm suffices,
+as a three-term progression would lift digit by digit
+and strict convexity forces it to be constant.
+This completes the finite criterion and the existence claim.
+\end{proof}
+

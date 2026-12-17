@@ -1,0 +1,194 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\newcommand{\av}{\mathop{\rm Av}}
+\begin{document}
+\begin{center}
+{\Large Simultaneous exchanges and density losses}\\[4pt]
+Private working proof $\cdot$ batch17 $\cdot$ incomplete route to problem 142
+\end{center}
+Fix $N\ge k\ge3$. Count each increasing $k$-term progression in
+$[N]=\{0,\ldots,N-1\}$ once. Write $e$ for edge count, $n_d$ for the
+count of step $d$, and $r=r_k(N)$ for the maximum free size.
+For integral $t\ge1$ maximize $t|B|-e(B)$, then minimize $|B|$, then
+minimize $\Phi=\sum_d(n_d-M+1)_+$ for a fixed integer $M\ge1$.
+Removing one vertex gives internal degrees $D_v\le t-1$.
+
+\paragraph{Exact test.}
+For $S\subseteq B$ and $Y\subseteq V\subseteq[N]\setminus B$ write
+$L$ for old edges touching $S$, $G$ for edges meeting $Y$ in
+$(B\setminus S)\cup Y$, both counted by cardinality. Then
+\[
+ q=t(|S|-|Y|)-L+G\ge0,
+\]
+strictly if $|S|>|Y|$. For a tie of equal sizes, let $l_d,g_d$ be the
+corresponding counts by step. Then
+\[
+ \sum_d\min(l_d,(n_d(B)-M+1)_+)
+ \le\sum_{d:\ n_d(B)\ge M-k|Y|} g_d. \tag{1}
+\]
+The left side is the exact drop in $\Phi$ on deletion. Restoring it
+requires insertions reaching count $M$ or higher. At each fixed step
+each added site has at most $k$ positions, proving (1).
+
+\paragraph{Which ties combine?}
+Consider disjoint swaps $(v_i,w_i)$, each tied individually, with
+deleted set $S$ and added set $Y$. Let $O$ sum $(|F\cap S|-1)_+$
+over old edges, $U$ count surviving new edges using at least two
+added sites, and $J$ count edges created in an individual swap but
+destroyed by another deletion. Then
+\[
+ q=O+U-J .
+\]
+Indeed the sum of individual losses equals $L+O$, and the equal
+sum of individual gains equals $G-U+J$. Hence if $O=U=0$ the
+joint move ties and (1) applies. All subfamilies tie if no old edge
+uses two deleted sites and no edge in $B\cup Y$ uses two added sites.
+
+For exterior sites $w$ individually completing exactly $t$ edges
+let $a_{vw}$ count those using $v\in B$. Deleting just $v$ and adding
+any batch $Y$ of these sites gives
+$\sum_{w\in Y}a_{vw}\le t-D_v+U$ by the formula for $q$.
+If $D_v=t-1$, any two such sites interacting with $v$ must therefore
+share an edge with remaining sites in $B\setminus\{v\}$.
+\newpage
+\section*{A common cut test and an interval restriction}
+For fixed $V$, use a source with arcs of capacity $t$ to each site of
+$V$. Assign each old edge to one of its sites. Each $v\in B$ has a
+sink arc of capacity $t$ minus the number assigned there.
+Each edge inside $V$ adds a unit sink arc from one chosen site.
+Each mixed edge in $B\cup V$ adds one unit arc from a chosen exterior
+site to a chosen old site. Choices are independent, parallel arcs allowed.
+
+A cut with source side containing exactly $Y,S$ besides the source
+has capacity minus $t|V|$ at least $q$. The old discounts charged
+to $S$ count at most $L$, while every surviving new edge is charged.
+Equality is attainable separately for each cut. Assign touched old
+edges into $S$. Use an omitted exterior site as tail whenever possible,
+otherwise direct mixed edges to a deleted site if available.
+Thus testing all choices for cut capacity at least $t|V|$ is equivalent
+to excluding improvements in this pool for a candidate with $D_v<t$.
+
+For one common choice, tight cuts are closed under union and intersection.
+Indeed cut capacity is submodular by checking each directed arc, and
+both resulting cuts have capacity at least $t|V|$. On tight cuts
+$|Y|-|S|$ is nonnegative by minimal size and is modular, so equal-size
+tight cuts remain equal-size under these operations.
+
+One can encode the repeated-step obstruction for every choice.
+Put $\epsilon=1/(2(|B|+1))$, $\beta=\epsilon/(2(e(B)+1))$.
+Replace both occurrences of $t$ by $t-\epsilon$. Increase each old
+discount for $n_d(B)\ge M$ by $\beta$ and each new unit capacity
+for $n_d(B)\ge M-k|V|$ by $\beta(e(B)+1)$. Sink capacities stay
+nonnegative since $1-\epsilon-\beta e(B)>0$. Relative to the new
+baseline $(t-\epsilon)|V|$, positive integral excess remains positive
+by the same bound. For zero original excess, $|Y|>|S|$ gives a gain
+of at least $\epsilon$ before discounts. In the equal case any marked
+discount charged to $S$ forces at least one marked charge by (1),
+which pays for all discounts. This test gives no existence of ties.
+
+\paragraph{Whole residue classes.}
+For prime $p\ge k$, an edge meeting a class $I$ twice is internal
+since its position difference is invertible modulo $p$. With the outside
+fixed let $c(z)$ count edges through $z\in I$ with all remaining sites
+in $B\setminus I$. Then $B\cap I$ maximizes
+$\sum_{z\in R}(t-c(z))-e(R)$ over $R\subseteq I$ by edge partition.
+For $S=B\cap I$ and free $Y\subseteq I\setminus B$ this gives
+$\sum_{z\in Y}(t-c(z))\le t|S|-L$.
+For equal sizes deletion touching a step of count $\ge M$ forces
+strictness if every possible crossing gain has pre-count $<M-k|Y|$.
+\newpage
+\section*{Actual density differences}
+Use price $s$ and write $C(s)=\max_A(|A|-s e(A))$.
+For any prime $p\le N$ restrict the maximum to sets free inside
+each residue class to obtain $F_p(s)$. This excludes precisely edges
+with step divisible by $p$, even for $p<k$. If $N=pj+a$, $0\le a<p$,
+\[
+ R_p=F_p(0)=(p-a)r_k(j)+a r_k(j+1),\qquad F_p(1)=C(1)=r.
+\]
+The first identity uses independent choices on the classes. The second
+follows by removing at most one site per edge. Thus $(R_p-r)/N$ is
+exactly the class-size weighted mean of the shorter densities minus
+$r/N$. If $b_p(s)$ counts edges of any restricted optimizer, the
+finite upper envelope has slope $-b_p(s)$ except at finitely many ties,
+so
+\[
+ T_p(x):=F_p(x)-r=\int_x^1 b_p(s)\,ds,\qquad T_p(0)=R_p-r.
+\]
+For a nonempty family of primes $\le N$ let $\av$ weight each by
+$\log p/W$, $W=\sum_p\log p$, and put $b=\log N/W$.
+Take $0<x\le1$ and a $C(x)$ optimizer $B$ of size $m$, edge count
+$e$, degrees $D_v\le1/x$ by deletion. Thus $z=xe/m\le1/k$.
+We claim for $0\le y\le x$, $f=(k-1)/k$,
+\[
+ \av F_p(y)\ge m-e[y+b(1-fy-ye/m)]. \tag{2}
+\]
+Delete one independently uniform site from each internal edge, taking
+the union. At a vertex let $d=d_p(v)$ be internal degree, $D=D_v$,
+$u=1-(1-1/k)^d$ the deletion probability. Every internal edge dies,
+and other edges die with probability at least the average of their
+site probabilities. Thus the expected score at $y$ is at least
+\[
+ m-ye-\sum_v [u-yd/k-yu(D-d)/k].
+\]
+Each bracket is at most $(d/k)[1-y-y(D-1)/k]$. For $d=0$ this
+is immediate. For $d\ge1$, $ku\ge1$ and $kd-k^2u\ge d-1$ since
+the latter left side starts at zero and increases by $ku\ge1$
+on incrementing $d$. Hence
+\[
+ kd-k^2u+yku(D-d)-yd(D-1)\ge(d-1)(1-yD)\ge0 .
+\]
+The coefficient of $d$ is nonnegative since $yD\le1$, $y\le1$.
+Each step is below $N$ and its distinct prime divisors have product
+at most that step. Hence $\av d_p(v)\le bD_v$.
+Now sum using $\sum D_v=ke$ and $\sum D_v^2\ge k^2e^2/m$ to get (2).
+\newpage
+\section*{Uniform consequence and surviving repeated steps}
+Taking $y=x$ gives
+\[
+ 0\le C(x)-r-\av T_p(x)\le be(1-fx-z)\le
+ \frac{b}{kx}C(x),
+\]
+since $kz(1-fx-z)\le1-z$. Alternatively when $b<x$ choose
+$y=(x-b)/(1-b(f+e/m))$ in (2). The denominator is positive
+and $0<y\le x$ since $x(f+e/m)\le1$. Thus
+$\av T_p(x)\le C(x)-r\le\av T_p(y)$.
+
+Set $H=2^k\lceil\log_2(2N)\rceil^{4(k-1)}$, $x=1/H$.
+Whenever $bH=o(1)$, for example using all primes up to
+$H(\log N)^2$ by the prime number theorem, we have
+\[
+ C(1/H)/r\longrightarrow1\quad\Longleftrightarrow\quad
+ \av T_p(1/H)=o(r).
+\]
+Indeed $(1-bH/k)C(x)\le r+\av T_p(x)\le C(x)$.
+This is a comparison of actual losses, with the initial integral
+from zero to $1/H$ omitted. It does not bound the remaining integral
+by itself.
+
+Fix any nonempty family of $J$ edges in this same optimizer with
+a common step. In the random deletion above, for each edge the
+average probability of damage is at most
+$\sum_{v\text{ on edge}}\av d_p(v)/k\le bH$ by the union bound.
+At price $x$ the expected relative score loss averaged over primes is
+at most $bH/k$ by the proof of (2), and is always nonnegative.
+Hence, with $\lambda=\sqrt{bH}$, except for prime weight at most
+$(1+1/k)\lambda$, some single deletion outcome loses at most
+$\lambda C(x)$ in score and at most $\lambda J$ specified edges.
+Indeed apply Markov to the sum of relative losses in the joint
+experiment. This works even for intersecting edges.
+
+If $C(x)\ge(1+\delta)r$ for fixed $\delta>0$, these primes eventually
+satisfy $R_p-r\ge T_p(x)\ge\delta r/2$. For each such prime the
+surviving set witnesses this score and retains the specified step
+when $\lambda<1$. It need not maximize the restricted score.
+
+\paragraph{Finite obstruction and open gap.}
+For $N=13,k=t=3$, enumeration gives exactly five maxima of score
+22, each of size eight, with step pairs $(1,1),(3,3),(4,4)$ in
+frequencies $2,2,1$. In $\{0,1,2,3,8,9,11,12\}$ the swaps
+$1\mapsto5$ and $2\mapsto4$ tie separately and together lose two.
+This defeats unrestricted union of ties. It does not address growing
+$H,M$. We lack a forced improving batch or a uniform small upper bound
+on the tail at exceptional lengths. No resolution follows.
+\end{document}

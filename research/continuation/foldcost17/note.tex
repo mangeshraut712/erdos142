@@ -1,0 +1,170 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\begin{center}
+{\Large From exterior holes to translations of two residue classes}\\[4pt]
+Private working proof $\cdot$ foldcost17 $\cdot$ triples only
+\end{center}
+Write $[n]=\{0,\ldots,n-1\}$, $n=3b$, and $r(n)$ for the maximum
+size avoiding increasing arithmetic triples. Take $s$ disjoint
+triples called labels, with no other triples on their union $U$.
+Let $i,j,l$ be the three distinct residues modulo three.
+Let $t_i$ count whole labels in row $i$. Drop row $i$, delete one
+site per whole remaining label, then erase $e$ additional sites.
+Write $A,B$ for the survivors in rows $j,l$ and $V=A\cup B$.
+This is free and $|V|=2(s-t_i)-e$ since each crossing label
+has lost one site.
+
+Let $X$ be any subset of row $i$ outside $U$ whose sites form no
+triple with two survivors. Put $P=(i+3[b])\setminus X$,
+including original sites. One can instead use the smaller $P$
+of all in-range values $2a-b'$ and $2b'-a$ for $a\in A,b'\in B$.
+No midpoint test is needed. Both definitions below have the
+property that every such value in $[n]$ belongs to $P$.
+
+\paragraph{A finite shift test.}
+Take $d\equiv j-l\bmod 3$. Mark $a\in A$ if either $a+d$ or
+$a-2d$ is in $P$ or outside $[n]$. Mark $b'\in B$ similarly
+using $b'-d,b'+2d$. Call the total number of marked sites $M_d$.
+After removing them, $A$ and $B+d$ are disjoint and free together
+in row $j$ of $[n]$.
+
+Indeed $b'+d=((b'-d)+2(b'+2d))/3$ lies between the tested locations.
+A collision $a=b'+d$ gives $a+d=2a-b'$.
+For a mixed triple the possible relations, with letters indexed
+within their original rows, give the following tests:
+\[
+\begin{array}{ll}
+2a_1=a_2+b'+d & a_2+d=2a_1-b'\\
+2(b'+d)=a_1+a_2 & a_2-2d=2b'-a_1\\
+2(b_1+d)=b_2+d+a & b_2-d=2b_1-a\\
+2a=b_1+b_2+2d & b_2+2d=2a-b_1 .
+\end{array}
+\]
+Each is impossible on unmarked sites. Thus
+\[
+ r(n)\ge2r(b)\ge2(|V|-M_d). \tag{1}
+\]
+Indeed two residue copies of a free set in $[b]$ are free in $[n]$.
+\newpage
+\section*{An unconditional estimate for arbitrary targets}
+Take an integer $1\le h\le n/4$ and $K$ integers $d$ in $[-h,h]$ congruent
+to $j-l$ modulo three, using the entire class in that interval.
+The two boundary strips of width $2h$ contain at most $2r(2h)$
+sites of $V$. Each other site is tested against $P$ by two
+injective functions of $d$, so averaging proves
+\[
+ \frac{r(n)}2\ge |V|(1-2|P|/K)-2r(2h). \tag{2}
+\]
+No distribution, divisibility of steps, or restriction on the
+shape of $P$ is involved.
+
+Take $h=\lfloor n/(2\cdot3^J)\rfloor$ for fixed $J\ge1$ at
+large lengths. Then $K=b/3^J+O(1)$ and
+$2^Jr(2h)\le r(n)$ by iterating the two-residue construction.
+Writing $p=|P|/b$, for $s>0$ we have
+\[
+ (1+2^{2-J})\frac{r(n)}{2s}
+ \ge \frac{|V|}s(1-2\cdot3^Jp)-O_J(1/b). \tag{3}
+\]
+In particular if $t_i\le s/3$, $e=o(s)$ and
+$p\le1/3000$, then $J=4$ gives
+\[
+ \frac{2s}{r(n)}
+ \le \frac{5/4}{(4/3)(1-162/3000)}+o(1)
+\]
+with limiting upper bound below $0.992$. This is a strict gap
+at every length admitting this certificate. There is always some
+$i$ with $t_i\le s/3$. What is missing is control of $p$ at
+such an $i$.
+
+\paragraph{A necessary condition on each short shift.}
+For any nonzero $|d|\le h$, with no congruence restriction,
+let $D=\{2v-u-w:u,v,w\in V\}$. If $D$ misses
+$\{\pm d,\pm2d\}$, the two copies $V,V+d$ are disjoint and
+free together. Indeed $V-V\subseteq D$ and any mixed triple
+would require a displayed difference. Trimming just the shifted
+copy loses at most $r(h)$, so $r(n)\ge2|V|-r(h)$.
+Under $2s/r(n)\to1$, $t_i\le s/3$ and
+$e\le(1/3-\epsilon)s$ for fixed $\epsilon>0$,
+choose $J$ so $2^{-J}<\epsilon$. Then every such shift must
+be hit for all large $n$, since $r(h)\le2^{-J}r(n)$.
+The range has length proportional to $n$, improving the
+$O(s)$ range in irregular17. This is a necessary condition,
+not evidence for the existence of a missing shift.
+\newpage
+\section*{A larger gap criterion under fixed-modulus distribution}
+Assume now that in each of the two rows, immediately after
+the free deletions but before the $e$ extra erasures, the counts
+in each residue modulo six consistent with the row, on every
+integer interval of length $L$ in $[n]$, are
+\[
+ (s/3)L/n+o(s)
+\]
+uniformly in the interval and initial choices. Write $V_0$ for
+the set at this stage. In particular $|V_0|=(4/3+o(1))s$.
+This is a part of the distribution condition from cost17.
+No uniformity is required after the extra deletions.
+
+For every $P$ as on page 1, and $\gamma=e/s$, we claim
+\[
+ \frac{r(b)}s\ \ge\ 4/3-\gamma-\frac83 p-o(1).
+ \tag{4}
+\]
+To see this take $h=\lfloor\lambda n\rfloor$ for fixed
+$0<\lambda<1/4$ and average the marks over the $K$ shifts.
+Boundary sites cost $O(\lambda s)+o(s)$ by distribution.
+For a fixed $x\in P$ count hits of $a+d=x$ using $V_0$.
+The eligible $a$ in $[x-h,x+h]$ are in row $j$,
+so at most $(2s/3)(2h+1)/n+o(s)$ hits occur.
+For $a-2d=x$ the interval has length at most $4h+1$ and
+$a$ lies in one residue modulo six, giving at most
+$(s/3)(4h+1)/n+o(s)$. The two tests on the other row
+have the same bounds. Summing and dividing by $K=2h/3+O(1)$
+costs at most $8s|P|/n+o_\lambda(s)$. This upper bounds
+the average even though the witnesses are computed only on $V$.
+Apply (1) and let $\lambda$ decrease after the large-length limit.
+All estimates are uniform over $P$ and erasures.
+
+Consequently $\gamma+8p/3\le1/3-\epsilon$ implies
+$2s/r(n)\le1/(1+\epsilon)+o(1)$. In particular, when
+$e=o(s)$, a fixed margin below $1/8$ in the endpoint
+fraction is enough, without any shape condition. The threshold
+concerns extrapolated endpoints alone, excluding completions
+that occur only as midpoints.
+\newpage
+\section*{The remaining implication}
+Under the precise hypothetical joint17 cutoff for triples,
+cost17 page 4 obtains selected matchings at $n=3b$ with
+$s\sim r(b)\sim r(n)/2$ and the stronger distribution hypothesis
+for every fixed modulus. Here $a=N/T$ and $a/2\le b\le a$.
+These are conditional inputs, not claims for all matchings.
+On these sequences (4) forces, for all choices of erasures,
+\[
+ p\ge1/8-3\gamma/8-o(1)
+\]
+even when counting just the in-range extrapolated endpoints.
+There are no original crossing labels in these selected matchings,
+so all such endpoints lie outside the original set.
+The transfer17 requirement for the fraction of all exterior
+completions, including midpoints, is $1/3-\gamma-o(1)$.
+The two bounds concern different sets. In particular (4)
+does not give the cheap cut needed to contradict transfer17.
+
+\paragraph{Why a counting converse needs care.}
+The mark test uses a union bound. A shift can have many marks
+but no collisions or mixed triples. As a finite example take
+$A=\{0\}, B=\{1\}$ in $[12]$, $d=2$. Here $P=\{2\}$
+using in-range extrapolations, $0+d=2$ marks the first site,
+but the folded union $\{0,3\}$ is free. This is a test of
+the marking rule only. Neither it nor the estimates above
+excludes arbitrary sustained endpoint coverage in a genuinely
+near-extremal matching.
+
+\paragraph{Status.}
+The new estimates give sufficient conditions for strict gaps,
+and an obstruction to missing shifts on a larger scale.
+We do not prove the unconditional fixed-factor gap, exclude
+the isolated cutoff, or settle the all-length problem.
+\end{document}

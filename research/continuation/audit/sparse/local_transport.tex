@@ -1,0 +1,315 @@
+% Private fragment after horizontal_gap.tex and kernel_transfer.tex.
+\section{A positive semidefinite coupling for one local step}
+\label{sec:transport-local}
+
+To use much shorter shifts we will need an exact uniform
+sum law on one digit. The step must also have a nontrivial
+chance of decorrelating the heights. We give the construction
+separately. Constants in this section may depend on a fixed
+integer $l\ge2$. In bounds using $O$ or $\ll$, their dependence
+on other parameters will be indicated. Fix $0<\eta<1/100$
+sufficiently small, then let $q$ be sufficiently large
+depending on $l,\eta$. Put
+\[
+ b=2q-1,\qquad (l,b)=1,\qquad m=\lfloor\eta q\rfloor,\qquad
+   \gamma=\eta^{1/4},\qquad \delta=\eta/\gamma.
+\]
+Our digit set is $I_q=\{0,\ldots,q-1\}$. On integers put
+\[
+   \pi(w)=\frac{(m+1-|w|)_+}{(m+1)^2}.
+\]
+Define the reflected transition matrix
+\[
+  T(x,z)=\pi(z-x)+\pi(-1-z-x)+\pi(2q-1-z-x)
+                     \qquad (x,z\in I_q).
+\]
+This is the walk with increment law $\pi$ on the cycle of
+length $2q$, folded by identifying $x$ with $-1-x$. In
+particular $T$ is symmetric stochastic and
+\begin{equation}\label{lt:dom}
+ \pi(z-x)\le T(x,z)\le2\pi(z-x),
+ \qquad T(x,z)=\pi(z-x)\quad (m\le x<q-m).
+\end{equation}
+Indeed at most one reflected term is nonzero, and both
+reflected arguments have magnitude at least $|z-x|$.
+The norm of $T$ on mean-zero functions is at most
+$1-c\eta^2$, and it is positive semidefinite. To see this
+extend functions to the doubled cycle by reflection.
+There the eigenvalues at frequencies $j$ are
+\[
+    \lambda_j=\left|\frac{1}{m+1}
+               \sum_{t=0}^m e^{\pi\mathrm i jt/q}\right|^2.
+\]
+For $2q/(m+1)<j\le q$, the square root is at most
+$q/(j(m+1))<1/2$ by the geometric series. For
+$1\le j\le2q/(m+1)$ use
+$1-\lambda_j=\sum_w\pi(w)(1-\cos(\pi jw/q))$
+and restrict to $m/8\le w\le m/4$. This range has mass
+bounded below and gives $1-\lambda_j\gg(m/q)^2$.
+The remaining eigenvalues follow by symmetry.
+
+Fix $1\le i<l$ and write $g=(l,i)$, $L=l/g$, $I=i/g$.
+Here $L\ge2$ and $(I,L)=1$. Our space of states consists
+of the pairs $A=(x,z)\in I_q^2$ of positive mass
+\[
+   P(A)=q^{-1}T(x,z),\qquad
+   p(A)=Lx+I(z-x)\pmod b.
+\]
+Write $\Gamma=\mathbb Z/b$ for the target group of $p$. A second
+state will be written $A'=(y,z')$. The first coordinates
+$x,y$ will be called the sources. Write
+\begin{equation}\label{lt:xi}
+ \xi(x)=
+ \begin{cases}
+  1,&m+1\le x<q-m-1,\\
+  \gamma^{-1},&\text{otherwise}.
+ \end{cases}
+\end{equation}
+For any matrix $D$ on the states and fixed integers $w,v$
+use the convention
+\[
+ D^{w,v}(x,y)=
+ \frac{D((x,x+w),(y,y+v))}
+      {\xi(x)\xi(y)T(x,x+w)T(y,y+v)}
+\]
+when both states exist, and zero otherwise.
+For these fixed increments write $E_t$ for the set of
+source pairs with
+$L(x+y)+I(w+v)=t\bmod b$.
+
+\begin{lemma}\label{lt:couple}
+There is a symmetric entrywise nonnegative positive
+semidefinite joint law $Q$ with both marginals $P$ such that
+\begin{equation}\label{lt:uniform}
+ \Pr_Q(p(A)+p(A')=t)=1/b\quad(t\in\Gamma),\qquad
+ Q(A,A')\ge c\gamma P(A)P(A').
+\end{equation}
+It is a sum $Q=Q_0+Q_1$ of entrywise nonnegative
+symmetric matrices with the following bounds, uniform
+in $w,v,t$.
+\begin{align}
+ \sum_{(x,y)\in E_t} Q_0^{w,v}(x,y)&\le(1+C\gamma)/b,
+       &\sum_{(x,y)\in E_t} Q_1^{w,v}(x,y)&\le C/b,\label{lt:fixed}\\
+ \sum_{x,y} Q_1^{w,v}(x,y)&\le C\delta .
+                                           \label{lt:total}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+All measures on $\Gamma$ in this proof are point masses
+and convolution is formed using ordinary sums.
+
+\paragraph{Most of the coupling.}
+Take the first digit-pair matrix from
+Section~\ref{sec:paraboloid-spread},
+\[
+        N(x,y)=b^{-1}\big({\bf1}_{x=y}
+                              +\tfrac12{\bf1}_{|x-y|=1}\big).
+\]
+This is positive semidefinite and puts mass $1/b$ at
+each possible sum $x+y$. Put $D=\{m,\ldots,q-1-m\}$
+and set
+\[
+ U(A,A')=(1-\gamma)\frac b{2q}\,
+  {\bf1}_{x,y\in D}N(x,y)T(x,z)T(y,z').
+\]
+This positive semidefinite matrix has marginal
+$u(A)\le(1-\gamma)P(A)$, with equality when $\xi(x)=1$.
+For each fixed $w,v$ the sum condition fixes $x+y$
+uniquely by $(L,b)=1$, so
+\begin{equation}\label{lt:U}
+ \sum_{(x,y)\in E_t}U^{w,v}(x,y)\le 1/b,\qquad
+                 U^+(t)\le (1-\gamma)/b .
+\end{equation}
+Here a superscript $+$ pushes a joint law forward
+under $p(A)+p(A')$. The second bound follows by averaging
+over $w,v$ with weights $\pi(w)\pi(v)$ since
+$T(x,x+w)=\pi(w)$ on $D$.
+
+Write
+\[
+    r=P-u,\qquad R=\sum_A r(A)=\gamma+O(\eta),\qquad
+    \bar r=r/R,\qquad \nu=p_*\bar r .
+\]
+We have $\bar r(A)\le \xi(x)P(A)$ everywhere,
+$\bar r(A)=(\gamma/R)P(A)$ if $\xi(x)=1$,
+and $\bar r(A)\ge(\gamma/R)P(A)$ everywhere.
+
+\paragraph{A diffuse correction.}
+Define $\sigma(t)$ on the unit circle to be $1$ on
+$[0,1/2)$ and $-1$ on the remaining half. Set
+$\lambda=1/L$ when $L$ is odd, and zero when $L$
+is even. Thus $0\le\lambda\le1/3$. There is a set
+$E\subseteq\Gamma$ of size at least $(1-C\eta)b$
+on which
+\begin{equation}\label{lt:p}
+  b\nu(s)=1+\lambda\sigma(s/b)+O(\eta/\gamma).
+\end{equation}
+Everywhere $b\nu(s)\ll1/\gamma$.
+
+To verify the estimates, represent $s$ in $[0,b)$.
+For each $w$ there is at most one $x\in I_q$ satisfying
+$Lx+Iw=s\bmod b$, giving the global bound by \eqref{lt:dom}.
+Exclude the $s$ for which $s/b$ is within $C_l\eta$
+of $0$ or $1/2$ on the circle, taking $C_l$ sufficiently
+large. Solving $x=(s+bj-Iw)/L$, one finds that for every
+$|w|\le m$ the possible lifts $j$ are exactly those with
+$0<s/b+j<L/2$, subject to the congruence making $x$
+integral. Indeed the endpoints change by at most
+$O_l(\eta)$ on adding the term $Iw/b$ and replacing
+$q/b$ by $1/2$. Each such $x$ also has $\xi(x)=1$.
+For each lift, the congruence selects a single class
+of $w$ modulo $L$. Its $\pi$-mass is $1/L+O_l(1/m)$
+since $\pi$ is the difference law of two uniform draws
+from $\{0,\ldots,m\}$. There are $L/2$ lifts if $L$
+is even and $(L+\sigma(s/b))/2$ otherwise.
+Thus \eqref{lt:p} follows from $b/q=2+O(1/q)$,
+$\gamma/R=1+O(\eta/\gamma)$ and $q$ sufficiently
+large depending on $\eta,l$.
+
+
+Define a signed measure $g_0$ supported on $E$ by
+\[
+  b g_0(s)={\bf1}_E(s)\lambda
+   \left(\sigma(s/b+1/4)
+    -\frac1{|E|}\sum_{t\in E}\sigma(t/b+1/4)\right).
+\]
+It has sum zero. The subtracted average is $O(\eta)$
+by comparison with the whole group. By \eqref{lt:p}
+we have $|g_0|\le(3/4)\nu$ for small enough $\eta$.
+We claim
+\begin{equation}\label{lt:approx}
+      b(\nu*\nu+g_0*g_0)(s)=1+O(\eta/\gamma^2)
+                         \qquad(s\in\Gamma).
+\end{equation}
+On the unit circle the corresponding identity holds
+exactly for the two functions
+$1+\lambda\sigma(t)$ and $\lambda\sigma(t+1/4)$.
+Indeed $\int \sigma=0$, while shifting both factors
+of $\sigma*\sigma$ by $1/4$ changes its sign.
+At the grid points the normalized Riemann sums differ
+from the integrals by $O(1/b)$, since the integrands
+are uniformly bounded step functions with a bounded
+number of jumps. The functions $b\nu$ and $b g_0$
+differ from these two functions on the grid by
+$O(\eta/\gamma)$ in normalized $L^1$, by \eqref{lt:p}
+and the global bound. Their maximum norms are
+$O(1/\gamma)$. The convolution difference is therefore
+$O(\eta/\gamma^2)$ as claimed.
+
+For $s$ with $\nu(s)>0$ write $G_s$ for the conditional
+law of $A$ under $\bar r$ given $p(A)=s$. Put $G_s=0$
+otherwise. For a matrix $B$ on $\Gamma$ denote its lift by
+\[
+    \mathcal L(B)(A,A')=
+           \sum_{s,t} B(s,t)G_s(A)G_t(A').
+\]
+This preserves positive semidefiniteness and preserves
+the projected pair law exactly when $B$ is supported
+on pairs of positive-mass fibers. Put
+\[
+       V=R\big(\bar r\bar r^\top+
+                      \mathcal L(g_0 g_0^\top)\big).
+\]
+This is positive semidefinite with marginal $r$, and
+\begin{equation}\label{lt:B}
+         (7/16)R\bar r\bar r^\top
+            \le V\le 2R\bar r\bar r^\top
+              \qquad\text{entrywise}.
+\end{equation}
+For the uniform law $u_*$ on $\Gamma$ the discrepancy
+$f=u_*-(U+V)^+$ now has sum zero, satisfies $f\le u_*$
+and obeys
+\[
+          f\ge-C_0\delta u_* .
+\]
+Indeed \eqref{lt:U} and \eqref{lt:approx} give
+$(U+V)^+\le(1-\gamma+R+O(R\eta/\gamma^2))u_*$.
+
+\paragraph{Correcting the discrepancy exactly.}
+For $s\in\Gamma$ let $h_s$ be uniform on
+$E\cap(s-E)$, a set of size at least $(1-C\eta)b$.
+Define matrices on $\Gamma$ by
+\[
+ D_s(t,t')=h_s(t){\bf1}_{t=t'},\qquad
+ B_s(t,t')=h_s(t){\bf1}_{t+t'=s},\qquad
+ F_s=D_s+B_s-2h_s h_s^\top .
+\]
+Both marginals of $F_s$ are zero. This matrix is positive
+semidefinite, since its form on a real function $v$ is
+$2\operatorname{Var}_{t\sim h_s}((v(t)+v(s-t))/2)$.
+Its pushforward by addition is
+\[
+       {\bf1}_{\{s\}}-u_*+e_s,\qquad
+       e_s=(t\mapsto 2t)_* h_s-2h_s*h_s+u_*.
+\]
+The error has sum zero and
+\begin{equation}\label{lt:err}
+              -C u_*\le e_s\le C_1\eta u_* .
+\end{equation}
+For the upper bound use that doubling permutes $\Gamma$,
+$\max h_s\le (1+C\eta)/b$ and
+$h_s*h_s\ge(1-C\eta)u_*$ by intersection of two
+sets of size at least $(1-C\eta)b$. The lower bound
+follows from the same maximum bound.
+
+
+Begin with $f_0=f$ and $\delta_0=C_0\delta$.
+Whenever $f_j$ has sum zero and $f_j\ge-\delta_j u_*$
+add the combination
+$\sum_s(f_j(s)+\delta_j/b)\mathcal L(F_s)$ to the matrix.
+The coefficients are nonnegative and sum to $\delta_j$.
+The new discrepancy is
+\[
+    f_{j+1}=-\sum_s(f_j(s)+\delta_j/b)e_s,\qquad
+    -\delta_{j+1}u_*\le f_{j+1}\le C\delta_j u_*,
+        \quad \delta_{j+1}=C_1\eta\delta_j .
+\]
+The errors tend uniformly to zero for $C_1\eta<1/2$.
+Thus the total coefficients $\alpha_s$ satisfy
+\begin{equation}\label{lt:alpha}
+      \alpha_s\ge0,\qquad
+      \sum_s\alpha_s\ll\delta,\qquad
+      \max_s\alpha_s\ll1/b .
+\end{equation}
+The last bound follows from $f_0\le u_*$ and the
+upper bounds on $f_{j+1}$.
+
+Set
+\[
+ Q_0=U+V-2\sum_s\alpha_s\mathcal L(h_s h_s^\top),
+ \qquad Q_1=\sum_s\alpha_s\mathcal L(D_s+B_s).
+\]
+Then $Q=Q_0+Q_1$ is positive semidefinite, has marginal
+$P$ and has exactly uniform projected sum. Since $h_s$
+is supported on $E$ where $\nu\gg 1/b$, we have
+$h_s\le C\nu$. The negative term in $Q_0$ is therefore
+bounded in absolute value by $C\delta\bar r\bar r^\top$.
+Since $\delta=o(\gamma)$ as $\eta$ goes to zero,
+\eqref{lt:B} gives
+$Q_0\ge U+c\gamma P P^\top$ entrywise for small $\eta$.
+This proves \eqref{lt:uniform} and the nonnegativity.
+
+\paragraph{The estimates at fixed increments.}
+We have $V^{w,v}(x,y)\ll\gamma/q^2$ from
+\eqref{lt:B} and $\bar r(A)\le\xi(x)P(A)$.
+There are at most $q$ choices of $(x,y)\in E_t$,
+so the first bound in \eqref{lt:fixed} follows by
+\eqref{lt:U}. For the second use
+\[
+    G_s((x,x+w))\le C\xi(x)T(x,x+w)
+                          \quad(s\in E)
+\]
+and the corresponding bound with $y,v$, since
+$\nu(s)\gg1/b$ on $E$. At fixed $w$, a value of the
+projection determines $x$ by $(L,b)=1$, and the same
+holds for $y$. In $D_s$ at a fixed projected sum $t$
+there is just one possible pair of projections because
+doubling is invertible. Its mass is $O(1/b)$. The matrix
+$B_s$ can contribute only when $s=t$, and has total mass
+one. Now \eqref{lt:alpha} gives the second bound in
+\eqref{lt:fixed}. Summing instead over all projection
+pairs and using that $D_s$ also has total mass one
+proves \eqref{lt:total}.
+\end{proof}
+

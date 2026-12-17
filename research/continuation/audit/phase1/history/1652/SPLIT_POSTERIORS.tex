@@ -1,0 +1,200 @@
+\section{Conditional entropy after revealing pairs}
+\label{ph:split}
+
+We sharpen the spectral energy exponent and obtain a second
+estimate with an unrestricted input on one side. The latter
+improves the power in \eqref{ph:fpsop} at the cost of a faster
+dependence on the spectral parameter $a$. We use the same
+hypotheses as in Theorem~\ref{ph:fpsmain}.
+
+\begin{theorem}\label{ph:splitmain}
+For $50/21\le\beta\le3$, the weighted energy estimate
+\eqref{ph:posthaar} and its quadruple bound hold with the
+same form of constants. In particular one may take
+$\beta=50/21<2.381$.
+
+Set $p_0=42/13$. For any permitted mixture $p$ and $f,g\in
+L^2(\Omega)$, with $f$ supported in
+$\{\xi:|\widehat p(\xi)|\ge e^{-a}\}$, one has
+\begin{equation}\label{ph:splitop}
+  \int_\Omega |f*g|^{p_0}
+       \le \frac{\exp(C_k(J+\exp(C_k a)))}{N}
+             \|f\|_2^{p_0}\|g\|_2^{p_0}.
+\end{equation}
+The norms and convolution use Haar probability. There is no
+spectral assumption on $g$.
+\end{theorem}
+
+\subsection{An information estimate from eighteen slots}
+
+Use Shannon entropy on finite supports, with natural logarithms.
+Let $X,W_1,\ldots,W_{18}$ be jointly distributed variables in
+an abelian group, $d=H(X)$. For any nonempty set $I$ of slots
+let $W_I=\sum_{i\in I}W_i$ and
+$g_I(j)=I(X;W_I+jX)$, using $I(\cdot\,;\cdot)$ for mutual
+information. Suppose there are $h,b,x\ge0$ such that
+\begin{align}
+ \#I\,h-b\le H(W_I\mid X)&\le \#I\,h ,
+          &&\text{for every nonempty } I,          \label{ph:splitent}\\
+ g_{\{i\}}(0)+g_{\{i\}}(1)&=2x,
+          &&\text{for each }i.                    \label{ph:splitsing}
+\end{align}
+We will show for an absolute $\varepsilon_0>0$ that
+\begin{equation}\label{ph:splitgoal}
+                 2x\ge (13/21+\varepsilon_0)d-O(b).
+\end{equation}
+
+For even numbers $2m$ of slots let $E_m$ be the maximum
+of $g_I(m)$ over all such sets. For $2m+1$ slots let $O_m$
+be the maximum of $(g_I(m)+g_I(m+1))/2$.
+In particular $O_0=x$. The adjacent-index inequality
+\eqref{ph:postadjacent} with error $2b$ follows from
+\eqref{ph:splitent} by the same chain rule proof. Splitting
+off a singleton gives
+\begin{equation}\label{ph:spliteven}
+             E_m\le 2x+2O_{m-1}-d+2b
+                      \qquad (1\le m\le9).
+\end{equation}
+
+We give the conditional argument used at odd lengths. For an
+odd set $A$ write
+\[
+               P_A=W_A+\tfrac{\#A-1}{2}X .
+\]
+First work on $2m$ slots with $m\ge2$, and with arbitrary
+side information $R$ which determines
+$\sum_{i=1}^{2m}W_i+(m-1)X$.
+Suppose $H(P_A\mid R)\le A_j$ for each odd set of size $2j+1$
+with $0\le j\le m-2$. Then
+\begin{equation}\label{ph:spliterase}
+            H(X\mid R)\le\sum_{j=0}^{m-2}c_{m,j} A_j .
+\end{equation}
+The nonnegative coefficients are given by
+\begin{align*}
+ c_{2,0}&=4,\qquad C_m=\sum_j c_{m,j},\\
+ c_{m+1,j}&=\frac{c_{m,j}+c_{m,j-1}
+                  +2(C_m-1)\mathbf1_{\{j=0\}}}{C_m},
+                   \qquad 0\le j\le m-1 ,
+\end{align*}
+using zero for indices outside a row. In particular
+$C_{m+1}=4-2/C_m>1$.
+
+Indeed, for four slots the four singletons and $R$ determine
+$X$. For the induction from $m$ to $m+1$, reveal
+$Q=W_1+W_2+X$ with $u=H(Q\mid R)$. Write $D=H(X\mid R)$.
+Then $u\ge D-2A_0$ since $Q,W_1,W_2$ determine $X$.
+The remaining $2m$ slots have the required known combination
+upon subtracting $Q$. For every odd $A$ of remaining slots,
+$P_A,Q$ determine $P_A,P_{A\cup\{1,2\}}$ and vice versa.
+Consequently
+\[
+       H(P_A\mid R,Q)\le A_j+A_{j+1}-u
+                  \qquad(\#A=2j+1,\quad j\le m-2).
+\]
+Apply the induction hypothesis with side information $(R,Q)$.
+We obtain
+\[
+ D\le u+\sum_j c_{m,j}(A_j+A_{j+1}-u)
+   \le\sum_j c_{m,j}(A_j+A_{j+1})-(C_m-1)(D-2A_0),
+\]
+which proves \eqref{ph:spliterase}. This argument does not
+use independence or \eqref{ph:splitent}.
+
+Return to the original hypotheses. Fix $2m+1$ slots attaining
+$O_m$. Adjoin an independent fair bit $B$. On one outcome
+keep the variables as given. On the other replace $X$ by $-X$
+and each $W_i$ by $W_i+X$. In what follows condition on $B$
+and use the changed variables to define $P_A$ and
+$Y=P_I$ for the whole set $I$ of those slots.
+The replacement exchanges the two central informations of
+each odd set and preserves the central one of each even set.
+Thus $H(X\mid B,Y)=d-O_m$.
+For every proper odd subset $A$ of size $2j+1$ the chain
+rule for $P_A,Y-P_A$ gives
+\begin{align}
+ H(P_A\mid B,Y)&\le H(P_A\mid B)+H(Y-P_A\mid B)-H(Y\mid B)
+          \nonumber\\
+        &\le B_j,\qquad B_j=O_j+E_{m-j}-O_m+b .  \label{ph:splitcost}
+\end{align}
+Indeed $Y-P_A$ is the even central sum on its complementary
+slots, and the multiples of $h$ cancel by \eqref{ph:splitent}.
+At $m=1$ the three singletons and $Y$ determine $X$.
+This yields $d-O_1\le3B_0$ or
+\begin{equation}\label{ph:splitthree}
+                  2O_1\le 3x+3E_1-d+3b .
+\end{equation}
+
+For $2\le m\le8$ distinguish slot 1, after relabeling, and
+reveal $U=Y-X-W_1$. Write $u=H(U\mid B,Y)$.
+Then $u\ge d-O_m-B_0$. For an odd subset $A$ of the
+remaining $2m$ slots, with complement $A'$ within these slots,
+$U=P_A+P_{A'}$. Therefore
+\[
+       H(P_A\mid B,Y,U)\le B_j+B_{m-1-j}-u
+                              \qquad(\#A=2j+1).
+\]
+Since $U$ is the sum of the remaining variables plus
+$(m-1)X$, the hypothesis on the side information in
+\eqref{ph:spliterase} is satisfied. That bound gives
+\[
+ d-O_m\le u+\sum_j c_{m,j}(B_j+B_{m-1-j}-u).
+\]
+Using the lower bound on $u$ and expanding the $B_j$ yields
+\begin{align}
+ (2C_m-1)O_m
+ &\le (C_m-1)(x+E_m)-C_m d+(3C_m-1)b \nonumber\\
+ &\quad+\sum_j c_{m,j}
+       (O_j+E_{m-j}+O_{m-1-j}+E_{j+1}) .
+                                             \label{ph:splitodd}
+\end{align}
+
+For clarity we include the finite arithmetic. Substitute the
+upper bounds as equalities successively in
+\eqref{ph:spliteven}, \eqref{ph:splitthree} and
+\eqref{ph:splitodd}. All coefficients on previously estimated
+quantities are nonnegative. At $x=13,d=42,b=0$ the formal
+upper bounds for $O_0,\ldots,O_8$ are
+\[
+\begin{gathered}
+ 13,\quad \frac{27}{2},\quad \frac{94}{7},\quad
+ \frac{559}{42},\quad\frac{11267}{861},\quad
+ \frac{108611}{8610},\\
+ \frac{3983458}{342965},\quad
+ \frac{22343287}{2351760},\quad
+ \frac{462002165531}{91728047040}.
+\end{gathered}
+\]
+The resulting bound on $E_9$ is
+$-271822210789/45864023520<0$.
+In general that bound has the form $A x-Dd+Cb$ with
+$A,D,C>0$ absolute. Since $E_9\ge0$ and $13A<42D$,
+this proves \eqref{ph:splitgoal}.
+
+\subsection{The energy estimate}
+
+Use the posterior copies from Section~\ref{ph:post}, with
+$t=32$, and take the first eighteen. To match the notation
+there let $V$ have support in $\Gamma_a$ on one sampled
+progression, let $X$ be arbitrary jointly with $V$, put
+$h=H(V\mid X)$, $K=J+a$ and
+\[
+              s=I(X;V)+I(X;V+X).
+\]
+By \eqref{ph:postsingle} and \eqref{ph:postentropy} the
+hypotheses above hold with $2x=s$ and
+$b=C_k(K+K^\alpha h^{1-\alpha})$. Hence
+\begin{equation}\label{ph:splitinfo}
+ s\ge (13/21+\varepsilon_0)H(X)
+            -C_k(K+K^\alpha h^{1-\alpha}).
+\end{equation}
+In the weighted energy argument of Section~\ref{ph:post}
+one has $h\le d=H(X)$. Substitution in that argument bounds
+the logarithm of the normalized energy by
+\[
+        (50/21-\varepsilon_0-\beta)d
+               +C_k(K+K^\alpha d^{1-\alpha})\le C'_k K
+                      \qquad (50/21\le\beta\le3).
+\]
+All sampling, mixture and Haar steps are unchanged.
+This proves the first assertion of Theorem~\ref{ph:splitmain}.
+

@@ -1,0 +1,7 @@
+# Private rare-step checkpoint
+
+Read proof.md. The goal of a strict uniform matching gap and exclusion of isolated exceptions remains open. The note gives rank inequalities for residue and digit concentration, excludes the earlier tensor scaffold even without excess padding, and constructs examples showing why repetition and a large size exponent alone do not force residue bias. No new work was published. No external or formal verification.
+
+Run sh verify.sh. The test script checks the carry table and two nonadjacent digit expansions, twenty small constructions, and exact integer forms of marginal entropy inequalities on free sets for lengths up to 14 and k=3,4,5. The search script enumerates induced matchings with at least two steps, each appearing at least twice, for (n,k)=(20,3),(24,3),(28,3),(32,3),(22,4),(26,4). It prints a largest witness per nonempty category, separating all-even steps from the rest. The columns are n, k, all-even, label count, half-length rank, ratio for Q=2, witness. The largest ratio in these cases was 2/3. These are finite tests of restricted families. The asymptotic claims rely on the written arguments and, where indicated, earlier conditional results.
+
+Next test whether near equality forces a deficit in the number of digit words occupied by some sufficiently large group of related steps. Pooled near-uniformity does not itself give this. The uniform-fiber example tests moduli dividing L, not all possible adaptive digit or residue tests.

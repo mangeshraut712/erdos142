@@ -1,0 +1,158 @@
+\section{Binary weights for the entropy estimate}
+\label{cc:sec}
+
+The integer coefficients in a span comparison need not be
+small. We exploit this freedom by using powers of two. The
+number of columns in a comparison then grows logarithmically
+with the height of a node. The proof works for every modulus,
+including powers of two.
+
+\begin{theorem}\label{cc:main}
+In the setting of Section~\ref{ph:rows}, for arbitrary independent
+summands, including prescribed signs and invertible affine mixtures,
+\begin{equation}\label{cc:estimate}
+ \mathcal D_1(X_1+\cdots+X_m)
+   \le C_k J+C A\exp\left(-\frac{c m}{\log(2+m)}\right).
+\end{equation}
+Here $A=L+J+\log 8$ as there. Write
+\[
+       R(L)=\log(2+L)\log\big(2+\log(2+L)\big).
+\]
+The total variation and pointwise lower estimates of
+\eqref{ph:tvblock} and~\eqref{ph:loweruniform} hold with
+\[
+                   B\ll_k R(L)+\exp(C_kJ)
+\]
+under the same hypothesis on individual characters.
+\end{theorem}
+
+We recall the single-column comparison used in the proof.
+For a law $Q$ in $G^b$ and column $v$ let
+\[
+        g_v(Q)=H(Q+vU)-H(Q)
+\]
+where $U$ is an independent uniform element of $G$ and $H$
+is Shannon entropy. By \eqref{ph:spanentropy},
+$g_v(Q)\le\sum_i g_{u_i}(Q)$ when $v$ belongs to the
+integer span of the $u_i$. Indeed independent uniforms in the
+directions $u_i$ make the law invariant in direction $v$.
+Their successive entropy gains are no larger than their
+individual gains by data processing.
+
+\begin{lemma}\label{cc:couple}
+Let $B$ be the set of leaves below a node of height $h\ge1$.
+Let $t$ be the least positive integer with $2^t-1\ge 8h$.
+There is a distribution $\nu_B$ on binary columns supported
+within $B$, symmetric under complementation there, with the
+following property. For every proper descendant with leaf
+set $K$ one can jointly draw $4t$ columns
+$u_{i,l},v_{i,l}$, $0\le i<t$, $l=1,2$, each of law bounded
+above by $2\nu_B$, so that identically
+\begin{equation}\label{cc:span}
+        1_K=\sum_{i=0}^{t-1}2^i
+                    \sum_{l=1}^2(u_{i,l}-v_{i,l}).
+\end{equation}
+Consequently $g_{1_K}(Q)\le
+  8t\,\mathbb E_{v\sim\nu_B}g_v(Q)$.
+\end{lemma}
+
+\begin{proof}
+Put $d=1/(2(2^t-1))$. Begin with $1/2$ at the given node,
+and add $d/2$ or $-d/2$ with equal probabilities independently
+on each edge below it. Use the resulting value at each leaf
+as its success probability and sample independent bits there,
+conditionally on the edge signs. This defines $\nu_B$.
+Every value is within $hd/2\le1/32$ of $1/2$. Negating all
+signs and complementing all final bits proves the symmetry.
+
+For the coupled draws use the same edge signs throughout except
+on the single edge entering the target node. Force its sign
+positive for all $u$ and negative for all $v$. For each individual
+column this costs a factor of two. Outside $K$ match corresponding
+bits. At each leaf of $K$ the desired probabilities are $p+d$
+for the $u$ columns and $p$ for the $v$ columns.
+
+Independently from leaf to leaf, choose an integer $j$ with
+\[
+           \mathbb P(j=i)=2^{t-1-i}/(2^t-1)
+                                     \qquad (0\le i<t).
+\]
+At level $j$ select one of the two pairs uniformly and give it
+difference $+1$ by using $(1,0)$. At each $i<j$ select one of
+the two pairs uniformly and give it difference $-1$ by using
+$(0,1)$. Give every other pair difference zero. The signed
+sum at that leaf equals $2^j-\sum_{i<j}2^i=1$.
+
+For each fixed pair at level $i$ the probabilities of the two
+forced outcomes are
+\[
+ P_i=2^{t-1-i}d,\qquad Q_i=(2^{t-1-i}-1)d .
+\]
+They differ by $d$, with $Q_i\le1/4$ and $P_i<3/8$ since
+$t\ge4$. When the pair has not been selected use $(1,1)$
+with probability
+\[
+                (p-Q_i)/(1-P_i-Q_i)
+\]
+and $(0,0)$ otherwise. The numerator lies between zero and
+the denominator by the bounds on $p,P_i,Q_i$. This completes
+both marginals. Use fresh randomness at each leaf, including
+those outside $K$. For an individual column, conditional on
+the path construction, the bits are therefore independent
+with precisely the prescribed probabilities. The only change
+in its law was fixing one edge sign. This proves \eqref{cc:span}
+and the final assertion follows from the span comparison.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{cc:main}]
+If $Q$ is invariant in direction $1_B$, the laws
+$Q+(1_B-v)X$ and $Q-vX$ coincide for independent $X$.
+By complement symmetry and~\eqref{ph:erase} we can therefore use
+\[
+ \mathbb E_{v\sim\nu_B}\mathcal D_b(Q+vX)
+   \le \mathcal D_b(Q)-\tfrac12\mathbb E_{v\sim\nu_B}g_v(Q)+C_k J
+   \le \mathcal D_b(Q)-\rho_h g_{1_K}(Q)+C_k J,
+       \qquad \rho_h=\frac1{16t}.
+\]
+This is exactly \eqref{ph:treecoin} with the new probability.
+It also holds after fixing the other independent columns. The
+target may thus be chosen from the previous comparison outcomes,
+with the law of the untested column fixed in advance.
+
+Apply the binary-tree calculation of Section~\ref{ph:trees}
+at height $s$, with $b=2^s$ rows, $\lceil8/\rho_h\rceil$
+columns per internal node and $\lceil8s/\rho_s\rceil$
+additional columns at the root. For clarity, the number of
+columns on a single path is $O(s\log(2+s))$, while their
+total is
+\[
+      O\left(b\sum_{h\ge1} 2^{-h}\log(2+h)
+                         +s\log(2+s)\right)=O(b).
+\]
+The same moment calculation gives probability at most
+$2 e^{-4s}$ of failing to obtain all singleton directions.
+The common initial slot, individual independent slots and
+all comparisons hence give
+\[
+             \mathcal D_1(X_1+\cdots+X_m)
+                       \le A/b+2Ae^{-4s}+C_k J
+\]
+as soon as $m\ge C s\log(2+s)+2$. Taking
+$s=\lfloor c'm/\log(2+m)\rfloor$ for sufficiently small
+absolute $c'>0$ proves~\eqref{cc:estimate} for large $m$.
+For bounded $m$ use the one-summand bound and enlarge $C$.
+
+For $m\ge C R(L)$ the right side of~\eqref{cc:estimate}
+is $O_k(J)$ since $J\ge1$. Apply the same truncation and
+character argument as in Section~\ref{ph:shannon}, then
+\eqref{ph:loweruniform}. This proves the last assertion.
+\end{proof}
+
+The use of a carry in \eqref{cc:span} is confined to the
+choice of the bits at each leaf. No inverse of a coefficient
+is used. In particular, a forced increment of only $d$ in
+each marginal probability is compatible with an exact
+difference of one after weighting. The estimate controls
+small individual probabilities via total variation. For an
+upper bound at every point we still use
+Theorem~\ref{ps:main}.

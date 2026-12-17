@@ -1,0 +1,175 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\begin{center}
+{\Large Compressing induced matchings with two related steps}\\[4pt]
+Private proof for review $\cdot$ compress17 $\cdot$ three terms only
+\end{center}
+On $[n]=\{0,\ldots,n-1\}$ let $r(n)$ be the largest size avoiding
+nonconstant three-term progressions. An induced matching consists of
+disjoint triples $\{x-b,x,x+b\}$, $b>0$, with no other increasing
+arithmetic triples on their union. Its size $s$ satisfies $2s\le r(n)$.
+
+\paragraph{Compression.}
+Suppose every step belongs to $\{d,2d\}$ for one positive integer $d$.
+Set $\lambda=8/7$ and fix a real shift $\sigma$. For each triple take
+all integers $y$ satisfying
+\[
+ y\equiv x\pmod b,\qquad -\lambda b\le x-\lambda y-\sigma<\lambda b.
+ \tag{1}
+\]
+The interval is half open of length $2b$, so exactly two integers
+in the indicated class occur. All $2s$ outputs are distinct and free.
+
+Indeed, consider a collision between labels or an arithmetic triple
+of distinct outputs. Use coefficients $c=(1,-1)$ or $(1,-2,1)$
+respectively. Write $a_j=b_j/d\in\{1,2\}$.
+Since $\sum c_j y_j=\sum c_j=0$, we have
+\[
+ Z=\sum c_j x_j/d\in\mathbb Z,\qquad
+ |Z|<\lambda S,\qquad S=\sum |c_j|a_j .
+\]
+Both inequalities on $Z$ are strict since the coefficients have
+both signs. If both end steps are $2d$, $Z$ is even by the congruences.
+In that case $S\le8$ and $|Z|<S+2$. Otherwise $S\le7$ and $|Z|<S+1$.
+In each case one can choose $i_j\in\{-1,0,1\}$ to cancel $Z$ by
+$\sum c_j a_j i_j$. For both ends 2, divide by two to get end
+weights 1 and possible middle weight 1 or 2. For unequal ends the
+two weights 1 and 2 cover all integers from $-3$ to 3. For both
+ends 1 they cover $-2$ to 2. In either case a middle weight of
+2 or 4 leaves no gap. This proves the cancellation for pairs as well.
+
+Thus the original sites $x_j+i_j b_j$ coincide in the collision case
+or form a progression in the triple case. The latter uses at least two
+labels since each gives only two outputs. Disjointness rules out a
+constant progression and inducedness rules out a mixed one, even if
+the order reverses. For one step alone the same proof allows
+$\lambda=5/4$ since then $S\le4$ in units of that step.
+\newpage
+\section*{A strict gap in every factor-three range}
+Let $s_2(n)$ be the largest such matching with steps in $\{d,2d\}$
+for any common $d$ and every span $2b\le n/16$.
+The bound below also applies if all steps are required to be divisible
+by any specified integer.
+For every sufficiently large integer $n$ there is an integer
+$n\le m\le3n$ with
+\[
+ \boxed{\quad 2s_2(m)\le 2^{-1/9} r(m).\quad} \tag{2}
+\]
+For a nonempty matching in $[m]$ put $B_*=\max b$.
+From $b\le x\le m-1-b$ in (1), its image has diameter at most
+\[
+ (m-1)/\lambda+2(1-1/\lambda)B_*
+ \le 113m/128.
+\]
+After translation it fits in $\lfloor113m/128\rfloor+1$ sites.
+Let $m_j=\lfloor 3^{j/9}n\rfloor$ for $0\le j\le9$.
+As $3\cdot113^9<128^9$, the image at $m_j$ fits in $[m_{j-1}]$
+for every $1\le j\le9$ once $n$ is large, uniformly over the nine
+indices. Hence $2s_2(m_j)\le r(m_{j-1})$.
+Two copies of a free set in $[n]$, shifted by 0 and $2n$, are free
+together since an edge meeting both would have one gap at most $n-1$
+and another at least $n+1$. Therefore
+\[
+ \prod_{j=1}^9\frac{2s_2(m_j)}{r(m_j)}
+ \le\frac{r(n)}{r(3n)}\le\frac12 .
+\]
+This proves (2). At that same length, a matching with at least
+a fraction $\beta>2^{-1/9}$ of its edges in any such pair and span
+range has $2s/r(m)\le2^{-1/9}/\beta<1$ by taking just that subfamily.
+
+\paragraph{Scope.}
+The argument requires the two allowed steps for the selected
+subfamily. Short spans and divisibility by a common modulus alone
+do not give this condition. Page 4 shows why the mapping itself
+can fail even when steps are close in ratio. We do not infer a
+universal induced-matching gap from (2).
+\newpage
+\section*{An exclusion at a single exceptional length sequence}
+Assume the cutoff hypotheses of joint17 at $k=3$. We use its notation
+$X=\log N$, $f=2/3$, $T\asymp H X$, $B$ a smallest score maximizer,
+$m=|B|$, $e$ its edge count and $e_p$ the count at steps divisible by
+prime $p$. We use $Xe/(mT)\to(1-f^2)/2$ and
+$v(q)=q r(N/q)/m$, with linear interpolation, satisfying
+$v(tT)\to\max(f,t)$ locally uniformly on $0<t\le1$.
+
+For each prime $p<fT$ and each residue class choose an arbitrary pair
+$\{d,2d\}$ in class coordinates. Call a $p$-internal edge captured
+if its step divided by $p$ lies in the chosen pair for its class.
+No single choice must work across primes or classes. Let $M_p$ count
+internal edges missed by these choices. We claim
+\[
+ \sum_{p<fT}M_p\log p\ \ge\ (3/32-o(1))Xe. \tag{3}
+\]
+Thus at least $(3/32-o(1))e$ distinct edges are missed for at least
+one prime dividing their step, since each edge contributes at most $X$.
+
+Put $u=p/(fT)$ in any fixed compact subinterval of $(0,1)$.
+By joint17 (2) and span17 page 3, outside $o(T)$ log weight
+$e_p=m/3+o(m)$, and trimming loses $o(m)$ internal edges to leave
+a matching in each class. Each fixed grid cut whose longer side has
+fraction at least $u$ up to rounding crosses $o(m)$ internal edges
+by span17 (5) and its consequence. After omitting $o(m)$ more edges
+each remaining edge either has span $o(N)$ or is inside
+$[1-u-o(1),u+o(1)]$ in units of $N$. Indeed all grid cuts strictly
+outside the central overlap qualify. An edge longer than twice the
+mesh with an endpoint more than twice the mesh outside it crosses
+such a cut. For $u<1/2$ all cuts qualify. Take the mesh to zero
+sufficiently slowly, using uniform bounds for each fixed grid.
+
+Write $l=N/p$. Apply (1) with shift zero separately to the captured
+surviving edges of each class. For a short edge,
+$|y-7l/16|\le7l/16+o(l)$. For a central edge,
+$|x-l/2|+b\le(u-1/2+o(1))l$ in class coordinates (conversion
+costs at most one site), so $|y-7l/16|\le ul/2+o(l)$.
+Thus with $c=\max(7/8,u)$ the images in each class fit in a common
+integer length $L=(c+o(1))l$. Consequently
+$2(e_p-M_p)\le p r(L)+o(m)=(cf+o(1))m$ by applying $v$ at $N/L$.
+Summing by the prime number theorem and exhausting the compact bands
+gives (3) since $\int_0^1(1-\max(7/8,u))\,du=15/128$ and
+$(f/3)(15/128)/((1-f^2)/2)=3/32$.
+\newpage
+\section*{Counterexample to the unrestricted mapping}
+Fix any real $\lambda>1$. Choose an arbitrarily large odd integer
+$a>3$ with $(\lambda-1)a>\lambda$, and put $b=a+2$.
+The two triples
+\[
+ \{0,a,2a\},\qquad \{2a+1,2a+1+b,2a+1+2b\}
+\]
+form an induced matching. Two lower sites extrapolate above $2a$
+only to $3a,4a$, neither in the upper triple. Two upper sites
+extrapolate below $2a+1$ only to $2a+1-b,2a+1-2b$, both absent.
+By coprimality take $y_0$ congruent to both centers modulo their
+respective steps. In the translate by $t$, the candidate
+$y=y_0+t+ab h$ collides for the two labels whenever
+\[
+ |\lambda y_0+\sigma+(\lambda-1)t+\lambda ab h-(2a+1/2)|<\lambda/2.
+\]
+Indeed the distances of $2a+1/2$ from the centers are $a+1/2$
+and $b+1/2$, and $a+1/2+\lambda/2<\lambda a$, likewise for $b$.
+
+A finite collection of widely separated translates forces a collision
+for every shift. Modulo $P=\lambda ab$, positive integer multiples
+of $\lambda-1$ form either a dense orbit or a finite equally spaced
+grid of spacing at most $\lambda-1$. In the latter case use every
+grid point. In the former use a finite set with successive circular
+gaps less than $\lambda$, attainable by density of every tail of the
+irrational rotation. Choose the realizing integers $t$ successively
+so large that each translated block starts above twice the previous
+maximum and the gap exceeds the new block diameter.
+For the dense case first prescribe sufficiently small open neighborhoods
+around an equally spaced fine grid so the strict gap bound persists.
+No mixed progression is introduced, by comparing gaps.
+For every shift the nearest chosen circular point is within
+$\lambda/2$ strictly, as required.
+
+Finally multiply all sites and steps by any positive integer $Q$.
+Every output in (1) must be a multiple of $Q$, reducing to the
+old obstruction at shift $\sigma/Q$. One may let $Q$ be a growing
+least common multiple and take the ambient length arbitrarily large
+relative to the spans. This is a counterexample to the rule (1) for
+unrestricted steps. It supplies no comparison with the true extremal
+size at these lengths. Dispersed steps at isolated exceptions remain
+unresolved.
+\end{document}

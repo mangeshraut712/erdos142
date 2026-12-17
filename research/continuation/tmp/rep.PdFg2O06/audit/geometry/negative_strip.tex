@@ -1,0 +1,202 @@
+\section{Extending the range of a recurrent block}
+\label{geom:negsec}
+
+A block used as a high input can include some negative representatives
+of its last circle coordinate. The new points are used at every stage
+of the recursion. A mixed positive wrap into one of them is excluded
+by a gap between two consecutive possibilities modulo two.
+This gives the following replacement for Theorem~\ref{geom:three},
+using all three preceding modifications.
+
+\begin{theorem}\label{geom:negative}
+For $\lambda_3=560681/10^6$ and all sufficiently large integers $N$,
+\[
+ r_3(N)\ge N\exp\big(-\sqrt{8\log(1/\lambda_3)}\sqrt{\log N}\big),
+ \qquad
+ 2.1514704973<\sqrt{8\log(1/\lambda_3)}<2.1514704974 .
+\]
+\end{theorem}
+
+\subsection{The new points and the midpoint condition}
+
+Here we use the letters $U_0,U_1$ for the ordinary cuts of CE,
+\[
+  U_0(v,w)=0.492+1.497w-0.080v,\qquad
+  U_1(v,w)=0.564+1.414w.
+\]
+All circle coordinates have period four.
+For $d\ge4$ first form $T_d(v)$ with the modified cut~0 as before,
+subject to the change of high input described below. Denote by
+$T_d^+(v)$ the union of $T_d(v)$ with one more low strip. In CE's
+coordinates $(u,t,w)$ for that floor the new strip consists of
+\begin{equation}\label{geom:negregion}
+ \begin{gathered}
+   w<0,\qquad
+   0.5345\le\tau<U_0(v,w)-0.003,\\
+   t\equiv\tau\ \text{or}\ \tau+2\pmod4,\qquad
+   (u,\tau)\in T_{d-1}(w).
+ \end{gathered}
+\end{equation}
+The inequalities force
+\[
+     v<-0.56875,\qquad -0.024<w<0,\qquad \tau<0.569 .
+\]
+Use the negative representative for $w$. In particular the enlarged
+range $(-0.024,3)$ is still injective modulo four. Take $T_3^+=T_3$.
+
+In forming $T_{d+1},Z_{d+1},\widehat Z_{d+1}$, use $T_d^+$ in $H$
+and the original $T_d$ or its specified core in all low calls.
+The core of $T_d$ omits CE~(8b) and has no negative strip.
+Thus the ordinary and enlarged families agree at every nonnegative
+slice coordinate. All existing formulas for calls to those slices
+are unchanged. We show by induction that $T_d^+$ satisfies both the
+potential inequality and the positive-wrap exclusion with the indicated
+representatives.
+
+\paragraph{One low and one high endpoint.}
+Let $x$ be low, $z$ high and $y$ low with real midpoint parameters
+$v_x+v_z=2v_y$. A positive wrap would give
+$w_x+w_z=2w_y+4$. As $w_x<1$ and $w_z<3$ it suffices to check the
+new strip at $y$. Every low representative, including the old strip
+CE~(8b), satisfies
+\[
+                U_0(v_x,w_x)-1\le\tau_x<2.069 .
+\]
+For the old extra strip the upper bound follows from $\tau_x<2$.
+The high point has $U_0(v_z,w_z-2)\le t_z<3$. Hence
+\[
+ 2\tau_y+2 <
+ 2U_0(v_y,w_y)+2\cdot1.497-1
+ \le\tau_x+t_z<5.069\le2\tau_y+4 .
+\]
+This contradicts $\tau_x+t_z\equiv2\tau_y\pmod2$.
+If the center is old, the same ordinary real equation
+$w_z=2w_y-w_x$ as in CE holds and $w_y-w_x\ge e/2$. If the center
+is new this equation is impossible. A negative wrap in this coordinate
+is impossible by the ranges.
+
+\paragraph{Two high endpoints.}
+For a low center, $2<w_x+w_z<6$ forces the positive wrap.
+At a new center the preceding cut inequality gives
+$t_x+t_z\ge2U_0(v_y,w_y)>2\tau_y$. The sum is below six and
+congruent to $2\tau_y$ modulo four. Therefore it equals $2\tau_y+4$,
+which forces $t_x,t_z>1$ and contradicts the input exclusion at
+indices $w_x-2,w_y,w_z-2$. This uses the membership in
+\eqref{geom:negregion}. For an old ordinary low center the same
+argument works verbatim, since the bound on the sum uses only the
+lower cuts and the upper bound three. In the check for an old CE~(8b)
+center the two high slice coordinates are at least
+$2\cdot1.7576-2.069=1.4462$. The newly available negative input
+at the next coordinate can occur only below
+$2-0.56875=1.43125$. Thus the old higher-coordinate check is unchanged.
+
+\paragraph{The other triples.}
+The low coordinate interval has length less than two, so three low
+points always give a real midpoint in $w$. For a new point,
+$h=2-U_0(v,w)>1.4$ and
+$0\le\theta=1+\tau-U_0(v,w)<1$. Use the inactive low potential
+of CE~(8d), with the usual input on the side $\tau<1$.
+All its inactive-band arguments apply because $w$ is still an allowed
+real index, the lift representatives have the same range and $h$ is
+affine. A crossing of distinct bands still gives the same gap in $h$.
+For an ordinary mixed triple the exponential term still works, since
+$w_y-w_x\ge e/2$ for the low endpoint and low center. Its value at a
+negative argument stays uniformly bounded after the parameters are
+fixed. For a high center the old additive constant on the low part
+suffices, and three high points use the enlarged input inequality.
+No high center admits a positive wrap by the coordinate ranges.
+The potential bound still grows at most by a fixed factor per stage,
+apart from the same additive term linear in the dimension.
+
+The arguments for $Z_d,\widehat Z_d$ use the same two-high-endpoint
+check, and have no new low points. In the terminal construction the
+new negative $s_z$ in a high input can occur only for $t_z<1.43125$.
+The mixed cases starting at $Q'$ or $Q''$ have
+$t_z=2+2a_y-a_x>1.5$. In the case starting at $Q''$ the subsequent
+coordinate also satisfies $s_z=2+2u_y-u_x>1.625$, so the next
+representative $l_z$ cannot be negative. The checks for $Q,Q_+$ use
+the inner low window only for $t_z<1$, where that window is unchanged.
+The low support tests and the deletion estimates use nonnegative
+slices throughout. Thus the earlier terminal proof applies with the
+enlarged high inputs.
+
+\subsection{The gain in the comparison}
+
+Set $\mu_3=\lambda_3+10^{-9}$. As in CE, $S=10^9$ and the profiles
+are bilinear on each grid rectangle. The new numerical witness satisfies
+\begin{equation}\label{geom:rect}
+        X(s,\tau)\ge1.04S\quad
+        (-0.03\le s\le0,\quad 0.534\le\tau\le0.569).
+\end{equation}
+For a high slice $w=2+r$ of the next floor put
+$z=(-0.0455-0.080r)_+$. The new negative input variables of
+\eqref{geom:negregion} range over the triangle
+\[
+      -z/1.497<s<0,\qquad
+      0.5345\le\tau<0.5345+z+1.497s .
+\]
+When $z>0$ both $U_0(v,r)$ and $U_1(v,r)$ are below $-0.024$ for
+every output index. Thus the full triangle is available in both
+high outputs. There are no deleted boundaries in
+\eqref{geom:rect}. The two representatives of $t$ give a factor
+$2/4$. The remaining input is one dimension below the input
+profile of this high update. Consequently the additional amount
+in the \emph{undivided} updates $x,z_{\rm out}$ of CE, whose
+normalization divides by $4\lambda_3$, is at least
+\begin{equation}\label{geom:negvolume}
+             \frac{1.04S\,z^2}{4\cdot1.497\cdot0.561}.
+\end{equation}
+Here we have rounded the denominator $\mu_3$ upwards to $0.561$.
+The boundary gap $1\le w<1+e$ remains excluded as in CE.
+
+At each of the 40 updates and at final testing, add to each high
+entry of both undivided outputs, at $w=1+i/1000$, the integer
+\[
+             \left\lfloor
+             \frac{104000\,(1725-4i)_+^2}{1497\cdot561}
+             \right\rfloor,\qquad 0\le i\le2000.
+\]
+This is the floor of \eqref{geom:negvolume}. Its sum over the high
+entries of one row is $53154744$. Interpolating the underlying
+function, after division by four, loses at most
+$104000/839817<1/8$ units by the ordinary chord estimate. Indeed
+its second derivative away from the single break is bounded by
+$2\cdot1.04S\,(0.080)^2/(16\cdot1.497\cdot0.561)$ and the first
+derivative is continuous. The term is independent of the output
+index. Both scalar additions $2500,5800$ remain in effect.
+The recalculated upper charge for the deletion is $103582$.
+The simultaneous witness gives
+\[
+\begin{array}{c|r@{\qquad}c|r}
+ R&801772772& M&1429998113\\
+ \text{cut 0 strip sum}&4028182308&\text{four times core charge}&1270867024\\
+ \text{CE (10a)}&555392& \text{margins}&444,472,484\\
+ \min X\text{ in \eqref{geom:rect}}&1043927685&
+ \text{third-lift profile gap}&1256144
+\end{array}
+\]
+The quadratic cap test has minimum knot gap $123865200/10^{12}$.
+All earlier profile checks pass. After the interpolation,
+quadrature, rate and gap allowances the minimum surplus is greater
+than $60$, since $444-149399/400-1/8-10>60$.
+
+For the induction take $c=10^{-13}$. Use the old initial cases up
+to dimension three for the ordinary profiles. In dimension four
+the high interval has available width at least $3-2.069$, with
+input slice at least $1/100$ there, and the ordinary low window
+has available width at least $0.412-2e$ and two lifts, outside
+the discarded boundaries. These estimates also suffice for the
+core and for $\widehat Z_4$. They exceed $2Sc$ after the circle
+normalizations. From dimension five onward the new high gain
+uses \eqref{geom:rect} two dimensions earlier. The scalar induction
+still starts from the old $F_1,\ldots,F_4$. Thus the proof of
+Theorem~\ref{geom:theorem} applies with the new rate, including
+the final conversion to an integer set.
+
+The script \texttt{negative\_replay.sh} reproduces
+\texttt{negative\_witness.json} in two languages. We tested
+31 linear implications in \texttt{verify\_negative.py}, including
+all four choices of real lifts and their translated representatives.
+The file \texttt{NegativeStrip.lean} verifies the strip bounds, the
+mixed contradiction and two compatibility inequalities. The full
+geometric argument and the induction are written proofs.

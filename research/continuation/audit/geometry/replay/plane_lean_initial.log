@@ -1,0 +1,25 @@
+PlaneInput.lean:135:72: error: unknown tactic
+PlaneInput.lean:135:54: error: unsolved goals
+t : ℝ
+eq :
+  max 0 (215 * t / 100 - 26625 / 10000) - max 0 (215 * t / 100 - 28665 / 10000) =
+    min (204 / 1000) (max 0 (level t + 4895 / 10000))
+⊢ 215 * t / 100 - 3497 / 1000 = 215 * t / 100 - 3152 / 1000 - 345 / 1000
+PlaneInput.lean:129:58: error: unsolved goals
+t : ℝ
+eq :
+  max 0 (215 * t / 100 - 26625 / 10000) - max 0 (215 * t / 100 - 28665 / 10000) =
+    min (204 / 1000) (max 0 (level t + 4895 / 10000))
+eh : 215 * t / 100 - 3497 / 1000 = level t - 345 / 1000
+⊢ density t =
+    9 / 10000 + 60 / 1000 * min (204 / 1000) (max 0 (level t + 4895 / 10000)) +
+      192 / 1000 * max 0 (level t - 345 / 1000) ^ 2
+'PlaneInput.mixed_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneInput.shiftCarry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneInput.planeCarry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneInput.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneInput.qBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneInput.jumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneInput.densityFormula' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PlaneInput.densityBound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PlaneInput.densityPays' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

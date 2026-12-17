@@ -1,0 +1,9 @@
+checking Induction
+Signed.Flow.extendedCredit (C : Chart) (n : ℕ) (hn : 4 ≤ n) (hu : n ≤ 47) {v : ℝ} (hv : -1 < v ∧ v < 1) (z s : ℕ)
+  (hz : cut v 0 = micro z) : unit (n + 5) * ↑(Scalar.negative z s) ≤ ∫ (w : ℝ) in -micro s..0, PSlice C n v w
+'Signed.Flow.extendedCredit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.Flow.conditionalRate (q : LowComparison) (step : TerminalStep) (m : ℕ) (hm : 2 ≤ m) :
+  ∀ᶠ (n : ℕ) in atTop, ∃ A, Good A ∧ (562123 / 1000000 * ↑m) ^ n ≤ ↑A.card
+'Signed.Flow.pInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Flow.lowThrough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Flow.conditionalRate' depends on axioms: [propext, Classical.choice, Quot.sound]

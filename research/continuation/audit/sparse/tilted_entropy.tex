@@ -1,0 +1,214 @@
+% Private fragment following conditional_entropy.tex.
+\section{Tilts, arbitrary signs and noise entropy}
+\label{sec:tilted-entropy}
+
+Here is a weighted version of the entropy pairing argument, and
+a reduction from random signs to prescribed signs. All laws
+in this section have finite support. For a law $p$ on an
+abelian group write
+\[
+     \mathcal C(p)=\max_{\mathcal L(X)=\mathcal L(X')=p} H(X+X'),
+      \qquad \mathcal M(p)=\mathcal C(p)-H(p).
+\]
+The two entries of the coupling need not be independent.
+
+\paragraph{A weighted comparison.}
+Suppose a law $\mu$ satisfies, for all $S$ of positive $\mu$-mass,
+\begin{equation}\label{te:input}
+ \log\frac{N}{|S+S|}\le q+\log\frac1{\mu(S)}
+       +C_0\left(d+\log\frac1{\mu(S)}\right)^\gamma
+\end{equation}
+for $d\ge1$, real $q$, fixed $C_0\ge0$ and $0<\gamma<1$.
+For any $p\ll\mu$, let $D=D(p\Vert\mu)$ be the relative entropy.
+Then
+\begin{equation}\label{te:tilted}
+       \mathcal C(p)\ge
+         \log N-q-D-O_{C_0,\gamma}((d+D)^\gamma).
+\end{equation}
+In particular the coefficient of the relative entropy term is one.
+
+Choose a coupling of $p$ maximizing the entropy of the sum,
+and call that sum law $Q$. It has positive mass on every possible
+sum: if a sum were missed, mixing in a proportion $\epsilon$
+of the independent coupling would add a term of order
+$\epsilon\log(1/\epsilon)$ there, with all changes on the
+existing positive masses of order $O(\epsilon)$. Taking the
+directional derivative at this maximum shows that for every
+coupling $\pi$ of $p$ with itself,
+\[
+         \mathcal C(p)\ge
+              \sum_{x,y}\pi(x,y)\log(1/Q(x+y)).
+\]
+
+Construct one such coupling by keeping the two marginal
+remainders equal, initially $p$. At each step, on their common
+remaining support $S$, choose $x,y$ minimizing $Q(x+y)$.
+For distinct sites assign equal masses to $(x,y)$ and $(y,x)$,
+exhausting the smaller remaining site mass on each side.
+For $x=y$ exhaust its mass at the diagonal. At least one site
+leaves the remaining support at each step. At this step
+$\log(1/Q(x+y))\ge\log|S+S|$ since $Q$ has total mass one.
+
+Arrange the positive ratios $p(x)/\mu(x)$ in decreasing order,
+representing each by an interval of length $\mu(x)$ in $[0,1]$,
+and use zero on any remaining interval. Let $f$ be the resulting
+function and $F(u)=\int_0^u f$. Thus $\int f=1$ and
+$\int f\log f=D$. Every set of $\mu$-mass $u$ has $p$-mass
+at most $F(u)$ by moving mass to the earliest available
+intervals. At a step which lowers the remaining total from
+$w$ to $w'$, one has $F(\mu(S))\ge w$. Hence
+$\mu(S)\ge F^{-1}(v)$ for $w'<v<w$, using the left inverse.
+Applying \eqref{te:input} and summing the steps, or equivalently
+integrating in $v$, gives
+\[
+  \log N-\mathcal C(p)\le q+
+       \mathbb E R + C_0\mathbb E(d+R)^\gamma,
+      \qquad R=\log(1/U),\quad U\text{ of density }f.
+\]
+Here $F^{-1}$ applied to a uniform variable has density $f$.
+
+The comparison density
+$g(u)=1/(u(1+\log(1/u))^2)$ on $(0,1)$ integrates to one.
+Nonnegative relative entropy of $f$ with respect to $g$ gives
+\[
+       D\ge \mathbb E R-2\mathbb E\log(1+R)
+                    \ge \mathbb E R-2\log(1+\mathbb E R).
+\]
+The expectation is finite as $f$ is bounded. First this implies
+$\mathbb E R=O(1+D)$, then $\mathbb E R\le D+O(\log(2+D))$.
+Jensen now proves \eqref{te:tilted}.
+
+\paragraph{From random to prescribed signs.}
+Let $V_1,\ldots,V_t$ be independent with respective laws $p_i$.
+Suppose for some $L\ge0$ and real $a_i$ that
+\begin{equation}\label{te:base}
+       H(p_i)\ge\log N-L-a_i,\qquad
+       \mathcal C(p_i)\ge\log N-a_i .
+\end{equation}
+Write $\bar a=t^{-1}\sum_i a_i$. With
+\[
+          m=\max\{j\ge0: 1+j(j+1)/2\le t\}
+\]
+we claim for \emph{every} assignment $\sigma_i\in\{-1,1\}$ that
+\begin{equation}\label{te:signs}
+      H\left(\sum_{i=1}^t\sigma_i V_i\right)
+           \ge \log N-\bar a-(m+1)2^{-m}L.
+\end{equation}
+Reflection preserves \eqref{te:base}, so it suffices to prove
+the all-positive case. No symmetry or common law is assumed.
+
+For a sum $W$ write $D_W=\log N-H(W)$. The coupled entropy
+triangle gives, for $V_i$ independent of $W$,
+\[
+           D_{W+V_i}+D_{W-V_i}\le D_W+a_i.
+\]
+Indeed take a maximizing coupling $V_i,V_i'$ independent of $W$.
+The pair $(W+V_i,V_i'-W)$ determines $V_i+V_i'$, and given
+that sum its first entry has entropy at least $H(W)$ by further
+conditioning on both coupled variables. For a block of $j$
+distinct indices sampled uniformly in order and independently
+of all variables, give each term an independent fair sign.
+Averaging the deficits of the resulting sums over those choices,
+starting with the first term in \eqref{te:base} and successively
+using the last inequality, gives at most
+\[
+                           \bar a+2^{1-j}L .
+\]
+The sampling is without replacement. At each step the
+unconditional mean of the newly inserted $a_i$ is still $\bar a$.
+
+Now permute all $t$ indices uniformly at random and divide the
+first $1+m(m+1)/2$ into one initial entry followed by blocks
+of sizes $j=1,\ldots,m$. Keep the initial entry as the first
+all-positive sum. Suppose $C$ is the all-positive sum up to
+the preceding block. For a sign choice on the next block,
+write its signed sum as $A-B$, where $A,B$ are the two
+all-positive subsums. At each fixed permutation and sign choice,
+$C$ is independent of $(A,B)$. Thus
+\[
+    H(A-B)+H(C)\le H(A+C)+H(B+C)\le 2H(A+B+C).
+\]
+The first step is the same coupled triangle argument. The second
+uses independence of the distinct blocks of summands. In
+particular $2D_{A+B+C}\le D_{A-B}+D_C$.
+Average over signs and permutations, always keeping the entropy
+inside the average. Every new block is marginally an ordered
+uniform sample, so the average deficit after block $j$ is at most
+\[
+                 \bar a+(j+1)2^{-j}L
+\]
+by induction. The unselected entries can only increase entropy
+when added. This proves \eqref{te:signs}. It also explains why
+the conclusion holds without finding a particular good
+permutation.
+
+\paragraph{Common side information and the interval law.}
+Suppose now that, conditionally on a finite variable $Z$, the
+$V_i$ are independent. Suppose each conditional law $p_i$
+is absolutely continuous with respect to a reference law $\mu_i$
+satisfying \eqref{te:input} and
+$\max\mu_i\le e^{L+q_i}/N$. The laws and $q_i,d_i$ are allowed
+to depend on $Z$, and $C_0,\gamma,L,N$ are common parameters.
+Use $\langle\cdot\rangle$ to denote expectation in $Z$ followed
+by averaging over $i$. With $D_i=D(p_i\Vert\mu_i)$, define
+\[
+            Q=\langle q_i+D_i\rangle,\qquad
+            R=\langle d_i+D_i\rangle .
+\]
+Then for arbitrary prescribed signs, even depending on $Z$,
+\begin{equation}\label{te:all}
+ H\left(\sum_i \sigma_i V_i\ \middle|\ Z\right)
+ \ge\log N-Q-O_{C_0,\gamma}(R^\gamma)-(m+1)2^{-m}L .
+\end{equation}
+Indeed $H(p_i)\ge\log N-L-q_i-D_i$ by the maximum atom
+bound. Apply \eqref{te:tilted}, \eqref{te:signs} conditionally
+and use concavity of the power.
+
+In the interval setting of Section~\ref{sec:conditional-entropy}
+suppose that given $Z$ each $V_i$ is an invertible affine image
+of $X_i$ supported on $Y_i\subset[0,N)$, with the map possibly
+depending on $Z$. Take the reference law to be the image of
+uniform measure on $Y_i$. By \eqref{ce:fiber} we can use
+$q_i=\log(r/|Y_i|)$ and $d_i=d(Y_i)+(q_i)_+$.
+Then $Q=\log r-t^{-1}\sum_i H(X_i\mid Z)$, and
+\[
+          R\ll_k \frac1t\sum_i d(Y_i)+ Q_+
+\]
+since $(-q_i)_+\ll_k d(Y_i)^\gamma$ by \eqref{ce:size}.
+Consequently \eqref{ce:shannon} holds under this conditional
+independence assumption with $(m+1)2^{-m}L$ in place of
+$O_k(L/t^{\beta_*})$. In particular one need only take
+$t\gg\log^2(2+L)$ for a bounded last error term.
+
+\paragraph{A comparison for correlated noise.}
+In the interval setting take any pair $(X,U)$, with $X$ supported
+on $Y$, and put $Z=X+U$, $q=\log r-H(X\mid Z)$. Pair two
+conditional copies of $X$ given $Z$ by \eqref{te:tilted} with
+the uniform reference law on $Y$ and the preceding parameters.
+Reflection about $Z$ and mixing the conditional couplings gives
+a coupling of $U$ with itself. By conditioning and Jensen,
+\[
+          \mathcal C(\mathcal L(U))\ge
+               \log N-q-O_k((d(Y)+q_+)^\gamma).
+\]
+Since $q=\log r-H(X)+H(Z)-H(U)+I(X;U)$, this gives
+\begin{equation}\label{te:noise}
+ H(X+U)\ge H(X)+L-I(X;U)-\mathcal M(\mathcal L(U))
+                             -O_k((d(Y)+q_+)^\gamma).
+\end{equation}
+For an independent copy $U'$ define
+$\Delta_\pm=H(U\pm U')-H(U)$. The coupled triangle with independent
+noise of law $U$ gives
+\[
+   \mathcal M(\mathcal L(U))\le\Delta_++\Delta_-
+                              \le 3\min(\Delta_+,\Delta_-).
+\]
+For the last step $\Delta_-\le2\Delta_+$ follows by the
+triangle with an independent third copy $U''$. Also
+$H(U+U')\le H(U+U'-U'')\le 2H(U-U'')-H(U'')$, since the
+entropy gain on adding $U'$ cannot increase when the independent
+$U$ is added first. This last fact is just data processing of
+$I(U';U'-U'')$ after adding $U$ to its second input.
+These inequalities apply without a doubling assumption on the
+support of $U$.
+

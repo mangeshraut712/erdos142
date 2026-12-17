@@ -1,0 +1,165 @@
+\section{Restoring a coupling by a single mixture}\label{ph:mixture}
+
+Here is a sufficient condition for a high self moment to give an
+increase with \emph{both} new laws equal to the marginals of a law
+on the old edges. It uses two first moments and a single second
+moment averaged over the auxiliary samples. In particular, the
+increase tolerates arbitrarily large values on which the new
+opposite average vanishes.
+
+\subsection{A comparison independent of the number of samples}
+
+For any nonnegative random variables $X,Y$ on a finite space, suppose
+\begin{equation}\label{ph:smallerror}
+ {\rm E}X,{\rm E}Y\ge1-10^{-5},\qquad
+ {\rm E}X^2\ge 5/3,\qquad {\rm E}Y^2\le1+1/40000 .
+\end{equation}
+Then
+\begin{equation}\label{ph:mixgain}
+ {\rm E}\left(\frac{9+X}{10}\right)^2
+             \left(\frac{9+Y}{10}\right)^2
+        \ \ge\ 1+31/10000 .
+\end{equation}
+In fact
+\begin{align*}
+ &(9+X)^2(9+Y)^2\\
+ &\quad=8100+1800X+80X^2+1620(Y-1)-32400(Y-1)^2\\
+ &\qquad +X^2Y(18+Y)+(81+18X)(Y-1)^2+(X+180(Y-1))^2.
+\end{align*}
+The three terms on the last line are nonnegative. Use
+$ {\rm E}(Y-1)^2\le1/20000$ and substitute in the second line.
+This samplewise inequality needs no independence assumption between
+the two variables.
+
+\subsection{A test for the actual two marginals}
+
+On a finite probability space with expectation $[\cdot]$ let
+$0\le f_y,g_z\le e^L$ for $L\ge 1$. Fix a joint probability law $R$
+with marginals $P,C$, and let
+\[
+ F={\rm E}_{P} f_y,\quad G={\rm E}_{C}g_z,\quad
+ A=[F^2G^2]\ge e^{-L},\quad R\le e^\ell P\otimes C,\quad \ell\le 2L .
+\]
+All label sets are restricted to their marginal supports. At most one
+interchange of the two sides is made in the test. Take $q$ the least
+even integer at least $20L$ and write
+\[
+ K(y,y')=\frac{[G^2 f_y f_{y'}]}{A},\quad
+ M(U)^q={\rm E}_{U\otimes U} K(y,y')^q,\qquad M=M(P).
+\]
+The normalizers in $K$ remain fixed as $U$ varies.
+Assume that $M\ge5/3$. This holds on some side, for all sufficiently
+large $L$, if $[f_y g_z]\le e^{-10L}$ on the support of $R$.
+Indeed, use $v_y=Gf_y/\sqrt A$, $w_z=Fg_z/\sqrt A$ and the unit
+mean $FG/\sqrt A$ in Section~\ref{ph:linear}.
+Then $\epsilon\le e^{-7L}$ and the limiting lower bound in
+\eqref{ph:linearmain} with $j$ the largest even integer at most
+$q/3$ is $2/(1+(e^{3/10}-1)/4)^2>5/3$.
+
+Use the probability measure $\mu$ with density $F^2G^2/A$.
+On its support, for a point $x$ set
+\[
+ U_x(y)=\sum_z R(y,z)\frac{g_z(x)}{G(x)} .
+\]
+This is a probability law with $U_x\le e^\ell P$.
+Use the following two tests for near reproduction of the high moment,
+\begin{equation}\label{ph:repro}
+ \begin{split}
+  r_q(y)&=\frac{{\rm E}_{y'\sim P}K(y,y')^q}{M^q}
+             \ge 1-10^{-5} \quad(y\in{\rm supp}\,P),\\
+  {\rm E}_{x\sim\mu}\frac{M(U_x)^q}{M^q}&\le 1+1/40000 .
+ \end{split}
+\end{equation}
+
+\paragraph{Conclusion.}
+Write $d(U\mid P)=\log\max_y U(y)/P(y)$, with the usual support
+requirement. There is a law $R_+$ supported on the old edges with
+marginals $P_+,C_+$ such that, writing $F_+,G_+$ for their averages,
+\begin{equation}\label{ph:result}
+ \begin{gathered}
+ [F_+^2 G_+^2]\ge 1.003\,A,\qquad
+ R_+\le(10/9)e^\ell P_+\otimes C_+,\\
+ d(P_+\mid P)\le 3qL,\qquad d(C_+\mid C)\le\ell .
+ \end{gathered}
+\end{equation}
+Thus each successful round adds only $\log(10/9)$ to the exponent
+in the domination of the coupling.
+
+\paragraph{Proof.}
+Sample $W=(x_1,\ldots,x_q)$ independently with density $G^2/[G^2]$
+in each position and put
+\[
+ a_W(y)=e^{-qL}\prod_i f_y(x_i),\quad
+ u_W={\rm E}_{P}a_W,\quad B=e^{2L}[G^2]/A\le e^{5L}.
+\]
+Under the original law of $W$ one has
+\[
+ {\rm E}\,a_W(y)a_W(y')=(K(y,y')/B)^q,\qquad
+ {\rm E}\,u_W^2=(M/B)^q.
+\]
+Bias the law of $W$ by $u_W^2/{\rm E}u_W^2$ and denote the resulting
+expectation by $ {\rm E}_*$. Set $P_W=a_W P/u_W$,
+$R_W(y,z)=P_W(y)R(z\mid y)$, and let $C_W$ be its second marginal.
+Write $F_W,G_W$ for the new averages. Cancellation of the bias gives
+\begin{align}
+ {\rm E}_*\,P_W(y)&=r_q(y)P(y),\nonumber\\
+ {\rm E}_*\,P_W(y)P_W(y')&=P(y)P(y')K(y,y')^q/M^q .
+          \label{ph:secondpair}
+\end{align}
+Take $X=F_W(x)/F(x)$ and $Y=G_W(x)/G(x)$ under the product of the
+biased law and $\mu$. The first line of \eqref{ph:repro} gives both
+lower bounds on the means in \eqref{ph:smallerror}.
+By \eqref{ph:secondpair} and monotonicity of probability norms,
+\[
+ {\rm E}X^2=\frac{{\rm E}_{P\otimes P}K^{q+1}}{M^q}\ge M .
+\]
+Indeed all the original rows vanish where $F=0$. For each fixed $x$,
+\[
+ Y=\sum_y U_x(y)\frac{P_W(y)}{P(y)},\qquad
+ {\rm E}_*\,Y^2=\frac{M(U_x)^q}{M^q}.
+\]
+Thus the second line of \eqref{ph:repro} is exactly the remaining
+hypothesis of \eqref{ph:smallerror}.
+
+Mix the laws by taking $R_+=(9R+R_W)/10$.
+Its new mixed moment divided by $A$ has biased expectation at least
+$1+31/10000$ by \eqref{ph:mixgain}. This ratio never exceeds $e^{5L}$.
+The biased probability of $u_W< e^{-3qL}$ is at most
+$e^{-6qL}(B/M)^q\le e^{-qL}$. Since $q\ge20L$ and $L\ge1$, the
+contribution from such samples is less than $1/10000$.
+Choose a remaining sample giving the claimed ratio. It has
+$P_W\le e^{3qL}P$. The mixture satisfies
+$R_+(y,z)=P_+(y)R(z\mid y)$, giving $C_+\le e^\ell C$.
+Since $C_+\ge(9/10)C$, the domination and both costs in
+\eqref{ph:result} follow.
+
+\subsection{What the two tests require}
+
+For one sufficient condition, suppose $P$ maximizes
+\[
+ \log M(U)-d(U\mid P_0)/J,\qquad d(U\mid P_0)\le D,\qquad
+               J=2\cdot10^6L^2 ,
+\]
+with $d(P\mid P_0)\le D-2L$. The opposite average and the
+normalization of $K$ are fixed throughout this maximization. For any
+$y$ of positive mass remove $t\delta_y$ and divide the remainder by
+$1-t$. The right derivative of $\log M$ at $t=0$ is
+$2(1-r_q(y))/q$. The extra cost is at most $-\log(1-t)$,
+so $r_q(y)\ge1-q/(2J)$. For every $U\le e^\ell P$, maximality and
+the triangle inequality for $d$ give
+$M(U)^q/M^q\le e^{q\ell/J}$. As $q\le22L$ for $L\ge1$, these are
+both sufficient for \eqref{ph:repro}. Consequently a failure of the
+second test produces a tilt costing at most $\ell$ that improves the
+log high moment by more than $\log(1+1/40000)/q$ with $G$ fixed.
+
+\paragraph{Limit of the conclusion.}
+A maximizer chosen with $G$ fixed can change the second marginal when
+the edge condition is restored. The two tests need to be checked at
+the actual pair in each round. For example, take two labels with the
+uniform law on the diagonal and a uniform two-point space. Let
+$f_y(x)=2\,1_{x=y}$ and $g_z(x)=2\,1_{x\ne z}$. Then $F=G=1$,
+$K(y,y')=2\,1_{y=y'}$, and $r_q=1$. Yet $M(U_x)^q/M^q=2$.
+Every compatible change with row weights $p,1-p$ gives
+$F_+G_+=4p(1-p)\le1$. Thus the first test alone cannot suffice,
+even with vanishing products on every edge. This difficulty remains
+when trying to prove a stronger interval estimate.

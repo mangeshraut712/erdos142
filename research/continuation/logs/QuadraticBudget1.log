@@ -1,0 +1,45 @@
+QuadraticBudget.lean:20:0: error: automatically included section variable(s) unused in theorem `FractionalRounding.slack_nonneg`:
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+QuadraticBudget.lean:24:0: error: automatically included section variable(s) unused in theorem `FractionalRounding.slack_le`:
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+QuadraticBudget.lean:27:0: error: automatically included section variable(s) unused in theorem `FractionalRounding.scale_mass`:
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+QuadraticBudget.lean:30:0: error: automatically included section variable(s) unused in theorem `FractionalRounding.scale_edges`:
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+QuadraticBudget.lean:39:0: error: automatically included section variable(s) unused in theorem `FractionalRounding.scale_slack`:
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+QuadraticBudget.lean:57:4: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+QuadraticBudget.lean:102:18: error: Variable name `inc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _inc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'FractionalRounding.scale_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FractionalRounding.scale_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FractionalRounding.scale_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FractionalRounding.boost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FractionalRounding.budget_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FractionalRounding.rank_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]

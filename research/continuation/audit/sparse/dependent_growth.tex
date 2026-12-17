@@ -1,0 +1,100 @@
+% Private fragment following variance_growth.tex.
+\section{The comparison under arbitrary dependence}
+\label{sec:dependent-growth}
+
+Let $X,U$ be any two jointly distributed, finitely supported
+variables in an abelian group. Put $Z=X+U$. The sums $S_t$
+are always made from independent copies of the entire pair.
+A comparison with no independence assumption within a pair is
+\begin{equation}\label{dg:basic}
+ H(S_t(X))-H(S_t(U))\le
+ I(S_t(X);S_t(Z))\le B_t(\mathcal V(X;Z)).
+\end{equation}
+The first inequality follows exactly by subtracting
+$I(S_t(U);S_t(Z))$ from the middle expression. Indeed given
+the sum $S_t(Z)$, the two summands determine each other.
+
+For the second inequality the chain rule bounds the middle
+quantity by
+\[
+ \sum_{i=1}^t I(X_i;S_t(Z)\mid X_1,\ldots,X_{i-1}).
+\]
+Given the preceding $X_j$, the preceding $Z_j$ contribute
+independent noise to $\sum_{j=i}^t Z_j$. Dropping this noise
+and applying \eqref{vg:jensen}, \eqref{vg:drop} proves
+\eqref{dg:basic}.
+
+For example, for an edge chosen uniformly from a finite
+bipartite relation $\Gamma\subseteq A\times T$ with all
+nonempty rows of size at least $b>0$, let $X,U$ be its two
+endpoints and $C$ its set of possible sums. Then
+\begin{equation}\label{dg:restricted}
+   1+\mathcal V(X;Z)\le |C|/b .
+\end{equation}
+Given $X=x$, every possible sum has probability at most $1/b$.
+Thus, averaging $P(Z=z\mid X=x)/P(Z=z)$ under the joint law
+proves the claim. At density $\delta>0$ one may use
+$b=\delta|T|/2$ after deleting rows containing at most
+$\delta|T|/2$ edges each, losing at most half the edges.
+
+\paragraph{Version retaining all singular values.}
+Consider the operator $Af=\mathbb E(f(X)\mid Z)$ from the real
+$L^2$ space of $X$ to that of $Z$, with the probability norms.
+Write $\lambda_0,\ldots,\lambda_m$ for the positive squared
+singular values with multiplicity. The largest equals $1$, by
+conditional Jensen and the constants. Also
+$\sum_i\lambda_i=1+\mathcal V(X;Z)$ since the matrix entries
+in the normalized point bases are
+$P(X=x,Z=z)/\sqrt{P(X=x)P(Z=z)}$.
+There is the stronger inequality
+\begin{equation}\label{dg:spectral}
+  1+\mathcal V(S_t(X);S_t(Z))\le
+   [v^t]\prod_{i=0}^m(1-\lambda_i v)^{-1}
+   \le \exp B_t(\mathcal V(X;Z)).
+\end{equation}
+Here $[v^t]$ extracts the power-series coefficient. The left-hand
+bound also holds for any two permutation-invariant statistics of
+the two respective samples. This is the symmetric tensor version
+of a second-moment calculation for observations with the pairing
+hidden. We give the argument directly.
+
+Indeed lift functions of the two statistics isometrically into
+the corresponding spaces of symmetric functions of all $t$
+coordinates. The conditional expectation between the statistics
+is the composition of the first lift, the restriction of
+$A^{\otimes t}$ to symmetric tensors and the adjoint of the
+second lift. To see this it suffices to test inner products, using
+independence of the pairs. The squared Hilbert--Schmidt norm of
+this composition cannot exceed that of the middle operator.
+Take orthonormal singular bases on the two one-coordinate
+spaces. In each symmetric tensor space the sums over distinct
+permutations of a basic tensor, divided by the square root of
+the number of those permutations, form an orthonormal basis when
+one representative per multiset is used. The nonzero squared
+singular values of the middle operator are therefore the
+products $\prod_i\lambda_i^{a_i}$ with $a_i\ge0$ integers and
+$\sum_i a_i=t$, counted once per multiset. Their sum is the
+coefficient in \eqref{dg:spectral}. To prove the second bound,
+take formal logarithms of the product. Its coefficient at
+$v^j$ is $\sum_i\lambda_i^j/j\le(1+\mathcal V(X;Z))/j$ for
+$j\ge1$. Exponentiating coefficientwise gives the comparison
+with $(1-v)^{-1-\mathcal V(X;Z)}$, whose coefficient at $v^t$
+is $\exp B_t(\mathcal V(X;Z))$ by the binomial expansion.
+
+If the bipartite support of $(X,Z)$ has $c$ connected
+components after omitting zero-probability sites, exactly $c$
+of the $\lambda_i$ equal one. In fact equality in conditional
+Jensen for the squared norm means $f(X)$ is a function of $Z$,
+which means constancy across each component. Extracting the
+coefficient from $(1-v)^{-c}$ and bounding the remaining
+series at $v=1$ yields
+\begin{equation}\label{dg:components}
+ H(S_t(X))-H(S_t(U))\le
+ \log\binom{t+c-1}{c-1}+\sum_{i:\lambda_i<1}\log\frac1{1-\lambda_i}.
+\end{equation}
+In particular a connected support gives a bound independent of
+$t$ for a fixed law. The series constant may depend strongly
+on that law. This conclusion concerns growth of entropy under
+sums of independent samples and provides no bound of this
+size on the cardinality of a sumset.
+

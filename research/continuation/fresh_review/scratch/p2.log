@@ -1,0 +1,46 @@
+MeasureTheory.integral_indicator_one.{u_1} {X : Type u_1} {mX : MeasurableSpace X} {μ : Measure X} ⦃s : Set X⦄
+  (hs : MeasurableSet s) : ∫ (x : X), s.indicator 1 x ∂μ = μ.real s
+MeasureTheory.Integrable.indicator.{u_1, u_4} {α : Type u_1} {ε' : Type u_4} {mα : MeasurableSpace α} {s : Set α}
+  {μ : Measure α} [TopologicalSpace ε'] [ESeminormedAddMonoid ε'] {f : α → ε'} (h : Integrable f μ)
+  (hs : MeasurableSet s) : Integrable (s.indicator f) μ
+MeasureTheory.measure_preimage_add.{u_1} {G : Type u_1} [MeasurableSpace G] [AddGroup G] [MeasurableAdd G]
+  (μ : Measure G) [μ.IsAddLeftInvariant] (g : G) (A : Set G) : μ ((fun h => g + h) ⁻¹' A) = μ A
+ZMod.toAddCircle_injective (N : ℕ) [NeZero N] : Function.Injective ⇑ZMod.toAddCircle
+MeasureTheory.integral_finsetSum.{u_1, u_5, u_6} {α : Type u_1} {G : Type u_5} [NormedAddCommGroup G] [NormedSpace ℝ G]
+  {m : MeasurableSpace α} {μ : Measure α} {ι : Type u_6} (s : Finset ι) {f : ι → α → G}
+  (hf : ∀ i ∈ s, Integrable (f i) μ) : ∫ (a : α), ∑ i ∈ s, f i a ∂μ = ∑ i ∈ s, ∫ (a : α), f i a ∂μ
+MeasureTheory.integral_mono.{u_1, u_2} {α : Type u_1} {E : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {m : MeasurableSpace α} {μ : Measure α} [PartialOrder E] [IsOrderedAddMonoid E] [IsOrderedModule ℝ E]
+  [ClosedIciTopology E] {f g : α → E} (hf : Integrable f μ) (hg : Integrable g μ) (h : f ≤ g) :
+  ∫ (x : α), f x ∂μ ≤ ∫ (x : α), g x ∂μ
+MeasureTheory.integral_const.{u_1, u_2} {α : Type u_1} {E : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {m : MeasurableSpace α} {μ : Measure α} [hE : CompleteSpace E] (c : E) : ∫ (x : α), c ∂μ = μ.real Set.univ • c
+ZMod.card (n : ℕ) [Fintype (ZMod n)] : Fintype.card (ZMod n) = n
+Fintype.card_fun.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [Fintype α] [Fintype β] :
+  Fintype.card (α → β) = Fintype.card β ^ Fintype.card α
+Finset.sum_boole.{u_1, u_4} {ι : Type u_1} {R : Type u_4} [AddCommMonoidWithOne R] (p : ι → Prop) [DecidablePred p]
+  (s : Finset ι) : (∑ x ∈ s, if p x then 1 else 0) = ↑{x ∈ s | p x}.card
+MeasureTheory.integral_const.{u_1, u_2} {α : Type u_1} {E : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {m : MeasurableSpace α} {μ : Measure α} [hE : CompleteSpace E] (c : E) : ∫ (x : α), c ∂μ = μ.real Set.univ • c
+MeasurableAdd.measurable_const_add.{u_2} {M : Type u_2} {inst✝ : MeasurableSpace M} {inst✝¹ : Add M}
+  [self : MeasurableAdd M] (c : M) : Measurable fun x => c + x
+measurable_const.{u_1, u_2} {α : Type u_1} {β : Type u_2} {x✝ : MeasurableSpace α} {x✝¹ : MeasurableSpace β} {a : α} :
+  Measurable fun x => a
+Measurable.const_add.{u_2, u_3} {M : Type u_2} {α : Type u_3} [MeasurableSpace M] [Add M] {m : MeasurableSpace α}
+  {f : α → M} [MeasurableAdd M] (hf : Measurable f) (c : M) : Measurable fun x => c + f x
+MeasureTheory.Measure.real.{u_5} {α : Type u_5} {m : MeasurableSpace α} (μ : Measure α) (s : Set α) : ℝ
+exists_pow_lt_of_lt_one.{u_4} {K : Type u_4} [Semifield K] [LinearOrder K] [IsStrictOrderedRing K] [Archimedean K]
+  {x y : K} [ExistsAddOfLE K] (hx : 0 < x) (hy : y < 1) : ∃ n, y ^ n < x
+tendsto_pow_atTop_nhds_zero_of_lt_one.{u_4} {𝕜 : Type u_4} [Semifield 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+  [ExistsAddOfLE 𝕜] [Archimedean 𝕜] [TopologicalSpace 𝕜] [OrderTopology 𝕜] {r : 𝕜} (h₁ : 0 ≤ r) (h₂ : r < 1) :
+  Tendsto (fun n => r ^ n) atTop (nhds 0)
+Filter.eventually_ge_atTop.{u_2} {α : Type u_2} [Preorder α] (a : α) : ∀ᶠ (x : α) in atTop, a ≤ x
+MeasureTheory.Measure.IsAddLeftInvariant.{u_1} {G : Type u_1} [MeasurableSpace G] [Add G] (μ : Measure G) : Prop
+MeasureTheory.integrable_finsetSum.{u_1, u_7, u_8} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α}
+  {ε' : Type u_7} [TopologicalSpace ε'] [ESeminormedAddCommMonoid ε'] [ContinuousAdd ε'] {ι : Type u_8} (s : Finset ι)
+  {f : ι → α → ε'} (hf : ∀ i ∈ s, Integrable (f i) μ) : Integrable (fun a => ∑ i ∈ s, f i a) μ
+Finset.mem_image.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq β] {f : α → β} {s : Finset α} {b : β} :
+  b ∈ Finset.image f s ↔ ∃ a ∈ s, f a = b
+Nat.cast_ofNat.{u_1} {R : Type u_1} {n : ℕ} [NatCast R] [n.AtLeastTwo] : ↑(OfNat.ofNat n) = OfNat.ofNat n
+MeasurableSpace.pi
+Pi.measurableAdd

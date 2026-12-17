@@ -1,0 +1,156 @@
+\section{Simultaneous lower estimates for displaced progressions}
+\label{ph:anchor}
+
+We give a finite consequence of using the same two translations in
+three tests. The conclusion is simultaneous in a whole family of
+laws. The sign of a displacement can matter, so the last argument
+uses the two sides of a matrix separately. The proof adapts the
+common observation in the 13 December paper \emph{Common shifts and
+short grids in a three-term progression bound} to an unbounded
+number of possible product laws by marking just one of them.
+
+\subsection{The finite statement}
+
+Let $G$ be a finite abelian group of order $n$,
+$\varphi:G\to[0,\infty)$ of uniform mean one, and put
+\[
+ D(v)={\mathbb E}_{x,h\in G}\,
+     \varphi(x)\varphi(x+h)\varphi(x+2h+v).
+\]
+For $m\ge3$ suppose multiplication by $j$ is invertible in $G$
+whenever $1\le j<m$. Use the ordinary interval extremum
+$r_3(m)$. For each $i$ in any nonempty finite family, take
+independent $Y\sim P_i$ and $Z\sim C_i$ on $G$ and put
+$\nu_i=\mathcal L(2Z-Y)$. The law $B_{i,d}$ will denote that of
+$Y$ conditional on $Z-Y=d$, when this event has positive
+probability. For any law $B$ write
+\[
+ F_B(x)={\mathbb E}_{y\sim B}\varphi(x+y).
+\]
+Suppose for some $0\le\epsilon<1$ and $K\ge1$ that
+\begin{equation}\label{ph:aposterior}
+ \Pr_{d\sim\mathcal L(Z-Y)}\{\|F_{B_{i,d}}\|_2>K\}\le\epsilon
+                       \quad\text{for every }i ,
+\end{equation}
+with the second norm under the uniform law.
+
+For $0<\tau<(1-\epsilon)/3$ define
+\[
+ p=\frac{(1-3\tau-\epsilon)^2}{K^2},\qquad
+ A=\frac{\tau^3}m\big(p-r_3(m)/m\big)_+ .
+\]
+There is a single probability $\nu$ in the convex hull of the $\nu_i$
+for which
+\begin{equation}\label{ph:aminimax}
+     {\mathbb E}_{d\sim\nu,\ e\sim\nu_i}D(d-e)\ge A
+                         \quad\text{for every }i .
+\end{equation}
+The two arguments are always drawn independently.
+In particular the same lower bound holds with $\nu_i$ replaced
+by any mixture of them. If both input laws in every pair have
+atoms at most $e^H/n$, condition~\eqref{ph:aposterior}
+holds for $0<\epsilon<1$ with
+\begin{equation}\label{ph:abound}
+ K=\sup\left\{\|F_B\|_2:\ \max_x B(x)\le
+                                  \frac{e^{2H}}{\epsilon n}\right\}.
+\end{equation}
+Indeed outside total probability at most $\epsilon$,
+$\Pr(Z-Y=d)\ge\epsilon/n$, and the conditional point probability
+is bounded by $(e^H/n)^2/\Pr(Z-Y=d)$.
+
+\subsection{Just two observations}
+
+Take an arbitrary probability $\lambda$ on indices, sample $i$
+with this law and draw the two independent points as above
+conditional on $i$. Write $\omega=\sum_i\lambda_i\nu_i$.
+Let $X$ be independent and uniform on $G$. Test
+\begin{equation}\label{ph:atest}
+ F_\omega(X+Y-2Z),\qquad F_{C_i}(X-Z),\qquad
+                                  F_{P_i}(X-Y)
+\end{equation}
+against the lower threshold $\tau$. Write $\mathcal E$ for
+all three tests passing. The probability weighted by
+$\varphi(X)$ is at least $1-3\tau$. For instance, conditional
+on $X+Y-2Z$, the mean of $\varphi(X)$ is exactly the first
+test, so failure costs at most $\tau$. For the other two tests
+use also the index in the conditioning.
+
+Given $i$, write $d=Z-Y$ and $w=X-Y$. These observations
+determine all tests since $X-Z=w-d$ and $X+Y-2Z=w-2d$.
+Conditional on $i,d$, the point $w$ is uniform and independent
+of $Y$, so the mean of $\varphi(X)$ given $i,d,w$ is
+$F_{B_{i,d}}(w)$. The exceptional $i,d$ of
+\eqref{ph:aposterior} have total weighted probability at most
+$\epsilon$, as $X$ is independent of them. Cauchy--Schwarz
+on the other observations gives
+\[
+              1-3\tau\le\epsilon+K\Pr(\mathcal E)^{1/2}.
+\]
+In particular $\Pr(\mathcal E)\ge p$. No factor depending
+on the number of components occurs here.
+
+For fixed $i,Y,Z$ let $S$ be the set of $X$ passing
+\eqref{ph:atest}. For any subset $S$ of density $b$ we have
+\begin{equation}\label{ph:avarna}
+ {\mathbb E}_{x,h}1_S(x)1_S(x+h)1_S(x+2h)
+                          \ge (b-r_3(m)/m)_+/m .
+\end{equation}
+Indeed take independent uniform $x,h$, and color the positions
+$j\in\{1,\dots,m\}$ with $x+jh\in S$. The number of nonconstant
+increasing progressions of colored positions is at least the number
+of colored positions minus $r_3(m)$, since deleting one position
+per progression leaves a free set. The expected number of colored
+positions is $mb$. Each progression of positions tests a uniform
+pair of base point and step by the invertibility assumption.
+There are at most $m^2$ such progressions. This proves
+\eqref{ph:avarna}, including cases where images coincide.
+
+Each progression of points in $S$ gives the first test at its
+start, the second at its middle and the third at its end. The
+offsets $Y-2Z,-Z,-Y$ themselves form a progression.
+Changing $x,h$ by these offsets preserves the uniform product
+law. Therefore
+\[
+  {\mathbb E}_{x,h} F_\omega(x)\, F_{C_i}(x+h)\,F_{P_i}(x+2h)
+                       \ge \tau^3(b-r_3(m)/m)_+/m .
+\]
+Average over $i,Y,Z$ and apply convexity in $b$. Since
+$\mathbb E b=\Pr(\mathcal E)\ge p$, the result is at least $A$.
+For fixed $i$, expanding the three averages on the left and
+translating $x,h$ identifies this expression exactly as
+$\mathbb E_{d\sim\omega,e\sim\nu_i}D(d-e)$.
+Thus $\mathbb E_{d,e\sim\omega}D(d-e)\ge A$
+for every mixture $\omega$.
+
+Finally form the matrix
+$M_{ij}=\mathbb E_{d\sim\nu_i,e\sim\nu_j}D(d-e)$.
+For every probability vector $v$, the largest entry of $Mv$
+is at least $v^\top Mv\ge A$. To see why this gives
+\eqref{ph:aminimax}, if the convex hull of the rows missed
+$[A,\infty)^s$ with $s$ the number of columns, a strictly
+separating linear functional would exist by compactness.
+Orient it to be smaller on the rows. Its coefficients have to be
+nonnegative by the unbounded positive coordinate rays of the
+second set. Normalizing to sum one gives a vector $v$ as above
+with all entries of $Mv$ below $A$, a contradiction.
+
+\subsection{Integer interpretation and limitation}
+
+Let $G=\mathbb Z/n\mathbb Z$ with $n$ prime,
+$Y_0\subseteq[0,N)$ nonempty, and take
+$\varphi=n1_{Y_0}/|Y_0|$. Fix $R\ge0$ integral.
+Suppose all input laws are supported on the image of
+$[-R,R]$ and $n>2N+6R$, $n>m$. For any $|v|\le6R$,
+\[
+ D(v)=\frac{n}{|Y_0|^3}
+         \#\{(a,b,c)\in Y_0^3:a-2b+c=v\},
+\]
+since each tested congruence is integral. The support of every
+input discrepancy is in $[-3R,3R]$. Hence there is one law on
+that interval making the average integer count at $d-e$ at least
+$A|Y_0|^3/n$ against \emph{each} listed distribution of $e$.
+Even when the bound is positive, it need not apply at $d=e$.
+For example the average can be large because of triples with a
+small nonzero second difference. In a sparse progression problem
+those displacements may account for almost all the supply.
+

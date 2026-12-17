@@ -1,0 +1,221 @@
+\section{Transferring the two alternatives to density}\label{ph:transfer}
+
+Here we use the local inverse theorem of the private paper
+\emph{Convolution bounds from predicting several translates at once}
+(13 December, abbreviated CB). The following refinement of its gain
+is useful when a normalized moment is transferred back to an input
+of possibly small local mean.
+
+\subsection{The gain at the last stage}
+
+Use the notation of CB Theorem~1 for this paragraph, with regularity
+parameter $\delta_0$ and order $p$ in place of its $\delta,s$.
+Its bounds on the added characters and the widths hold with
+\begin{equation}\label{ph:cblift}
+                      g\ge\frac{S-\delta_0/2}{p-1}.
+\end{equation}
+Indeed, let $J'$ be the neighborhood in the last applied stage,
+$g=\log\|\varphi*\mu_{J'}\|_\infty$. Before testing whether $g$ exceeds
+half the current log height cap, the proof in CB, Section 6, has
+already propagated the score to $\varphi*\mu_{J'}^{*2}$, allowing a
+slightly enlarged set of shifts. The sum of all losses, including
+this stage, is below $\delta_0/2$ by the geometric bound in its
+parameter choice. For any law of shifts the resulting function
+has normalized first moment one and is bounded by $e^g$, so
+its normalized $p$th moment is at most $e^{(p-1)g}$. All costs are
+nonnegative because shifts stay within the set used as reference.
+Taking the maximum over the enlarged family gives \eqref{ph:cblift}.
+The chosen $J'$ and all rank and width estimates are unchanged.
+
+\subsection{A consequence with a fixed hierarchy of sets}
+
+On an odd cyclic group $G$ of order $M$ write
+\[
+ B(\Gamma,v)=\{x\in G:\|\xi x/M\|_{{\rm R}/{\rm Z}}\le v_\xi
+                        \text{ for all }\xi\in\Gamma\},
+ \qquad 0<v_\xi\le1/8 ,
+\]
+where $\Gamma$ is a list with repetitions permitted. Set
+\[
+ \delta_0=10^{-42},\qquad \varepsilon=10^{-9}\delta_0,\qquad
+ R_*=\lceil L^{10}\rceil,\qquad \lambda=\varepsilon/(100R_*).
+\]
+A set is regular if increasing and decreasing all widths by a factor
+$1\pm\lambda$ gives sets $B^+,B^-$ with
+$|B^+\setminus B^-|\le\varepsilon|B|$. CB Section 2 gives a
+regularizing multiplier in $[1/2,1]$ for every initial list of
+widths.
+
+Take $L$ sufficiently large, $4\le s\le L^{1/200}$ even and
+$16\le k\le L$ integral. Keep $m,n,J,D,\delta,\tau,\Pi_s$ as
+in Sections~\ref{ph:uniform} and~\ref{ph:local}, so in particular
+$\delta=10^{-36}$. Suppose a set $E$ with no nonconstant
+three-term progression has density $\alpha\ge2e^{-L}$ on a
+translate of a regular $B_{\rm old}=B(\Gamma_0,v)$ of rank
+at most $R_*/2$. Write $\varphi=1_E/\alpha$ on the entire group.
+Let $\Gamma=\Gamma_0/2$ and $\eta=\lambda/100$. On the list
+$\Gamma$, independently regularize the following initial widths.
+\[
+ \begin{array}{c|ccccc}
+     &B&C_{\rm long}&V&C_{\rm short}&W\\ \hline
+  \text{widths}&\eta v&\eta^2v&\eta^3v&\eta^4v&\eta^5v
+ \end{array}
+\]
+Assume
+\[
+                  |B|\ge e^{(s+14)L},\qquad |V|\ge 1/\tau .
+\]
+Then on a translate of a new regular neighborhood some log density
+gain $u$ over $\alpha$ is available with one of the following costs.
+The numbers $h,h_0$ count all added characters and the distinguished
+ones, respectively.
+\begin{align}
+  u&\ge\delta/3000,\qquad
+   h_0\le h\ll m L\log L\,u,\label{ph:cheapcost}\\
+  \text{or}\qquad u&\ge\frac{\log\Pi_s}{2s},\qquad
+    h\ll s^2 k^2 L^2\log L\,u,\qquad
+    h_0\ll s^2 k^2 L^2 u .\label{ph:highcost}
+\end{align}
+Here $u$ is the logarithm of the actual ratio of densities. All
+constants are absolute. The inherited list is $\Gamma_0$ or
+$\Gamma_0/2$, and all widths retain at least an inverse polynomial
+fraction in $L$ of the old widths. Added widths are at least inverse
+polynomial. For each added frequency $\xi$ outside the distinguished
+list, of width $a_\xi$, there is a relation
+\[
+ r_\xi \xi=\gamma+\sum_{\zeta\ {\rm distinguished}}b_\zeta\zeta,
+ \qquad 1\le r_\xi,\quad r_\xi a_\xi\le1/8
+\]
+with integer coefficients of polynomially bounded absolute sum.
+The phase of $\gamma$ has distance to zero at most $1/10$ in turns
+when the inherited phases are at most the corresponding old widths
+divided by a polynomial in $L$. The polynomials can all be fixed
+independently of $k,s$.
+
+\paragraph{Local means.}
+Set $\rho=\delta/1000$. If the average of $\varphi$ on any translate
+of any of $B,V,C_{\rm long},C_{\rm short}$ or their images under
+division by two exceeds $1+\rho$, we have \eqref{ph:cheapcost} with
+no new characters. Assume otherwise. Take
+\[
+     B_0=B^-,\qquad V_1=V+W-W,\qquad V_2=V_1+W .
+\]
+Then \eqref{ph:inclusions} holds. In addition,
+\begin{equation}\label{ph:collars}
+              V_2+C_{\rm short}\subset V^+,\qquad
+                  B+C_{\rm long}\subset B^+ ,
+\end{equation}
+since consecutive regularized widths have ratio at most $2\eta$.
+
+Choose $t$ uniformly on the original translate. Each displacement
+$(x+v')/i$ with $x\in B,v'\in V,i=1,2$, and each displacement
+$z-y$ with $z,y\in V$, moves old phases by at most $\lambda v/4$
+coordinatewise. The mass lost in averaging $\varphi$ after any
+of these displacements lies in the inner strip of the old translate
+of relative width $\lambda/4$. For any set $A$,
+\[
+                   \sum_{a\in A}\varphi(a)\le(1+\rho)|A+V/2|
+\]
+by summing $1_A\varphi$ convolved with $\mu_{V/2}$ on its support.
+The enlarged strip is contained in the old regularity shell.
+Thus each of the three averages in \eqref{ph:means2} has mean in
+$t$ at least $1-(1+\rho)\varepsilon$, and each is at most $1+\rho$
+for every $t$ by the direct tests. At some $t$ their total shortfall
+from $1+\rho$ is at most $3(\rho+(1+\rho)\varepsilon)$. This gives
+\eqref{ph:means2}. The remaining upper mean conditions hold for
+every $t$.
+
+\paragraph{Localizing an output.}
+For the two cases of Section~\ref{ph:local} put
+\[
+      (H,C,A,p)=
+       \begin{cases}(V_2,C_{\rm short},W,2)&\text{in the short case},\\
+                    (B,C_{\rm long},V,s)&\text{in the long case}.
+       \end{cases}
+\]
+For one of $i=1,2$ and some
+center $a$ the resulting law $P$ on $A$ gives
+\[
+       R(x)={\rm E}_{y\sim P}\varphi\big(t+(a+x+y)/i\big),\qquad
+       {\rm E}_{x\in H}R(x)^p\ge Z ,
+\]
+where $Z=1+\delta$ or $Z=0.999^s\Pi_s$, respectively. Set
+\[
+            \Lambda=10^{10000}
+                   \begin{cases} m L& (p=2),\\
+                                   k^2 L^2&(p=s).
+                   \end{cases}
+\]
+The factor is chosen to make the height requirement of CB automatic
+at order two. For both orders we have
+$\Lambda\ge(10^6p/\delta_0)^{180}(L+100)$ for sufficiently large
+$L$ since $s^{180}\le L^{9/10}$.
+
+By \eqref{ph:collars}, $|H+C^-|\le(1+\varepsilon)|H|$.
+Counting each $x\in H$ once for each $c\in C^-$, there is an
+$x_0\in H+C^-$ with
+\[
+       \frac1{|C|}\sum_{c\in C^-} R(x_0+c)^p
+              \ge Z\,\frac{1-\varepsilon}{1+\varepsilon}.
+\]
+Put
+\[
+   l(c)=\varphi\big(t+(a+x_0+c)/i\big),\quad
+   b=\delta_0+{\rm E}_{c\in C}l(c),\quad
+   f=1_C(\delta_0+l)/b .
+\]
+Then $\delta_0\le b\le1+\rho+\delta_0$ by the direct tests,
+$f$ has mean one on $C$ and cap $e^{L+100}$.
+We have $C^-+A\subset C$, and the widths of $A$ are at most
+$\lambda/8$ times those of $C$. Apply the CB score test with the
+reflected law $P$ to implement the positive signs. Its logarithmic
+cost relative to $A^+$ is at most $D'=3nL+1$ or $D'=D+2$
+respectively. Thus
+\begin{equation}\label{ph:rawscore}
+        S\ge \log Z-3\varepsilon-p\log b-D'/\Lambda .
+\end{equation}
+
+\paragraph{Bounds on the achieved gain.}
+Write $T=(\log\Pi_s)/s$. We have $T\ge(\log 4)/4$ since every
+factor is at least four. Also $T\ge\log(ks)/40$. Indeed with
+$j=s/2-1\ge s/4$ the factorial estimate of
+\eqref{ph:factorial} gives
+\[
+  \log\Pi_s\ge j\big(\log k-\log(4\sqrt2)+(\log j-1)/2\big).
+\]
+The parenthesis exceeds $\log(ks)/10$ by $j\ge s/4$ and $k\ge16$,
+as is seen first at $s=4,k=16$ and then by monotonicity of the
+difference.
+
+For $p=2$ we have $D'/\Lambda\le\delta_0$ and for $p=s$ we have
+$D'/\Lambda\le sT/100$. Thus \eqref{ph:rawscore} gives
+$S\ge\delta_0$ in both cases. The rank cap permits all provisional
+tests since $p^2\Lambda(L+100)\log\Lambda=o(R_*)$.
+For the resulting neighborhood $J'$, \eqref{ph:cblift} gives
+\[
+     g+\log b\ge
+       \frac{\log Z-3\varepsilon-\log b-D'/\Lambda-\delta_0/2}{p-1}
+       \ \ge\
+            \begin{cases}\delta/2& (p=2),\\
+                           3T/4& (p=s).
+            \end{cases}
+\]
+A translate of $J'/i$ has average of $\varphi$ at least
+$b e^g-\delta_0$. Its log gain $u$ is at least
+$g+\log b-2\delta_0$, which gives the required lower bounds and
+also $g\ll u$ since $\log b\ge\log\delta_0$ and $u\ge\delta/3000$.
+CB Theorem~1 now gives \eqref{ph:cheapcost} or \eqref{ph:highcost},
+using that $\log\Lambda/\log(\Lambda/(L+100))$ is bounded absolutely
+for $p=s$. The width and relation assertions follow from the same
+theorem, since all input widths are obtained by a bounded number of
+polynomial reductions. Division by $i$ multiplies the frequency list
+and all relations by $i$ and preserves regularity.
+
+\paragraph{Quantitative cost.}
+At fixed $k$ the high alternative guarantees a gain increasing
+logarithmically in $s$, while the rank payment per unit gain
+increases quadratically in $s$. Varying $k$ with $s$ fixed has
+the same tradeoff. Thus applying just this alternative repeatedly
+in the usual volume estimate does not improve the power of
+$\log N$ in the interval upper bound.
+

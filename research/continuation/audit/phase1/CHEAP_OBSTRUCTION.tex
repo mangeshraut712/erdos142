@@ -1,0 +1,371 @@
+\section{What the inexpensive test can exclude}\label{ph:strong}
+
+We next give normalized indicators satisfying the inexpensive test
+itself, the large initial Gram moment, all the previous-list Gram
+bounds and the individual outputs needed in the product argument.
+For the second moment they can satisfy even the internal collision
+price of TC. Thus for this order it does not suffice to add those
+hypotheses to a proposed linear selection principle. The examples
+impose no arithmetic progression restriction. They do not rule out
+a different selection from the same input or a gain on a different
+neighborhood.
+
+\subsection{Statement and parameter choices}
+
+Use all the input conventions of Section~\ref{ph:prod}, except
+for the relation of $p$ to $m,T$. In particular use brackets
+relative to the regular host, regular $V_o,V$, and set
+\[
+ H_0=10^8L^2,\quad J=H_0 L^{-1/5},\quad q=1000L,\quad
+ T=4\log K,\quad N=\lceil e^{10mT}\rceil .
+\]
+In this section $L$ is integral. For each large integer $m$ take
+one of the following choices.
+\begin{enumerate}
+\item Use $p=2$, $K=m^{12}$, $Q=100K$, $n=K^4$, $D=1$,
+      $L=m^{19}$.
+\item Use $Q,K,p,D$ from Section~\ref{ph:layer}, with $Q$ fixed
+      and $p=\lfloor m/(K\log K)\rfloor$. Replace $n$ by $K^{m^4}$
+      and take $L=\lceil n^{.51}\rceil$.
+\end{enumerate}
+Both have $2\le p\le L^{1/1000}$. There are an odd cyclic group,
+a regular host and a normalized indicator $\varphi$ as in that
+input, with
+\begin{align}
+ b_q(\mu_V)&\ge1.06,\qquad
+  \log\|\varphi*A\|_p\le .001+D_o(A)/(1000J)
+                                  \quad(A\text{ on } V_o).
+                           \label{ph:cheaptrue}
+\end{align}
+There are regular $U_i$, $1\le i\le N$, laws $C_i$ on $V$
+and regular $W_S$ for $|S|\le m$, imposing the indicated lists
+of the $U_i$ as in Section~\ref{ph:prod}. Write
+\[
+ \rho_S=\mu_{W_S},\qquad
+ b_i=[(\varphi*C_i*\mu_{U_i})^2],\qquad
+ g_i=\log\|\varphi*\mu_{U_i}\|_\infty .
+\]
+The following hold, with the bound involving $j$ required for
+$j\notin S$.
+\begin{align}
+ q\log b_q(\rho_S)&\le10^{-4}J,\qquad
+                 m\log(N+1)\le10^{-4}J,\label{ph:cheapprior}\\
+ 10\le b_i&\le e^{g_i}<e^T,\qquad D(C_i)=o(H_0),\nonumber\\
+ \relax[(\varphi*C_i*\nu)^2]&\ge10
+                         \quad(\nu\text{ on }U_i+U_i),\nonumber\\
+ \|\varphi*C_j*\rho_S\|_p&\le1.001,\qquad
+                \log\|\varphi*\rho_S\|_\infty<.001m .
+                            \label{ph:cheapsmall}
+\end{align}
+All added characters can be distinguished and their number per
+list is $o(H_0)$. The width provisions of TC (3) apply. The first
+choice additionally gives
+\begin{equation}\label{ph:cheapcollision}
+  R(C_j)=\tfrac12\max\left\{0,\max_{|S|\le m,\ j\notin S}
+        \log\left(|V_o^+|\sum_y(C_j*\rho_S)(y)^2\right)\right\}
+                  =o(J).
+\end{equation}
+Consequently TC (8)--(11) hold for the comparison with each
+collection of previous lists here, including the comparison for
+$Z_i=\varphi*C_i*\widetilde C_i*\mu_{U_i}^{*2}$ by contraction.
+The first choice also gives the stronger TC (13). With the same
+$X_i(t)$, the finite hypotheses other than the order requirement
+are satisfied. Yet \eqref{ph:prodgain} fails, taking $\nu=\rho_S$.
+
+\subsection{A bound for all shift laws on the tag space}
+
+Use $H,f_H,S_i$ as in Section~\ref{ph:layer}, with $n,Q,D$ as
+just specified. Write $M=Q^D$. The private vector of a tag has
+$M$ possibilities. In the first case use all its coordinates,
+meaning the single private coordinate, with the scalar, for every
+observed tag. The field property is not needed in this case.
+The projection formulas still apply.
+
+On finite spaces with uniform probability use densities also as
+convolution kernels, so that the convolution sums have uniform
+normalization. For a probability law $P$ use the same letter for
+its density when taking norms on such spaces, and put
+$I(P)={\rm E}_P\log P$, using the density inside the log. We claim
+\begin{equation}\label{ph:flat2}
+             \|f_H*P\|_2^2\le 1+(10+8M I(P))/n .
+\end{equation}
+For a difference $u$ of two independent shifts let $a$ count
+the tags with zero scalar in $u$ and $b$ those with the whole
+tag zero. The correlation of $f_H$ with its translate by $u$ is
+at most
+\[
+       e^{(a+4)/n}\big((1-a/n)^2+Mb/n\big)
+                       \le 1+6/n+4Mb/n.
+\]
+Indeed, a common active tag requires the entire tag difference
+to be zero, and a pair of distinct active tags requires both scalar
+differences to be nonzero. For a fixed common tag the two active
+conditions cost $1/(nM)$, and for a distinct ordered pair they
+cost $1/(nM)^2$. Each remaining tag contributes a factor
+$1-(2-1_{\{\text{scalar zero in }u\}})/n$. Its product over the
+remaining tags is at most $\exp(-2+(a+4)/n)$. Divide by
+$\alpha_H^2\ge e^{-2}/M^2$ and use $e^x(1-x)^2\le1$ on $[0,1]$.
+
+Let $P_h$ be the individual tag marginals. For each marginal,
+the sum of squared point probabilities is at most
+$1/(nM)+2I(P_h)$. Indeed the excess is the squared Euclidean
+distance from uniform, bounded by the square of the sum of
+absolute differences. For that last estimate one may group the
+positive and negative differences, use the log-sum inequality
+and the second derivative $1/(x(1-x))\ge4$ of binary relative
+entropy in its first argument. Thus $\mathrm{E}b\le 1/M+2I(P)$
+by subadditivity of entropy. Averaging the correlation proves
+\eqref{ph:flat2}.
+
+Put $\xi=1/(10^5 J)$ and $r_0=1+\xi$. Uniformly for nonnegative
+functions $A$ on $H$,
+\begin{equation}\label{ph:flatall}
+               \|f_H*A\|_p\le (1+o(1))\|A\|_{r_0}.
+\end{equation}
+By homogeneity consider a probability density. Jensen gives
+$\log\|A\|_{r_0}\ge \xi I(A)/r_0$. For the first choice,
+$MJ/n=O(m^{-1.8})$, so \eqref{ph:flat2} suffices. For the second,
+$J=O(n^{.918})$, $\log\|f_H\|_\infty\le1+\log M=O(m)$.
+If $I(A)>n^{.95}$ the right side dominates this cap. Otherwise
+\[
+ \|f_H*A-1\|_p^p
+ \le (1+e M)^{p-2}(10+8M n^{.95})/n
+ \le \exp(O(m^2)-.05\log n)=o(1)^p
+\]
+by \eqref{ph:flat2} and $\log n=m^4\log K$. This proves the claim.
+
+\subsection{An independent factor with a large Gram moment}
+
+The tag component alone need not have a large initial moment.
+Use $d_0=\lfloor L^3/1000\rfloor$ independent sign coordinates,
+viewed as a product of cyclic groups of order two, and set
+\[
+      F(x)=\prod_{a=1}^{d_0}(1+x_a/L).
+\]
+Then $\mathrm{E}F=1$, $\mathrm{E}F^2\le e^{.001L}$ and
+$\mathrm{E}F^3\le e^{.003L}$. Write $Z_f(t)={\rm E}_x f(x)f(x+t)$
+for the correlation on a finite space with uniform probability.
+We have
+\[
+ \log\|Z_F\|_q=\frac{d_0}{q}\log
+       \left(\frac{(1+1/L^2)^q+(1-1/L^2)^q}{2}\right)
+                           =\tfrac12+o(1).
+\]
+Indeed $Z_F$ is the product with $L^2$ in place of $L$.
+The first nonconstant binomial term in the parentheses is
+$\binom q2/L^4$ and the sum of all later even terms is $O(L^{-4})$.
+
+For every nonnegative $A$ we have $\|F*A\|_p\le\|A\|_{r_0}$.
+On one sign coordinate take an input $a(1+tx)$, $|t|\le1$,
+$a>0$. After dividing by $a$ the logarithm of the output norm
+is at most
+\[
+       p^{-1}\log\cosh(pt/L)\le pt^2/(2L^2).
+\]
+The input log norm after the division is at least $\xi t^2/4$.
+Indeed the mean of $(1+tx)^{r_0}$ is at least
+$1+r_0\xi t^2/2$, by differentiating twice and using convexity
+of $z^{r_0-2}$, then taking limits at the endpoints.
+The comparison follows since $pJ/L^2=o(1)$. Such bounds multiply
+under tensor products. For two operators apply the first on one
+variable at each fixed value of the other, and the second on
+that other variable. The needed interchange of norms follows
+from Minkowski since $p\ge r_0$. In particular $f_H\otimes F$
+satisfies \eqref{ph:flatall} on the combined space.
+
+We realize the second component by a normalized indicator.
+Adjoin a cyclic coordinate of size $\lceil\exp(L^5)\rceil$,
+denoting the full sign and cyclic space by $Y$. Keep $F$ constant
+in this coordinate, so its convolution first averages it out,
+preserving the bound above. Set $W=\min(F,e^{L/3})$. Independently
+on each point of $Y$, take a random $G$ equal to $e^{L/2}$ with
+probability $e^{-L/2}W$, zero otherwise. A realization satisfies
+\begin{equation}\label{ph:gridrandom}
+       \sup_\gamma|\widehat{G-W}(\gamma)|\le e^{-L^4}
+\end{equation}
+for uniformly normalized Fourier coefficients. To see this, a
+centered variable in an interval of length $B_1$ has log moment
+generating function at $t$ at most $t^2B_1^2/8$ by bounding
+its second derivative, the tilted variance, by $B_1^2/4$.
+Apply this independently to each real or imaginary summand with
+$B_1=e^{L/2}$ and use the exponential Markov bound. The failure
+probability for the union is at most
+\[
+        4|Y|\exp\big(-|Y|\exp(-2L^4-L)\big)<1.
+\]
+Fix such a realization. We have
+$\|F-W\|_2^2\le e^{-L/3}{\rm E}F^3$, so $\mathrm{E}G=1+o(1)$
+by the trivial coefficient. Also $\|Z_F-Z_W\|_\infty=o(1)$ by
+Cauchy--Schwarz. By Parseval,
+\[
+ \|Z_G-Z_W\|_2\le e^{-L^4}(\|G\|_2+\|W\|_2),\qquad
+              \|Z_G-Z_W\|_\infty\le 2e^L .
+\]
+Interpolation gives $\|Z_G-Z_W\|_q=o(1)$. Hence for
+$G_0=G/{\rm E}G$ we have $\log\|Z_{G_0}\|_q=1/2+o(1)$.
+
+Write $f=f_H\otimes G_0$ on $H\times Y$. For any probability
+density $A$ on this product and $d_A=\log\|A\|_\infty$,
+\begin{equation}\label{ph:flatgrid}
+        \|f*A\|_p\le (1+o(1))\exp(\xi d_A).
+\end{equation}
+If $d_A>L^4/4$, the right side dominates the cap
+$\|f\|_\infty<e^{.6L}$. Otherwise \eqref{ph:gridrandom} and
+Parseval give
+$\|(f_H\otimes(G-W))*A\|_2\le e^{-L^4+d_A/2}$, since
+$|\widehat f_H|\le1$. The infinity norm is at most $e^L$,
+so its $p$-norm is $o(1)$. Now use $W\le F$, the tensor estimate
+and $\|A\|_{r_0}\le\exp(\xi d_A)$.
+
+\subsection{Choice of tests and transfer to a local cyclic host}
+
+Use $r=n/K$. In the first choice take $r$-sets $R_i$ with each
+pairwise intersection of size at most $10r/K$. Indeed for
+independent uniform $r$-sets the chance of an intersection of
+size at least $t=10r/K$ is at most
+$\binom rt K^{-t}\le(e/10)^t$ by conditioning on the first set.
+Since $t=10m^{24}$ this bound beats the union over all pairs.
+For the second choice, use the same construction of the $R_i$
+and the private forms as in Section~\ref{ph:layer}, still with
+$\ell=rK^{-8p}$. Increasing $n$ only improves the last union
+bound, since $r/\ell$ does not change.
+
+Take all $d=n(D+1)+d_0+1$ coordinates, using each modulus of
+$H\times Y$ in the grid construction of Section~\ref{ph:layer}.
+In particular $d<L^{10}$ and $d\lambda=o(1)$. Use $B=B[v]$,
+$V_o,V$, $U_i$ and $W_S$ with the same rules and widths as in
+that section, now with these values of $n,Q,D,L$. Every added
+form remains in the $H$ coordinates. Thus on the labels the new
+conditions for $U_i$ and $W_S$ read $S_i\times Y$ and
+$T_S\times Y$, respectively, where we use $T_S=\bigcap_{i\in S} S_i$
+and $T_\emptyset=H$. The formula holds also for $S=\emptyset$ if
+only the inherited widths of $W_\emptyset$ are imposed.
+If using $D_S$ from Section~\ref{ph:prod}, give it the same
+initial widths as $W_S$ multiplied by $20/\lambda$, then regularize.
+All width comparisons hold with fixed powers of $L$. Neither
+the tag forms nor their width requirements involve the size of
+the last cyclic coordinate of $Y$. Every list has $2r=o(H_0)$
+additions per candidate. The inherited widths of $U_i$ are at
+most $(\lambda/1000)w/8$ for the widths $w$ of $V$, as
+$w\ge \lambda v/32$ and $\eta=\lambda^2/10^6$.
+
+Pass to the odd cyclic group by the same digit coupling and
+choose widths giving regularity as before. Let $\pi$ be the
+grid label on the local set $B^+$ and on the neighborhoods
+under consideration. For clarity about uniformity in what
+follows, fix $m$ before choosing the odd base. For each set
+among $B,B^\pm,V,V^+,V_o,V_o^+,U_i,W_S$, and for each single
+allowed label, the simultaneous probability of the set and
+the label is positive in the torus model with a uniform lower
+bound for this fixed $m$. This follows from the product boxes
+in the errors and from the exact added restrictions on the labels.
+All the probabilities on the odd cyclic group therefore agree
+to multiplicative factors $1+o(1)$, by choosing the base large
+enough for relative error at most $1/m^2$ for these finitely many
+label types, uniformly over the widths. The relative sizes of
+$B^\pm$ to $B$ are $1+o(1)$ by $d\lambda=o(1)$. The same
+conclusion holds for $V^+$ relative to $V$ and $V_o^+$ relative
+to $V$. These assertions concern counts, before imposing any new
+law. In particular they do not require a continuity estimate
+depending on a future choice of such a law.
+
+Use as $\varphi$ the exact normalized indicator on $B$ of the
+support of $f\circ\pi$. It equals $(1+o(1)) f\circ\pi$ on $B$
+and satisfies the cap $e^L$. For any probability $A$ on $V_o$
+its projected label law $P$ has log maximum density at most
+$D_o(A)+o(1)$ by the counts on $V_o^+$. The convolution
+$\varphi*A$ is supported on $B^+$, where it is pointwise at
+most $(1+o(1))(f*P)\circ\pi$. Indeed labels add exactly for
+all relevant differences, and the restriction on final errors
+can only decrease the value. Integrate the $p$-th power by
+the counts on $B^+$ and use \eqref{ph:flatgrid} to prove the
+inexpensive test in \eqref{ph:cheaptrue}.
+
+For shifts $y,z$ in $V_o$, integration on $B^-$ and $B^+$
+gives lower and upper estimates for their correlation, both
+equal to
+\[
+      (1+o(1)) Z_f(\pi(y)-\pi(z)).
+\]
+This is a multiplicative statement, also valid for zero.
+Both differences lie in $B$ on $B^-$, so the lower estimate
+uses all the terms there. The label laws from $\mu_V$ and
+$\rho_S$ agree to multiplicative factors $1+o(1)$ with uniform
+on the full grid and on $T_S\times Y$, respectively.
+Since $Z_f=Z_{f_H}\otimes Z_{G_0}$, we have
+\[
+ \begin{aligned}
+ b_q(\mu_V)&\ge(1-o(1))\|Z_{G_0}\|_q,\\
+ b_q(\rho_S)&\le(1+o(1))\|f_H\|_\infty\|Z_{G_0}\|_q.
+ \end{aligned}
+\]
+Here the first line uses the average one on $H$. Multiplicative
+errors in correlations are measured after taking the $q$-th
+root. Since $q(1+\log M)=o(J)$ and $m\log(N+1)=o(J)$,
+this completes \eqref{ph:cheaptrue} and \eqref{ph:cheapprior}.
+
+\subsection{Checking all the laws and the prices}
+
+Take $C_i$ uniform on the points of $V$ with label in
+$S_i\times Y$. The counts give
+\[
+  D(C_i)=r\log(nQ)+o(1)=o(H_0).
+\]
+In particular the old-width losses for a law supported on $U_i$
+do not enter this cost. For $j\notin S$, all the sums for
+$C_j*\rho_S$ are in $V_o$. At a given position $z$, a summand
+from $\rho_S$ must have $H$-label in a specified translate of
+$S_j$. Its probability of doing so is at most
+\[
+  (1+o(1))\frac{|S_j\cap T_S|}{|T_S|}
+             =(1+o(1))\frac{[H:S_j+T_S]}{[H:S_j]} .
+\]
+Multiplying by the maximum point probability of $C_j$ yields
+\begin{equation}\label{ph:sumcost}
+    |V_o^+|\max_z (C_j*\rho_S)(z)
+                      \le (1+o(1))[H:S_j+T_S].
+\end{equation}
+In the first choice the index on the right is at most
+$(nQ)^{10mr/K}$ by the intersection bound. Its logarithm is
+$O(m^{25}\log m)=o(J)$. This proves \eqref{ph:cheapcollision}
+by the maximum bound for the sum of squares. It also shows
+$\|\varphi*C_j*\rho_S\|_2=1+o(1)$ by the stronger estimate
+\eqref{ph:flatgrid} and the same transfer as for
+\eqref{ph:cheaptrue}, using the mean on $B^+$ for the lower bound.
+
+In the second choice we use the actual projection instead.
+The label laws of $C_j$ and $\rho_S$ are uniform on their
+respective label subgroups to factors $1+o(1)$. Since they
+average all of $Y$, the desired upper bound follows from
+\eqref{ph:finiteupper} and the upper transfer on $B^+$.
+This step is why \eqref{ph:cheapcollision} is not asserted in
+the second choice. For both choices the same upper transfer
+gives
+\[
+ \begin{aligned}
+  \|\varphi*\rho_S\|_\infty&\le(1+o(1))\|f_H\|_\infty,\\
+  \|\varphi*\mu_{U_i}\|_\infty&\le(1+o(1))Qe^{2/K}.
+ \end{aligned}
+\]
+The first log cap is $o(m)$ in the first choice and at most
+$.0005m+o(1)$ in the second.
+
+Finally the event of a single flag in $R_i$ has mass at least
+$.9/K$ under the input. Adding any point from the support of
+$C_i$ and any two from $U_i$ preserves the two zero observables
+of this flag and stays within $B^+$. The set of outputs with
+such a flag has bracket mass at most
+$(1+o(1))r/(nQ)\le .02/K^2$ by the counts there.
+Cauchy--Schwarz gives the lower bound $10$ uniformly in $\nu$.
+Taking $\nu=\mu_{U_i}$ yields $b_i\ge10$, while the first moment
+gives $b_i\le e^{g_i}$. All width margins for the translation
+comparison of the $X_i(t)$ hold just as before. This proves
+\eqref{ph:cheapsmall} and the statement.
+
+These examples test a proposed inference from the simultaneous
+estimates. No claim is made that the particular laws are optimizers
+in the proof of TC. Indeed for the first choice, imposing a single
+complete tag already gives substantial pointwise gain with two
+characters. The control in \eqref{ph:cheaptrue} concerns integrated
+moments.
+

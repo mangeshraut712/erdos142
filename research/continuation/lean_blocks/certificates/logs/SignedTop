@@ -1,0 +1,5 @@
+checking SignedTop
+Signed.Flow.highPoint {i : ℕ} (hi : i < 308) {v : ℝ} (hv : v ∈ Icc (gridW i) (gridW (i + 1))) :
+  ↑(Scalar.nHigh i) * mu ≤ 8 * 1169 * extraRow v
+'Signed.Flow.highPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Flow.signedArea' depends on axioms: [propext, Classical.choice, Quot.sound]

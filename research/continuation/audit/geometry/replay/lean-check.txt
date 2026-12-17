@@ -1,0 +1,57 @@
+exists_linearIndependent'.{u', u, u_3} {ι : Type u'} (K : Type u_3) {V : Type u} [DivisionRing K] [AddCommGroup V]
+  [Module K V] (v : ι → V) :
+  ∃ κ a, Function.Injective a ∧ span K (Set.range (v ∘ a)) = span K (Set.range v) ∧ LinearIndependent K (v ∘ a)
+Fintype.ofInjective.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Fintype β] (f : α → β) (H : Function.Injective f) :
+  Fintype α
+Submodule.mem_span_range_iff_exists_fun.{u_1, u_2, u_3} {α : Type u_1} {M : Type u_2} (R : Type u_3) [Fintype α]
+  [Semiring R] [AddCommMonoid M] [Module R M] {v : α → M} {x : M} : x ∈ span R (Set.range v) ↔ ∃ c, ∑ i, c i • v i = x
+Fintype.card_subtype_compl.{u_1} {α : Type u_1} [Fintype α] (p : α → Prop) [Fintype { x // p x }]
+  [Fintype { x // ¬p x }] : Fintype.card { x // ¬p x } = Fintype.card α - Fintype.card { x // p x }
+Fintype.card_subtype_le.{u_1} {α : Type u_1} [Fintype α] (p : α → Prop) [Fintype { a // p a }] :
+  Fintype.card { x // p x } ≤ Fintype.card α
+Fintype.card_le_of_surjective.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Fintype α] [Fintype β] (f : α → β)
+  (h : Function.Surjective f) : Fintype.card β ≤ Fintype.card α
+Fintype.card_prod.{u_3, u_4} (α : Type u_3) (β : Type u_4) [Fintype α] [Fintype β] :
+  Fintype.card (α × β) = Fintype.card α * Fintype.card β
+Fintype.sum_ite_eq.{u_1, u_2} {ι : Type u_1} {M : Type u_2} [AddCommMonoid M] [Fintype ι] [DecidableEq ι] (i : ι)
+  (f : ι → M) : (∑ j, if i = j then f j else 0) = f i
+Finset.sum_ite_eq.{u_1, u_2} {ι : Type u_1} {M : Type u_2} [AddCommMonoid M] [DecidableEq ι] (s : Finset ι) (a : ι)
+  (b : ι → M) : (∑ x ∈ s, if a = x then b x else 0) = if a ∈ s then b a else 0
+Matrix.rank_diagonal.{um, uR} {m : Type um} {R : Type uR} [Field R] [Fintype m] [DecidableEq m] [DecidableEq R]
+  (w : m → R) : (diagonal w).rank = Fintype.card { i // w i ≠ 0 }
+Fintype.card_subtype.{u_1} {α : Type u_1} [Fintype α] (p : α → Prop) [Fintype { a // p a }] [DecidablePred p] :
+  Fintype.card { x // p x } = {x | p x}.card
+replay/lean-check.lean:15:7: error(lean.unknownIdentifier): Unknown constant `Fintype.card_subtype_compl_of_mem`
+LinearIndependent.fintype_card_le_finrank.{u, v, u_1} {R : Type u} {M : Type v} [Semiring R] [AddCommMonoid M]
+  [Module R M] [StrongRankCondition R] [Module.Finite R M] {ι : Type u_1} [Fintype ι] {b : ι → M}
+  (h : LinearIndependent R b) : Fintype.card ι ≤ finrank R M
+Module.finrank_pi.{u, v} (R : Type u) [Semiring R] [StrongRankCondition R] {ι : Type v} [Fintype ι] :
+  finrank R (ι → R) = Fintype.card ι
+Fintype.card_coe.{u_1} {α : Type u_1} (s : Finset α) [Fintype ↥s] : Fintype.card ↥s = s.card
+Finset.card_image_of_injective.{u_1, u_2} {α : Type u_1} {β : Type u_2} {f : α → β} [DecidableEq β] (s : Finset α)
+  (H : Function.Injective f) : (Finset.image f s).card = s.card
+Finset.card_image_le.{u_1, u_2} {α : Type u_1} {β : Type u_2} {s : Finset α} {f : α → β} [DecidableEq β] :
+  (Finset.image f s).card ≤ s.card
+Finset.card_filter_le.{u_1} {α : Type u_1} (s : Finset α) (p : α → Prop) [DecidablePred p] :
+  (Finset.filter p s).card ≤ s.card
+Finset.card_compl.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] (s : Finset α) : sᶜ.card = Fintype.card α - s.card
+Matrix.diagonal_apply.{v, u_3} {n : Type u_3} {α : Type v} [DecidableEq n] [Zero α] (d : n → α) (i j : n) :
+  diagonal d i j = if i = j then d i else 0
+Matrix.diagonal_apply_ne.{v, u_3} {n : Type u_3} {α : Type v} [DecidableEq n] [Zero α] (d : n → α) {i j : n}
+  (h : i ≠ j) : diagonal d i j = 0
+Finset.sum_mul.{u_1, u_4} {ι : Type u_1} {R : Type u_4} [NonUnitalNonAssocSemiring R] (s : Finset ι) (f : ι → R)
+  (a : R) : (∑ i ∈ s, f i) * a = ∑ i ∈ s, f i * a
+Finset.smul_sum.{u_1, u_2, u_3} {M : Type u_1} {N : Type u_2} {γ : Type u_3} [AddCommMonoid N] [DistribSMul M N] {r : M}
+  {f : γ → N} {s : Finset γ} : r • ∑ x ∈ s, f x = ∑ x ∈ s, r • f x
+Finset.sum_sub_distrib.{u_1, u_5} {ι : Type u_1} {G : Type u_5} {s : Finset ι} [SubtractionCommMonoid G] (f g : ι → G) :
+  ∑ x ∈ s, (f x - g x) = ∑ x ∈ s, f x - ∑ x ∈ s, g x
+Finset.sum_apply.{u_1, u_7, u_8} {ι : Type u_1} {α : Type u_7} {M : α → Type u_8} [(a : α) → AddCommMonoid (M a)]
+  (a : α) (s : Finset ι) (g : ι → (a : α) → M a) : (∑ c ∈ s, g c) a = ∑ c ∈ s, g c a
+Fintype.sum_apply.{u_1, u_7, u_8} {ι : Type u_1} {α : Type u_7} {M : α → Type u_8} [Fintype ι]
+  [(a : α) → AddCommMonoid (M a)] (a : α) (g : ι → (a : α) → M a) : (∑ c, g c) a = ∑ c, g c a
+Finset.sum_filter.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s : Finset ι} [AddCommMonoid M] (p : ι → Prop)
+  [DecidablePred p] (f : ι → M) : ∑ a ∈ s with p a, f a = ∑ a ∈ s, if p a then f a else 0
+Fintype.card_sum.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Fintype α] [Fintype β] :
+  Fintype.card (α ⊕ β) = Fintype.card α + Fintype.card β
+Fintype.sum_sum_type.{u_4, u_5, u_6} {α₁ : Type u_4} {α₂ : Type u_5} {M : Type u_6} [Fintype α₁] [Fintype α₂]
+  [AddCommMonoid M] (f : α₁ ⊕ α₂ → M) : ∑ x, f x = ∑ a₁, f (Sum.inl a₁) + ∑ a₂, f (Sum.inr a₂)

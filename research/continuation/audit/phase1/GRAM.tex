@@ -1,0 +1,232 @@
+\section{A two-site test for sparse progression counts}\label{ph:gram}
+
+A negative correlation between two sites can be converted to a
+\emph{positive} moment of one of their self-correlations. The following
+calculation sharpens the affine test used in Proposition~D.2
+of OpenAI's September manuscript. It applies when individual rows
+have different means. Sharpness below refers only to the stated
+class of affine tests.
+
+\subsection{A moment inequality with an explicit loss}
+
+Let $R$ be a joint probability on two finite sets with marginals $P,C$.
+All ratios use the supports of those marginals. Set
+$r=dR/d(P\otimes C)$, let $q\ge2$ be even and write
+$J=\|r\|_{q/(q-1)}$ under $P\otimes C$. In a real Hilbert space let
+$v_y,w_z$ have respective means equal to the same unit vector $m$.
+Suppose
+\[
+ t=1-{\rm E}_R\langle v_y,w_z\rangle\in(0,1].
+\]
+Put
+\[
+ M=\max\left\{
+ \|\langle v_y,v_{y'}\rangle\|_{L^q(P\otimes P)},
+ \|\langle w_z,w_{z'}\rangle\|_{L^q(C\otimes C)}
+ \right\}.
+\]
+Then
+\begin{equation}\label{ph:moment}
+ M\ \ge\ 1+t-2\sqrt{t(1-J^{-2})}.
+\end{equation}
+The mean gives $M\ge1$, which can be stronger for small $q$.
+
+\paragraph{Proof.}
+For any $a,b\ge0$ and real $\theta$ use vectors in two copies of the
+space,
+\begin{align*}
+ V_y&=(\sqrt a\,m,\sqrt b\,v_y),\\
+ W_z&=(\sqrt a\cos\theta\,m+\sqrt b\sin\theta\,w_z,\
+        \sqrt a\sin\theta\,m-\sqrt b\cos\theta\,w_z).
+\end{align*}
+Their two self kernels are $a+b\langle v_y,v_{y'}\rangle$ and
+$a+b\langle w_z,w_{z'}\rangle$. Their mixed kernel has $R$-mean
+\[
+ (a-(1-t)b)\cos\theta+2\sqrt{ab}\sin\theta.
+\]
+This uses both marginals of $R$. It needs no pointwise lower bound
+on $\langle v_y,m\rangle$ or $\langle w_z,m\rangle$.
+Under $P\otimes C$, the $q$th moment of the mixed kernel is the inner
+product of $ {\rm E}_P V_y^{\otimes q}$ and
+$ {\rm E}_C W_z^{\otimes q}$. The squared norms are the corresponding
+self moments. Cauchy--Schwarz followed by the triangle inequality
+bounds the mixed $q$-norm by $a+bM$. Applying H\"older to change to
+$R$, then maximizing over the angle, gives
+\begin{equation}\label{ph:angle}
+ (a-(1-t)b)^2+4ab\ \le\ J^2(a+bM)^2.
+\end{equation}
+If $M\ge1+t$ we are done. Otherwise set $g=1+t-M\in(0,t]$,
+$b=g/(4t-g^2)$ and $a=1-Mb$. Then $a>0$ since
+$4t-g^2-Mg=4t-(1+t)g>0$. The left side of
+\eqref{ph:angle} equals
+\[
+ 1+2gb-(4t-g^2)b^2=\frac{4t}{4t-g^2}.
+\]
+The right side is $J^2$. Rearranging proves \eqref{ph:moment}.
+
+\paragraph{One change of marginal.}
+The hypothesis $R\le e^\ell P\otimes C$ implies $J\le e^{\ell/q}$.
+The weaker assertion $R\le e^\ell P\otimes C_0$ for a possibly
+different probability $C_0$ gives the same conclusion.
+Indeed $r(y,z)\le e^\ell C_0(z)/C(z)$ on the support, so
+$ {\rm E}_R r\le e^\ell$. By concavity,
+$J^{q/(q-1)}={\rm E}_R r^{1/(q-1)}\le e^{\ell/(q-1)}$.
+For example, one can tilt the first marginal of a dominated law
+and keep its conditional second marginal, using the old column law
+as $C_0$. Repeating arbitrary tilts requires fresh control of this
+bound.
+
+\subsection{What is sharp about the test}
+
+Consider two maps $u\mapsto x+uU$ and $v\mapsto y+vV$
+into a real finite-dimensional inner product space. Require the
+self kernels to have nonnegative coefficients, equivalently
+$\langle x,U\rangle,\langle y,V\rangle\ge0$. Normalize by
+\[
+ \|x+U\|^2+(M-1)\|U\|^2\le1,\qquad
+ \|y+V\|^2+(M-1)\|V\|^2\le1.
+\]
+Thus a raw self term of norm at most $M$ costs at most one if
+the constant and the two linear terms are evaluated at unit means.
+For $1\le M<1+t$ the maximum of
+\[
+ \langle x+U,y+V\rangle-t\langle U,V\rangle
+\]
+is $1/h$ where $h^2=1-g^2/(4t)$ and $h>0$.
+The choices in the proof of \eqref{ph:angle} give equality in this
+algebraic maximum, using perpendicular coefficient vectors on each
+side and the maximizing angle. This calculation asserts no extremality
+for general joint distributions.
+
+To see the upper bound, put
+\[
+ B=\begin{pmatrix}1&1-g/2\\1-g/2&M\end{pmatrix},
+ \qquad
+ D=\begin{pmatrix}1&1\\1&1-t\end{pmatrix}.
+\]
+Both $B+hD$ and $B-hD$ are positive semidefinite. Their first diagonal
+entries are positive and both determinants vanish since
+$M+1-t=2-g$ and $M-(1-g/2)^2=th^2$.
+Apply the first quadratic form to $(x-y,U-V)$ and the second to
+$(x+y,U+V)$, coordinate by coordinate. Adding and dividing by two
+bounds twice $h$ times the objective by the sum of the two $B$-costs.
+Each is at most one because it subtracts $g$ times the nonnegative
+self inner product from the chosen normalization.
+
+For $M=1$ the mixed and self kernels take the particularly simple forms
+\[
+ K_t(u,v)=\frac{(3-t)(1+u+v)-uv}{(4-t)^{3/2}},
+ \qquad
+ L_t(u,u')=\frac{3-t+uu'}{4-t}.
+\]
+For instance use coefficient maps
+$(\sqrt{3-t},u)/\sqrt{4-t}$ and
+$(\sqrt{3-t}(1+v),3-t-v)/(4-t)$.
+If a positive pivot weight has mass one, the two individual weighted
+means are one, and the weighted product mean is $1-t$, the mixed
+score is $2/\sqrt{4-t}$. At $t=1$ this gives $2/\sqrt3$ in place of
+$9/8$ from the fixed coupling in Proposition~D.2.
+If the mass and the two individual means each differ from one by at
+most $\epsilon$ and the product mean is at most $1-t$, the score is
+at least $2/\sqrt{4-t}-3(3-t)\epsilon/(4-t)^{3/2}$.
+The estimate concerns a fixed factor and leaves the leading growth
+exponent open.
+
+\subsection{A consequence for changes of the averaging laws}
+
+In the notation of the 13 December restricted-grid paper, let
+$[\,\cdot\,]$ denote expectation on a finite probability space.
+Take $0\le f_y,g_z\le e^L$ and write $F={\rm E}_P f_y$,
+$G={\rm E}_C g_z$ and $A=[F^2G^2]>0$.
+Use $m=FG/\sqrt A$, $v_y=G f_y/\sqrt A$ and $w_z=F g_z/\sqrt A$.
+Then
+\[
+ 1-t={\rm E}_R[FG f_y g_z]/A.
+\]
+If $[f_yg_z]\le e^{-10L}$ on the edges supporting $R$, this is
+at most $e^{-8L}/A$. For $t\ge0.99$, $\ell\le2L$ as above, and
+$q$ the least even integer at least $20L$, one has $1-J^{-2}\le1/5$
+by $1-e^{-u}\le u$. Equation~\eqref{ph:moment} gives
+$M\ge1.99-2/\sqrt5>1.095$.
+This step dispenses with derivative trimming and stability of the
+individual means. Those assumptions enter other steps of the earlier
+iteration.
+
+Suppose the first side attains $M$. Put
+$W=G^2/A$, $Z(y,y')=[W f_y f_{y'}]$ and $B=e^{2L}[W]$.
+Assume $B\le e^{3L}$, as holds for $A\ge L^{-2a}$,
+$\|G\|_8\le L^a$ and fixed $a>0$ when $L$ is large.
+Take $q$ independent observations from the measure of density
+$W/[W]$ and put $s_y=e^{-qL}\prod_i f_y(x_i)\le1$,
+$u={\rm E}_P s_y$. Bias the observations by $u^2/{\rm E}u^2$.
+Then $ {\rm E}u^2=(M/B)^q$ before bias. Under the new sampling law
+$P'=sP/u$ exists almost surely, and
+\[
+ {\rm E}_{\rm biased}[W F_{P'}^2]=
+ \frac{{\rm E}_{P\otimes P} Z^{q+1}}{{\rm E}_{P\otimes P}Z^q}
+ \ge M .
+\]
+The identity follows by expanding the square, and the inequality
+by monotonicity of probability norms. The event
+$u<(M/B)^{q/2}/\sqrt{100 B}$ has biased probability at most $1/(100B)$.
+Its contribution is at most $0.01$ since $[W F_{P'}^2]\le B$.
+Some other observation therefore gives $[F_{P'}^2G^2]>1.08 A$ at
+logarithmic cost
+\[
+ \log\max_{P(y)>0}\frac{P'(y)}{P(y)}
+ \le(q/2)\log B+\tfrac12\log(100B)
+ \le40L^2
+\]
+for all sufficiently large $L$. The other side has the symmetric
+conclusion with its own $B$. The gain holds with the opposite
+marginal held fixed. It does not pay for a later restoration of the
+edge law.
+
+\subsection{A stronger estimate for constant projections}
+
+If $\langle v_y,m\rangle=\langle w_z,m\rangle=1$ pointwise and
+$R\le e^\ell P\otimes C$, then for every positive integer $n$
+the larger of the two raw self moments of order $n$ is at least
+\begin{equation}\label{ph:binomial}
+ 1+e^{-\ell}
+ \left(\frac{(1+t)^n+(1-t)^n}{2}-1\right).
+\end{equation}
+In fact center both families at $m$. Each self moment of a centered
+kernel is nonnegative, even at odd orders, by the squared tensor norm.
+At every even order $j\ge2$ their arithmetic mean dominates the
+independent mixed moment by Cauchy--Schwarz. This in turn is at
+least $e^{-\ell}t^j$ by domination and Jensen, since the centered
+mixed mean under $R$ is $-t$. Expand the raw kernels as one plus
+the centered kernels and sum the even terms. The same side need
+not dominate at each order, which is why the arithmetic mean is
+taken before maximizing.
+
+For an odd cyclic group of size $n_0$, take nonnegative unit-mean
+functions $f,g,h$ with $h\le e^\ell$. Let $y$ be uniform and $x$
+independent with density $h$. Put $z=2x-y$.
+The marginals of $(y,z)$ are uniform and the joint density is
+$h((y+z)/2)$. Apply \eqref{ph:binomial} with $m=1$ and the functions
+of a uniform variable $u$ given by $v_y(u)=f(u+y)$ and
+$w_z(u)=g(z-u)$. If the normalized progression average
+$ {\rm E}_{x,d}f(x-d)h(x)g(x+d)$ under uniform $x,d$ is below one,
+it equals $1-t$ for the indicated coupling. The two self moments
+are the moments of the autocorrelations of $f$ and $g$.
+This average includes zero step. For $f=g=h=1_S/\alpha$,
+where $\alpha=|S|/n_0>0$, its exact value is
+\[
+ \frac{|S|+2e_{\rm cyc}(S)}{\alpha^3 n_0^2},
+\]
+where $e_{\rm cyc}$ counts pairs of opposite nonzero steps at a
+specified middle point once. For $S\subseteq[1,N]$ and odd
+$n_0>2N$, the congruence is an integer equality and
+$e_{\rm cyc}(S)=e_3(S)$. If $|S|=N^{1-o(1)}$, $n_0$ is comparable
+to $N$ and $e_3(S)\le |S|(\log N)^C$ for fixed $C$, then
+$1-t=N^{-1+o(1)}$. At this resolution free sets and the proposed
+exceptional examples both give nearly maximal deficits. A further
+argument must use information beyond the size of that deficit.
+
+\paragraph{Verification scope.}
+The accompanying Lean files verify the algebraic upper certificates
+and identities used to optimize the two affine tests. The moment,
+sampling and progression arguments above are written proofs.
+The rational checker exercises finite examples independently.

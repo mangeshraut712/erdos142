@@ -1,0 +1,107 @@
+% Private fragment. Independent of the induced-obstruction construction.
+\section{Logarithmically many steps in a selected relation}
+\label{sec:step-sharpness}
+
+Here the choice of the relation matters. For each fixed $k\ge3$
+there are constants $D,c>0$ such that for all sufficiently large
+integers $M$ there is a set $Y\subseteq[0,M)$ with
+$n=|Y|\ge (1-1/(200k))M$ and a \emph{selected family} of increasing
+$k$-term progressions in $Y$ such that
+\begin{enumerate}
+\item its maximum degree is at most $D$,
+\item it uses at most $D\log n$ distinct steps,
+\item for every nonempty $S\subseteq Y$ with $|S|\le cn$ there
+is a matching of at least $c|S|$ selected progressions meeting
+both $S$ and $Y\setminus S$.
+\end{enumerate}
+All positions and steps are ordinary integers.
+There may be other progressions in $Y$. In fact any set of the
+indicated density has unbounded maximum degree for the full
+induced relation as $M$ grows, as shown below.
+This example addresses the sharpness of a logarithmic obstruction
+for selected relations, leaving open the corresponding question
+for induced ones.
+
+\paragraph{Many allowed steps before thinning.}
+Put $H=\lfloor M/(2(k-1))\rfloor$. There is a list $\mathcal D$
+of $m=\lceil C\log M\rceil$ distinct integers in $[1,H]$ such
+that for every $S\subseteq[0,M)$ of size $s$,
+\begin{equation}\label{ssharp:pair}
+  \frac1m\sum_{d\in\mathcal D}|\{x\in S:x+d\in S\}|
+      \le\frac{s^2}{H}+\frac{s}{16}.
+\end{equation}
+To see this, sample independently and uniformly in $[1,H]$.
+Work temporarily modulo $2M$. At each frequency, the mean of
+the sampled cosines differs from the uniform mean over $[1,H]$
+by at most $1/16$ except with probability $\le2e^{-m/512}$.
+Indeed a centered variable supported on an interval of length
+two has logarithmic moment generating function at most $t^2/2$,
+by differentiating twice and bounding the variance under every
+exponential tilt by one. Apply the exponential Markov bound to
+both signs. Choosing $C$ large enough, a union bound over $2M$
+frequencies and the collision bound $\binom m2/H$ give a list
+with all the desired inequalities and no repetitions.
+Now use Parseval for $\mathbf1_S$ and take real parts in the
+correlation identity. The uniform average counts at most $s^2/H$
+pairs, and the error is bounded by $s/16$. There are no wrap
+terms since $d\le H$.
+
+Use all progressions of these steps in $[0,M)$. Take
+$\sigma=1/(100k)$, so $s/H\le1/16$ for $s\le\sigma M$ and
+$M$ large. Every $x\in S$ can be used as an endpoint of a
+progression of each allowed step. For a given step the
+endpoint choices where the nearest site in the progression
+also lies in $S$ number at most
+$2|\{x\in S:x+d\in S\}|$. Consequently at least $ms/2$
+endpoint choices in total yield crossing progressions by
+\eqref{ssharp:pair}. Each edge has two endpoints. Hence there
+are at least $ms/4$ crossing progressions for each $S$ of
+size at most $\sigma M$.
+
+\paragraph{A bounded-degree family.}
+Set $\delta=\sigma/2$ and fix $K$ with $K\delta>64$.
+Keep each progression independently with probability $K/m$,
+valid for all large $M$. For $\delta M\le s\le\sigma M$ the
+expected number $\nu$ of crossing edges is at least $Ks/4$.
+The chance of fewer than $Ks/8$ is at most $e^{-\nu/8}$
+by the binomial lower tail bound. This follows directly by
+testing $2^{-Z}$ for the random count $Z$, using
+$\mathbb E 2^{-Z}\le e^{-\nu/2}$.
+A union bound over at most $2^M$ sets gives the required
+lower estimates simultaneously with probability tending to one.
+
+The original degree was at most $km$. The sampled degree $Z_x$
+of a site thus satisfies $\mathbb E Z_x^2\le kK+(kK)^2$.
+Remove all edges meeting a site of sampled degree above a fixed
+$D_0$. Since
+\[
+ \mathbb E\sum_x Z_x{\bf1}_{Z_x>D_0}
+     \le M(kK+(kK)^2)/D_0,
+\]
+a sufficiently large $D_0$ permits a realization with all the
+previous lower estimates and at most $K\delta M/16$ edges
+lost. In the trimmed family every set with
+$\delta M\le s\le\sigma M$ therefore has at least $Ks/16$
+crossing edges.
+
+\paragraph{Keeping all the small cuts.}
+While possible, remove a nonempty set of at most $\delta M$
+remaining sites with fewer than $K/16$ crossing edges per site
+in the current family. At each deletion retain only edges
+contained in the remainder. If the union of removed sites
+first reaches size $\delta M$, its size is at most
+$2\delta M=\sigma M$. Every edge crossing this union in the
+trimmed family was counted as crossing at the first deletion
+which touched it. This contradicts the trimmed lower estimate.
+Thus at termination $n>(1-\delta)M$ and every small set in
+the remainder has the asserted edge expansion. A greedy matching
+keeps at least a $1/(kD_0)$ fraction of the crossing edges.
+Taking $c=\min(\delta,K/(16kD_0))$ and $D$ large proves the
+claim about the selected family.
+
+For clarity, for each $1\le d\le M/(2(k-1))$ there are at
+least $M/2$ possible starts, and removing $\delta M$ sites
+destroys at most $k\delta M$ progressions of that step.
+The sets constructed above therefore have $\gg_k M^2$
+progressions in the full relation.
+

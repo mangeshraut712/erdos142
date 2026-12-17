@@ -1,0 +1,66 @@
+\section{The strengthened price and the remaining scale condition}
+\label{ph:price}
+
+The transfer in Section~\ref{ph:matrixentropy} gives a variant of
+Proposition~\ref{gi:inv}. Under its hypotheses all the conclusions
+remain true with \eqref{gi:volbd} replaced by
+\begin{equation}\label{ph:pricevol}
+ \log\frac{\det\Lambda_1}{\det\Lambda}
+   \ll d\log(2+g)+(d+h-d_1)\ell+Hg L^{1/8}\ell^3 .
+\end{equation}
+In particular the extra price on each old direction is bounded
+independently of $L$ when $g$ is bounded.
+
+Use \eqref{ph:strongpars} at each cap exponent $u$ with one
+sufficiently large constant $M_0$. The enlargement of the variance
+ranges costs at most $4u/w^2$ at each stage. The lower price
+requirement in Section~\ref{ph:odd} is still satisfied for all
+sufficiently large $L$ depending on $M_0$. All the covering-radius
+conditions hold because $w\le L^{3/2}$ and $\theta\ge L^{-10}$.
+Use the optimizer, the two experiments, the discarded earlier
+restrictions and the stopping test of Section~\ref{gi:inverse},
+with the stronger transfer at each stage. The stage loss in the
+score is at most
+\[
+          \delta/4+C(M_0+u)^{-1/8},\qquad \delta=w^{-4},
+\]
+for an absolute $C$. Here $-\log(1-x)\le2x$ for $0\le x\le1/2$.
+
+For clarity both cumulative bounds are uniform in the starting
+cap. Write $u$ for the decreasing list of values obtained by
+halving and stopping between 10 and 20, possibly earlier.
+There are $O(1+\log M_0)$ terms with $u\le M_0$, and the
+negative powers of $u$ form a geometric sum on the complementary
+range. Hence
+\begin{align*}
+ \sum_u u/w^2&\le M_0^{-1/2}\sum_u 1/u\le M_0^{-1/2}/5,\\
+ \sum_u \left(\delta+(M_0+u)^{-1/8}\right)
+      &\ll M_0^{-1/8}(1+\log M_0).
+\end{align*}
+These bounds let us choose $M_0$ so that the variance ranges
+remain inside the allowed intervals and the total score loss
+is below $.001$. The gain test, $u\ll g$ at the stopping stage
+and all rank bounds follow as before.
+
+At this last stage $K\ll Hu\log w$, $\log w\ll \log(2+g)$
+with the fixed choice of $M_0$, and the number of narrow
+directions is $O(K L^{1/8}\ell)$ by \eqref{ph:weakerold}.
+Consequently the logarithm of the volume cost of rescaling
+$\Gamma$ is at most
+\[
+             O((d+h)\log w+K L^{1/8}\ell^2).
+\]
+This and \eqref{gt:vol} give \eqref{ph:pricevol}.
+
+Substitution in \eqref{gi:charge} and the same summation give
+\begin{equation}\label{ph:pricefinal}
+ \log N\ll L^4+L^{3+1/8}\ell^3+
+                   L^3\sum_i\log(1/\sigma_i).
+\end{equation}
+The middle term is $o(L^4)$. Thus a sequence of scales meeting
+the hypotheses of Section~\ref{gi:step} with
+$\sum_i\log(1/\sigma_i)=O(L)$ would imply
+$\log(N/r_3(N))\gg(\log N)^{1/4}$.
+The existence of such scales is a separate condition.
+Using $\sigma_i=L^{-40}$ gives the same unconditional exponent
+with logarithmic loss as in Theorem~\ref{gi:int}.

@@ -1,0 +1,319 @@
+\section{Affine restrictions force sparse cuts}
+\label{af:sec}
+
+Here a progression is specified by $(x,d)$, with sites $x+i d$,
+$0\le i<k$, $d>0$, all in $Y\subset[0,N)$. Write $n=|Y|$.
+We consider a family $\mathcal H$ of at most $Dn$ such edges.
+It may be the whole induced family. Fix $k\ge3$, $D\ge1$,
+$0<\lambda<1/2$. Assume the following expansion condition.
+\begin{equation}\label{af:cut}
+ \begin{gathered}
+ \text{For every nonempty }S\subseteq Y,\quad |S|\le\lambda n,\\
+ \text{there is a matching of size }\ge\lambda|S|
+ \text{ in }\mathcal H\text{ crossing }(S,Y\setminus S).
+ \end{gathered}
+\end{equation}
+We show that such a family must use many arithmetically distinct
+edges. A thin set of possible steps is one way to violate the
+conclusion, but the restrictions tested here can mix starts and
+steps in the same test.
+
+\begin{theorem}\label{af:main}
+There are $\delta,c>0$ and an integer $H>1$ depending only on
+$k,D,\lambda$ with the following properties for all sufficiently
+large $n$. Let $P$ be prime in $[2N,8N]$. Under \eqref{af:cut},
+for every one of the two types of covers below, the edges
+\emph{outside} the cover contain a matching of size $\ge\delta n$.
+\begin{enumerate}
+\item \emph{Exact covers.} In $\mathbb F_P$ take $J$ pairs
+$(a_\ell,b_\ell)\ne(0,0)$, $R$ generators $z_u$, and integer
+$B\ge1$, where $J,R\ge1$ and
+\begin{equation}\label{af:budget}
+ J(R+1)H^{kJ}(1+J+\log(1+B))\le c\log n .
+\end{equation}
+An edge is covered if for some $\ell$,
+\[
+ a_\ell x+b_\ell d\in\mathcal Z,\qquad
+ \mathcal Z=\left\{\sum_{u=1}^R t_u z_u:
+         t_u\in\mathbb Z,\ \sum |t_u|\le B\right\}.
+\]
+Different intercepts can be included among the generators.
+\item \emph{Approximate covers.} Assume in addition
+$n\ge\eta r_k(N)$ and $e_k(Y)\le D' n$, with fixed
+$\eta,D'>0$. Fix any positive integer $J$. Take a common
+$\xi\ne0$ modulo $P$ and write
+\[
+      u=\{\xi x/P\},\qquad v=\{\xi d/P\}
+\]
+using fractional parts. Use any $J$ real straight lines in the
+unit square. An edge is covered when $(u,v)$ is within distance
+$\epsilon$ of at least one of the lines. Here some $\epsilon>0$
+and the threshold on $n$ may also depend on $\eta,D',J$.
+\end{enumerate}
+In the second assertion $\delta$ is independent of $J$,
+$\eta$ and $D'$. The slopes need not be rational.
+\end{theorem}
+
+\paragraph{Consequences for limits.}
+If the uniform law of $(u,v)$ on the edges converges weakly on
+the closed square, its limit gives mass at least $\delta/D$
+to the complement of \emph{each countable union} of real lines.
+Indeed every finite union has an open neighborhood of mass at
+most $1-\delta/D$ in the limit, by the open-set inequality
+for weak convergence. Use continuity from below. On identifying
+opposite faces the assertion holds for countable unions of
+projections of such lines, by taking lifts. This allows a singular
+part on lines. It excludes concentration of the whole law there.
+
+\subsection{Reduction to unit vectors}
+
+Fix a small $\rho>0$. Deleting at most $\rho n$ sites to leave
+components of size at most $\lambda n$ contradicts \eqref{af:cut}
+for sufficiently small $\rho$. Indeed group the components greedily
+by adding the next until it would exceed the threshold. There
+are at most $2/\lambda+1$ groups since the sizes of successive
+groups sum to more than $\lambda n$. For each group every
+crossing edge meets the deletion. Thus
+$\lambda(1-\rho)\le (2/\lambda+1)\rho$ would be necessary.
+
+It suffices to assign unit vectors $v_y$ in a real Euclidean
+space outside a set of at most $\alpha n$ sites, so that
+\begin{enumerate}
+ \item the diameter of every covered edge with assigned vectors
+ at all its sites is at most $\alpha$,
+ \item except for $\alpha n^2$ ordered pairs, assigned vectors
+ have inner product at most $1/2$.
+\end{enumerate}
+Here $\alpha>0$ can be arbitrarily small depending only on
+$k,D,\lambda$. If no matching as claimed exists, first delete the
+at most $k\delta n$ vertices of a maximal matching outside the
+cover, and the unassigned sites. Partition the rest by the signs
+of $h$ independent standard Gaussian linear forms. Two vectors
+are separated by one such form with probability their angle
+divided by $\pi$, at most half their distance. The expected
+number of ordered pairs in the same part is at most
+$(\alpha+(2/3)^h)n^2$. The expected number of edges cut by the
+partition is at most $h k\alpha D n$. Take $h$ sufficiently large,
+then $\alpha,\delta$ sufficiently small. By Markov's inequality
+one partition has fewer than $\lambda^2 n^2$ pairs in common parts
+and fewer than $\rho n/2$ cut edges, with $k\delta+\alpha<\rho/2$.
+Deleting one vertex of each cut edge gives the contradiction.
+
+\subsection{A common set of frequencies}
+
+For each form $ax+bd$, let $c_i=b-ai$. The identity
+\begin{equation}\label{af:id}
+       c_i(x+jd)-c_j(x+id)=(j-i)(ax+bd)
+\end{equation}
+holds for every pair of indices. We first discuss forms with
+all $c_i$ nonzero, in the field or over the reals as appropriate.
+Forms with a zero will be dealt with by discarding sites.
+Make a list of \emph{all} the nonzero factors from the
+nondegenerate forms, keeping multiplicities. Let $\pi$ be the
+law of the product $m$ of these factors, each raised to an
+independent exponent uniform on $\{1,\ldots,H\}$.
+The empty product is one. Put $S=H^{kJ}$, so the support has
+size at most $S$. Products are taken in the multiplicative group
+of the field in the exact case and in $\mathbb R^\times$ in the
+approximate case. Each ratio $c_j/c_i$ for a given form satisfies
+\begin{equation}\label{af:folner}
+      \sum_m|\pi(m)-\pi(m c_j/c_i)|\le 4/H .
+\end{equation}
+This follows by shifting two of the exponents by one in opposite
+directions and passing to products. Coincidences between products
+can only decrease this distance.
+
+Let $e(t)=\exp(2\pi i t)$. We will choose nonzero distinct
+frequencies $q_m$ modulo $P$ and an integer $A\ge1$. Define
+the unit vectors, with complex space regarded as real,
+\[
+ g_m(y)=A^{-1/2}\big(e(lq_m y/P)\big)_{l=1}^A,\qquad
+ V_y=\sum_m\sqrt{\pi(m)}\,g_m(y).
+\]
+Use a small parameter $\tau>0$, $\zeta=\tau^2/S$.
+The following requirements suffice.
+\begin{enumerate}
+\item Except at $\tau n$ sites, the absolute values of all
+off-diagonal complex inner products of the $g_m(y)$ are at most
+$\zeta$. Except at $\tau n^2$ ordered pairs $(y,y')$, the same
+holds for \emph{all} cross products of $g_m(y)$ with $g_{m'}(y')$.
+\item For a covered edge with $y_i=x+id$ and $y_j=x+jd$,
+using its nondegenerate form, for every pair
+$m,m'=m c_j/c_i$ in the support,
+\begin{equation}\label{af:align}
+                 \|g_m(y_j)-g_{m'}(y_i)\|\le\tau/\sqrt S .
+\end{equation}
+\end{enumerate}
+Indeed on the good sites $\big|\|V_y\|^2-1\big|\le\tau^2$
+by Cauchy--Schwarz. On good pairs the inner product has modulus
+at most $\tau^2$. On a covered edge match terms using the smaller
+of the two coefficients for each pair in \eqref{af:align}.
+The summed error is at most $\tau$. The leftover coefficients
+on each side have squared sum at most $2/H$ by
+\eqref{af:folner} and $(\sqrt x-\sqrt y)^2\le|x-y|$.
+Their weighted vectors therefore have norm at most
+$\sqrt{2/H+\tau^2}$. Take $\tau$ small and $H$ large.
+After normalization the two vector tests follow, provided
+the extra sites discarded for degenerate forms number at most
+$\tau n$. We can for instance take $2\tau<\alpha$ and
+$4(\tau+2\sqrt{2/H+\tau^2})<\alpha$.
+
+\subsection{Exact restriction with growing parameters}
+
+For a form with $c_i=0$, necessarily $a\ne0$ and $a y_i\in\mathcal Z$.
+All such sites together number at most $J(2B+1)^R=o(n)$ by
+\eqref{af:budget} for small $c$. Discard them.
+Take $A=\lceil 100 S^2/(\tau\zeta^2)\rceil$ and $q_m=q m$.
+Writing $\|\cdot\|_{\mathbb T}$ for distance to an integer, require
+\begin{equation}\label{af:dir}
+ \|q m c_i^{-1}z_u/P\|_{\mathbb T}
+       \le \tau/(10 k A B\sqrt S)
+\end{equation}
+for every product, every generator and every index in a
+nondegenerate form. Condition \eqref{af:align} follows from
+\eqref{af:id} by the triangle inequality and $|e(t)-1|\le
+2\pi\|t\|_{\mathbb T}$. Partition the circle in each of these
+at most $kJSR$ tests into intervals of length at most the
+right side, using the ceiling of its reciprocal. Subtract
+one residue from all residues in a largest common box. This
+gives at least
+\[
+ P\exp\big(-C_{k,\tau}JSR(1+\log S+\log(1+B))\big)
+            \ \ge\ P n^{-1/4}
+\]
+distinct choices for $q$, on reducing $c$ in \eqref{af:budget}.
+
+To meet the inner product tests, exclude $q=0$ and residues with
+\[
+ |\widehat\mu_Y(q l m)|>\tfrac1A
+ \quad\text{or}\quad |\widehat\mu_Y(q l(m-m'))|>\tfrac1A
+ \quad(m\ne m',\ 1\le l<A).
+\]
+The frequency arguments here denote numerators modulo $P$,
+and the first test is used for all $m$. Since $A$ is polynomial
+in $\log n$ and $P$ is prime, Parseval bounds the number excluded
+by $1+O(S^2 A^3 P/n)=o(P n^{-1/4})$.
+For a remaining $q$, expand the squared modulus of an inner
+product as a double sum over $l,l'$. For a single uniform
+vertex and $m\ne m'$ the diagonal contributes $1/A$ and the
+other terms at most $1/A$ in total. For an independent pair
+use the product of the two separate character means, even when
+$m=m'$. The same bound $2/A$ follows. Markov and a union bound
+give both inner product tests. This proves the exact assertion.
+
+\subsection{Real slopes and approximate restrictions}
+
+We use the following consequence of Section~\ref{smx:sec}.
+Given any fixed $\nu>0$, some $w>0$ suffices, uniformly in nonzero
+frequencies modulo $P$, that every arc of length $w$ captures
+at most $\nu n$ sites. Indeed apply \eqref{smx:thin} to $\nu n$
+sites and use the sum projection argument following that estimate.
+The sum of the sites in an arc takes at most $2wP+1$ possible
+values, whereas their free subset has sumset of size
+$\gg_{k,\eta,D',\nu}N$.
+
+Normalize the line equations to $au+bv=t$ with $a^2+b^2=1$.
+We may fix a list of real coefficient triples and prove a width
+depending on that list. The result is uniform by compactness.
+Otherwise there is a sequence $n\to\infty$, widths tending to
+zero and failing lists with $|t|\le3$, after replacing irrelevant
+lines. Take a convergent subsequence. Every covered pair is then
+within a vanishing error of a limiting equation. We use full
+lines and only test points in the square.
+
+If $c_i=0$, the phase $\{\xi y_i/P\}=\{u+i v\}$ is within
+$\epsilon/|a|$ modulo one of $t/a$. By the arc estimate, once
+$\epsilon$ is sufficiently small the union of the corresponding
+sets has size at most $\tau n$. For the remaining forms fix
+the real products as above. Choose $A$ large enough so that
+\[
+       \left|A^{-1}\sum_{l=1}^A e(l z)\right|\le\zeta
+\]
+except within a circular distance $w/2$ of zero, where $w$
+is obtained with $\nu=\tau/(2S^2)$. This follows by summing
+a geometric series. For any distinct nonzero $q_m$, the arc
+estimate for frequency $q_m-q_{m'}$, and for $q_m$ with $y'$
+fixed, gives both inner product tests.
+
+For each fixed real product $m$, choose an integer $p_m$
+approximating $M m$ for a single positive integer $M$.
+Require simultaneously
+\[
+ |M m-p_m|\le\epsilon_0,\qquad
+ \|M m (j-i)t/c_i\|_{\mathbb T}\le\epsilon_0
+\]
+for the finitely many products, nondegenerate forms and indices,
+where $\epsilon_0=\tau/(100 k A\sqrt S)$.
+Arbitrarily large such $M$ exist by partitioning the finite torus
+into small boxes and taking differences of integers visiting one
+box infinitely often. Choose one large enough that the $p_m$
+are distinct and nonzero, and put $q_m=p_m\xi\bmod P$.
+These are distinct and nonzero for sufficiently large $n$.
+
+For matched products $m'=m c_j/c_i$, the relevant phases differ,
+modulo one, by
+\[
+ p_m(u+jv)-p_{m'}(u+iv)
+       =\frac{M m(j-i)}{c_i}(a u+b v)+O(2k\epsilon_0).
+\]
+Using $u+jv$ before taking fractional parts is legitimate because
+$p_m$ is an integer. The distance to an integer is at most
+$(2k+1)\epsilon_0+\epsilon M |m(j-i)/c_i|$. Decrease $\epsilon$
+after choosing $M$, so that the last term is at most $\epsilon_0$
+for all tests. This proves \eqref{af:align}, completing the proof
+of Theorem~\ref{af:main}.
+
+\subsection{One induced matching resisting all the tests}
+
+Suppose now that \eqref{af:cut} holds and that $\mathcal H$ is the full induced family on $Y$,
+$\Delta(Y)\le D$, $n\ge\eta r_k(N)$. There is an induced matching
+of size $\gg_{k,D,\lambda} n$ with $\gg_{k,D,\lambda} n$ edges
+outside \emph{each} of the exact covers simultaneously, for
+all the indicated primes. The same matching works for every
+fixed $J$ in the approximate assertion as $N\to\infty$, with
+a sufficiently small fixed positive width for that $J$.
+
+To prove this, join edges in a conflict graph if they meet or
+if a third edge meets both. The maximum graph degree is bounded
+by a constant $C=C(k,D)$. Mark edges independently with
+probability $1/(2+C)$, retaining those marked with no marked
+neighbor. This is an induced matching, since a third edge in
+its union would meet two retained edges. Each edge has retention
+probability at least $p>0$ depending only on $C$. For any fixed
+family of $\delta n$ or more edges, the probability of retaining
+fewer than $p\delta n/2$ of them is $\exp(-\Omega_{k,D,\lambda}(n))$.
+Indeed changing one mark affects at most $C+1$ terms in the
+count, so the bounded differences inequality applies.
+
+There are $\exp(o(n))$ exact tests, since $N=n^{1+o(1)}$ and
+the parameters have $O((\log n)^2)$ bits by \eqref{af:budget}.
+At fixed $J$, for the approximate tests use a finite net for
+the normalized lines and half the width in the conclusion.
+Choose the net so that each narrower strip is contained, inside
+the square, in a full-width test strip. This adds only a constant
+times $O(N^2)$ tests for each $J$, including all primes and
+frequencies. Union bound and then diagonalize with the maximum
+tested $J$ tending to infinity sufficiently slowly. The empty
+test can be included, or the lower bound on size follows directly
+from a single test.
+
+In particular every fixed nonzero integer projection $a x+b d$
+of a uniformly chosen edge of this matching has all nontrivial
+Fourier moduli modulo these primes bounded away from one.
+For any arc of small fixed width the preimage in the square lies
+in a union of $O(1+|a|+|b|)$ thin strips. Apply the conclusion
+to an arc about the direction of the mean. This applies to the
+step alone, a projection for which a bound on the number of
+occurrences of each vertex would not suffice.
+
+\paragraph{Use in the adaptive test.}
+A remainder $Y$ in the bounded-degree obstruction of the adaptive
+interval criterion has $n\le (D+1) r_k(N)$ by greedy coloring,
+and $n>\gamma_0 r_k(N)$ for the fixed cut parameter $\gamma_0$
+there. Hence \eqref{af:cut} holds with a possibly smaller
+$\lambda$ depending only on $D,\gamma_0$. Such a remainder
+must carry the simultaneous induced matching just described.
+Excluding these matchings for full-size remainders would suffice
+for the adaptive statistic. Excluding matchings is a separate
+arithmetic question. Expansion is used in the proof above
+and is not deduced from the frequency estimates.

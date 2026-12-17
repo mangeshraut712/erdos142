@@ -1,0 +1,18 @@
+Nat.ModEq.mul_left' {n a b : ℕ} (c : ℕ) (h : a ≡ b [MOD n]) : c * a ≡ c * b [MOD c * n]
+Nat.ModEq.add_left {n a b : ℕ} (c : ℕ) (h : a ≡ b [MOD n]) : c + a ≡ c + b [MOD n]
+Nat.ModEq.refl {n : ℕ} (a : ℕ) : a ≡ a [MOD n]
+Nat.ModEq.mul_left {n a b : ℕ} (c : ℕ) (h : a ≡ b [MOD n]) : c * a ≡ c * b [MOD n]
+Nat.mod_mul_right_mod (a b c : ℕ) : a % (b * c) % b = a % b
+Nat.mod_mul_right_div_self (m n k : ℕ) : m % (n * k) / n = m / n % k
+Nat.div_div_eq_div_mul (m n k : ℕ) : m / n / k = m / (n * k)
+Nat.mul_div_cancel_left (m : ℕ) {n : ℕ} (H : 0 < n) : n * m / n = m
+Nat.mul_mod_right (m n : ℕ) : m * n % m = 0
+Nat.mul_mod_left (m n : ℕ) : m * n % n = 0
+Nat.add_mul_mod_self_left (x y z : ℕ) : (x + y * z) % y = x % y
+Nat.add_mul_mod_self_right (x y z : ℕ) : (x + y * z) % z = x % z
+Nat.log (b n : ℕ) : ℕ
+Nat.pow_log_le_self (b : ℕ) {x : ℕ} (hx : x ≠ 0) : b ^ Nat.log b x ≤ x
+Nat.lt_pow_succ_log_self {b : ℕ} (hb : 1 < b) (x : ℕ) : x < b ^ (Nat.log b x).succ
+Nat.pow_lt_pow_right {a m n : ℕ} (ha : 1 < a) (h : m < n) : a ^ m < a ^ n
+Nat.pow_lt_pow_of_lt {a n m : ℕ} (h : 1 < a) (w : n < m) : a ^ n < a ^ m
+Nat.pow_lt_pow_iff_right {a n m : ℕ} (h : 1 < a) : a ^ n < a ^ m ↔ n < m

@@ -1,0 +1,413 @@
+\section{Dispersion after a power of a logarithm}
+\label{ps:sec}
+
+We now sharpen the estimate for repeated sums. The proof uses
+two frequencies chosen with a large difference entropy. We add
+several independent pairs of frequencies and subsequently change
+their joint law. We control the entropy lost at each step by
+comparing with a single weighted law on a binary tree.
+
+Keep the dual group $\Omega$, probability Haar measure, parameters
+$k,N,L,J$ and class of summand laws in
+Sections~\ref{smx:sec} and~\ref{sec:spectral-bridge}. In particular
+$J\ge1$ and the group in which the summands take values is
+$\mathbb Z$ or $\mathbb Z/P\mathbb Z$, $P\ge2N-1$. Write
+\[
+ \theta=\log_2(4/3),\qquad
+ \kappa=1/\theta=\frac{\log 2}{\log(4/3)}<2.410,\qquad
+ T(u)=(\log(2+u))^\kappa\qquad(u\ge0).
+\]
+The numerical inequality follows from
+$2^{100}<(4/3)^{241}$.
+
+\begin{theorem}\label{ps:main}
+Let $\mu$ be one of the summand laws, with
+$\Gamma_a=\{|\widehat\mu|\ge e^{-a}\}$ and
+$m(a)=\log(N|\Gamma_a|)$. For every $a\ge0$ and integer $j\ge1$,
+\begin{equation}\label{ps:spec}
+ m(a)\ll_k J+2^{-j}L+a j^\kappa.
+\end{equation}
+One may take $j=\lceil\log_2(2+L)\rceil$, giving
+$m(a)\ll_k J+aT(L)$. For $s$ summands with common bound $J$,
+\begin{equation}\label{ps:mom}
+ \log\big(N\|\mu_1*\cdots*\mu_s\|_2^2\big)
+       \ll_k J+2^{-j}L
+               \qquad (s\ge C_k j^\kappa).
+\end{equation}
+These conclusions include the affine mixtures in
+Section~\ref{smx:sec}. An equivalent form of the moment bound is
+$O_k(J+L\exp(-c_k s^\theta))$.
+\end{theorem}
+
+Only the single-law case with support in $[0,N)$ will be used
+in the proof of the main recurrence. For this case it is enough
+that $m(a)\le L+J+2a$ by Parseval and that the weighted
+inequality~\eqref{se:weighted} hold for every spectral level, with
+the implied constant independent of the level. The latter also
+gives the information inequality~\eqref{sb:info}.
+The proof for mixtures below will use the former inequality for
+the original components and no regularity of the mixed transforms.
+
+\subsection{The choice of two frequencies}
+
+Work for now with a single such law and $a\ge1$. Assume the
+level has positive measure, as the estimate is automatic otherwise.
+Set $b=2a+3$ and $K=J+a$. All constants below may depend on $k$.
+An expression $e^{-O_k(K)}$ used in a lower bound means that a
+sufficiently large constant in the exponent is allowed.
+
+Partition the frequency circle into equal half-open intervals
+of length $1/M_0$ where $M_0=\lceil 100Ne^a\rceil$. Intersect with
+the dual in the cyclic case. When $P<M_0$ use singleton cells
+instead. Let $G$ be the union of cells that meet $\Gamma_a$,
+and let
+\[
+                   \nu=|G|,\qquad M=\log(N\nu).
+\]
+Then
+\begin{equation}\label{ps:spread}
+ \Gamma_a\subseteq G\subseteq\Gamma_{a+1},\qquad
+           |G-G|\ll N e^a\nu^2 .
+\end{equation}
+Indeed the Fourier transform is $2\pi N$-Lipschitz in a circle
+coordinate. When using the intervals each cell has mass at least
+$1/(2M_0)$ and two cells have difference mass at most $4/M_0$.
+When using singletons the upper bound is $P\nu^2$.
+
+Choose independent uniform $x\in G$, $v\in -G$. Then
+$\Pr(x+v\in\Gamma_b)\ge e^{-O(K)}$. To see this choose
+unit phases aligning the coefficients on $G$ and integrate the
+squared modulus of the normalized Fourier polynomial against
+$\mu$. Its mean is at least $e^{-2a-2}$ by Jensen, and at most
+$\mathbb E|\widehat\mu(x+v)|$ by expansion. The assertion follows
+by discarding the part below $e^{-b}$. Thus there is a set
+$V\subseteq-G$ of measure at least $\nu e^{-O(K)}$ such that
+for every $v\in V$,
+\[
+       T_v=\{x\in G:x+v\in\Gamma_b\},
+            \qquad |T_v|\ge \nu e^{-O(K)} .
+\]
+Write $r_v=\mathbf1_{T_v}*\mathbf1_{-T_v}$ on $\Omega$.
+There are constants $c_1,c_2>0$ depending only on $k$ such that
+for every $v\in V$ a proportion at least $\rho=e^{-c_2 K}$ of
+$z=(x,x')\in G^2$ satisfy
+\begin{equation}\label{ps:pair}
+     x,x'\in T_v,\qquad r_v(x-x')\le e^{c_1 K}/N .
+\end{equation}
+Indeed use $h=\mathbf1_{T_v}$ and $w=\sqrt{r_v}+\epsilon$
+in~\eqref{se:weighted} at level $a+1$, then let $\epsilon$
+decrease to zero. We obtain
+$\int\sqrt{r_v}\ge e^{-O_k(K)}\sqrt N\,\nu^2$.
+The part above the cutoff in \eqref{ps:pair} contributes at most
+$e^{-c_1 K/2}\sqrt N\,\nu^2$, since $\int r_v\le\nu^2$.
+Take $c_1$ sufficiently large. Cauchy--Schwarz on the remaining
+part of $G-G$ and~\eqref{ps:spread} give
+$\int_{\{r_v\le e^{c_1 K}/N\}} r_v\ge\rho\nu^2$.
+This use of the size of $G-G$ keeps the constants independent
+of $P/N$ even for arbitrarily large moduli.
+
+For $z\in G^2$ write $S_z\subseteq V$ for the set of $v$ for
+which~\eqref{ps:pair} holds. For \emph{any} probability $\pi$
+on $V$ let
+\[
+           w(z)=\pi(S_z),\qquad
+           \mathcal Z=\{z\in G^2:w(z)\ge\rho/2\}.
+\]
+The mean of $w$ on $G^2$ is at least $\rho$, so
+$|\mathcal Z|\ge \rho\nu^2/2$. Set $Z=(X,X')$ uniform on
+$\mathcal Z$, and $D=X-X'$. Then
+\begin{equation}\label{ps:diff}
+             h_N(D)\ge 2M-O_k(K).
+\end{equation}
+In fact $\mathbf1_{\mathcal Z}\le 2w/\rho$. At each fixed
+difference $d$, integrating the two membership conditions in
+\eqref{ps:pair} along that difference gives $r_v(d)$ if the
+cutoff holds, and zero otherwise. Fubini thus bounds the density
+of $D$ by $4e^{c_1 K}/(\rho^2 N\nu^2)$. We use
+$h_N(D)=\log N-\int p_D\log p_D$ as in the preceding section.
+All sets and kernels here are measurable, for instance $r_v(d)$
+is the integral of two jointly measurable indicators.
+
+\subsection{A common law on the leaves}
+
+Fix $r\ge1$, $n=2^r$. Start with $2n$ independent uniform
+variables $A_i,A'_i$ on $V$, $1\le i\le n$. Denote their
+original joint law by $Q_*$ and put
+\[
+ B_i=A_i-A_i',\qquad
+ B_I=\sum_{i\in I}B_i,\qquad
+ \phi(\xi)=|\widehat\mu(\xi)|^2 .
+\]
+Use all dyadic intervals of $\{1,\ldots,n\}$, that is, consecutive
+blocks of size $2^j$ starting at $1$ plus a multiple of $2^j$,
+with $0\le j\le r$. Tilt $Q_*$ by $\prod_I\phi(B_I)$ and
+normalize to obtain $Q$. We give bounds on this normalizer
+and on all partial normalizers.
+
+For a node of size $2^j$ take its subtree law, formed by tilting
+only by factors in that subtree. Equivalently, at $j\ge1$
+start with two independent tilted children and tilt their
+product by the single factor at the node. At $j=0$ start
+with an independent pair. The successive one-node normalizers
+satisfy
+\begin{equation}\label{ps:norm}
+          Z_j^*\ge \exp(-C_k\,2^jK).
+\end{equation}
+For the first, some $x\in G$ has $x+v\in\Gamma_b$ on at least
+a $\rho$ fraction of $V$, by \eqref{ps:pair} and averaging.
+Write $\lambda=\mu*\widetilde\mu$ on the physical group, so
+$\phi$ is its Fourier transform. By Cauchy--Schwarz in $\lambda$,
+\[
+ \mathbb E\phi(A_i-A'_i)=
+    \sum_y\lambda(y)\left|\mathbb E e(y A_i)\right|^2
+      \ge\left|\mathbb E\phi(x+A_i)\right|^2
+      \ge \rho^2 e^{-4b}.
+\]
+Tilting by a nonnegative variable only increases its mean.
+The tilted child sum has symmetric law by swapping its
+unprimed and primed inputs. Its Fourier coefficients are
+real, so averaging their squares against $\lambda$
+and using Jensen gives $Z_j^*\ge(Z_{j-1}^*)^2$.
+This proves \eqref{ps:norm}.
+
+There is a further comparison for any measurable $S\subseteq V$,
+\begin{equation}\label{ps:mark}
+ Q(\text{all }2n\text{ inputs in }S)
+                         \ge Q(A_1\in S)^{2n}.
+\end{equation}
+Here is the multilinear inequality giving this fact. Mark
+each individual input by a bounded nonnegative function of
+that input. For a node $I$, let $R_I(y)$ denote the expectation
+under the original product law of all marks below it, times
+its subtree factors and $e(y B_I)$. For a single input use
+just its mark and a character with its prescribed sign. For
+two children $C,D'$ one has
+\[
+       R_I(y)=\sum_z\lambda(z) R_C(y+z)R_{D'}(y+z).
+\]
+This identity includes the two individual inputs at a leaf.
+Write $R_I[f]$ for using the same mark $f$ everywhere.
+For common marks the responses of the two individual inputs
+are conjugate, and at every subsequent merge the two
+responses are identical and real nonnegative.
+Consequently for a node with $u=2|I|$ individual inputs,
+\[
+             |R_I(y)|\le\prod_{i=1}^u R_I[f_i](y)^{1/u}.
+\]
+At $u=2$ this is Cauchy--Schwarz. Inductively apply the
+child bounds and then H\"older in $\lambda$ with all $u$
+exponents equal to $u$. Each resulting expectation integrates
+the square of a common-mark child response and gives the
+corresponding parent response. Taking $y=0$, one mark
+$\mathbf1_S$ and all others one, and dividing by the total
+normalizer proves \eqref{ps:mark}.
+
+\subsection{Entropy bookkeeping on the subtrees}
+
+Now take $\pi$ to be the $Q$-marginal of $A_1$ and choose
+$Z,D$ as in~\eqref{ps:diff}. Conditional on $Z=z$ use $Q$
+restricted to all inputs in $S_z$ and renormalized. Denote
+the resulting joint law by $\mathbb P$. Every such conditioning
+event has $Q$-probability at least $(\rho/2)^{2n}$
+by~\eqref{ps:mark}. All density comparisons below are for
+this joint law. In particular every leaf satisfies
+\[
+                 X+A_i,\ X'+A'_i\ \in\Gamma_b .
+\]
+
+Write $\ell=-\log\phi$. For $0\le j\le r$ let $Q_{<j}$
+be the original law tilted by just the factors at sizes
+strictly below $2^j$, and normalized. Thus $Q_{<0}=Q_*$,
+and $Q_{<j}$ is a product over subtrees of size $2^{j-1}$
+for $j\ge1$. With $P_Z$ the marginal of $Z$, we have
+\begin{equation}\label{ps:kl}
+ \begin{split}
+ D_{\rm KL}(\mathbb P\Vert P_Z\times Q_{<j})
+    +\sum_{I:\,|I|\ge 2^j}\mathbb E\,\ell(B_I)
+          &\le C_k n(r-j+1)K=:R_j .
+ \end{split}
+\end{equation}
+Indeed, the log density ratio on the retained event is the
+negative log conditional normalizer for that event, plus
+$\sum_{l=j}^r (n/2^l)(-\log Z_l^*)-\sum_{|I|\ge2^j}\ell(B_I)$.
+Use \eqref{ps:norm}. All terms with a log of a vanishing
+factor have zero probability. The relative entropy identity
+is finite since each density ratio is bounded above and
+$x\log x$ is bounded below.
+
+For each $I$ put
+\[
+      i_I=I(D;D+B_I),\qquad
+      \Delta_I=h_N(D\mid D+B_I)=h_N(D)-i_I .
+\]
+At level $j$ let $\overline\Delta_j$ be the average over all
+$|I|=2^j$. The leaf bound is
+\begin{equation}\label{ps:leaf}
+ \overline\Delta_0\ge h_N(D)-2(m(b)-M)-O_k((r+1)K).
+\end{equation}
+In detail, for a leaf let $d_i$ be the expected relative
+entropy of $(A_i,A'_i)$ given $Z$ from two independent uniform
+points of $V$. Superadditivity of relative entropy to a
+product reference, applied conditionally, gives
+$\sum_i d_i\le R_0$. The information between $D$ and $D+B_i$
+is at most that between $Z$ and $(X+A_i,X'+A'_i)$.
+The last pair has entropy at most $2\log|\Gamma_b|$ relative
+to product Haar measure. Given $Z$ its entropy is precisely
+$2\log |V|-d_i$ after averaging. As
+$|V|\ge \nu e^{-O_k(K)}$, this proves~\eqref{ps:leaf}.
+
+We next show for $1\le j\le r$ that
+\begin{equation}\label{ps:down}
+ \overline\Delta_{j-1}\le \tfrac34\overline\Delta_j
+                       +C_k 2^j(r-j+2)K .
+\end{equation}
+Take a node $I$ with children $I_1,I_2$. Set
+$U=B_{I_1}$, $V'=B_{I_2}$ and $W=D+U+V'$.
+Apply \eqref{sb:info} with slot $-D$, supporting variable
+$U$ and side information $W$. The supporting variable need
+not be at a fixed level. First condition also on the
+nonnegative integer $R=\lceil\ell(U)/2\rceil$, so
+$U\in\Gamma_R$ almost surely. Removing this extra conditioning
+costs at most $3H(R)$, since $R$ is a function of $U$, and
+\[
+       H(R)\le(1+\mathbb ER)\log2
+\]
+by comparison with the geometric law of masses $2^{-l-1}$.
+Thus
+\begin{equation}\label{ps:cond}
+ \Delta_I\le 2I(D;U\mid W)+2I(D;D+U\mid W)
+                    +O_k(J+\mathbb E\ell(U)).
+\end{equation}
+For the continuous dual, the laws of $(D,U,V')$ have bounded
+joint densities. This follows by using one input in each of
+the three disjoint groups as the sum coordinate, an invertible
+change preserving Haar measure. The same holds after the change
+to $(D,U,W)$. For almost every conditioning value of positive
+density, dividing by its density gives a bounded conditional
+density. Thus \eqref{sb:info} applies on each fiber. The
+unconditioned entropy identities are finite by boundedness,
+and the extra integer conditioning costs at most its finite
+entropy.
+
+The pairs $(U,W)$ and $(U,D+V')$ determine one another.
+The pairs $(D+U,W)$ and $(D+U,V')$ do as well. The chain
+rule therefore gives the exact identities
+\begin{align*}
+ I(D;U\mid W)&= i_{I_2}-i_I+I(D;U\mid D+V'),\\
+ I(D;D+U\mid W)&= i_{I_1}-i_I+I(D;V'\mid D+U).
+\end{align*}
+Each final term is bounded by the relative entropy of the
+joint law of $(D,U,V')$ from the product of its three
+marginals. Denote this last quantity by $c_I$. Substitution
+into~\eqref{ps:cond} and cancellation give
+\[
+             2\Delta_{I_1}+2\Delta_{I_2}
+               \le 3\Delta_I+4c_I+O_k(J+\mathbb E\ell(U)).
+\]
+
+At a fixed level $j$, $\sum c_I\le R_j$. In fact
+$Q_{<j}$ is independent across the child subtrees. Apply
+conditional relative entropy superadditivity given $Z$,
+grouping two children at a time. For each pair of children
+the resulting term bounds $c_I$ by data processing and the
+fact that the product of the marginals minimizes divergence
+among product references. The common $Z$ is conditioned
+on once and introduces no factor for the number of nodes.
+Also $\sum\mathbb E\ell(U)\le R_{j-1}$ by \eqref{ps:kl}.
+Averaging the last display proves~\eqref{ps:down}.
+
+Set $q=(3/4)^r=n^{-\theta}$. At the root use
+$\overline\Delta_r\le h_N(D)$. Iterating \eqref{ps:down}
+gives
+\[
+ \overline\Delta_0\le q h_N(D)+O_k((3/2)^r K),
+\]
+since $\sum_{j=1}^r (3/4)^{j-1}2^j(r-j+2)\ll (3/2)^r$.
+Together with \eqref{ps:leaf} and~\eqref{ps:diff} this yields
+\[
+   2(1-q)M\le (1-q)h_N(D)+O_k(K)
+     \le 2(m(b)-M)+O_k((3/2)^r K).
+\]
+We have proved the recurrence
+\begin{equation}\label{ps:rec}
+ (2-(3/4)^r)m(a)\le
+            m(2a+3)+C_k(3/2)^r(J+a)
+                \qquad(a\ge1,\ r\in\mathbb Z_{\ge1}).
+\end{equation}
+In particular the estimate required only a lower bound on
+the difference entropy in~\eqref{ps:diff}.
+
+\subsection{The logarithmic exponent}
+
+Fix the horizon $j\ge1$, and for step $1\le i\le j$ take
+$r_i$ the least positive integer satisfying
+\[
+               (4/3)^{r_i}\ge\min(i^2,j).
+\]
+Then $\sum_{i=1}^j(3/4)^{r_i}\ll1$, so the product of the
+first $v$ factors $(2-(3/4)^{r_i})^{-1}$ is $O(2^{-v})$,
+uniformly up to $v=j$. Further,
+\[
+        (3/2)^{r_i}\ll\min(i^2,j)^{\kappa-1}.
+\]
+The level at step $i$ is $2^{i-1}(a+3)-3$. In the iteration
+of \eqref{ps:rec} the terms in $J$ thus sum to $O_k(J)$
+by geometric weighting against a fixed power of $i$.
+The terms in the level sum to $O_k(a j^\kappa)$ for $a\ge1$.
+The terminal term is at most
+$O(2^{-j}(L+J)+a)$ by Parseval. This proves \eqref{ps:spec}
+for $a\ge1$. For $0<a<1$ use \eqref{sb:rec} once with
+$\epsilon=1$ and the smallest even $t\ge1/a$. The new level
+$2ta$ is in $[2,6]$, and $2/(t+1)\le2a$. This gives the same
+estimate with the factor $a$ even for these small levels.
+The case $a=0$ follows by passage down to zero.
+
+As in the proof of \eqref{sb:mom}, integrate the levels
+against $2s e^{-2sa}$ to get \eqref{ps:mom} for each component.
+Invertible affine changes preserve this moment. Mixtures
+follow by convexity, and products of different transforms
+by H\"older. Finally \eqref{ps:spec} for any such mixture
+follows by bounding the measure of its level using
+\eqref{ps:mom} at $s=\lceil C_k j^\kappa\rceil$.
+For fixed bounded $s$ the atom and contraction estimates
+give the stated stretched exponential version after an
+increase of the constant. This proves Theorem~\ref{ps:main}.
+
+\subsection{Consequences at every length}
+
+With $P=2N+1$ and the size hypothesis of \eqref{pf:mix},
+including maximizers, the pointwise relative error is
+$\le e^{-c_{k,\kappa_0}s}$ once $s\ge C_{k,\kappa_0}T(L)$.
+Here $\kappa_0$ denotes the fixed positive excess in that
+hypothesis. Under the prime and size hypotheses of
+\eqref{smx:full}, the same inversion gives
+\[
+  \max_z|P(\mu_1*\cdots*\mu_s)(z)-1|
+      \le \exp(-s e^{-C_k J})
+         \quad (s\ge C_k T(L)+\exp(C_k J)).
+\]
+Use the uniform single-character gap on half the factors
+and~\eqref{ps:mom} on the rest, as in the preceding sections.
+
+At the proposed threshold $e_k(Y)\le C r_k(N)b^{4(k-1)}$,
+$|Y|\ge(1+\eta)r_k(N)$, $b=\lceil\log_2(2N)\rceil$, every
+fixed positive fraction has the stated error on primes after $\exp(O_{k,C,\eta,\delta}((\log(2b))^\gamma))$
+summands, where $\delta$ is the fraction. For bounded average
+degree at any fixed positive fraction of $r_k(N)$ even the
+$O(T(L))$ length suffices.
+
+Finally, for the unweighted law of $Y$ and the arbitrary
+set $B$ in \eqref{smx:asym}, let $R=\log(N/|B|)\ge C_k J$.
+The mixed collision estimate becomes
+\begin{equation}\label{ps:asym}
+       \frac{E(Y,B)}{|Y|^2 |B|}
+           \le\exp\left(-\frac{c_k R}{T(L/R)}\right).
+\end{equation}
+Indeed take $j=\lceil\log_2(2+L/R)\rceil+c$ with $c$ a
+sufficiently large constant. With
+$s=\lceil C_k j^\kappa\rceil$ the log moment in
+\eqref{ps:mom} is then at most $R/2$. Jensen as in
+\eqref{smx:asym} gives \eqref{ps:asym}. Although these
+estimates hold uniformly in the interval length, they
+neither force the signed three-term correlation nor remove
+the exceptional lengths in the small-set count.

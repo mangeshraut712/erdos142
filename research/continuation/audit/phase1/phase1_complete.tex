@@ -1,0 +1,40 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{theorem}[lemma]{Theorem}
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{.2em}{2.1em}}
+\makeatother
+\title{Progressions, entropy and exceptional lengths\\
+  \large Independent calculations and proof checks}
+\author{Private research supplement on Erd\H{o}s problem 142}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+These notes distinguish the public reciprocal-sum argument from
+questions about interval extrema. We give an alternative digit proof
+of a previously derived upper estimate, quantitative counts on
+grids, restrictions on possible methods, and bounds for repeated
+sums and their spectra. The statements are organized by topic.
+Parameters and notation are local to the indicated arguments. The
+prediction and Gaussian sections include the five cited inputs of the
+main private study to make that chain of estimates readable in order.
+
+The estimates below do not establish a full-sequence asymptotic
+equivalent or the proposed divergence for the number of progressions
+at fixed excess over the extremum. Proof checks on individual finite
+or analytic steps must be distinguished from a formal verification of
+a whole argument. The public results in the opening part belong to
+their cited authors.
+
+\clearpage
+\tableofcontents
+\input{phase1_list}
+\end{document}

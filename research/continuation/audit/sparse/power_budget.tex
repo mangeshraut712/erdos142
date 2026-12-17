@@ -1,0 +1,208 @@
+% Private fragment. May follow the quadratic and sample estimator sections.
+\section{A polynomial test at just the original scale}
+\label{sec:power-budget}
+
+There is a second polynomial test in which the degree of the polynomial
+varies and the scale of the edge cost stays fixed. It addresses accuracy
+of the original stopping statistic without requiring divergence.
+For an integer $d\ge1$ put
+\[
+ Q_d(z)=d\sum_x z_x(1-z_x^{1/d}),\qquad
+ D_{G,d}(V)=\max\{s(z):z_x\ge0,\ \mathcal P(z)\le GQ_d(z)\},
+ \qquad G=g^{k-1}.
+\]
+Substituting $z_x=u_x^d$ with $u_x\ge0$ gives polynomials of
+degree at most $kd$ and integer coefficients for integer $g$.
+In particular $D_{G,1}=D_G$. The letter $Q$ without subscript
+will still denote the capped quadratic maximum.
+For $z>0$, convexity of the exponential implies that
+$d(1-z^{1/d})$ increases to $-\log z$.
+Consequently the maxima are increasing in $d$, bounded above by
+$U_g$, and attained by compactness as for the entropy budget.
+
+\paragraph{Uniform comparison.}
+For each fixed $k\ge3$ there is $C_k<\infty$ such that on every
+nonempty finite set of integers with its progression edges, for all
+$g\ge2$ and $d\ge1$,
+\begin{equation}\label{pb:sandwich}
+ e^{-C_k/d} U_g(V)\le D_{G,d}(V)\le U_g(V).
+\end{equation}
+In particular for $g\to\infty$, $g=o(r)$ on $[N]$, the following
+are equivalent:
+\begin{enumerate}
+\item $F_g\sim r$.
+\item $D_{G,d}/Q\to1$ for every fixed positive integer $d$.
+\item $D_{G,d}/Q\to1$ for one choice of integers $d=d(N)\to\infty$.
+\end{enumerate}
+The last test then holds for every such choice. All implications
+apply on any prescribed sequence of lengths.
+
+\paragraph{Proof.}
+Write $S=U_g$, take its optimizer $z=Sp$,
+$W=\mathcal P(z)/(GS)$ and $h=k-1$.
+The stationary identity and the arithmetic bin estimates give
+\begin{equation}\label{pb:moments}
+ W\ll_k1,\qquad \max_x z_x\ll_k1,\qquad
+ \sum_{x:z_x>0} z_x(\log z_x)^2\ll_k S.
+\end{equation}
+Indeed those estimates use the baseline degree $\lfloor g^h\rfloor$
+and apply for $g\ge2$ with $S/g$ a real parameter. For the last
+bound, sum $(t+1)^2$ times the bin masses on $e^{-t-1}\le z_x<e^{-t}$,
+$t\ge0$, then use the maximum bound above one.
+Taylor's formula gives
+\[
+ 0\le -\log z-d(1-z^{1/d})
+ \le \frac{(\log z)^2}{2d}\max(1,z^{1/d})\qquad(z>0).
+\]
+Since the optimizer meets the entropy budget with equality, this yields
+$Q_d(z)\ge S(W-C_k/d)$. Put $a=e^{-C_k/d}$. Then
+\begin{align*}
+ a^{-1}Q_d(az)
+ &=a^{1/d}Q_d(z)+d(1-a^{1/d})S\\
+ &\ge a^{1/d}WS\ge a^h WS=a^{-1}\mathcal P(az)/G,
+\end{align*}
+using $d(a^{-1/d}-1)\ge C_k/d$ and $h\ge1/d$.
+This proves \eqref{pb:sandwich}. By the quadratic comparison and
+the matching tuple estimate, $F_g\sim r$ is equivalent to
+$U_g/Q\to1$. For $G\ge1$, $Q\le D_{G,1}\le D_{G,d}$.
+Thus the first test implies both later tests. The second gives
+$\limsup U_g/Q\le e^{C_k/d}$ for each fixed $d$, and then we may
+send $d$ to infinity. The third gives the same result directly.
+
+
+\subsection{A rational algorithm for the entropy budget}
+
+Take $g\ge2$ an integer, $L=\lceil\log_2(2g)\rceil$ and $d=L$.
+The short-list method for the quadratic estimator extends to
+$D_{G,d}$. It gives a rational value $Y_g$ and a rational feasible
+vector for the entropy budget with that mass, such that
+\begin{equation}\label{pb:algorithm}
+ (1-L^{-1+o(1)})U_g(V)\le Y_g(V)\le U_g(V)
+\end{equation}
+uniformly over the same integer sets as $g\to\infty$.
+Up to factors polynomial in input bit length, the cost in bit operations
+is at most $\exp(O_k(U_g(V)L^{18}/g))$.
+In particular for $[N]$ at $g=b^4$ the work is at most
+$\exp(rg^{-1+o(1)})$. This approximates a relaxation at all lengths.
+The assertion $Y_g\sim r$ there still requires the accuracy of $F_g$.
+
+\paragraph{Recovery rule.}
+Write $S=D_{G,d}$. For a trial $w$ with nonnegative entries put
+\[
+ R_d(w)=\sum_x w_x^{1+1/d}+\mathcal P(w)/(dG),
+ \qquad a_d(w)=\min\{1,(s(w)/R_d(w))^d\}
+\]
+if $s(w)>0$, taking $a_d(0)=0$. Then $a_d(w)w$ is feasible
+since $R_d(aw)\le a^{1+1/d}R_d(w)$ for $0\le a\le1$.
+In the algorithm $w_x$ is a $d$th power of a known nonnegative
+rational, so the score $a_d(w)s(w)$ uses rational operations alone.
+
+On any nonempty induced piece a maximizing $z$ satisfies
+$R_d(z)=s(z)$, and minimizes $R_d$ at this mass by the small
+dilation argument. Put $W=\mathcal P(z)/(G s(z))$ and
+$b_x=G^{-1}\partial_x\mathcal P(z)$. The derivatives of $dR_d$
+on positive sites have a common value $\lambda$.
+On a zero site the right derivative is at least $\lambda$.
+Multiplying by $z_x$ and summing gives
+\begin{equation}\label{pb:station}
+ \lambda=d+1+(k-1-1/d)W,\qquad
+ z_x=\left(\frac{(\lambda-b_x)_+}{d+1}\right)^d .
+\end{equation}
+
+Uniformly in the piece, $W=O_k(1)$.
+For this step write $S'=s(z)$ and $p=z/S'$ on the piece.
+The needed baseline bound is
+$M_{\lfloor G\rfloor}\le kS'/(k-1)$, which follows from
+the degree comparison for $D_{G,1}$ and monotonicity in $d$.
+For $t\ge0$ integral the bin $B_t=\{x:e^{-t-1}\le z_x<e^{-t}\}$
+has at most $W S' G e^{k(t+1)}$ edges.
+If $|B_t|\ge S'$, deleting vertices above degree
+$\lceil2k(1+W)G e^{k(t+1)}\rceil$ leaves at least half the bin.
+Degree dilation from the baseline therefore gives
+\[
+ p(B_t)\le C_k\exp(-t+C_k\sqrt{1+t+\log(1+W)}),
+\]
+also valid for $|B_t|<S'$. Summing as in the entropy bin argument
+and using feasibility yields
+\[
+ W\le-\sum_{x:z_x>0}p_x\log z_x
+   \le\sum_{t\ge0}(t+1)p(B_t)\ll_k 1+\sqrt{\log(1+W)} .
+\]
+Thus $\lambda=d+1+O_k(1)$ and $\max z_x=O_k(1)$ by
+\eqref{pb:station}.
+
+
+\paragraph{Algorithm and proof of accuracy.}
+Use the same tree as in the short-list method, with
+$D=(gL^6)^h$ and saturation fraction $L^{-2}$.
+Take $\rho=L^{16}/g$, with the same fallback if the shrinking
+tests fail or $\rho>1/k$.
+In each leaf $(E,B)$ enumerate all $T\subseteq B$ of size at most
+$\lceil4\rho |B|\rceil$, and use the link count
+\[
+ \widehat b_x=(\rho g)^{-h}
+       \#\{F\subseteq B:x\in F,\ F\setminus\{x\}\subseteq T\}.
+\]
+Use $\lambda'$ in $[d+1,2d+1]$ on the grid of step $L^{-8h}$.
+Take
+\[
+ w_x=\left(\frac{(\lambda'-\widehat b_x)_+}{d+1}\right)^d
+\]
+on $B$ and zero elsewhere, and keep the largest rescaled score
+and vector, also allowing a singleton. Use increasing order for ties.
+
+For the full-set optimizer $z$, $M_D\le S L^{o(1)}$ by the baseline
+bound and dilation. With the smaller saturation fraction the log
+leaf count is
+$\log K\le(S/g)L^{-3+o(1)}$. The independent sample at probabilities
+$z_x/(gL)$ is free with probability at least
+$\exp(-O_k(S/(gL^k)))$, by positive correlation of decreasing events,
+the uniform coordinate bound and $\mathcal P(z)=O_k(GS)$.
+Thus some leaf misses at most
+$gL\log K+O_k(S/L^{k-1})\le S L^{-2+o(1)}$ mass.
+Its exceptions $E$ cost at most $O_k(M_D/L^2)$ further mass.
+The restriction $w$ to $B$ has $R_d(w)\le S$, so its rescaled score
+is at least $S(s(w)/S)^{d+1}\ge S(1-L^{-1+o(1)})$.
+This explains the use of the smaller saturation fraction.
+
+For a fresh optimizer $z$ on this $B$ sample $T$ at probabilities
+$\rho z_x$. These are eventually legal and
+$\mathbb E|T|\le\rho |B|$. As in the quadratic method,
+$\mathbb E\widehat b_x=b_x$ and
+$\operatorname{Var}(\widehat b_x)\ll_k b_x L^{-16h}$
+by the bounded number of intersecting links at $x$.
+For large $g$ there is a grid point within $L^{-8h}$ of $\lambda$.
+For this point the map
+$v\mapsto (v_+/(d+1))^d$ and its Lipschitz constant are $O_k(1)$
+on $v\le\max(\lambda,\lambda')$.
+Moreover $b_x\ll_k D/G\ll_k L^{6h}$ by $\Delta(B)<D$.
+Using this last worst-case bound alone would lose a power in
+the final rescaling. Instead split at $b_x=4d+4$.
+Below this threshold the expected absolute error per site is
+$O_k(L^{1/2-8h})$ by the variance estimate. Above it the true
+entry vanishes, and a positive trial entry requires
+$\widehat b_x<b_x/2$. Chebyshev gives expected absolute error
+$O_k(L^{-16h})$ there. Markov's inequality on $|T|$ and the total
+absolute error gives a trial in the list with
+\[
+ \sum_{x\in B}|w_x-z_x|\ll_k |B| L^{1/2-8h}.
+\]
+By telescoping and the uniform coordinate bounds at the chosen
+grid point,
+\[
+ |R_d(w)-R_d(z)|\ll_k
+     (1+D/(dG))\sum_{x\in B}|w_x-z_x|
+     \ll_k |B|L^{-2h-1/2}.
+\]
+Since $|B|\le S L^{o(1)}$ and $R_d(z)=s(z)\ge S(1-L^{-1+o(1)})$,
+raising the score ratio to power $d=L$ still gives
+$a_d(w)s(w)\ge S(1-L^{-1+o(1)})$. Now use \eqref{pb:sandwich}.
+
+The enumeration of subsets and tree records obeys the same work
+bound as for the quadratic estimator, using $S\le U_g$. The grid
+and all bit lengths are polynomial in input size, including the
+additional powers $d=L$. In particular the trial coordinates have
+a common denominator before rescaling. For the interval work bound
+apply \eqref{pb:sandwich} at $d=1$ and the quadratic degree
+comparison followed by arithmetic dilation.
+

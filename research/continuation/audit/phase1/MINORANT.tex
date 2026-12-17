@@ -1,0 +1,33 @@
+\subsection{A uniform lower bound at individual sums}
+\label{ph:minorant}
+
+The total variation estimate does give a pointwise conclusion
+in one direction at this shorter length. With the same block
+size $B$ as in \eqref{ph:tvblock}, for every $m\ge1$ one has
+\begin{equation}\label{ph:loweruniform}
+         \min_x P(p_1*\cdots*p_m)(x)
+                 \ge 1-2^{-\lfloor m/(2B)\rfloor}.
+\end{equation}
+Indeed for any two probabilities $a,b$ on the group,
+\begin{align*}
+ P(a*b)(x)
+  &\ge \frac1P\sum_y \min(1,Pa(y))\min(1,Pb(x-y))\\
+  &\ge 1-\|a-U\|_{\rm TV}-\|b-U\|_{\rm TV}.
+\end{align*}
+The second bound uses $uv\ge u+v-1$ on $[0,1]^2$ and
+$\sum_y\min(1/P,a(y))=1-\|a-U\|_{\rm TV}$.
+Take the two parts as even in size as possible. If
+$j=\lfloor m/(2B)\rfloor\ge1$, the error is at most
+$2\cdot4^{-j}\le2^{-j}$. Otherwise use nonnegativity.
+
+In particular for uniform measures on finite sets $Y_i$ in
+the specified class and any prescribed invertible affine maps
+$T_i$, every residue $x$ has at least
+\[
+              (1-2^{-j})\,\frac{\prod_i |Y_i|}{P}
+\]
+ordered representations $x=\sum_i T_i(y_i)$.
+Large positive errors at a small number of residues are
+compatible with the proof. The pointwise upper bound still
+requires a separate argument.
+

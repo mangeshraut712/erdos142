@@ -1,0 +1,162 @@
+% Private fragment following step_sharpness.tex.
+\section{An obstruction to adding coordinates with few increments}
+\label{sec:tag-increments}
+
+Can one use extra integer coordinates to suppress all the
+unselected progressions in Section~\ref{sec:step-sharpness}?
+Here is a restriction when the increments of the added
+coordinates have small alphabets on the full interval.
+
+Let $n\ge4$ and let $\mathcal D\subseteq[1,n/4]$ be a nonempty
+set of integer steps, $m=|\mathcal D|$. For
+$B_L=[0,L)\cap\mathbb Z$ set
+\[
+ E_L(S)=\sum_{h\in\mathcal D}
+ \#\{x:x,x+h\in B_L,\ |\{x,x+h\}\cap S|=1\}.
+\]
+Assume for some $0<\epsilon\le1$ that
+\begin{equation}\label{tag:exp}
+  E_L(S)\ge\epsilon m |S|
+ \quad\left(n/2\le L\le n,\ L\in\mathbb Z,\ S\subseteq B_L,\
+                         |S|\le L/2\right).
+\end{equation}
+Consider a map $f:B_n\to\mathbb Z^d$ and the alphabets
+\[
+ D_h f(x)=f(x+h)-f(x),\qquad
+       V_h=\{D_h f(x):x\in B_{n-h}\}\qquad(h\in\mathcal D).
+\]
+Suppose $|V_h|\le R$ for every $h$, where $R\ge1$ is an integer.
+There is a coloring of $B_n$ with $q$ colors satisfying
+\begin{equation}\label{tag:cost}
+    \log q\ll_{\epsilon}1+
+          R^2\log(2R)\log(2R\log(2n))
+\end{equation}
+such that every monochromatic ordinary arithmetic progression
+in $B_n$ lifts to a progression of the points $(x,f(x))$.
+
+In particular if a set of $a$ such points has induced
+$k$-term progression degree at most $D$, then
+\begin{equation}\label{tag:rank}
+                        a\le (D+1)q\,r_k(n).
+\end{equation}
+Take a largest color class in that set and greedily keep a free
+subset of at least $1/(D+1)$ of its size, then project to $B_n$.
+The same conclusion holds after any injective encoding of the
+points into integers which carries their progressions to
+progressions. For fixed $k,\epsilon,D$ and $a\ge\eta n$ at
+fixed $\eta>0$, this forces $R\ge(\log n)^{c_k}$ for some
+$c_k>0$ and all sufficiently large $n$. Indeed the density
+theorem of OpenAI, \emph{Quasipolynomial Bounds for Arithmetic
+Progressions} (23 September 2026), gives
+$\log(n/r_k(n))\gg_k(\log n)^{b_k}$ for some $b_k>0$ and
+large $n$. One may take $c_k=b_k/3$, decreasing $b_k$ first
+if necessary. Only this last deduction uses that external
+density estimate.
+
+\paragraph{A common set of differences.}
+We claim there exists $T\subseteq\mathbb Z^d$ of size
+$O_\epsilon(R^2\log(2R))$ such that each difference
+between members of any $V_h$ is a sum of at most $(R-1)^2$
+members of $T\cup(-T)$. The word length here can exceed the
+diameter of one alphabet graph.
+
+First, let $C$ be any nonempty proper subset of $V_h$.
+The set of inputs $x\in B_{n-h}$ with $D_h f(x)\in C$
+is a nonempty proper subset. By \eqref{tag:exp} on $B_{n-h}$
+there are at least $\epsilon m/2$ different $g\in\mathcal D$
+with a pair $x,x+g$ separated by that cut. Indeed one step
+contributes at most twice the smaller side. For each such $g$
+we have
+\[
+ D_h f(x+g)-D_h f(x)=D_g f(x+h)-D_g f(x).
+\]
+All four corners lie in $B_n$. In particular, the symmetric
+set $V_g-V_g$ contains a difference across $C$ in $V_h$.
+
+Start with $T$ empty. In each of
+$J=\lceil(4/\epsilon)\log(4R/\epsilon)\rceil$ rounds,
+sample $g$ uniformly and independently in $\mathcal D$, and
+adjoin all of $V_g-V_g$ to $T$. Then $|T|\le JR^2$.
+On each $V_h$ keep the graph joining values whose difference
+is in $T$. If there are currently $a_h\ge2$ components,
+each is joined to another with conditional probability at
+least $\epsilon/2$, by the cut observation. If $b$ components
+are joined to others then at least $b/2$ components are lost.
+Thus the conditional expectation of the new $a_h-1$ is at
+most $(1-\epsilon/4)(a_h-1)$, also valid for $a_h=1$.
+Some realization leaves at most $\epsilon m/4$ disconnected
+graphs, by summing expectations.
+
+Call $g$ successful if its graph is now connected.
+Every difference in $V_g-V_g$ for successful $g$ is a word of
+length at most $R-1$ in $T$. The union of these successful
+difference sets connects \emph{every} $V_h$, as otherwise
+a missed cut has at least $\epsilon m/2$ witnesses $g$
+by the same observation. Walking at most $R-1$ edges in this
+second graph proves the claim.
+
+\paragraph{Arbitrary steps and a coloring.}
+On each $B_L$ in \eqref{tag:exp}, the graph using the steps in
+$\mathcal D$ has degree at most $2m$, so each ball of size
+at most $L/2$ grows by a factor at least $1+\epsilon/2$ upon
+increasing its radius by one. Two balls of size greater than
+$L/2$ intersect. The diameter is thus at most
+$A=2+2\lceil\log n/\log(1+\epsilon/2)\rceil$.
+For any integer $z\ge1$ and $x,x+z,x+2z\in B_n$, connect
+$x$ to $x+z$ in $B_{n-z}$ by such a path of length at most $A$.
+Each change of $D_z f$ along an edge of length $h$ is a
+difference in $V_h-V_h$ by the four-corner identity.
+Consequently
+\[
+   f(x+2z)-2f(x+z)+f(x)
+\]
+is a word of length at most $W=A(R-1)^2$ in $T\cup(-T)$.
+All these second differences together take at most
+$U=(2W+1)^{|T|}$ values by counting signed multiplicities.
+
+Choose a uniform point $\theta$ of the $d$-dimensional torus.
+For each nonzero second difference $v$ the chance that
+$\|\theta\cdot v\|_{\mathbb R/\mathbb Z}\le2/q$ is at most
+$4/q$. With $q=8U$ fix a realization avoiding all these events.
+Color $x$ by the bin $\lfloor q\{\theta\cdot f(x)\}\rfloor$.
+Each consecutive triple of a monochromatic progression has
+second difference whose projection is within $2/q$ of zero.
+All the second differences must vanish. This proves
+\eqref{tag:cost} and the coloring assertion.
+
+\paragraph{Compatibility with the selected steps.}
+The list in Section~\ref{sec:step-sharpness}, now with $M=n$,
+can be taken to satisfy \eqref{tag:exp} for some
+$\epsilon=\epsilon(k)>0$ as well. Here are details.
+First average over all $1\le h\le H=\lfloor n/(2(k-1))\rfloor$.
+For each $n/2\le L\le n$ partition $B_L$ into
+$\lceil3L/H\rceil$ consecutive blocks of as equal size as possible.
+For large $n$ each size is in $[H/5,H/2]$, so every pair
+in a common block or neighboring blocks is counted among
+the allowed steps. Consider $S$ with $s=|S|\le L/2$.
+If every block has density of $S$ at most $3/4$, pairs internal
+to the blocks give at least $Hs/20$ crossings. Otherwise some
+two adjacent blocks lie on opposite sides of the $3/4$ threshold,
+since the overall density is at most $1/2$. These give at least
+$3H^2/400$ crossings between them. As $H\gg_k n$, the averaged
+number of crossings is at least $\epsilon_0 s$ for some
+$\epsilon_0=\epsilon_0(k)>0$.
+
+In the sampling proof of \eqref{ssharp:pair}, require the
+cosine means accurate to
+$\tau=\min(1/16,\epsilon_0/8)$ and require the same accuracy
+for all indicators $h\le j$ with $0\le j\le n$.
+The same exponential argument applies after increasing $C$
+depending only on $k$. Then the averaged degree of any site
+in any $B_L$ changes by at most $2\tau$. The averaged
+number of pairs inside $S$ changes by at most $\tau s$
+by Parseval, as before. Subtracting twice the internal count
+from the sum of degrees proves \eqref{tag:exp} with
+$\epsilon=\epsilon_0/2$, decreasing it below one if necessary.
+
+This result requires the increment restriction on all translates
+within $B_n$, including those not used by the selected relation.
+It does not rule out a construction controlling increments only
+on the selected edges, or a construction using a sparser set of
+original positions.
+

@@ -1,0 +1,124 @@
+\section{The single-host arithmetic scale up to constants}
+\label{ph:sharpwidth}
+
+There is a matching upper and lower scale, up to absolute
+constants, for guaranteeing a new arithmetic test or a direct
+gain under the single-host hypotheses of Section~\ref{gi:step}.
+The standard deviation is of order $d^{-1/4}$. We first give
+a lower guarantee independent of the host density, then extend
+the shell obstruction of Section~\ref{as:main} to this order.
+
+\subsection{A dual pair of variances}
+
+At a host where the determinant stop does not apply we have
+$d\ge1$. Use
+\[
+       \sigma=10^{-8}d^{-1/4},\qquad
+       P(v)=\Pr(b_0+\pi(Z_v)\in\mathcal A),\qquad
+       Z_v\sim{\cal G}_v^\Lambda(a).
+\]
+Thus $P(1)=\alpha$. For sufficiently large $L$ this $\sigma$
+is at least $L^{-40}$ throughout $1\le d\le L^{15}$.
+One of the following holds.
+\begin{enumerate}
+\item A direct Gaussian update, at a standard deviation between
+$1/2$ and $1$, gives a gain of at least $10^{-11}$ in log density.
+\item The early determinant stop applies at $\sigma$, or the
+conditions for \eqref{gi:base} hold at $\sigma$.
+\end{enumerate}
+
+Indeed for $0\le q\le 2\cdot10^{-7}d^{-1/2}$ put
+\[
+             v_+=1+q,\qquad v_-=\frac{1+q}{1+2q}.
+\]
+These satisfy $v_+^{-1}+v_-^{-1}=2$. Cauchy--Schwarz on the
+occupied lattice sites, using the geometric mean of the two
+Gaussian weights, gives
+\begin{equation}\label{ph:dualpair}
+ P(v_+)P(v_-)\ \ge\
+       (v_+v_-)^{-d/2}
+       \frac{\Theta_1^\Lambda(a)^2}
+            {\Theta_{v_+}^\Lambda(a)\Theta_{v_-}^\Lambda(a)}
+        P(1)^2 .
+\end{equation}
+Every theta factor is within negligible factors of one by
+\eqref{gt:theta}. Since $v_+v_-=1+q^2/(1+2q)$, the logarithmic
+loss from the volume factor is at most $dq^2/2\le 2\cdot10^{-14}$.
+
+If $P(v_-)>(1+10^{-10})\alpha$ for some such $q$, rescale
+by the standard deviation $\sqrt{v_-}$ and cut by short primitive
+dual vectors exactly as in the direct alternative of
+Section~\ref{gi:step}. The center is also rescaled. This gives
+the first assertion including the usual kernel-length property,
+with cost $O(d+(d-d_1)\ell)$ in log covolume. Otherwise
+\eqref{ph:dualpair} gives
+\[
+                  P(1+q)\ge(1-2\cdot10^{-10})\alpha
+\]
+throughout the range.
+
+Choose the independent offset $x_0=Z_1/\sigma$ as in
+Section~\ref{gi:step}. Conditional on the three multiplicities
+$m_0,m_+,m_-$, the law of $\sigma(x_0+\Theta)$ has masses within
+negligible factors of $\mathcal G_{1+q}^\Lambda(a)$, where
+\[
+               q=(2m_0+8m_++8m_-)\sigma^2
+                     \le1.8\cdot10^{-7}d^{-1/2}.
+\]
+To see this add the summands one at a time. Adding $kY$ with
+$k=\pm1,\pm2$ and independent $Y\sim{\cal G}_{\sigma^2}^\Lambda(0)$
+to a current Gaussian of variance $v\ge1$ gives the variance
+$v+k^2\sigma^2$ up to the claimed relative error. Complete the
+square in the summation variable on $\Lambda$. Its covariance
+parameter is $(\sigma^{-2}+k^2/v)^{-1}\ge\sigma^2/5$ and the
+theta comparison is uniform in its center. This deals also with
+the even multipliers without requiring uniform masses on parity
+classes. The number of convolutions is bounded by an absolute
+constant. Hence \eqref{gi:base} holds. The remaining conditions
+follow from the same atom estimate as in Section~\ref{gi:step}.
+
+\subsection{A matching obstruction}
+
+In Theorem~\ref{as:shell} one may replace the lower limit
+$L^{-1/10}$ by $2d^{-1/4}$, retaining its conclusions.
+For this assertion use the multiplier there with the uniform
+range in \eqref{as:mask} enlarged down to $t=L^{-6}$.
+This follows by replacing $9999$ by $9994$ throughout the
+product envelope proof. The single-coordinate width exponent
+is now $4997>4900$, so the final summation is unchanged.
+For all the new $\sigma$ we have $\sigma^2\ge4L^{-5}$
+because $d\le L^{10}$. The new determinant bound is also
+immediate from $h/\sigma\le L^{-4997}$.
+
+Keep the conditioning on the other two multiplicities and their
+samples as in the shell proof. The same translated shell works
+for all $m=1,\ldots,10^8$ from the middle-site law. Take
+$t=2m\sigma^2$ and use the notation $a,D_0$ for its translated
+center and expected squared radius parameter in \eqref{as:tilt}.
+If $t>2$ or $|a|^2>4d$, the negative tilt there shows that
+the masked probability of $S$ is $o(\delta)$ uniformly. Indeed
+in the former case $D_0-d\ge d+|a|^2$ and in the latter case
+$D_0-d\ge 3|a|^2/4$, so the exponent on $S$ dominates
+$C(1+|a|^2/d)$ by a quantity tending uniformly to infinity.
+In the remaining range $t\le2$, $|a|^2\le4d$, the exponent
+on the right of \eqref{as:tilt} is at most $40$. This follows
+from $-\log(1-x)-x\le x^2$ for $|x|\le1/2$ applied to its
+first two terms, and $1-2t/\sqrt d\ge1/2$ for the last.
+If $|D_0-d|\ge200\sqrt d$, the tilt towards the shell has
+exponent at least $100$ on $S$, giving a masked probability
+at most $2e^{-60}\delta$.
+
+Successive values of $D_0$ are separated by
+$2d\sigma^2\ge8\sqrt d$. At most 51 of them can lie within
+$200\sqrt d$ of $d$. Use the unrestricted mask bound for these
+and average. Since $51/10^8<10^{-6}$ and
+$\alpha\ge(1-10^{-12})\delta$, all three conclusions follow.
+In fact the direct translate bound here, at most
+$(1+e^{-L})\delta$, excludes the smaller gain $10^{-11}$ used
+in the first alternative above.
+
+The guaranteed scale replaces the summand $\log(1/\sigma_i)$
+by $O(1)+\tfrac14\log d_i$ on successful nonterminal steps.
+This remains logarithmic for polynomial dimensions. The matching
+examples apply to isolated hosts and leave open the improvement
+of the cumulative cost over a sequence of restrictions.

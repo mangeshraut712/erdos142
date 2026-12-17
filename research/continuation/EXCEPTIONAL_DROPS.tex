@@ -1,0 +1,454 @@
+\section{A bracket with uniform control on logarithmic intervals}
+\label{ed:sec}
+
+The next statistic gives an error certificate computable without
+knowing any interval extremum. For a fixed sampling parameter,
+the mean logarithmic error tends to zero on multiplicative
+intervals of growing ratio, \emph{uniformly in their location}.
+The parameter can be taken arbitrarily large, or allowed to grow
+subject to a condition on the interval width. We obtain this by
+covering the exceptional sites a second time and continuing on the
+remaining exceptions alone. This step lets small rank tests apply
+to every short arithmetic progression, including those with many
+steps divisible by small primes.
+
+\subsection{A finite scale independent of the ambient length}
+
+Fix $k\ge3$ and an integer $g\ge2$. Throughout this section $g$
+can be chosen separately from $N$. Write $F_g=(g+1)t_g$ for the
+first-crossing bound. We use the following explicit majorants, whose
+large constants keep the proof elementary. For $u\ge0$ integral put
+\begin{align*}
+ \mathcal B(u)&=8\cdot 2^{16\lceil
+         \sqrt{\lceil\log_2(8(u+1))\rceil}\rceil},&
+ p_k&=4k\binom k2/c_k,\\
+ D_g&=(p_k g)^{k-1},&
+ J_g&=\lceil\log_2(4(g+1)\mathcal B(D_g))\rceil .
+\end{align*}
+Here $c_k=(16k)^{-k}/32$ is the shrinking constant in
+Lemma~\ref{sc:shrink}. In particular $p_k$ is an integer.
+Let $q=q_k(G)$ for an integer $G\ge2$ be the least power of two
+at least eight satisfying
+\begin{equation}\label{ed:q}
+ q\ge 2(G+1) J_G \mathcal B(D_G)\mathcal B(q).
+\end{equation}
+Such a power exists, and
+\[
+ q=G\exp(O_k(\sqrt{\log(2G)})).
+\]
+Indeed $\log\mathcal B(u)\ll\sqrt{\log(2+u)}$ and
+$J_G=O_k(\log(2G))$. The next power of two above
+$G\exp(C_k\sqrt{\log(2G)})$ works for a sufficiently large constant.
+The same $q$ satisfies the displayed inequality for every $2\le g\le G$
+by monotonicity of its right side in $G$.
+
+For use in finite comparisons we have
+\begin{align}
+ M_u(n)&\le \mathcal B(u) r_k(n),\label{ed:B}\\
+ r_k(\lceil N/q\rceil)&\le \mathcal B(q)r_k(N)/q
+                      &&(N\ge q\ge8).\label{ed:product}
+\end{align}
+To check constants, $\rho(n)=r_k(n)/n$ satisfies
+$\rho(n)^{-1}\le\exp(10\sqrt{\log(2n)})$.
+For $h=\lceil\sqrt{\log(2n)}\rceil$ and $n^{1/h}\ge2$,
+the digit construction in \eqref{sc:elementary} has digit count
+at least $n^{1/h}/4$ and at most $1+h n^{2/h}$ squared norms.
+The logarithmic loss is at most
+$h\log4+\log(1+h)+2\log(n)/h\le10\sqrt{\log(2n)}$.
+For $n^{1/h}<2$ the singleton suffices.
+The affine circle argument there with $D_0=0$ gives
+$M_u(n)\le8r_k(n)/\rho(2(u+1))$, which implies \eqref{ed:B}.
+For \eqref{ed:product} set $m=\lceil N/q\rceil$,
+$j=\lfloor N/(2m)\rfloor$. Then $q/8\le j\le q$.
+Taking all $x+2m y$ from free sets of digits in
+$[0,m)$ and $[0,j)$ gives a free set. In a progression,
+the low digit second differences are multiples of $2m$ of smaller
+magnitude, hence zero. Both digit sequences must then be constant.
+Thus $r_k(N)\ge r_k(m)r_k(j)$, and the same density estimate proves
+\eqref{ed:product}.
+
+\subsection{Processing only sites left exceptional}
+
+Start with the sparse cover of Section~\ref{sc:sec}, using degree
+$D_g$ and saturation fraction
+\[
+ \delta_g=\max\left\{\frac1{4g},
+ \frac1{4\mathcal B(D_g)(1+\lceil\log_2g\rceil)^2}\right\}\le1/4.
+\]
+The initial test of the shrinking lemma holds since
+$(\binom k2/D_g)^{1/(k-1)}\le c_k/(4kg)$.
+A leaf is a disjoint union of a set $B_1$ of maximum degree less
+than $D_g$ and an exception set $E_1$ with
+$|E_1|\le |B_1|/3$.
+Compute $t_g$ one level at a time within the leaves as in that section.
+
+For each such leaf run a new tree on $E_1$ alone. Keep $B_1$ fixed,
+and now retain $B_2$ and pass $E_2$ to the next tree. Stop after
+$J_g$ layers or as soon as the exception set has at most $t_g/2$
+sites. Every free set still lies inside a final union $V$, since
+its part in each exception set is independently covered.
+No independence between the different layers is assumed. In
+particular the final rank tests on $V$ use the actual induced
+progressions across as well as within layers.
+
+At layer $i\ge2$ the next exception set has at most $|E_{i-1}|/4$
+sites, and $|E_1|\le\mathcal B(D_g)r_k(N)/3$.
+Since $t_g>r_k(N)/(g+1)$, at termination there are at most
+$t_g/2$ exceptions. For every arithmetic progression $I\subseteq[N]$
+with at most $\lceil N/q\rceil$ sites, provided $N\ge q=q_k(G)$
+and $g\le G$, we have
+\begin{equation}\label{ed:capacity}
+ |V\cap I|\le t_g/2 +J_g\mathcal B(D_g)r_k(\lceil N/q\rceil)
+           \le t_g .
+\end{equation}
+For the first inequality, each $B_i\cap I$ still has degree
+less than $D_g$ after division by the step of $I$.
+The second follows from \eqref{ed:q} and \eqref{ed:product}.
+This includes every interval of the indicated size and every
+residue class modulo $q$ in $[N]$.
+
+For each final $V$ use the rational multiplicative weight
+calculation of Section~\ref{sc:sec} on $P_{t_g}(V)$ with step
+$\nu_N=1/(2N)$. Its output satisfies
+\[
+ P_{t_g}(V)\le\widehat P(V)
+ \le\omega_N P_{t_g}(V),\qquad
+ \omega_N=(1-1/(2N))^{-2}.
+\]
+Define
+\[
+ V_g(N)=\min\bigl\{F_g(N),\, N,\,\max_{V}\widehat P(V)\bigr\}.
+\]
+The letter $V_g$ denotes a number and $V$ a set.
+There is no invocation of $r_k(m)$ at any length in this definition.
+
+\begin{theorem}\label{ed:bracket}
+For every $2\le g\le G$, $q=q_k(G)$ and $N\ge q$,
+\begin{equation}\label{ed:upper}
+ r_k(N)\le V_g(N)\le \omega_N q\,r_k(\lceil N/q\rceil).
+\end{equation}
+Consequently, for \emph{any} $N\ge1$ and $2\le g,g'\le G$,
+\begin{equation}\label{ed:both}
+ \frac{V_{g'}(qN)}{\omega_{qN}q}
+ \ \le\ r_k(N)\ \le\ V_g(N).
+\end{equation}
+Both sides are rational. For fixed $k$, a single evaluation at $N$
+with $2\le g\le r_k(N)$ takes at most
+\[
+ N^{O_k(1)}
+ \exp\!\left(\frac{r_k(N)}{g}
+          \exp(O_k(\sqrt{\log(2g)}))\right)
+\]
+bit operations. In particular $g\to\infty$, $g=N^{o(1)}$ gives
+$\exp(r_k(N)g^{-1+o(1)})$ as an upper bound.
+\end{theorem}
+
+\begin{proof}
+The lower bound on $V_g$ follows by coverage. Partition $[N]$ into
+the $q$ residue classes. By \eqref{ed:capacity} the rank constraints
+on their intersections with $V$ apply, including zero cost for an
+empty intersection. Summing gives
+$P_{t_g}(V)\le q r_k(\lceil N/q\rceil)$.
+This proves \eqref{ed:upper}. Applying it at $qN$ proves the other
+side of \eqref{ed:both}, even when $N<q$.
+
+For the cost, write $r=r_k(N)$. The log trial bound
+\eqref{sc:tree}, applied with $p_k g$ and $\delta_g$ at each
+layer, gives at most
+\[
+ O_k\big(J_g M_{D_g}(N)\log(2g)/(\delta_g g)\big)
+ \le (r/g)\exp(O_k(\sqrt{\log(2g)}))
+\]
+for the sum along a path. This uses the whole-interval majorant
+for every subtree and $\delta_g^{-1}\le
+4\mathcal B(D_g)(1+\lceil\log_2 g\rceil)^2$.
+Each leaf has at most $2M_{D_g}(N)$ sites because it is contained
+in a first-layer leaf. The first-layer count proof with
+$J!a_J\le \#\{\text{leaves}\}(2M_{D_g}(N))^J$ therefore gives
+$t_g\le (r/g)\exp(O_k(\sqrt{\log(2g)}))$, using $r/g\ge1$
+to absorb rounding. Together with $t_g>r/(g+1)$, this bounds
+$t_g\log(2+M_{D_g}(N)/t_g)$ by the same expression with a larger
+constant. All subset work and sorting costs follow as before.
+The smaller step $\nu_N$ still requires only polynomially many
+rounds and polynomial bit lengths.
+\end{proof}
+
+For $g\to\infty$, $g=N^{o(1)}$, the first exception set has size
+at most $2\delta_g M_{D_g}=o(r_k(N))$. Hence a fixed relative error
+on the upper side of \eqref{ed:both} forces the same critical
+subgraph and disjoint family as in parts 2 and 3 of
+Theorem~\ref{sc:main}, now with $D_g,\delta_g,t_g$. Indeed discard
+$E_1$ in a maximizing leaf at cost at most $|E_1|$ in fractional
+weight. The argument there uses just
+$\delta_g M_{D_g}(1+\log(M_{D_g}/t_g))=o(r_k(N))$,
+which follows from \eqref{ed:B} and the squared logarithm in
+$\delta_g$. This conclusion is separate from the bracket at fixed
+$g$, where the relative cost of the first exception set need not
+tend to zero.
+
+\subsection{How large can a whole window of errors be?}
+
+Write $\gamma=1/\lceil\log_2k\rceil$. We use the elementary
+comparison from the small-set paper \cite{small},
+\begin{equation}\label{ed:variation}
+ E_k(v)-E_k(u)\ll_k (1+\log(v/u))^\gamma\qquad(v\ge u\ge1).
+\end{equation}
+For completeness, the product construction proving
+\eqref{ed:product} reduces this to
+$E_k(v)\ll_k(\log(2v))^\gamma$ by taking
+$j=\lfloor v/(2u)\rfloor$ if $v\ge2u$ and using monotonicity of
+$r_k$ otherwise. To see the exponent, let $R_d(v)$ exclude
+nonconstant words of length $k$ in $[0,v)$ sampled at consecutive
+integers from a real polynomial of degree at most $d$. Repeated
+values in a word are allowed. Start at
+$d=2^{\lceil\log_2k\rceil-1}$ with the singleton. In a descending
+step with $2d<k$, use $h$ digits below $b=\lfloor v^{1/h}/2^d\rfloor$
+in base $2^d b$. Their individual differences of order $d+1$
+have magnitude at most $2^d(b-1)$. Reduction and division therefore
+show that a polynomial word of integers is polynomial in every
+digit. If nonconstant, its squared norm has positive leading
+coefficient and degree in $[2,2d]$, hence is nonconstant on the
+$k$ samples. Keep norm values in a translate of a set attaining
+$R_{2d}(T)$ for $T=1+hb^2$. Averaging over the $2T-1$ shifts
+keeps a fraction at least $R_{2d}(T)/(2T-1)$. A loss
+$\log(T/R_{2d}(T))=O_k((\log(2T))^{1/s})$ thus gives loss
+$O_k((\log(2v))^{1/(s+1)})$ at degree $d$ by taking
+$h=\lceil(\log v)^{1/(s+1)}\rceil$ for large $v$.
+Descending to degree one proves the claim, since the ordered
+nonconstant linear words count both orientations.
+
+For each $N$ select any two integers $g_N,g'_N\in[2,G]$.
+Consider the computable certificate
+\begin{equation}\label{ed:test}
+ C_N=\frac{\omega_{qN}\,q\,V_{g_N}(N)}{V_{g'_N}(qN)},
+ \qquad q=q_k(G).
+\end{equation}
+In particular,
+$1\le V_{g_N}(N)/r_k(N)\le C_N$.
+The following bound applies even if the parameter choices vary
+arbitrarily inside the stated range.
+
+\begin{theorem}\label{ed:mean}
+For all integers $1\le X\le Y$, $G\ge2$, and
+$H=\log((Y+1)/X)$,
+\begin{equation}\label{ed:meanbound}
+ \sum_{N=X}^Y\frac{\log C_N}{N}
+       \ll_k \log(2G)(1+H)^\gamma .
+\end{equation}
+In particular for fixed $G$ the upper logarithmic Banach density
+of $\{N:C_N>1+\eta\}$ is zero for every $\eta>0$.
+Here this means that the supremum, over windows with $H\ge H_0$,
+of their exceptional harmonic mass divided by $H$ tends to zero
+as $H_0\to\infty$.
+\end{theorem}
+
+\begin{proof}
+For $N<q^2$, use $V_{g_N}(N)\le N$ and $V_{g'_N}(qN)\ge r_k(qN)$.
+This gives $\log C_N\ll_k(1+\log q)^\gamma$.
+The harmonic mass of this range in the window is at most
+$O(\min(1+H,1+\log q))$. Its product with the last bound is
+$O_k((1+\log q)(1+H)^\gamma)$ by considering $H\le\log q$
+and $H>\log q$ separately.
+
+For $N\ge q^2$, put $m=\lfloor N/q\rfloor$.
+Since $r_k(\lceil N/q\rceil)\le r_k(m)+1$, \eqref{ed:upper}
+gives
+\[
+ 0\le\log C_N
+ \le E_k(qN)-E_k(m)+O_k(N^{-1/4}).
+\]
+In detail, the ratio before the $\omega$ factors is at most
+$q^2(r_k(m)+1)/r_k(qN)$, with $q^2 m\le qN$.
+The rounding costs $O(1/r_k(m))=O_k(N^{-1/4})$ since
+$m\ge\sqrt N/2$ and $r_k(m)\gg_k\sqrt m$.
+Both $\log\omega$ terms are $O(1/N)$.
+
+Write $L(x)=E_k(\lfloor e^x\rfloor)$ and $w=\log q$.
+For $\log N\le x<\log(N+1)$,
+$\lfloor e^{x-w}\rfloor=m$. Also
+$qN\le\lfloor e^{x+w}\rfloor<qN+q$.
+Replacing $E_k(qN)$ by $L(x+w)$ in the upper bound costs at most
+$q/r_k(qN)\ll_k\sqrt{q/N}\le O_k(N^{-1/4})$,
+using the unit increments of $r_k$. Hence integrating on the
+cell controls $\log C_N$ times its width. That width is at least
+$1/(2N)$ and $\log C_N\ge0$. Sum with
+$A=\log\max(X,q^2)$, $B=\log(Y+1)$, if $A<B$.
+The power errors are summable with weight $1/N$.
+The main integral is exactly
+\[
+ \int_A^B(L(x+w)-L(x-w))\,dx
+   =\int_{-w}^w(L(B+t)-L(A+t))\,dt .
+\]
+Apply \eqref{ed:variation} since the ratio of the rounded arguments
+is at most $2e^H$. Finally $1+\log q\ll_k\log(2G)$.
+This proves \eqref{ed:meanbound} without assuming monotonicity
+of the extremal density.
+\end{proof}
+
+\paragraph{Three readings of the estimate.}
+For a fixed $g=G$, the algorithm can use as small a fixed fraction
+of $r_k(N)$ in its largest local tests as desired by taking $g$
+large enough. Its errors then converge to zero in the uniform
+logarithmic mean just defined. This does not imply pointwise
+convergence. The estimate concerns each fixed tolerance. We do not
+assert a single exceptional set of zero upper logarithmic Banach
+density outside which the error tends to zero.
+
+For a given family of windows, even ones whose ratios tend to infinity
+arbitrarily slowly, one can choose $G\to\infty$ with
+$\log G=o(H^{1-\gamma})$. Evaluating the two ends of the bracket
+and taking the first minimizer of the rational $C_N$ in each window
+selects an $N$ with
+\[
+ 1\le V_{g_N}(N)/r_k(N)
+  \le C_N\le\exp\!\left(O_k\big(\log(2G)H^{\gamma-1}\big)\right)
+\]
+for $H\ge1$. This uses $\sum_{X\le N\le Y}1/N\ge H$.
+The cost in Theorem~\ref{ed:bracket} concerns each individual
+evaluation at its own length. In particular, the evaluation at
+$qN$ used for certification may cost much more than that at $N$.
+
+Finally for $N\ge2$ and the parameter $g_N=\lceil\log_2(2N)\rceil^4$ of the
+original problem, taking $G=g_Y$ and $g'_N=g_N$ gives a dilation
+$q=G^{1+o(1)}$ in the bracket. At a single length take $G=g_N$.
+The original stop $F_g$ remains an upper bound and can be strictly
+looser. Nothing in this argument reverses the comparison $V_g\le F_g$.
+In particular the uniform assertion here applies to the refined
+statistic. It is not a proof of critical supersaturation.
+
+\section{Cuts measured by fractional weight and by step size}
+\label{ed:weighted}
+
+The critical subset proof in Section~\ref{sc:sec} charged each
+vertex equally. There is a stronger conclusion in which the
+expansion factor stays bounded away from zero. It is measured in
+the feasible weights or in the independence rank of the smaller
+test set, as specified below.
+
+\begin{lemma}\label{ed:boundary}
+Let $B$ be a finite set in a hypergraph of edge sizes between
+one and $k$. Write $\alpha$ for its induced independence rank.
+Let $u\ge0$ satisfy $u(S)=\sum_{x\in S}u_x\le\alpha(S)$ for every
+$|S|\le t$, where $t\ge1$. Let $a>0$ and suppose
+$u(B)>(1+a)\alpha(B)$. There is $W\subseteq B$ of weight at least
+$u(B)-(1+a)\alpha(B)$ such that for every nonempty $S\subset W$
+of at most $t$ sites the following hold.
+\begin{enumerate}
+\item Any $C\subseteq W\setminus S$ meeting all crossing edges has
+$u(C)>a\alpha(S)\ge a u(S)$.
+\item Any cover of those edges has cardinality greater than
+$a\alpha(S)/(1+a)$. There is a crossing matching of size greater
+than $a\alpha(S)/(k(1+a))$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Take an inclusion-minimal maximizer of
+$u(W)-(1+a)\alpha(W)$. Its score is positive, it has more than
+$t$ sites and every point has positive weight by minimality.
+For the first claim, let $T=W\setminus(S\cup C)$. Since no edge
+crosses after deleting $C$, $\alpha(W)\ge\alpha(S)+\alpha(T)$.
+The score strictly decreases from $W$ to $T$, so
+$u(S)+u(C)>(1+a)\alpha(S)$. This proves the weight bound.
+For an arbitrary cover $C$ now take $T=W\setminus S$.
+We have $\alpha(W)\ge\alpha(S)+\alpha(T)-|C|$ by deleting the
+cover from two optimal free sets. The strict score inequality gives
+$\alpha(S)\ge u(S)>(1+a)(\alpha(S)-|C|)$. The vertices of a
+maximal matching give such a cover of size at most $k$ times
+its number of edges.
+\end{proof}
+
+Here is a consequence involving additive structure of the actual
+steps. For a set $D_0$ of positive integers write
+\[
+ \Sigma_H(D_0)=
+ \left\{\sum_{\nu=1}^H z_\nu:
+ z_\nu\in\{0\}\cup\{j d:\ d\in D_0,\ 1\le |j|\le k-1\}\right\}.
+\]
+The option zero allows any smaller number of summands.
+
+\begin{proposition}\label{ed:steps}
+Suppose $B\subseteq[N]$ has such a feasible weight for the $k$-term
+progression relation, with $u(B)\ge (1+\eta)r_k(N)$, $\eta>0$.
+Set $a=\eta/2$ and
+$H=\lceil\log(t+1)/\log(1+a)\rceil$.
+For every $D_0$ with $|\Sigma_H(D_0)|\le t$ there is a matching
+of more than $\eta r_k(N)/(4k)$ progressions in $B$ whose steps
+lie outside $D_0$. The same conclusion holds if, in place of the
+sumset bound, each connected component of the progression
+hypergraph restricted to steps in $D_0$ has at most $t$ vertices.
+\end{proposition}
+
+\begin{proof}
+Otherwise take a maximal matching outside $D_0$ of size at most
+$\eta r_k(N)/(4k)$ by choosing a maximum one. Remove its vertices.
+At most $\eta r_k(N)/4$ weight is lost because $u_x\le1$.
+On the remaining set $B'$ all steps belong to $D_0$ and
+$u(B')>(1+a)\alpha(B')$. Components of size at most $t$ immediately
+contradict this by summing their rank constraints.
+In the sumset case take the critical $W$ from Lemma~\ref{ed:boundary}
+inside $B'$ and start at a vertex of maximum weight $u_*>0$ in $W$.
+Join two vertices of $W$ when they belong to a common progression
+in $W$. The ball of radius $H$ lies in a translate of
+$\Sigma_H(D_0)$, so it and all preceding balls have at most $t$
+points. The next sphere meets every edge crossing the current
+ball. Thus the weight grows by a factor greater than $1+a$ at
+each step. At radius $H$ this gives weight above $tu_*$, which
+is impossible.
+\end{proof}
+
+In particular suppose $t=N^{1-o(1)}$ and $k,\eta$ are fixed.
+The conclusion holds uniformly outside any set of at most
+$c_{k,\eta}\log N$ \emph{distinct steps} for a sufficiently small
+positive constant. Indeed for $m=|D_0|\ge1$ the coefficient vectors
+have integer $\ell^1$ norm at most $(k-1)H$, giving
+\[
+ |\Sigma_H(D_0)|\le
+ 2^m\binom{m+(k-1)H}{m}
+ \le\left(2e(1+(k-1)H/m)\right)^m .
+\]
+The log of the right side increases with $m$ and is at most
+$(\log N)/2$ in this range by taking $c_{k,\eta}$ small enough.
+If all the steps in $D_0$ lie in the $\{-1,0,1\}$-span of $m$
+integers, the bound instead is $(1+2(k-1)H)^m$. In this case
+every $m\le(1-\epsilon)\log N/\log\log N$ works for fixed
+$\epsilon>0$ and large $N$.
+
+\paragraph{A residue consequence.}
+For a refined leaf and $q$ as in \eqref{ed:capacity}, all
+progressions with steps divisible by $q$ remain within single
+residue classes of size at most $t_g$ on the leaf. Hence a linear
+matching is required outside those steps as well, with no assumption
+on prime factorization. This is an assertion for each modulus. It
+does not give a common matching for all moduli.
+
+\paragraph{A circle consequence.}
+Suppose a map $x\mapsto \xi x\bmod1$ sends at most $t$ points of
+$B$ into any half-open arc of length $1/L$, where $L\ge2$ is an
+integer. There must be a matching of more than $\eta r_k(N)/(4k)$
+progressions in $B$ with
+\begin{equation}\label{ed:circle}
+ \|\xi d\|_{\mathbb R/\mathbb Z}
+ \ge \frac{\eta}{8(1+\eta)(k-1)L}.
+\end{equation}
+To see this, first scale $u$ down to total $(1+\eta)r_k(N)$.
+If a maximum matching of the indicated kind is too small, remove
+its sites as before. Place an equally spaced $L$-cell grid on the
+circle with a uniform random rotation. Also remove sites whose
+images have distance at most $\eta/(8(1+\eta)L)$ from any grid
+boundary. Their expected weight is at most $\eta r_k(N)/4$.
+For a rotation meeting this bound the surviving weight exceeds
+$r_k(N)$. Along each surviving progression, all images lie in the
+same cell as its first point since the total displacement is smaller
+than the boundary margin. The cell rank constraints now contradict
+the definition of $r_k(N)$ by joining optimal free sets across
+cells.
+
+In each application to the upper statistic, an error
+$V_g(N)\ge (1+\eta)r_k(N)$ gives an actual feasible weight of total
+at least $(1+\eta/2)r_k(N)$ in some leaf for large $N$, because
+$\omega_N\to1$. With $g\to\infty$ subpolynomial the first layer
+alone carries at least $(1+\eta/3)r_k(N)$. Thus the step and
+circle conclusions apply \emph{inside a bounded-degree set}
+with degree bound $D_g$. These tests leave open the possibility
+of such sets with very widely distributed steps.

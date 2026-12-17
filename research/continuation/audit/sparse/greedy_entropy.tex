@@ -1,0 +1,449 @@
+% Private standalone fragment. Needs amsmath and amssymb.
+\section{Short independent samples from a weighted greedy process}
+\label{sec:greedy-entropy}
+
+We give a necessary condition for accuracy of one stopping statistic.
+It applies at every fixed excess over the independence number and
+uses the distribution of incidences inside the tested set. The
+argument has two parts. A greedy random process approximately attains
+prescribed inclusion probabilities. Its relative entropy cost can
+be computed without requiring independence between the accepted sites.
+
+\paragraph{Relation to existing work.}
+The underlying entropy and greedy ideas have a close precedent.
+M.~Jenssen, W.~Perkins, A.~Potukuchi and M.~Simkin,
+\emph{The replica symmetric solution for hypergraph independent sets
+in the critical regime} (arXiv:2610.10433v1, Theorem~1.4),
+give a Bethe variational formula for the binomial model under
+their local tree hypotheses. In their Sections~3.3 and~5 the
+lower bound uses a random greedy process guided by a belief
+propagation fixed point. In their notation, substituting the
+fixed-point equation (2.1) into (3.6) writes the time-dependent
+coin probability as
+$x_v\exp(t^{k-1}\sum_{L\in E_v}\prod_{u\in L}x_u)$.
+The rate below has precisely this algebraic form with
+$x_v=z_v/d$. We use Poisson proposals, allow prescribed profiles,
+and control the probability of reaching a specified size by
+averaging one-root and two-root evolution equations. The pair
+assumption below bounds edges containing two sites. It does not
+assert a uniform small bound on the number of common links of
+two sites. The proof addresses the lower estimate for a specified
+tuple size and makes no claim of priority for the greedy method
+or its variational functional.
+
+The same authors' earlier paper,
+\emph{Non-existence probabilities and lower tails in the critical
+regime via Belief Propagation} (arXiv:2604.04652v1,
+Theorem~1.8), already gives a fixed-size result for approximately
+regular hypergraphs under its tree hypotheses and parameter
+restriction. At zero induced edges, in the overlapping regular
+regime it gives the coefficient obtained by setting all the
+weights below equal to one. The falling-factorial correction for
+sampling without replacement is $o(j)$ in log scale when $j=o(m)$.
+
+The fixed-size upper and lower bounds of M.~Kwan and H.~T.~Pham
+in \emph{Nonlinear lower-tail large deviations at criticality}
+(arXiv:2610.10233v2, Definition~1.11 and Theorems~1.13 and~1.15)
+use the corresponding entropy and Poisson costs. To compare their
+lower bound at zero allowed edges, take their size parameter equal
+to $j$, number of sites $m$, and probabilities $q_x=z_x/d$
+with $d=m/j$. For bounded mean-one $z$ and $d\to\infty$ their
+product Bernoulli divergence divided by $j$ is
+$m^{-1}\sum_x z_x\log z_x+O_B(1/d)$ by Taylor expansion.
+The linear terms from the complementary probabilities cancel.
+Their zero-edge Poisson cost divided by $j$ is exactly
+$(m d^{k-1})^{-1}\sum_F\prod_{x\in F}z_x$.
+Thus the lower estimate below agrees with theirs in the overlap.
+Their lower theorem requires both a power range for the sampling
+density and polynomial slack in the degree hypotheses. In particular
+it does not directly cover densities of inverse logarithmic order.
+The proof here uses bounded pair degrees and $k\ge3$ with no power
+condition on $d$. It treats only exclusion of every edge, and
+does not resolve their full lower-tail question in Remark~1.16.
+
+\paragraph{Counting theorem.}
+Let $k\ge3$ be fixed and $h=k-1$. Consider a sequence of simple
+$k$-uniform hypergraphs $H$ on $m$ vertices with pair degrees bounded
+by a fixed constant. Let $A_j$ count ordered independent $j$-tuples
+without repeated sites. Suppose
+\[
+ j\longrightarrow\infty,\qquad d=m/j\longrightarrow\infty,\qquad
+ E=\frac{e(H)}{m d^h}=O(1).
+\]
+For any weights $0\le z_x\le B$ with $\sum_x z_x=m$, $B$ fixed,
+write
+\[
+ {\cal L}(z)=\frac1m\sum_x z_x\log z_x,\qquad
+ {\cal E}(z)=\frac1{m d^h}\sum_{F\in H}\prod_{x\in F} z_x ,
+\]
+with $0\log0=0$. Then
+\begin{equation}\label{ge:main}
+ \frac1j\log(A_j/m^j)\ \ge\ -{\cal L}(z)-{\cal E}(z)+o(1).
+\end{equation}
+The estimate holds uniformly over the stated weights and sequences
+with the fixed bounds. It has no maximum-degree hypothesis.
+
+We first prove the result assuming maximum degree at most $D=C d^h$
+and $b\le z_x\le B$ for fixed $C>0$, $0<b\le1\le B$.
+The two extra restrictions will be removed at the end.
+
+\subsection{Choice of the rates}
+
+Fix a real $1<T\le2$ and put
+\[
+ a_x=d^{-h}\sum_{F\ni x}\prod_{y\in F\setminus\{x\}} z_y,\qquad
+ \rho_x(t)=z_x\exp(a_x t^h)\quad(0\le t\le T).
+\]
+Thus $a_x\le C B^h$ and $\rho_x(t)\le R=B\exp(C B^h 2^h)$.
+Use independent Poisson processes at the sites with these
+time-dependent rates divided by $d$. Starting with the empty
+set, accept an arrival at $x$ precisely if $x$ is absent and
+adjoining it leaves the accepted set independent. Write $I(t)$
+for the accepted set by time $t$. Ties have probability zero.
+Equivalently, generate at each site a Poisson number of proposals
+of mean $d^{-1}\int_0^T \rho_x(t)\,dt$, and give each proposal an
+independent time with density proportional to $\rho_x$.
+This construction has independent counts on disjoint time intervals
+by the multinomial formula.
+
+For a set $U$ define
+\[
+ P(U,t)=d^{|U|}\Pr(U\subseteq I(t)),\qquad
+ Q(U,t)=t^{|U|}\prod_{x\in U}z_x .
+\]
+The probability for a set to be accepted is at most the probability
+that every site in it has at least one proposal. Consequently
+$0\le P(U,t),Q(U,t)\le (2R)^{|U|}$.
+The main estimates are
+\begin{align}
+ \frac1m\sum_x |P(\{x\},t)-t z_x|&=o(1),\label{ge:one}\\
+ \frac1{m^2}\sum_{x\ne y}|P(\{x,y\},t)-t^2 z_x z_y|&=o(1)
+                                                    \label{ge:two}
+\end{align}
+uniformly on $[0,T]$. The proof below allows a bounded number
+of pairs to have many common links per site. Uniform estimates for
+each individual pair are unnecessary.
+
+\subsection{Counting embeddings and extra edges}
+
+Begin with either one or two distinct isolated roots. Attach any
+fixed finite number of edges in a specified order, each at a single
+old vertex and with $h$ fresh distinct children. The result is a
+rooted forest, whose incidence graph in each component is a tree.
+Specify an order on each group of children. An embedding into $H$
+is an injective assignment of sites to the vertices sending each
+forest edge to an edge of $H$. Count embeddings with weight
+$(h!)^{-l}$ when there are $l$ edges, so that the choices of ordering
+the children of each new edge average to one. With $r_0\in\{1,2\}$
+roots the weighted count is at most $m^{r_0}D^l$.
+
+For every fixed forest the proportion of this last bound contributed
+by embeddings spanning an extra hyperedge is $o(1)$. We justify
+this assertion even for repeated links. Consider the first step
+at which an unintended edge appears. There is no such edge on the
+roots alone because $k\ge3$. If the extra edge contains at least two
+old vertices, they determine it in boundedly many ways by the pair
+bound. A shared child and the parent of the new forest edge now
+determine that forest edge in boundedly many ways as well.
+This saves a factor $D$.
+
+In the remaining case all $h$ new children are shared and the extra
+edge has a different old parent. For distinct $x,y$ let $b(x,y)$
+count the $h$-sets $L$ for which both $L\cup\{x\}$ and
+$L\cup\{y\}$ are edges. Then
+\[
+ \sum_{x\ne y} b(x,y)=O(mD).
+\]
+Indeed the first edge and its parent give $L$, and two members of
+$L$ have only boundedly many edge completions. Here $h\ge2$ matters.
+If the parent labels $x,y$ are specified in the same component of
+the previous forest with $l_0$ edges, its weighted embedding count
+is $O(m^{r_0-1}D^{l_0-1})$. Root that component at the first parent
+and use the pair bound when discovering the second one. If the
+parents are in different components the count is at most
+$m^{r_0-2}D^{l_0}$ by rooting both components at the specified sites.
+Summing against $b(x,y)$ thus saves a factor $D$ or $m$ respectively.
+The bounded number of possibilities for the two parents and the
+later attachments are absorbed in the count. This proves the
+extra-edge assertion.
+
+\subsection{The evolution of probabilities on a forest}
+
+Fix a forest and any subset of its vertices that have no children.
+Call the chosen subset its frontier and denote its size by $u$.
+An isolated root is eligible. Write $V$ for the image of the forest
+under an embedding and $U$ for the image of the frontier. No forest
+edge lies entirely in $U$ since the parent of every edge has children.
+Say that $x$ is available if it is absent and can be legally added.
+For $u\ge1$ the transition rates give
+\begin{equation}\label{ge:derivative}
+ \frac{\partial}{\partial t}P(U,t)
+ =d^{u-1}\sum_{x\in U}\rho_x(t)
+      \Pr(U\setminus\{x\}\subseteq I(t),\ x\text{ available at }t).
+\end{equation}
+Indeed an increase requires exactly the last missing site of $U$
+to be added. For each fixed finite graph the probability of two
+or more arrivals in a time interval of length $v$ is $O_H(v^2)$,
+which proves the derivative formula. Both this derivative and
+$\partial Q(U,t)/\partial t$ are bounded in absolute value by
+$uR(2R)^{u-1}$. Thus embeddings with extra edges can be discarded
+at normalized cost $o(1)$ in comparing derivatives.
+
+Fix $x\in U$ and put $U^-=U\setminus\{x\}$. For an embedding without
+extra edges the condition that $x$ itself is absent costs
+$O_u(1/d)$ to drop after multiplication by $d^{u-1}$.
+Among the edges containing $x$, those with a second vertex of $V$
+number $O_V(1)$ by the pair bound. Each of them contains at least
+one site outside $U$. Its obstruction to availability thus also
+costs $O_u(1/d)$ with this normalization, since the sites in $U^-$
+and at least one further site must have proposals.
+It remains to avoid every edge at $x$ whose $h$ other sites are
+outside $V$. For each such edge its bad event is that all these
+children are already in $I(t)$.
+
+For fixed $a\ge1$ consider the ordered lists of $a$ distinct such
+edges in inclusion-exclusion, also requiring $U^-\subseteq I(t)$.
+Call the list clean if all the child sets are disjoint. With $U'$
+the union of $U^-$ and the new children, the normalized intersection
+probability of a clean list is
+\[
+ d^{u-1}\Pr(U'\subseteq I(t))=d^{-ha}P(U',t).
+\]
+This list gives a new embedded forest by adding the $a$ attachments
+at $x$, with new frontier $U'$ of size $u-1+ha$. For $a=0$ allow
+the empty list and just remove $x$ from the frontier.
+
+For each fixed $a$ the nonclean lists have total normalized
+contribution $o(1)$ after summing also over the old embeddings
+and dividing by $m^{r_0}D^l$. Indeed, use the bound by proposals
+and charge $2R/d$ for each distinct child. The sites in $U^-$ have
+already been paid for up to a constant depending on $u,R$.
+A fully fresh attachment costs at most $D(2R/d)^h=O(1)$.
+One reusing a child has only boundedly many choices by the pair
+bound and therefore costs $O(1/d)$ if it brings a fresh child.
+If the first nonclean attachment has no fresh child, it is an
+unintended extra edge in the enlarged forest made by all preceding
+clean attachments. The preceding extra-edge count thus gives
+$o(1)$ after normalization, including the factor $(2R/d)^h$
+per preceding attachment. All later attachments cost bounded
+factors. These arguments are uniform in $t$.
+
+For comparison put $Q(U^-,t)=1$ when $U^-$ is empty. Then
+\[
+ \frac{\partial}{\partial t}Q(U,t)
+ =\sum_{x\in U}\rho_x(t)Q(U^-,t)\exp(-a_x t^h).
+\]
+Expand the exponential in this formula. In the term of each fixed
+order $a$, lists of edges with repetitions, a second old site, or
+shared children cost $O_{V,a}(1/D)$, since the first offending
+edge has boundedly many choices and every edge still contributes
+a factor $d^{-h}$. The other terms are the same clean attachments
+with $d^{-ha}Q(U',t)$ in place of $d^{-ha}P(U',t)$.
+Each comparison uses the factor $(-1)^a/a!$ for ordered lists.
+
+The expansions can be truncated before order $b_0$, with errors
+tending to zero after taking a limsup in the hypergraph sequence
+and then $b_0\to\infty$. For the probability side this follows
+from the elementary Bonferroni inequalities bounding the absolute
+error by the unsigned term at order $b_0$. Its normalized average
+for fixed $x$ is at most
+\[
+ (2R)^{u-1}\frac{(C(2R)^h)^{b_0}}{b_0!}+o(1)
+\]
+before the multiplier $\rho_x(t)$. This uses the clean bound and
+the preceding estimate for nonclean lists at fixed order.
+The exponential Taylor remainder obeys the same upper bound.
+The comparison is thus valid without an infinite expansion of
+the finite-graph inclusion-exclusion error.
+
+\paragraph{Uniqueness of the limiting probabilities.}
+For each fixed forest and frontier $F$ put
+\[
+ L_F(t)=\limsup\frac1{m^{r_0}D^l}
+               \sum_{\text{embeddings}} |P(U,t)-Q(U,t)|,
+ \qquad L_u(t)=\sup_{F:\,|\text{frontier}|=u}L_F(t).
+\]
+The families of forests are countable and the normalized sums have
+uniformly bounded derivatives in the Lipschitz sense for fixed $u$,
+so these functions are measurable. We have $L_0=0$ and
+$L_u(t)\le 2(2R)^u$. The discrepancy at time zero vanishes.
+For a fixed $x$ of the frontier and a fixed order $a$, the clean
+attachments prescribe one larger forest with specified frontier.
+The $(h!)^a$ possible choices of order in its new child groups give
+the same set $U'$ and precisely cancel their embedding weights.
+Consequently the average discrepancy of the clean terms after
+taking a limsup is at most $C^a L_{u-1+ha}(t)$, since
+$d^{-ha}D^a=C^a$. Integrating the comparison of derivatives gives
+\begin{equation}\label{ge:hierarchy}
+ L_u(t)\le uR\int_0^t \sum_{a\ge0}
+            \frac{C^a}{a!} L_{u-1+ha}(s)\,ds \qquad(u\ge1).
+\end{equation}
+For precision, first truncate at a fixed order and use the bounded
+derivatives to pass the limsup through the integral as an upper
+bound. Then send the truncation order to infinity using the two
+remainder estimates. The right side is independent of the particular
+forest and so bounds the supremum.
+
+Time ordering in \eqref{ge:hierarchy} removes any smallness condition
+on $C$. Put $W=2R$. Iterate $n$ times. The time simplex has volume
+$t^n/n!$. For a list of indices $a_1,\ldots,a_n$ put $A=\sum a_i$.
+Every frontier size encountered before the last step is at most
+$u+hA$, and the final discrepancy is at most $2W^{u+hA}$.
+A branch reaching the empty frontier contributes zero. Using
+$(u+hA)^n\le n!\exp(u+hA)$, we obtain
+\begin{align*}
+ L_u(t)
+ &\le \frac{2 W^u(Rt)^n}{n!}
+    \sum_{a_1,\ldots,a_n\ge0}
+        (u+hA)^n\,\frac{(C W^h)^A}{\prod_i a_i!}\\
+ &\le 2W^u e^u\left(Rt\exp(C W^h e^h)\right)^n .
+\end{align*}
+This tends to zero on a fixed positive time interval starting at
+zero, for every $u$. On that interval all the integrands on the
+right of \eqref{ge:hierarchy} are therefore zero. Restart the same
+argument at its right endpoint, and repeat finitely many times
+to reach $T$. Thus all the discrepancies vanish. The uniform
+Lipschitz bounds for fixed $u$ upgrade convergence to uniform
+convergence in time by a finite mesh. The forests with just one
+or two roots prove \eqref{ge:one} and \eqref{ge:two}.
+
+\subsection{Relative entropy and the selected tuple}
+
+Equations \eqref{ge:one} and \eqref{ge:two} imply
+$\mathbb E|I(T)|=jT+o(j)$ and
+$\mathbb E(|I(T)|)_2=j^2T^2+o(j^2)$.
+Indeed $\sum_x z_x=m$ and $\sum_x z_x^2=O(m)$.
+Hence $\Pr(|I(T)|\ge j)\to1$ by the variance bound, since $T>1$.
+
+Let $\mathbb P$ be the law of the marked accepted arrivals alone,
+including their times. Let $\mathbb Q$ be the law of independent
+Poisson arrivals at rate $1/d$ per site without any exclusions.
+Under $\mathbb Q$ the marks in chronological order are independent
+uniform sites, conditionally on the number of arrivals.
+For a legal path the log density ratio is
+\begin{equation}\label{ge:density}
+ \log\frac{d\mathbb P}{d\mathbb Q}
+ =\sum_{(x,t)\text{ accepted}}\log \rho_x(t)
+    +\int_0^T\left(j-\frac1d\sum_{x\text{ available at }t}
+                                   \rho_x(t)\right)\,dt .
+\end{equation}
+Indeed on the interval between two acceptances the available sites
+are fixed. The probability of no acceptance is the exponential
+of minus the integral of their total rate, and the density for the
+next mark is its rate times this survival probability. Multiplying
+these factors and including survival to the final time gives the
+path density. The comparison process uses total rate $m/d=j$
+and all individual rates $1/d$.
+By the single-site transition formula \eqref{ge:derivative} the
+expected integral in \eqref{ge:density} equals
+$jT-\mathbb E|I(T)|=o(j)$.
+
+Write $f_x(t)=\Pr(x\in I(t))$. Each accepted mark occurs only once
+at its site, so the expected sum in \eqref{ge:density} is
+\[
+ \sum_x f_x(T)\log z_x
+       +\sum_x a_x\int_0^T t^h\,df_x(t)
+ =\frac T d\sum_x z_x\log z_x
+       +\frac{T^k}{kd}\sum_x a_x z_x+o(j).
+\]
+The last equality uses \eqref{ge:one}, bounded $\log z_x,a_x$, and
+integration by parts for the second term, replacing $f_x(t)$ by
+$t z_x/d$ with total error $o(j)$. Since
+$\sum_x a_x z_x=k d^{-h}\sum_{F\in H}\prod_{x\in F}z_x$, we have
+\[
+ j^{-1}D_{\rm KL}(\mathbb P\Vert\mathbb Q)
+   =T{\cal L}(z)+T^k{\cal E}(z)+o(1).
+\]
+
+Take the event that at least $j$ marks occur and the first $j$
+form a distinct independent tuple. Its probabilities under the
+two laws are respectively $P_*=1-o(1)$ and $Q_*\le A_j/m^j$.
+Applying convexity of $u\log u$ separately on the event and its
+complement gives
+\[
+ D_{\rm KL}(\mathbb P\Vert\mathbb Q)
+ \ge P_*\log(1/Q_*)-\log2
+ \ge P_*\log(m^j/A_j)-\log2 .
+\]
+In particular $A_j>0$ eventually. First let the sequence tend
+to infinity and then let $T\downarrow1$. The quantities
+$\mathcal L(z),\mathcal E(z)$ are uniformly bounded, which proves
+\eqref{ge:main} under the two additional restrictions.
+
+\paragraph{Removing the restrictions.}
+At bounded normalized maximum degree the lower bound on $z_x$ can
+be removed by using $(1-b)z_x+b$ and then letting $b\downarrow0$.
+The change in $\mathcal L$ tends uniformly to zero by continuity of
+$u\log u$ on $[0,B]$, and that in $\mathcal E$ is $O_{k,B}(bE)$
+by expanding the products.
+
+Now take any sufficiently large fixed $C$ and discard all sites
+of degree above $C d^h$. Put
+\[
+ m'=\#\{\text{retained sites}\},\qquad \mu=m'/m,\qquad
+ \nu=m^{-1}\sum_{x\ \mathrm{retained}}z_x .
+\]
+We have $1-\mu\le k E/C$ and $1-\nu\le B k E/C$.
+The induced graph on the retained sites has maximum degree at most
+$2^h C(m'/j)^h$ for large $C$, and $m'/j\to\infty$. Use the weights
+$z'_x=\mu z_x/\nu$ there, which have mean one and are bounded by
+$2B$. The independent tuples there also work in $H$.
+The resulting entropy term in the lower bound, including
+$\log(m'/m)$ for the changed denominator, is
+\[
+ \log\nu-\frac1{\nu m}\sum_{x\ \mathrm{retained}}z_x\log z_x
+       =-{\cal L}(z)+O_{k,B,E}(1/C).
+\]
+The edge cost there is at most $\nu^{-k}{\cal E}(z)$, since
+the products are nonnegative. The implicit bound here and below
+uses any fixed upper bound on $E$. Taking $C\to\infty$ after
+the liminf proves \eqref{ge:main} in general.
+
+\subsection{Degree stability and critical supersaturation}
+
+Write $\lambda_x=\deg_H(x)/d^h$, with mean $kE$, and put
+\[
+ L=\frac1m\sum_x|\lambda_x-kE|,\qquad
+ Q=4+2k(k-1)(3/2)^{k-2}E .
+\]
+Then \eqref{ge:main} implies
+\begin{equation}\label{ge:stability}
+ \frac1j\log(A_j/m^j)\ge -E+\frac{L^2}{4Q}+o(1).
+\end{equation}
+Indeed let $s_x=\operatorname{sgn}(\lambda_x-kE)$,
+$w_x=m^{-1}\sum_y s_y-s_x$ and $z_x=1+t w_x$ for $0\le t\le1/4$.
+Then $\sum_x w_x=0$, $|w_x|\le2$ and
+$m^{-1}\sum_x\lambda_x w_x=-L$.
+The entropy costs at most $4t^2$ by Taylor's theorem on
+$[1/2,3/2]$. The second derivative of each edge product has
+absolute value at most $4k(k-1)(3/2)^{k-2}$.
+Thus the lower bound is at least $-E+tL-Q t^2+o(1)$.
+Taking $t=L/(2Q)\le1/4$ by $L\le2kE$ proves the claim.
+
+Return to the stopping statistic with $r=r_k(N)$, $g\to\infty$,
+$g=o(r)$ and ordered counts of free subsets. If $F_g/r\to1$
+along a sequence, then for every fixed $x>1$ with $\lceil xr\rceil\le N$
+we have
+\begin{equation}\label{ge:critical}
+ \liminf\ \min_{|B|=\lceil xr\rceil}
+       \frac{e_k(B)}{r g^{k-1}}\ \ge\ x^k\log x .
+\end{equation}
+Indeed any subsequence with the tested ratio bounded has
+$j=t_g\sim r/g$, $m=\lceil xr\rceil$, $d=m/j\sim xg$, $E=O(1)$,
+and $A_j(B)^{1/j}\le gj\sim r$. The pair bound holds since
+two sites and their two positions determine a progression.
+Therefore \eqref{ge:stability} gives $E\ge\log x+o(1)$.
+This also proves that every sequence attaining the lower coefficient
+in \eqref{ge:critical} satisfies
+\[
+ \frac1{|B|}\sum_{y\in B}
+       \left|\frac{\deg_B(y)}{(xg)^{k-1}}-k\log x\right|\to0.
+\]
+For all bounded normalized edge counts the stronger necessary family
+$\mathcal L(z)+\mathcal E(z)\ge\log x+o(1)$ holds for every sequence
+of uniformly bounded nonnegative mean-one weights.
+
+At $x=1+\eta$ the coefficient in \eqref{ge:critical} equals
+$\eta+(k-\tfrac12)\eta^2+O_k(\eta^3)$. These conclusions are
+conditional on accuracy of the single statistic. They do not
+establish that accuracy, or divergence of the normalized minimum.

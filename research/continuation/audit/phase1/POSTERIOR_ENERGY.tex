@@ -1,0 +1,257 @@
+\section{A sharper additive energy bound on the spectrum}
+\label{ph:post}
+
+The compatible walks of Section~\ref{ph:hered} improve the
+coefficient of the information inequality when the conditional
+entropy of the spectral variable is controlled. This gives a
+weighted inequality for the fourth moment of its Fourier
+polynomial. Write $\alpha=\log_2(4/3)$ as before.
+
+\begin{theorem}\label{ph:postmain}
+Use the hypotheses of Theorem~\ref{ph:fpsmain}. Let
+$a\ge0$ and $29/12<\beta\le 3$.
+For any permitted mixture $p$ and any $f\in L^{4/\beta}$ supported in
+$\{\xi:|\widehat p(\xi)|\ge e^{-a}\}$ one has
+\begin{equation}\label{ph:posthaar}
+  \int_\Omega |f*f|^2
+      \le \frac{\exp(C_{k,\beta}(J+a))}{N^{3-\beta}}
+               \left(\int_\Omega |f|^{4/\beta}\right)^\beta ,
+\end{equation}
+using Haar probability. In particular one may take
+$\beta=2.42$. On a finite dual of order $P$, the number of
+additive quadruples in any $M$-element subset of the level is
+at most
+\[
+              \exp(C_{k,\beta}(J+a))(P/N)^{3-\beta} M^\beta .
+\]
+\end{theorem}
+
+\subsection{A posterior information inequality}
+
+Work first with one base law $\mu$ and finite supports,
+in the notation of Section~\ref{ph:fps}.
+Let $V$ have support in $\Gamma_a$ on one sampled
+progression, and let $X$ be any jointly distributed
+variable on the dual with finite support. Put
+\[
+  d=H(X),\quad h=H(V\mid X),\quad
+  s=I(X;V)+I(X;V+X),\quad
+  K=J+a,\quad E=K+K^\alpha h^{1-\alpha}.
+\]
+We claim that
+\begin{equation}\label{ph:postinfo}
+                  s\ge \tfrac7{12}d-C_k E .
+\end{equation}
+The coefficient in \eqref{ph:fpsinfo} gives
+$s\ge d/2-O_k(K)$ under these hypotheses. The improvement
+in \eqref{ph:postinfo} comes with an error depending on $h$.
+
+Fix a power of two $t\ge2$. For every value of $X$, apply
+the construction of Theorem~\ref{ph:heredthm} to the conditional
+law of $V$. Keep the order of the leaves in that construction,
+before grouping by signs. Write $V_i$ for the individual
+outputs, $\varepsilon_i\in\{-1,1\}$ for the signs in the root
+sum, and put
+\[
+ W_i=\varepsilon_i V_i-\mathbf1_{\{\varepsilon_i=-1\}}X,
+       \qquad W_I=\sum_{i\in I} W_i .
+\]
+For a singleton $I=\{i\}$,
+\begin{equation}\label{ph:postsingle}
+        I(X;W_i)+I(X;W_i+X)=s .
+\end{equation}
+Indeed for a negative sign the two variables in these
+informations are $-V_i-X$ and $-V_i$. Each $V_i$ has exactly
+the prescribed conditional law.
+
+For a prefix of length $m\le t$ and any subset $I$ of
+that prefix we have
+\begin{equation}\label{ph:postentropy}
+    \#I\,h-C_k m\log(2+m) E
+            \le H(W_I\mid X)\le \#I\,h .
+\end{equation}
+To prove the lower bound, take the least power of two $u\ge m$.
+The first $u$ leaves form a complete subtree whose law was
+retained through every subsequent coupling. Its signed sum
+differs from the constructed output only by a possible global
+sign, and the extra multiples of $X$ do not change the
+conditional entropy. By \eqref{ph:heredgrowth} and Jensen
+on the conditional entropies its entropy given $X$ is at least
+$u h-C_k u\log(2+u)E$. For $u=1$ this is immediate.
+The contribution of the remaining $u-\#I$ variables is at most
+$(u-\#I)h$, by conditional subadditivity. Since $u<2m$,
+this proves the claim.
+
+For every such subset set
+\[
+        g_I(j)=I(X;W_I+jX)\quad(j\in\mathbb Z).
+\]
+If $I=A\sqcup B$ is a disjoint union and $i,j$ are integers,
+then, writing $e_m=C_k m\log(2+m) E$ with a sufficiently
+large constant, we have
+\begin{align}
+  g_I(i+j)&\le g_A(i)+g_B(j)+e_m,          \label{ph:postmerge}\\
+  g_I(i+j+1)&\le g_A(i)+g_A(i+1)+g_B(j)+g_B(j+1)-d+e_m .
+                                               \label{ph:postadjacent}
+\end{align}
+The first is subadditivity and \eqref{ph:postentropy}.
+For the second let $P=W_A+iX$, $Q=W_B+jX$ and
+$Y=P+Q+X$. By the chain rule and subadditivity,
+\begin{align*}
+       H(P)+H(Q+X)&\ge H(Y)+H(P\mid Y),\\
+       H(P+X)+H(Q)&\ge H(Y)+H(P+X\mid Y).
+\end{align*}
+Since $P,P+X$ determine $X$, the sum on the right
+is at least
+\[
+       2H(Y)+H(X\mid Y)
+             =g_I(i+j+1)+d+2H(W_I\mid X).
+\]
+The four entropies on the left are at most the sum
+of the four corresponding informations plus $2\#I\, h$.
+Now use \eqref{ph:postentropy}, allowing its error twice
+in $e_m$.
+
+\subsection{Three neighboring coefficients}
+
+For a set of $2l$ slots let
+\[
+     A_l=g_I(l),\qquad B_l=\tfrac12(g_I(l-1)+g_I(l+1)),
+          \qquad Z_l=A_l+B_l .
+\]
+Unless otherwise specified use the prefix of length $2l$.
+For any two slots in a prefix of length $m$,
+\eqref{ph:postsingle} and \eqref{ph:postadjacent} give
+$A_1\le2s-d+e_m$, while \eqref{ph:postmerge}
+gives $B_1\le s+e_m$. Thus
+\[
+                 Z_1\le3s-d+2e_m .
+\]
+
+For $l\ge2$ let $C$ denote the average of the two central
+informations of the prefix of length $2l-1$, at indices
+$l-1,l$. Split off its final singleton in
+\eqref{ph:postadjacent}. Using
+\eqref{ph:postsingle} yields
+\[
+          C\le s+Z_{l-1}-d+e_{2l}.
+\]
+Split off the next singleton to obtain
+\[
+          A_l\le s+2C-d+e_{2l}.
+\]
+To bound $B_l$ split the prefix of length $2l$ into the
+first $2l-2$ and last two slots. Use \eqref{ph:postadjacent}
+with $(i,j)=(l-2,0)$ for index $l-1$ and with
+$(i,j)=(l-1,1)$ for index $l+1$. Averaging and using
+the two-slot bound gives
+\[
+          B_l\le Z_{l-1}+3s-2d+3e_{2l}.
+\]
+Consequently
+\begin{equation}\label{ph:postrec}
+          Z_l\le 3Z_{l-1}+6s-5d+6e_{2l}.
+\end{equation}
+Divide by $3^{l-1}$, sum to $t/2$, and use $Z_{t/2}\ge0$.
+Although the chosen coupling depends on $t$, the bounds
+on the resulting right side only involve $d,s,E$ and $t$.
+Letting the powers of two $t$ tend to infinity gives
+\[
+       0\le 3s-d+\tfrac12(6s-5d)+C_k E ,
+\]
+by convergence of $\sum_l 3^{-l}l\log(2+l)$.
+This proves \eqref{ph:postinfo}.
+
+\subsection{Weighted energy in counting measure}
+
+On one sampled progression of the level let $w$ be a
+nonzero, nonnegative weight, normalized by $\sum w^p=1$
+where $p=4/\beta$. Use counting measure temporarily.
+Set
+\[
+ r(v)=\sum_x w(x)w(x+v),\qquad
+ \mathcal E=\sum_v r(v)^2 .
+\]
+Give a pair $(Z,V)$ probability $w(z)w(v)r(v-z)/\mathcal E$.
+It has identical marginals. Take $X=-Z$, so $X+V$ has
+law $r^2/\mathcal E$. With $d,h,s$ as above, $h\le d$.
+Directly computing the joint and difference entropies gives
+\begin{align*}
+      2H(Z,V)&=\log\mathcal E + H(V-Z)-4\mathbb E\log w(Z),\\
+      s&=3d+4\mathbb E\log w(Z)-\log\mathcal E .
+\end{align*}
+Relative entropy against the probability $w^p$ gives
+$p\mathbb E\log w(Z)\le-d$. By \eqref{ph:postinfo},
+\[
+     \log\mathcal E
+        \le (29/12-\beta)d+C_k(K+K^\alpha d^{1-\alpha})
+        \le C_{k,\beta}K .
+\]
+The last bound follows by maximizing in $d/K\ge0$.
+Since $\sum_v r(v)^2=\sum_v(w*w)(v)^2$ by rearrangement,
+rescaling proves
+\begin{equation}\label{ph:postcount}
+  \|w*w\|_2^2\le e^{C_{k,\beta}(J+a)}
+                          \left(\sum w^{4/\beta}\right)^\beta .
+\end{equation}
+
+\subsection{Passage to Haar measure}
+
+First consider one base law on the circle. The same argument
+applies on a cyclic dual with $P\ge2N-1$ by using the
+underlying integer law for evaluation on the circle.
+Divide the circle into $Q=2N\lceil 100 e^a\rceil$ half-open
+cells of equal length, identified with indices modulo $Q$.
+In the cyclic case intersect the cells with the finite dual.
+Write $f_i$ for the restriction of $|f|$ to cell $i$.
+Whenever this is nonzero, the left endpoint $i/Q$ has
+$|\widehat\mu(i/Q)|\ge e^{-a}/2$ by the $2\pi N$
+Lipschitz bound.
+
+For nonnegative weights supported on the indices with $f_i\ne0$,
+\eqref{ph:postcount} holds with a changed constant.
+Indeed the grid of left endpoints is covered by $Q/N$
+progressions of length $N$ and step $1/(2N)$, all on the
+circle. Apply \eqref{ph:postcount} at level $a+\log 2$
+on each. The fourth root of the energy is a norm for
+weights on the grid, by representing it as the fourth
+norm of the Fourier polynomial. The triangle inequality
+therefore costs at most $Q/N\ll e^a$ before raising to
+the fourth power. Addition of the grid indices agrees
+with addition of their left endpoints on the circle.
+
+Put $w_i=\|f_i\|_{4/3}$ with Haar probability. Each
+$f_i*f_j$ is supported in cells $i+j,i+j+1$, and its
+second norm is at most $w_i w_j$ by Young's inequality.
+Taking the second norm on each output cell, then summing
+squares, gives
+\[
+   \|f*f\|_2^2\le 4\|w*w\|_2^2 .
+\]
+On the right the norm and convolution use counting measure
+on the grid. Each cell has mass at most $1/Q+1/P\ll1/N$
+with $1/P$ interpreted as zero on the circle. Since
+$p=4/\beta\ge 4/3$, H\"older gives
+\[
+        \sum_i w_i^p\le (C/N)^{3p/4-1}\int_\Omega |f|^p .
+\]
+Using the grid estimate and $\beta(3p/4-1)=3-\beta$
+proves \eqref{ph:posthaar} for one base law.
+
+Invertible affine changes preserve the inequality by dual
+automorphisms and phase invariance of the absolute Fourier
+levels. For a mixture at every point of its level, the
+component level at threshold $e^{-a}/2$ contains this point
+with probability at least $e^{-a}/2$. Thus $|f|$ is bounded
+above by $2e^a$ times the mean of its nonnegative restrictions
+to these component levels. Energy is monotone on nonnegative
+functions, and its fourth root satisfies the triangle inequality
+by Parseval in the physical group. Applying the component
+estimate at $a+\log 2$ proves \eqref{ph:posthaar}, first
+for finite and then also countable mixtures by monotone
+convergence. Taking an indicator and converting Haar mass
+to counting measure yields the stated quadruple bound.
+
+The information bound depends on $h$. In particular one
+cannot substitute its improved coefficient directly into
+\eqref{ph:fpssplit} with the original error term.

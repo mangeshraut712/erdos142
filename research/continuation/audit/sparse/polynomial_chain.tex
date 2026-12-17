@@ -1,0 +1,165 @@
+% Private fragment. Quantitative companion to circle_chain.tex.
+\section{Polynomial circle words at every fixed degree}
+\label{sec:polynomial-chain}
+
+The previous section's result for degree one has a sharper exponent
+than the general argument here. For arbitrary fixed degree the earlier
+polynomial unwrapping statement (L4) gives a qualitative limiting
+density of one. We give a power estimate. This argument is separate
+from the repeated-box construction, which couples many coordinates
+and uses a squared-norm restriction.
+
+\paragraph{Assertion.}
+For every fixed $d\ge1$ there is $c_d>0$ with the following property.
+For each sufficiently large $k$ there are an integer $M$ and a finite
+union $S\subseteq\mathbb T$ of half-open intervals of measure
+$1-O_d(k^{-c_d})$ such that
+\[
+ \deg P\le d,\quad \{P(j)\}\in S\ \ (0\le j<k)
+ \quad\Longrightarrow\quad
+ \{M P(j)\}=H(j)\ \ (0\le j<k)
+\]
+for some ordinary real polynomial $H$ of degree at most $d$.
+The multiplier depends only on $d,k$. On grids of size coprime
+to $M$ it also preserves nonconstancy. No useful uniformity in
+the degree is asserted.
+
+\subsection{An elementary inverse estimate for a missed arc}
+
+We include details to specify the quantitative input. Write
+$e(u)=\exp(2\pi i u)$ and $\|u\|$ for distance to the nearest
+integer. For degree at most $d$ and $0<\eta\le1$, an average
+of $e(P(n))$ over $0\le n<L$ of absolute value at least $\eta$
+implies a simultaneous approximation
+\begin{equation}\label{pc:inverse}
+ 1\le q\le (2/\eta)^{C_d},\qquad
+ \|q a_j\|\le (2/\eta)^{C_d} L^{-j}\quad(1\le j\le d)
+\end{equation}
+where $P(x)=\sum_{j=0}^d a_jx^j$ and $L\ge(2/\eta)^{C'_d}$.
+The constants can be enlarged at any step in terms of $d$ only.
+
+First, if at least $\tau L$ positive integers $h\le L$ satisfy
+$\|\alpha h\|\le\epsilon$, with $0<\tau\le1$,
+$L\ge8/\tau$, $\epsilon\le\tau^2/64$, then
+\[
+ 1\le s\le2/\tau,\qquad
+ \|s\alpha\|\le 8s\epsilon/(\tau L)
+\]
+for some integer $s$. Indeed two such integers differ by some
+$s\le2/\tau$, so $\beta=\|s\alpha\|\le2\epsilon$.
+If $\beta=0$ the claim follows. Otherwise each good $h$ satisfies
+$\|h\beta\|\le s\epsilon$, so their number is at most
+\[
+ (L\beta+2)(2s\epsilon/\beta+1)
+     =2s\epsilon L+\beta L+4s\epsilon/\beta+2 .
+\]
+The first two terms and the last sum to at most $\tau L/2$,
+which proves the estimate.
+
+To prove \eqref{pc:inverse}, call a quantity bounded here if its
+absolute value is at most a power of $2/\eta$ depending only on $d$.
+All iterations below have a bounded number of steps in terms of $d$.
+For $d=1$ the geometric sum proves the claim. For larger $d$, expand
+the squared modulus of the sum as a sum of correlations:
+\[
+ \left|\sum_{n=0}^{L-1}e(P(n))\right|^2
+ = L+2\operatorname{Re}
+   \sum_{h=1}^{L-1}\sum_{n=0}^{L-h-1}e(P(n+h)-P(n)).
+\]
+At least $\eta^2 L/8$ shifts have inner sum of magnitude
+at least $\eta^2 L/8$, since otherwise the right side is at
+most $L+\eta^2L^2/2$. In particular $L-h\ge\eta^2 L/8$ there.
+Use degree $d-1$ at threshold $\eta^2/8$ and pigeonhole the
+bounded integer in its conclusion. We obtain one bounded
+positive integer $b$ and a set of at least $\tau L$ shifts, with
+$\tau^{-1}$ bounded, for which simultaneously
+\begin{equation}\label{pc:diff}
+ \left\| b\sum_{\ell=j}^{d}\binom{\ell}{j-1}
+                   h^{\ell-j+1}a_\ell\right\|
+       \le C L^{1-j},\qquad d\ge j\ge2 ,
+\end{equation}
+with $C$ bounded.
+
+Proceed downwards in $j$, starting at $d$ with $B=1$. Suppose
+$B$ is a bounded positive integer and
+$\|Ba_\ell\|\le C L^{-\ell}$ for $\ell>j$ with a bounded $C$.
+Multiply \eqref{pc:diff} by $B$ and remove the higher terms.
+Since $h\le L$, we obtain $\|bB j h a_j\|\le C_1 L^{1-j}$
+for a bounded $C_1$. The preceding linear estimate applies,
+by making $C'_d$ large enough, and replacing $B$ by $s b B j$
+gives the required estimate also at $j$. The earlier estimates
+remain true with enlarged bounded constants.
+
+For the linear coefficient, write
+$a_j=A_j/B+e_j$ for $2\le j\le d$, where $A_j$ are integers
+and $|e_j|\le C L^{-j}$. On a residue class modulo $B$ the
+rational part is constant modulo one. The factor
+$e(\sum_{j=2}^d e_j x^j)$ has bounded total variation on $[0,L]$
+by differentiation. Some class has sum of magnitude at least
+$\eta L/B$. On this class partial summation against the geometric
+sum of ratio $e(Ba_1)$ bounds the magnitude by $C_2/\|Ba_1\|$
+for bounded $C_2$, unless the ratio is one. Both cases give the
+desired linear estimate. This proves \eqref{pc:inverse}.
+
+If $\{P(n)\}$ misses the upper arc of length $0<\delta<1/2$,
+center the Fej\'er kernel at $1-\delta/2$. Using
+$J=\lceil8/\delta^2\rceil$, its value on the sample is at most
+$1/(J\delta^2)\le1/8$, because the normalized kernel is
+$J^{-1}|\sum_{j=0}^{J-1}e(jt)|^2$ at displacement $t$.
+The constant Fourier coefficient is one and the others have
+magnitude at most one and vanish for $|j|\ge J$. Thus some
+$1\le j<J$ gives an average of $e(jP(n))$ of absolute value
+at least $1/(4J)$. Apply \eqref{pc:inverse} and absorb $j$
+in the denominator. After enlarging a constant $C=C(d)\ge1$,
+whenever $k\ge\delta^{-C}$ and the arc is missed on $k$ samples,
+we have
+\begin{equation}\label{pc:rational}
+ P(x)=a_0+R(x)/q+E(x),\qquad
+ 1\le q\le Q=\lceil\delta^{-C}\rceil,\qquad
+ \sup_{[0,k]}|E'|\le Q/k ,
+\end{equation}
+with $R$ of integer coefficients and $\deg E,\deg R\le d$.
+
+\subsection{Keeping the denominator through additions}
+
+We use a simple interpolation observation. Suppose
+$\{uP(j)\}\in[0,1-\lambda)$ for $0\le j<k$,
+where $u$ is a positive integer and
+$q\sup_{[0,k]}|(u E)'|\le\lambda<1$. In the class $0\bmod q$,
+the rational term in \eqref{pc:rational} is constant modulo one.
+Successive representatives cannot wrap across the omitted arc,
+since the residual step is at most $\lambda$ in absolute value.
+Thus $uE(j)-uE(0)$ is bounded by one in magnitude at all
+samples $j\equiv0\bmod q$. For $q\le k/(4d+4)$, after rescaling
+by $k$ one can choose $d+1$ such nodes separated by at least
+$1/(2d+2)$, for instance by rounding $ik/(d+1)$ down to a
+multiple of $q$ for $0\le i\le d$. Lagrange interpolation of the
+degree-$d$ polynomial on $[0,1]$ and differentiation give
+\begin{equation}\label{pc:reset}
+                 \sup_{[0,k]}|(u E)'|\le C_*/k
+\end{equation}
+for a constant $C_*$ depending only on $d$.
+
+Take $\delta=k^{-1/(2C+1)}$ and $Q$ as in \eqref{pc:rational}.
+Begin by omitting an upper arc of length $\delta+Q^2/k$.
+This both gives \eqref{pc:rational} and ensures
+\eqref{pc:reset} for $u=1$. Construct
+$M=\operatorname{lcm}(1,\ldots,Q)$ from one by at most
+$2\log_2 M\le4Q$ additions, using binary expansion.
+For every computed $u$, require
+\[
+                  \{ux\}\in[0,1-2C_*Q/k).
+\]
+For all large $k$ these are legal tests and $q\le k/(4d+4)$.
+At each addition the two preceding estimates \eqref{pc:reset}
+give $q\sup|(uE)'|\le2C_*Q/k$, so the new test gives
+\eqref{pc:reset} again. No change to the denominator in
+\eqref{pc:rational} is needed.
+
+At $M$, the rational term is integral at every sample.
+The final test and the derivative bound now prevent wrapping
+between \emph{successive} indices. Thus the real representatives
+differ from $M E(j)$ by a common constant. The omitted measure
+is at most $\delta+(1+8C_*)Q^2/k=O_d(\delta)$ by the union bound.
+This proves the assertion with $c_d=1/(2C+1)$.
+

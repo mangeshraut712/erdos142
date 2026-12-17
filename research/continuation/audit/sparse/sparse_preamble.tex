@@ -1,0 +1,19 @@
+% Shared preamble for the private sparse-counting supplement.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setcounter{tocdepth}{1}
+\renewcommand{\mathsf}[1]{\mathrm{#1}}
+\newcommand{\sparseintro}[3]{%
+\title{\large Private supplement on Erd\H{o}s problem 142\\[7pt]
+         \LARGE #1}
+\author{#2}
+\date{December 2026}
+\maketitle
+\begin{abstract}#3\end{abstract}
+\tableofcontents\clearpage}

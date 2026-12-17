@@ -1,0 +1,172 @@
+\section{Retaining affine integer centers with variable width}
+\label{ph:affine}
+
+We give a way to convert the many centers in
+\eqref{ph:manycenters} into a single affine family.
+The prescription for the widths is quadratic on the index set.
+The new law on indices can always be taken to be the old law
+conditioned on one event. Its density loss is bounded in terms
+of the gain. No progression property of the conditioning event
+is assumed or deduced here.
+
+\subsection{A Gaussian projection rule for several slopes}
+
+Let $\mathcal L$ be a full lattice in $D'$ of dimension at most
+$L^{16}$, with $\lambda(\mathcal L)\ge L^{100}$. Take
+$1\le m\le L$ and a jointly distributed tuple
+$(U_0,\ldots,U_m)$ with law
+$\mathcal G^{\mathcal L^{m+1}}_\Omega(A)$,
+where all eigenvalues of $\Omega$ lie in $[L^{-40},100]$.
+For $i\in\mathbb Z^m$ with $|i|\le L^{12}$ set
+\[
+     r_i=(1,i_1,\ldots,i_m)^{\mathrm T},\qquad
+     T_i U=U_0+\sum_{j=1}^m i_j U_j.
+\]
+The law of $T_i U$ is, up to negligible factors,
+$\mathcal G^{\mathcal L}_{T_i\Omega T_i^{\mathrm T}}(T_i A)$.
+Indeed the change to $(T_i U,U_1,\ldots,U_m)$ preserves
+$\mathcal L^{m+1}$ and has determinant one. At a fixed value
+of $T_i U$ the conditional ordinary precision on the last $m$
+variables is
+\[
+      B_i^{\mathrm T}\Omega^{-1}B_i,\qquad
+      B_i Y=\left(-\sum_j i_jY_j,Y_1,\ldots,Y_m\right).
+\]
+Since $I\le B_i^{\mathrm T}B_i\le(1+|i|^2)I$, the conditional
+covariance is between $L^{-65}I$ and $100I$. The projected
+covariance lies between $L^{-40}I$ and $L^{26}I$.
+The proof of \eqref{gt:theta} gives an error at most
+$e^{-L^{30}}$ for all three normalizers, since the dimension
+is at most $L^{18}$ and the smallest allowed covariance times
+the squared dual minimum is at least $L^{135}$. The ordinary
+marginal formula now proves the rule uniformly in the centers
+and the projected point. The rule also holds for $m=0$.
+
+\subsection{Statement of the affine estimate}
+
+Use the hypotheses and proof of Section~\ref{ph:labels}, with
+physical parameter $i$ on a finite set
+$\mathcal I\subseteq\{i\in\mathbb Z^m: |i|\le L^{12}\}$
+and law $\rho$. Let $a_i$ and $b_i$ be affine in $i$, with
+$b_i$ having integer coefficients, and let
+$v_i=r_i^{\mathrm T}V r_i$ for a real symmetric matrix $V$.
+Use the resulting $g,t,\Gamma,\Sigma,t_*,\Lambda_1,J,c_1,z$
+and $d_*$, with $t$ the common decrease in physical variance
+in \eqref{ph:manycenters}. Denote by $D_0$ the matrix zero
+except for its first diagonal entry, which equals one.
+
+Choose a real symmetric matrix $R$ satisfying
+\begin{align}
+     \rho_i'&=r_i^{\mathrm T}Rr_i\in[3/4,7/8]
+                    \quad(i\in\mathcal I),\label{ph:reswidth}\\
+     L^{-40}I &\le V-tD_0+\lambda(D_0-R)\le100 I
+                  \quad(\lambda=0,t_*).\label{ph:slopecost}
+\end{align}
+Then for some $G\in[g-.003,L]$ and integer affine function
+$b'_i$ one has
+\begin{equation}\label{ph:affevent}
+ \Pr_{i\sim\rho}\left\{
+   \mathbb E_{Y\sim{\cal G}^{\Lambda_1}_{\rho_i'}(c_1)}
+            f(b'_i+\pi(JY))\ge e^G\right\}
+             \gg \frac{e^{d_*-2G}}{(1+G)^2}.
+\end{equation}
+Thus $G\ge .7g$, and the rank and determinant bounds of the
+inverse hold with $G$ in place of $g$, up to absolute factors.
+
+For example, take
+\[
+      v_i=v_0+i^{\mathrm T}Ci,\qquad
+      \rho_i'=\tfrac34+i^{\mathrm T}Ci/(2t_*),
+\]
+where $3/4\le v_0\le 7/8$, $2L^{-40}I\le C\le I$, and
+$i^{\mathrm T}Ci\le t_*/4$ on the index set.
+Use diagonal blocks $(v_0,C)$ and $(3/4,C/(2t_*))$
+respectively. The two slope matrices in
+\eqref{ph:slopecost} have lower blocks $C$ and $C/2$.
+This permits the width to vary even though the center $c_1$
+in the new lattice is fixed.
+
+\subsection{Proof of the affine estimate}
+
+Use the lifted lattice $\Lambda'\subset D'$ from
+\eqref{gt:lifted} at the last cap. Then $\Gamma=\Lambda'\cap E$
+and $p$ projects $D'$ onto $D$. Extend $\Sigma$ to be zero
+on $E^\perp$, writing $\bar\Sigma$ for the extension.
+Lift the affine center $a_i+a$ to
+$\bar a_i=(a_i+a,0)$ and take
+\[
+        Z_i\sim\mathcal G^{\Lambda'}_{v_i-t}(\bar a_i).
+\]
+Its projection has the required physical law to negligible
+factors. Set $c_\Sigma=\Sigma^{1/2}c_1$ and
+\[
+ D_i(x)=\mathbb E_{Y\sim\mathcal G^\Gamma_{\rho_i'\Sigma}(c_\Sigma)}
+              f(z+b_i+\pi p(x+Y)),\qquad x\in\Lambda'.
+\]
+Take $H_i$ independently of $Z_i$ with law
+$\mathcal G^\Gamma_{(1-\rho_i')\Sigma}(0)$.
+At a fixed $Z_i$, averaging $D_i(Z_i+H_i)$ over $H_i$
+recovers the smoothed function in \eqref{ph:manycenters}
+up to negligible factors, by \eqref{gt:theta} on $\Gamma$.
+
+The law of $Z_i+H_i$ is, to the same accuracy,
+\begin{equation}\label{ph:affcov}
+   \mathcal G^{\Lambda'}_{(v_i-t)I+(1-\rho_i')\bar\Sigma}
+                               (\bar a_i).
+\end{equation}
+Indeed at fixed sum the ordinary conditional precision on $E$
+is
+\[
+       (v_i-t)^{-1}I_E+(1-\rho_i')^{-1}\Sigma^{-1}.
+\]
+Its inverse has eigenvalues between $L^{-602}$ and $1$,
+and the normalizer at this step is on $\Gamma$, whose dual
+minimum is at least $L^{5000}$. The input and output on
+$\Lambda'$ have covariances bounded above and below by
+absolute positive constants. Thus the different lattice
+meshes in this convolution are both admissible. The determinant
+factor for $\Gamma$ cancels in the conditional sum, leaving
+the factor for $\Lambda'$ at the output.
+
+Now use the Gaussian projection rule with
+\[
+          \Omega=(V-tD_0)\otimes I_{D'}
+                              +(D_0-R)\otimes\bar\Sigma
+\]
+and center $A$ with $T_i A=\bar a_i$ given by the affine
+coefficients. In an eigenbasis of $\bar\Sigma$, the blocks
+of $\Omega$ satisfy \eqref{ph:slopecost} since its parameter
+$\lambda$ lies between zero and $t_*$. Hence this joint
+Gaussian is admissible. Direct evaluation gives
+\[
+        T_i\Omega T_i^{\mathrm T}
+              =(v_i-t)I+(1-\rho_i')\bar\Sigma .
+\]
+Consequently the single tuple $U$, sampled independently
+of $i$, gives the law in \eqref{ph:affcov} for every
+$T_i U$ up to negligible factors. No coupling of the
+original $Z_i$ across distinct $i$ is needed.
+
+Here are the details of selecting the new height. With
+$B=D_i(Z_i+H_i)$, there is an event for $(i,Z_i)$ of
+probability $\gg e^{d_*-2g}(1+g)^{-2}$ on which
+$\mathbb E(B\mid i,Z_i)\ge .999 e^g$. Therefore
+\[
+  \mathbb E\big[B\,1_{\{B\ge e^{g-.003}\}}\big]
+         \gg e^{d_*-g}(1+g)^{-2},
+\]
+by subtracting $e^{g-.003}$ from the conditional mean.
+The same bound holds for $D_i(T_i U)$ since the law
+comparison is multiplicative and all summands nonnegative.
+Take the levels $G_j=g-.003+j\le L$ for integers $j\ge0$.
+The sum of $e^{G_j+1}\Pr(D_i(T_i U)\ge e^{G_j})$ bounds
+this last truncated expectation from above. Since
+\[
+    \sum_j \frac{e^{d_*-G_j}}{(1+G_j)^2}
+              \ll \frac{e^{d_*-g}}{(1+g)^2},
+\]
+some $G_j$ has the probability in \eqref{ph:affevent}.
+Fix one tuple $U$ giving at least that probability over $i$,
+and take $b_i'=z+b_i+\pi p(T_i U)$. Rescaling $\Gamma$
+gives the claim.
+

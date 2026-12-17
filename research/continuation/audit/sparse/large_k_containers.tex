@@ -1,0 +1,251 @@
+% Private fragment. Depends only on the dilation estimate (ld:dilate).
+\section{Counting with the progression length tending to infinity}
+\label{sec:large-k-containers}
+
+The results here hold jointly, with no requirement that $|V|$
+increase first. Take a nonempty finite integer set $V$, an integer
+$k\ge3$, $h=k-1$, and the hypergraph $H$ of all nonconstant
+$k$-term progressions on $V$. As before $\alpha=\alpha(V)$ is its
+independence number and $M_d=M_{\lfloor d\rfloor}$ is the largest
+size of a subset of induced maximum degree at most $d$. Define
+\[
+ Z_V(z)=\sum_{I\in\mathcal I(H)} z^{|I|}
+       =\sum_{j=0}^{|V|}a_j z^j,\qquad z>0.
+\]
+
+\paragraph{Joint estimates.}
+Uniformly in $z>0$ and $V$ as $k\to\infty$,
+\begin{equation}\label{lc:main}
+ \left(1-\frac1k\right) M_{z^{-h}}
+ \le\frac{\log Z_V(z)}{\log(1+z)}
+ \le\left(1+O\left(\frac{\log\log k}{\log k}\right)\right)
+          M_{z^{-h}} .
+\end{equation}
+The last factor can be written
+$1+(2+o(1))(\log\log k)/\log k$ using the prime number theorem.
+For total counts the upper bound holds with $\alpha$ in place
+of $M_1$. In particular
+$\log_2 |\mathcal I(H)|=(1+o(1))\alpha$.
+For the stopping statistic let
+\[
+ t_g=\min\{j\ge1:\ j!a_j\le(gj)^j\},\qquad F_g=(g+1)t_g ,
+\]
+taking $a_j=0$ for $j>|V|$. For any $k,g\to\infty$ with
+$M_{g^h}/g\to\infty$,
+\begin{equation}\label{lc:stopping}
+             F_g=(1+o(1))M_{g^h}.
+\end{equation}
+It follows that $F_g\sim\alpha$ if additionally
+$\log g=o(\log k)$, by \eqref{ld:dilate}. In particular one can
+take $g=\lceil\log k\rceil$ whenever $|V|\ge k$. These joint
+assertions require the length of the forbidden progression to
+diverge. They do not establish the fixed-$k$ target.
+
+\subsection{A bounded-rank covering step}
+
+Our inputs here are the singleton version of the conditioning
+algorithm in Campos and Samotij
+(\texttt{arXiv:2408.06617}, Sections 4 and 6)
+and the switching argument in Campos and Cheng
+(\texttt{arXiv:2612.07914}, Section 3.2, Lemma 3.3,
+where it is called a GPT switching lemma).
+We give the details. Restricting the conditioning tests to
+singletons preserves the rank bound. Keeping the chosen singleton
+fixed in each switch saves one in the upper parameter of a
+binomial coefficient. Our application counts all nonsingleton
+fragments without distinguishing their individual sizes.
+
+Suppose temporarily that $H$ is a hypergraph on $W$ with
+nonempty edges of size at most $k$, $s=|W|$, and at most $Q$
+edges through any pair, with $Q\ge1$. Fix $0<p,\delta<1/2$.
+Every $I\in\mathcal I(H)$ admits a record $T\subseteq I$ with
+$|T|\le2ps/\delta$ and a set $C=C(T)$ determined by $T$ such
+that $T\subseteq I\subseteq C$.
+There is some $B\subseteq C$ with
+\begin{equation}\label{lc:cover}
+ |B|\ge(1-2\delta)|C|,
+ \qquad
+ \Delta(H[B])\le k Q p^{-h}.
+\end{equation}
+
+Indeed, keep sets of fixed positive and negative answers, initially
+empty, and consider the residual hypergraph on the unqueried
+vertices. Delete every edge meeting a negative answer and erase
+all positive vertices from every remaining edge. No empty edge
+appears along the answers of $I$. Declare vertices forming singleton
+edges negative until there are none left. On the remaining vertices
+let $X$ have the law of a Bernoulli $p$ subset conditioned on
+independence in the residual hypergraph. If any vertex has
+$\Pr(v\in X)<(1-\delta)p$, query the first such vertex in a fixed
+order, record its membership in $I$, and repeat. Otherwise stop.
+Use as potential $(1-p)^b$ times the probability of independence of
+an unconditioned Bernoulli $p$ subset in the residual hypergraph,
+where $b$ counts all negative answers, including the forced ones.
+The potential is at least $(1-p)^s$ and at most one. A negative
+answer multiplies it by $\Pr(v\notin X)\le1$. A positive answer
+multiplies it by $\Pr(v\in X)/p<1-\delta$, by conditioning on that
+vertex being present. Thus there are at most
+$s\log(1-p)/\log(1-\delta)\le 2ps/\delta$ positive answers.
+Let $T$ comprise them and let $C$ consist of $T$ and all
+unqueried vertices. The procedure can be replayed from $T$ alone.
+
+Let $J$ be the final residual hypergraph, adding all vertices of
+$T$ back as isolated vertices on $C$. Each edge of $H[C]$
+contains an edge of $J$. With $X$ now the Bernoulli $p$ subset
+of $C$ conditioned on independence in $J$, all marginals are at
+least $(1-\delta)p$. Use the inclusion-minimal sets among
+$\{E\setminus X:E\in J\}$ as fragments, and let $Y_j=Y_j(X)$
+count the fragments of size $j$. There is no empty fragment.
+A vertex $v$ is blocked if $\{v\}$ is a fragment. By considering
+the conditional law on $v$ given all other coordinates,
+\[
+     \Pr(v\in X)=p\Pr(v\text{ is not blocked}),\qquad
+     \mathbb E Y_1\le\delta |C|.
+\]
+
+For each independent $X$ and fragment $F$ of size $j$, take
+$v=\min F$ in the fixed order and put $X'=X\cup(F\setminus\{v\})$.
+By minimality $X'$ is independent and $v$ is blocked there.
+Given $(X',v)$, take the first edge $E$ of $J$ contained in
+$X'\cup\{v\}$. Every preimage has $F\subseteq E$. Indeed
+$E\setminus X\subseteq F$ must equal $F$ by minimality.
+The set $F$ contains $v$ and specifies $X$, so there are at most
+$\binom{k-1}{j-1}$ preimages. Their probabilities have ratio
+$((1-p)/p)^{j-1}$ to that of $X'$, giving
+\[
+ \mathbb E Y_j\le\binom{k-1}{j-1}
+       \left(\frac{1-p}{p}\right)^{j-1}\mathbb E Y_1 ,
+ \qquad \sum_{j=1}^k\mathbb E Y_j\le p^{-h}\mathbb E Y_1.
+\]
+After removing the $Y_1$ blocked vertices from $C$, every
+remaining edge of $H$ contains a fragment of size at least two.
+There are at most $Q\sum_{j\ge2}Y_j$ such edges by the pair
+bound. Removing all vertices of degree above $kQp^{-h}$ then
+costs at most $p^h\sum_{j\ge2}Y_j$ further vertices by the
+degree sum. The expected total cost is at most $2\delta |C|$,
+which proves \eqref{lc:cover}.
+
+\subsection{A size-dependent tree}
+
+Return to the arithmetic setting. Here $Q=\binom{k}{2}$ suffices,
+since fixing two entries and their positions determines an edge.
+Set
+\[
+ L=\log k,\quad P=L^2\log L,\quad
+ u=\min(1,z),\quad m=M_{z^{-h}},\quad \delta=1/L .
+\]
+For $z=1$ we may instead take $m=\alpha$ throughout the upper
+bound. At each node $W$ of size $s=mx\ge m$, use the covering
+step with $p=u/(P x^2)$. The lower choice of $m$ when $z=1$ is
+allowed because
+\[
+  (\lfloor z^{-h}\rfloor+1)^{-1}\le u^h,
+\]
+and the same inequality holds with $\lfloor z^{-h}\rfloor$
+replaced by zero at $z=1$. By \eqref{lc:cover} and
+\eqref{ld:dilate}, each resulting set $C$ satisfies
+\[
+ |C|\le A m x^\rho,\qquad
+ A=\frac{(1+k^2Q P^h)^\lambda}
+ {(1-2\delta)\gamma(1-1/p_k)(1-1/k)},\qquad
+ \rho=2h\lambda .
+\]
+Here $p_k\gg k$ is the prime through $k$ used in
+\eqref{ld:dilate}, and
+$\lambda=-\log(1-1/p_k)/\log p_k$. Put $B=A2^\rho$.
+Then $\rho=O(1/L)$ and
+\[
+ B=1+O((\log L)/L),
+ \qquad B=1+(2+o(1))(\log L)/L\quad \text{if }p_k\sim k .
+\]
+
+Start with $W=V$. Once $s\le Bm$ stop at that leaf.
+Otherwise make a child $C(T)\setminus T$ for each possible
+record. An independent set following the edge indexed by $T$
+has its remaining part in that child, with a factor $z^{|T|}$
+extracted from its weight. If $1\le x\le2$, all children are
+leaves. For $x>2$ every child has size at most $3s/4$ for
+all sufficiently large $k$, since $A x^{\rho-1}\le B/2$.
+Thus the tree is finite.
+
+At an internal node put $a=2u/(x^2 L\log L)$. As $a\le z$,
+its sum of outgoing weights is at most
+\[
+ \sum_{t\le as}\binom{s}{t}z^t
+ \le (z/a)^{as}(1+a)^s
+ \le\exp\left(\frac{2mu}{x L\log L}
+                    \log\frac{e z x^2 L\log L}{2u}\right).
+\]
+The first inequality follows by replacing $z^t$ by
+$a^t(z/a)^{as}$. Along any root-to-leaf path the sum of
+$(1+\log x)/x$ over internal nodes is $O(1)$, by the geometric
+decrease down to $x\le2$ and the last step there. Since
+$u(1+\log(z/u))=O(\log(1+z))$, the sum of the displayed
+logarithmic bounds is $O(m\log(1+z)/L)$ along every path.
+Induction from the leaves, bounding each sum by its outgoing
+weight sum times the maximum child bound, gives
+\[
+  Z_V(z)\le(1+z)^{Bm}\exp\big(O(m\log(1+z)/L)\big).
+\]
+This proves the upper bounds in \eqref{lc:main}.
+
+For the lower bound take a set of size $m=M_{z^{-h}}$ with
+at most $m z^{-h}/k$ edges. On this set the Bernoulli subset at
+probability $w=z/(1+z)$ misses every edge with probability at
+least $(1-w^k)^{m z^{-h}/k}$ by positive association of decreasing
+events. As
+\[
+ z^{-h}[-\log(1-w^k)]
+ \le z^{-h} w^k/(1-w)
+ =\frac{z}{(1+z)^h}\le\log(1+z),
+\]
+multiplication by $(1+z)^m$ gives the claimed lower bound.
+
+\subsection{The small-size crossing}
+
+Let $m=M_{g^h}$ and $v=m/g\to\infty$. At $z=1/g$,
+\eqref{lc:main} gives $\log Z_V(z)\le(1+o(1))v$.
+For any fixed $\varepsilon\in(0,1/2)$ and
+$j=\lceil(1+\varepsilon)v\rceil$,
+\[
+ \log\frac{j!a_j}{(g j)^j}\le
+ \log Z_V(1/g)-j+O(\log(j+1))<0
+\]
+eventually, by Stirling's estimate, interpreting $\log0=-\infty$.
+
+For $j=\lfloor(1-\varepsilon)v\rfloor$ instead, take a set $B$
+of $m$ vertices with induced maximum degree at most $g^h$.
+A Bernoulli sample on $B$ at probability
+$w=(1-\varepsilon/2)/g$ is independent with probability at least
+\[
+ (1-w^k)^{m g^h/k}\ge
+ \exp\left(-\frac{2(1-\varepsilon/2)^k}{k}v\right)
+       =\exp(-o(v)).
+\]
+The probability it has fewer than $j$ vertices is
+$\exp(-\Omega_\varepsilon(v))$ or smaller. The probability of
+independence for a uniform $j$-subset of $B$ is at least the
+difference of these two probabilities, by taking a uniform
+$j$-subset of a larger sample. Thus $a_j\ge\binom{m}{j}\exp(-o(v))$,
+and $(j!a_j)^{1/j}\ge(1-o(1))m>g j$, since $j/m\to0$.
+The ordered count root $(j!a_j)^{1/j}$ is nonincreasing by the
+projection inequality on ordered distinct tuples. In detail, for
+a uniform independent ordered $(j+1)$-tuple, the entropy chain
+rule and monotonicity under conditioning show that the sum of
+the entropies of its $j$-coordinate projections is at least $j$
+times the joint entropy. Each projected entropy is at most
+$\log(j!a_j)$. Hence $t_g>j$. Taking $\varepsilon$ arbitrarily
+small proves \eqref{lc:stopping}.
+
+The proof is a counting argument. The conditional probabilities
+in the container construction need not be computed to obtain a
+stopping statistic. In particular, taking $V=[N]$ and
+$g=\lceil\log k\rceil$, $3\le k\le N$, $k\to\infty$, gives
+an approximation to $r_k(N)$ by direct enumeration up to $t_g$.
+A priori $t_g\le\lceil N/g\rceil$ since $j!a_j\le N^j$.
+Thus this takes at most
+$\exp(O(N\log g/g))=\exp(o(N))$ arithmetic operations,
+using integers of polynomial bit length and testing each selected
+set in polynomial time. This observation concerns computation
+at growing progression length.
+

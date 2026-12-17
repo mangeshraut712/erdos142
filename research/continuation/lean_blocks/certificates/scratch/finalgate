@@ -1,0 +1,38 @@
+
+namespace Signed.Flow
+open MeasureTheory Set RimInput AllLengths Error
+noncomputable section
+set_option maxHeartbeats 2000000
+
+theorem gateInactive {b v : ℝ} (hb : b ≤ -1/2) : gateFn b v = 0 := by
+  have t : GateCost.width v ≤ v-GateCost.start := min_le_left _ _
+  have l : -1/2 ≤ B v (GateCost.width v) := by
+    unfold GateCost.start at t
+    unfold B
+    linarith
+  apply indicator_of_notMem
+  intro h
+  have p : B v (GateCost.width v) < b := h.2.1
+  linarith
+
+def signedBonus (b v : ℝ) :=
+  if b < -1/2 then signedWin (cut v 0) (V v) else 0
+
+theorem upperLowPaid {C : Chart} {n : ℕ} (hn : 4 ≤ n)
+    (p : ∀ d, 1 ≤ d → d ≤ n+4 → volumeOK C d)
+    {b : ℝ} (hb : -1 < b ∧ b < 1) (ne : b ≠ -1/2)
+    {k : ℕ} (hk : k < 1000) {t : ℝ} (ht : t ∈ Icc (0:ℝ) 1)
+    (hv : 0 < paramA k t ∧ paramA k t < 1) (u : U b < paramA k t) :
+    unit (n+5)*(mu * line (Scalar.Z k) (Scalar.Z (k+1)) t + 482 + signedBonus b (paramA k t)
+      - (10^9*(124/100)*gateFn b (paramA k t))/2) ≤ upperAt C (n+5) b (paramA k t) := by
+  refine le_trans ?_ (gateProfile hn p hb hk ht hv u)
+  apply mul_le_mul_of_nonneg_left _ (unitPos _).le
+  rcases lt_or_gt_of_ne ne with h|h
+  · simp [gateInactive h.le,correction,signedBonus,h]
+  · rw [signedBonus,ite_eq_right h.not_gt,originalVertical h u]
+    linarith only [charge h.le u.le hv]
+
+#check upperLowPaid
+#print axioms upperLowPaid
+end
+end Signed.Flow

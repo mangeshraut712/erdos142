@@ -1,0 +1,26 @@
+% Private supplement after paraboloid_profile.tex.
+\paragraph{An alternative finite proof of \eqref{pp:pl}.}
+For the functional inequality used above, the following
+argument works directly with finite weights. Its potential
+calculation is formalized in \texttt{DiscretePL.lean}.
+Normalize $f,g$ to have $\ell^2$ norm one and remove all
+zero entries. Let $C=\max f\max g$ and use initial masses
+$p_i=f_i^2$, $q_j=g_j^2$. As these masses decrease, keep the
+two totals equal. For a threshold $t$, initially zero, put
+\[
+    \Psi=\sum_s(c_s-t)_++(C-t)_+
+            +t\left(\sum_i\frac{p_i}{f_i^2}
+                         +\sum_j\frac{q_j}{g_j^2}\right).
+\]
+At each step on the remaining supports $A,B$, take $i,j$
+where $f_i,g_j$ are minimal there. Raise the threshold to
+$f_i g_j$. This cannot increase $\Psi$, since at every sum
+in $A+B$ the coefficient $c_s$ is at least the new threshold
+and $|A+B|+1\ge |A|+|B|$. The quantity in parentheses is
+bounded by $|A|+|B|$. Next remove $u=\min(p_i,q_j)$ from
+both selected masses. This decreases $\Psi$ by
+$u(f_i/g_j+g_j/f_i)\ge2u$. At least one site is exhausted,
+so the process ends with total mass removed one and a
+nonnegative potential. Thus $\sum_s c_s+C\ge2$ under the
+normalization. Scaling gives the full inequality.
+

@@ -1,0 +1,327 @@
+% Private fragment after TORUS_OBSTRUCTION.tex and POWER_FLATTENING.tex.
+\section{A torus first step followed by polynomial digits}
+\label{sec:rankin-grid}
+
+Fix $k\ge5$ and put
+\[
+   l=k-1,\qquad s=\lceil\log_2 k\rceil,\qquad
+   p_j=2^{j-1}\ (1\le j\le s),\qquad \gamma=1/s .
+\]
+Thus $s\ge3$ and $p_s<k$. For $a>0$ put
+\begin{equation}\label{rg:coefficient}
+          C_s(a)=s\,2^{(s-1)/2}
+                        \big(a(\log 2)^{s-2}\big)^{1/s}.
+\end{equation}
+The number $C_s(\log 2)$ is the leading coefficient in the classical
+Rankin construction, also in Corollary~1 of K.~O'Bryant,
+\emph{Sets of integers that do not contain long arithmetic
+progressions}, arXiv:0811.3057v3, after changing from base-two
+to natural logarithms. We use the induction through polynomial
+words of that literature. The first step uses \eqref{ob:local},
+and the later steps use nested integer encodings with positive
+quadratic terms.
+
+\begin{theorem}\label{rg:main}
+Suppose $B\subset\mathbb T_4^d$ satisfies \eqref{ob:base}
+and the boundary and boundedness hypotheses there. Let
+$0<\lambda<|B|^{1/d}$. For every sufficiently large integer $T$,
+\[
+     r_k(T)\ \ge\
+       T\exp\big(-C_s(\log(1/\lambda))(\log T)^\gamma\big).
+\]
+In particular any such block with $|B|^{1/d}>1/2$
+gives a strict improvement in the leading coefficient over
+$C_s(\log 2)$ for each fixed $k\ge5$.
+\end{theorem}
+
+We prove a version for later use in which prescribed shifts
+and interpolations are permitted. In a product of finite groups
+and integer boxes we always take shifts in the ambient product,
+using ordinary integer differences in the boxes. All constants
+may depend on the fixed parameters.
+
+\begin{lemma}\label{rg:encoded}
+Under the hypotheses of Theorem~\ref{rg:main}, choose the boxes
+$K$ in Lemma~\ref{ob:flat} so that
+$\lambda^d<\beta=|K|<1$, and put
+$a_0=d^{-1}\log(1/\beta)$. Given $\eta>0$, for all sufficiently
+large $T$ there are a product set $X$, a subset $Y\subseteq X$,
+an integer $P\asymp T$, $P\le T$, and an injection
+$f:X\to[0,P)$ with the following properties. Write
+$D=(\log T)^\gamma$, $n_X=|X|$.
+\begin{enumerate}
+\item $\log(T/n_X)=(C_s(a_0)+o(1))D$ and
+$|X\setminus Y|=o(n_X)$.
+\item There is a product stochastic kernel $\mathcal K$ on $X$
+of symmetric positive semidefinite factors satisfying the
+hypotheses of Lemma~\ref{sg:tensor} with fixed constants.
+For a law $\pi$ of shifts and $1\le C_T\le e^{\eta D}$,
+\[
+ \mathcal K(x,z)\le C_T\pi(z-x)\quad(x,z\in Y),
+          \qquad\max_h\pi(h)\le T^{-1+o(1)}.
+\]
+\item There is a coloring of the ordered pairs of $X$ with
+$B_0=e^{o(D)}$ colors. For fixed $h$ and fixed $0\le i\le l$
+the integer
+\[
+                   (l-i)f(x)+i f(x+h)
+\]
+determines $x$ whenever both points belong to $X$.
+For $t=0,\ldots,l$ let $i_t$ be identically $i$ or equal to $t$.
+If the pairs $(x_t,x_t+h)$ have one common color and the
+sequence
+\begin{equation}\label{rg:test}
+                  (l-i_t)f(x_t)+i_t f(x_t+h)
+\end{equation}
+is an arithmetic progression, all $x_t$ coincide.
+All diagonal pairs have the same color, so $f(X)$ is $k$-free.
+\end{enumerate}
+\end{lemma}
+
+\subsection{Sizes and maps}
+
+Define positive constants $a_1=a_0$ and $a_j=p_j\log2$
+for $2\le j\le s-1$. Choose $b_j>0$ by
+\begin{equation}\label{rg:balance}
+       a_j b_j=g\quad(1\le j<s),\qquad
+       g=\left(2^{s-1}\prod_{j=1}^{s-1}a_j\right)^{1/s}.
+\end{equation}
+Thus $2^{s-1}/\prod b_j=g$ and $s g=C_s(a_0)$.
+Take $d_j$ a nearest integer to $b_jD$ with $d_1$ a nearest
+multiple of $d$. Put
+\[
+       Q=\left(\frac{T}{C_*d_1}\right)^{1/(d_1+2)},
+             \qquad q_1=Q,\qquad N_2=\lfloor cQ^2\rfloor ,
+\]
+where $c>0$ is sufficiently small in terms of $k,K$ and then
+$C_*$ is sufficiently large in terms of these parameters.
+
+Use the torus grid of Section~\ref{ob:sec} in dimension $d_1$
+on primes in $[Q/10,10Q]$, with cyclic order $M\asymp Q^{d_1}$
+between $Q^{d_1}/10$ and $10Q^{d_1}$. Denote its selected
+product of grids inside $K$ by $X_1$. We have
+\begin{equation}\label{rg:X1}
+  \log |X_1|=\log M-a_0d_1+o(1)
+\end{equation}
+by \eqref{ob:grid}. Here $\log Q\asymp D^{s-1}$, so the same
+prime supply and rounding estimates apply. Write $H(v)$ for
+the rounded height of that section with $\theta=1/(1000Q^2)$,
+and $\widetilde v\in[0,M)$ for the cyclic representative.
+Write $F(v)=\sum p(v_{\rm block})$ for the unrounded potential
+so $H(v)=\lfloor F(v)/\theta\rfloor$.
+
+For $2\le j<s$, let $B_j(q)$ be the smallest integer
+strictly greater than $2^{p_j}(q-1)$ and coprime to $l$.
+Recursively take the largest positive integer $q_j$ with
+\[
+ B_j(q_j)^{d_j}(2d_j q_j^2+2)\le N_j,\qquad
+ N_{j+1}=d_j q_j^2+1,\qquad B_j=B_j(q_j).
+\]
+The chosen widths tend to infinity, with
+\begin{equation}\label{rg:widths}
+       \log q_j\ \sim\
+       \frac{2^{j-1}D^{s-j}}{\prod_{i=1}^j b_i}
+                             \qquad(1\le j<s).
+\end{equation}
+Indeed the first case follows directly. At each later step
+$\log N_j\sim 2\log q_{j-1}\gg d_j$, with ratio tending
+to infinity. Thus $q_j\to\infty$ and
+$\log q_j=(\log N_j)/(d_j+2)+O_k(1)$ by maximality,
+using $B_j(q)=2^{p_j}q+O_k(1)$.
+Furthermore the change of the log left side on increasing
+$q_j$ by one is $O_k(d_j/q_j)=o(1)$, giving
+\begin{equation}\label{rg:round}
+      \log N_j=d_j\log B_j+\log N_{j+1}+\log2+o(1).
+\end{equation}
+
+Set $X=X_1\times\prod_{2\le j<s}\{0,\ldots,q_j-1\}^{d_j}$
+and use $x_j$ for its $j$-th component. For $j\ge2$
+write $L_j(v)=\sum_{i=0}^{d_j-1}B_j^i v_i$ on integer
+vectors. Define
+\begin{align}
+ A_s(x)&=0,\qquad
+ A_j(x)=L_j(x_j)+B_j^{d_j}
+             \big(\|x_j\|^2+A_{j+1}(x)\big)
+                                 &&(s>j\ge2),       \label{rg:nest}\\
+ f(x)&=\widetilde x_1+
+           (2lM+1)\big(H(x_1)+8l A_2(x)\big).       \label{rg:map}
+\end{align}
+Descending induction gives $0\le A_j<N_j$. In fact
+$\|x_j\|^2<N_{j+1}$, $0\le L_j(x_j)<B_j^{d_j}$, and the
+width condition allows $2N_{j+1}$ possible high values.
+Since $H=O_K(d_1Q^2)$, this puts $f$ in $[0,P)$ for
+\[
+             P=(2lM+1)\lceil C_H d_1 Q^2\rceil
+\]
+with $C_H$ sufficiently large. Taking $C_*$ sufficiently large
+gives $P\le T$ and $P\asymp T$.
+
+By \eqref{rg:X1}, \eqref{rg:round} and telescoping,
+\begin{align*}
+ \log(T/n_X)
+     &=a_0d_1+\log N_2-\sum_{j=2}^{s-1}d_j\log q_j
+                                        +O_k(\log D)\\
+     &=\sum_{j=1}^{s-1}a_j d_j+2\log q_{s-1}+O_{k,K}(\log D)
+       =(s g+o(1))D.
+\end{align*}
+Here constants in the first error may also depend on the block.
+The last equality uses \eqref{rg:widths} and \eqref{rg:balance}.
+
+\subsection{The progression test}
+
+We first check injectivity at fixed shift and position.
+Write $z=x+h$. The contribution of the first horizontal
+coordinates to $(l-i)f(x)+if(z)$ lies in $[0,lM)$.
+It can be read exactly by reduction modulo $2lM+1$,
+and gives $l x_1+i h_1$ modulo $M$. Since all primes exceed
+$l$ this recovers $x_1$, then $z_1$, and hence
+$(l-i)A_2(x)+i A_2(z)$. At step $j$ reduce this last type
+of expression for $A_j$ modulo $B_j^{d_j}$, subtract
+$iL_j(h_j)$ and invert $l$ to recover $L_j(x_j)$ and its
+digits. Both norm terms are then known, giving the next step.
+This proves the assertion, including injectivity of $f$ by
+taking $h=0$.
+
+Color a pair $(x,z)$ by the following data on the increments
+\[
+        w_1=H(z_1)-H(x_1),\qquad
+        w_j=\|z_j\|^2-\|x_j\|^2\quad(2\le j<s).
+\]
+Use $\lfloor 8\theta w_1/\kappa_0^2\rfloor$ and $w_1$ modulo
+eight, and for every $w_j$, including $w_1$, use its class in
+a $k$-free coloring of its range. The coarse field takes
+$O_K(1+d_1)$ values. Each range lies in an interval of length
+$V$ with $\log(2V)=O_{k,K}(D^{s-1})$. By \eqref{pf:sphere}
+and covering by translates as in Section~\ref{ob:sec}, this
+takes $\exp(O_{k,K}(D^{(s-1)/s}+\log D))$ colors per field.
+This gives $B_0=e^{o(D)}$ colors in all and one common color
+on the diagonal.
+
+Assume now \eqref{rg:test} is an arithmetic progression.
+Denote a component by $x_{j,t}$, set $z_t=x_t+h$, and write
+$\Delta$ for the forward difference in $t$. Every equation
+$\Delta^2=0$ separates the first horizontal and vertical
+entries since the absolute horizontal second difference is
+less than $2lM+1$. In the horizontal equation modulo $M$
+cancel $i_t h_1$ and invert $l$. This makes $x_{1,t}$ and
+$z_{1,t}$ modular progressions. Write
+\[
+       V_{j,t}=(l-i_t) A_j(x_t)+i_t A_j(z_t)
+                          \qquad(2\le j\le s).
+\]
+The vertical expression
+\begin{equation}\label{rg:vertical}
+         l H(x_{1,t})+i_t w_{1,t}+8l V_{2,t}
+\end{equation}
+is affine in $t$.
+
+In each consecutive triple, $|\Delta^2 V_{2,t}|\le2l N_2$.
+The common coarse bin and affinity of $i_t\in[0,l]$ give
+$|\Delta^2(i_t w_{1,t})|\le2l\kappa_0^2/(8\theta)$ by
+subtracting the middle increment before taking the difference.
+Hence
+\[
+ 0\le \Delta^2 F(x_{1,t})
+      <\kappa_0^2/4+16 l\theta N_2+2\theta
+      <\kappa_0^2/2 ,
+\]
+where the last bound follows by choosing $c$ sufficiently small.
+By \eqref{ob:global}, in each block the torus distance of the
+two endpoints is strictly less than $\kappa_0$. The distance
+is independent of $t$ and unchanged by the common translation.
+By \eqref{ob:local} both $\Delta^2F(x_{1,t})$ and
+$\Delta^2F(z_{1,t})$ are therefore the same constant.
+The rounded heights have second differences within two
+of this constant divided by $\theta$, strictly.
+Thus $|\Delta^2 w_{1,t}|<4$ and $|\Delta^3 H(x_{1,t})|<4$.
+The first is divisible by eight by the common residue, so
+the increment sequence is affine and then constant by the
+$k$-free color. Taking third differences in \eqref{rg:vertical}
+now gives $\Delta^3 H(x_{1,t})=-8\Delta^3 V_{2,t}$.
+Both sides vanish. Consequently $H(x_{1,t})$ and $V_{2,t}$
+are polynomial words of degree at most two. Moreover
+$\Delta^2 H(x_{1,t})$ is positive if $x_{1,t}$ varies,
+by the minimum distance and rounding estimate of
+Section~\ref{ob:sec}, and zero otherwise.
+
+
+We next show inductively for $2\le j<s$ that $V_{j,t}$
+and each coordinate of $x_{j,t}$ are polynomial words
+of degree at most $p_j$. Given this for $V_j$,
+reduce $\Delta^{p_j+1}V_{j,t}=0$ modulo $B_j^{d_j}$.
+Since $i_t L_j(h_j)$ is affine we obtain
+\[
+              \Delta^{p_j+1} L_j(x_{j,t})
+                                    \equiv 0 \pmod {B_j^{d_j}}
+\]
+after inverting $l$. The positive and negative coefficient
+sums in absolute value are each $2^{p_j}$. The left side
+has absolute value at most
+\[
+       2^{p_j}(q_j-1)\frac{B_j^{d_j}-1}{B_j-1}<B_j^{d_j},
+\]
+so it vanishes. Each digit difference has absolute value
+at most $2^{p_j}(q_j-1)<B_j$, hence vanishes by successive
+reduction. Vanishing differences give the polynomial words
+by interpolation, or the binomial basis. In the recursion
+\eqref{rg:nest} the interpolated norm contribution is
+\begin{equation}\label{rg:norm}
+          l\|x_{j,t}\|^2+
+                i_t(2 h_j\cdot x_{j,t}+\|h_j\|^2).
+\end{equation}
+It has degree at most $2p_j=p_{j+1}$, so $V_{j+1,t}$ does
+also. This completes the induction.
+
+If the largest degree $r$ of any digit word for $j\ge2$
+is at least two, expand \eqref{rg:vertical} fully using
+\eqref{rg:nest}. Its coefficient at degree $2r$ is strictly
+positive. Indeed \eqref{rg:norm} has a positive leading
+coefficient whenever a digit has degree $r$ in that vector,
+since the second term has degree at most $r+1<2r$.
+Every mixed radix multiplier is positive, horizontal terms
+have degree at most $r$, and the torus terms have degree
+at most two. This contradicts affinity at $k$ sites since
+$2r\le p_s<k$.
+Thus all digit words are affine. Now each increment $w_{j,t}$
+is affine and its $k$-free color forces it to be constant.
+Every norm contribution in \eqref{rg:norm} has nonnegative
+second difference, strictly positive for any varying vector.
+The torus term has the same property, so \eqref{rg:vertical}
+forces every component to be constant as claimed.
+
+\subsection{The shift distribution}
+
+For $X_1$ take the product kernel, trimming and shift law
+of Section~\ref{ob:sec}. For each remaining digit of width
+$q=q_j$ use the same reflected walk on a box of length $q$,
+with refresh probability $\epsilon$ onto the entire digit.
+Thus with $u=\lfloor\epsilon q\rfloor$ its local shift law
+is $q_*(v)=(u+1-|v|)_+/(u+1)^2$. The reflected kernel is
+symmetric positive semidefinite by the cyclic projection
+argument there. The refreshed kernel has nonconstant norm
+at most $1-\epsilon$ and maximum entry $O_\epsilon(1/q)$.
+As a law on integer differences take
+\[
+       \pi_*(v)=\frac{(1-\epsilon)q_*(v)
+                      +(\epsilon/q)1_{\{|v|<q\}}}
+                      {1-\epsilon+\epsilon(2q-1)/q}.
+\]
+The one-digit transition is at most $(1+\epsilon)\pi_*(v)$
+away from boundary sources and twice that bound everywhere.
+Take the products over all digits with the torus factors.
+Restrict to the good torus sources and at most
+$4\epsilon\sum_{j=2}^{s-1} d_j$ boundary digits outside
+the torus. This gives $Y$ of relative size $1-o(1)$ by
+independence and Chebyshev. Together with \eqref{ob:dom}
+the product comparison costs $\exp(O_{k,K}(\epsilon D))$
+for fixed $\epsilon$, so choose $\epsilon>0$ sufficiently
+small for the prescribed $\eta$. The torus marginal gives
+$\max\pi\le \exp(O_{K,\epsilon}(d_1))/M=T^{-1+o(1)}$.
+All factors meet the fixed bounds in the lemma.
+This proves Lemma~\ref{rg:encoded}.
+
+\begin{proof}[Proof of Theorem~\ref{rg:main}]
+Take $h=0$ in Lemma~\ref{rg:encoded}. The image $f(X)$
+is $k$-free in $[0,T)$ and $C_s(a_0)<C_s(\log(1/\lambda))$.
+Translate by one.
+\end{proof}

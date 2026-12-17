@@ -1,0 +1,236 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\begin{center}
+{\Large Near-extremal induced matchings and pairs of residue classes}\\[4pt]
+Private working proof $\cdot$ hall17 $\cdot$ partial result
+\end{center}
+Let $[n]=\{0,\ldots,n-1\}$, $k\ge3$, $h=k-1$, $f=h/k$,
+and $r(n)$ the maximum size avoiding nonconstant increasing $k$-term
+progressions. A label is such a progression. A matching of $s$ labels
+is induced if its sites contain exactly those progressions and the
+labels are disjoint. Write $r(U)$ for the analogous free rank of a
+finite set of integers $U$.
+
+\paragraph{The pair test.}
+Partition the host into arithmetic progressions called rows. Normalize
+each row to consecutive integer coordinates. In each whole label
+contained in a row delete one arbitrary site. Retain all sites from
+labels crossing rows, whose number of labels is $g$.
+Each retained row is free, and the sum of the row sizes $u_i$ is
+$hs+g$. Translate or reflect two normalized rows so that their retained
+sets $U_i,U_j$ lie in $[J]$. Let $R=r(J)$. Keep the rows as separate
+copies even where their images coincide.
+
+Form a bipartite graph. Join coincident copies. For every mixed
+$k$-subset with distinct images forming a progression choose just
+one cross pair among those sites and join it. Let $\nu$ be the
+maximum matching size in this graph. For every choice of pairs,
+\[
+ |u_i-u_j|\le D_{ij}:=u_i+u_j-2\nu
+ \le (R-u_i)+(R-u_j). \tag{1}
+\]
+Indeed an independent set has distinct free images. By the bipartite
+matching theorem its maximum size is $u_i+u_j-\nu\le R$.
+For completeness, from unmatched left vertices follow alternating paths
+using unmatched edges forward and matched edges back. Unreached left
+vertices and reached right vertices cover every edge, and include
+exactly one end of each matched edge and no unmatched vertices by
+maximal cardinality. This proves the identity used here.
+
+The exact worst choice satisfies
+\[
+ \min\nu=u_i+u_j-r(U_i\cup U_j).
+\]
+For the upper bound choose one representative of every site of a
+largest free subset of the union. Each conflict has an omitted vertex,
+so one may choose a cross pair incident to it. The representatives
+remain independent. The reverse inequality is the same independent
+set argument. Thus a single pair can certify a deficit using an
+explicit edge choice. Optimizing all choices can itself require rank
+information.
+\newpage
+\section*{A robust expansion test and a strict gap}
+For a fixed pair of row embeddings into $[J]$ build the graph on
+all their sites before deleting from whole labels. Only cross
+conflicts are used. For a subset $S$ in row $i$ containing no whole
+label, let $N(S)$ be its neighbors in row $j$ and let $b(S)$ count
+the whole labels of row $j$ meeting $N(S)$. Then
+\[
+ |N(S)|-b(S)\ge |S|-(R-u_j). \tag{2}
+\]
+Delete one neighbor in each touched label and an arbitrary site in
+each other whole label of row $j$. Keeping its remaining non-neighbors
+together with $S$ gives a free image, of size
+$|S|+u_j-|N(S)|+b(S)$. In particular a raw neighbor count alone
+can overstate the obstruction to a swap.
+
+Here is a local consequence. Consider sites $x$ in row $i$ whose
+neighbors lie on whole labels in row $j$ with at most one neighbor
+per label. Independently omit one uniformly chosen site per whole
+label on both sides. Each such $x$ survives with no surviving neighbor
+with probability at least $f k^{-\deg(x)}$. In every outcome these
+sites can all be added to the retained row $j$. Therefore
+\[
+ f\sum_x k^{-\deg(x)}\le R-u_j. \tag{3}
+\]
+This applies to arbitrary preselected cross pairs, without a bound
+on the total number of mixed progressions.
+
+\paragraph{An unconditional test in four lengths.}
+For $4\mid n$, take the four residue rows modulo 4, $J=n/4$,
+and any pairing of them. Let $P$ be the sum of the two maximum
+matching sizes, for any deletions, embeddings and designations.
+Summing the independent set bounds yields
+\[
+ hs\le 2r(n/4)+P-g. \tag{4}
+\]
+For any integer $a>0$, at some $n\in\{4a,16a,64a,256a\}$ every
+matching admitting $P-g\le\theta hs$ for a fixed
+$0\le\theta<1-2^{-1/4}$ satisfies
+\[
+ hs/r(n)\le 2^{-1/4}/(1-\theta)<1.
+\]
+Indeed $r(3a)\ge2r(a)$ using offsets 0 and $2a$ as a crossing
+triple cannot have equal gaps. Since $4^4\ge3^5$, multiplying
+$2r(n/4)/r(n)$ over the four lengths gives at most $1/2$.
+The gap test allows full occupancy of every residue class.
+We do not know that the displayed hypothesis on $P-g$ always holds.
+\newpage
+\section*{What a single isolated sequence must satisfy}
+Use exactly the cutoff hypotheses on page 1 of joint17. In its notation
+$B$ is a smallest score maximizer on $[N]$, $m=|B|$,
+$T\asymp H\log N$, and
+$v(q)=q r(N/q)/m$ uses linear interpolation. We use
+$v(tT)\to\max(f,t)$ locally uniformly on $0<t\le1$.
+Fix positive integers $b,d$ and take $p/T$ in any compact subinterval
+of $(0,f/(bd))$. Outside $o(T)$ log weight among these primes,
+the count of internal edges $e_p=m/k+o(m)$ by joint17 (2).
+
+As in span17, a matching inside each $p$-class remains after deleting
+$o(m)$ sites and losing $o(m)$ internal edges. Indeed pair
+intersecting internal edges greedily without reusing an edge.
+Each pair saves a deletion in a cover, so there are at most
+$e_p+mv(p)-m=o(m)$ pairs. Delete a common site per pair. The remaining
+internal edges are disjoint and number at least $m-mv(p)-o(m)$ by
+the same rank test. Keep only sites on those edges.
+There are $s=m/k+o(m)$ labels across the classes. They are induced
+within each class only.
+
+Divide each normalized class into $b$ consecutive balanced intervals,
+then split each modulo $d$. This gives $a=pbd$ rows of length at most
+$\lceil N/a\rceil$ by successive ceiling division. We may use any
+common integer length $J=(1+o(1))N/a$ accommodating all rows,
+including space for relative shifts $o(N/a)$. Then
+\[
+ aR=(aJ/N)m v(N/J)=(f+o(1))m,\qquad
+ \sum_i (R-u_i)=aR-hs-g=o(m).
+\]
+Indeed nonnegativity also forces $g=o(m)$.
+All conclusions are uniform in allowed choices for a specified
+vanishing relative padding bound. In particular
+\[
+ \sum_i |u_i-fm/a|=o(m),\qquad
+ \sum_{\{i,j\}\in\mathcal P} D_{ij}=o(m) \tag{5}
+\]
+for every disjoint pairing $\mathcal P$, including pairs across
+different parent classes. Each individual row is free after the
+deletions, which suffices for (1). The two sides can be embedded and
+the conflicts designated separately for each pair. Likewise (2) and
+(3) have total error $o(m)$ over disjoint pairs. All but $o(a)$ rows
+have deficit $o(m/a)$ uniformly by taking a slowly vanishing threshold.
+Thus any two of these rows must admit almost perfect matchings of
+designated pairs for every choice. This excludes a positive fraction
+of pairs with a fixed proportional deficit even when all row sizes
+are equal. It leaves dense expanding graphs unresolved.
+\newpage
+\section*{A stress test for one-row distribution estimates}
+For $k=3$ fix a multiple $L$ of 4 and a multiple $J\ge L$ of $L$.
+Take a survive17 example of length $B$, with divisibility parameter
+$L$, so $L\mid B$. Its sites occupy residues 0 and 1 modulo 4,
+and its step sizes are divisible by $L$. Put
+\[
+ n=16BJ^3,\quad t_j=4B(4J^2j+j^2)+j,\qquad 0\le j<J.
+\]
+Use the union of copies translated by $t_j$. They fit disjointly
+since $t_{J-1}+B<n$ and consecutive gaps exceed $B$.
+For any three block indices not all equal,
+$|t_i+t_l-2t_j|\ge8B$. Indeed if $i+l=2j$ the quadratic
+difference is $2(i-j)^2$; otherwise the linear term has magnitude
+at least $16BJ^2+1$ and the quadratic contribution is at most
+$8BJ^2$. Adding within-block coordinates cannot cancel this.
+The matching stays induced.
+
+Let $s$ be the total number of labels. The labels, counted by
+their starts, are exactly equidistributed modulo every $q\mid L$
+because $t_j\equiv j\bmod q$. So are all sites. For any interval
+$I\subseteq[n]$ and residue $z$, writing $S$ for the starts,
+\[
+ \#\{x\in S\cap I:x\equiv z\bmod q\}
+ =\frac{s}{q}\left(\frac{|I|}{n}+O(q/J)\right).
+\]
+Indeed $t_j/n=j/J+O(1/J)$, so whole blocks in the interval form
+a consecutive run of $J|I|/n+O(1)$ blocks. Each full period of $q$
+blocks contributes exactly $s/J$ starts in that residue.
+The at most two partial blocks cost at most $2s/J$.
+The site version follows identically.
+
+For every odd $|a|\le B/22$, the parity fold from parity17 preserves
+all within-copy conflicts up to translation: an even translation
+$t$ adds $t/2$ in folded coordinates, while an odd one replaces $a$
+by $-a$ and adds $(t-a)/2$. Hence at least $15s$ mixed conflicts
+remain by survive17. Components stay balanced, since new edges can
+only merge balanced components, and no first removal is possible.
+
+Yet project the four residue classes by $x\mapsto\lfloor x/4\rfloor$
+and pair 0 with 2 and 1 with 3. Each block supports only one side of
+each pair. No cross-block collision or progression is possible,
+since a projected triple would require an original second difference
+of magnitude at most six and the separation bound gives $8B-2(B-1)>6$
+for $B>1$. Thus $P=g=0$ in (4), despite exact equal row counts.
+\newpage
+\section*{Quantifiers, size, and the remaining gap}
+For any fixed finite list of moduli choose $L$ including them as
+divisors. Given a fixed tolerance choose $J$ sufficiently large.
+The preceding construction then passes the individual distribution
+tests to this tolerance and resists every odd shift of size $o(n)$
+since $B/22=n/(352J^3)$. With the fixed-step variant of survive17
+it has $s\gg_{L,J}r_3(n)$: partition $[n]$ into $16J^3$ blocks of
+length $B$ and use $r_3(B)\ge (16J^3)^{-1}$ times
+$r_3(n)$ for fixed $J$. This is comparison in order only.
+
+Alternatively fix in advance any $\epsilon(n)\to0$ with
+$\epsilon(n)\ge0$. Let $L$ run through growing least common multiples
+including 4 and take $J=L^2$. At each stage choose $B$ sufficiently
+large from the dispersed variant of survive17 with the required
+divisibility. Its internal low radix can be chosen to include $L$
+by going sufficiently far along that construction. Ensure
+$\epsilon(16BJ^3)\le 1/(352J^3)$ and $\log J=o(\log B)$ by
+diagonal choice. Then $s=n^{1-o(1)}$, the maximum step frequency
+is $o(s)$ and spans are $o(n)$. The interval estimate now converges
+uniformly for each fixed modulus. The examples resist the prescribed
+shift window $|a|\le\epsilon(n)n$. This is not a single sequence
+resisting every possible vanishing rate.
+
+\paragraph{Why this does not disprove the gap.}
+Always $2s\le J r_3(B)$. Further,
+$r_3(n)\ge r_3(B)r_3(8J^3)$ by using free digits $x+2B y$:
+the low second difference has magnitude below $2B$, so must vanish,
+and then both digits are constant. Consequently
+\[
+ \frac{2s}{r_3(n)}\le\frac{J}{r_3(8J^3)}=o(1)
+ \qquad (J\to\infty),
+\]
+already by iterating $r_3(3a)\ge2r_3(a)$.
+Thus passing all fixed individual modular and interval tests
+asymptotically still allows a decisive size loss. This construction
+does not meet the true near-extremal requirement.
+
+\paragraph{Open.}
+We have no proof that a near-extremal induced matching with broad
+distribution must violate the robust pair bounds at any scale, and
+no proof that a general excess reaches the joint17 cutoff.
+The unrestricted gap and the exclusion of all isolated exceptional
+lengths remain unresolved.
+\end{document}

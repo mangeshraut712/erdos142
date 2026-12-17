@@ -1,0 +1,183 @@
+% Private fragment after interval_defects.tex, independent of interval_scale constants.
+\section{Consequences of the linear profile at the critical density ratio}
+\label{sec:critical-lift}
+
+Here and in the next section $k\ge3$ is fixed, $h=k-1$,
+$r=r_k(N)$, $G=\lceil\log_2(2N)\rceil^{4h}$.
+We use the following hypothesis along a given sequence of lengths
+tending to infinity. For every fixed $0<\eta\le1$,
+\begin{equation}\label{clift:profile}
+ \liminf \min_{\substack{B\subseteq[0,N)\\ |B|=\lceil(1+\eta)r\rceil}}
+                     \frac{e_k(B)}{r G}\ \ge\ 2^k\eta .
+\end{equation}
+Here the edges are the nonconstant increasing progressions, counted
+once. We give necessary tests for this precise coefficient. Failure
+of any of the tests along a sequence of actual intervals would
+disprove the hypothesis. We do not show that such a failure occurs.
+
+Define
+\[
+ \Phi(u)=
+ \begin{cases}
+  0&u\le1,\\
+  2^k(u-1)&1\le u\le k/h,\\
+  2^k h^h u^k/k^k&u\ge k/h .
+ \end{cases}
+\]
+For $|B|/r\to u<\infty$, \eqref{clift:profile} implies
+\begin{equation}\label{clift:crop}
+        \liminf e_k(B)/(rG)\ge\Phi(u).
+\end{equation}
+Indeed when $u>1$ take a uniform subset at the prescribed size
+for any fixed $\eta\le1$ with $1+\eta<u$. The survival probability
+of any edge is at most $((1+\eta+o(1))/u)^k$.
+Take the supremum over these $\eta$, which approaches the endpoint
+if $u\le k/h$ and otherwise is attained at $\eta=1/h$.
+In particular no positive margin in \eqref{clift:profile} is used.
+When $|B|/r\to\infty$, the same argument at a single fixed
+$\eta$ gives $e_k(B)/(rG)\gg_k(|B|/r)^k$.
+
+For integers $q\to\infty$ with $q/G\to c\in[0,\infty)$ set
+$m=\lfloor N/q\rfloor$. Define
+\[
+ X(c)=
+ \begin{cases}
+ \displaystyle\frac{2}{1-c/(2^{k+2}h)}
+                       &0\le c\le2^{k+2}h/k,\\[4pt]
+ \displaystyle\left(\frac{c k^k}{8h^k}\right)^{1/h}
+                       &c\ge2^{k+2}h/k .
+ \end{cases}
+\]
+An alternating defect word at $d\ge1$ is an ordered word
+$a=(a_0,\ldots,a_h)$ with
+$(\Delta^2a)_i=(-1)^i d$ for all $i$ or
+$(\Delta^2a)_i=-(-1)^i d$ for all $i$.
+Let $D_d(A)$ count these words of \emph{distinct} entries in $A$.
+For triples these are just the two prescribed signed errors.
+
+\begin{theorem}\label{clift:main}
+Under \eqref{clift:profile},
+\begin{equation}\label{clift:necessary}
+           \limsup \frac{q r_k(m)}{r}\ \le\ X(c).
+\end{equation}
+If the ratio tends to $X(c)$, every free $A\subseteq[0,m)$
+of size $(1-o(1))r_k(m)$ and every $d\ge1$ with $d=o(m)$ satisfy
+\begin{equation}\label{clift:div}
+         \frac{q\,D_d(A)}{|A|G}\longrightarrow\infty .
+\end{equation}
+In particular at $q=o(G)$ the critical ratio is two and
+the divergence conclusion uses only the finite linear profile,
+even for $d$ chosen after the set.
+\end{theorem}
+
+\subsection{Counting the two alternating patterns}
+
+We give a more general estimate as well.
+Suppose $A\subseteq[0,m)$ is free and $q|A|/r\to x>0$,
+with $|A|\asymp r_k(m)$. Take a fixed $t\in(0,1/6)$,
+$w=1/2+t$ and put
+\[
+  C_h=\begin{cases}
+         1/(h-1)& h\text{ even},\\
+         (h-1)/(h(h-2))& h\text{ odd}.
+       \end{cases}
+\]
+Then for every $d=o(m)$ as above,
+\begin{equation}\label{clift:range}
+ C_h t^2\liminf\frac{q D_d^{\rm all}(A)}{G|A|}
+       \ \ge\ \frac{2\Phi(xw)}{x}-\frac{c w^2}{h}.
+\end{equation}
+The count $D_d^{\rm all}$ permits repeated entries here.
+
+Remove sites of $A$ in $[m-d,m)$ at cost at most
+$r_k(d)=o(r_k(m))$, by iterating $r_k(3a)\ge2r_k(a)$.
+Write $A_0$ for the remainder. As in Section~\ref{sec:interval-defects},
+put $v_a=((1-q)a\bmod d)/d$ for each $a\in A_0$ and take
+\[
+ B=\{qa+d(v_a+j): a\in A_0,\ j\in\mathbb Z,\
+                              0\le v_a+j<q w\}.
+\]
+These are integers in $[0,N)$, and the image modulo $d$ is
+$a\bmod d$. This proves injectivity, since within one residue
+different $qa$ are at distance at least $qd$. Thus
+$|B|=(q w+O(1))|A_0|$ without a coprimality condition on $d$.
+
+
+On any progression write $z_i=(v_{a_i}+j_i)/q$.
+Then $\Delta^2 z=-\Delta^2 a/d$ has integer entries.
+If all vanish, the high word is an ordinary progression or
+constant, hence constant by freeness. Each single-source list
+has $q w+O(1)$ labels in an interval, giving
+$q^2 w^2/(2h)+O_k(q)$ increasing progressions per source,
+by summing over positive steps.
+
+Otherwise the first differences of $z$ take two values a unit
+apart, since $0\le z_i<w<2/3$. Both therefore have absolute
+value greater than $1-w$. Two successive differences cannot
+have the same sign since $2(1-w)>w$. They alternate, and so
+the high word must be one of the two specified patterns.
+
+For a fixed such high word, count the low words via $z_0,z_1$
+on the shifted grid of mesh $1/q$.
+All later entries are forced, and have the required shifts
+because the second differences of the $v_{a_i}$ are integers.
+When the first low difference is positive one can write
+\[
+     z_i=u+i v+\tfrac12\,{\bf1}_{i\ {\rm odd}},
+             \qquad |v|\le t .
+\]
+The even entries must be nonnegative and the odd entries
+less than $1/2+t$. These conditions suffice because every even
+entry is less than each of its odd neighbors. Put $j_0$ equal
+to the largest even index, $j_1$ to the largest odd index.
+For $v\ge0$ the allowed range of $u$ has length
+$(t-j_1v)_+$ and for $v<0$ it has length
+$(t+(j_0-1)v)_+$. Thus the area in the two initial entries is
+\[
+       \frac{t^2}{2}\left(\frac1{j_1}+\frac1{j_0-1}\right)
+                  = C_h t^2 .
+\]
+Reflection of the alphabet gives the same area for the opposite
+pattern. All boundary segments have total length $O_k(t)$
+in the respective translated triangles. Covering them by grid
+squares gives the uniform label count $C_h t^2 q^2+O_k(tq+1)$.
+
+Counting both orientations and allowing all source words in $A$
+for the upper bound gives
+\[
+       2e_k(B)\le
+          |A_0|\big(q^2 w^2/h+O_k(q)\big)
+              +(C_h t^2q^2+O_k(tq+1))D_d^{\rm all}(A).
+\]
+This proves \eqref{clift:range} by \eqref{clift:crop}, taking
+a subsequence attaining the liminf if it is finite.
+
+\subsection{The threshold and its derivative}
+
+For \eqref{clift:necessary} first use a largest free set $A$
+and the same construction at $w=1/2$ and $d=1$, without the
+truncation. Indeed $q(m-1)+q/2<N$. There are no nonzero
+patterns. If $q|A|/r\to\infty$ along a subsequence, the
+linear-in-$|B|$ edge count $O_k(q|B|)$ contradicts the
+last assertion following \eqref{clift:crop}. At any finite
+positive limit $x$ the necessary inequality is
+\[
+              \frac{2\Phi(x/2)}{x}\le\frac{c}{4h}.
+\]
+The largest such $x$ is exactly $X(c)$ by the two positive
+branches of $\Phi$. This proves \eqref{clift:necessary}.
+
+Now take $x=X(c)$. The right side of \eqref{clift:range} is
+zero at $t=0$ with strictly positive right derivative. Indeed
+the derivative is $2^{k+1}-c/h$ on the first branch of $X$,
+positive since $k>2$. On the second branch it is
+$(k-2)c/(2h)$ by the equality at $w=1/2$.
+The two values agree at the joining point.
+Taking arbitrarily small \emph{fixed} $t>0$ in
+\eqref{clift:range} therefore gives divergence.
+There are $O_k(|A|)$ words with repetitions, since fixing two
+repeated positions, their common value and the sign fixes
+the first difference, hence the whole word. As $q/G$ is
+bounded, these repetitions do not affect divergence.
+This proves Theorem~\ref{clift:main}.
+

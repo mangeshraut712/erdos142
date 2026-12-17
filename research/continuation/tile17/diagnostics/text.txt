@@ -1,0 +1,178 @@
+             Exact tilings and the base length in the subadditive test
+                           Private working proof · tile17 · partial results
+
+Fix k ≥ 3, h = k − 1, and [n] = {0, . . . , n − 1}. Use r(n) for the free number for increasing k-term
+arithmetic progressions, M (n) for the largest number of disjoint progressions whose sites contain
+no others, and D(n) for the maximum size of a set whose progressions are disjoint, allowing isolated
+sites. Write Q ≥ 2, m ≥ 1, n = Qm, R = Qr(m) and LQ = lcm(1, . . . , Q).
+
+Exact tiling lemma. Suppose U ⊆ [n] has size z and its progressions are s disjoint labels of
+steps b1 , . . . , bs . Set ∆ = R − z + s. For any partition into Q arithmetic rows of length m, at most
+∆ labels cross rows. Indeed removing one site per whole label in its row leaves every row free. With
+g crossing labels this leaves z − s + g ≤ R sites. In particular ∆ ≥ 0.
+    For each d ≤ Q put u = d⌊Q/d⌋. Tile the first um sites by consecutive blocks of length dm,
+splitting each block modulo d. Tile the remainder by consecutive length-m blocks. Repeat with
+the last um sites instead of the first. Since 2u ≥ Q, every site lies in a step-d block in at least
+one partition. A label whose step is not divisible by d must therefore cross in at least one of the
+partitions. Thus
+                                              #{j : d ∤ bj } ≤ 2∆.                                   (1)
+When d | Q, one partition suﬀices. Summing (1) with weight log p over prime powers d = pa ≤ Q
+yields
+                                         ∑
+                                         s
+                       (s − 2∆) log LQ ≤   log gcd(bj , LQ ) ≤ s log(n/h)                  (2)
+                                             j=1
+
+when s > 0, since hbj ≤ n − 1. No prime distribution estimate or approximation of the row lengths
+is needed.
+
+
+
+
+                                                   1
+A strict estimate up to exponential base lengths
+Let 0 < η < 1. If Qm ≤ hL1−η
+                         Q , then
+
+
+                          hM (Qm)      h             D(Qm)      k
+                                  ≤         ,              ≤         .                           (3)
+                           Qr(m)    h + η/2          Qr(m)   h + η/2
+
+Indeed (2) gives ∆ ≥ ηs/2, also true for s = 0. Consequently R ≥ z − (1 − η/2)s ≥ (h + η/2)z/k,
+using ks ≤ z. Now kM ≤ D.                                                ( Q )
+    The permitted range is exponential. The central binomial coeﬀicient ⌊Q/2⌋   divides LQ as each
+prime power contributes at most one to the difference of factorial valuations. This coeﬀicient is at
+least 2Q /(Q + 1). Thus (3) covers every integer m up to h(2Q /(Q       1−η
+                                                               √ + 1)) /Q. For triples, Q = 60
+and η = 1/2 give 2M (60m)/(60r(m)) ≤ 8/9 whenever 60m ≤ 2 L60 .
+
+An exact restriction on a hypothetical failure. By fixed17 and band17, failure of the fixed-
+factor gap implies supm hM (Qm)/(Qr(m)) = 1 for every Q. For each Q choose m and an induced
+matching with s = M (Qm) and hs/R ≥ 1 − Q−3 . Here ∆ = R − hs and ∆/s ≤ h/(Q3 − 1). By (1)
+and a union bound, all but 2Q∆ labels have step divisible by LQ . All but ∆ lie inside the standard
+length-m blocks. For large Q there is a label with both properties, whence
+
+                                          m ≥ 1 + hLQ .                                          (4)
+
+This is a necessary condition on these highly accurate witnesses, not on arbitrary fixed-tolerance
+failures of (3).
+
+
+
+
+                                                 2
+Sharpening the coeﬀicient by moving the remainder
+For 1 ≤ d ≤ Q put a = ⌊Q/d⌋, r0 = Q − ad and
+                                        {
+                                          1       d | Q,
+                                   cd =
+                                          1 + 1/a d ∤ Q.
+
+When r0 > 0, place a blocks of length dm and insert one run of length r0 m after j of them,
+0 ≤ j ≤ a. Subdivide the run into consecutive m-blocks and split the others modulo d. The
+possible runs start at jdm and are disjoint since r0 < d. In at least a of the a + 1 partitions a
+prescribed label start lies outside the run. If its step is not divisible by d, the label crosses in each
+of those partitions. Summing the crossing bound yields #{j : d ∤ bj } ≤ cd ∆, including the earlier
+divisor case. Put                              ∑
+                                                  pa ≤Q cpa log p
+                                        CQ =                      .
+                                                     log LQ
+Here the sum is over prime powers of positive exponent. In (2) one can therefore replace 2∆ by
+CQ ∆, and in (3) replace η/2 by η/CQ .
+    For Q = 60, CQ < 5/3. This is an exact integer comparison: take H the least common multiple
+                                                            ∏                      5H/3
+of three and the denominators of the cpa , then compare pa ≤60 pHcpa with L60 . The private
+check script verifies strict inequality. Here L60 = 9690712164777231700912800. For triples, taking
+η = 1/2 gives
+                                        20
+                          2M (60m) ≤       60r(m) (1 ≤ m ≤ 103766362376),
+                                        23
+                                       √
+where the last allowed integer is ⌊ 4L60∏    /60⌋. The same estimate holds at any larger m for a
+matching of size s in place of M (60m) if j gcd(bj , L60 )2 ≤ Ls60 , directly by the weighted form of
+(2). The inequality on this product is an additional condition, not an upper bound on arbitrary
+steps.
+
+
+
+
+                                                   3
+The missing uniformity
+Let
+                                      AQ = sup D(Qm)/r(m).
+                                             m≥1
+
+As in fixed17, AQ is subadditive. The strict inequality inf Q AQ /Q < k/h is equivalent to the fixed-
+factor gap. For fixed m, D(Qm)/(Qr(m)) tends to zero by the qualitative Szemerédi theorem and
+D ≤ (k/h)r. Yet for every fixed Q,
+
+                                             D(Qm)
+                                        lim sup    ≥ 1.
+                                         m→∞ Qr(m)
+
+In fact D ≥ r, and if r(Qm) ≤ (1 − c)Qr(m) eventually for some c > 0 and Q ≥ 2, iteration
+on powers of Q would give a fixed power loss, contrary to r(n) = n1−o(1) by the elementary digit
+construction in band17. The case Q = 1 is direct. Thus interchanging the limit with the supremum
+would already give a false equation for the actual interval functions.
+
+A numerical model for the obstruction. The following real-valued example shows why even
+exponential coverage and scalar subadditivity do not settle the remaining inequality. It makes no
+claim about arithmetic progressions. Write
+                                         √      c = k/h. Choose xj = exp(4j ) for j starting at a
+suﬀiciently large fixed index. Let wj = log xj . Define ρ(x) on [1, ∞) starting at one. At each xj
+let it decay from its previous level v as vxj /x on [xj , cxj ] and then stay constant at v/c until the
+next drop. Define σ by the same construction with drop starts wj xj instead. Put
+
+                                R∗ (x) = xρ(x),        D∗ (x) = xσ(x).
+
+Both are increasing in the weak sense, subadditive by decreasing densities, have increments at most
+one and vanish in density. They grow as x1−o(1) since there are O(log log x) drops by x. The drop
+intervals interlace without overlap, so R∗ ≤ D∗ ≤ cR∗ . At fixed Q and mj = ⌈cxj ⌉, for all large j
+one has Qmj < wj xj , hence D∗ (Qmj )/(QR∗ (mj )) = c.
+
+
+
+
+                                                   4
+Range and limitations
+In fact if σ(Qm) > ρ(m) then there is some drop with m > xj and Qm < cwj xj . To see this take
+the last xj < m. If there is no such drop, ρ(m) = 1. If its delayed drop has finished by Qm, the
+delayed density is already at most the level after the original drop. Thus Q < cwj and
+
+                           log LQ ≤ Q log Q ≤ cwj log(cwj ) < log(xj /h)
+
+by choosing the first index suﬀiciently large, uniformly in Q. In particular m > hLQ . Hence
+throughout the range in (3) the model satisfies the stronger bound D∗ (Qm) ≤ QR∗ (m), even
+though its limiting supremum is c. With M∗ = D∗ /k it also satisfies kM∗ ≤ D∗ ≤ R∗ + M∗ and
+both estimates (3). The example only challenges an argument using these scalar properties. It
+neither supplies integer ranks nor realizes the crossing constraints of the actual hypergraphs.
+
+A second estimate for larger bases. If m ≤ hLQ , a label wholly in a standard length-m block
+cannot have step divisible by LQ , since its span is at most m − 1. It must fail divisibility by dp ,
+the largest power of some prime p ≤ Q not exceeding Q. There are at most ∆ standard crossing
+labels. Thus                                         ∑
+                          s ≤ BQ ∆,       BQ = 1 +      cdp ≤ 1 + 2π(Q),
+                                                     p≤Q
+
+where the sum is over primes and π(Q) counts them. In particular for a matching (z = ks),
+
+                                          hs    hBQ
+                                             ≤         .
+                                          R    hBQ + 1
+
+For Q = 60 there are 17 primes. With h = 2 even the coarse BQ ≤ 35 gives ratio at most 70/71 for
+all positive m ≤ 19381424329554463401825600. The exact sum B60 = 1807/60 improves the ratio
+to 1807/1837 on the same range. No assertion about all larger m at this fixed Q follows.
+
+Remaining issue. One must still exclude a sequence of very long base intervals with essentially
+all labels confined to short blocks and having highly divisible steps, or find a different uniform
+inequality. No constant Q is proved to handle all m. The joint17 cutoff would force the supremum
+to its upper endpoint by band17, so the restricted range alone cannot exclude that scenario. Other
+possible isolated exceptions also remain unresolved.
+
+
+
+
+                                                 5
+

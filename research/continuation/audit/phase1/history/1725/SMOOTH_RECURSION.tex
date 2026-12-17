@@ -1,0 +1,203 @@
+\section{Iterating the restricted grid estimate}
+\label{ph:smoothrec}
+
+The same argument can be used repeatedly. In particular the
+exponent $1/4$ of the last logarithm on the right of
+\eqref{ph:smoothclaim} can be reduced, up to smaller logarithms.
+For $x\ge1$ put $\ell_0(x)=x$,
+$\ell_{j+1}(x)=\max(1,\log\ell_j(x))$, and
+\[
+  F(x)=\prod_{j\ge1}
+      \left(\frac{\ell_j(x)}{\ell_{j+1}(x)}\right)^{4^{-j}}
+  =\frac{\ell_1(x)^{1/4}}
+       {\prod_{j\ge2}\ell_j(x)^{3\cdot4^{-j}}}.
+\]
+These products have only finitely many nonunit factors. We prove
+\begin{equation}\label{ph:smoothstrong}
+ \log N\ll E^4\frac{\log E}{F(E)},\qquad E=\log(N/r_3(N)).
+\end{equation}
+For example, the first two factors in the first product give the
+upper bound
+\[
+        O\left(E^4(\log E)^{3/4}(\log\log E)^{3/16}
+                              (\log\log\log E)^{1/16}\right).
+\]
+This refinement uses the same two source arguments and does not
+assume an estimate for $r_3$ at any unknown stage of the recursion.
+
+\subsection{Using the larger gain on the grid}
+
+Take an integer $X$ sufficiently large. First consider a proposed
+physical gain parameter $S$ with $1\le S\le(\log X)^{1/4}$
+and the grid of Section~\ref{ph:smooth} with
+\begin{equation}\label{ph:recbox}
+ n=\lceil C_1 X^3\rceil,\qquad
+        e^{C_2 X\log X/S}\le q\le 2e^{C_2 X\log X/S},
+        \qquad q\ \text{odd}.
+\end{equation}
+We will use either the CB argument when $S=1$ or the modified SG
+argument of Section~\ref{ph:smooth}, at height $X$ instead of $L$,
+with gain parameter $S$ instead of $T$. In the latter case its
+index set is a \emph{smaller} grid, for which the progression
+estimate will be available by induction. We require its size,
+common multiple and coefficient bounds as in the outer argument of
+Section~\ref{ph:smooth}. We can take those moduli $M_i$ defining
+the host which are also coprime to the common multiple, by taking
+distinct primes large enough. In the SG case use the rank cap
+$\lceil X^{32}\rceil$ and the accuracy $10^{-9}e^{-20S}$
+of SG on the old hosts. The initial regularity computation still
+applies. The trial $B$ itself uses the stronger accuracy and
+regularity parameter of SG with the additional factor $X^{-2}$.
+
+We detail the one change necessary because a set with no
+progression of type \eqref{ph:smoothstep} need not be progression
+free. The finite obstruction of SG uses the prohibition only in
+the last part of Section~8, to bound an inner product of two label
+functions on an edge. In the notation there, fix all the labels
+$y,z$ and the center $t_0$ of an edge with the site
+$t_0+2z-y$ occupied. The other two sites are
+\[
+                  t_0+h+z,\qquad t_0+2h+y,
+\]
+where $h$ is uniform on a translate of $b_\pi B$.
+Take $I$ to be the indicator of the original set on the grid,
+extended by zero. Whenever both displayed sites are also occupied,
+the first one is coordinatewise congruent in the integer grid to
+$t_0+2z-y$ modulo some prime $p>X^2$ at most $q$, or they coincide.
+This follows from the grid embedding and the failure of
+\eqref{ph:smoothstep}, as before. It suffices that the probability
+of this event be at most $e^{-20X}$, since the product of
+the two normalized functions is at most $e^{2X}$.
+
+We check the probability bound and trial size simultaneously.
+The SG physical step gives actual log gain at least $S$ and
+bounds $O(X^2 u\log X)$, $O(X^2u)$ on the two rank charges at
+actual gain $u$. All the inherited width and relation comparisons
+have an absolute polynomial $P$ in $X$, including the stronger
+regularity and $1/P$ bounded by the smaller regularity parameter.
+The relation denominators are at most $X^2$ by the order-eight
+CB bound with $\delta=e^{-20S}$ and price $10^{40}X^2$.
+The only multipliers on inherited characters here are
+$1/(iD_0)$ for $i=1,2$, and one for the final trial, where $D_0$
+is the common multiple of the smaller grid. Indeed the direct
+choices are the $C_i$ in SG Section~9 and the inverse choices are
+based on those same lists. The total number of steps up to a trial
+is $t\ll X/S+1$, and the product of the multipliers is $1/A_0$
+for an integer $A_0\le(2X)^t$. Every prime divisor of $A_0$ or
+of $b_\pi$ is at most $X^2$. For $S=1$ the CB choices above give
+the same assertions with $A_0=2^s$, $b_\pi=1$ and an absolute
+constant minimum gain.
+
+Apply the several-scale residue argument with
+$D=\lceil e^{X\log X/S}\rceil$, replacing $2^s$ by $A_0$ in the
+points being partitioned. The two room bounds now needed are
+\[
+              D\le (q/2)Q^{-t-1},\qquad X A_0 D<q .
+\]
+They hold for a sufficiently large absolute $C_2$. In fact
+$\log Q=O(\log X)$ and $t=O(X/S)$.
+The upper bound $O(X^3\log R)$ for the log of the number of cells
+is uniform, because $\log R\ge\frac12\log D$,
+$t\log Q=O(\log D)$ and $\log^2 X=O(\log D)$. Thus an
+absolute $C_1$ suffices here too. We obtain a set $S_p$ of
+at least $2^{n/2}$ small translations distinct modulo $p$,
+each with coordinates bounded in magnitude by $A_0 D$, contained
+in the trial neighborhood with widths multiplied by its
+regularity parameter. In particular $|B|\ge e^{20X}$ as required
+in SG. Now add $b_\pi S_p$ to the possible middle sites, all in
+one integer congruence class modulo $p$. This is again an
+injective sum map, since $p\nmid b_\pi$ and
+$b_\pi A_0 D<q$. The image is in a translate of $b_\pi B^+$,
+of size at most $(1+\varepsilon)|B|$ with the trial accuracy
+$\varepsilon$. Thus each congruence class has probability at most
+$(1+\varepsilon)2^{-n/2}$. Including one further prime above $q$
+gives the desired upper bound $e^{-20X}$ after summing.
+The prefix proof from Section~\ref{ph:smooth} now gives the
+grid estimate with \eqref{ph:recbox}, whenever the hypothesized
+smaller test is available.
+
+\subsection{Induction and constants}
+
+Fix $C_1,C_2$ large enough for both preceding arguments and
+choose a sufficiently large integer $X_0$.
+Use a fixed integer $M_0\ge X_0$ and $0<c<1$ to be chosen.
+For all large real $x$ put
+\[
+ S(x)=
+ \begin{cases}
+ 1,& c F(x)<M_0,\\
+ \lfloor c F(x)\rfloor,& c F(x)\ge M_0 .
+ \end{cases}
+\]
+For $x\ge X_0$ this gives
+\[
+ \frac{c F(x)}{2M_0}\le S(x)\le(\log x)^{1/4}.
+\]
+The function $F$ tends to infinity by its first factor. Two
+direct consequences of its two product formulas are
+\[
+ F(x)^4=\frac{\log x}{\log\log x}F(\log x),\qquad
+ F(y)\ge b^{1/4} F(z)\quad(z^b\le y\le z,\ 0<b\le1),
+\]
+the first for sufficiently large $x$ and the second for $z\ge1$.
+For the latter, the only factor with positive exponent after
+telescoping is $\ell_1$, which decreases by at most a factor $b$
+in the sense $\ell_1(y)\ge b\ell_1(z)$.
+
+We prove the restricted estimate on \eqref{ph:recbox} at
+$S=S(X)$ for every integer $X\ge X_0$, by strong induction.
+When $S=1$ use the CB argument. Otherwise the smaller grid for
+the modified SG argument uses
+\[
+               Y=1000S(X)+2,\qquad S_{\rm inner}=S(Y).
+\]
+Here $X_0\le Y<X$. Put $z=\log X$. Take $X_0$ large enough that
+$Y\le z$ holds whenever $S(X)>1$. Uniformly even near the
+transition $c F(X)=M_0$,
+\[
+             \frac{F(z)}{F(Y)}\ll (1+\log(1/c))^{1/4}.
+\]
+In fact if $z\ge c^{-16}$, then
+$Y\ge c(z/\log z)^{1/4}\ge z^{1/8}$ for $z$ large.
+Otherwise $Y\ge e$ gives
+$Y\ge z^{1/(16(1+\log(1/c)))}$. Use the preceding comparison
+in both cases.
+
+The induction hypothesis at $Y$ supplies the desired restricted
+estimate with threshold $e^{-Y+2}=e^{-1000S(X)}$.
+Its grid size $m$ satisfies
+\begin{align*}
+ \log m
+   &\ll Y^4\log Y/S(Y)\\
+   &\ll c^3 M_0 F(X)^4 (\log\log X)/F(Y)\\
+   &\ll c^3 M_0 (1+\log(1/c))^{1/4}\log X .
+\end{align*}
+All the implicit constants here are independent of $c,M_0$.
+Take $c$ small enough to give $\log m\le10^{-9}\log X$.
+For the smaller side length $q'$ the coefficient bound and the
+common multiple in Section~\ref{ph:smooth} satisfy
+\[
+   \log(n' q'(1+n' q'))\ll Y\log Y,\qquad
+             \log D_0\le Y^2\log(2q')\ll Y^3\log Y .
+\]
+Here $n'=\lceil C_1 Y^3\rceil$. Both bounds are $o(\log X)$
+uniformly since $Y\le 1000(\log X)^{1/4}+2$.
+Also $K=e^{20S(X)}\le m^{1/50}$ directly from the smaller
+grid dimensions and $Y\ge1000S(X)$. The remaining numerical
+tests in Section~\ref{ph:smooth} at $L=X$ are uniform in
+$1\le S(X)\le(\log X)^{1/4}$ once
+$X_0$ is sufficiently large. Thus all absolute thresholds for
+the source arguments and these comparisons can be included in
+$X_0$ before choosing $M_0,c$. This closes the induction.
+
+Finally use the modified SG argument on an interval embedded into
+a prime cyclic group as in Section~\ref{ph:smooth}, taking
+$S(L)$ in place of $T$. For sufficiently large $L$ the second
+branch of $S(L)$ applies, the smaller grid height
+$1000S(L)+2$ is integral, and the same comparisons apply with
+real $L$. Thus $\log N\ll L^4\log L/F(L)$.
+Since $L=E+O(1)$ and $F(L)\gg F(E)$, this gives
+\eqref{ph:smoothstrong}. For the last comparison,
+$E\le L\le E+O(1)$ and
+$\ell_j(L)/\ell_j(E)\le2$ for all $j\ge1$ at large $E$,
+which suffices by the summable exponents.

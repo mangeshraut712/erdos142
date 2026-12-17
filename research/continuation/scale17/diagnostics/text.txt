@@ -1,0 +1,145 @@
+                   Pairing failure and the scale of the rank bound
+                          Private working proof · scale17 · partial results
+
+Fix k ≥ 3, h = k − 1, f = h/k. Write r(n) for the maximum size in [n] = {0, . . . , n − 1}
+avoiding increasing k-term arithmetic progressions. Let s > 0 disjoint such labels have no additional
+progression on their union of size m = ks. Let M (n) be the largest possible s, allowing zero.
+Deleting a site per label gives hs ≤ r(n).
+
+A shift estimate with no distribution hypothesis. Split into an even number q of residue
+rows, each normalized by subtracting its residue and dividing by q. Write L = ⌈n/q⌉. Delete one
+site per label contained in one row. With g crossing labels, the free rows have sizes ui totaling
+hs + g ≤ m. Pair rows disjointly, shifting the second of each pair by the same a ∈ {0, . . . , w}
+into [J], J = L + w. Use the hall17 graph on separate copies with edges at coincidences and one
+arbitrary cross edge per mixed progression of distinct images. Let P sum the maximum matching
+sizes and D = hs + g − 2P .
+    Set C3 = 6 and Ck = 6(k − 2)2k for k > 3. For every real A > 2m/q there exist a pairing and
+a common shift such that simultaneously for all edge designations
+
+                                           m2 m(A + Ck A2 )
+                                     P ≤      +             .                                    (1)
+                                           qA    w+1
+
+Pair the b largest rows exceeding A with the b smallest. Here b < q/2, and their partners total
+at most bm/q by averaging. Pair the rest arbitrarily. For a remaining pair of sizes u, v there are
+at most uv coincidences summed over shifts. Any mixed progression contains a mixed consecutive
+triple, since it changes row at some adjacent positions. For each of six mixed row patterns there
+are at most uv(u + v) ordered choices for that triple. Its second difference has shift coeﬀicient in
+{±1, ±2}, so at most one shift works. At each possible position of this triple the entire progression
+of images is determined, but there can be several choices of copies. We use the factor Ck in (1)
+to count extensions. Indeed there are at most k − 2 positions and at most 2k lifts. For k = 3 the
+specified copies already determine the lift. Sum the resulting bounds using uv ≤ A(u + v) and
+uv ≤ A2 and average over shifts. This controls the number of all conflicts on the remaining pairs,
+independent of the edge choices.
+
+
+
+
+                                                 1
+Where this gives an asymptotic failure
+Suppose hs ≥ cr(n) for fixed c > 0, and put δ = m/n. We use only the qualitative Szemerédi
+theorem r(n) = o(n) as an external input for δ → 0. The elementary lower bound below gives
+δ −1 = no(1) . Choose any real B with δB → ∞ and δ 2 B → 0. For instance B = δ −3/2 works. For
+every even q in [n/B, 2n/B], m/q → ∞. Set z = δ 2 B, A = z −1/4 δB and w = ⌈Bz 1/4 ⌉. Then
+w = o(L) and (1) gives P/m = Ok (z 1/4 ), since A2 /w ≤ z 1/4 . Thus D ≥ (f − o(1))m even if all
+labels are internal. If the rows already have maximum size at most A, any prescribed pairing works
+with a suitable common shift.
+    In fact for all but a vanishing proportion of these moduli D = (1 − o(1))m with the chosen
+pairing and shift. For each step d there are at most B eligible divisors, by distinct quotients d/q.
+The mean fraction of internal labels is O(B 2 /n) = o(1), so the claim follows by Markov’s inequality.
+All estimates here apply to arbitrary choices of the deleted sites made before pairing.
+
+Why the failure is insuﬀicient. The bipartite matching theorem gives an independent set of
+size ui + uj − νij in each pair. Its images are distinct and free. Consequently
+
+                                      hs ≤ (q/2)r(J) + P − g.
+
+But even the first term alone is ω(m) here. √     In fact put ρ(t) = r(t)/t. For every J ≥ n/q,
+qr(J)/m ≥ ρ(J)/δ. The bound ρ(J) ≥ exp(−C log(2J)) implies that any sequence with qr(J) =
+O(m) requires log(2J) ≫ log2 (1/δ). The selected J has log(2J) = O(log(1/δ)). This rules out
+using the sparse shift estimate alone at the near-equality scales of hall17. No conclusion about P
+at those scales follows by coarsening the partition.
+
+Finite stress test. For k = 3 in [8], take (0, 3, 6) and (1, 4, 7). Direct enumeration gives no
+further triples and r(8) = 4 = hs. Modulo two both rows have three sites, and r(4) = 3. Thus
+D = 0 for every allowed embedding in [4] and every designation, since 6 − P ≤ 3. Both labels cross.
+A universal finite parity failure would be false. This does not address large lengths.
+
+
+
+
+                                                  2
+An unrestricted gap in wider ranges
+For 0 < ϵ < 1 − f , call n bad when hM (n)/r(n) ≥ f + ϵ. There is a constant Kk such that if n is
+bad, 1 ≤ t < n is integral and
+
+                    Q = n/t ≥ Kk ϵ−2 log(2n),           =⇒     ρ(t) ≥ (1 + ϵ/2)ρ(n).                  (2)
+
+This uses the divisor budget from bridge17, specialized to matchings. Take s = M (n) and let sd
+count labels with step divisible by d. For d = pa ≤ y = ⌊ϵQ/8⌋, a ≥ 1, splitting each residue row
+into consecutive blocks of at most t sites gives
+
+                                         ks − sd ≤ (Q + d)r(t).
+
+Indeed∑one deletion per internal label suﬀices, and rounding up the block counts costs at most d.
+Also pa ≤y spa log p ≤ s log n by factoring steps. The sum of weights is at least c0 y for large y.
+For l = ⌊y/2⌋, the central binomial coeﬀicient (2l)!/(l!)2 ≥ 4l /(2l + 1) divides lcm(1, . . . , 2l) since
+each power contributes at most one to the factorial valuation difference. Taking logs proves the
+estimate. With Kk large enough some d therefore has sd ≤ ϵs/8. Hence
+
+                                  ρ(t)              1 − ϵ/8
+                                       ≥ (1 + ϵ/f )         ≥ 1 + ϵ/2.
+                                  ρ(n)              1 + ϵ/8
+
+Packing bad lengths. In [X, Y ] with 2 ≤ X ≤ Y , set W = log(Y /X) and F = Kk ϵ−2 log(2Y ) >
+2. Every descending list of bad integers with successive ratios at least F has length
+                                                      √
+                                       j ≤ 1 + C ′ ϵ−1 1 + W .                                 (3)
+                                                                                 √
+Indeed (2) multiplies along the list. For any a ≤ b we have ρ(a)/ρ(b) ≤ exp(C1 log(2b/a)) by the
+construction on the next page. Apply this at the two ends and use log(1 + ϵ/2) ≥ ϵ/3. Greedily
+taking the largest remaining bad integer n and removing (n/F, n] covers all bad lengths by at most
+(3) such intervals.
+
+
+
+
+                                                    3
+Endpoints and remaining dependency
+                              √
+For completeness take d = ⌈ log(2u)⌉, B0 = ⌊u1/d /2⌋ for suﬀiciently large u. Use digits in [B0 ] in
+base 2B0 with d positions. The largest class of equal squared norm has size at least B0d /(1 + dB02 ).
+There is no carry in sums of two points, and distinct points  √on a sphere cannot have a midpoint
+on it. This gives a triple-free set in [u] and ρ(u) ≥ exp(−C log(2u)) since B0 ≥ u1/d /4. Enlarge
+C for bounded u.
+    For b ≥ 2a, place a free set from [a] at offsets 2ai for i in a triple-free subset of [⌊b/(2a)⌋] of
+the preceding size guarantee. Any consecutive triple in a progression forces zero second difference
+in the indices because the low parts have second difference of magnitude less than 2a. Hence all
+indices coincide, contradicting freedom inside a copy. The copies fit and a⌊b/(2a)⌋/b ≥ 1/4. For
+b < 2a monotonicity of r gives ratio at most two. This proves the comparison used in (3).
+
+Consequence. If Y → ∞ and W/(log log Y )2 → ∞, there is an integer n ∈ [X, Y ] where
+
+                                      hM (n)/r(n) ≤ f + o(1).
+
+Indeed each covering interval contributes at most 1 + log F to the sum of 1/n by integral compar-
+ison. For fixed ϵ, the total bad weight is o(W ), whereas the entire interval has weight W + O(1).
+Taking arbitrary fixed ϵ proves the claim about the minimum. No restriction on steps, exchanges,
+or pairing graphs is used. This is a specialization of the density variation method in EXCEP-
+TIONAL_DROPS.                                    √
+    More quantitatively choose ϵ = Ak log log Y / W for a suﬀiciently large fixed Ak . This tends to
+zero, and log F ≤ 2 log log Y + Ok (1) since W ≤ log √
+                                                     Y . Thus (3) times 1 + log F is below W/2 for
+large Y . The minimum is at most f + Ok (log log Y / W ).
+
+Open. The argument allows a whole fixed-factor band to be bad, even when the band occurs
+in isolation. The joint17 cutoff would require near saturation on each fixed proportional band in
+its specified range. It supplies no rate giving the growing width used here. Conversely (1) forces
+failure only where the rank allowance can be far too large. Neither argument excludes an isolated
+cutoff or establishes the full-sequence equivalent.
+
+
+
+
+                                                  4
+

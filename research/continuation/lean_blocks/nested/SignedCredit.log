@@ -1,0 +1,9 @@
+checking SignedCredit
+'Signed.Step.fromSection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.Step.directCredit {C : Chart} {n : ℕ} {v : ℝ} (h : Earlier C n) (hv : -1 < v ∧ v < 1) {l u : ℝ} (hl : l ≤ u)
+  (hu : u ≤ 0) :
+  factor (n + 4) / 3 * (area formula (cut v u) - area formula (cut v l)) ≤ ∫ (w : ℝ) in l..u, PSlice C n v w
+Signed.Step.tableCredit {C : Chart} {n : ℕ} {v : ℝ} (h : Earlier C n) (hb : TableLower) (hv : -1 < v ∧ v < 1) (z s : ℕ)
+  (hz : cut v 0 = micro z) : unit (n + 5) * ↑(negative z s) ≤ ∫ (w : ℝ) in -micro s..0, PSlice C n v w
+'Signed.Step.directCredit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Step.tableCredit' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,154 @@
+\section{A sufficient spectral condition for the joint gain}\label{ph:spectral}
+
+The conditional variance in \eqref{ph:baldef} can itself be used to
+increase the mixed moment without breaking the support condition when
+the two labels have small maximal correlation. This spectral condition
+can always be reached once, at cost linear in the original edge
+exponent.
+
+\subsection{The opposite change after two conditional expectations}
+
+For a law $R$ with marginals $P,C$, define
+\[
+ Tb(y)={\rm E}_{z\mid y} b(z),\qquad
+ T^*a(z)={\rm E}_{y\mid z}a(y).
+\]
+The maximal correlation $\sigma(R)$ is the operator norm of $T$
+from mean-zero $L^2(C)$ to mean-zero $L^2(P)$. It is zero if either
+space is trivial. By adjointness it is the analogous norm of $T^*$.
+
+Under the assumptions of Section~\ref{ph:balancing}, suppose also
+that $\sigma(R)\le1/5$. There is a law satisfying
+\eqref{ph:balgain} with $3\cdot10^{-7}$ replaced by $10^{-7}$.
+In particular, the actual new marginals give a strict increase.
+
+\paragraph{Proof.}
+It remains to handle the second alternative of
+Section~\ref{ph:balancing}. For each $x$ in the support of $\mu$
+use $a_y(x)=f_y(x)/F(x)$ and $b_z(x)=g_z(x)/G(x)$. Put
+\[
+ D=\max\left\{
+ {\rm E}_{C\otimes\mu}(T^*a-1)^2,\
+ {\rm E}_{P\otimes\mu}(Tb-1)^2
+ \right\}>1/500 .
+\]
+Interchange sides if necessary so that the first term realizes $D$.
+Select a column $z$ according to $C$ and set
+$P_z(y)=R(y\mid z)$, $S_z(y,w)=P_z(y)R(w\mid y)$.
+With $t=1/10$ use $R_+=(1-t)R+tS_z$. The ratios of the two
+averages on the support of $\mu$ are $1+tu$ and $1+tv$ where
+\[
+ u(z,x)=T^*a(z,x)-1,\qquad v(z,x)=T^*(Tb-1)(z,x).
+\]
+They have $u,v\ge-1$, and each of $u,v$ has zero mean in $z$.
+By the spectral hypothesis applied for every $x$,
+\[
+ {\rm E}u^2=D,\qquad
+ {\rm E}v^2\le \sigma(R)^2 D
+\]
+where the expectation uses $C\otimes\mu$. In particular,
+$ {\rm E}(uv)\ge-D/5$. The pointwise estimate
+\begin{align*}
+ (1+tu)^2(1+tv)^2
+ &\ge(1+2tu)(1+tv)^2+t^2(1-t)^2u^2\\
+ &\ge1+2t(u+v)+4t^2uv+t^2(1-t)^2u^2
+\end{align*}
+uses $1+2tu\ge0$. Averaging gives at least
+$1+t^2D((1-t)^2-4/5)>1+2\cdot10^{-7}$.
+Some $z$ gives this increase. Since $P_z\le e^\ell P$ and the
+original conditional column laws are bounded by $e^\ell C$, each
+cost is at most $\ell$. The domination argument for
+\eqref{ph:result} applies unchanged.
+
+\subsection{Extracting a law with small maximal correlation}
+
+Here $R_0$ is any joint law dominated by
+$e^{\ell_0}P_0\otimes C_0$ for probability laws $P_0,C_0$, which
+need not be its marginals. Fix $\delta=10^{-6}$. There is a
+restriction of $R_0$ to a rectangle, normalized to a probability $R$,
+with marginals $P,C$ satisfying
+\begin{equation}\label{ph:extract}
+ \begin{gathered}
+ d(P\mid P_0),d(C\mid C_0)\le \ell_0/\delta,\qquad
+ \sigma(R)\le1/5 ,\\
+ R\le e^{\ell_0}(1-\delta)^{-2}P\otimes C .
+ \end{gathered}
+\end{equation}
+
+\paragraph{Proof.}
+Choose a rectangle $A_0\times B_0$ maximizing
+\[
+      \frac{R_0(A_0\times B_0)}
+           {(P_0(A_0)C_0(B_0))^{1-\delta}}
+\]
+among positive denominators. The maximum is at least one by the
+whole rectangle. Writing $p_0=P_0(A_0)$, $c_0=C_0(B_0)$ and
+$w=R_0(A_0\times B_0)$ gives
+$(p_0c_0)^{1-\delta}\le w\le e^{\ell_0}p_0c_0$. Hence
+$-\log(p_0c_0)\le\ell_0/\delta$ and
+$P\le e^{\ell_0}P_0/w\le e^{\ell_0/\delta}P_0$.
+The same bound holds for $C$ compared with $C_0$.
+Let $P_1,C_1$ be the normalized restrictions of $P_0,C_0$ to
+the two sets. For every rectangle $U\times V$ inside the chosen one,
+maximality gives
+\[
+ R(U\times V)\le(P_1(U)C_1(V))^{1-\delta} .
+\]
+Using $(A_0\setminus U)\times B_0$ and concavity,
+$P(U)\ge1-(1-P_1(U))^{1-\delta}\ge(1-\delta)P_1(U)$.
+Similarly $C\ge(1-\delta)C_1$. As $p_0c_0/w\le1$, this proves
+the domination in \eqref{ph:extract}.
+
+Let $s=P(U)C(V)>0$. We have the upper bound
+\[
+ R(U\times V)-s
+ \le (1-\delta)^{-2}s^{1-\delta}-s
+ \le 8\delta s^{2/3}.
+\]
+Indeed $(1-\delta)^{-2}-1\le3\delta$ and
+$1-s^\delta\le\delta\log(1/s)\le4\delta s^{-1/4}$.
+For the negative part, use complementary rectangles to bound
+$s-R(U\times V)$ by $8\delta$ times the smaller of
+$P(U)^{2/3}$ and $C(V)^{2/3}$, hence by $8\delta s^{1/3}$.
+It is also at most $s$. Taking the geometric mean gives
+\[
+ |R(U\times V)-P(U)C(V)|\le
+       3\sqrt{\delta}\,(P(U)C(V))^{2/3}.
+\]
+The zero-mass case is automatic. For any real $a$ on the rows,
+\[
+ \int_0^\infty P(a>t)^{2/3}\,dt\le4\|a\|_{L^2(P)}
+\]
+by integrating the smaller of $1$ and
+$(\|a\|_{L^2(P)}/t)^{4/3}$. Represent real functions as differences
+of integrals of their positive and negative level indicators.
+The last two displays give for any $a,b$ on the two sides
+\[
+ |{\rm E}_R ab-{\rm E}_P a\,{\rm E}_C b|
+ \le 192\sqrt{\delta}\,\|a\|_{L^2(P)}\|b\|_{L^2(C)}.
+\]
+Since $192\sqrt\delta=0.192$, the spectral assertion follows.
+
+\paragraph{Consequence and restriction.}
+An initial graph of independent edge probability at least
+$e^{-1.1L}$ gives such an $R_0$ by conditioning. If
+$[F_P G_C]\ge e^{-L/2}$ for all changes costing at most
+$1.1\cdot10^6 L$ on each side, then \eqref{ph:extract} and Jensen
+give $[F_P^2G_C^2]\ge e^{-L}$ for the extracted law. Its exponent
+in the domination is at most $2L$ when $L\ge1$. Thus the spectral
+argument gives a gain from that pair, provided the hypotheses on
+the functions and edges hold. Extracting another rectangle can lower
+the newly attained moment.
+
+For example, let the column label be a uniform vector in
+$\{-1,1\}^n$. To produce the row label, choose a uniform index
+$i$ independently, and report $(i,z_i)$. Each row conditional on the
+column has likelihood ratio at most two relative to its marginal.
+The maximal correlation is $1/\sqrt n$. Indeed the conditional mean
+of a centered function of the row, written as $u(i)+v(i)z_i$ with
+$ {\rm E}_i u(i)=0$, has squared norm $ {\rm E}_i v(i)^2/n$.
+Concentrating the index on just one value brings the maximal
+correlation to one and leaves the column distribution unchanged.
+Even mixing this concentration with the prior using weight $1/10$
+gives maximal correlation at least $1/\sqrt{10}$. This example
+concerns the preservation of the spectral hypothesis alone.

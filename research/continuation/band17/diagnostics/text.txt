@@ -1,0 +1,135 @@
+                A single uniform inequality for the fixed-factor gap
+                    Private working proof · band17 · reduction and obstruction
+
+Fix k ≥ 3, h = k − 1. In [n] = {0, . . . , n − 1} write r(n) for the largest size avoiding nonconstant
+increasing k-term arithmetic progressions. Write M (n) for the largest number of disjoint such
+progressions whose union has no others. Put u(n) = hM (n)/r(n) ≤ 1 by deleting one site per
+progression. The question here is whether there exist fixed D > 1, η > 0 such that every suﬀiciently
+large integer X admits some n ∈ [X, DX] with u(n) ≤ 1 − η. This is weaker than a pointwise gap.
+
+Comparison theorem. Define, using positive integers throughout,
+
+                                                                      hM (Qm)
+                     B = lim lim sup       min   u(n),       TQ = sup         .
+                          D→∞ X→∞ X≤n≤DX                           m≥1 Qr(m)
+
+The outer limit exists by monotonicity and restricting D to integers makes no difference. Every TQ
+lies in [0, 1] by partition into consecutive intervals. Then
+
+                                                                B+h
+                                B ≤ inf TQ ≤ lim sup TQ ≤           .                             (1)
+                                     Q≥1         Q→∞             k
+
+In particular the fixed-factor conclusion is equivalent to the existence of a single integer Q ≥ 2 and
+0 < ϵ < 1 such that
+
+                      hM (Qm) ≤ (1 − ϵ)Qr(m)             for every integer m ≥ 1.                 (2)
+
+No choice of Q, ϵ is established here. The base lengths in (2) are unbounded. Finite computation
+cannot certify this supremum by itself. In witness language, every matching of s labels on [Qm]
+would have to admit a free set on [m] of size at least ⌈hs/((1 − ϵ)Q)⌉.
+
+
+
+
+                                                  1
+Proof, including all base lengths
+Fix Q ≥ 2. For J ≥ 1 and √  integer X take the J ratios r(Qj X)/(Qr(Qj−1 X)) for 1 ≤ j ≤ J. Their
+product is at least exp(−C log(2QJ )) by the following elementary construction. Put d = ⌊QJ /2⌋.
+Use copies of a free set in [X] at offsets 2Xz for z in a triple-free subset of [d]. The low second
+differences have magnitude less than 2X, so every triple
+                                                   √     of consecutive terms of a progression
+                                                                                          √ stays
+in one copy. The high set can have size d exp(−O( log(2d))) or more. Indeed use l = ⌈ log(2d)⌉
+digits below A = ⌊d1/l /2⌋ in base 2A for large d. A largest squared-norm class has size at least
+Al /(1 + lA2 ), and sums have no carries. A sphere has no nonconstant midpoint triple. Enlarge the
+constant for small d.                           √
+    Some ratio is therefore at least β = exp(−C log(2QJ )/J). At that upper endpoint u(Qj X) ≤
+TQ /β. Taking the upper limit in X, then J → ∞, gives B ≤ TQ , since β → 1. For Q = 1 this is
+immediate.
+    Conversely choose any Q, m and set s = M (Qm), α = hs/(Qr(m)). Of these labels let g cross
+the partition into Q blocks of length m. Delete one site per internal label. All blocks are now free
+individually. Thus
+                          hs + g ≤ Qr(m),      h(s − g) ≥ (kα − h)Qr(m).
+Take 1 ≤ j < Q. Partition the first j⌊Q/j⌋ blocks into groups of j, leaving fewer than j blocks. Each
+remaining block had at most r(m)/h internal labels. Averaging over groups and using nonnegativity
+gives
+                                hM (jm) ≥ jr(m) (kα − h − j/Q)+ .
+Indeed the number of groups is at most Q/j, and the internal labels in a group remain induced.
+For jm ≤ n < (j + 1)m, r(n) ≤ (j + 1)r(m) and M (n) ≥ M (jm), so
+
+                                            j
+                                  u(n) ≥       (kα − h − j/Q)+ .                                 (3)
+                                           j+1
+
+Take Q tending to infinity
+                   √       along the upper limit of TQ , with m chosen within 1/Q of the supremum
+in ratio. Put L = ⌊ Q⌋ and X = Lm. For each fixed D every n ∈ [X, DX] has L ≤ j = ⌊n/m⌋ ≤
+DL < Q eventually. Equation (3) proves the last inequality of (1), even if the maximizing base
+lengths were bounded.
+
+
+
+
+                                                 2
+What failure would force on one sequence
+                               B = 1, and hence TQ = 1 for every Q. Choose Q → ∞ and m with
+If the fixed-factor gap fails, √
+α > 1 − 1/Q, and put X = ⌊ Q⌋m as above. With ρ = r(m)/m, uniformly on each compact range
+of positive n/X,
+                          hM (n) = (1 + o(1))ρn,    r(n) = (1 + o(1))ρn.                (4)
+This follows directly from the bounds for j = ⌊n/m⌋ on page 2. Conversely (4) on one sequence
+implies failure by taking n/X between 1 and any fixed D.
+    Choose N the least multiple of three at least X, with a maximum matching on [N ]. For each
+fixed integer q ≥ 1, partition into rows modulo q, then subdivide each row at any fixed finite mesh
+of positive physical interval fractions. Each piece has rank (1 + o(1))ρ times its length by (4).
+Sum these ranks and compare with hM (N ) + g as on page 2. The number g of labels crossing
+pieces is o(M (N )). Every piece of length l has (ρl + o(r(N )))/h whole labels, since rank deficits are
+nonnegative and crossing labels contribute at most kg sites altogether. Thus outside a vanishing
+fraction, steps are divisible by any fixed least common multiple and spans are o(N ) by a slow
+diagonal choice of meshes and moduli. There is no claimed rate.
+
+Implication for a single isolated sequence. Independently, the specific joint17 cutoff hypoth-
+esis would give TQ = 1 for every fixed Q. Indeed take m = ⌈N0 /(f T )⌉, where N0 , T are the original
+length and scale of joint17, f = h/k. Its density profile (1) gives r(Qm) ∼ Qr(m), and lines 185–
+207 of that note give hM (Qm) ∼ r(Qm) by denominator-two saturation. Here N0 /(QmT ) → f /Q
+within the stated range, including the rounded upper endpoint. Equation (1) of this note would
+then imply B = 1. Proving (2) would exclude this cutoff. No assertion that every exceptional
+sequence attains the cutoff is used.
+
+
+
+
+                                                   3
+A limitation of the row replacement certificate
+Specialize (4) to triples. With N = 3b from page 3, discard the o(M (N )) crossing labels modulo
+three. Write s for the remaining number and ti for the label counts per row. Then
+
+                  r(N ) = 2s + o(s),     r(b) = 2s/3 + o(s),      ti = s/3 + o(s).
+
+Consider emptying one row, deleting one site per label on the others, deleting a further e sites
+there, and inserting any free set in the emptied row. Even if no mixed triples were forbidden the
+result could have at most
+                                2(s − ti ) − e + r(b) = 2s − e + o(s)
+sites. This rules out a fixed proportional gain by this operation alone on the flat sequence. In fact
+every free set supported on any subset of the three rows has size at most the sum of their ranks,
+and 3r(b) = 2s + o(s). No assumed probability or randomness of targets enters this obstruction.
+This differs from the original shelf scale r(b) ∼ s of transfer17.
+
+A stronger necessary endpoint bound on that sequence. After arbitrary free deletions,
+counts in each retained row modulo six on every interval of length l equal (s/3)l/N + o(s) for each
+compatible residue. To see this, use the mesh count on page 3 for q = 6, counting two retained
+sites per whole label. First use fixed meshes, then approximate arbitrary intervals by bracketing
+with mesh cuts. By foldcost17 (4), if p is the fraction of the empty row that occurs as in-range
+extrapolations 2a − c or 2c − a from the two retained rows after e more deletions,
+
+                          2/3 + o(1) = r(b)/s ≥ 4/3 − e/s − 8p/3 − o(1).
+
+Thus p ≥ 1/4 − 3e/(8s) − o(1) for every choice of deletions. This does not force a low value of p.
+Neither this argument nor the comparison theorem settles (2) or the unrestricted gap.
+
+
+
+
+                                                 4
+

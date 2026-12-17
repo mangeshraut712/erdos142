@@ -10,6 +10,10 @@
 
 [Visit the project website](https://mangeshraut712.github.io/erdos142/) · [Try the nine-number experiment](https://mangeshraut712.github.io/erdos142/#example-title) · [Read the research journal](https://mangeshraut712.github.io/erdos142/#journal)
 
+[Open research archive](research/README.md) · [All-moduli draft](research/continuation/paper17/AllModuli.pdf) · [Data and dated snapshots](https://github.com/mangeshraut712/erdos142/releases/tag/open-notebook-2026-12-18)
+
+The archive includes unfinished arguments and failed attempts. The all-moduli draft concerns a separate group problem. Its [Lean theorem](research/continuation/lean_blocks/certificates/panels/lower/StaticPanels.lean) still has five hypotheses. No solution of #142 or priority claim is made.
+
 [Study guide](docs/STUDY.md) · [21 working papers](output/erdos142_dec13/README.md) · [Mathematical corrections](docs/audits/REVIEW_21.md) · [Reproduce the calculations](VERIFYING.md) · [Review a claim](docs/PEER_REVIEW_GUIDE.md)
 
 Let $r_k(N)$ be the largest size of a subset of $\{1,\ldots,N\}$ containing no arithmetic progression of length $k$ with positive step. [Erdős problem 142](https://www.erdosproblems.com/142) asks for an asymptotic formula. For each fixed $k\ge 3$ we seek an independently specified $f_k$ such that

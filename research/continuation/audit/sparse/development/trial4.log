@@ -1,0 +1,30 @@
+'SparseExtension.layer_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseExtension.ordered_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseExtension.descent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseExtension.finite_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension.lean:267:19: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (B.card + 1) * ?m * ?k
+in the target expression
+  (B.card * g ^ (k - 1) + 1 * g ^ (k - 1)) * t ^ (k - 1) ≤
+    ((g + 1) * t * g ^ (k - 1) + k * {e ∈ E | e ⊆ B}.card) * t ^ (k - 1)
+
+α : Type u_1
+inst✝ : DecidableEq α
+U B : Finset α
+E : Finset (Finset α)
+k g t : ℕ
+hk : 0 < k
+hg : 0 < g
+ht : 0 < t
+uniform : ∀ e ∈ E, e.card = k
+inc : B ⊆ U
+cross : orderCount U E t ≤ (g * t) ^ t
+h :
+  (B.card + 1) * (g * t) ^ (k - 1) ≤
+    (g + 1) * t * (g * t) ^ (k - 1) + k * {e ∈ E | e ⊆ B}.card * (t - 1).descFactorial (k - 1)
+hf : (t - 1).descFactorial (k - 1) ≤ t ^ (k - 1)
+bound : (B.card + 1) * (g * t) ^ (k - 1) ≤ (g + 1) * t * (g * t) ^ (k - 1) + k * {e ∈ E | e ⊆ B}.card * t ^ (k - 1)
+⊢ (B.card * g ^ (k - 1) + 1 * g ^ (k - 1)) * t ^ (k - 1) ≤
+    ((g + 1) * t * g ^ (k - 1) + k * {e ∈ E | e ⊆ B}.card) * t ^ (k - 1)
+'SparseExtension.induced_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseExtension.linear_necessary' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

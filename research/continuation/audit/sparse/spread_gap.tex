@@ -1,0 +1,412 @@
+% Private fragment after shift_gap.tex, AFFINE_CUTS.tex and paraboloid_spread.tex.
+\section{Induced arithmetic obstructions with uniform sumset bounds}
+\label{sec:spread-gap}
+
+The local rank obstruction can coexist with the physical input
+to the paired spectral bounds, with a bounded parameter, and
+with the affine restrictions. The construction uses a longer
+list of shifts than Section~\ref{sec:shift-gap}. It gives
+a stronger dispersion conclusion at a weaker size estimate.
+
+\begin{theorem}\label{dg:main}
+Write $c_{\rm B}=2\sqrt{2\log 2}$. Fix an integer $k\ge3$ and
+$\epsilon>0$. For every sufficiently large $N$ there is
+$W\subseteq[0,N)$, $n_W=|W|$, such that
+\begin{align}
+ n_W&\ge N\exp(-(3c_{\rm B}+\epsilon)\sqrt{\log N}),
+                & n_W&=o(r_k(N)),                         \label{dg:size}\\
+ \Delta_k(W)&\le1000,
+                & P_{\lfloor\tau n_W\rfloor}(W)-\alpha_k(W)
+                    &\ge c n_W,                            \label{dg:gap}\\
+ |S+S|&\ge c N (|S|/n_W)^2
+                &&\text{for every } S\subseteq W .         \label{dg:sum}
+\end{align}
+Here $\alpha_k$ and the rank test use all induced $k$-term
+progressions, and $c,\tau>0$ can depend on $k,\epsilon$.
+Every nonempty $S\subseteq W$ of size at most $n_W/2$
+also has a matching of at least $c|S|$ crossing progressions.
+\end{theorem}
+
+\begin{proof}
+All constants below may depend on the fixed parameters.
+
+\paragraph{A kernel on the free base.}
+For a large integer $M$, use the set $F\subseteq[0,M)$ from
+Theorem~\ref{pb:main} and write $n=|F|$,
+$\rho=n/(2M+1)$. Thus
+\[
+      \log(1/\rho)=(c_{\rm B}+o(1))\sqrt{\log M}.
+\]
+We use a symmetric nonnegative positive semidefinite matrix
+$K=(K(x,y))_{x,y\in F}$ with
+\begin{align}
+ \sum_{x,y\in F}K(x,y)v_xv_y
+    &\ge c_0 n^{-2}\Big(\sum_{x\in F}v_x\Big)^2
+                   &&(v_x\ge0),                      \label{dg:kernel}\\
+ \sum_{\substack{x,y\in F\\x+y=s}}K(x,y)
+    &\le C_0/M
+                   &&(s\in\mathbb Z),                \label{dg:cap}\\
+ \max_{x,y\in F}K(x,y)
+    &\le M^{-1}\exp(-D\sqrt{\log M}) .                \label{dg:tiny}
+\end{align}
+Here $D$ may be any fixed positive constant.
+
+
+Use the joint matrix of Section~\ref{sec:paraboloid-spread},
+restricted to the retained vectors and indexed via their
+integer encodings. In the choice of $m$ there, use a uniform
+integer from $m_0,\ldots,h$ for a sufficiently large fixed
+$m_0\ge6$. The proof of \eqref{pb:psd} works with arbitrary
+nonnegative weights extended by zero and gives
+\eqref{dg:kernel}, since $|F|\ge q^d/2$ in the notation
+of that construction. The same occupation bound, summing
+only over $m\ge m_0$ and dividing by $h-m_0+1$, gives
+\eqref{dg:cap}. Finally, before restriction each entry is
+at most
+\[
+          (2q-1)^{-d}(2/q)^{m_0},
+\]
+because each of the $m$ refreshed digit pairs has mass
+at most $q^{-2}$ and each other pair mass at most $(2q-1)^{-1}$.
+Since $M\sim24h q^2(2q-1)^d$ and
+$\log q\sim\sqrt{(\log 2)/2}\sqrt{\log M}$, taking $m_0$
+sufficiently large gives \eqref{dg:tiny}.
+
+\paragraph{A palette and the interval length.}
+Choose a fixed integer $r\ge8$ and a positive constant
+$\lambda$ such that
+\begin{equation}\label{dg:budget}
+       (r-2)\lambda>2c_{\rm B},\qquad
+       (r+2)\lambda<2c_{\rm B}+\epsilon .
+\end{equation}
+This is possible by first taking $r$ large. Set
+\[
+ Q=\lceil\exp(\lambda\sqrt{\log M})\rceil,\quad
+ J=Q^r,\quad R=(2Q-1)^r(r Q^2+1).
+\]
+A free palette $T\subseteq[0,R)$ of $J$ labels is obtained
+from all $r$-tuples of $Q$ digits by encoding in base $2Q-1$
+and appending their squared norm. For every $t$,
+\begin{equation}\label{dg:palette}
+       |\{(u,v)\in T^2:u+v=t\}|\le C_r J^2/R .
+\end{equation}
+Indeed the sum determines both the digit sums and the sum
+of squared norms, hence the squared distance. Fixing all
+but six coordinate differences leaves $O(Q^4)$ choices for
+the remaining six by the count in \eqref{pb:six}, and the
+sum and difference determine both tuples. This gives
+$O_r(Q^{r-2})$, as claimed. In particular the desired bound
+is uniform in the palette sum.
+
+Write $l=k-1$. Take the largest $M$ with
+\[
+            N_0=(2l+1)^2(2lR+1)(lM+1)\le N .
+\]
+Then $N\sim N_0\asymp_k M R$, since the ratio of successive
+values tends to one. By \eqref{dg:budget} we have
+\begin{equation}\label{dg:rates}
+    J^2/M=o(1),\qquad J^2\rho^2/R\gg(\log N)^{10},
+                  \qquad J\rho\gg(\log N)^{10}.
+\end{equation}
+Use $D>(r+2)\lambda+1$ in \eqref{dg:tiny}, so that
+$\max K\le 1/(MR(\log N)^{10})$ for large $N$.
+
+
+\paragraph{The sparse graph.}
+For each $u\in T$ choose independently a shift $d_u$ uniform
+on the integers $[-M,M]$. A candidate $(u,x)$ is valid when
+$x\in F$ and $z=x+d_u\in F$. Direct it from $x$ to $z$ and
+retain each valid candidate independently with probability
+$p=25/(J\rho)$. With probability tending to one the shifts
+are nonzero and pairwise distinct even up to sign by
+\eqref{dg:rates}. In particular the directed candidates then
+give distinct undirected edges.
+
+We use the graph calculation in Section~\ref{sec:shift-gap}.
+It takes the same uniform shifts in $\mathbb Z/(2M+1)$ and
+the same thinning probability. Absolute differences within
+$F$ are below $M$, so the integer convention is identical.
+That calculation only needs $J^2/M=o(1)$ and
+$J\rho\ge(\log(2M+1))^4$. In particular the centered operator
+bound there is $O(\log M\sqrt{J\rho})=o(J\rho)$ and the row
+sum bound is $4J\rho$. By deleting vertices after thinning,
+with probability bounded below by a positive constant one
+gets a graph $G$ with $n'\ge0.99n$ vertices, $E\le100n$ edges,
+maximum degree at most $1000$, independence number below
+$2n/5$, and \eqref{eq:sg-local} up to size $\xi n$ for
+$\xi=2^{-2000}$. The following bounds on the shifts and the
+thinning hold with probability tending to one, so they can
+all be imposed at the same time. They persist under deletions.
+
+\paragraph{Controlling the sums of pairs of edges.}
+For a valid edge $e=(u,x)$ ending at $z$ and $0\le i\le l$,
+put
+\[
+    b_i(e)=(l-i)x+i z=l x+i d_u,\qquad
+    a_i(e)=
+     \begin{cases}
+         x,& i<l,\\
+         z,& i=l.
+     \end{cases}
+\]
+Write $u(e)=u$. For every integer $t,s$ and $0\le i\le l$,
+we claim that the retained edges satisfy
+\begin{equation}\label{dg:edges}
+ \sum_{\substack{e,e'\ {\rm retained}\\
+       u(e)+u(e')=t,\ b_i(e)+b_i(e')=s}}
+             K(a_i(e),a_i(e'))\ll (M R)^{-1}.
+\end{equation}
+All pair sums in this proof count ordered pairs including
+repetitions. There are only $O_k(MR)$ tests here.
+
+
+We use twice the elementary fact that a sum of independent
+variables in $[0,b]$ with total mean at most $H$ exceeds
+$3H$ with probability at most $\exp(-H/b)$. This follows
+from the exponential moment at $1/b$ by convexity.
+
+First take the sum over all valid candidates, before thinning.
+For fixed $u,v\in T$ with $u+v=t$, write $Z_{uv}$ for their
+part of the sum. It is always at most $C_0/M$ by
+\eqref{dg:cap}, since the payload condition fixes the sum
+of the two sources if $i<l$, or of the two targets if $i=l$.
+For $u\ne v$ also
+\[
+                     \mathbb E Z_{uv}\le C_0\rho^2/M .
+\]
+Indeed for $i<l$, averaging over both shifts gives
+\[
+ \frac1{(2M+1)^2}
+ \sum_{z,z'\in F}
+ \sum_{\substack{x,y\in F\\(l-i)(x+y)+i(z+z')=s}}K(x,y).
+\]
+For fixed $z,z'$ the inner sum is bounded by $C_0/M$.
+For $i=l$ interchange sources and targets.
+
+For fixed $t$, the unordered pairs $\{u,v\}$ with $u\ne v$
+are disjoint, hence their variables are independent.
+Using \eqref{dg:palette} and the exponential moment bound
+shows that their total weight is $O(J^2\rho^2/(MR))$
+except with probability $\exp(-\Omega(J^2\rho^2/R))$.
+Reversing the ordered pairs makes no difference. The possible
+single diagonal $u=v$ costs at most $C_0/M$, which is absorbed.
+This proves the simultaneous bound for valid candidates by
+\eqref{dg:rates} and a union bound.
+
+Next condition on such shifts. For fixed $i,t,s$, a candidate
+$e$ determines at most one partner $e'$ in the sum, because
+$t$ fixes its label and $s$ then fixes its source through
+$b_i(e')=l x'+i d_{u(e')}$. Thus the distinct unordered
+candidate pairs are a matching on the set of candidates.
+Their retention indicators are independent with probability
+$p^2$. The expected total weight of these pairs is therefore
+$O(1/(M R))$. Each unordered pair contributes at most
+$2\max K$, and at most one self-pair can occur because
+$2u=t$ and $2b_i(e)=s$ determine the edge. By
+\eqref{dg:tiny}, the exponential moment bound gives failure
+probability $\exp(-\Omega((\log N)^{10}))$ for each test at
+a sufficiently large constant in \eqref{dg:edges}. This
+proves \eqref{dg:edges} simultaneously. Fix such a graph $G$.
+
+
+\paragraph{The arithmetic labels.}
+Use the integer points on the boundary of the triangle with
+corners $(0,0),(l,0),(0,l)$ as headers. Give every original
+vertex $x$ an additional label $r_x\in[0,R)$, to be chosen
+below. At the origin put one site per vertex with index
+$l r_x$ and payload $l x$. For every edge $e=(u,x)$ with
+target $z$ put one site at every nonzero header, as follows.
+\[
+\begin{array}{c|c|c|c}
+ \text{header}&\text{range}&\text{index}&\text{payload}\\ \hline
+ (i,0)&1\le i<l&(l-i)r_x+i u&l x\\
+ (0,i)&1\le i<l&(l-i)r_z+i u&l z\\
+ (l-i,i)&0\le i\le l&l u&b_i(e)
+\end{array}
+\]
+Encode the two header coordinates, the index, then the payload
+in increasing place values with bases $2l+1,2l+1,2lR+1$ before
+the last entry. These integers lie in $[0,N_0)$. There are no
+collisions. On a side incident to the origin the payload
+determines the corresponding original vertex and the index
+then determines $u$. On the opposite side the index gives $u$
+and then the payload determines $x$. The original vertex at
+either end and the shift label determine the edge.
+
+Every consecutive second difference in the first three entries
+of the code has magnitude strictly below the corresponding
+base. Thus every progression satisfies the coordinatewise
+progression equations by successively reducing and dividing.
+At constant header on a side incident to the origin, payload
+freeness forces the original vertex to be constant. The indices
+at that vertex then force the same $u$ by freeness of $T$,
+if a shift label occurs. At constant header on the opposite
+side the indices first force a single $u$, then the payloads
+give an affine image of a progression in $F$. No constant
+header gives a nonconstant progression.
+
+On a nonconstant header line, $k$ distinct boundary points can
+occur only on a whole side of the triangle, since a line not
+containing a side meets the boundary at most twice. After
+reversal if necessary the headers occur in side order. On
+either side from the origin, the original vertex is constant
+by freeness of $F$. The two endpoint indices fix the entire
+interpolation, hence all shift labels agree. On the opposite
+side, the indices first force a common $u$. Subtracting
+$i d_u$ from the payloads leaves a progression of sources
+multiplied by $l$, so all sources agree. Conversely every
+edge has the three indicated progressions. This proves the
+induced assertion independently of the $r_x$.
+
+
+\paragraph{Spreading every row.}
+For a site $v$, associate its original vertex $a(v)$ with it.
+On the two open sides from the origin, use the vertex determined
+by its payload, and on the opposite side take $a_i(e)$.
+The root uses itself. For every header and every fixed pair
+of index and payload sums, we claim
+\begin{equation}\label{dg:row}
+       \sum_{v,v'} K(a(v),a(v'))\ll (M R)^{-1},
+\end{equation}
+where the pair is restricted to the header and sums in question.
+For the opposite side this is \eqref{dg:edges}.
+
+Choose the $r_x$ independently and uniformly in $[0,R)$.
+On either side from the origin with $i<l$, the payload sum
+fixes the sum of the associated vertices $a,a'$. For each
+possible site pair, its index sum has probability at most
+$1/R$ of any fixed value, since the random term is
+$(l-i)(r_a+r_{a'})$. This includes $a=a'$ and the origin
+$i=0$. Every vertex has at most $1000$ sites per row.
+By \eqref{dg:cap} the expectation of \eqref{dg:row}
+is $O((MR)^{-1})$. Group terms by unordered pairs
+$\{a,a'\}$. The groups are independent since the fixed
+sum makes distinct pairs disjoint. Each group contributes
+at most $2\cdot1000^2\max K$. The same exponential moment
+bound and union bound prove that \eqref{dg:row} holds
+simultaneously for some choice of the root labels.
+
+Let $W_0$ be the resulting full set of sites. For a subset $U$
+of one row, put $v_x=|\{v\in U:a(v)=x\}|$ for $x\in F$.
+By \eqref{dg:kernel} the ordered pairs of $U$ have total
+kernel weight at least $c_0|U|^2/n^2$. In adding two codes
+in this row no carry occurs in the first three entries.
+Thus \eqref{dg:row} gives
+\[
+                 |U+U|\gg M R |U|^2/n^2 .
+\]
+Taking a largest row intersection proves this bound, up to
+a constant depending only on $k$, for every subset of $W_0$.
+
+\paragraph{The rank gap and the size.}
+The two nonzero corners subdivide each graph edge twice.
+Each of the three path edges has $k-2$ private interior sites.
+As in Section~\ref{sec:shift-gap}, the subdivided graph has
+independence number $E+\alpha(G)$. Among the private sites
+one must drop at least one for each path edge whose endpoints
+were both retained, and this suffices. Deleting one endpoint
+per such edge shows that
+\[
+    |W_0|=n'+(3k-4)E,\qquad
+               \alpha_k(W_0)=(3k-5)E+\alpha(G).
+\]
+
+
+Give the original vertices load $0.48$, both subdivision
+vertices on each path load $1/2$, and all private interior
+sites load one. In every test of size at most $\xi n$ the
+partial-path argument proving \eqref{eq:sg-gap} gives an
+independent subset of the graph vertices present, with
+expected size at least their total load. All private sites
+actually present can be included. Thus the total feasible
+load exceeds $\alpha_k(W_0)$ by at least
+$(0.48\cdot0.99-0.4)n$.
+The maximum progression degree is at most $1000$.
+
+Since $|W_0|\asymp_k n$, the splitting argument of
+Section~\ref{sec:shift-gap} applies with $k$ in place of
+three for the cost of a crossing matching. More explicitly,
+split a set while its size exceeds $\lfloor\xi n\rfloor$
+and some cut with smaller side $S$ has maximum matching
+of size at most $\eta |S|$. Deleting the endpoints of such a
+matching costs at most $k\eta |S|$ in the gap. Each vertex
+occurs on a smaller side only $O_k(1)$ times by halving.
+For small fixed $\eta>0$ at least a fixed positive multiple
+of $n$ of the gap survives. The pieces of size at most
+$\lfloor\xi n\rfloor$ have zero gap at that order.
+Among the $O_k(1)$ larger pieces, one has gap $\gg_k n$.
+Take this piece for $W$ and reduce the test order if necessary
+to $\lfloor\tau n_W\rfloor$ for a sufficiently small fixed
+$\tau>0$. This proves \eqref{dg:gap}, the matching assertion
+and, by the simultaneous row bounds, \eqref{dg:sum}.
+
+Finally $\log N\sim\log M$ and
+\[
+          \log(N/n_W)
+             =(c_{\rm B}+(r+2)\lambda+o(1))\sqrt{\log N}.
+\]
+This proves the lower size bound by \eqref{dg:budget}.
+The coefficient is strictly larger than $c_{\rm B}$,
+so comparison with \eqref{pb:size} proves
+$n_W=o(r_3(N))$ and hence $n_W=o(r_k(N))$.
+\end{proof}
+
+
+\subsection{A matching with a separate free set}
+
+\begin{corollary}\label{dg:match}
+For $W$ as in Theorem~\ref{dg:main}, both types of cover
+conclusions of Theorem~\ref{af:main} hold with fixed parameters
+depending on $k,\epsilon$. There is a matching $\mathcal M$
+of size $\gg_{k,\epsilon} n_W$, together with a disjoint
+free set $F_0$ of size $\gg_{k,\epsilon} n_W$, such that the
+entire induced family on $U=F_0\cup\bigcup\mathcal M$ is
+$\mathcal M$. A positive fraction of the matching lies outside
+every one of the exact covers simultaneously and, for each
+fixed number of lines and a sufficiently small fixed width,
+outside all the approximate covers for sufficiently large
+$N$. Every fixed nonzero integer projection $a x+b d$ of
+its start and step has a uniform gap at every nonzero
+character on the indicated prime cycles, with the gap
+allowed to depend on $a,b$.
+\end{corollary}
+\begin{proof}
+The only use of the size assumption in the approximate
+part of Section~\ref{af:sec} is the arc estimate. It follows
+directly from \eqref{dg:sum}, since a fraction $\nu$ of
+the sites of $W$ has sumset at least $c\nu^2 N$, whereas
+a nonzero character arc of normalized length $w$ gives
+at most $2wP+1$ possible sums on the prime cycle.
+The reduction modulo $P$ is injective on integer sums.
+The exact and approximate assertions therefore follow,
+using the crossing matchings and the degree bound in
+Theorem~\ref{dg:main}. Also $N=n_W^{1+o(1)}$ by \eqref{dg:size}.
+The simultaneous extraction in Section~\ref{af:sec} applies
+unchanged with a sufficiently small fixed marking probability.
+One can also require
+$|\mathcal M|\le n_W/(4000 k^2)$, by taking its expected
+size at most half that bound and using Markov's inequality,
+since the simultaneous lower bounds still hold with
+probability tending to one. As there, the increasing number
+of approximate line tests is chosen by diagonalization.
+
+Remove from $W$ every site in any edge meeting a retained
+edge. This removes at most $1000 k^2|\mathcal M|$ sites.
+On the remaining sites, greedily coloring with $1001$
+colors gives a free class of at least a fixed positive
+fraction of $n_W$. Use this class as $F_0$. No edge meets
+both $F_0$ and the union of the matching, which already
+induces just the retained edges. The projection conclusion
+follows by the strip argument in Section~\ref{af:sec}.
+\end{proof}
+
+In particular $\alpha_k(U)=|U|-|\mathcal M|$. The excess
+of $|U|$ over its \emph{own} independence number is a fixed
+positive proportion of $|U|$. Both $U$ and $W$, and their
+positive-fraction subsets, satisfy the sumset, moment, dual
+and prime-cycle estimates described after Theorem~\ref{pb:main},
+with their respective log sizes as parameters. The matching
+and its free complement show why these conditions leave a
+separate size issue. Neither construction gives a positive
+fraction of the maximum in the entire ambient interval.
+

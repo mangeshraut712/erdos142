@@ -1,0 +1,245 @@
+% Private fragment. Depends on Section sec:greedy-entropy and the elementary digit sphere bound.
+\section{An unrestricted entropy bound for the interval}
+\label{sec:greedy-global}
+
+For an arbitrary probability vector $p=(p_x)_{x\in V}$ on the sites
+let
+\[
+ H(p)=-\sum_x p_x\log p_x,\qquad
+ W_j(p)=j^{k-1}\sum_{F}\prod_{x\in F}p_x,\qquad
+ T_j(V)=\max_p\{H(p)-W_j(p)\}.
+\]
+Edges are unordered and $0\log0=0$. This maximum exists by continuity
+on the simplex. No size or regularity criterion is imposed on the
+coordinates. The entropy and edge terms parallel the Bethe
+functional of Jenssen, Perkins, Potukuchi and Simkin
+(arXiv:2610.10433v1, Definition~1.1). Here we constrain total
+probability to one and work at a specified tuple size. The
+arithmetic truncation uses the degree dilation across scales.
+The random greedy estimate used below is proved in
+Section~\ref{sec:greedy-entropy}, which also explains its
+relationship to the public lower-bound methods. In particular,
+the fixed-size entropy cost at zero allowed edges is already
+present in Kwan and Pham, arXiv:2610.10233v2, Theorems~1.13
+and~1.15, with the hypotheses described there.
+
+\paragraph{Theorem.}
+Let $k\ge3$ be fixed and $V$ any finite set of integers equipped
+with all its $k$-term progressions. Suppose $j\to\infty$ and
+\[
+ R=\exp(T_j(V)),\qquad R/j\longrightarrow\infty .
+\]
+Then
+\begin{equation}\label{gg:global}
+ T_j(V)\le j^{-1}\log A_j(V)+o(1).
+\end{equation}
+In particular this holds whenever $j=o(\alpha(V))$ and $j\to\infty$,
+where $\alpha(V)$ is the largest free size in $V$.
+Indeed a uniform distribution on a largest free set gives
+$R\ge\alpha(V)$. The same bound also holds if instead one assumes
+$A_j(V)^{1/j}/j\to\infty$. To see this it suffices to restrict to
+the subsequence where $R\ge A_j(V)^{1/j}$, as on the complement
+the desired conclusion already holds without an error.
+
+We prove the theorem in two steps. The first generalizes the
+weighted greedy bound to entropy close to uniform. The second
+uses the arithmetic to remove that qualification.
+
+\subsection{Arbitrary weights with bounded entropy loss}
+
+Suppose $|V|=m$, $j\to\infty$ and $m/j\to\infty$. On any simple
+$k$-uniform hypergraph of bounded pair degree, if
+\[
+ \log m-H(p)=O(1),\qquad W_j(p)=O(1),
+\]
+then
+\begin{equation}\label{gg:bounded}
+ \frac1j\log A_j(V)\ge H(p)-W_j(p)+o(1).
+\end{equation}
+In particular, the raw edge count need not be bounded at the scale
+$m(m/j)^{k-1}$. To verify this take $z_x=m p_x$ and a large fixed
+$K>e$. Retain just $U=\{x:1/K\le z_x\le K\}$, and let
+$\nu=p(U)$, $m'=|U|$. The mass with $z_x<1/K$ is at most $1/K$.
+Its contribution to $-\sum p_x\log z_x$ is at most $(\log K)/K$.
+The contribution from all $z_x<1$ is at most $1/e$ by elementary
+calculus. Thus the mass with $z_x>K$ is at most
+$(\log m-H(p)+1/e)/\log K$. In particular $\nu=1-o_K(1)$ uniformly,
+and $m'\ge \nu m/K$.
+
+With $p'_x=p_x/\nu$ on $U$, the new weights $m'p'_x$ are bounded
+above and below by positive constants depending on $K$ and the
+fixed bounds. The edge cost $W_j(p')$ inside $U$ is at most
+$\nu^{-k}W_j(p)$. The lower bound on $m'p'_x$ implies the induced
+edge count is $O_K(m'(m'/j)^{k-1})$. Apply \eqref{ge:main} in $U$,
+which already allows removal of sites of large degree. Its entropy
+term is
+\[
+ H(p')=\log m+\log\nu
+            -\nu^{-1}\sum_{x\in U}p_x\log z_x
+       \ge H(p)-o_K(1).
+\]
+Indeed the negative summands removed from $\sum p_x\log z_x$
+have total magnitude at most $(\log K)/K$, and the whole sum
+before restriction is bounded. Since $A_j(V)\ge A_j(U)$,
+taking the liminf first and then $K\to\infty$ proves
+\eqref{gg:bounded}.
+
+\subsection{Truncation relative to the variational optimum}
+
+Put $h=k-1$ and $d_0=R/j$. Write $M_D(V)$ for the largest
+size of a subset of $V$ of maximum induced degree at most $D$.
+For $D_0=\lfloor d_0^h\rfloor$ one has
+\[
+ M_{D_0}(V)\le e^{1/k}R .
+\]
+Indeed if a set of maximum degree $D_0$ has $m\ge R$ sites,
+the uniform distribution on it has penalty at most
+$D_0(j/m)^h/k\le1/k$. By maximality of $T_j$ this gives
+$\log m\le\log R+1/k$.
+The affine circle argument for the arithmetic degree dilation
+uses only distinct integer sites and a common step for each edge.
+For $D\ge D_0$ it gives
+\begin{equation}\label{gg:dilate}
+ M_D(V)\le C_k R\exp\left(C_k\sqrt{1+\log((D+1)/(D_0+1))}\right)
+\end{equation}
+for all sufficiently large terms of our sequence.
+Indeed take $n=\lceil 2(D+1)/(D_0+1)\rceil$ and an integer
+progression-free set of relative size
+$\rho\ge\exp(-O(\sqrt{\log(2n)}))$ in $[0,n)$ by the digit sphere
+construction. Map the sites of a degree-$D$ set to the circle by
+$x\mapsto ax+b$ with independent uniform parameters modulo one.
+Retain images lying in $(l+[0,1/2))/(2n)$ for a chosen label $l$,
+that is, a member of the progression-free set. The retention
+probability is $p_0=\rho/4$. Label second differences along a
+surviving progression are integers of magnitude below $2n$ within
+distance strictly less than one of multiples of $2n$. Thus they vanish,
+and the labels all coincide. Images of any two distinct sites are
+independent uniform points by considering their difference and the
+common shift. Each edge therefore survives with probability at most
+$p_0/(4n)$. Removing sites of surviving degree above $D_0$ costs
+in expectation at most $D p_0/(4n(D_0+1))$ times the starting size.
+At least a fraction $p_0/2$ thus survives for some map, proving
+\eqref{gg:dilate}.
+
+Fix an arbitrary probability vector $p$ and put $W=W_j(p)$,
+$z_x=R p_x$. For integers $t\ge0$ take
+\[
+ U_t=\{x:e^{-t-1}\le z_x<e^{-t}\}.
+\]
+Every induced edge in $U_t$ contributes at least
+$j^h e^{-k(t+1)}/R^k$ to the penalty. Thus
+\[
+ e(U_t)\le W R d_0^h e^{k(t+1)} .
+\]
+If $|U_t|\ge R$, removing vertices of induced degree above
+$D=\lceil2k(1+W)d_0^h e^{k(t+1)}\rceil$ leaves at least half
+the set, by the degree sum. Apply \eqref{gg:dilate}. The same
+upper bound on size holds trivially when $|U_t|<R$.
+In both cases
+\begin{equation}\label{gg:bin}
+ p(U_t)\le C_k\exp\left(-t+C_k\sqrt{1+t+\log(1+W)}\right).
+\end{equation}
+Consequently
+\begin{equation}\label{gg:positive}
+ \sum_{0<z_x<1}p_x\log(1/z_x)
+       \ll_k 1+\sqrt{\log(1+W)} .
+\end{equation}
+Indeed above a sufficiently large constant times the right side
+of \eqref{gg:positive} the bound in \eqref{gg:bin} is at most
+$e^{-t/2}$. Sum $(t+1)e^{-t/2}$ there, and use total mass at most
+one below this cutoff.
+
+We need only consider vectors with
+$H(p)-W\ge\log R-1$. Then
+\[
+ W-1\le H(p)-\log R=-\sum_x p_x\log z_x
+                   \ll_k 1+\sqrt{\log(1+W)} ,
+\]
+so $W$ is bounded uniformly. Both the positive and the negative
+parts of $\sum_x p_x\log z_x$ are now bounded. Furthermore the
+contribution of $0<z_x<1/K$ to the left side of
+\eqref{gg:positive} tends uniformly to zero as $K\to\infty$ by
+\eqref{gg:bin}. The contribution of $z_x>K$ to total mass is
+$O_k(1/\log K)$.
+
+As in the preceding subsection keep $U=\{x:1/K\le z_x\le K\}$,
+let $\nu=p(U)=1-o_K(1)$ and renormalize to $p'$.
+Then
+\[
+ H(p')=\log R+\log\nu-\nu^{-1}\sum_{x\in U}p_x\log z_x
+ \ge H(p)-o_K(1),\qquad W_j(p')\le\nu^{-k}W .
+\]
+Also $\nu R/K\le |U|\le KR$, so $|U|/j\to\infty$ at fixed $K$.
+The entropy loss $\log |U|-H(p')$ is at most $\log(K^2/\nu)$,
+using $|U|\max p'_x\le K^2/\nu$. Apply \eqref{gg:bounded}
+on this induced set. Since $A_j(U)\le A_j(V)$ this proves
+\[
+ j^{-1}\log A_j(V)\ge H(p)-W-o_K(1)+o(1).
+\]
+The estimates are uniform in the vectors under consideration.
+Letting $K\to\infty$ finishes \eqref{gg:global}.
+
+\subsection{What a maximizing probability vector looks like}
+
+Every maximizing $p$ is strictly positive. If a zero coordinate
+were assigned mass $\epsilon$ taken from a positive coordinate,
+the entropy would increase by $\epsilon\log(1/\epsilon)+O(\epsilon)$
+and the polynomial penalty would change by $O(\epsilon)$ for this
+fixed finite problem. Write
+\[
+ B_x(p)=j^h\sum_{F\ni x}\prod_{y\in F\setminus\{x\}}p_y .
+\]
+Differentiating on the simplex, then multiplying by $p_x$ and
+summing, gives the exact identity
+\begin{equation}\label{gg:stationary}
+ R p_x=\exp\big((k-1)W_j(p)-B_x(p)\big).
+\end{equation}
+In particular $\max_x p_x\ll_k R^{-1}$ by the bounded penalty
+proved above. Each fixed $A>0$ gives a set
+$V_A=\{x:B_x(p)\le A\}$ on which
+\[
+ p_x\ge e^{-A}/R,\qquad
+ \Delta(V_A)\le A e^{hA}(R/j)^h .
+\]
+The second estimate uses the product lower bound within each
+incident edge. These sets capture almost all probability as
+$A\to\infty$. Indeed $\sum_x p_x B_x=kW_j(p)=O_k(1)$, and the
+tail also satisfies
+\[
+ \sum_{x:B_x>A} p_x(1+B_x)
+     \ll_k \exp(-A+O_k(\sqrt{1+A})).
+\]
+To see the latter bound, use \eqref{gg:stationary} to place each
+such site in the bins of \eqref{gg:bin} with $t\ge A-O_k(1)$
+when $A$ is large. Then $B_x\le t+O_k(1)$ in its bin.
+The geometric sum absorbs the extra polynomial factor into
+$\exp(O_k(\sqrt{1+A}))$.
+
+At a maximizer the second variation also has a sign. For every
+real vector $f$ with $\sum_x p_x f_x=0$,
+\begin{equation}\label{gg:second}
+ \sum_x p_x f_x^2+
+ j^h\sum_F\left(\prod_{x\in F}p_x\right)
+        \sum_{\substack{x,y\in F\\x\ne y}} f_x f_y
+ \ \ge\ 0.
+\end{equation}
+This follows by using $p_x(1+t f_x)$ for both signs of small $t$.
+The inner sum counts ordered pairs. These finite identities and
+tail estimates are statements about the variational problem.
+They give no upper bound on the actual number of independent
+tuples.
+
+\paragraph{At a first crossing.}
+Let $V=[N]$, $r=\alpha(V)$, $g\to\infty$, $g=o(r)$,
+$t=t_g$ and $F_g=(g+1)t$. By the previously proved stopping bound
+$t\to\infty$. The following unconditional comparison holds.
+\[
+ \log r\le T_t([N])\le \log(gt)+o(1).
+\]
+Indeed the lower bound is given by an independent set. For the
+upper bound, restrict to terms with $\exp(T_t([N]))\ge gt$,
+where the hypothesis $R/t\to\infty$ holds, and use the crossing
+condition in \eqref{gg:global}. On the other terms the upper
+bound is immediate. Thus single-parameter accuracy forces this
+independently specified variational optimum at the crossing to be
+$\log r+o(1)$.

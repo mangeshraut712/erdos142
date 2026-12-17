@@ -1,0 +1,98 @@
+\section{Small grids for the real projected identity}
+\label{geom:planarfold}
+
+For $q=2$ in \eqref{geom:foldfinite} one has
+$A_m(d,2)=m^d$ for every $m\ge2$. Indeed write each index
+as $2a+b$ with $b$ binary. On an admissible family
+$a+b\bmod m$ is injective. If two such vectors coincide,
+use the first site twice and the second once as endpoint,
+taking the defect $c=b'-b$. This satisfies the congruence
+and gives projected defect $2(b'-b)$, forcing $b=b'$ and
+then $a=a'$. Take all $b=0$ for equality.
+Thus improvements require a finer mesh. This does not
+rule out using the two-cell partition after changing the
+notion of admissibility.
+
+\begin{proposition}\label{geom:foldplane}
+If $d=2$ and $m=2$ then each measurable $U$ satisfying
+\eqref{geom:foldreal} has $|U|\le18/64$.
+\end{proposition}
+\begin{proof}
+Take points in $U$ of the form
+\[
+                 t+(p+2i+4a)/8,\quad
+       t\in[0,1/8)^2,\quad p,i,a\in\{0,1\}^2.
+\]
+Fix $t$. In operations on binary vectors write $\oplus$
+for addition and juxtaposition for coordinatewise
+multiplication. Let $A_{p,i}$ be the set of $a$ occurring,
+$C_p=\{i:A_{p,i}\ne\varnothing\}$ and $W_p=\sum_i|A_{p,i}|$.
+
+For endpoints $p,i,a$ and $p,j,b$ with $a\ne b$, a center
+at projection labels
+\[
+       p'=p\oplus i\oplus j,\qquad
+       i'=ij\oplus p(i\oplus j)\oplus a\oplus b
+\]
+would violate the identity. In fact these labels express
+the low two bits of $p+i+j+2(a+b)$, which are the necessary
+and sufficient bits for the midpoint congruence, regardless
+of the center lift. Real equality would instead require
+the usual integer average $p+i+j$.
+Thus $i'\notin C_{p'}$.
+
+Putting $i=j$ shows that every nonzero difference of
+$A_{p,i}$ added to $i$ lands outside $C_p$. Consequently
+$W_p\le4$ unless $|C_p|=3$, in which case $W_p\le6$.
+Indeed for support size four every fiber has size one,
+and for support size two or three every fiber has size
+at most two. For support size three write $m_p$ for the
+missing label. Any two-element fiber at $i$ is a coset
+of the line with nonzero vector $m_p\oplus i$.
+
+For $W_p\ge5$ two such pairs occur at different $i,j$.
+Their sums fill the binary plane and hence
+$|C_{p\oplus i\oplus j}|\le1$. In case $W_p=6$ this
+holds at every other parity, giving $\sum_p W_p\le18$.
+To exceed 18 without a six, three parities must have
+weight five. Denote the fourth by $q$. Its support is
+a singleton and all three pairs of pairs point to it.
+
+At one of the weight-five parities $p$ write $u_p$ for
+the label of its one-element fiber. Then
+$m_p\oplus u_p=p\oplus q$.
+Take two such parities $p,p'$ and write $e=p\oplus p'$.
+Pair $u_p$ with $u_p\oplus e$, a two-element fiber.
+Since $|C_{p'}|=3$, the two possible lift differences
+must include zero. The nonzero one is
+$m_p\oplus u_p\oplus e=p'\oplus q$.
+The excluded label must be $m_{p'}$. Thus
+\[
+               u_{p'}=u_p(\mathbf1\oplus e)\oplus pe .
+\]
+On any coordinate where $p,p'$ differ, $u_{p'}$ equals
+$p$. Each coordinate takes both values among three
+distinct parities, so $u_p=\mathbf1\oplus p$ for all
+three, giving $m_p=\mathbf1\oplus q$.
+
+Finally for the two double labels $i,j$ at $p$ the
+only possible label at $q$ is $ij\oplus p(i\oplus j)$.
+On coordinates where $p,q$ differ, $i,j$ differ,
+giving the bit of $p$. On the others $i,j$ have the
+common bit opposite that of $u_p,m_p$, again the bit
+of $p$. This forces the label at $q$ to be $p$ for three
+different $p$, impossible. Integrating over $t$ proves
+the bound.
+\end{proof}
+
+The grid count of 18 is attained on a single grid.
+At $p=0$ use $C_p=\{00,01,10\}$ with lift sets
+$\{00,11\},\{01,11\},\{10,11\}$ in order.
+At each other parity use $C_p=\{00\}$ with all four
+lifts. The exclusion test above checks the example,
+and endpoints of different parity admit no midpoint
+on the grid. A continuous planar maximizer need not
+realize the grid bound. Also the power argument of
+Proposition~\ref{geom:foldpotential} changes dimension,
+so the planar statement is restricted to
+\eqref{geom:foldreal}.

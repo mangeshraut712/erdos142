@@ -1,0 +1,56 @@
+
+namespace Signed.Flow
+open MeasureTheory Step Set AllLengths RimInput
+noncomputable section
+set_option maxHeartbeats 1800000
+
+theorem closedInt {a : ℝ} (ha : a ∈ Icc (0:ℝ) 1) (l u : ℝ) :
+    IntervalIntegrable (model a) volume l u := by
+  rcases ha.1.eq_or_lt with e|l'
+  · rw [← e,show (0:ℝ) = gridA 1000 by norm_num [gridA]]
+    exact gridInt (by decide) l u
+  rcases ha.2.eq_or_lt with e|r'
+  · rw [e,show (1:ℝ) = gridA 2000 by norm_num [gridA]]
+    exact gridInt (by decide) l u
+  exact modelInt ⟨l',r'⟩ l u
+
+def positiveProxy (a w : ℝ) :=
+  if w ≤ 1886/1000 then bandValue a (max 0 (w-1)) w / 2
+  else bandValue a (min 2 w-1) (min 2 w)/2 - loss w/4
+
+theorem splitProxy {a : ℝ} (ha : a ∈ Icc (0:ℝ) 1) (w : ℝ) :
+    proxy a w - signedWin (cut a 0) w = positiveProxy a w := by
+  rcases le_total 1 w with h|h
+  · have e : startY (cut a 0) w = cut a 0 := by
+      simp [startY,max_eq_left (sub_nonpos.mpr h)]
+    simp only [proxy,positiveProxy,signedWin,e,sub_self,mul_zero,sub_zero,
+      max_eq_right (sub_nonneg.mpr h),max_eq_right (by linarith : -41/100 ≤ w-1)]
+  · let l := max (-41/100) (w-1)
+    have e : Step.area Scalar.Gval (cut a l) = ar (startY (cut a 0) w) := by
+      unfold ar startY
+      rw [max_eq_right (sub_nonneg.mpr h),show cut a 0-3/2*(1-w)=cut a (w-1) by unfold cut; ring]
+      unfold l
+      rcases le_total (-41/100:ℝ) (w-1) with r|r
+      · rw [max_eq_right r]
+      · rw [max_eq_left r,zeroArea _ (by unfold cut; linarith [ha.1]),
+          zeroArea _ (by unfold cut; linarith [ha.1])]
+    have z := negBand a (show l ≤ 0 by unfold l; apply max_le <;> linarith)
+    rw [e] at z
+    have g : bandValue a l 0 + bandValue a 0 w = bandValue a l w :=
+      intervalIntegral.integral_add_adjacent_intervals (closedInt ha l 0) (closedInt ha 0 w)
+    unfold proxy positiveProxy
+    rw [ite_eq_left (by linarith : w ≤ 1886/1000),ite_eq_left (by linarith : w ≤ 1886/1000),
+      max_eq_left (sub_nonpos.mpr h)]
+    change bandValue a l w / 2 - _ = _
+    rw [← g,z]
+    unfold signedWin ar
+    ring
+
+theorem removeSigned (i k : ℕ) (hk : k < 1000) (s : ℝ) {t : ℝ} (ht : t ∈ Icc (0:ℝ) 1) :
+    regularCell i k s t = positiveProxy (((k:ℝ)+t)/1000) (W i k s t) := by
+  have h : (k:ℝ)+1 ≤ 1000 := by exact_mod_cast (show k+1 ≤ 1000 by omega)
+  exact splitProxy ⟨by linarith [ht.1,Nat.cast_nonneg (α:=ℝ) k],by linarith [ht.2]⟩ _
+
+#print axioms removeSigned
+end
+end Signed.Flow

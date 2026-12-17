@@ -1,0 +1,237 @@
+           Keeping the progression penalty in interval counting
+                            Private research note for critical review
+
+                                          17 December 2026
+
+
+Question. Can the previous pressure upper bound be improved by paying for the progressions still
+present in the sets it counts? We retain that penalty to within an additive power saving relative to
+rk (N ). Its leading term remains unevaluated. We also reduce the original linear test to a family of
+rational tests on short lists.
+    Fix k ≥ 3, put h = k − 1, and let e(B) count increasing nonconstant k-term progressions
+in B ⊆ P  [N ]. Write r = rk (N ), Md = max∆(B)≤d |B| for the inducedP Q   maximum degree cutoff,
+H(p) = i h2 (pi ) for the sum of binary entropies in nats, and A(p) = F i∈F pi over progressions.
+Define                            X
+                      P (t) = log   exp(−e(B)/t),      Ct = max(|B| − e(B)/t).
+                                                                B
+                                B
+
+The constants below may depend on k. As t → ∞, uniformly for every integer N ≥ 1, with
+c = 1/(400h2 ),                                     
+                       0 ≤ P (t) − max H(p) − A(p)/t ≪k rt−c .                     (1)
+                                         p∈[0,1]N
+
+The lower bound follows by the entropy variational identity applied to a product law. No assump-
+tion on density drops is used.
+
+Inputs. We use the written dilation and weighted estimates from small_sets.tex, the sparse
+tree from SPARSE_COUNTING.tex, and the layer recursion and sampling argument from the accom-
+panying pressure17 note. For every fixed ν > 0 and integers d′ ≥ d,
+
+                                    Md′ ≪k,ν Md ((d′ + 1)/(d + 1))ν .
+
+In particular M⌈ta ⌉ ≤ rto(1) for fixed positive a, uniformly in N . Also (1 − 1/k)M⌊t⌋ ≤ Ct ≤ M⌊t⌋
+for t ≥ 1, by the degree sum and deleting sites of degree greater than t. All statements using these
+inputs are mathematical deductions on paper.
+
+
+
+
+                                                    1
+1. Keeping almost all the weighted mass on sparse pieces
+                 P        |B| ue(B) and Z(z) = W (z, 0) with 00 = 1. We will use, for t ≥ 1 and 0 < z ≤ 1,
+Let W (z, u) =       Bz
+                                                                  √
+                                         log W (z, e−1/t ) ≪k M⌊t⌋ z.                                 (2)
+
+Thin a random set X independently at rate a = t−1/h to obtain Y . The inequality h2 (ax) ≥
+ah2 (x) + ax log(1/a) − ax follows by −(1 − x) log(1 − x) ≤ x. Apply it to the successive conditional
+probabilities of X as in the previous note. Since ak = a/t, the variational identity and the layer
+recursion give                                                  X
+                      a log W (z, e−1/t ) ≤ log W (eaz, e−1 ) ≤   log Z(eaze−i ).
+                                                                   i≥0
+
+Use the weighted   lemma with tolerance 1/2 and Di = ⌈Kk tz −h eih ⌉, with Kk suﬀiciently large.
+Then σi = ( 2 /Di )1/h ≍k aze−i is suﬀiciently small and the logarithm at index i is Ok (MDi aze−i ).
+               k
+
+Dilation with ν = 1/(2h) proves (2) by summation.
+     Put ϵ = 1/(100h), D = ⌈t1+4ϵ ⌉ and δ = t−ϵ/(2h) . The sparse tree gives K pairs (E, U ) covering
+all free sets by E ∪ U , with
+
+                 ∆(U ) ≤ D,           |E| ≤ 2δMD ,         log K ≪k MD log(2D)/(δD1/h ).
+
+Here the tree uses g = D1/h and both initial shrink tests hold for large t. The weight of sets
+with e(B) > rt1+ϵ is at most exp(−rtϵ /2 + P (2t)) ≤ exp(−rtϵ /4) eventually by (2). For each
+remaining B, take a random subset with probability u = t−(1+2ϵ)/h per site. Positive correlation
+of decreasing events gives free probability at least (1 − uk )e(B) ≥ exp(−2e(B)uk ). A union bound
+over the covering pairs therefore gives some U with
+
+                      |B \ U | ≤ m = (log K)/u + 2rt−ϵ + 2δMD ≤ rt−ϵ/(2h)+o(1) .
+
+Drop edges meeting both parts. Set z = t−ϵ . The outside factor is at most z −m W (z, e−1/t ).
+Summing over leaves and using (2) with the preceding tail bound gives
+
+                                        P (t) ≤ max PU (t) + Ok (rt−c ),
+                                                 U
+
+where PU uses exactly the progressions induced on U . The maximum includes a contribution from
+the empty subset, so taking logs is safe.
+
+
+
+
+                                                       2
+2. Estimating correlations inside a piece
+Let n = |U | > 0. Use the probability on subsets of U proportional to exp(−e(B)/t), with indi-
+cators Xi . Independently generate R = ⌈t1/(4h) ⌉ masks, each including sites independently with
+probability q = t−1/(2h) . Reveal masks and their selected bits in order. Let pi and p′i denote the
+conditional means immediately before and after one deterministic round chosen so that
+                                    X
+                                        E(p′i − pi )2 ≤ n/(4R).
+                                       i
+
+Indeed, expected squared increments telescope in the second moments and the total is at most the
+sum of the original variances. The expected conditional entropy of X before this round is at most
+EH(p). The loss from conditioning is at most nRq log 2, since the masks are independent of X and
+each revealed bit costs at most log 2.
+   Order each edge by increasing site. Telescope its product to get
+                                  X                       X Y            Y
+                e(X) − AU (p) =       (Xi − pi )Gi , Gi =           Xj         pj .
+                                   i                          F ∋i j∈F, j<i    j∈F, j>i
+
+                                                                       b i . It is observable after
+For the fresh mask S replace each preceding Xj by Xj 1j∈S /q to obtain G
+the round and conditionally unbiased given X and the past. Hence
+                                                       b i ] = E[(p′i − pi )G
+                        E[(Xi − pi )Gi ] = E[(Xi − pi )G                    b i ].
+
+Conditional on X and
+                    the past, disjoint predecessor sets give zero covariance. Each incident edge
+meets at most h k2 incident edges in a predecessor, counting itself when applicable, by the pair
+degree bound. Each   joint expectation is at most q −h , by counting the shared mask bits. Thus
+EGb 2 ≤ D2 + Dh k q −h ≪k D2 . Cauchy–Schwarz bounds the absolute expected energy difference
+    i      √     2
+by Ok (nD/ R). It follows that
+                                                                       √    
+                     PU (t) ≤ max{H(p) − AU (p)/t} + Ok n(Rq + D/(t R)) .
+                               p
+
+
+The error is Ok (nt−17/(200h) ) since 4ϵ − 1/(8h) = −17/(200h). Extend by zero and use n ≤
+MD ≤ rto(1) to obtain (1). An empty piece has zero pressure. This comparison does not assume
+independence of the original bits, or condition on a round selected from the realized masks.
+
+
+
+
+                                                    3
+3. The remaining inequality
+Let b = ⌈log2 (2N )⌉, G = b4h and H = 2k G. At t = G/ log 2, the pressure upper test is now
+equivalent to the uniform inequality
+
+                     H(p) − (log 2)A(p)/G ≤ (log 2 + o(1))r         (0 ≤ pi ≤ 1).
+
+Testing p = 1B /2 shows why it would suﬀice for CH /r → 1. At a maximizer all coordinates are
+interior, by the infinite one-sided entropy slopes and finite link weights. With di (p) = ∂i A(p),
+                                                         X                    h       1 − pi
+                                                                                              
+       log((1 − pi )/pi ) = di (p)/t,   H(p) − A(p)/t =        − log(1 − pi ) + pi log          .
+                                                                               k         pi
+                                                            i
+                       P
+The last identity uses   pi di = kA(p). Thus the pressure approach needs a bound on a sum at
+these stationary points.
+
+An obstruction to reversing the test. The pressure condition actually forces a strictly larger
+coeﬀicient at every fixed excess η > 0. For x ∈ (0, 1) test p = x1B to obtain
+
+                                              e(B)   (1 + η)h2 (x)/ log 2 − 1
+                        lim inf      min           ≥                          .
+                                  |B|=⌈(1+η)r⌉ rG               xk
+
+At x = 1/2 the right side equals 2k η and its derivative is −k2k+1 η < 0. Slightly decreasing x
+improves the requirement. This is a stronger numerical demand. It gives no counterexample to
+either assertion on intervals.
+     The distinction persists in growing-scale abstract examples with pair degree one. Take a prime
+m > k and k parts indexed by j = 0, . . . , k − 1, each a copy of the field of order m. Use edges
+(j, a + jd) over all j, with arbitrary a and d in a fixed set of H ≤ m distinct slopes. Each site has
+degree H, and two sites in different parts determine at most one edge. The full score is (k − 1)m
+since there are mH edges. Deleting a site never increases the score. Omitting one part gives a free
+set of that size, so CH = r = (k−1)m. This holds even with H = 2k ⌈log2 (2km)⌉4h for all suﬀiciently
+large primes. At t = H/(2k log 2) the product objective for uniform x equals m[kh2 (x) − 2k xk log 2].
+At 1/2 this is r log 2 with strictly negative derivative, so a fixed smaller x gives a fixed relative
+surplus. This example lacks the induced interval geometry.
+     The next reduction addresses the exact linear test directly. It avoids having to prove this
+stronger pressure bound.
+
+
+
+
+                                                    4
+4. A rational test for the exact linear criterion
+Keep b, H fixed for all prefixes [j] of [N ]. Put L = ⌈log2 (2b)⌉, λ = 1/L, a = L−2 , q = ⌈b1/h ⌉L6 /b4 .
+Take N suﬀiciently large at fixed k so a ≤ 1/2 and q < 1. All parameters are rational. Let R(0) = 0
+with derivative interpolating linearly between R′ (2−ℓ ) = ℓ for ℓ = 0, . . . , 2b and constant 2b below
+2−2b . Since 0 ≤ R′ (x) ≤ 1 + log2 (1/x) for 0 < x ≤ 1,
+
+                              0 ≤ R(x) ≤ (1 + 1/ log 2)x + h2 (x)/ log 2.
+
+Let f (y) = 1 for y ≤ 0, f (y) = 0 for y ≥ 2b, and otherwise take the unique inverse of R′ on [2−2b , 1].
+
+Statistic. Start at A0 = 0. At prefix j enumerate subsets T ⊆ [j] of size at most ⌈8q(2Aj−1 + 1)⌉.
+For each 1 ≤ i ≤ j compute
+
+vi = q −h #{F ⊆ [j] : i ∈ F, F \ {i} ⊆ T }, ui = max(vi + aH, vi /(1 − a)), wi = f ((ui /H − 1)/λ).
+                                                                          P
+Only progression edges enter vi . Take Aj to be the largest of one and      wi − A(w)/H over the
+trials. For the finitely many parameters with q ≥ 1 or a > 1/2, use Aj = 1 for j > 0. The statistic
+uses no extremal input.
+
+Guarantee. Uniformly in 1 ≤ j ≤ N as N → ∞,
+
+                                 (1 − Ok (1/L))CH (j) ≤ Aj ≤ CH (j).                                 (3)
+                                                                                            P
+Indeed any vector score is an expected
+                                P       set score. For the converse let p maximize s − Q + λ i R(pi )
+on the prefix cube, where s =      pi , Q = A(p)/H. Write C = CH (j). P      By (2) and the product
+entropy inequality, H(p) ≤ Pj (H) + Q ≪k C + Q, and s ≤ C + Q. Thus            R(pi ) ≪k C + Q. The
+maximum is at least C, while s − Q/2 ≤ C2H (j) ≤ 21/h C by thinning a maximizing set at rate
+2−1/h . Combining,
+                              (1/2 − Ok (λ))Q ≤ (21/h − 1 + Ok (λ))C.
+Hence s ≤ 2C eventually since h ≥ 2, H(p) = Ok (C) and s − Q ≥ (1 − Ok (1/L))C.
+
+
+
+
+                                                   5
+5. Simultaneous reconstruction and endpoints
+Draw T independently with probabilities qpi . Then Evi = di (p), and with probability 1 − o(1)
+simultaneously
+                                     |vi − di (p)| ≤ a max(H, di (p)).
+                                                                             
+Indeed the link indicators for each site can be split into at most 1 + h k2 classes with disjoint
+supports within each class, by greedy coloring. Write µ = q h di (p), M = max(q h H, µ) and let J be
+the number of classes, including empty classes if needed. For a class, the additive Bernoulli tail
+bound at deviation aM/J is at most 2 exp(−ck a2 M ) since its mean is at most M . Sum over classes
+and sites using a2 q h H ≥ 2k bL6h−4 and log N ≤ b log 2. By Markov, |T | ≤ 8qC with probability at
+least 3/4. Thus some trial has both properties if the cap suﬀices.
+    For such a trial, ui ≥ di (p) and when di (p) ≤ 2H, ui ≤ di (p) + 8aH. Coordinate optimality
+gives pi = f (yi ) for yi = (di (p)/H − 1)/λ except at yi = 2b, where any pi ∈ [0, 2−2b ] is possible.
+Hence wi ≤ pi even at the tie. If di (p) > 2H, then pi ≤ 2−L since L < 2b eventually, so all
+such coordinates together have mass at most H(p)/(L log 2). Otherwise yi ≤ L, and its upward
+displacement is at most 8a/λ = 8/L. This stays below the cutoff for large b. On each inverse
+segment |f ′ | ≤ f and f is nonincreasing, so pi − wi ≤ 8pi /L. Thus the mass loss is Ok (C/L) and
+the edge cost cannot increase, proving the required lower estimate.
+    Finally CH (j) ≤ CH (j − 1) + 1 by deletion. The preceding lower estimate gives Aj−1 ≥
+CH (j − 1)/2 for large N with a single threshold valid for every prefix. Induction from zero now
+justifies every cap. No stopping rule based on a possibly poor current trial is used.
+    The largest sample has size O(1 + qCH (N )). Since CH (N ) ≤ rbo(1) by dilation, enumeration
+costs at most exp(rb−3+1/h+o(1) ) times polynomial work in N . Inverse interpolation uses rational
+numbers of polynomial bit length.
+
+
+
+
+                                                  6
+

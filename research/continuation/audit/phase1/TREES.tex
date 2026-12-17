@@ -1,0 +1,273 @@
+\section{Serving a prescribed subtree by random columns}
+\label{ph:trees}
+
+Retain the cyclic setting and notation of
+Section~\ref{ph:rows}. No symmetry of the input laws is required.
+
+\begin{theorem}\label{ph:treesmain}
+For some absolute $c,C>0$ and independent summands as before,
+\begin{equation}\label{ph:treerate}
+      \mathcal D_1(X_1+\cdots+X_m)
+             \le C_k J+C A\exp(-c m^{2/3}).
+\end{equation}
+Under the character gap assumption of \eqref{ph:tvblock},
+the total variation bound there and the uniform lower
+bound \eqref{ph:loweruniform} hold with
+\[
+              B\ll_k (\log(2+L))^{3/2}+\exp(C_kJ).
+\]
+\end{theorem}
+
+We introduce auxiliary rows indexed by the leaves of a binary
+tree. A column assigns the same fresh summand to a selected
+subset of the rows and leaves the other rows unchanged. The
+column law will be fixed before any entropy comparisons are
+made. In the proof one comparison can address any descendant
+of the node carrying the column. This freedom allows unused
+columns at a node to assist other nodes further down the tree.
+
+\subsection{A distribution of binary columns}
+
+Let $B$ be the leaves under a node of height $h\ge1$ in a
+complete binary tree, with $2^h$ leaves in $B$.
+Write $1_K$ for the indicator vector of a set $K$ of leaves.
+Choose
+\[
+               t=2\lceil8\sqrt h\rceil,\qquad
+               \delta=2/t.
+\]
+Construct a probability distribution $\mu_B$ of binary
+columns supported in $B$. At the node with leaf set $B$ put
+$x=1/2$. Down each edge, independently given the past,
+change the value $x$ at the parent to
+\[
+            x'=(1-\delta)x+\delta W,\qquad
+                           W\sim{\rm Bernoulli}(x).
+\]
+At each leaf output a bit with probability $x$ of being one,
+independently given the tree of values. The distribution is
+invariant under complementation within $B$.
+
+\begin{lemma}\label{ph:couplecolumns}
+For any proper descendant with leaf set $K\subset B$, there
+exist jointly distributed columns $u_1,\ldots,u_t,v_1,\ldots,v_t$
+such that each individual law is dominated by $8\mu_B$ and
+\begin{equation}\label{ph:maskidentity}
+                  \sum_{i=1}^t (u_i-v_i)=1_K
+\end{equation}
+identically over the integers.
+\end{lemma}
+
+\begin{proof}
+We use a finite coupling. If $p_1,\ldots,p_t\in[0,1]$ sum to
+an integer $a$, bits of these probabilities can be joined
+so their sum is exactly $a$. For example place consecutive
+intervals of these lengths in $[0,a)$ and select those met
+by $\mathbb Z+V$ with $V$ uniform in $[0,1)$, using half-open
+intervals. This includes the case $a=0$.
+
+Let $x$ be the value at the parent of $K$. Along any path the
+values form a martingale with conditional increment variance
+at most $\delta^2/4$. Hence
+\[
+             \mathbb E(x-1/2)^2\le h/t^2\le1/256 .
+\]
+Condition one copy of the entire construction down to that
+parent on $1/4\le x\le3/4$, an event of probability at least
+$15/16$. Use $t/2$ copies of this same history and $t/2$
+copies of its complement. Use the same histories in two
+populations of $t$ columns each. At the parent the total
+value in either population is $t/2$. On the edge into $K$
+force all $t$ innovations to be one in the first population
+and exactly the first $t/2$ to be one in the second.
+The resulting totals are
+\[
+          (1-\delta)t/2+\delta t=t/2+1,\qquad
+          (1-\delta)t/2+\delta t/2=t/2 .
+\]
+Each prescribed individual outcome had conditional probability
+at least $1/4$. For every edge below that point, use the
+finite coupling above within each population, independently
+for each edge given the past. The innovations have total
+equal to the integer total at their parent, so the values at
+the child keep that same total. At a leaf use the coupling
+once more to get exactly those totals for the output bits.
+In branches off the chosen path use ordinary transitions,
+matched identically between the populations. Thus outside
+$K$ corresponding columns agree. Within $K$ their totals
+differ by one at every leaf, proving \eqref{ph:maskidentity}.
+
+For each individual column all transition probabilities
+other than the conditioning on the chosen path and the
+forced bit are unchanged. The coupling on different edges
+uses fresh randomness, and each individual marginal depends
+only on its own parent value. Complementation respects the
+transition law and the conditioning event. Consequently
+each individual law is bounded by $(16/15)4\mu_B$, as needed.
+\end{proof}
+
+\subsection{Entropy and the choice of a descendant}
+
+For a vector $Q$ on the full set of rows of size $b$ and
+any integer column $v$ put
+\[
+ g_v(Q)=\mathcal D_b(Q)-\mathcal D_b(Q+vU),
+\]
+with $U$ an independent uniform scalar. This functional is
+nonnegative. If $v$ belongs to the integer span of
+$w_1,\ldots,w_a$ then
+\begin{equation}\label{ph:spanentropy}
+                        g_v(Q)\le\sum_{i=1}^a g_{w_i}(Q).
+\end{equation}
+Indeed adding independent uniform multiples of the $w_i$
+makes the result invariant under $v$, so its entropy gain
+is at least $g_v(Q)$. The gain at each successive addition
+is at most that of adding the same term directly to $Q$.
+For independent $Q,Y,Z$, this last fact follows from
+\[
+ H(Q+Y+Z)-H(Q+Z)=I(Y;Q+Y+Z)
+                  \le I(Y;Q+Y)=H(Q+Y)-H(Q)
+\]
+by data processing, where $H=\mathcal H$ and $I$ is mutual
+information. Apply \eqref{ph:spanentropy} to
+\eqref{ph:maskidentity}, then take expectations. This gives
+\begin{equation}\label{ph:treespangain}
+                 \mathbb E_{u\sim\mu_B}g_u(Q)
+                                  \ge g_{1_K}(Q)/(16t).
+\end{equation}
+
+Suppose now that $Q$ is invariant under the addition of
+$1_B z$ for every $z\in G$. For an independent summand
+$X$, the laws $Q+(1_B-u)X$ and $Q-uX$ agree, by conditioning
+on $X$. Thus by complement symmetry, \eqref{ph:erase}
+and \eqref{ph:treespangain},
+\begin{align}
+ \mathbb E_{u\sim\mu_B}\mathcal D_b(Q+uX)
+ &\le \mathcal D_b(Q)-\tfrac12\mathbb E_{u\sim\mu_B}g_u(Q)
+                                               +C_k J\nonumber\\
+ &\le (1-\rho_h)\mathcal D_b(Q)
+       +\rho_h\mathcal D_b(Q+1_K U)+C_k J,
+        \qquad \rho_h=\frac1{32t}.
+                                     \label{ph:treecoin}
+\end{align}
+The comparison is available for any prescribed proper
+descendant $K$. In its two terms the column is replaced by
+zero or an independent uniform on $1_K$. We call the second
+outcome a success. The required invariance of $Q$ refers to
+the entire block $B$ used for the column. No invariance on
+$K$ is needed beforehand.
+
+\subsection{A tree of independent trials}
+
+Take a complete tree of height $s\ge1$, with $b=2^s$ rows.
+Supply every node of height $h\ge1$ with
+\[
+          n_h=\lceil 8/\rho_h\rceil
+\]
+independent columns of law $\mu_B$, and give the root
+$\lceil 8s/\rho_s\rceil$ additional such columns.
+The number of columns along one path is at most $C s^{3/2}$
+and their total number is at most $Cb$. Indeed
+$\rho_h^{-1}\ll\sqrt h$,
+$\sum_{h\ge1}2^{-h}\sqrt h<\infty$ and
+$s^{3/2}\ll2^s$.
+
+Assume the full root mask is available, meaning that an
+independent uniform multiple of its indicator has already
+been added to the joint vector. Process every internal
+node after its parent. For this node seek one success on
+the indicator of its left child. Try its own unused columns
+first, then the unused columns of ancestors in order of
+increasing distance until successful. If none succeeds the
+procedure fails. On a success both child masks are available
+since their sum is the parent mask. Here available also
+includes membership in the span of previous uniform columns.
+Such membership guarantees the invariance needed in
+\eqref{ph:treecoin}.
+
+The decisions in \eqref{ph:treecoin} can be accounted for
+by independent coins, one per column of the corresponding
+parameter. Each step is chosen from previous decisions alone.
+More explicitly, condition on that history and fix the
+assignments for every other unused column. The sum excluding
+the column now requested is invariant under its node mask,
+even with the other summands present. Apply \eqref{ph:treecoin}
+and average back over those other assignments. Induction on
+the remaining number of columns then gives the expected
+terminal deficit plus at most $C_k J$ times the number of
+columns as an upper bound on the initial expected deficit.
+This reasoning never adapts the actual assignment law
+$\mu_B$ to a request.
+
+To bound failure, expose the coin counts in advance for
+the analysis alone. Let $C_B$ be the number of successes
+supplied at $B$, initially excluding the root's extra
+columns. Define the nonnegative number of further successes
+needed from above by
+\[
+    R_B=0\quad\text{at a leaf},\qquad
+    R_B=(1+R_{B_0}+R_{B_1}-C_B)_+
+                        \quad\text{otherwise},
+\]
+where $B_0,B_1$ are its children. This counts exactly the
+requests leaving each subtree if there is an unlimited supply
+higher up. Indeed at $B$ its own request and the overflow
+of both children use the local supply before any higher
+supply. The requests of a child use its own subtree before
+that of $B$, regardless of the order of the other child.
+Thus there is failure only if the extra root successes are
+fewer than $R_{\rm root}$.
+
+By independence,
+\[
+      \mathbb E 2^{-C_B}=(1-\rho_h/2)^{n_h}\le e^{-4}.
+\]
+Since $2^{x_+}\le1+2^x$, induction from the leaves gives
+\[
+    \mathbb E\, 2^{R_B}\le
+       1+2e^{-4}\mathbb E\, 2^{R_{B_0}}\mathbb E\, 2^{R_{B_1}}
+                  \le2 .
+\]
+If $C_*$ denotes the independent extra root successes,
+$\mathbb E 2^{-C_*}\le e^{-4s}$. Markov's inequality on
+$2^{R_{\rm root}-C_*}$ bounds failure probability by
+$2 e^{-4s}$.
+
+\subsection{Comparison with the full sum}
+
+Use one original slot as a common independent summand $C_0$
+across all rows. Use a second slot as independent copies
+$Z_j$, one in each row. Assign distinct further slots along
+each root to leaf path to the columns above. At a fixed
+height use the same list of slots in the disjoint nodes,
+drawing independent copies across nodes. Each column uses
+one random variable shared among all rows selected by its
+bits. These random variables and the copies at the leaves
+are independent of all assignments and of one another.
+This construction fits in $2+C s^{3/2}$ original slots.
+
+For any fixed assignments, each row uses a subset of the
+original slots, each at most once. Write $D$ for the scalar
+deficit of the full sum. The joint row deficit is at least
+$bD$ by subadditivity. Replacing $C_0$ by a uniform scalar
+costs at most $\mathcal D_1(C_0)\le A$ in the upper bound
+on this joint deficit. Indeed the entropy increase along the
+common direction is at most the entropy gain from adding
+an independent uniform to $C_0$ alone, by the same data
+processing argument as in \eqref{ph:spanentropy}. This
+yields the required initial root invariance.
+
+Average over assignments and apply the tree procedure.
+On complete success the terminal vector is uniform on
+all rows, since every singleton mask is available.
+Even on failure its deficit is at most $bA$ by the
+independent base $Z_j$, which remains present throughout.
+Consequently
+\[
+          D\le A\,2^{-s}+2Ae^{-4s}+C_k J .
+\]
+Taking $s$ a sufficiently small constant times $m^{2/3}$
+rounded down proves \eqref{ph:treerate}, using $D\le A$
+for bounded $m$. The assertions about total variation and
+individual lower bounds now follow as after
+\eqref{ph:rowone}.

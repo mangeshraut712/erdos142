@@ -1,0 +1,140 @@
+\section{A polynomial test for the proposed divergence}
+\label{qt:sec}
+
+A comparison using a lower-degree budget removes all logarithms
+from the condition for full supersaturation. It also supplies a
+finite test for how much the single-scale entropy optimum can
+exceed the free number. The inner budget is capped coordinatewise,
+which makes the constant in the comparison independent of $k$.
+
+For every finite $k$-uniform hypergraph on a nonempty vertex set $V$,
+write $h=k-1$, $s(z)=\sum_x z_x$, $q(z)=\sum_x z_x(1-z_x)$
+and $\mathcal P(z)=\sum_F\prod_{x\in F}z_x$ as before. Put
+\begin{align}
+ Q(V)&=\max_{0\le z_x\le 1}
+    \{s(z):\mathcal P(z)\le q(z)\},\label{qt:Q}\\
+ D_G(V)&=\max_{z_x\ge0}
+    \{s(z):\mathcal P(z)\le G q(z)\}\qquad(G>0).\label{qt:D}
+\end{align}
+These are different from the degree cutoff $M_D$ and from the
+fractional rank test $P_t$. Feasibility implies $\sum z_x^2\le s(z)$
+and hence $s(z)\le |V|$ by Cauchy--Schwarz. The maxima exist by
+compactness. Since $1-z\le-\log z$ for $z>0$, we have
+$D_{g^h}\le U_g$.
+
+\begin{theorem}[Finite comparison]\label{qt:theorem}
+For $G\ge4\cdot 2^h$ take any upper bound $U\ge D_G(V)$. Then
+\begin{equation}\label{qt:comparison}
+ \alpha(V)\le Q(V)\le U,\qquad
+ U-Q(V)\le U-\alpha(V)\le \tfrac73(U-Q(V)).
+\end{equation}
+Moreover any feasible $z$ in \eqref{qt:Q} satisfies
+\[
+ q(z)\le\tfrac43(U-s(z)),\qquad
+ \alpha(V)\ge s(z)-\mathcal P(z)\ge \tfrac13(7s(z)-4U).
+\]
+\end{theorem}
+
+\begin{proof}
+Free indicators are feasible. For any vector in the first budget put
+$m=s(z)$ and $q=q(z)$. If $m=0$ the estimates are immediate.
+Otherwise take $t=1+3q/(4m)$, so $1\le t\le 7/4$. Then
+\[
+ q(tz)=t\big(tq-(t-1)m\big)\ge tq/4,\qquad
+ \mathcal P(tz)=t^{h+1}\mathcal P(z)\le t\,2^h q\le G q(tz).
+\]
+Thus $U\ge tm=m+3q/4$. Independently selecting sites with
+probabilities $z_x$, and deleting one site from each surviving
+edge, gives $\alpha(V)\ge m-\mathcal P(z)$. Combining these two
+bounds proves the pointwise assertion, and taking a maximizer proves
+\eqref{qt:comparison}.
+\end{proof}
+
+The Lean implementation gives the same alteration bound by pinning
+one variable to zero or one at a time. The difference
+$s(z)-\mathcal P(z)$ is affine in each variable, so the better
+endpoint never decreases the payoff. The files
+\texttt{FractionalRounding.lean}, \texttt{QuadraticBudget.lean}
+and \texttt{EntropyGap.lean} prove the rounding, scaling and
+comparison statements respectively. The last theorem takes a
+least upper bound for the first budget and any upper bound for
+the entropy budget as explicit hypotheses. The compactness and
+limiting arguments are written separately.
+
+\begin{lemma}[Degree comparison]\label{qt:cap}
+For any $G>0$, any finite $k$-uniform hypergraph and $0<\epsilon<1$,
+\begin{equation}\label{qt:bound}
+ (1-\epsilon) M_{\lfloor k\epsilon G\rfloor}
+ \le D_G \le M_{\lfloor 2^k G\rfloor}.
+\end{equation}
+In particular the second inequality has no error depending on
+the number of vertices or on a lower bound for $G$.
+\end{lemma}
+
+\begin{proof}
+For the first inequality take the constant $1-\epsilon$ on a set
+of maximum degree $\lfloor k\epsilon G\rfloor$ and zero elsewhere.
+The number of edges is at most $\epsilon G$ times the size of the
+set, which gives feasibility.
+
+For the upper comparison take any feasible $z$ in \eqref{qt:D}.
+Select sites independently with probabilities $p_x=\min(1,2z_x)$.
+For every $z_x\ge0$,
+\[
+ p_x\ge 2z_x-z_x^2=z_x+z_x(1-z_x).
+\]
+Consequently the expected size is at least $s(z)+q(z)$, and
+the expected edge count is at most $2^kG q(z)$. In each outcome
+repeatedly delete one vertex whose current degree exceeds
+$d=\lfloor 2^kG\rfloor$, stopping when there is none. Each deletion
+removes at least $d+1$ edges still present, so the expected number
+of deletions is at most $2^kG q(z)/(d+1)\le q(z)$.
+Some outcome leaves at least $s(z)$ sites. This proves the result.
+\end{proof}
+
+\begin{corollary}\label{qt:tests}
+For $V=[N]$, $r=r_k(N)$, $k\ge3$ fixed, $g\to\infty$ and $g=o(r)$,
+the two criteria below hold.
+\begin{enumerate}
+\item $F_g\sim r$ if and only if $U_g/Q\to1$.
+\item The assertion
+\begin{equation}\label{qt:div}
+ \forall\eta>0,\qquad
+ \min_{|B|=\lceil(1+\eta)r\rceil}
+       \frac{e(B)}{r g^h}\ \longrightarrow\infty
+\end{equation}
+is equivalent to
+\begin{equation}\label{qt:quadratic}
+ \forall\,a\in\mathbb Z_{\ge1},\qquad
+ D_{a g^h}([N])/Q([N])\longrightarrow1 .
+\end{equation}
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+The first claim follows from \eqref{mc:stop} and
+Theorem~\ref{qt:theorem} with $U=U_g$. Under \eqref{qt:div},
+$M_{\lfloor C g^h\rfloor}\sim r$ for every fixed $C>0$.
+Otherwise choose a violating bounded-degree set and restrict it
+to $\lceil(1+\eta)r\rceil$ sites for some fixed $\eta>0$.
+Its degree sum gives a bounded normalized edge count, a
+contradiction. Thus
+$r\le Q\le D_{a g^h}\le M_{\lfloor 2^k a g^h\rfloor}\sim r$
+by \eqref{qt:bound}. Conversely, \eqref{qt:quadratic} and
+\eqref{qt:comparison} first give $D_{a g^h}\sim r$ for every
+fixed positive integer $a$. If \eqref{qt:div} fails, on a
+subsequence there are sets $B$ of the indicated size with
+$e(B)\le C r g^h$ for fixed $\eta,C>0$. Choose a fixed
+$\lambda\in(1/(1+\eta),1)$ and use $z=\lambda{\bf1}_B$.
+Then $\mathcal P(z)\le C\lambda^k r g^h$ and
+$q(z)\ge \lambda(1-\lambda)(1+\eta)r$.
+For a sufficiently large fixed integer $a$ this vector is feasible
+in $D_{a g^h}$ and has mass at least $\lambda(1+\eta)r$, a
+contradiction.
+\end{proof}
+
+For $g=b^4$ all coefficients in \eqref{qt:quadratic} are integers.
+The two maxima there are defined without stopping indices, counts
+of free sets or unknown interval extrema. They remain nonconvex
+optimization problems over the original sites. The comparison
+\eqref{qt:quadratic} itself is open.

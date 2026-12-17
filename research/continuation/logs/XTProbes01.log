@@ -1,0 +1,41 @@
+Fintype.card_le_of_injective.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Fintype α] [Fintype β] (f : α → β)
+  (hf : Function.Injective f) : Fintype.card α ≤ Fintype.card β
+Fintype.card_le_of_surjective.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Fintype α] [Fintype β] (f : α → β)
+  (h : Function.Surjective f) : Fintype.card β ≤ Fintype.card α
+Fintype.card_fun.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [Fintype α] [Fintype β] :
+  Fintype.card (α → β) = Fintype.card β ^ Fintype.card α
+Fintype.card_congr.{u_3, u_4} {α : Type u_3} {β : Type u_4} [Fintype α] [Fintype β] (f : α ≃ β) :
+  Fintype.card α = Fintype.card β
+Fintype.card_prod.{u_3, u_4} (α : Type u_3) (β : Type u_4) [Fintype α] [Fintype β] :
+  Fintype.card (α × β) = Fintype.card α * Fintype.card β
+Fintype.card_pos.{u_1} {α : Type u_1} [Fintype α] [h : Nonempty α] : 0 < Fintype.card α
+Fintype.card_fin (n : ℕ) : Fintype.card (Fin n) = n
+Fintype.card_subtype.{u_1} {α : Type u_1} [Fintype α] (p : α → Prop) [Fintype { a // p a }] [DecidablePred p] :
+  Fintype.card { x // p x } = {x | p x}.card
+Fintype.card_coe.{u_1} {α : Type u_1} (s : Finset α) [Fintype ↥s] : Fintype.card ↥s = s.card
+XTProbes.lean:17:7: error(lean.unknownIdentifier): Unknown constant `Fintype.card_le_iff`
+XTProbes.lean:18:7: error(lean.unknownIdentifier): Unknown constant `Fintype.sum_subtype`
+XTProbes.lean:19:7: error(lean.unknownIdentifier): Unknown constant `Finset.sum_boole`
+XTProbes.lean:20:7: error(lean.unknownIdentifier): Unknown constant `Finset.smul_sum`
+Finset.sum_nsmul.{u_1, u_3} {ι : Type u_1} {M : Type u_3} [AddCommMonoid M] (s : Finset ι) (n : ℕ) (f : ι → M) :
+  ∑ x ∈ s, n • f x = n • ∑ x ∈ s, f x
+Finset.sum_nsmul_assoc.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [AddCommMonoid M] (s : Finset ι) (f : ι → ℕ) (a : M) :
+  ∑ i ∈ s, f i • a = (∑ i ∈ s, f i) • a
+XTProbes.lean:23:7: error(lean.unknownIdentifier): Unknown constant `Finset.sum_smul`
+nsmul_add.{u_4} {M : Type u_4} [AddCommMonoid M] (a b : M) (n : ℕ) : n • (a + b) = n • a + n • b
+add_nsmul.{u_2} {M : Type u_2} [AddMonoid M] (a : M) (m n : ℕ) : (m + n) • a = m • a + n • a
+mul_nsmul.{u_2} {M : Type u_2} [AddMonoid M] (a : M) (m n : ℕ) : (m * n) • a = n • m • a
+XTProbes.lean:27:7: error(lean.unknownIdentifier): Unknown identifier `smul_sum`
+XTProbes.lean:28:7: error(lean.unknownIdentifier): Unknown identifier `smul_comm`
+Nat.mod_add_div (m k : ℕ) : m % k + k * (m / k) = m
+Nat.pow_lt_pow_right {a m n : ℕ} (ha : 1 < a) (h : m < n) : a ^ m < a ^ n
+Nat.pow_le_pow_iff_right {a n m : ℕ} (h : 1 < a) : a ^ n ≤ a ^ m ↔ n ≤ m
+Nat.le_of_mul_le_mul_right {a b c : ℕ} (h : a * c ≤ b * c) (hc : 0 < c) : a ≤ b
+XTProbes.lean:33:7: error(lean.unknownIdentifier): Unknown constant `Nat.mul_le_mul_iff_left`
+pow_le_pow_iff_right₀.{u_2} {M₀ : Type u_2} [MonoidWithZero M₀] [PartialOrder M₀] {a : M₀} {m n : ℕ}
+  [PosMulStrictMono M₀] [ZeroLEOneClass M₀] (h : 1 < a) : a ^ n ≤ a ^ m ↔ n ≤ m
+Function.surjInv.{u, v} {α : Sort u} {β : Sort v} {f : α → β} (h : Function.Surjective f) (b : β) : α
+Set.rangeFactorization.{u, u_1} {α : Type u} {ι : Sort u_1} (f : ι → α) : ι → ↑(Set.range f)
+Set.rangeFactorization_surjective.{u, u_1} {α : Type u} {ι : Sort u_1} {f : ι → α} :
+  Function.Surjective (Set.rangeFactorization f)
+Fintype.ofFinite.{u_3} (α : Type u_3) [Finite α] : Fintype α

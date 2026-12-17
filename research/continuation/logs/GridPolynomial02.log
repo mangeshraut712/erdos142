@@ -1,0 +1,10 @@
+GridPolynomial.lean:36:2: error: Type mismatch
+  h
+has type
+  ∑ x ∈ range M, (↑x + 1) * (↑M - ↑x) * (Polynomial.eval (↑x + 1) P - Polynomial.eval (↑x) P) ^ 2 ≤
+    ↑r * (↑r + 1) * ∑ x ∈ range (M + 1), Polynomial.eval (↑x) P * Polynomial.eval (↑x) P
+but is expected to have type
+  ∑ i ∈ range M, (↑i + 1) * (↑M - ↑i) * (Polynomial.eval (↑i + 1) P - Polynomial.eval (↑i) P) ^ 2 ≤
+    ↑r * (↑r + 1) * ∑ i ∈ range (M + 1), Polynomial.eval (↑i) P ^ 2
+'GridJets.restrict_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridJets.polynomial_energy' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,941 @@
+% Private fragment. Extends profile_obstruction.tex and profile_lift.tex, kept separate.
+\section{Induced sharpness at every fixed progression length}
+\label{sec:profile-general}
+
+We extend the preceding construction to $k\ge4$, with
+$h=k-1$ and $\gamma=1/\lceil\log_2 k\rceil$.
+An arithmetic edge in this section always consists of all $k$
+sites of a nonconstant progression. We count edges without
+orientation, and $\alpha$ uses these edges.
+
+\paragraph{Theorem.}
+For fixed $k\ge4$, $0<\delta<1$, $K\ge0$ there are lengths
+$N\to\infty$ and $V\subseteq[N]$ such that, with $r=\alpha(V)$,
+$b=\lceil\log_2(2N)\rceil$ and $g=b^4$,
+\begin{align}
+ \frac{|V|}{r_k(N)},\quad\frac{r}{r_k(N)}
+   &=\exp\big(-\Theta((\log\log N)^\gamma)\big),\label{pg:size}\\
+ \liminf F_g(V)/r&>1,\label{pg:failure}\\
+ \liminf\min_{\substack{B\subseteq V\\ |B|=\lceil(1+\eta)r\rceil}}
+       \frac{e(B)}{r b^{4h}}
+ &\ge(1-\delta)\eta\log^2(1/\eta)+K\eta
+        \qquad(0<\eta\le1).\label{pg:profile}
+\end{align}
+The sequence is common to all fixed positive excesses.
+All indicated sizes occur and for some fixed excess the normalized
+minimum has finite limsup. As in the three-term result, the
+normalizing free size belongs to the induced set. We do not obtain
+a counterexample with the free size of the entire interval.
+
+Three changes are needed for longer progressions.
+In the base we reserve one high position to be selected from rare
+completions and supply the other $h-2$ high positions in advance.
+This requires controlling the loss from removing sites of these
+additional classes. The pair counts are sparser, and we replace
+the fourth trace by a longer fixed trace. Finally we impose the
+independent alphabet tests at several inner positions, using
+a separate degree truncation at every stage.
+
+\subsection{The base and the occupancy probabilities}
+
+Take $P\to\infty$ through primes and put
+\[
+ n=\left\lfloor P^{1-1/h}/\log P\right\rfloor,\qquad
+ l=\lfloor\log\log P\rfloor,\qquad D_1=D=l^2,\quad D_2=D'=l^4.
+\]
+The parameters $0<a<1<c$ are constant in $P$.
+Use disjoint classes $X_1,X_0,Y_2,\ldots,Y_{h-1}$ of respective
+sizes $n,\lfloor an\rfloor,\lfloor cn\rfloor,\ldots,\lfloor cn\rfloor$.
+Label all indices by a uniformly random injection into $\mathbb F_P$.
+Write $x_i$ for the label of index $i$.
+Let
+\[
+ I=\{0,2,\ldots,h\}.
+\]
+A template at residue $v$ is a choice of indices $(i_s)_{s\in I}$
+whose labels have the form
+\begin{equation}\label{pg:template}
+ x_{i_s}=v+(s-1)t,\qquad t\in\mathbb F_P\setminus\{0\}.
+\end{equation}
+The endpoint at $h$ is in $X_1$.
+The endpoint at zero is in $X_1$ for class one and $X_0$ for
+class two. Each other $i_s$ is in $Y_s$.
+A template is ordered by position, including its two endpoints.
+
+A candidate is an unused residue $v$ with exactly $D_j$ templates
+of each class $j=1,2$, such that all its templates are pairwise
+disjoint in their indices. Write $M$ for the number of candidates.
+Let $m_{j,s}$ be the size of the index class at $s$ in class $j$,
+and put
+\[
+ \lambda_j=P^{1-h}\prod_{s\in I}m_{j,s},\qquad
+ p_*=\prod_{j=1}^2\lambda_j^{D_j}/D_j! .
+\]
+Thus $\lambda_j=\Theta((\log P)^{-h})$ and $p_*=P^{-o(1)}$.
+
+For large $P$ a set of labels occurring in one template determines
+the template including $v$. Indeed an alternative ordering induces
+an affine permutation of $I$ modulo $P$. Every such permutation
+lifts to a rational affine permutation for large $P$. The identities
+obtained by cross multiplication of differences have bounded
+integer entries, hence hold in the integers. A rational affine
+permutation of $I$ preserves or reverses the ordinary order, and
+reversal about $h/2$ does not preserve $I$ since $h\ge3$.
+This explains the use of position one. On the full set
+$\{0,\ldots,h\}$ the same argument gives precisely the two
+orientations.
+
+\paragraph{Joint estimate.}
+Prescribe a bounded number of labels by distinct field values,
+and take a bounded number of distinct target residues $v$
+outside them. Let $b_{v,j}$ count all templates of class $j$
+at $v$ already specified by these labels. Unless the disjointness
+requirement already fails for a target, the conditional probability
+that they are all candidates is
+\begin{equation}\label{pg:occ}
+ (1+o(1))\prod_{v,j}
+    \frac{\lambda_j^{D_j-b_{v,j}}}{(D_j-b_{v,j})!},
+\end{equation}
+uniformly over the labels and targets.
+
+To prove this, first use additional templates all disjoint from
+the prescribed indices and from one another, also between targets.
+There are $O_k(l^4)$ new templates, so sequential choices lose a
+relative $o(1)$ by excluding previous indices.
+Each template contributes $\prod_s m_{j,s}$ choices to leading order
+and a factor $P^{1-h}$ for its equations, since it has one free step.
+We divide by the factorials for unordered lists at each target and
+class. The relative error from replacing injection denominators by
+powers of $P$ is $o(1)$.
+
+Among assignments of the free steps, the fraction producing repeated
+labels, assigned target residues or additional full templates on the
+assigned labels is $P^{-1+o(1)}$ at most. Indeed an extra template
+using a new index cannot use precisely the support of one listed
+template by the ordering argument. If it includes slots from two
+listed templates, or from one and a prescribed index, comparison of
+the two slots at its fixed target gives a nontrivial equation in the
+free steps. There are only $P^{o(1)}$ choices to check.
+Among the remaining assignments the probability of any further
+template on unassigned indices alone is $O_k(\lambda_1+\lambda_2)$
+up to constants depending on the fixed classes. For a template
+touching both assigned and unassigned indices, its target and
+one assigned label in a given position determine every other
+label. A union bound costs $P^{o(1)}O(n/P)=o(1)$.
+An unassigned index receiving a target label has probability
+$O(n/P)$ after summing the choices. These estimates prove the
+main term.
+
+For lists using a prescribed index in a new template or sharing an
+index between new templates, there are $P^{o(1)}$ patterns of slot
+identification. In a connected component of templates under
+intersection, one label determines all others since targets and
+positions are fixed. If there are $s$ new indices and no prescribed
+one, choices of indices and probability together cost at most
+$O(n)^s P^{1-s}=P^{1-s/h+o(1)}$. With a prescribed index the
+bound is $O(n)^s P^{-s}=P^{-s/h+o(1)}$ and $s\ge1$.
+In a component of the first kind $s\ge h$, with equality possible
+only for a single template by the ordering argument. Multiplying
+the bounds leaves the same $P^{o(1)}$ allowance as the number
+of slots is $O_k(l^4)$. Thus the total exceptional contribution
+is at most $P^{-1/h+o(1)}$, negligible in \eqref{pg:occ}.
+As a first consequence,
+\begin{equation}\label{pg:M}
+ M=(1+o(1))Pp_*
+\end{equation}
+with probability tending to one by the first two moments.
+
+
+\subsection{Longer traces for projections of the templates}
+
+Fix a class $j$, suppress $j$ in its position sizes $m_s$ and
+write $D_*=D_j$. For distinct positions $r,s\in I$ let $B_{rs}$
+be the matrix of template counts between their two index classes
+over all candidates. Its entries are zero or one since two positions
+determine the entire ordered template. For a position $r$, let
+$A_r$ be the matrix on its indices with zero diagonal which counts
+candidates where both specified indices occur in position $r$ in
+two different templates of class $j$.
+We claim the following operator norm bounds with probability
+tending to one:
+\begin{align}
+ \big\|B_{rs}-(MD_*/(m_r m_s)){\bf1}{\bf1}^{\top}\big\|
+    &=o(Pp_*D_*/\sqrt{m_r m_s}),\label{pg:B}\\
+ \big\|A_r-(MD_*^2/m_r^2){\bf1}{\bf1}^{\top}\big\|
+    &=o(Pp_*D_*^2/m_r).\label{pg:A}
+\end{align}
+The all-ones vectors here have the respective row and column
+dimensions. There are only boundedly many matrices.
+
+Take $R=4h^2$, an even integer. The matrix observation of
+Section~\ref{sec:profile-obstruction} works with
+$\operatorname{tr}((BB^\top)^{R/2})$ and power $R$ in place
+of the fourth power, by precisely the same singular-value proof.
+The constant-vector pairings are
+$MD_*/\sqrt{m_r m_s}$ and $MD_*(D_*-1)/m_r$, respectively.
+By \eqref{pg:M} and its expectation it suffices to bound the
+expected traces by
+\[
+ (1+o(1))(Pp_*D_*/\sqrt{m_r m_s})^R,\qquad
+ (1+o(1))(Pp_*D_*^2/m_r)^R .
+\]
+Each main scale is $P^{R/h-o(1)}$.
+
+\paragraph{Patterns and their ranks.}
+In either trace call the $R$ cyclic indices the core slots.
+Each consecutive pair specifies one unit of the following form.
+\begin{itemize}
+\item For $B_{rs}$ a unit is one complete template on $h$ assigned
+labels, including the two core slots in positions $r,s$.
+Their order alternates along the trace. The target is not fixed.
+There are two free label parameters.
+\item For $A_r$ a unit is two disjoint templates at a common
+target, using $2h$ assigned labels. The two core slots occur at
+position $r$, one in each template. There are three free parameters,
+the target and the two steps.
+\end{itemize}
+For fixed slots each unit determines its target. The disjointness
+inside a unit is part of the event being counted. In either case
+the two core labels are free parameters, with an extra free
+parameter in the second case. Let $a_*$ be the number of free
+parameters of one unit, $w_*=h(a_*-1)$ its number of assigned labels.
+
+Fix a pattern of identifications of the index slots, and let $w$
+be the number of distinct indices and $d$ the dimension over
+$\mathbb F_P$ of the space of labels satisfying all unit equations.
+If no injective labeling is possible the contribution is zero.
+Otherwise, after ignoring the candidate conditions, the contribution
+is at most
+\[
+ O_k(n^w P^{d-w})=O_k(P^{d-w/h})
+\]
+with the fixed class constants understood. We show that
+\begin{equation}\label{pg:pattern}
+ hd-w\le R-1
+\end{equation}
+unless the $R$ core indices are all distinct and every other slot
+is private to its unit.
+
+Expose the units in cyclic order starting at any one, tracking
+the increment of $hd-w$ for the partially exposed system.
+The first unit contributes $h$.
+A new unit meeting the past in just its predecessor core slot
+adds at most one, since it introduces $w_*-1$ indices and at
+most $a_*-1$ free parameters.
+If it contains at least one additional old index, it adds at most
+zero. For a single template two labels determine the rest.
+For the double unit, two old labels in one template determine
+the common target and that template, leaving at most one free
+parameter and at least $h$ new labels if the other template is
+entirely new. With old labels in both templates, one in each
+leaves at most one free parameter with $2h-2\ge h$ new labels.
+In the remaining cases there is no new parameter. These counts
+are upper bounds even if the old parameters are restricted further
+by the new equations.
+
+If at least $h$ units after the first have additional old indices,
+then $hd-w\le h+R-1-h=R-1$.
+Otherwise some unit has all its noncore slots private.
+Indeed each unit with additional old indices can account for
+at most $w_*$ units having a repeated noncore slot, counting
+itself and the earlier first occurrences of its repeated labels.
+To see that all repetitions are covered, when a noncore slot
+is first reused later as a predecessor core, it already had to
+occur as the successor core one step earlier. It cannot occur
+twice within that earlier unit. Thus there is a reuse beyond
+the mandatory predecessor slot. Since $R>(h-1)w_*$,
+a private unit exists.
+
+Start anew immediately after such a unit, making it the last one.
+In closing, its two core indices are already present and it
+introduces $w_*-2$ new ones. Its contribution is at most
+$h(a_*-2)-(w_*-2)=2-h$. Hence
+$hd-w\le h+(R-2)+(2-h)=R$.
+Equality requires that no earlier unit after the first contained
+any additional old index, which is exactly the generic pattern
+described above. This proves \eqref{pg:pattern}.
+The finitely many other patterns together contribute
+$O_k(P^{(R-1)/h})$.
+
+
+\paragraph{The generic pattern.}
+For $B_{rs}$ take the $R$ core labels as free variables.
+On every unit all other labels and the target are the specified
+affine combinations of its two core labels.
+For $A_r$ take the $R$ core labels and $R$ targets freely,
+so all remaining labels lie on the respective affine lines
+joining a core label and a target. The labels represented by
+these linear forms are distinct as forms, including the targets.
+We check that each target has no other identically specified
+template on the assigned labels.
+
+View the coefficient vectors of the forms in the basis of free
+variables. Their entries sum to one, and each has support of
+size at most two. Any four distinct collinear vectors of this
+kind must all be supported on the same pair of coordinates.
+Indeed if two have support union of size at least three,
+an affine combination using nonzero coefficients on both has
+support at least three unless a shared coordinate cancels.
+At most one other point of the line can have such cancellation,
+since the two supports in this case intersect in at most one
+coordinate. This proves the claim. A target together with one
+template gives $h+1\ge4$ collinear vectors. The only possible
+lines by the claim are the indicated unit lines through that
+target. On each such line all $h$ assigned labels are needed,
+with their given ordering by rigidity of $I$.
+Thus the only forced templates are the ones in the trace.
+Accidental coincidences and additional templates occur in at most
+an $O_k(1/P)$ fraction of the free assignments by the union bound
+over nontrivial linear equations, negligible relative to all the
+candidate probabilities below.
+
+For $B_{rs}$ there are at most
+$(m_r m_s)^{R/2}(\prod_{i\in I\setminus\{r,s\}}m_i)^R$ choices.
+The probability of the unit equations is at most
+$(1+o(1))P^{-(h-2)R}$. Conditional on generic labels the probability
+of all candidates is $(1+o(1))(p_*D_*/\lambda_j)^R$
+by \eqref{pg:occ}. Their product has exactly the required first
+main scale up to $1+o(1)$.
+For $A_r$ the number of choices is at most
+$m_r^R(\prod_{i\in I\setminus\{r\}}m_i)^{2R}$, the equation factor
+is at most $(1+o(1))P^{-(2h-3)R}$, and the conditional factor
+is $(1+o(1))(p_*D_*(D_*-1)/\lambda_j^2)^R$.
+Their product gives the second main scale.
+This proves \eqref{pg:B} and \eqref{pg:A}.
+
+For later use, the number of templates of class $j$ in which
+the two indicated positions lie in given subsets of relative
+sizes $\alpha,\beta$ is
+$MD_*(\alpha\beta+o(1))$ by \eqref{pg:B}.
+For a single position and a subset $S$ of relative size $\beta$,
+write $d_v(S)$ for the number of class $j$ templates of candidate
+$v$ using $S$ in that position. The incidence matrix between the
+position and candidates has row Gram matrix $A_r$ plus a nonnegative
+diagonal of total sum $MD_*$. Testing it on
+$\mathbf1_S-\beta\mathbf1$ as before gives
+\begin{equation}\label{pg:incidence}
+ \sum_v(d_v(S)-D_*\beta)^2=o(MD_*^2)
+\end{equation}
+uniformly in $S$.
+
+
+\subsection{Sampling and removal of high positions}
+
+Fix $0<\epsilon<1/(10h)$, put $\zeta=\epsilon a$ and
+$B_0=1-2\epsilon$. Write
+\[
+ B=8\log(16/(\epsilon\zeta)).
+\]
+Take $a,c$ such that
+\begin{equation}\label{pg:fixed}
+ c\epsilon^2/8>2\log(e/\zeta),\quad
+ c\epsilon^3/8>(1+a)\log2+1,\quad
+ \frac{B}{c(1-h\epsilon)}<\epsilon .
+\end{equation}
+These conditions hold for the final choices below.
+
+Keep each candidate independently with probability
+$\pi=cn/(Pp_*)$. The number kept is $(1+o(1))cn$ with
+probability tending to one.
+For a set $S\subseteq X_1$ of fraction $\beta$ use the final
+position $h$ in \eqref{pg:incidence}. For each class call a
+candidate good if $d_v(S)\le 2D_*\beta$ in that class.
+For $\beta\ge\beta_P$ with sufficiently slowly decreasing
+$\beta_P\to0$, all but $o(\beta_P M)$ candidates are good,
+uniformly for both classes. This follows on choosing deterministic
+normalized incidence errors $o(\beta_P^3)$ and projection errors
+$o(\beta_P)$ as in the three-term argument.
+
+The same sampling proof used in Section~\ref{sec:profile-obstruction}
+gives the following lower bounds, before any deletion:
+\begin{align*}
+ &B_0 cnD\beta^2
+   &&\text{for class one with both ends in }S,\quad\beta\ge\zeta,\\
+ &B_0 cnD'\alpha\beta
+   &&\text{for class two from }T\subseteq X_0\text{ to }S,\quad
+       \alpha\ge\epsilon,\quad\beta\ge\beta_P ,
+\end{align*}
+where $\alpha=|T|/|X_0|$. Indeed each good candidate contributes
+at most $2D_*\beta$. The means of the good counts are
+$(1+o(1))cnD\beta^2$ and $(1+o(1))cnD'\alpha\beta$
+by the projection estimates. The lower-tail bounds are at most
+$\exp(-c\epsilon^2 n\beta/8)$ and $\exp(-c\epsilon^2 n\alpha/8)$.
+They are summable over the choices by \eqref{pg:fixed}.
+Moreover uniformly in all $S$ the number of kept exceptional
+candidates for a fixed threshold of positive deviation in
+$d_v(S)/D_*-\beta$ is $o(n)$, by the binomial upper tail with
+mean $o(n)$ and the union over $2^n$ tests as in
+\eqref{pl:basedeg}. In particular
+\begin{equation}\label{pg:sumdeg}
+ \sum_{v\ {\rm kept}}(d_v(S)-D_*\beta)_+=o(nD_*).
+\end{equation}
+
+We need two further estimates for the $Y_s$.
+First, for $S$ of fraction $\beta\ge\zeta$, $R\subseteq Y_s$
+of fraction $\theta$, the number of kept class one templates
+whose final position lies in $S$ and whose position $s$ lies in
+$R$ satisfies
+\begin{equation}\label{pg:Ycut}
+ e_s(S,R)\le cnD(\epsilon\beta^2+B\beta\theta)+o(nD).
+\end{equation}
+The contribution from non-good candidates is $o(nD)$ uniformly
+by \eqref{pg:sumdeg}, since on them $d_v(S)$ is at most twice
+its excess above $D\beta$. Scale the good contributions by
+$1/(2D\beta)$ to get independent terms in $[0,1]$, with total
+mean at most $cn(\theta+o(1))/2$ by \eqref{pg:B}.
+Take the threshold $t=cn(\epsilon\beta+B\theta)/2$.
+It is at least four times the mean eventually, uniformly by
+$\beta\ge\zeta$. The moment at one gives upper tail $\le e^{-t/2}$.
+The log number of tests at given fractions is at most
+\[
+ n\beta\log(e/\zeta)+cn\theta\log(e/\theta)
+ \le n\beta\log(e/\zeta)
+     +cn\big(\theta\log(16/(\epsilon\zeta))+\epsilon\zeta/16\big)
+\]
+by maximizing $\theta\log(e/\theta)-\theta\log(1/v)$ at $v$.
+The bound is also valid at zero by continuity.
+By \eqref{pg:fixed} this leaves a margin of order $n$
+in $t/2$, which covers the polynomial number of size choices.
+This proves \eqref{pg:Ycut}.
+
+Second, let $e_i'$ be the number of kept class two templates
+using $i\in Y_s$. Then
+\begin{equation}\label{pg:Ydeg}
+ \sum_{i\in Y_s}|e_i'-D'|=o(nD')
+\end{equation}
+with probability tending to one.
+Before sampling, \eqref{pg:B} with the full last position and
+arbitrary subset of $Y_s$ gives total absolute degree error
+$o(MD')$ about $MD'/|Y_s|$, by testing the sites of positive
+deviation. Multiplying by $\pi$ gives the claim for conditional
+means, since $M\pi\sim cn\sim |Y_s|$.
+Each $e_i'$ has conditional variance no greater than its mean
+by disjointness at one candidate. Cauchy--Schwarz bounds the
+expected sum of absolute fluctuations by
+$\sqrt{|Y_s|M\pi D'}=o(nD')$, so Markov suffices.
+
+\paragraph{Integer base.}
+For each low site use label $h x_i$ with ordinary representatives
+in $[0,P)$. At every kept candidate and every site in the $Y_s$
+take all $h$ representatives of its residue multiplied by $h$
+in $[0,hP)$. These are the high base labels.
+Each designated template gives exactly one integer progression
+with its two prescribed low endpoints. Indeed the value at
+position $s$ for low representatives $x,y$ is
+$(h-s)x+sy$, an integer among the high lifts at every inner
+position. The orientation is part of the template.
+No two templates yield the same unordered edge by rigidity of
+the complete progression and the fact that a candidate is
+unused by the originally assigned labels. In particular the
+opposite orientation would need its candidate at the old
+$h-1$ position, belonging to $Y_{h-1}$.
+
+With probability tending to one there are only $o(n)$ extra
+integer progressions. To see this, first project to the field
+and divide by $h$. A constant residue progression would need
+$h+1$ distinct lifts, which are unavailable. Otherwise all residues
+are distinct for large $P$. There are $O_k(P^2)$ ordered residue
+progressions, with at most a bounded number of choices of lifts.
+If exactly $j$ residues are kept candidates, the remaining
+$k-j$ must be among the original labels and have probability
+$O_k((n/P)^{k-j})$ of being so.
+Condition on the identities of the indices at these fixed residues,
+bounding the expectation by summing over such choices.
+For $j\ge2$ no template is already specified. By \eqref{pg:occ}
+the conditional probability of the required kept candidates is
+$O_k((p_*\pi)^j)$. The same holds for $j=1$ unless the specified
+labels give a template at that residue. In that case the full
+residue progression is the designated one up to reversal, and
+the two prescribed low endpoints force the entire integer
+progression, so it cannot be extra.
+The case $j=0$ needs only the original label probability.
+Thus the expected number of extra progressions is
+\[
+ O_k(P^2(n/P)^k)=O_k(n/(\log P)^h)=o(n).
+\]
+Delete every label in such an extra progression, costing $o(n)$
+sites. We now fix a realization satisfying all the estimates.
+
+
+\paragraph{Weighted consequences.}
+Take weights $x_i,y_i\in[0,1]$ on $X_1,X_0$, respectively,
+zero for deleted low sites, and let $\beta,\alpha$ be their averages
+on the original classes. Each high base label $v$ has a fixed
+position in all designated templates using it. Write $v_s(e)$
+for the high label at slot $s$ of an edge $e$ and $i_s(e)$
+for its low index at the endpoints. Take omissions
+$r_v\in[0,1]$ on high labels and put $w=\sum_v r_v/n$.
+The remaining edges of classes one and two, written $E_1,E_2$,
+satisfy uniformly
+\begin{align}
+ \sum_{e\in E_1}x_{i_0(e)}x_{i_h(e)}
+ &\ge B_0 cnD(\beta-\zeta)_+^2-o(nD),\label{pg:wone}\\
+ \sum_{e\in E_2}y_{i_0(e)}x_{i_h(e)}
+ &\ge B_0 cnD'(\alpha-\epsilon)_+(\beta-\beta_P)_+
+           -o(nD'),\label{pg:wtwo}\\
+ \sum_{e\in E_2}\sum_{s=1}^{h-1} r_{v_s(e)}
+ &\le nD' w+o(nD').\label{pg:wthree}
+\end{align}
+For $\beta\ge 2\zeta$ we have in addition
+\begin{equation}\label{pg:wfour}
+ \sum_{e\in E_1}x_{i_h(e)}\sum_{s=1}^{h-1}r_{v_s(e)}
+ \le cnD\left((h-2)\epsilon\beta^2+\frac{B}{c}\beta w\right)+o(nD).
+\end{equation}
+To verify these statements, first consider indicator weights
+prior to high deletions. The lower estimates follow from the two
+good-count estimates. Each deleted candidate lift costs at most
+$D_j$ in class $j$. For the $Y_s$ in class one, use
+\eqref{pg:Ycut} with $S=X_1$ and $R$ the indices where a lift
+was deleted. This gives an error bound with an $\epsilon$ term.
+To see directly that the cost is $o(nD)$, apply the proof of
+\eqref{pg:Ydeg} also to class one with $D$ instead of $D'$.
+It gives total absolute degree error $o(nD)$, as $D\to\infty$
+as well. Hence all $o(n)$ high deletions together cost
+$o(nD_j)$ in either class. Independent rounding and convexity
+as in \eqref{pl:baseone} and \eqref{pl:basetwo} give the two
+weighted lower estimates.
+
+For an upper estimate combine the $h$ lifts of a high residue by
+taking the maximum of their omission weights. Its sum over
+residues is no greater than the original sum.
+In \eqref{pg:wthree} use \eqref{pg:Ydeg} and the degree $D'$
+at a kept candidate. For the candidate term of \eqref{pg:wfour},
+\eqref{pg:sumdeg} gives an upper bound
+$D\beta\sum r_v+o(nD)$ with the sum over these labels only.
+For each other position use \eqref{pg:Ycut}.
+Independent rounding of $x$ and of the combined omissions there
+preserves the left side in expectation, before removal of any
+deleted edges that only decrease it. For $\beta\ge2\zeta$ the
+rounded fraction falls below $\zeta$ with probability $o(1)$
+uniformly by the variance bound, and its second moment is
+$\beta^2+O(1/n)$. The contribution on the exceptional event
+is $o(nD)$ by the total number of templates. Since
+$|Y_s|\sim cn$, adding these estimates gives \eqref{pg:wfour}.
+For \eqref{pg:sumdeg} with arbitrary weights, integrate the
+linear tests or use convexity as in \eqref{pl:basedeg}.
+
+
+\subsection{Two alphabets with several inner positions}
+
+We give the details of the extension of
+Section~\ref{sec:profile-lift}. In the matrix estimate
+\eqref{pl:matrix} one may use a different centered inner matrix
+at every nonzero entry of the matching $R_j$, provided the
+families of inner matrices belonging to distinct $j$ are
+independent and all have norm at most $A$. Indeed each occurrence
+of a matching index determines the entire outer move from the
+current site. The same trace expansion therefore kills every
+singleton index, and bounds the absolute inner trace by the
+same product of norms. The result applies conditionally on other
+random data whenever these hypotheses hold conditionally.
+
+\paragraph{Small symbols.}
+Use $p\equiv3\bmod4$ prime and a prime $q$, both tending to
+infinity, and an integer $k$-term-free set
+$A\subseteq[0,q/4)$ of size $m$.
+A $k$-term progression modulo $q$ in $A$ has all its integer
+second differences zero by this range, so $A$ is cyclically
+free. Use independent random invertible affine copies
+$A_x,B_{s,t}$ in $\mathbb F_q$ indexed by
+$x,t\in\mathbb F_p^2$ and $1\le s<h$.
+Define
+\[
+ \mathcal L=\{(x,a):a\in A_x\},\qquad
+ \mathcal H_s=\{(t,b):b\in B_{s,t}\},\qquad
+ L=p^2m,\quad \rho=m/q,\quad d=(p+1)m\rho^{h-1}.
+\]
+Suppose
+\begin{equation}\label{pg:smallcondition}
+ \log(2p^2q)=o(\rho^{h-1}\sqrt p).
+\end{equation}
+The endpoint symbols use the same alphabet $\mathcal L$.
+Write the ordered symbols as $(x_i,a_i)$, $0\le i\le h$.
+Call a tuple admissible when each coordinate list is an arithmetic
+progression in its field, all symbols belong to their corresponding
+alphabets, and
+\[
+ Q_0((x_h-x_0)/h)=1,\qquad Q_0(x)=x_1^2+x_2^2 .
+\]
+In $Q_0$ the subscripts refer to the two vector coordinates.
+Any two symbols in specified positions determine the whole tuple.
+Fixing any one inner symbol therefore gives a partial matching
+between the endpoints. Each endpoint participates in at most
+$(p+1)m=d/\rho^{h-1}$ tuples in its given role.
+
+We can choose these alphabets so that for any two specified positions,
+at least one an endpoint, the number of admissible tuples using
+arbitrary subsets of these positions of fractions $\alpha,\beta$
+is
+\begin{equation}\label{pg:small}
+ Ld(\alpha\beta+o(1))
+\end{equation}
+uniformly over the subsets.
+Indeed take the two tested positions $i,j$ and first allow their
+inner coordinates to run over all of $\mathbb F_q$. The outer
+coordinates are related by the circle of squared radius $(i-j)^2$,
+with degree $p+1$ and nonconstant eigenvalues $O(p^{3/4})$ by
+multiplying the unit circle in the proof of \eqref{pl:pair}
+by $i-j$. Every remaining position gives an alphabet membership
+test on the inner coordinates by affine interpolation.
+The $h-1$ families of random sets used in these tests are
+independent. In particular at most one remaining position is an
+endpoint, so the shared endpoint family is tested at most once.
+
+Replace the membership indicators successively by $\rho$, one
+remaining position at a time. At position $s$, condition on all
+the other remaining families. Fixing the outer vector $x_s=t$
+gives a matching between the two tested outer positions.
+The matrix of the replacement error on each matched pair has
+conditional mean zero. If both tested inner coordinates are free,
+a prescribed one leaves $m$ choices of the other to pass the
+test, since both interpolation coefficients are nonzero.
+Thus absolute row and column sums of each centered matrix are
+at most $2m$, even with the other fixed test factors.
+The matrices from distinct $t$ form independent families.
+By the preceding block observation the replacement error in norm
+is $O(m\sqrt p\log(2p^2q))=o(d)$ with probability tending to one.
+There are boundedly many replacements and choices of test positions.
+Restricting to the actual tested alphabets only at the end is
+legitimate even when another endpoint has used the same family.
+
+After all replacements the outer circle matrix is tensored
+with the all-$\rho^{h-1}$ matrix. The nonconstant eigenvalues
+cost at most $O(\rho^{h-1}p^{3/4}p^2m^2)=o(Ld)$ on the two
+test vectors, and the constant mode gives the main term as
+in \eqref{pl:pair}. This proves \eqref{pg:small}, which also
+holds for weights in $[0,1]$ by layer integration.
+In particular the total number of admissible tuples is
+$(1+o(1))Ld$ and at each inner position $s$ the individual
+symbol counts $k_{s,t}$ satisfy
+\begin{equation}\label{pg:middle}
+ \sum_{t\in\mathcal H_s}(k_{s,t}-d)_+=o(Ld).
+\end{equation}
+Here $t$ denotes the entire small symbol.
+
+
+\paragraph{Large symbols for crossing edges.}
+Let $M$ now be a length, let $Q\in[4M,40M]$ be a prime,
+and choose a $k$-term-free $F\subseteq[0,M)$ of size
+$f=r_k(M)$. Its image in $\mathbb F_Q$ is cyclically free.
+Put $\sigma=f/Q$, $\mu_j=f\sigma^j$ for $0\le j\le h-1$ and
+$\mu=\mu_{h-1}$. Require
+\begin{equation}\label{pg:largecondition}
+ \mu\to\infty,\qquad
+ \log(2Lf)=o(\sqrt{d\rho^{h-1}}).
+\end{equation}
+Take a random invertible affine image $U$ of $F$ for the initial
+endpoint and keep $F$ at the last endpoint. For every inner
+position $s$ and every small symbol $t\in\mathcal H_s$ take
+another random invertible affine image $W_{s,t}$ of $F$,
+all choices independent. An admissible small tuple now permits
+endpoint symbols $u\in U,v\in F$ when its large symbols
+\[
+ w_i=(1-i/h)u+(i/h)v\quad\text{in }\mathbb F_Q
+\]
+pass their corresponding membership tests at all inner positions.
+
+For some choices, for arbitrary subsets of $\mathcal L\times U$
+and $\mathcal L\times F$ of fractions $\alpha,\beta$ and arbitrary
+removed sets of middle symbols
+$R_s\subseteq\{(t,w):t\in\mathcal H_s,\ w\in W_{s,t}\}$,
+the number of permitted tuples on these endpoint subsets avoiding
+all the removals is at least
+\begin{equation}\label{pg:large}
+ Lf d\mu\left(\alpha\beta-
+           \frac{2\sum_s |R_s|}{Lf}-o(1)\right).
+\end{equation}
+
+First prove uniformity before the removals.
+For each small tuple $e$ let $C_{e,j}$ be the matrix on $U\times F$
+after imposing the first $j$ inner tests. Its initial value
+$C_{e,0}$ is the all-ones matrix.
+Conditionally on $U$ and the first $j-1$ families, the conditional
+mean of $C_{e,j}$ is $\sigma C_{e,j-1}$.
+Conditionally just on $U$, each row and column count at stage $j$
+has mean $\mu_j$ and variance at most $\mu_j$.
+Indeed two different choices of the other endpoint give distinct
+interpolated values in each of the $j$ tests, so the joint
+probability is at most the product by the pair calculation for
+affine images and independence across positions.
+Zero all rows and columns with counts above $2\mu_j$, calling the
+result $\widetilde C_{e,j}$. The expected loss is at most $4f$
+per matrix as in Section~\ref{sec:profile-lift}.
+
+At stage $j$ take the conditional centering of
+$\widetilde C_{e,j}$ given $U$ and the first $j-1$ families.
+The norm of each resulting matrix is at most $4\mu_j$
+by the absolute row and column sums. Each symbol at the $j$th
+small position gives a matching between small endpoints,
+and the families of centered blocks are conditionally independent
+over these symbols. By the block estimate the norm of the matrix
+sum in these positions is
+\[
+ O\!\left(\mu_j\sqrt{d/\rho^{h-1}}\log(2Lf)\right)=o(d\mu_j)
+\]
+with probability tending to one. The corresponding sum with the
+untrimmed centered blocks differs in total absolute entries by
+$o(Lf d\mu_j)$ with probability tending to one. In fact its
+expected total difference is at most $8f$ times the number of
+admissible small tuples, using both the removed parts and their
+conditional means. Apply Markov and $\mu_j\ge\mu\to\infty$.
+Consequently, uniformly on endpoint subsets, the replacement
+\[
+ C_{e,j}\ \longmapsto\ \sigma C_{e,j-1}
+\]
+when summed over $e$ costs $o(Lf d\mu_j)$.
+Now telescope from $j=h-1$ downwards. Each such error is multiplied
+by $\sigma^{h-1-j}$ and thus costs $o(Lf d\mu)$ at the final scale.
+The all-ones blocks with coefficient $\sigma^{h-1}$ give the
+main term $Lf d\mu(\alpha\beta+o(1))$ by \eqref{pg:small}
+on the fractions used at the small endpoints. This proves the
+desired uniformity.
+
+To control the removals, at any fixed small tuple $e$, position
+$s$ and residue $w$ in its large alphabet at $s$, count permitted
+pairs using this particular $w$. Conditionally on that alphabet
+the count has mean $\mu$ and variance at most $\mu$.
+Indeed varying $v\in F$ determines $u$ and all other values by
+interpolation at $s,h$, giving distinct values at every remaining
+position. The remaining $h-1$ independent tests include the
+random initial alphabet $U$. As above, summing the expected
+counts above $2\mu$ costs at most $2f$ for this tuple and position.
+Discard all pairs belonging to any such excessive count.
+In total this removes $o(Lf d\mu)$ pairs with probability tending
+to one by Markov. All the preceding events therefore hold for
+some choice. Now removing $R_s$ costs at most
+\[
+ 2\mu\sum_{(t,w)\in R_s} k_{s,t}
+ \le 2\mu(d|R_s|+f o(Ld))
+\]
+by \eqref{pg:middle}. Summing over positions proves \eqref{pg:large}.
+
+
+\subsection{Encoding and omitted symbols at all positions}
+
+For a field residue modulo $j$ let its $h$ lifts now be all
+representatives of $h$ times that residue in $[0,hj)$.
+Use the integer base labels already constructed. After each
+base label append a type, four small digits and a large digit,
+as in the three-term lift.
+
+\begin{itemize}
+\item At a low site use a small symbol $(x,a')\in\mathcal L$
+and digits $h$ times the ordinary representatives of
+$x_1,x_2,Q_0(x),a'$. At sites of $X_0$ use type $h$ and final
+digit $hu$ with $u\in U$. At sites of $X_1$ use type zero and
+final digit $hv$ with $v\in F$.
+\item At a high base label of position $s$, take a small symbol
+$t=(x,a')\in\mathcal H_s$ and use all $h^4$ lifts of
+\[
+ x_1,\quad x_2,\quad Q_0(x)+s(h-s),\quad a'
+\]
+modulo $p,p,p,q$. In the first version use type zero and last
+digit $hv$ with $v\in F$. In the second use type $h-s$ and all
+$h$ lifts of $w\in W_{s,t}$ modulo $Q$.
+\end{itemize}
+Use successive radices $2h+1,2hp,2hp,2hp,2hq,2hQ$, the base label
+most significant, then add one. This gives distinct integers
+$V_0\subseteq[N_0]$, where
+\begin{equation}\label{pg:length}
+ N_0=hP(2h+1)(2hp)^3(2hq)(2hQ).
+\end{equation}
+Vanishing of all second differences is equivalent to the same
+condition in each digit by reduction and division.
+
+There is no nonconstant progression with one fixed base label.
+Each such label has at most two type digits, forcing a constant
+type. The first three small coordinates then force a constant
+outer vector by reducing modulo $p$ and using the anisotropy of
+$Q_0$ on the common step. The fourth and last digits are drawn
+from fixed cyclically free sets modulo $q,Q$.
+In each digit the available lifts of one residue are at most
+$h$ distinct values, so a length $h+1$ progression reducing to
+a constant residue must be constant. This proves the claim.
+
+Any other progression uses a designated base edge. Orient it
+in the order of its template. The types force the first versions
+at all inner positions in class one and the second versions at all
+inner positions in class two. In the first three small coordinates
+the relation in the field is exactly the condition of a common
+outer step of squared norm one, because
+\[
+ (1-s/h)Q_0(x_0)+(s/h)Q_0(x_h)
+ =Q_0(x_s)+s(h-s)Q_0((x_h-x_0)/h)
+\]
+for the interpolated outer vector $x_s$.
+The fourth digit gives the remaining small alphabet condition.
+The final digit must be constant in class one by freeness of $F$,
+and must pass the large alphabet tests in class two.
+Conversely each of these allowable choices gives a unique genuine
+integer progression. The inner digits on endpoint representatives
+$v,w$ are precisely $(h-s)v+sw$, among the specified lifts.
+In class one the constant final digit itself is present.
+Thus each template order counts its integer realizations exactly
+once.
+
+Put
+\[
+ Z=nLf,\qquad L_0=(h-1)c h^5(1+h).
+\]
+The number of high base labels before the alphabet extension
+is $(h(h-1)c+o(1))n$ from the $h-2$ reservoir classes and
+the retained candidates. Each has $h^4(1+h)Lf$ final labels.
+Thus the two low parts and the high part have sizes
+$(a+o(1))Z,(1+o(1))Z,(L_0+o(1))Z$ respectively.
+
+Consider a subset of size at least $(L_0+a-o(1))Z$ in $V_0$.
+Let $\beta,\alpha$ be its two low fractions on $X_1,X_0$ using
+the original denominators $nLf,\lfloor an\rfloor Lf$.
+At most $(\beta+o(1))Z$ high labels are omitted.
+For class two, at each high base label $v$ use the fraction
+$r_v$ of distinct projected pairs $(t,w)$ of its missing second
+version, using denominator $Lf$. Summing over all high base
+labels gives $w=\sum_v r_v/n\le\beta+o(1)$.
+A removed lift may eliminate its whole projection for a lower
+bound. Apply \eqref{pg:large} edge by edge, with low weights the
+fractions used at each low base site. From \eqref{pg:wtwo} and
+\eqref{pg:wthree} the number of class two edges is at least
+\begin{equation}\label{pg:cross}
+ ZD'd\mu\left(
+ B_0 c(\alpha-\epsilon)_+(\beta-\beta_P)_+-2\beta-o(1)\right).
+\end{equation}
+
+For class one fix the common large symbol $v'\in F$.
+Write $x_i$ for the fraction of small symbols retained at low
+base site $i$ at this $v'$, and let $z=n^{-1}\sum x_i$.
+Write $r_v$ now for the fraction of small symbols whose first
+version loses any lift at high site $v$ for this $v'$,
+and let $w=n^{-1}\sum_v r_v$.
+Before these middle omissions each class one base edge gives
+$Ld(x_{i_0}x_{i_h}+o(1))$ realizations.
+For each inner position $s$, \eqref{pg:small} bounds its deletion
+loss by $Ld(x_{i_h}r_{v_s}+o(1))$ using just the final endpoint.
+Thus for $z\ge2\zeta$ we may apply \eqref{pg:wone} and
+\eqref{pg:wfour} to get at least
+\[
+ cnD Ld\left(
+ B_0(z-\zeta)^2-(h-2)\epsilon z^2-(B/c)zw-o(1)\right)
+\]
+such edges. Put $B_*=1-h\epsilon$.
+For all $z$, including $z<2\zeta$, the count is therefore at least
+\[
+ cnD Ld\left(B_*
+       \left(z-\frac{2\zeta}{B_*}-\frac{B w}{B_*c}\right)_+^2-o(1)\right).
+\]
+Indeed a positive quantity inside the positive part requires
+$z\ge2\zeta$, and expansion bounds the preceding main expression
+below by $B_* z$ times that quantity. Otherwise use nonnegativity.
+All displayed errors are uniform.
+
+Averaging over $v'$ gives mean $z$ equal to $\beta$ and mean $w$
+at most $\beta+o(1)$. By Jensen, \eqref{pg:fixed} and
+$2/B_*\le3$, the number of class one edges is at least
+\begin{equation}\label{pg:within}
+ ZcD d\left(
+ B_*\big((1-\epsilon)\beta-3\epsilon a\big)_+^2-o(1)\right).
+\end{equation}
+The total number of class one edges in $V_0$ is at most
+$(1+o(1))ZcD d$ by the total number of templates and
+\eqref{pg:small}.
+
+
+\subsection{Parameters and conclusion for longer progressions}
+
+Fix $\epsilon=\delta/(100k)$, take $u$ sufficiently large and put
+\[
+ \tau=e^{-u},\qquad c=u^4,\qquad a=L_0\tau,\qquad
+ d_*=\frac{(1-\delta/4)u^2}{4cL_0\tau}.
+\]
+Here $L_0=(h-1)c h^5(1+h)$. Thus $0<a<1$ and
+\eqref{pg:fixed} holds since $B=O_{k,\delta}(u)$.
+Let $p\to\infty$ through primes congruent to three modulo four,
+choose $P$ between $\log p$ and $10\log p$ prime, and take a prime
+$q\in[X,10X]$ where
+$X=\exp((\log p/C_*)^{1/\gamma})$ for a large fixed $C_*$.
+Use the polynomial-word digit bound to choose $A$ with
+$\rho\ge\exp(-C_0(\log q)^\gamma)$ for a constant $C_0=C_0(k)$.
+As $\log p=(C_*+o(1))(\log q)^\gamma$, taking
+$C_*>2(h-1)C_0+2$ suffices in \eqref{pg:smallcondition}.
+Now take
+\[
+ x=(Dd/d_*)^{1/(4h)},\qquad M=\lfloor2^x\rfloor,
+\]
+and use the indicated prime $Q$ and $F$.
+Since $d=q^{1+o(1)}$, $x=q^{1/(4h)+o(1)}$.
+We have $f=M^{1-o(1)}$, so $\mu=M^{1-o(1)}$ and
+$\log(2Lf)=O(x+\log q)=o(\sqrt{d\rho^{h-1}})$,
+proving \eqref{pg:largecondition}.
+
+As before set $V=V_0\cup(4N_0+[2|V_0|])$ and $N=6N_0$.
+By \eqref{pg:length} one has $\log_2 N=x+O(\log q)$, so for
+$g=b^4$, $G=g^h$,
+\[
+ Dd/G\to d_*,\qquad D'd\mu/G\to\infty,\qquad G=o(Z).
+\]
+The two parts of $V$ have no crossing progression, since even
+a three-term progression crossing the gap is impossible and
+one can use consecutive triples.
+An induced subset with $O(ZG)$ edges takes $o(Z)$ sites of
+the auxiliary interval. This follows from $r_k(n)=o(n)$
+by Szemer\'edi's theorem and the same positive density averaging
+argument used in Section~\ref{sec:profile-lift}, now taking
+a length $j$ with $r_k(j)<\theta j/4$ for any fixed positive
+density $\theta$. Specifying two initial positions of a $k$-term
+edge still gives multiplicity at most $j^2$.
+
+The high part together with the sites from $X_0$ is free.
+If a free set had size at least $(L_0+a+\xi)Z$ along a subsequence
+for fixed $\xi>0$, then $\beta\ge\xi/2$ eventually.
+By \eqref{pg:cross} it would satisfy $\alpha<2\epsilon$.
+Hence $\beta\ge(1-2\epsilon)a-o(1)$, contradicting
+\eqref{pg:within}. This proves
+\[
+ r=(L_0(1+\tau)+o(1))Z .
+\]
+Every tested size is available. For a tested set of $O(rG)$ edges,
+$\beta$ stays bounded away from zero for each fixed $\eta>0$.
+Equation \eqref{pg:cross} again yields $\alpha<2\epsilon$,
+and hence
+$\beta\ge L_0((1-2\epsilon)\tau+(1+\tau)\eta)-o(1)$.
+By \eqref{pg:within}, the liminf in \eqref{pg:profile}
+is bounded below by
+\[
+ \frac{B_*(1-6\epsilon)^2(1-\delta/4)}{1+\tau}
+       \,\frac{u^2(\tau+\eta)^2}{4\tau}.
+\]
+Since $(1-h\epsilon)(1-6\epsilon)^2(1-\delta/4)>1-\delta$,
+the same uniform comparison in $\eta/\tau$ as in
+\eqref{po:profile} proves \eqref{pg:profile} for sufficiently
+large fixed $u$. The finite-limsup assertion at $\eta=\tau$
+again follows by using the high part and the sites from $X_1$,
+since $L_0((1+\tau)^2-1)<1$.
+
+Use weight $z_H=1+(1+\epsilon)\tau$ on all high labels,
+$z_1=2L_0\tau/u$ on the $X_1$ labels, zero elsewhere.
+The entropy divided by $L_0 Z$ is
+\[
+ -z_H\log z_H+(z_1/L_0)\log(1/z_1)+o(1)
+ =\big(1-\epsilon+O_k(\log u/u)\big)\tau+o(1).
+\]
+Only class one edges contribute to the cost, now with $h-1$
+high sites apiece. Hence the edge cost divided by $G L_0 Z$
+is at most
+\[
+ (1+o(1))\frac{c Dd}{L_0G}z_H^{h-1}z_1^2
+   =\big((1-\delta/4)z_H^{h-1}+o(1)\big)\tau .
+\]
+Since $k$ is fixed, the weights are feasible for sufficiently
+large fixed $u$ and then sufficiently large lengths. Their mass
+is at least $(z_H-o(1))L_0 Z$, proving \eqref{pg:failure}
+by the entropy lower estimate for the stopping count.
+
+Finally, $\log\log N\sim(\log q)/(4h)$.
+Interval covering gives $r_k(N)\ll_k P p^3 q f$, whereas
+$r\asymp Z=np^2 m f$. This proves the lower comparisons of
+\eqref{pg:size}. With $j=\lfloor N/(2M)\rfloor\asymp_k Pp^3q$
+the digit product gives
+$r_k(N)\ge f j\exp(-C_1(\log j)^\gamma)$ for a constant $C_1(k)$.
+Since $\log j\sim\log q$ and $|V|\ll Z$, taking $C_*>C_1+2$
+in addition to the earlier requirement proves the upper comparisons
+and completes the argument.
+

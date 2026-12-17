@@ -1,0 +1,91 @@
+\section{A cyclic example for the information inequality}
+\label{ub:sharp}
+
+We check how much one can strengthen the simultaneous-subfamily
+argument using only the moment comparisons and the support rule.
+Even for one normalized indicator on an odd cyclic group, the two
+terms in \eqref{ub:mainbatch} with the refinement \eqref{ub:better}
+together give the right order in the following example. In particular
+the ratio between the entropy payment and the nominal sum of the log
+gains can tend to zero.
+
+Take $n\to\infty$, $j\ge1$, $R\ge512$ integers, $m=nj$.
+Split $m$ indices into $n$ consecutive groups of size $j$.
+Use one tag coordinate for each group and a private coordinate
+for every index. These are independent uniform residue coordinates
+in distinct odd primes, so their product is an odd cyclic group by the
+Chinese remainder theorem. In each tag coordinate mark a set of
+proportion $u_s$ and in each private coordinate mark a set of
+proportion $v_i$ such that
+\[
+ u_s=\frac{512}{n^2}(1+O(m^{-3})),\qquad
+ v_i=\frac{1}{R}(1+O(m^{-3})).
+\]
+It suffices to take all primes above $(mR)^8$ and round down.
+They may be taken below $(mR)^{16}$ for large $n$ by the prime
+number theorem.
+
+Take the event $E$ that exactly one tag is marked and that
+\emph{all} private coordinates in its group are marked.
+There is no condition on private coordinates of other groups.
+Write $p=\mathbb P(E)$ and $\varphi=1_E/p$ with $\beta=1$.
+The $n$ alternatives are disjoint, and their probabilities are
+$u_s\prod_{r\ne s}(1-u_r)\prod_{i\text{ in }s}v_i$. In particular
+\[
+ p=(1+o(1))\,\frac{512}{n}R^{-j},\qquad
+ w_s:=\mathbb P(\text{tag }s\text{ marked}\mid E)
+              =(1+o(1))/n .
+\]
+All errors are uniform even when $j,R$ depend on $n$, because
+$j\le m$.
+
+For an index $i$ in group $s$ let $U_i=V_i$ be the subgroup of
+translations fixing its tag and its private coordinate. Write
+$\pi_i=\mu_{U_i}$ and take $\rho_{i-1}$ uniform on the intersection
+of the preceding $U_h$, with the empty intersection the whole
+group. Each $U_i$ is a two-character neighborhood by using widths
+less than half the reciprocal moduli. All the support conditions
+\eqref{ub:sumsets} hold. The function $\varphi*\pi_i$ is exactly the
+likelihood ratio of the two observed coordinates. When the tag is
+unmarked this ratio is $(1-w_s)/(1-u_s)$, because no private mark
+in group $s$ is then required. When the tag and private coordinate
+are both marked the ratio is $w_s/(u_s v_i)$, and in the remaining
+case it is zero. Hence
+\begin{align}
+ M_i&=\|\varphi*\pi_i\|_\infty=(1+o(1))nR/512,\nonumber\\
+ a_i&=\mathcal Q(\varphi*\pi_i)
+      =\frac{(1-w_s)^2}{1-u_s}+\frac{w_s^2}{u_s v_i}
+      =1+o(1)+(1+o(1))R/512.                       \label{ub:tagged}
+\end{align}
+Every further shift in $U_i$ leaves these values unchanged.
+The law $\rho_{i-1}$ randomizes the private coordinate and
+either keeps the tag or randomizes it. Its resulting second moment
+is at most
+\[
+ \frac{(1-w_s)^2}{1-u_s}+\frac{w_s^2}{u_s}
+          =1+1/512+o(1)<e^{.004}.
+\]
+Thus even the numerical comparisons for $a_i,c_i$ in the local
+alternative hold, with $g_i=\log M_i$.
+
+On the full family the best possible log gain is bounded by, and
+on the common subgroup equals,
+\[
+                     \log(1/p)=\log(n/512)+j\log R+o(1).
+\]
+The lower estimate from the square moment is of order $\log(mR)$.
+Since $a_i e^{-g_i}\asymp1/n$ and $1+\log a_i\asymp\log R$,
+the sum of the $d_i$ in \eqref{ub:better} is of order $j\log R$.
+Their maximum has order $\log n+j\log R$ as required. In contrast
+$\sum_i g_i\asymp nj\log(nR)$.
+For $R=512$ and $j=n$, even a fixed positive amount of log
+gain per signal is impossible from the indicated hypotheses.
+
+This is a sharpness statement for the finite information argument.
+The example contains progressions, and its separate projections
+are very inexpensive. It does not satisfy the full set of
+hypotheses governing the costly selection in
+Lemma~\ref{ub:buffered}. In particular when the deficit of projecting
+onto the two coordinates is negligible relative to $J$, testing
+that projection violates \eqref{ub:flat}.
+

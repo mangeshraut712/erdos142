@@ -1,0 +1,183 @@
+\section{Computing the quadratic estimator from short lists}
+\label{so:sec}
+
+The continuous maximum in \eqref{qt:D} is nonconvex. We show
+that it can be estimated uniformly by enumerating much smaller
+sets of sites. The algorithm uses rational arithmetic. In this
+section $V$ is any nonempty finite set of integers with all its
+$k$-term progressions, $h=k-1$ and $g\ge2$ is an integer.
+Put $G=g^h$, $S=D_G(V)$, $L=\lceil\log_2(2g)\rceil$ and
+$D=(gL^6)^h$. As before $S$ is used only in the analysis.
+
+\begin{theorem}\label{so:algorithm}
+For each fixed $k\ge3$ the algorithm below computes a rational number
+$Z_g(V)$ and a feasible vector in \eqref{qt:D} of that mass such that
+\begin{equation}\label{so:accuracy}
+ (1-L^{-1+o(1)})D_{g^h}(V)\le Z_g(V)\le D_{g^h}(V),
+ \qquad g\to\infty .
+\end{equation}
+The error is uniform in $V$. Up to factors polynomial in input
+bit length, the cost in bit operations is at most
+\begin{equation}\label{so:work}
+ \exp\!\left(O_k\big(D_{g^h}(V)L^{18}/g\big)\right).
+\end{equation}
+In particular at $V=[N]$, $g=b^4$ the cost is
+$\exp(r g^{-1+o(1)})$. If $J(\eta)\ge2^k\eta$ for every fixed
+$0<\eta\le1$, this explicit statistic is asymptotic to $r$
+at all lengths.
+\end{theorem}
+
+The last assertion is conditional. No threshold for the minimum
+edge count is used to justify \eqref{so:accuracy} or \eqref{so:work}.
+
+\subsection{A decoding rule and its input}
+
+For nonnegative $w$ supported on a set of sites put
+\[
+ R(w)=\sum_x w_x^2+\mathcal P(w)/G,\qquad
+ a(w)=
+ \begin{cases}
+   \min(1,s(w)/R(w)),&s(w)>0,\\
+   0,&s(w)=0.
+ \end{cases}
+\]
+Then $a(w)w$ is feasible in \eqref{qt:D}. Indeed
+$R(a w)\le a^2 R(w)$ for $0\le a\le1$ and $k\ge2$.
+The rational score we retain is $a(w)s(w)$.
+
+For any nonempty induced piece, a maximizer $z$ of \eqref{qt:D}
+on it has
+\begin{equation}\label{so:station}
+ R(z)=s(z),\qquad
+ z_x=\tfrac12(\lambda-b_x)_+,\quad
+ b_x=\frac1G\sum_{F\ni x}\prod_{y\in F\setminus\{x\}}z_y,
+ \quad 2\le\lambda\le k ,
+\end{equation}
+where $(v)_+=\max(v,0)$. If $R(z)<s(z)$ we could increase the
+mass by a small dilation. At the optimum $z$ minimizes $R$
+on the nonnegative simplex of that mass, since a smaller value
+would again allow dilation. Moving a little mass between any two
+positive entries gives equality of their derivatives $2z_x+b_x$,
+and moving from a positive entry to a zero gives the corresponding
+one-sided inequality. Multiplication by $z_x$ and summation give
+$\lambda=2+(k-2)\mathcal P(z)/(G s(z))$, proving
+\eqref{so:station}. In particular $z_x\le k/2$.
+
+Run the sparse tree of Section~\ref{sc:sec} on $V$ with degree cap
+$D$ and saturation fraction $1/L$. Let $\rho=L^{16}/g$.
+If the initial shrinking tests fail or $\rho>1/k$, return the
+indicator of any one site. These fallbacks occur only for bounded
+$g$ at fixed $k$. Otherwise for each leaf $(E,B)$ perform the
+following enumeration, always using the graph induced on $B$.
+\begin{enumerate}
+\item Enumerate all $T\subseteq B$ of size at most
+$\lceil4\rho |B|\rceil$. For each $x\in B$ compute
+\[
+ \widehat b_x=(\rho g)^{-h}
+        \#\{F\subseteq B:x\in F,\ F\setminus\{x\}\subseteq T\}.
+\]
+\item Enumerate $\lambda'$ in $[2,k]$ on the grid of step
+$L^{-8h}$. Form $w_x=(\lambda'-\widehat b_x)_+/2$ in $B$
+and zero elsewhere. Keep the largest score $a(w)s(w)$
+and its feasible vector, with a singleton on $V$ also an option.
+\end{enumerate}
+Use increasing order in every tie. No optimization over real
+variables occurs in this algorithm.
+
+\subsection{Why a leaf retains most of a maximizing vector}
+
+By Lemma~\ref{qt:cap} with $\epsilon=1/k$,
+$M_G(V)\le kS/(k-1)$. Degree dilation therefore gives
+\begin{equation}\label{so:size}
+ M_D(V)\le S\exp(O_k(\sqrt{\log L}))=S L^{o(1)} .
+\end{equation}
+Writing $K$ for the number of leaves, \eqref{sc:tree} now gives
+\[
+ \log K\ll_k\frac{M_D(V)L}{gL^6}\log(2gL^6)
+       \le\frac{S}{g}L^{-4+o(1)} .
+\]
+The tree and its proof work verbatim for a finite subset of the
+integers, since the pair bound and the affine dilation are inherited.
+
+Let $z$ be a global optimizer. Draw a random set with independent
+membership probabilities $z_x/(gL)$. For large $g$ these lie in
+$[0,1]$ by \eqref{so:station}. The probability of drawing a free
+set is at least
+\[
+ \prod_F\left(1-\frac{\prod_{x\in F} z_x}{(gL)^k}\right)
+ \ge \exp\!\left(-\frac{2S}{g L^k}\right),
+\]
+since each subtracted term is eventually at most $1/2$ and
+$\mathcal P(z)\le G S$. The product lower bound follows from
+positive correlation of decreasing events in a product measure.
+For completeness, two decreasing functions of a single Bernoulli
+variable have nonnegative covariance by direct expansion.
+Conditioning on that variable and inducting on the others proves
+the assertion for two decreasing indicators, since the conditional
+means are decreasing too. Iterating over intersections proves
+the product version.
+
+If every leaf $E\cup B$ misses mass at least $m$ of $z$, the union
+bound gives probability at most $K\exp(-m/(gL))$ of lying in any
+leaf. Since the tree covers every free set, some leaf misses at most
+\[
+ gL\log K+2S/L^{k-1}\le S L^{-2+o(1)} .
+\]
+The exception sites $E$ of that leaf have size at most $2M_D(V)/L$,
+and each has weight at most $k/2$. Restriction to $B$ therefore
+gives $w$ with $s(w)\ge S(1-L^{-1+o(1)})$ and $R(w)\le S$.
+The feasible rescaling has mass at least $s(w)^2/S$. In particular
+\begin{equation}\label{so:leaf}
+ S_B=D_G(B)\ge S(1-L^{-1+o(1)})
+\end{equation}
+for this one nonempty leaf. The argument uses coverage of independent
+sets to localize a vector which need not itself have free support.
+
+\subsection{Recovering a maximizer on that piece}
+
+Take a maximizing vector $z$ now on this $B$. For the existence
+proof of a good trial, sample $T$ with independent probabilities
+$\rho z_x$. The expected value of $\widehat b_x$ is $b_x$.
+For fixed $x$, indicators of two links are independent if they
+share no site. Each link meets at most $h\binom k2$ other links
+by the pair bound. The covariance of any two indicators is at
+most the expectation of the first. Summing ordered covariances gives
+\begin{equation}\label{so:variance}
+ \operatorname{Var}(\widehat b_x)\le
+ (1+h\textstyle\binom k2)b_x/(\rho g)^h.
+\end{equation}
+Take a grid point $\lambda'$ within $L^{-8h}$ of $\lambda$ in
+\eqref{so:station}. For $b_x\le2k$, Cauchy--Schwarz,
+\eqref{so:variance} and the Lipschitz property of the positive
+part give $\mathbb E|w_x-z_x|\ll_k L^{-8h}$.
+For $b_x>2k$ the true entry is zero, and $w_x>0$ requires
+$\widehat b_x\le b_x/2$. Chebyshev's inequality bounds the
+probability by $O_k(L^{-16h})$, and $w_x\le k/2$.
+Since $\mathbb E|T|=\rho S_B\le\rho |B|$, Markov's inequality
+on the two quantities gives a trial in the specified list with
+\[
+ \sum_{x\in B}|w_x-z_x|\ll_k |B|L^{-8h}.
+\]
+Indeed using four times each expectation loses probability at
+most one half in total, with zero expectations understood exactly.
+
+All entries are bounded by $k/2$. Telescoping products one
+coordinate at a time and using $\Delta(B)<D$ yields
+\[
+ |R(w)-R(z)|\ll_k(1+D/G)\sum_{x\in B}|w_x-z_x|
+                 \ll_k |B|L^{-2h}.
+\]
+The error in the mass is even smaller. Since $R(z)=S_B$,
+\eqref{so:size} and \eqref{so:leaf} give a score at least
+$S(1-L^{-1+o(1)})$. This proves the claimed accuracy.
+
+The log of the number of subsets tried per leaf is
+$O(\rho |B|\log(2/\rho))$ apart from a polynomial factor for
+the ceiling. By \eqref{so:size} this is at most
+$O_k(S L^{18}/g)$. Grid size and all rational bit lengths cost
+only polynomial factors for fixed $k$. The enumeration bound
+for the tree also counts rejected records. This proves
+\eqref{so:work}. Finally \eqref{qt:bound} and degree dilation
+give $S\le r\exp(O_k(\sqrt{\log g}))$. The assertions about
+$[N]$ follow from the elementary lower bound on $r$ and
+Theorem~\ref{up:main}.

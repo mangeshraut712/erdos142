@@ -1,0 +1,237 @@
+% Private fragment after spread_gap.tex.
+\subsection{Using only horizontal shifts}
+\label{sec:horizontal-gap}
+
+In Theorem~\ref{dg:main} one can avoid paying for a random
+shift of the height. This argument uses the height coloring
+from the torus construction in the special case of an exact
+integer quadratic.
+
+\begin{theorem}\label{hg:main}
+Theorem~\ref{dg:main} and Corollary~\ref{dg:match} hold with
+$\sqrt{3}\,c_{\rm B}+\epsilon$ in place of
+$3c_{\rm B}+\epsilon$.
+\end{theorem}
+
+\begin{proof}
+Keep the notation of both Theorems~\ref{pb:main}
+and~\ref{dg:main}. We use a constant $a>0$ and arrange
+\[
+ d=h^2,\quad \log q\sim ad,\quad
+ b=2q-1,\quad H=24h q^2,\quad
+ Hb^d\le M,\quad Hb^d\sim M,\quad (b,l)=1.
+\]
+Indeed take $h$ nearest to $(\log M/a)^{1/4}$, then take the
+largest $q\equiv1\bmod l$ satisfying the length bound.
+The proof of \eqref{pb:fit} applies, since rounding down by
+at most $l$ still has relative length cost $1+o(1)$.
+
+Write $D$ for the retained digit vectors and $F=f(D)$,
+$n=|D|$. We use lower case $x,z,y$ for digit vectors in
+this proof. Put
+\[
+       X(x)=\sum_{j=1}^d b^{j-1}x_j,\qquad
+       H_x=\|x\|_2^2-\lfloor dE\rfloor+11h q^2 ,
+\]
+where $E$ is the one-digit mean square. Use the pair
+$A(x)=(X(x),H_x)$ in all payloads instead of $f(x)$.
+For site values, the two coordinates are encoded with a
+further base $2l b^d+1$ before the last coordinate.
+The matrix $K(x,y)$ from the proof of Theorem~\ref{dg:main}
+still satisfies \eqref{dg:kernel}--\eqref{dg:tiny}, interpreting
+the pair-sum condition in \eqref{dg:cap} as fixing both
+coordinates of $A(x)+A(y)$. Indeed the proofs only used
+$\log q$ comparable with $\sqrt{\log M}$ for \eqref{dg:tiny}.
+We may take an arbitrarily large fixed $m_0$ there.
+In addition
+\[
+      \log(M/n)=(\log2+2a+o(1))d.
+\]
+
+Use the palette $T$ from \eqref{dg:palette}, taking
+\[
+ Q=\lceil\exp(\beta\sqrt{\log M/a})\rceil,\qquad
+ \log J=(r\beta+o(1))d,\qquad
+ \log R=((r+2)\beta+o(1))d.
+\]
+Choose $r\ge8$ and $\beta>0$ with
+\begin{equation}\label{hg:budget}
+       (r-2)\beta>2\log2,\qquad
+       (r+2)\beta<2\log2+\epsilon\sqrt a .
+\end{equation}
+Take the largest $M$ such that
+\[
+        (2l+1)^2(2lR+1)(2l+1)^2 M\le N .
+\]
+This is sufficient for the chosen mixed radix, including
+$H_x$ and all interpolations. Indeed
+$(2l b^d+1)(lH+1)\le(2l+1)^2 M$.
+As before $N\asymp_k MR$ and $\log N\sim ad^2$.
+
+\paragraph{Random shifts and a color.}
+Color $[-H,H]\cap\mathbb Z$ with
+$B=\exp(O(\sqrt{\log H}))$ of three-term progression-free
+classes. To see this, the digit construction from
+Section~\ref{sec:shift-gap} gives such a free set of size
+at least $H\exp(-O(\sqrt{\log H}))$ in $[0,H)$.
+For any subset of the interval, a uniformly random translate
+with offset in $[-2H,H]$ covers in expectation at least
+an $\exp(-O(\sqrt{\log H}))$ fraction of that subset.
+Covering the current remainder successively and assigning
+the first covering class gives the asserted bound.
+In particular $\log B=o(d)$.
+
+Independently for every $u\in T$ choose a uniform vector
+$w_u\in[-q+1,q-1]^d\cap\mathbb Z^d$ and a uniform color.
+A candidate $e=(u,x)$ is valid if
+\[
+        x,z=x+w_u\in D,\qquad
+          H_z-H_x\text{ has the chosen color}.
+\]
+Orient the edge from $x$ to $z$. Each given ordered pair in
+$D^2$ is valid at a given label with probability
+$1/(B b^d)$. Write
+\[
+       \rho=n/(B b^d)=\exp(-(\log2+o(1))d),\qquad
+       p=25/(J\rho).
+\]
+The proof of the graph bounds in Theorem~\ref{dg:main}
+requires only independent symmetric matrices for the
+different labels, each of row sum at most two and with
+expectation the constant matrix of entries $2\rho/n$.
+These conditions hold for the valid directed candidate
+matrices plus their transposes. All shifts are nonzero
+and pairwise distinct up to sign with probability tending
+to one by $J^2/b^d=o(1)$. The condition
+$J\rho\gg(\log M)^{10}$ follows from \eqref{hg:budget}.
+Apply the same independent thinning with probability $p$
+and the same graph deletions.
+
+
+\paragraph{Induced progressions.}
+Use the same headers, root and edge indices, and side
+interpolations as in Theorem~\ref{dg:main}. On the
+opposite side the payload at $(l-i,i)$ is now
+\[
+ b_i(e)=(l-i)A(x)+i A(z),\qquad
+ (b_i(e))_1=l X(x)+i X(w_u).
+\]
+Here the first subscript on a vector component starts at one,
+and the linear formula defining $X$ is used even on signed
+vectors. The opposite header and index determine $u$, and
+the horizontal component then determines $x$, so that site
+injectivity still holds.
+
+The added base forces all consecutive second differences to
+vanish separately in both payload coordinates. On sides
+from the origin the previous proof applies by freeness of
+$A(D)$. At a constant opposite header a progression requires
+a common $u$. The horizontal equation gives a progression
+of $X(x)$ values. Thus the sources form a digitwise
+progression, and the same holds for their translates by
+$w_u$. The height second difference of the interpolation
+equals $2l$ times the squared norm of the digitwise step,
+forcing the step to be zero.
+
+For the whole opposite side one again has a common $u$ and
+the sources $x_i$ form a digitwise progression. Therefore
+the successive values of
+\[
+      H_{x_i+w_u}-H_{x_i}=2w_u\cdot x_i+\|w_u\|_2^2
+\]
+are in arithmetic progression and have one color.
+They must be constant. Subtracting $i$ times this common
+increment from the height leaves $l H_{x_i}$, which also
+has zero second differences. Again all sources coincide.
+This proves the same induced arithmetic representation.
+
+\paragraph{A sum bound at fixed shifts.}
+For $0\le i\le l$ use $a_i(e)=x$ if $i<l$ and $a_l(e)=z$.
+Fix two labels $u,v$, possibly equal, and both components
+of a value $s$. Sum $K(a_i(e),a_i(e'))$ over all valid
+candidate pairs with these labels and $b_i(e)+b_i(e')=s$.
+Denote the result by $Z_{uv}$. We claim
+\begin{equation}\label{hg:fixed}
+           Z_{uv}\ll_k h/M,\qquad
+           \mathbb E Z_{uv}\ll_k \rho^2/M\quad(u\ne v).
+\end{equation}
+For $i=l$ the first inequality follows from \eqref{dg:cap}.
+For $i<l$, the fixed shifts $w=w_u,w'=w_v$ and the horizontal
+sum determine $X(x)+X(y)$, hence $s'=x+y$ for the two sources.
+Putting $t=x-y$, the fixed height sum determines
+\[
+                     l\|t\|_2^2+2i(w-w')\cdot t .
+\]
+Indeed twice the varying part of the height sum is
+$l(\|s'\|_2^2+\|t\|_2^2)+2i(w+w')\cdot s'
++2i(w-w')\cdot t$. Equivalently
+$\|l t+i(w-w')\|_2^2$ is fixed.
+
+Use the full digit-pair law in Theorem~\ref{pb:main} before
+trimming. The probability of $s'$ conditional on $m$ is
+$O(b^{-d})$ by \eqref{pb:good}, whenever a contributing
+pair exists. For each of the first six blocks condition
+on the chosen digit. In each such block the other digits
+have fixed absolute differences, and their signs can be
+sampled first. A direct conditional count, detailed next,
+bounds the height probability by $O_k(q^{-2})$.
+
+In fact, after fixing the choices of a position in each
+of the six blocks, the maximum mass at its difference is
+$1/l(s'_j)$ for a position $j$, where $l(\cdot)$ is the
+one-digit multiplicity from Theorem~\ref{pb:main}.
+All other differences can be fixed before these six are
+drawn. There are $O_k(q^4)$ possibilities for the six
+remaining differences, by the six-square count in
+\eqref{pb:six} applied to the shifted and rescaled
+coordinates in $[-3lq,3lq]$. For a given choice of positions
+one must multiply by their selection probabilities.
+In each block $B'$ the product of the selection probability
+and the above maximum atom is $1/\sum_{j\in B'}l(s'_j)$,
+which is $O(1/(hq))$ by \eqref{pb:good}. Summing over all
+$h^6$ choices gives the bound $O_k(q^{-2})$. This proves
+the first inequality in \eqref{hg:fixed} using
+$M\sim24h q^2b^d$. The appearance of $h$ is harmless here.
+
+For the second inequality in \eqref{hg:fixed}, average
+over the independent labels. Every ordered pair of edges
+with endpoints in $D$ then has probability $(\rho/n)^2$
+of being valid at those labels. For $i<l$ first fix the
+two targets. The prescribed payload sum then determines
+$A(x)+A(y)$ for the sources, so \eqref{dg:cap} gives
+the expectation bound on summing over the targets.
+For $i=l$ interchange their roles.
+
+
+\paragraph{Completion.}
+For a fixed label sum the variables for distinct unordered
+pairs of distinct labels are independent as before. Now
+\[
+      J^2\rho^2/(h R)\gg(\log N)^{10}
+\]
+by \eqref{hg:budget}. Using \eqref{hg:fixed} thus proves
+the bound $O_k(J^2\rho^2/(MR))$ on the sum for all valid
+candidates with the given label sum and payload sum.
+This includes the unique possible pair of equal labels.
+For the thinning step, at each label the horizontal payload
+determines the source, so the matching argument on valid
+candidates gives \eqref{dg:edges} as before. The number of
+tests is $O_k(MR)$. Choose $m_0$ sufficiently large for
+\eqref{dg:tiny} throughout. The estimates for independent
+root labels apply unchanged to the other rows.
+We obtain \eqref{dg:sum}, the rank gap, the crossing
+matchings and the conclusions of Corollary~\ref{dg:match}
+exactly as in Section~\ref{sec:spread-gap}.
+
+Finally take $a=(3/2)\log2$. Then
+\[
+ \log(N/n_W)=
+ \left(\frac{\log2+2a+(r+2)\beta}{\sqrt a}+o(1)\right)
+                   \sqrt{\log N}.
+\]
+The coefficient is strictly between
+$2\sqrt{6\log2}=\sqrt3\,c_{\rm B}$ and
+$\sqrt3\,c_{\rm B}+\epsilon$ by \eqref{hg:budget}.
+This also gives $n_W=o(r_k(N))$.
+\end{proof}
+

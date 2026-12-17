@@ -1,0 +1,181 @@
+\section{Large subsets and coupled walks in a frequency level}
+\label{ph:hered}
+
+We record a local consequence of the finite frequency proof.
+It concerns a single base law in Theorem~\ref{ph:fpsmain}.
+Use the notation of Section~\ref{ph:fps} and the same step
+$\delta$. The input frequencies may have an arbitrary
+distribution. The output remains inside a controlled
+frequency level, and the cost of the dependence among the
+slots is bounded explicitly.
+
+\begin{theorem}\label{ph:heredthm}
+Let $T\subset\Gamma_a$ be nonempty and contained in one
+progression of length $N$ and step $\delta$. Put $K=J+a$,
+and let $q$ be any probability on $T$ with entropy $H$.
+Let $t=2^r$, $r\ge1$. There is a joint law of
+$X_1,\ldots,X_t$ with each marginal $q$, for which
+\begin{align}
+   Y&=\sum_{i=1}^{t/2} X_i-\sum_{i=t/2+1}^t X_i
+                  \in\Gamma_{t(a+1)-1}\quad\text{almost surely},
+                                                    \label{ph:heredloc}\\
+   H(Y)&\ge tH-C_ktr\big(K+K^\alpha H^{1-\alpha}\big).
+                                                    \label{ph:heredgrowth}
+\end{align}
+The relative entropy of the joint law with respect to
+$q^{\otimes t}$ is at most the subtracted term.
+\end{theorem}
+
+In particular, for $m=\log\#T$ sufficiently large compared
+to $K$, the set of these balanced sums in the stated level
+has size at least $\exp(tm/2)$ simultaneously for all
+powers of two with $1\le r\le c_k(m/K)^\alpha$.
+For each fixed $\eta>0$, replacing $1/2$ by $1-\eta$ is
+possible by decreasing $c_k$ and raising the lower bound
+on $m/K$ as a function of $\eta$. The conclusion is a support
+and coupling bound. It leaves open how much of this entropy
+is present with independent summands.
+
+\subsection{Keeping only good differences}
+
+The proof of \eqref{ph:fpsrec} gives a hereditary estimate.
+For any nonempty $S$ in a single such progression inside
+$\Gamma_c$, and any integer $u\ge1$,
+\begin{equation}\label{ph:heredbase}
+ \log\#\big((S-S)\cap\Gamma_{2c+1}\big)
+    \ge (2-(3/4)^u)\log\#S - C_k(3/2)^u(J+c).
+\end{equation}
+Indeed start the proof at \eqref{ph:fpsevent} with
+$\Lambda=S$. For $c>0$ the event now has probability at
+least $(1-e^{-1})e^{-2c}$, by the same calculation at
+threshold $2c+1$. At $c=0$ it is certain. Thus the cost $K$
+of that argument is $O(J+c)$ and the leaf output
+coordinates in the paragraph preceding \eqref{ph:fpsleaf}
+are supported in $(S-S)\cap\Gamma_{2c+1}$ itself.
+Use its cardinality as reference size. The rest of the proof
+with tree height $u$ is unchanged. For $S$ covered by $l$
+progressions, apply \eqref{ph:heredbase} to one containing
+at least $\#S/l$ points. This subtracts at most $2\log l$
+from its right side.
+
+\subsection{Preserving the marginal distribution}
+
+Let $p$ be an arbitrary probability supported on finitely
+many points of $\Gamma_c$ covered by $l$ progressions.
+Call a pair $(x,y)$ eligible if $x-y\in\Gamma_{2c+1}$.
+Eligibility is symmetric and includes every diagonal entry.
+Maximize the entropy of the difference subject to these
+eligible pairs and both marginals being $p$. A maximum exists
+by compactness. Let $Q$ denote its difference law.
+Every eligible difference of support points has positive
+$Q$-mass. In fact one can give any eligible pair positive
+weight by moving equal small amounts from two diagonal
+entries to that pair and its transpose. Mixing in this
+coupling at proportion $\epsilon$ would increase the
+entropy by a positive term of order
+$\epsilon\log(1/\epsilon)$ if the difference were absent,
+with a cost of order $\epsilon$ on the original support.
+By the directional derivative at a maximum, for any
+eligible coupling $\pi$ with these marginals,
+\begin{equation}\label{ph:heredcross}
+             H(Q)\ge\sum_{x,y}\pi(x,y)\log(1/Q(x-y)).
+\end{equation}
+
+Construct a coupling for the right side by keeping the two
+residual marginals identical. At each stage their common
+support is $S$. Choose an eligible pair in $S^2$ minimizing
+$Q(x-y)$. For distinct sites assign the smaller residual
+weight to that pair and to its transpose, and for coincident
+sites assign the full remaining weight on the diagonal.
+We may and do take the maximizing coupling symmetric, by
+concavity and invariance under reflection of the difference,
+so $Q(y-x)=Q(x-y)$. At least one site disappears at each
+stage. The log cost per unit of assigned mass is at least
+the left side of \eqref{ph:heredbase} for $S$, since the
+smallest mass on the eligible differences is at most the
+reciprocal of their number.
+
+List the positive initial probabilities in decreasing
+order as $p_1,\ldots,p_M$. When the remaining total is
+$w$, the support size is at least the first $i$ with
+$\sum_{j\le i}p_j\ge w$. Integrate this rank bound over
+the intervals of total mass removed at each stage, as in
+the quantile comparison for a tilted coupling. The average
+of $\log\#S$ with assigned mass as weight is at least
+$R=\sum_i p_i\log i$. Moreover
+\[
+    R\le H(p)\le R+2\log(1+R)+C .
+\]
+The first inequality follows from $p_i\le1/i$.
+The second follows by comparison with a probability on the
+positive integers proportional to $1/(i(1+\log i)^2)$
+and Jensen. Thus \eqref{ph:heredcross} implies for every
+$u\ge1$ that
+\begin{align*}
+       2H(p)-H(Q)
+        \le (3/4)^u H(p)
+           + C_k (3/2)^u (J+c)+2\log l+C\log(2+H(p)).
+\end{align*}
+Take $2^u$ comparable to $2+H(p)/(J+c)$, recalling
+$\alpha=\log_2(4/3)$ and $\log_2(3/2)=1-\alpha$.
+We get
+\begin{equation}\label{ph:heredstep}
+        2H(p)-H(Q)\le
+        C_k\big(J+c+(J+c)^\alpha H(p)^{1-\alpha}\big)+2\log l.
+\end{equation}
+
+\subsection{Iterating compatible laws}
+
+Start with $q$ at the leaves. Once a law for a subtree
+has been constructed, apply the preceding coupling to
+its output law, obtaining a pair of child outputs.
+Fill the two subtrees independently given these outputs,
+using their previously constructed conditional laws.
+Both child laws are exactly retained. Take the difference
+of the two outputs as the new output.
+
+After $s$ levels the output belongs to
+$\Gamma_{2^s(a+1)-1}$. For $s\ge1$ its support lies in
+the progression of indices from $-2^{s-1}(N-1)$ to
+$2^{s-1}(N-1)$ times $\delta$, so can be covered by
+at most $2^s+1$ progressions of length $N$.
+Its entropy $H_s$ is at most $2^s H$ by subadditivity.
+Since $J\ge1$, \eqref{ph:heredstep} now gives
+\[
+         2^{-s-1} H_{s+1}
+              \ge 2^{-s} H_s-C_k(K+K^\alpha H^{1-\alpha}).
+\]
+Sum this inequality and relabel the leaves according to
+the sign in their final sum. The two signs have equal
+multiplicity. This proves \eqref{ph:heredloc} and
+\eqref{ph:heredgrowth}. The relative entropy to the product
+law equals $tH-H(X_1,\ldots,X_t)\le tH-H(Y)$.
+For the cardinality statement take $q$ uniform.
+
+\subsection{A consequence for additive dimension}
+
+A set $\mathcal A$ is dissociated if no nonzero choice of
+coefficients in $\{-1,0,1\}$ has a vanishing sum against
+its elements. Let $D$ be the size of any maximal dissociated
+subset of $T$. Every element of $T$ belongs to its span
+with coefficients in $\{-1,0,1\}$, by maximality. Thus the
+support in \eqref{ph:heredloc} has size at most $(2t+1)^D$.
+For $m/K$ sufficiently large take
+$r=\lfloor c_k(m/K)^\alpha\rfloor$. The support lower
+bound gives
+\[
+                  D\ge \frac{2^r m}{2\log(2^{r+1}+1)} .
+\]
+In particular, if $T$ lies in a finite subgroup $G_0$
+then one also has $2^r m\le2\log\# G_0$. Absorbing the
+bounded range of $m/K$ gives the two estimates
+\[
+  m\ll_k K(\log(2+D/K))^\kappa,\qquad
+  m\ll_k K(\log(2+(\log\#G_0)/K))^\kappa
+                         \quad (T\subset G_0).
+\]
+Indeed for large $m/K$, the ratio $m/(K(r+1))$
+is bounded below by an absolute positive constant once
+constants are chosen. The second estimate also holds
+when $T$ lies in one coset of $G_0$, since the sums
+in \eqref{ph:heredloc} are balanced.

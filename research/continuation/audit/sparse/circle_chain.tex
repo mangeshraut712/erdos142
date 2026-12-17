@@ -1,0 +1,133 @@
+% Private fragment. Independent of the sparse counting sections.
+\section{Rectifying long circle progressions with successive multipliers}
+\label{sec:circle-chain}
+
+Write $\mathbb T=\mathbb R/\mathbb Z$ with normalized length.
+A set $S\subseteq\mathbb T$ will be used with a positive integer
+$M$ such that every $k$-term circle progression $x_j=x_0+j\theta$
+in $S$ gives an ordinary real progression $(\{M x_j\})_{j=0}^{k-1}$.
+Here $\{x\}\in[0,1)$ denotes fractional part. The earlier construction
+in the section on denser circle sets for longer progressions, (L2),
+uses one preliminary arc and one arc at the final multiplier. Its
+loss is $O(1/\log k)$. We insert tests at intermediate multipliers.
+
+\paragraph{Result.}
+There are finite unions $S_k$ of half-open intervals and integers
+$M_k$ with this property and
+\begin{equation}\label{cc:result}
+ 1-|S_k|
+   \le\left(2\sqrt{\frac{3\log 4}{\log 3}}+o(1)\right)k^{-1/2}
+       \qquad(k\to\infty).
+\end{equation}
+The estimate is elementary. Using the prime number theorem replaces
+$\log4$ by $1$. For every fixed $k$ and every positive integer $P$
+coprime to $M_k$ this gives a set of $(|S_k|+O_k(1/P))P$ residues
+in $[P]=\{0,\ldots,P-1\}$ on which every $k$-term progression
+modulo $P$ is an ordinary progression of the representatives.
+The latter assertion follows by taking $x\in S_k$ on the grid
+of step $1/P$ and using $P\{M_k x\}$ as the representatives.
+Multiplication by $M_k$ is a permutation preserving modular
+progressions in both directions.
+
+\paragraph{A short rational approximation after one arc test.}
+Fix an integer $Q\ge2$ with $3Q<k$ and put $K=k-3Q$.
+Suppose $y_j=\{y_0+j\beta\}$ belongs to $[0,1-\delta)$
+for $0\le j<k$. Let $a/t$ be reduced with $1\le t\le Q$ and
+$|t\beta-a|\le\delta<1$. Then
+\begin{equation}\label{cc:precision}
+                  |\beta-a/t|\le1/(tK).
+\end{equation}
+Indeed put $e=\beta-a/t$. A step $te$ between successive sites in
+any one index class modulo $t$ cannot wrap across the omitted arc
+of length $\delta$. At equality the half-open convention gives
+the same conclusion. Each of the first $t$ sites begins such
+a subsequence of total displacement at least $(k-2t)|e|$ in
+absolute value. Hence the first $t$ sites avoid an arc of length
+at least $\delta+(k-2t)|e|$, at the upper end when $e\ge0$ and
+across the original gap and the lower end when $e<0$.
+On the other hand these sites are perturbations of the grid of
+step $1/t$ by $0,e,\ldots,(t-1)e$. Any empty arc has length at
+most $1/t+(t-1)|e|$. To see this, shorten the arc from the end
+toward which the perturbations point by $(t-1)|e|$. Its interior
+then contains no point of the original grid. Comparing gives
+\eqref{cc:precision}.
+
+Start by requiring $x\in[0,1-1/(Q+1))$. Among
+$0,\theta,\ldots,Q\theta$ modulo one some two have circular
+separation at most $1/(Q+1)$. Reduce the rational approximation
+so obtained and apply \eqref{cc:precision}. Thus $\theta$
+has a specified approximant $a/t$, $t\le Q$, with error
+at most $1/(tK)$.
+
+\paragraph{Updating the denominator.}
+Let $M=\operatorname{lcm}(1,\ldots,Q)$. Process its prime factors
+in increasing order with multiplicities. Before processing a factor
+$p$, let $L$ be the product of all preceding factors. By induction
+the approximant for $L\theta$ is the initial rational multiplied by
+$L$, reduced to $u/t$ say, with error at most $1/(tK)$.
+Every prime divisor of $t$ is at least $p$. In fact all required
+powers of smaller primes have been used.
+
+Build $p$ from $1$ by additions and multiplications by $3$, using
+only positive integers $\le p$ and using $p$ only at the last
+step. For each computed $n$ impose the following test on $x$:
+\[
+   \{Ln x\}\in[0,1-c/K),\qquad
+   c=2\text{ for addition},\quad c=3\text{ for tripling}.
+\]
+Here $K>3$, which will hold for all large $k$ in the parameter
+choice below. Each earlier $n'<p$ is coprime to $t$, so $n'u/t$
+still has denominator $t$. By induction the corresponding error is
+at most $1/(tK)$. Adding two such approximations or tripling one
+gives $|Ln\theta-nu/t|\le c/(tK)$. Reducing $nu/t$ to denominator
+$t'\le t$ and applying \eqref{cc:precision} at this new test gives
+error at most $1/(t'K)$. This proves the induction also at $n=p$.
+In particular the arithmetic order of the prime factors is essential
+to this argument for the intermediate additions.
+
+At the end, the approximant to $M\theta$ is an integer. The true
+increment modulo one thus has a signed representative of magnitude
+at most $1/K$. The last test left a gap of at least $2/K$, so
+the representatives $\{M x_j\}$ form an ordinary progression.
+Each test removes at most $c/K$ of the whole circle, regardless
+of the other tests.
+
+\paragraph{Counting the tests.}
+A binary multiplication by $p$ uses at most
+$2\lfloor\log_2p\rfloor$ additions, allowing a summand twice.
+This already gives loss $1/(Q+1)+O(Q/K)$. For the constant in
+\eqref{cc:result}, choose $J=3^\ell\to\infty$ with
+$J\le\sqrt{\log Q}$ and $\ell\to\infty$.
+For each prime factor $p$ in the list, first build the positive
+digits through $\min(p,J-1)$ by successive additions of one.
+For $p\ge J$ use its base-$J$ expansion from the leading digit.
+Updating a prefix uses $\ell$ triplings followed by at most one
+addition of a previously built digit. Omit a test if its number
+has already been built. All intermediate numbers are $<p$.
+The number of triplings is at most $\log M/\log3$ in total.
+
+For clarity, $\log M\le Q\log4$. In passing from $m$ to $2m$
+each prime contributing a new power to the least common multiple
+divides $\binom{2m}{m}$ by the factorial valuation formula. There
+is at most one new power of each prime. At $2m+1$ start with $m+1$
+and use $\binom{2m+1}{m}\le 4^m$ by the two equal central terms.
+These facts give $M\le4^Q$ by induction. There are
+$O(Q/\log Q)$ factors counted with multiplicity. Indeed those
+above $\sqrt Q$ contribute at least $\tfrac12\log Q$ each to
+$\log M$, while there are at most $\sqrt Q\log_2 Q$ smaller ones.
+Hence the number of additions in the base-$J$ procedure is
+\[
+ O(JQ/\log Q + (\log M)/\log J)=o(Q).
+\]
+The union bound now gives a total loss at most
+\[
+ \frac1{Q+1}+
+ \frac{3(\log M)/\log3+o(Q)}{k-3Q}.
+\]
+Taking $Q$ a nearest integer to $\sqrt{k\log3/(3\log4)}$ proves
+\eqref{cc:result}. The optional sharper constant follows from
+$\log M\sim Q$ by the prime number theorem, taking instead
+$Q$ a nearest integer to $\sqrt{k\log3/3}$. This asymptotic in
+$k$ is for a rectification step. It is not an estimate of the
+full interval maximum to relative precision at fixed $k$.
+

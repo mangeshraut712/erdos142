@@ -1,0 +1,194 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\newcommand{\lcm}{\operatorname{lcm}}
+\begin{document}
+\begin{center}
+{\Large Localizing induced matchings at isolated lengths}\\[4pt]
+Private working proof $\cdot$ span17 $\cdot$ conditional results
+\end{center}
+Use $[n]=\{0,\dots,n-1\}$, fixed $k\ge3$, $f=(k-1)/k$,
+$r(n)$ the maximum size avoiding increasing $k$-term progressions
+and $C_2(n)=\max_U(|U|-e(U)/2)$. Each progression is counted once.
+An induced matching has only its listed disjoint progressions on
+the union of their sites. Write $A=(2k-1)/(2k-2)$.
+
+\paragraph{A finite strict gap test.}
+Take any $U$ whose induced edges form a matching, possibly with
+isolates. Put $b=|U|$, $h=e(U)$, $i=b-kh$. A smallest maximizer of
+$C_2$ qualifies by one-site deletion. In a partition into arithmetic
+progressions of lengths $n_j$ put $R=\sum_j r(n_j)$ and let $g$
+count edges of $U$ not wholly in one part. Then
+\[
+ b-h+g\le R,\qquad
+ A r(n)-(b-h/2)\ge A(g-R+r(n))+\frac{i}{2(k-1)}. \tag{1}
+\]
+Indeed delete one vertex per internal edge in its own part. The
+second inequality follows from the first by expansion. For any one
+part $I$ write $b_I=|U\cap I|$, $h_I$ for its internal edges.
+The number of edges meeting both $I$ and its complement is at most
+\[
+ b_I-kh_I\le k r(|I|)-(k-1)b_I, \tag{2}
+\]
+since $b_I-h_I\le r(|I|)$. In particular $f b_I\le r(|I|)$.
+Thus crossing a cut or failing a divisibility test in positive
+proportion forces a strict gap when the corresponding rank sum is
+asymptotically tight.
+
+\paragraph{A reduction to one shorter interval.}
+Fix integers $D\ge3$, $M\ge1$ and $\epsilon>0$. Let $s(n)$ be the
+largest number of induced matching edges on $[n]$ whose steps are
+multiples of $\lcm(1,\ldots,M)$ and whose spans are at most
+$\epsilon n$. Suppose as $n\to\infty$ along any sequence that
+\[
+ r(Dn)=(D+o(1))r(n),\quad
+ \sum_{j<a} r(|[Dn]\cap(j+a\mathbb Z)|)=r(Dn)+o(r(n))
+ \quad (1\le a\le M),
+\]
+where $j=0,\ldots,a-1$. Also assume
+$r(u)+r(Dn-u)=r(Dn)+o(r(n))$ at the fixed mesh cuts below.
+Then
+\[
+ C_2(Dn)/r(Dn)\to A\quad\Longrightarrow\quad
+ (k-1)s(n)/r(n)\to1. \tag{3}
+\]
+\newpage
+\section*{A quantitative version}
+Use a smallest maximizer at $Dn$. Write $r_0=r(n)$, $R_*=r(Dn)$,
+$E=D r_0-R_*$, and $l=R_*-b+h\ge0$.
+Cut into $D$ consecutive blocks of size $n$.
+The sum of the free sizes $b_I-h_I$ over the blocks is at least
+$b-h=R_*-l$. Hence each block has $b_I-h_I\ge r_0-E-l$.
+At most $E+l$ edges cross between blocks by (1).
+A chosen block thus has at most $i+k(E+l)$ isolated sites, including
+the remnants of crossing edges. Consequently
+\[
+ (k-1)h_I\ge r_0-(k+1)(E+l)-i.
+\]
+Use the second block $[n,2n)$. For integer $J>1/\epsilon$ take
+mesh cuts at $n+\lfloor j n/J\rfloor$, $1\le j<J$.
+Eventually the maximum cell length is $\le\epsilon n$. An edge
+longer than this bound crosses a mesh cut. An edge failing the step
+condition crosses a residue partition for some $2\le a\le M$.
+Let $P=J-1+M-1$ and let $F$ sum $R-R_*$ for these $P$ partitions
+of the entire interval. Each summand is nonnegative by restricting
+a free set. By (1) the discarded edges number at most $F+Pl$.
+All remaining whole edges of the block together form an induced
+matching, translated into $[n]$. Thus
+\[
+ r_0-(k-1)s(n)\le (k+1)E+(k-1)F+
+ [k+1+(k-1)P]l+i. \tag{4}
+\]
+The score gap is exactly $A l+i/(2k-2)$. This proves (3), and gives
+a strict proportional gap at $Dn$ if the left side is a fixed
+positive fraction of $r_0$ and $E+F=o(r_0)$.
+
+In the density regime of joint17 let $L=N/(fT)$.
+For $n/L$ tending to any finite constant at least one, all hypotheses
+above hold with fixed $D\ge\max(3,M)$ by the uniform density formula
+of joint17, including rounded cuts. Indeed all lengths divided by
+$L$ have limits at least one, and the limiting density formula is
+continuous there. To check the antecedent in (3), choose a prime $p$ just above
+$N/(Dn)$ with $p\sim N/(Dn)$ and $e_p/m\to1/k$, using joint17 (2)
+and the prime number theorem on fixed relative windows, then shrinking
+the windows slowly. The limiting ratio $p/T$ lies strictly in $(0,f)$.
+Each class has length at most $Dn$, so
+$p C_2(Dn)\ge m-e_p/2$, whereas $p r(Dn)\sim fm$.
+This gives the required ratio together with the universal upper bound.
+Thus under that hypothesis even at a single isolated
+sequence, for each fixed $M,\epsilon$ the restricted matching must
+approach the trivial upper bound. One can let $M$ grow and $\epsilon$
+decrease sufficiently slowly by diagonalization. This does not permit
+arbitrary rates.
+\newpage
+\section*{Information at the original exceptional length}
+Here and below assume exactly the fixed-$\rho$ cutoff hypotheses of
+joint17, pages 1--3. We spell out the inputs. $B$ is a smallest
+maximizer of $|B|-e(B)/H$ on $[N]$, $m=|B|$, $e=e(B)$,
+$X=\log N$, $H=2^k\lceil\log_2(2N)\rceil^{4(k-1)}$, $T\asymp HX$.
+For $v(q)=q r(N/q)/m$ using linear interpolation we have
+\[
+ v(tT)\to\max(f,t)\quad(0<t\le1),
+ \quad \frac{Xe}{mT}\to\frac{1-f^2}2,\quad
+ \sum_{p\le N}|e_p/m-(1-\max(f,p/T))_+|\log p=o(T),
+\]
+The first convergence is locally uniform. Here $p$ is prime and $e_p$ counts edges with step divisible by $p$.
+In a fixed compact band $0<p/T<f$, except for $o(T)$ log weight,
+$e_p=m/k+o(m)$ uniformly by Markov. Call these primes good.
+
+For each good $p$, delete $o(m)$ vertices to make the $p$-internal
+edges a matching, losing only $o(m)$ such edges. Indeed pair
+intersecting edges greedily without reusing an edge. Each pair saves
+one deletion in covering the edges, so the number of pairs is at most
+$e_p+mv(p)-m=o(m)$. Delete one common site per pair. Unpaired
+edges were disjoint, and covering the remaining edges still requires
+$m-mv(p)-o(m)$ deletions. Write $B_p$ for this trimmed set.
+
+\paragraph{Uniform occupation.}
+In a physical subinterval $I$ of $cN$ sites, $c>0$ bounded below,
+the sum of the $p$ class ranks is exactly $c m v(p/c)$, including
+both rounded lengths. Applying (2) within the classes gives
+$f|B_p\cap I|\le c m v(p/c)$. For any fixed prefix fraction
+$x\in(0,1)$ choose a good prime in a fixed band strictly below
+$f\min(x,1-x)T$, possible by the prime number theorem.
+Applying the inequality to the prefix and suffix gives respective
+upper bounds $xm+o(m)$ and $(1-x)m+o(m)$ for $B$ itself.
+They must both be tight. A fixed fine grid and monotonicity of prefix
+counts, then subtraction, give
+\[
+ \sup_{I}\left||B\cap I|/m-|I|/N\right|=o(1). \tag{5}
+\]
+This uses no neighboring exceptional length. For good $p$ with
+$p/T\le cf+o(1)$, (2) summed over classes now bounds the number of
+$p$-internal edges crossing $I$ by $o(m)$, since $v(p/c)=f+o(1)$
+and trimming lost both $o(m)$ sites and $o(m)$ internal edges.
+\newpage
+\section*{Many short edges through almost every site}
+For fixed $\epsilon>0$ write $d_\epsilon(v)$ for the number of
+edges in $B$ through site $v$ with span $\le\epsilon N$. Put
+$x_v=v/N$ and $a_v=\max(x_v,1-x_v)$. We obtain, outside $o(m)$ sites of $B$,
+\[
+ d_\epsilon(v)\ge(f a_v-o(1))T/X. \tag{6}
+\]
+To see this fix a small $\delta>0$ and work with good primes in
+$[\delta T,(f-\delta)T]$. Cut at a fixed grid of mesh less than
+$\min(\epsilon/3,\delta/(3f))$, rounding to the nearest integer.
+For a fixed $p$ almost all sites lie on one edge of its trimmed
+matching. For a site with $p/T\le f a_v-\delta$, any longer edge
+through it crosses a grid cut within $\delta/(2f)$ of $x_v$, using the first cut strictly towards an endpoint at distance greater than $\epsilon/2$ in normalized
+units. At this cut the longer side has length fraction at least
+$p/(fT)$, so only $o(m)$ such edges occur by page 3, uniformly over
+the finite grid. Thus the number of failing sites per good prime
+is $o(m)$. Summing with weights $\log p$ and using Markov, almost all
+sites miss $o(T)$ eligible prime weight. The prime number theorem
+gives eligible weight at least $(f a_v-2\delta)T-o(T)$ including the
+lower truncation. Each edge can account for at most $X$ weight
+by factoring its step. Let $\delta$ decrease sufficiently slowly.
+
+For a fixed integer $D\ge2$, require also that the step be divisible
+by $\lcm(1,\ldots,D)$. For good $p/T\le f/D$,
+$e_{ap}\ge m(1-v(ap))=m/k-o(m)$ for every $1\le a\le D$.
+Hence all but $o(m)$ of the $p$ edges meet all these divisibilities.
+The same proof restricted to $p/T\le f/D-\delta$ yields the
+per-site lower bound $(f/D-o(1))T/X$ for short divisible edges.
+In particular, by summing degrees, using (5) and
+$\int_0^1\max(x,1-x)\,dx=3/4$, the respective fractions of all
+edges are at least
+\[
+ \frac{3f}{2k(1-f^2)}-o(1),\qquad
+ \frac{2f}{kD(1-f^2)}-o(1).
+\]
+For $k=3$ these are $3/5$ and $4/(5D)$. For fixed $D$ the span
+threshold can tend slowly to zero. These same lower bounds hold if we count only edges whose step
+occurs on at least $N^\gamma$ edges in $B$, for fixed
+$0<\gamma<1/(4(k-1)+1)$. Indeed the counting argument on page 4
+of joint17 puts all but $o(e)$ edges on at most $N^{1-u+o(1)}$
+steps, with $\gamma<u<1/(4(k-1)+1)$. Removing steps below the
+threshold thus removes $o(e)+N^{1-u+\gamma+o(1)}=o(e)$ edges
+since $e=N^{1+o(1)}$. Their incidences are $o(mT/X)$ in total,
+so by Markov they cost $o(T/X)$ at all but $o(m)$ sites of $B$.
+
+The positive proportions do
+not persist uniformly in growing $D$. These conditions constrain
+isolated exceptions. We have no proof that they are impossible.
+\end{document}

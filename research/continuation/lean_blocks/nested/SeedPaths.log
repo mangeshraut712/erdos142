@@ -1,0 +1,4 @@
+checking SeedPaths
+Signed.Step.initialCredit {v : ℝ} (C : Chart) (n : ℕ) (hn : 4 ≤ n) (hu : n ≤ 38) (hv : -1 < v ∧ v < 1) (z s : ℕ)
+  (hz : cut v 0 = micro z) : unit (n + 5) * ↑(negative z s) ≤ ∫ (w : ℝ) in -micro s..0, PSlice C n v w
+'Signed.Step.initialCredit' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,328 @@
+\section{Real polynomial recordings and effective resistance}
+\label{geom:resistance}
+
+Here is a separate estimate for real errors left after recovering
+rational polynomials. All logarithms are natural. No arithmetic
+assumption on the coefficients is needed.
+
+\begin{theorem}\label{geom:rescount}
+Write $S=\log k$ and $I=[0,k)\cap\mathbb Z$. Suppose $k$ is
+sufficiently large and $S^2\le d\le k/128$. Fix a partition
+of $I$ into $m$ classes and real offsets $a_t$ for $t\in I$.
+For $H\ge2$ take all real polynomials $f$ of degree at most $d$
+satisfying
+\[
+ |f(t)|\le H\quad(t\in I),\qquad
+ |f(t)-f(u)|\le1 \quad(t,u\text{ in the same class}).
+\]
+The logarithm of the number of different lists
+$(\lfloor a_t+f(t)\rfloor)_{t\in I}$ is at most
+\[
+ C\left(\left(1+\frac{dm}{k}\right)\log H
+           +\left(d+\frac{d^2m}{k}\right)\log k\right).
+\]
+In particular for $H\le k^{C' d}$ it is
+$O_{C'}((d+d^2m/k)\log k)$.
+\end{theorem}
+
+The estimate applies to classes of arbitrary sizes. The proof
+first controls how many independent polynomial increments can be
+close to differences of class values. On the graph of class
+transitions one obtains a trace bound by averaging increments
+over blocks of adjacent edges. A polynomial weight lets us use
+long blocks in the middle. Extrapolation and progressively shorter
+blocks near the ends will give a count on the entire interval.
+
+\subsection{The graph of transitions}
+
+Let $v_t$ be the class of $t$. For $0\le i\le k-2$ take an edge
+from $v_i$ to $v_{i+1}$, allowing loops and repeated edges.
+Let $W_i>0$ be given, put $w_i=W_i^2$, and define the subspace
+\[
+ \mathcal C=\{(W_i(c_{v_{i+1}}-c_{v_i}))_{i=0}^{k-2}:
+                                      c\in\mathbb R^m\}.
+\]
+Write $\Pi$ for orthogonal projection onto $\mathcal C$.
+Its dimension is $m-1$ since the graph is connected.
+For a vertex function $c$ put
+$\mathcal D(c)=\sum_i w_i(c_{v_{i+1}}-c_{v_i})^2$.
+The effective resistance $R(a,b)$ is the least $r\ge0$ with
+\[
+                 (c_a-c_b)^2\le r\mathcal D(c)\quad\text{for all }c .
+\]
+It is finite by summing differences on a path.
+
+We recall two elementary facts. First,
+$R(a,b)\le R(a,e)+R(e,b)$ for any third vertex $e$.
+Indeed if $c_e$ is outside the interval of $c_a,c_b$, then
+one difference already dominates $|c_a-c_b|$. Otherwise, say
+$c_a\ge c_e\ge c_b$, split $c-c_e$ into its nonnegative and
+nonpositive parts. Their energies sum to at most $\mathcal D(c)$,
+as is seen edge by edge. Apply the two resistance bounds to these
+parts and then Cauchy's inequality.
+Second, writing $R_i=R(v_i,v_{i+1})$,
+\begin{equation}\label{geom:resfoster}
+                   \sum_i w_i R_i=\operatorname{tr}\Pi=m-1 .
+\end{equation}
+This follows since $w_i R_i$ is the squared norm of the
+$i$th coordinate functional restricted to $\mathcal C$.
+
+\begin{lemma}\label{geom:resavg}
+Let some indices $i$ be assigned a block $B_i$ of $\ell$
+consecutive edges containing $i$. Assume $W_i/W_j\le2$ for
+$j\in B_i$. Set
+\[
+       (A z)_i=\frac{W_i}{\ell}\sum_{j\in B_i}\frac{z_j}{W_j}
+\]
+at the assigned indices and zero elsewhere. Then
+\[
+                 \|A\|_{\mathrm{op}}\le3,\qquad
+                 \|A\Pi\|_{\mathrm{HS}}^2\le 8(m-1)/\ell ,
+\]
+where the latter squared norm is the sum of squared matrix entries.
+\end{lemma}
+\begin{proof}
+Each $j$ occurs in at most $2\ell$ blocks, so the first bound
+follows from Cauchy's inequality. If $B_i=[a,a+\ell)\cap\mathbb Z$,
+the squared row norm of $A\Pi$ is
+$w_i R(v_a,v_{a+\ell})/\ell^2$, by telescoping.
+It is at most $4\sum_{j\in B_i}w_j R_j/\ell^2$ by the triangle
+inequality. Sum over $i$ and use \eqref{geom:resfoster}.
+\end{proof}
+
+\subsection{An extrapolation bound on the integer grid}
+
+\begin{lemma}\label{geom:resextrap}
+On $n$ consecutive integer sites let $P$ have degree at most
+$d\le n/2$ and magnitude at most $B$. At any integer site at
+distance $u\ge1$ from the interval,
+\[
+                 |P(t)|\le n^2 B
+             \exp\left(C(d\sqrt{u/n}+d^2/n)\right).
+\]
+\end{lemma}
+\begin{proof}
+Translate the sites to $0,\ldots,n-1$ and by reflection consider
+$t=-u$. Use the symmetric operator
+\[
+ (\mathcal A f)(i)=p_i(f(i)-f(i+1))+p_{i-1}(f(i)-f(i-1)),
+                   \qquad p_i=(i+1)(n-1-i),
+\]
+where a term with zero edge weight is omitted.
+With $b_j(i)=\binom ij$, the elementary binomial difference gives
+\[
+          \mathcal A b_j=j(j+1)b_j-j(n-j)b_{j-1}
+\]
+for $j\ge1$, and $\mathcal A b_0=0$.
+For each $0\le s\le d$ the eigenvector of degree $s$ with
+eigenvalue $s(s+1)$ and value one at zero is thus
+$Q_s=\sum_{j=0}^s c_j b_j$, where
+\[
+          c_0=1,\qquad
+          c_{j+1}=-\frac{(s-j)(s+j+1)}{(j+1)(n-1-j)}c_j
+                                     \quad (j<s).
+\]
+In particular $|c_j|\le (4d^2/n)^j/j!$. These eigenvectors
+are orthogonal, with Euclidean norms at least one. The expansion
+coefficients of $P$ in this basis are bounded by $\sqrt n B$.
+
+Put $V=4d^2/n$. Since $|b_j(-u)|=\binom{u+j-1}{j}$, for
+$1\le j\le u$ the absolute terms of $Q_s(-u)$ are bounded by
+$(2Vu)^j/(j!)^2$. For $j>u$ they are bounded by $(4V)^j/j!$
+using $\binom{u+j-1}{j}\le 4^j$. Summing the first series with its
+constant term costs at most $\exp(2\sqrt{2Vu})$, by the square
+of the exponential series, and the second series without its
+constant term costs at most $\exp(4V)-1$. Their sum is bounded
+by $\exp(2\sqrt{2Vu}+4V)$. This gives the desired estimate.
+\end{proof}
+
+We also use the energy inequality on these $n$ sites,
+\begin{equation}\label{geom:resenergy}
+      \sum_{i=0}^{n-2}p_i (P(i+1)-P(i))^2
+             \le d(d+1)\sum_{i=0}^{n-1} P(i)^2.
+\end{equation}
+It follows from the same symmetric operator by triangularity,
+for every $d<n$, and continues to hold for $d\ge n$ by
+interpolating the values by a polynomial of degree $<n$.
+
+\subsection{A polynomial weight for the interior}
+
+From now on $n=k-1$ is the number of edges. For
+\[
+     x_0=\max\{(d/k)^2,(S/d)^2\},\qquad x_0\le x\le1/8
+\]
+put $y_i=i/(n-1)$ and
+$J_x=\{i:0\le i<n,\ x\le y_i\le1-x\}$.
+The same indices can be used as sites of the original word.
+In particular $d\sqrt x\ge S+d^2/k$ up to a factor of two.
+
+\begin{lemma}\label{geom:resweight}
+There is a positive real polynomial $W(y)$ on $[0,1]$
+of degree $O(d)$, giving $W_i=W(y_i)\le1$, satisfying the following estimates.
+\begin{align*}
+ &W_i\ge1/2\quad(i\in J_x),\\
+ &|\log W_i-\log W_j|\ll
+    \frac{d}{k\sqrt x}|i-j|\qquad(i,j\in J_{x/4}),\\
+ &\sum_{i\notin J_{x/4}} W_i^2 h(i)^2
+                \le k^{-10}\sum_i W_i^2 h(i)^2
+                  \quad(\deg h\le d).
+\end{align*}
+\end{lemma}
+\begin{proof}
+Use $\theta(y)=\arccos(1-2y)$, with derivative
+$1/\sqrt{y(1-y)}$ in the interior.
+On the circle $[-\pi,\pi]$ convolve the indicator of
+\[
+             \theta(x/2)\le|\theta|\le\pi-\theta(x/2)
+\]
+with the positive kernel of integral one proportional to
+\[
+       (1+F_q(\theta))^r,\qquad
+       F_q(\theta)=\left|\frac1q\sum_{j=0}^{q-1}
+                                    e^{\mathrm i j\theta}\right|^2,
+       \quad q=\lceil 100/\sqrt x\rceil,\quad
+       r=\lceil C_1 d\sqrt x\rceil .
+\]
+This is an even trigonometric polynomial of degree at most
+$r(q-1)=O(d)$ after convolution, hence a polynomial $W$ in
+$y=(1-\cos\theta)/2$. Its values are in $(0,1]$.
+The derivative of $F_q$ is bounded in magnitude by $q$ by
+differentiating the double sum. Thus the absolute derivative
+of the kernel is at most $rq$ times the kernel. Convolution
+retains this bound, proving the second estimate.
+
+For $|\theta|\le1/(4q)$ we have $F_q\ge 3/4$ by taking real
+parts. For $\sqrt x/4\le|\theta|\le\pi$ we have
+$F_q\le(\pi/(q|\theta|))^2<1/4$ by the geometric sum.
+Thus the normalized kernel has mass $O(q(5/7)^r)$ outside
+$|\theta|<\sqrt x/4$. For $y\in[x,1-x]$ this small neighborhood
+of $\theta(y)$ is inside the indicated set, and for
+$y\notin[x/4,1-x/4]$ it is outside, by the formula for $\theta'$.
+Therefore $W_i\ge1/2$ on $J_x$ and $W_i\ll q(5/7)^r$
+off $J_{x/4}$, taking $C_1$ sufficiently large.
+
+By Lemma~\ref{geom:resextrap} from $J_x$,
+$\max_i |h(i)|\le k^2\exp(C_2d\sqrt x)\max_{i\in J_x}|h(i)|$,
+since at most $xk+1$ sites are lost at either end and
+$d\sqrt x\ge d^2/k$. As $q=O(k)$ and $d\sqrt x\ge S$, choosing
+$C_1$ sufficiently large in terms of $C_2$ gives the last estimate.
+\end{proof}
+
+\subsection{The number of directions with small class differences}
+
+Let $W$ be the weight just constructed, with $\mathcal C$ and
+$\Pi$ as above. Define
+\[
+         \mathcal V=\{(W_i h(i))_{i=0}^{n-1}:\deg h\le d\},
+\]
+and write $P_{\mathcal V}$ for its orthogonal projection.
+
+\begin{lemma}\label{geom:resrank}
+In $\mathcal V$, the direct sum $\mathcal U$ of the eigenspaces
+of $P_{\mathcal V}\Pi P_{\mathcal V}$ with eigenvalues at
+least $63/64$ has dimension
+\[
+                       \dim\mathcal U\ll\frac{dm}{k\sqrt x}.
+\]
+Every $z\in\mathcal V$ satisfies
+$\operatorname{dist}(z,\mathcal U)\le
+8\operatorname{dist}(z,\mathcal C)$.
+\end{lemma}
+\begin{proof}
+Take $\ell=\max(1,\lfloor c k\sqrt x/d\rfloor)$ for a sufficiently
+small absolute $c>0$. To each $i\in J_{x/4}$ assign $\ell$
+consecutive edges starting at $i$ and going towards the center,
+including $i$. These blocks are contained in $J_{x/4}$.
+Use the operator $A$ of Lemma~\ref{geom:resavg}, assigning no
+other indices. The ratio condition there holds by
+Lemma~\ref{geom:resweight}.
+
+We claim $\|Az-z\|_2\le\|z\|_2/4$ for $z\in\mathcal V$.
+The unassigned rows cost at most $k^{-10}\|z\|_2^2$ in squared
+norm. If $\ell=1$ the assigned rows are exact. Otherwise replacing
+$W_i/W_j$ by one in each assigned average costs $O(c)\|z\|_2$
+in norm, since these ratios differ from one by $O(c)$ and each
+index is used at most $2\ell$ times. For ordinary averages,
+Cauchy's inequality on successive differences bounds the
+squared error by
+\[
+  2\ell^2\sum_{i,i+1\in J_{x/4}}(z_{i+1}-z_i)^2
+          \ll \frac{\ell^2d^2}{x k^2}\|z\|_2^2 .
+\]
+Indeed the traversed edges have $p_i\gg xk^2$, and $z$ consists
+of the values of a polynomial of degree $O(d)$, so
+\eqref{geom:resenergy} applies. This gives the claim.
+
+The quadratic form of $1-P_{\mathcal V}\Pi P_{\mathcal V}$
+on $\mathcal V$ is the squared distance to $\mathcal C$. Thus
+on $\mathcal U$ the distance is at most $\|z\|_2/8$,
+and diagonalization also gives the last inequality of the lemma.
+On $\mathcal U$ we have
+\[
+             \|A\Pi z\|_2\ge (3/4-3/8)\|z\|_2 .
+\]
+Sum squares over an orthonormal basis of $\mathcal U$.
+Lemma~\ref{geom:resavg} gives $\dim\mathcal U\ll m/\ell$,
+proving the claimed bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{geom:rescount}]
+We describe a subdivision on which the differences of the
+polynomials are small on $J_x$. Start with any subfamily whose
+members differ by at most $B\ge2$ on $I$.
+Use a fixed member as reference and let $F$ run through the
+differences from this reference. Define
+\[
+                   z_i=W_i(F(i+1)-F(i)).
+\]
+Then $z\in\mathcal V$, $\|z\|_2\le2B\sqrt k$, and
+$\operatorname{dist}(z,\mathcal C)\le4\sqrt k$.
+Indeed assigning to each class one of its values of $F$ makes
+an error at most two at each site.
+
+Record the floors of the coordinates of the projection of $z$
+onto $\mathcal U$ in a fixed orthonormal basis. Also record the
+floor of $F$ at a central site, fixed throughout. The logarithm
+of the number of choices is
+\begin{equation}\label{geom:rescharge}
+        O\left(\left(1+\frac{dm}{k\sqrt x}\right)(S+\log B)\right).
+\end{equation}
+After fixing these records any two vectors $z$ differ in norm
+by $O(\sqrt k)$, by Lemma~\ref{geom:resrank} and
+$\dim\mathcal U\le k$. Since $W_i\ge1/2$ on $J_x$, telescoping
+from the central site shows that any two polynomials left in
+the subfamily differ by at most $C k^{3/2}$ throughout $J_x$.
+
+Begin with $x=1/8$, $B=2H$, paying
+$O((1+dm/k)(S+\log H))$. Then halve $x$ successively as long
+as it stays at least $x_0$. At each new step the differences are
+already bounded by $C k^{3/2}$ on $J_{2x}$, so
+Lemma~\ref{geom:resextrap} bounds them on $I$ by a $B$ with
+\[
+             S+\log B\ll S+d\sqrt x+d^2/k\ll d\sqrt x .
+\]
+Hence \eqref{geom:rescharge} costs $O(d\sqrt x+d^2m/k)$ per
+subsequent step. Summing the geometric series and using
+$O(S)$ steps costs $O(d+(d^2m/k)S)$.
+
+At the last step $x<2x_0$, and extrapolation gives differences
+on the whole word of size at most $B$ with
+$\log B\ll S+d^2/k$. If $d^2/k>S$, record one floor of a
+difference from a reference per class, paying $O(md^2/k)$.
+This leaves $O(1)$ uncertainty in each site's real value by
+the class condition. If $d^2/k\le S$, all values already have
+uncertainty at most $k^{O(1)}$. In either case the offsets
+are fixed, and the number of floor lists left is at most
+$k^{O(d)}$. In fact only $k^{O(1)}$ relevant hyperplanes occur
+in the $d+1$ coefficients. Their number of open regions is
+bounded by the usual sum of binomial coefficients through
+dimension $d+1$, by induction on adjoining a hyperplane.
+To include boundary labels allow a further unit of variation and
+perturb by a sufficiently small positive constant.
+Adding all costs proves the theorem.
+\end{proof}
+
+The same estimate holds if the allowed difference within each
+class is replaced by any fixed positive constant. Only the
+constants in the distance bound and the final hyperplane count
+need change.

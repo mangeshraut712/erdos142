@@ -1,0 +1,464 @@
+\section{Periodic errors in real lifts of polynomial progressions}
+\label{geom:carrier}
+The width of an admissible arc controls one factor in an iterated
+construction. We give three ways of obtaining widths. At degree one
+a short proof works for every totient threshold. At higher degrees we
+use a difference equation with integer solutions and a finite enumeration
+of possible periodic errors. In the enumeration, squares of two
+frequencies require an extra mode only when the two frequencies occur
+in the same coordinate. The argument below includes the transfer to the
+integers so that the quantitative effect is explicit.
+
+Throughout this section $k$ is fixed and $1\le D<k/2$. Write $E$ for
+forward shift and $\Delta=E-1$. A scalar word is a sequence
+$x(0),\ldots,x(k-1)$ of real numbers in $[0,\lambda)$, with
+$0<\lambda<1$, such that $\Delta^{D+1}x$ is integer at every available
+position. The integer differences will be called carries. A word on
+$d$ circles has one such sequence in each coordinate.
+
+\subsection{A criterion for folding}
+
+Call $\lambda$ admissible for $(k,D)$ if for some fixed positive integer
+$M$ and fixed $C>0$ the following holds for all sufficiently large $d$.
+Delete the points of $[0,\lambda)$ at distance less than $1/d$ from
+$M^{-1}\mathbb Z$. In the $d$th power of what remains impose one more
+restriction
+\[
+                    \sum_{i=1}^d x_i^2\in I
+\]
+where $I$ is any interval of length $d^{-C}$. Every word in this region
+must have each $\{Mx_i(t)\}$ equal on all $k$ slots to an ordinary
+real polynomial of degree at most $D$. Braces denote fractional part.
+
+\begin{lemma}[Word-dependent errors]\label{geom:criterion}
+Suppose there is a common central interval of slots
+$h\le t<k-h$ on which every scalar word has a decomposition
+\[
+                  x(t)=P(t)+R(t),\qquad \deg P\le D.
+\]
+Here $R$ belongs to a fixed finite family of rational periodic sequences,
+with their shifts permitted. Adjoin to a single complex vector space
+the polynomials of degree at most $2D$ and, for each $R$, the sequences
+$t^j R(t)$ for $0\le j\le D$ and $R(t)^2$.
+Suppose this space lies in the span of blocks
+$t^j\omega^t$, $0\le j<m_\omega$, for finitely many distinct nonzero
+$\omega$, with $m_1=2D+1$ and
+\[
+                        g=\sum_\omega m_\omega\le k-2h .
+\]
+Then $\lambda$ is admissible. The same conclusion holds if the periodic
+errors are replaced by a finite list of
+$R(t)=(-1)^t Q(t)$ with $Q$ a rational polynomial of degree at most
+$D$, using the same block condition.
+\end{lemma}
+
+\begin{proof}
+A linear combination of the blocks is determined by its values on
+$g$ consecutive slots. Indeed it obeys the monic recurrence
+$\prod_\omega(E-\omega)^{m_\omega}$ with nonzero constant term, so
+$g$ consecutive zeros imply vanishing everywhere. To see independence,
+apply all factors belonging to the other frequencies. On the indicated
+block each of those factors acts invertibly, by a triangular matrix
+with nonzero diagonal. This isolates the desired frequency. The inverse
+from the first $g$ central slots to the coefficients is therefore a
+fixed bounded linear map.
+
+Take $C=4D+2$. Subtract the first central value from
+$S(t)=\sum_i(P_i(t)+R_i(t))^2$. All coefficients of the difference are
+$O_k(d^{-C})$, with constants allowed to depend on the fixed data.
+In the periodic case take each $R$ to have mean zero by absorbing its
+mean into $P$. This does not change the span condition. The ordinary
+polynomial component of $S$ is then
+\[
+                   \sum_i P_i^2 + \sum_i \operatorname{mean}(R_i^2).
+\]
+For alternating polynomial errors the component is
+$\sum_i(P_i^2+Q_i^2)$. Both dominate $P_i(z)^2$ at every real $z$.
+They are bounded above by $d+O_k(d^{-2})$ for $0\le z\le d^2$,
+by the coefficient bound and $0\le S(h)\le d$. Interpolating
+$P_i(d^2u)$ at $D+1$ equally spaced points in $[0,1]$ bounds its
+derivative there by $O_k(\sqrt d)$. Thus the increments of $P_i$
+on all $k$ original slots are $O_k(d^{-3/2})$.
+
+Choose $M$ clearing all denominators of all errors on these slots.
+Then $Mx_i\equiv MP_i$ modulo one throughout the central interval.
+The congruence holds on all $k$ slots by the original difference
+condition, since $D+1$ consecutive zeros modulo one propagate in
+both directions. Each fractional part $\{Mx_i\}$ stays at distance
+at least $M/d$ from both ends of $[0,1]$, so the small increments of
+$MP_i$ are exactly its real increments. This proves the claim.
+\end{proof}
+
+For periodic errors let $A$ be the set of orders $q\ge2$ of nonzero
+Fourier modes occurring in some $R$. Let $B$ consist of such orders
+for $R^2$, excluding $A$. The criterion applies with
+\begin{equation}\label{geom:dimension}
+        g=2D+1+(D+1)\sum_{q\in A}\varphi(q)
+                         +\sum_{q\in B}\varphi(q),
+\end{equation}
+where $\varphi$ denotes the Euler totient. Each primitive frequency of
+order in $A$ is allowed multiplicity $D+1$ and each new frequency in
+$B$ has multiplicity one. Products of errors from different coordinates
+do not enter the sum of coordinate squares.
+
+\begin{proposition}[First degree]\label{geom:totient}
+For every $Q\ge1$ the width $Q/(Q+1)$ is admissible for $D=1$ if
+\[
+                     k\ge 1+2\sum_{q\le Q}\varphi(q).
+\]
+\end{proposition}
+
+\begin{proof}
+The original congruence says that $x(t)\equiv x(0)+t\alpha$ modulo
+one. Among $0,\alpha,\ldots,Q\alpha$ modulo one, two coincide or
+there is a circular gap of size at most $1/(Q+1)$. Hence
+$q\alpha=a+q\beta$ for some $1\le q\le Q$, $a\in\mathbb Z$ with
+$|q\beta|\le1/(Q+1)$. Every real difference $x(t+q)-x(t)$ equals
+$q\beta$, since any other representative has magnitude at least
+$Q/(Q+1)$. Thus
+$x(t)-x(0)-t\beta$ is periodic of period $q$ on the slots, takes
+values in $q^{-1}\mathbb Z$ and is bounded in terms of $k$.
+It extends to a member of a fixed finite list. Apply
+\eqref{geom:dimension} with $h=0$, $A\subseteq\{2,\ldots,Q\}$ and
+$B=\varnothing$.
+\end{proof}
+
+The earlier private filter computation reached this length for
+$Q\le93$. The proposition removes the range restriction without any
+positivity condition on coefficients of cyclotomic products. For
+comparison the earlier unrestricted sufficient length was
+$(155038/250895)Q^2+O(Q)$. The displayed threshold is
+$(6/\pi^2)Q^2+O(Q\log(2Q))$. Indeed
+$2\sum_{q\le Q}\varphi(q)-1$ counts the coprime pairs in
+$\{1,\ldots,Q\}^2$. M\"obius inversion writes this count as
+$\sum_{j\le Q}\mu(j)\lfloor Q/j\rfloor^2$, whose leading constant is
+$\sum_{j\ge1}\mu(j)/j^2=1/\zeta(2)$.
+
+\subsection{A family at all even degrees}
+
+The following elementary observation will also be useful for the finite
+calculations. Write $\operatorname{osc} R=\max R-\min R$.
+\begin{lemma}[Oscillation]\label{geom:oscillation}
+For even $D$, a real polynomial $P$ of degree at most $D$ and a periodic
+sequence $R$ of period $q$, if $P+R$ takes values in $[0,\lambda)$
+at $q(D+2)/2$ consecutive integer slots, then
+$\operatorname{osc} R<\lambda$.
+\end{lemma}
+
+\begin{proof}
+Otherwise $P$ is strictly below $-\min R$ at every maximum of $R$
+and at least $-\min R$ at every minimum. Move this comparison level
+slightly downwards to make both inequalities strict on the finite
+sample. Within each successive block of $q$ slots choose the same two
+positions realizing the extrema. They give $D+2$ alternating signs,
+which require at least $D+1$ distinct real roots.
+\end{proof}
+
+\begin{theorem}[A parity construction]\label{geom:parity}
+For every even $D\ge4$ the width $3^{-D/2}$ is admissible whenever
+\[
+                  k\ge 3D+1+\lceil D/20\rceil .
+\]
+In particular $D=4,8,16,32$ allow respectively $1/9,1/81,1/6561$ and
+$1/43046721$ from lengths $14,26,50,99$.
+\end{theorem}
+
+\begin{proof}
+Set $m=D+1$, $s=\lfloor D/3\rfloor$, $n=m+s$ and $r=m-3s\in\{1,2,3\}$.
+We use
+\[
+             H(z)=(z-1)^m(z+1)^s(1+z+z^2),
+             \qquad \|H\|_1\le2\cdot3^{D/2},
+\]
+where the norm is the sum of the absolute coefficients. We first
+verify this bound. Parseval on the circle gives
+\[
+ \|H\|_2^2=
+ \frac{(2m)!(2s)!}{m!s!n!}\,
+             \frac{U}{(n+1)(n+2)},\qquad U=12s+r^2-r+6 .
+\]
+Indeed the integral without the last factor is the first factorial
+ratio, by substituting $u=\cos^2(\theta/2)$ and integrating
+$4^n u^{s-1/2}(1-u)^{m-1/2}/\pi$ on $[0,1]$.
+The extra squared modulus is $(4u-1)^2$. The first two moments under
+the normalized weight are $(s+1/2)/(n+1)$ and
+$(s+1/2)(s+3/2)/((n+1)(n+2))$, giving the second ratio.
+
+By Cauchy--Schwarz it suffices that
+$F(D)=(n+3)\|H\|_2^2/(4\cdot3^D)\le1$.
+Its values at $D=3,4,5$ are $8/9,5/6,220/243$. The ratio
+$F(D+3)/F(D)$ is
+\[
+ \frac{16(2m+1)(2m+3)(2m+5)(2s+1)(n+7)(U+12)}
+      {27(n+3)^2(n+4)(n+5)(n+6)U}.
+\]
+For $r=1,2,3$ the denominator minus numerator has the following
+coefficients in increasing powers of $s$ through degree five, with
+the degree six terms cancelling.
+\[
+\begin{array}{c|rrrrrr}
+r&1&s&s^2&s^3&s^4&s^5\\\hline
+1&302400&1539072&2908224&2571264&1066752&165888\\
+2&907200&3545280&5269152&3743808&1274112&165888\\
+3&3217536&9404352&10699200&5921280&1592064&165888
+\end{array}
+\]
+This proves the coefficient bound.
+
+Let $w=\Delta^m x$. Its entries are integers and
+$|w|<(2/\sqrt3)^D$. Since $H(1)=0$, the absolute value of every
+entry of $H(E)x$ is strictly below $3^{-D/2}\|H\|_1/2\le1$.
+These entries are integers, so
+\[
+                 (E+1)^s(1+E+E^2)w=0 .
+\]
+The length $k-m$ is at least $2D>s+2$. We may extend $w$ to an
+integer sequence on all of $\mathbb Z$ by the monic recurrence with
+unit constant term. It decomposes as
+\[
+                     w(t)=(-1)^t A(t)+v(t),
+\]
+with $A$ a polynomial of degree less than $s$, integer at integer
+arguments, and $v$ an integer three-periodic sequence of mean zero.
+Indeed $1=(1+z+z^2)-z(1+z)$ implies an integral B\'ezout identity
+between $1+z+z^2$ and $(1+z)^s$, by raising to the power $s$.
+Applying the two summands to $w$ gives the decomposition.
+
+The operator $\Delta^m$ is invertible over the rationals both on
+alternating polynomials of degree less than $s$ and on mean-zero
+three-periodic sequences. On the original slots this gives
+\[
+                 x(t)=P(t)+(-1)^t Q(t)+R(t),
+\]
+where $\deg P\le D$, $\deg Q<s$, $R$ is centered of period three and
+$\Delta^m R=v$. On this last space $\Delta^2=-3E$. Hence if $v\ne0$
+some difference of $R$ has magnitude at least $3^{-D/2}$.
+Apply $(1+E^3)^s/2^s$ to $x$. It preserves the arc and $R$, kills
+the alternating polynomial and leaves an ordinary polynomial of
+degree at most $D$ in place of $P$. At least
+$k-3s\ge 3(D+2)/2$ slots remain. Lemma~\ref{geom:oscillation}
+therefore forces $v=0$.
+
+It remains to limit the degree $l$ of a nonconstant $A$. The integer
+$\Delta^l A$ is nonzero. Its analogue for stride
+$b=\lfloor(k-m-1)/l\rfloor$ has magnitude at least $b^l$.
+Since $k-m-1\ge2D-1$, this gives
+\[
+          (D/l-1/2)^l\le(b/2)^l
+                  \le\max_{0\le t<k-m}|A(t)|<(2/\sqrt3)^D .
+\]
+Here $\lfloor(2D-1)/l\rfloor\ge 2D/l-1$ by integrality.
+But $u\log(1/u-1/2)$ is concave on $[1/20,1/3]$ and exceeds
+$\log(2/\sqrt3)$ at both endpoints, since
+$39/2>(4/3)^{10}$ and $(5/2)^2>(4/3)^3$.
+Thus $l<D/20$. The inverse on alternating polynomials preserves this
+degree bound. There are finitely many possible $Q$ because the
+bounded integer word $w$ determines $A$. Applying
+Lemma~\ref{geom:criterion} with $m_1=2D+1$ and
+$m_{-1}=D+\lceil D/20\rceil$ completes the proof.
+\end{proof}
+
+\subsection{A finite test for periodic errors}
+
+\begin{theorem}[Integer certificates]\label{geom:arctable}
+Each entry in the following table gives a sufficient length $k_0$
+and an admissible width $\lambda$ for every $k\ge k_0$ at the
+indicated degree.
+\[
+\begin{array}{c|rrrrrr}
+D=2&k_0&14&26&44&62&64\\
+   &\lambda&2/5&1/2&4/7&7/12&8/13\\[2pt]
+   & k_0&100&130&134&192&216\\
+   &\lambda&7/11&13/20&2/3&11/16&7/10\\ \hline
+D=4&k_0&14&24&26&46&\\
+   &\lambda&1/9&25/144&1/5&1/4&\\ \hline
+D=8&k_0&26&44&46&52&60\\
+   &\lambda&1/81&337/20736&1/50&1/32&1/25
+\end{array}
+\]
+\end{theorem}
+
+\begin{proof}
+For a local length $n>D+2$ put $L=n-D-1$. Take an upper width
+$W\ge\lambda$. All carries $w=\Delta^{D+1}x$ are integers of absolute
+value strictly less than $2^D W$. For any integer polynomial
+$c(z)=\sum_{j=0}^{a-1} c_j z^j$ with $2\le a\le L$ and nonzero ends,
+all available translates also satisfy
+\begin{equation}\label{geom:carryrow}
+        \left|\sum_j c_j w(t+j)\right|
+               <\frac W2\,\big\|(z-1)^{D+1}c(z)\big\|_1.
+\end{equation}
+Indeed the right side bounds the action on the original arc, since
+the coefficients sum to zero. All inequalities are strict even for
+$\lambda=W$.
+
+For each of nine cases the file \texttt{arc\_filters.txt} supplies
+a finite collection of rows $c$ together with $D,n,W$.
+Retain every length-$L$ integer word passing the alphabet bound
+and all the row tests in all positions. Regard such a word as an edge
+from its prefix of length $L-1$ to its suffix of that length.
+Simultaneously delete all edges without a predecessor or without a
+successor, iterating to stability. In the table below $e_0$ is the
+initial edge count, $h$ the number of rounds making deletions,
+$e$ the final count and $p$ the number of directed cycles.
+The final graph on incident vertices has indegree and outdegree one
+everywhere. Reading the first letter of successive edges on any cycle
+gives a word of sum zero. These are finite checks.
+\[
+\begin{array}{c|rrr|r|rrrr}
+\text{case}&D&n&W&\text{rows}&e_0&h&e&p\\\hline
+1&2&7&2/5&4&9&0&9&4\\
+2&2&23&3/5&38&119&0&119&22\\
+3&2&39&7/10&157&731&0&731&80\\
+4&4&9&1/9&3&3&0&3&2\\
+5&4&17&1/4&62&79&0&79&20\\
+6&8&13&1/81&8&13&0&13&6\\
+7&8&17&1/50&23&41&0&41&12\\
+8&8&17&1/32&132&245&3&141&32\\
+9&8&18&1/25&472&831&5&313&65
+\end{array}
+\]
+
+For $k\ge n+2h$, the successive length-$L$ windows in the carries
+of an original word form a path of $k-n+1$ edges. After removing the
+first and last $h$ edges, the remaining nonempty path lies in the
+final graph, by induction on the deletion rounds. Consequently the
+carries of the central $k-2h$ slots form part of a periodic sequence
+$v$ read from one cycle. This includes the last $L-1$ letters of the
+final edge by overlap along the cycle.
+
+On centered sequences of period $q$ the difference operator is
+invertible. If the cycle has length $q$, let $R$ be the unique centered
+solution of $\Delta^{D+1}R=v$ of that period. It is rational and the
+corresponding central $x$ equals $P+R$ with $\deg P\le D$.
+If $\operatorname{osc}R\ge\lambda$, this cycle can be omitted by
+Lemma~\ref{geom:oscillation} once $k-2h\ge q(D+2)/2$.
+Let $q_*$ be the maximum length of such a cycle or zero if there
+is none. Compute $A,B$ from the remaining cycles as in
+\eqref{geom:dimension}. An order $j>1$ dividing $q$ is missing from
+$R$ exactly when its cyclotomic polynomial divides
+$\sum_{t=0}^{q-1}R(t)z^t$ over the rationals, and likewise for $R^2$.
+Cyclic shifts do not change the tests. Thus a sufficient length is
+\begin{equation}\label{geom:arclength}
+             2h+\max\{n,\ g,\ q_*(D+2)/2\}.
+\end{equation}
+Evaluation yields the displayed widths and lengths. For example,
+at $D=8$, $\lambda=1/25$ the ninth case gives $A=\{2,3\}$,
+$B=\{6\}$ and $q_*=10$. This gives $g=46$ and sufficient length
+$10+\max\{18,46,50\}=60$.
+
+For reproducibility the first integer in \texttt{arc\_filters.txt}
+is the case count. Each case starts with $D,n$, numerator and
+denominator of $W$, then the row count. Each row starts with its
+length and lists the coefficients in increasing order. The file
+\texttt{arc\_widths.txt} gives one line of trials per case.
+The following steps specify the finite verification.
+\begin{enumerate}
+\item Start with all one-letter words satisfying the alphabet bound.
+At each length $a=2,\ldots,L$, append each legal letter, retaining a
+word if its suffix of length $a-1$ was retained and it passes all
+length-$a$ tests. This is exhaustive since every shorter tested
+window lies in the prefix or suffix.
+\item Prune the graph as above, check the two degrees and read every
+cycle. Verify the zero sums. Invert $\Delta$ by taking successive
+partial sums starting at zero and subtracting their mean, repeating
+$D+1$ times.
+\item For each trial width, compare the oscillations exactly,
+assemble the orders and compute \eqref{geom:arclength}.
+\end{enumerate}
+The Python program \texttt{arc\_certificate.py} uses these steps.
+The separate C++17 implementation \texttt{arc\_independent.cpp}
+checks each suffix directly in a depth-first search, reads the
+graph backwards, inverts differences on centered sequences by
+$q^{-1}\sum_{a=1}^{q-1}a E^a$, and tests frequencies by Ramanujan
+sums. For the last test the identity
+$\sum_{\omega\text{ primitive of order }j}\omega^b
+=\sum_{l\mid\gcd(j,b)}l\mu(j/l)$ follows by M\"obius inversion.
+Convolution with these sums detects the projection onto the indicated
+primitive frequencies by Fourier orthogonality. The script
+\texttt{arc\_replay.sh} compares both outputs with
+\texttt{arc\_witness.txt}. A set $A$ of orders is recorded as
+$\sum_{j\in A}2^j$. Each width line lists numerator, denominator,
+the masks for $A,B$, then $q_*,g$ and the sufficient length.
+\end{proof}
+
+\subsection{Effect on integer sets}
+
+For clarity we give the transfer used in the earlier private lifting
+argument. Let $R_{k,D}(N)$ be the maximum size of a subset of
+$[0,N)\cap\mathbb Z$ avoiding the values of any nonconstant word
+$P(0),\ldots,P(k-1)$ of integers from an ordinary polynomial of degree
+at most $D$. Repetitions are allowed. Put
+$E_{k,D}(N)=\log(N/R_{k,D}(N))$. Then $R_{k,1}=r_k$.
+Write $n=\lceil\log_2 k\rceil$ and
+\[
+ B_k=\limsup_{N\to\infty}\frac{\log(N/r_k(N))}{(\log N)^{1/n}}.
+\]
+
+\begin{corollary}\label{geom:arctransfer}
+Choose any admissible $\lambda_j$ for $(k,2^j)$,
+$0\le j\le n-2$, and put $a_j=\log(1/\lambda_j)$. Then
+\[
+             B_k\le n\left(2^{n-1}\prod_{j=0}^{n-2}a_j\right)^{1/n}.
+\]
+For instance the singleton terminal estimate gives
+\[
+ B_{14}\le4\big(8\log(5/4)\log(5/2)\log9\big)^{1/4},
+ \quad
+ B_{26}\le5\big(16\log(7/6)\log2\log5\log81\big)^{1/5}.
+\]
+\end{corollary}
+
+\begin{proof}
+At each stage let $d\sim t(\log N)^\gamma$ with $0<\gamma<1$ and
+$t>0$ fixed. Put $P=N^{1/d}$. Choose $d$ distinct primes
+$P<q_i\le16P$ exceeding $M$. To recall an elementary supply estimate,
+$4^u/(2u+1)\le\binom{2u}{u}\le4^u$. All primes in $(u,2u]$ divide
+this binomial coefficient. Summing the upper bounds over dyadic
+intervals ending at the smallest power of two at least $P$ gives
+$\sum_{p\le P}\log p\le4P\log2$. For $u=\lfloor8P\rfloor$ each power
+of a prime contributes at most one to its exponent by the factorial
+floor formula. Contributions of powers of exponent at least two to
+the logarithm total $O(\sqrt P\log P)$ by summing over bases.
+The lower bound now gives $\gg P/\log P$ primes as required.
+
+Independently translate the residues of each integer $a\in[0,N)$
+by a uniform $b_i$ modulo $q_i$ and set
+$x_i(a)=\{(a+b_i)/q_i\}$. The fraction in the retained arc in each
+coordinate is $\lambda-O_k(1/d+1/P)$. Some choice keeps at least
+$N\lambda^d\exp(-O_k(1))$ inputs. Selecting a most populous interval
+of length $d^{-C}$ for the sum of squares costs a further
+$O_k(\log d)$ in logarithmic units.
+
+On a retained polynomial word of degree at most $D$ the coordinates
+have integer $(D+1)$st differences. Hence $z_i=q_i\{Mx_i\}$ are
+integer-valued ordinary polynomial words of degree at most $D$.
+A nonconstant original word remains nonconstant in some coordinate
+by $z_i(a)\equiv M(a+b_i)\pmod{q_i}$ and $\prod q_i\ge N$.
+Then $\sum_i z_i^2$ is a nonconstant polynomial of degree at most
+$2D<k$ by its leading coefficient. All these radii are integers in
+$[0,T)$ for $T=1+d\lceil16P\rceil^2$. Select the most populous
+translate of a set attaining $R_{k,2D}(T)$ among shifts from $1-T$
+to $T-1$. Each possible radius occurs in exactly $R_{k,2D}(T)$
+translates, so
+\[
+ E_{k,D}(N)\le d\log(1/\lambda)+O_k(\log d)+E_{k,2D}(T),
+ \qquad \log T=2(\log N)/d+O_k(\log d).
+\]
+
+At degree $2^{n-1}$ use the singleton estimate $E\le\log N$.
+With $s=n-1-j$ stages left take $\gamma=1/(s+1)$.
+If the next coefficient at exponent $1/s$ is $B$, the present
+coefficient is at most $\min_{t>0}(a_jt+B(2/t)^{1/s})$.
+Its $(s+1)$st power equals
+$(s+1)^{s+1}2a_j B^s/s^s$ by differentiation. Multiplication proves
+the stated estimate. The examples use $Q=4,6$ respectively in
+Proposition~\ref{geom:totient} and the other entries from
+Theorem~\ref{geom:arctable}.
+\end{proof}
+
+At an uncovered degree the basic choice $\lambda=2^{-D}$ always
+works because the carries have magnitude strictly less than one.
+These estimates change explicit stage costs in a lower construction.
+They leave the power $1/\lceil\log_2 k\rceil$ unchanged and give
+no matching upper estimate for $r_k$.

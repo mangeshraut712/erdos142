@@ -1,0 +1,302 @@
+% Private fragment after rankin_grid, conditional_profile.
+\section{An auxiliary set with the polynomial entropy loss}
+\label{sec:rankin-profile}
+
+Continue with $k\ge5$, $s=\lceil\log_2 k\rceil$ and $\gamma=1/s$.
+We will need analogues of Lemmas~\ref{cp:cross}
+and~\ref{cp:combine} with errors of order $(1+D)^\gamma$.
+Instead of encoding a height as a further output coordinate,
+we select words according to their heights modulo a prime.
+
+\subsection{The selected digits}
+
+Let $R$ tend to infinity and put
+\[
+ d=\lceil(\log R)^\gamma\rceil,\quad
+ q=\left\lfloor\frac{R^{1/d}+1}{2}\right\rfloor,\quad
+ b=2q-1,\quad I_q=\{0,\ldots,q-1\}.
+\]
+Thus $b^d\le R$, $b^d\sim R$, $\log q\sim d^{s-1}$,
+and $d=o(\log q)$. Take an odd prime $p$ between
+$10d q^2$ and $100d q^2$, possible by the same elementary
+prime bounds as in Section~\ref{ob:sec}.
+Choose $G\subset[0,p/16)$ of integers with
+\begin{equation}\label{rp:rho}
+       \rho=|G|/p\ge e^{-O_k(d)}
+\end{equation}
+containing no nonconstant polynomial word of length $k$
+and degree at most two. This is the step $j=s-1$ of the
+induction recalled at \eqref{pf:sphere}, since
+$(\log p)^{1/(s-1)}=O_k(d)$.
+For $a\ne0$ and $t$ modulo $p$ select the words $x\in I_q^d$
+with
+\begin{equation}\label{rp:select}
+                       a\|x\|^2+t\bmod p\ \in G.
+\end{equation}
+We identify each word with its $d$-digit integer in base $b$.
+The selected set is $k$-free. Indeed a progression forces
+the digit words to be affine by the digit bound
+$2(q-1)<b$. Its residues in $G$ have third differences zero
+modulo $p$, hence zero over the integers by the range of $G$.
+By the choice of $G$ these residues are constant, so the
+norms are constant modulo $p$, hence as integers by their
+range. An affine vector with constant squared norm at three
+points is constant.
+
+We choose $a$ by a Fourier bound. Fix a prefix of length $d-r$
+and use $y$ for the remaining $r$ digits. On
+$\mathcal G_r=(\mathbb Z/b)^r\times\Gamma$, where $\Gamma$
+is any finite abelian group, let $\nu_0$ be the law of
+independent uniform $y\in I_q^r$ and $v\in\Gamma$.
+Let $\nu$ multiply $\nu_0$ by the indicator of
+\eqref{rp:select} divided by $\rho$. For a frequency set
+$E$ write $M_E(\nu)$ for the matrix
+$(\widehat\nu(\xi-\eta))_{\xi,\eta\in E}$.
+The Fourier transform of a measure is its integral
+against a character.
+
+\begin{lemma}\label{rp:gram}
+For all sufficiently large $R$ one can choose $a\ne0$
+so that simultaneously for all $t,\Gamma$, all $12\le r\le d$,
+all prefixes and all $|E|\le q^{r/24}$,
+\[
+      \|M_E(\nu)-M_E(\nu_0)\|_{2\to2}\le q^{-1/3}.
+\]
+\end{lemma}
+\begin{proof}
+Take normalized Fourier coefficients $c_\lambda$ of $1_G$
+on $\mathbb Z/p$, with $c_0=\rho$.
+Expanding the selection test, the left side is bounded
+above by a sum over $\lambda\ne0$ with weights
+$|c_\lambda|/\rho$. The corresponding matrix is the restriction
+to $E$ of the Fourier difference matrix of $\nu_0$ multiplied
+in physical space by
+$e(\lambda a\|y\|^2/p)$, up to a scalar phase depending on
+$t$ and the prefix. We use $e(t)=\exp(2\pi\mathrm i t)$.
+
+The operator norm of this matrix is at most $(b/q)^r<2^r$,
+by orthogonality on the full frequency space followed by
+compression. Its largest entry in absolute value is at most
+\[
+        C^r K(2\lambda a/p)^{2r/3},\qquad
+        K(u)=q^{-1}\|(e(uij))_{0\le i,j<q}\|_{2\to2}
+\]
+by \eqref{fp:quadratic} in each digit.
+The entry bound times $|E|$ is another norm bound.
+Taking the geometric average with weight $12/r$ on this
+last estimate gives the uniform majorant
+\begin{equation}\label{rp:majorant}
+        2^d C^{12} q^{1/2}
+           \sum_{\lambda\ne0}
+           \frac{|c_\lambda|}{\rho} K(2\lambda a/p)^8
+\end{equation}
+for the matrix difference in the lemma.
+For uniform nonzero $a$, the mean of each eighth power is
+$O(q^{-2})$ by the trace proof of \eqref{fp:eighth},
+since $p>4q^2$. By Cauchy--Schwarz and Parseval,
+$\sum|c_\lambda|/\rho\le\sqrt{p/\rho}$. Consequently
+the mean of \eqref{rp:majorant} is
+\[
+          O(2^d q^{-3/2}\sqrt{p/\rho})
+                              =q^{-1/2+o(1)}
+\]
+using \eqref{rp:rho} and $d=o(\log q)$. This proves the lemma.
+\end{proof}
+
+Fix this $a$. Trim the selected words to those with
+all digits in $[1,q-2]$ and at least $d/3$ digits in
+$[q/4,3q/4]$, called central. A fraction $1-o(1)$ of all
+cube words meets these last conditions by independence
+and $d/q=o(1)$. Averaging over $t$ we can choose it so
+that the retained set $\mathcal C\subset[0,R)$ has size
+\begin{equation}\label{rp:size}
+    0.9 q^d\rho\le n_C=|\mathcal C|\le 2q^d\rho,\qquad
+       0\le \log(R/n_C)\le C_k(\log R)^\gamma .
+\end{equation}
+The upper bound for $n_C$ follows at $r=d$, $|E|=1$ from
+Lemma~\ref{rp:gram}. The constant $C_k$ here and below
+may be enlarged once to cover all large lengths.
+
+
+\subsection{Arbitrary conditional lists}
+
+As in Section~\ref{sec:conditional-profile}, assign a list
+of distinct items to each word in the full digit cube. Each
+item has a value in $\Gamma$, allowing repetitions. For a fixed
+$A>0$ and a real $m>0$ assume
+\begin{equation}\label{rp:limits}
+ \log|\Gamma|\le A d^s,\qquad \log^+(|\Gamma|/m)\le A d,\qquad
+ \text{each value at each word has multiplicity at most }e^{A d}.
+\end{equation}
+For $12\le r\le d$ and each prefix, use only words satisfying
+\eqref{rp:select}, before trimming. Let $\mu$ count their
+items at the corresponding suffix and value $(y,v)$ on
+$\mathcal G_r$, divided by $q^r\rho m$.
+We require for all such prefixes that
+\begin{equation}\label{rp:mask}
+                   \|\widehat\mu-\widehat\nu\|_\infty
+                                             \le q^{-r/3}.
+\end{equation}
+In particular $\mu$ has mass at most $1+o(1)$ by
+Lemma~\ref{rp:gram}.
+
+For independent random lists at the different words, with
+expected list measure $m$ times uniform on $\Gamma$ and
+size at most $m e^{A d}$ at every word, \eqref{rp:mask} holds
+with probability tending to one. This is simultaneous over
+$\exp(O(d^s))$ such experiments, with arbitrary dependence
+between experiments. Indeed at a fixed prefix and frequency
+one averages $q^r$ independent variables of magnitude at most
+$e^{A d}/\rho$ whose average has the prescribed expectation.
+The failure probability is at most
+$4\exp(-c q^{r/3}\rho^2e^{-2A d})$ by bounded-variable tails.
+Since $\log q\sim d^{s-1}$, $s\ge3$ and $\rho\ge e^{-O_k(d)}$,
+this suffices for a union bound over the experiments,
+prefixes and frequencies.
+
+Arbitrarily retain any sublist of the items whose words are
+in $\mathcal C$, and use the output $(c,v)\in\mathbb Z\times
+\Gamma$ on each such item. Set $T=2q^d\rho m$, an upper bound
+for the item count.
+
+\begin{lemma}\label{rp:cross}
+Take two lists satisfying \eqref{rp:limits}--\eqref{rp:mask}
+with the same $\mathcal C$ and $\Gamma$, allowing different
+$m_j$ and corresponding counts $T_j$. For laws $p_1,p_2$
+on the respective retained items and $D_j=\log T_j-H(p_j)$
+there is a coupling with output sum entropy at least
+\begin{equation}\label{rp:result}
+          \log(R|\Gamma|)-\tfrac12(D_1+D_2)
+                      -O_{k,A}\big((1+D_1+D_2)^\gamma\big).
+\end{equation}
+In particular the same holds for arbitrary laws on
+$\mathcal C$ with trivial $\Gamma$ and reference counts
+$n_C$.
+\end{lemma}
+
+\begin{proof}
+We first prove an estimate on suffixes.
+For $|f|\le1$ put $\alpha=\int |f|\,d\mu>0$
+and $a_\xi=\widehat{f\mu}(\xi)$.
+For
+\[
+       \Lambda=\max(1,|\mathcal G_r|\max_z\mu(z))\le e^{O_{k,A}(d)}
+\]
+by \eqref{rp:limits} and \eqref{rp:rho}, Parseval gives
+$\sum_\xi|a_\xi|^2\le\Lambda\alpha$.
+For $\alpha\ge q^{-r/48}$ let
+$E=\{\xi:|a_\xi|\ge\alpha/\sqrt\Lambda\}$.
+Then $|E|\le\Lambda^2/\alpha\le q^{r/24}$
+for all sufficiently large $R$, uniformly in $r\ge12$.
+By Lemma~\ref{rp:gram} and \eqref{rp:mask},
+\[
+ \|M_E(\mu)\|_{2\to2}
+         \le (b/q)^r+q^{-1/3}+|E|q^{-r/3}\le 2^r+2.
+\]
+The first term is again the norm bound for the unselected
+cube by orthogonality. This is the Gram matrix of the
+restricted transform from $L^2(\mu)$ to $\ell^2(E)$,
+so $\sum_E |a_\xi|^2\le(2^r+2)\alpha$.
+Since $|a_\xi|\le\alpha$ and the contribution outside
+$E$ to the fourth moment is at most $\alpha^3$ by Parseval,
+\begin{equation}\label{rp:fourth}
+       \sum_\xi |a_\xi|^4\le
+         \begin{cases}
+           (2^r+3)\alpha^3,&\alpha\ge q^{-r/48},\\
+           \Lambda\alpha^3,&\alpha<q^{-r/48}.
+         \end{cases}
+\end{equation}
+The second inequality uses only the trivial bound and Parseval.
+
+First take each $p_j$ uniform on any nonempty sublist.
+At a pair of prefixes let $\mathcal A_j$ be their nonempty
+remaining sublists. On side $j$ let $f$ at each point be half
+the proportion of items there belonging to $\mathcal A_j$,
+set to zero at points without items. Thus
+\[
+     \alpha_j=\frac{|\mathcal A_j|}{2q^r\rho m_j}\le1,\quad
+     \tau_j=-\log\alpha_j,\qquad
+                  I_j=1_{\{\alpha_j<q^{-r/48}\}}.
+\]
+Independent conditional draws give a sum on $\mathcal G_r$
+with entropy at least
+\begin{equation}\label{rp:reserve}
+       r\log b+\log|\Gamma|-\tfrac12(\tau_1+\tau_2)
+                             -O_{k,A}(r+d I_1+d I_2).
+\end{equation}
+Indeed the two projected laws are $f\mu/\alpha_j$ on their
+respective sides. By Parseval and Cauchy--Schwarz, collision
+probability of their sum is at most the geometric mean of
+their fourth Fourier moments divided by $|\mathcal G_r|$.
+Use \eqref{rp:fourth} and dominance of Shannon entropy over
+collision entropy.
+
+Write $\tau=D_1+D_2$. If $\tau\ge d\log q/400$, then
+$d\ll_k\tau^\gamma$. Independent items suffice for
+\eqref{rp:result}, since one output has entropy at least
+$\max_j H(p_j)-A d$ by multiplicity,
+$\log(R|\Gamma|)-\log T_j\le O_{k,A}(d)$,
+and $\min_j D_j\le\tau/2$.
+Otherwise set
+\[
+                  r=\lceil 100(1+\tau/\log q)\rceil.
+\]
+For large $R$ this is at most $d/2$ and satisfies
+$r\ll_k(1+\tau)^\gamma$ since $\tau^{1-\gamma}\ll_k\log q$.
+
+
+Couple the first $d-r$ digits in succession, preserving
+each conditional marginal given its own past. For one digit
+with conditional deficits $\delta_j$ from $\log q$, use
+\eqref{pp:couple} to get conditional sum entropy at least
+\[
+     \log(2q)-\tfrac12(\delta_1+\delta_2)
+                             -C(1+\delta_1+\delta_2)/\log q .
+\]
+Indeed a largest atom of mass $v$ satisfies
+$\delta_j\ge v\log q-\log 2$ by separating this atom.
+Given the two prefixes use \eqref{rp:reserve}.
+By the entropy chain rule the expected prefix deficits on
+each side plus its expected $\tau_j$ equal $D_j$, since
+$T_j=q^{d-r}(2q^r\rho m_j)$. Also
+\[
+                \mathbb P(I_j=1)\le e^{D_j}q^{-r/48}.
+\]
+In fact the total number of items at such prefixes is at
+most $q^{d-r}2q^r\rho m_j q^{-r/48}$, whereas the full sublist
+has size $T_j e^{-D_j}$. Thus $d\mathbb E I_j=o(1)$ by
+the choice of $r$.
+
+Adding the integer indices recovers all digit sums, with
+no carries in base $b$. The entropy chain rule, conditioning
+on both earlier prefixes at each step, gives the lower bound
+\[
+   d\log b+\log|\Gamma|-\tau/2-
+                O_{k,A}\left(r+(d+\tau)/\log q\right).
+\]
+Here $d\log b=\log R+o(1)$ and the error is
+$O_{k,A}((1+\tau)^\gamma)$. This proves \eqref{rp:result}
+for uniform sublists. The initial-segment mixtures of
+Lemma~\ref{cp:cross} have expected deficit at most
+$D_j+O(\log(2+D_j))$. Apply the uniform result conditionally,
+then use entropy concavity and Jensen for $x^\gamma$.
+The logarithmic errors are absorbed in the asserted power.
+Taking one item per word and trivial $\Gamma$ meets
+\eqref{rp:mask} with equality of the transforms and $m=1$.
+By \eqref{rp:size} the change of reference count costs
+$O(1)$.
+\end{proof}
+
+\begin{corollary}\label{rp:combine}
+Lemma~\ref{cp:combine} holds with any fixed number of the
+sets \eqref{rp:size} in place of its paraboloids and exponent
+$\gamma$ in place of $1/2$ in both error terms.
+\end{corollary}
+\begin{proof}
+Use its conditional lifting proof. Apply Lemma~\ref{rp:cross}
+to the two conditional laws of each unexposed first coordinate
+after conditioning on the second coordinates. Jensen for
+$x^\gamma$ sums the fixed number of errors. All entropy chain
+rules and the unchanged relative entropy on the lifted space
+are exactly as there.
+\end{proof}

@@ -1,0 +1,154 @@
+\section{Consequences for the sparse-counting question}
+\label{smx:sec}
+
+The estimates above apply to every candidate counterexample to
+the proposed divergence, including sets with unbounded maximum
+degrees. We record what they force and how far they are from
+proving or disproving the existence of such a candidate.
+Throughout, $r=r_k(N)$, $L=\log(N/r)$ and $\beta_*,\theta_*$
+are as in Section~\ref{mp:sec}.
+
+\begin{theorem}\label{smx:mixed}
+Let $Y\subset[0,N)$ be nonempty, $n=|Y|$, $D=e_k(Y)/n$,
+and use any probability $\mu$ supported on $Y$ with
+$\max\mu\le e^h/n$, $h\ge0$. Define
+\[
+        J=1+h+\log^+(r/n)+(\log(2+D))^\gamma ,
+        \qquad \log^+ x=\max(0,\log x).
+\]
+In either ambient group of Theorem~\ref{pf:main},
+\begin{align}
+ \log\big(N\|\mu^{*s}\|_2^2\big)
+     &\ll_k J+L/s^{\beta_*} \qquad(s\in\mathbb Z_{\ge1}),\label{smx:l2}\\
+ \log^+\left(N\,\left|\{\xi:|\widehat\mu(\xi)|\ge e^{-u}\}\right|\right)
+     &\ll_k J+u+(1+L)^{\theta_*}(1+u)^{1-\theta_*}
+                    \qquad(u\ge0).\label{smx:spec}
+\end{align}
+The bars around the frequency set mean Haar probability.
+The first estimate holds for sums of different laws using the
+largest $J$, and for mixtures of their invertible affine images.
+
+If $P$ is a prime in $[2N,8N]$, then for sufficiently large $N$
+and $J=o(\log N)$ one has, with $C_k$ sufficiently large,
+\begin{equation}\label{smx:full}
+ \max_z|P\mu^{*s}(z)-1|
+     \le \exp\big(-s e^{-C_kJ}\big)
+       \quad\left(s\ge e^{2C_kJ}(1+L)^{\theta_*}\right).
+\end{equation}
+The same extension to mixtures and different laws applies.
+\end{theorem}
+
+\begin{proof}
+Every subset $T\subseteq Y$ of size at least $w n e^{-h}$,
+$0<w\le1$, contains a free subset $U$ with
+\begin{equation}\label{smx:thin}
+ |U|\ge w n e^{-h}
+        \exp\big(-C_k\big((\log(2+D))^\gamma+
+                     (1+h+\log(1/w))^\gamma\big)\big).
+\end{equation}
+Indeed $e_k(T)/|T|\le D e^h/w$.
+Take $m=\lceil 2(1+D e^h/w)\rceil$ and
+$r_k(m)$ free labels in $[0,m)$. Select $x$ if
+$ax+c\bmod1$ is in one of the intervals
+$(j+[0,1/2))/(2m)$ indexed by the labels, with $a,c$ independent
+uniform circle elements. The selection probability is
+$p=r_k(m)/(4m)$. Every surviving progression has a constant label,
+by taking consecutive second differences modulo $2m$ with rounding
+errors strictly below one. For each edge two distinct sites have
+independent images, so its survival probability is at most $p/(4m)$.
+Delete one site per surviving edge and use \eqref{pf:sphere}.
+This proves \eqref{smx:thin}.
+
+For the proof of \eqref{mp:rec}, any set of $p_t$ mass $w'$ captures
+at least that mass from a translated and dilated component, so its
+preimage intersects the underlying $Y$ in at least $w'n e^{-h}$
+sites. Use \eqref{smx:thin} there and apply \eqref{pf:project} to
+$U$. The same integer product argument yields
+\[
+      \log N\le\log(|S+S|/w')+
+          O_k\left(J+(1+\log(1/w'))^\gamma\right).
+\]
+In detail, $|U+U|\le |S+S|$ and $r/|U|\le
+ (w')^{-1}\exp(O_k(J+(1+\log(1/w'))^\gamma))$.
+Thus if $q=\lfloor N/(10|S+S|)\rfloor\ge1$, then
+$r_k(q)\le 2r/|U|$ and $\log q\le\log(1/w')$
+plus the displayed error by \eqref{pf:sphere}. If $q=0$ the claim
+is immediate. This argument applies whenever the component count
+is finite. For a countable mixture one can also use $w'/2$
+in place of $w'$.
+
+Now $X_1\le L+J$, and \eqref{mp:rec} holds with the error
+replaced by $O_k(J+X_{w/2}^{\gamma})$, using the power index $w$
+of that proof. The same comparison yields \eqref{smx:l2}.
+For \eqref{smx:spec} integrate $|\widehat\mu|^{2s}$, taking
+$s=\lceil((1+L)/(1+u))^{\theta_*}\rceil$ when $u\le L$.
+For $u>L$ use $s=1$, giving the term $O_k(J+u)$.
+
+Finally a nonzero character modulo a prime $P$ maps the group
+bijectively to the $P$-th roots of unity. If a circular arc of
+normalized length $\epsilon$ captures mass $1/2$, the corresponding
+set $T$ of sites has a free subset $U$ of size at least
+$r e^{-O_k(J)}$ by \eqref{smx:thin}. The same projection and
+product argument forces $|U+U|\ge N e^{-O_k(J)}$. Its character
+values lie in an arc of length at most $2\epsilon$, giving
+\[
+       2\epsilon P+1\ge N e^{-O_k(J)} .
+\]
+Here we used the absence of wrap collisions for ordinary sums.
+Since $J=o(\log N)$, a sufficiently small arc of length
+$\exp(-C_k' J)$ thus captures less than half the mass. Taking
+such an arc about the direction of the mean bounds every nontrivial
+Fourier modulus by $1-e^{-C_k'' J}$. Use half the factors in
+Fourier inversion for this bound and \eqref{smx:l2} on the others.
+The relative error is at most
+$\exp(-s e^{-C_k'''J}+O_k(J+L/s^{\beta_*}))$ for $s\ge8$,
+which gives \eqref{smx:full} after increasing $C_k$.
+\end{proof}
+
+\paragraph{At the scale of the question.}
+Suppose, along a sequence of lengths, that $|Y|=\lceil(1+\eta)r\rceil$
+and $e_k(Y)\le C r b^{4(k-1)}$ for fixed $\eta,C>0$ and
+$b=\lceil\log_2(2N)\rceil$. Every fixed positive fraction of $Y$
+has \eqref{smx:full} at
+\[
+         s\ge (1+L)^{\theta_*}
+                  \exp(O_{k,\eta,C,\delta}((\log(2b))^\gamma)),
+\]
+where $\delta$ is the fraction and the notation means a sufficiently
+large choice of constant. Since $L\ll_k b^\gamma$, one may take
+$s=b^{\gamma\theta_*+o(1)}$. In particular the exponent at
+$k=3$ here is strictly below $0.31$. This is a statement about
+counts of \emph{long sums} modulo the indicated primes, with all
+summands allowed to repeat. It does not give the required lower
+bound on the count of progressions.
+
+\subsection{Mixed collisions with arbitrary sets}
+
+Let $B$ be any nonempty finite subset of the ambient group,
+$b'=|B|\le N$, $R=\log(N/b')$, and write
+\[
+ E(Y,B)=\#\{(y,y',x,x')\in Y^2\times B^2:y+x=y'+x'\}.
+\]
+Then whenever $R\ge C_k J$ one has
+\begin{equation}\label{smx:asym}
+ \frac{E(Y,B)}{n^2 b'}
+ \le \exp\left(-c_k R
+         \min\left(1,\left(\frac{R}{1+L}\right)^{1/\beta_*}\right)\right).
+\end{equation}
+Indeed the left side is the mean of $|\widehat\mu_Y|^2$ in the
+probability with density $b'|\widehat\mu_B|^2$. Its $t$-th power
+is at most $b'\|\mu_Y^{*t}\|_2^2$ by Jensen. Use
+$t=\lceil(C(1+L)/R)^{1/\beta_*}\rceil$ with $C$ sufficiently
+large, so that \eqref{smx:l2} bounds the logarithm of this last
+expression by $-R/2$. This proves \eqref{smx:asym} with a smaller
+constant. The minimum in this estimate matters when $R$ is much
+larger than $L$. For a singleton $B$ the left side is exactly $1/n$.
+
+For example if $D$ is bounded and $n\ge\eta r$ for fixed $\eta>0$,
+then this normalized mixed energy tends to zero whenever
+$R/(1+L)^{\theta_*}\to\infty$. The threshold concerns the full
+range of arbitrary $B$, with no freeness assumption on $B$.
+The general perspective of extracting structure from mixed energy
+is related to the asymmetric Balog--Szemer\'edi--Gowers theorem
+\cite{asym}. The proof here uses the repeated convolution estimates
+and the near-extremal hypothesis.

@@ -1,0 +1,318 @@
+% Private fragment. Requires amsmath and amssymb. This proof is self-contained.
+\section{Counting short independent tuples at small maximum degree}
+\label{sec:sparse-pressure}
+
+Throughout this section $k\ge3$ is fixed and $h=k-1$. Put
+\[
+ S=\exp(1/(eh)),\qquad c_*=\exp(-1-1/e)/h .
+\]
+Here $e$ in the constants denotes the base of natural logarithms.
+Consider a sequence of finite simple $k$-uniform hypergraphs on $m$
+vertices with uniformly bounded pair degree. Let $j$ be a positive
+integer with $j\to\infty$ and $d=m/j\to\infty$. Fix $0<c<c_*$
+and suppose the maximum degree is at most $D=c d^h$.
+Write $A_j$ for the number of ordered independent $j$-tuples
+without repetition.
+
+\paragraph{Background.}
+Belief propagation estimates in this range were developed by
+M.~Jenssen, W.~Perkins, A.~Potukuchi and M.~Simkin in
+arXiv:2604.04652v1, especially Theorems~1.8 and~1.11.
+Their Theorem~1.8 includes the regular fixed-size formula below
+under their structural hypotheses and extends to a larger
+regularity-dependent range of the parameter. Their subsequent
+arXiv:2610.10433v1 gives the binomial variational formula in the
+full critical regime under its local tree assumptions.
+This section records a direct proof using bounded pair degrees,
+averaged tree counts and a restrictive contraction constant.
+It permits different site degrees and estimates a specified
+size by projection. See also Kwan and Pham,
+arXiv:2610.10233v2, Theorems~1.13 and~1.15 for fixed-size
+variational bounds under their respective degree hypotheses.
+No priority for the fixed-point or regular
+formulas is asserted.
+
+\paragraph{Theorem.}
+For $0\le s\le S$ there is a unique vector $q(s)\in[0,1]^m$ satisfying
+\begin{equation}\label{eq:sp-fixed}
+ q_x=\exp\left(- (s/d)^h\sum_{E\ni x}\ \prod_{y\in E\setminus\{x\}}q_y\right).
+\end{equation}
+There is a unique $s_*\in[1,S)$ with $s_*\sum_x q_x(s_*)=m$.
+Write $z_x=s_* q_x(s_*)$. Then
+\begin{equation}\label{eq:sp-count}
+ \frac1j\log(A_j/m^j)
+ =-\frac1m\sum_x z_x\log z_x
+  -\frac1{m d^h}\sum_E\prod_{x\in E} z_x+o(1).
+\end{equation}
+The expression before the error is the maximum of the same functional
+over $0\le z_x\le S$ with $\sum_x z_x=m$, interpreting $0\log0=0$.
+In particular
+\[
+ \frac1j\log(A_j/m^j)\ge -e(H)/(m d^h)+o(1),
+\]
+with equality up to $o(1)$ for regular hypergraphs.
+The error is uniform over the above sequences for fixed $k,c$
+and pair bound. The maximum-degree hypothesis is essential to
+the proof.
+
+\paragraph{Product measure conditioned on independence.}
+Put $p=s/d$ for $0<s\le S$. In the statements below, $s$ may vary
+with the hypergraph. Start with independent Bernoulli bits of parameter
+$p$ on the vertices and condition the selected set $I$ to contain
+no edge. For a set $T$ of sites write
+\[
+ R(T)=p^{-|T|}\Pr(T\subseteq I),\qquad q(T)=\prod_{x\in T}q_x.
+\]
+Then $0\le R(T)\le1$. Indeed setting all bits of $T$ to one can only
+decrease the chance of the conditioning event. The fixed point
+\eqref{eq:sp-fixed} exists and is unique by contraction in the maximum
+norm since the defining map has Lipschitz constant at most
+$hDp^h\le h\chi<1/e$, where $\chi=c S^h<1/(eh)$. We will prove
+\begin{equation}\label{eq:sp-marginal}
+ \frac1m\sum_x |R(\{x\})-q_x|=o(1).
+\end{equation}
+This average is important. Individual prescribed pairs of sites
+can have many common links, even with bounded pair degree.
+
+\paragraph{Embedded trees and exceptional coincidences.}
+Start with a single root. Attach a new edge by specifying one old
+parent and $h$ new distinct children. Repeat this operation finitely
+many times. Call the resulting object a tree, with the order of
+attachment and the order of each group of children specified.
+An embedding assigns distinct sites to these vertices and maps
+each edge to a hyperedge. Count each embedding of a tree with $l$
+edges with weight $(h!)^{-l}$, so the $h!$ permutations of each
+new group of children average to one. Below, all counts and sums
+over tree embeddings include these weights. There are at most
+$mD^l$ embeddings. With the image of any one vertex prescribed
+there are at most $D^l$, by rooting the tree at that vertex.
+
+The number of embeddings whose vertex set spans an unintended extra
+edge is $O(mD^{l-1})$ for $l\ge1$. We give the details including
+possible coincidences of links. Take the first step at which an
+extra edge appears. If the extra edge contains two or more old
+vertices then these choose it in boundedly many ways by the pair
+bound. One of its new children and the parent of the attachment
+now choose the attached edge in boundedly many ways, saving one
+factor $D$. Otherwise the extra edge must consist of the $h$
+new children and a different old vertex $y$ in place of their
+parent $x$. For distinct $x,y$ set
+\[
+ b(x,y)=\#\{U:|U|=h,\ U\cup\{x\}, U\cup\{y\}\text{ are edges},
+                        \ x,y\notin U\}.
+\]
+Then $\sum_{x\ne y} b(x,y)=O_k(mD)$, with dependence also on the
+pair bound. Indeed the first edge and $x$ give $U$ and then any
+two members of $U$ allow boundedly many completions. This uses $h\ge2$.
+If the previous tree has $l_0$ edges, specifying two distinct labels
+at two given vertices leaves $O(D^{l_0-1})$ embeddings. To see this,
+root at one of the two vertices, grow outward along the tree and
+use the pair bound at the step discovering the other vertex.
+The incidence graph is a tree, so this reordering is allowed.
+In particular $l_0\ge1$ in this case. Summing the possible common
+links over those two labels saves a factor $D$ again. The fixed
+number of later attachments costs at most a factor $D$ per edge
+up to constants. This proves the extra-edge bound.
+
+\paragraph{The recursion at a frontier.}
+Take any fixed tree with $l$ edges and any nonempty subset of its
+leaves, where a leaf means a vertex with no children. Denote its
+embedded image by $T$ and the image of the whole tree by $U$.
+For the one-vertex tree allow the root as a leaf.
+No tree edge lies in $T$, because its parent has children.
+The exceptional embeddings with an extra edge can be discarded
+at normalized cost $o(1)$ by the preceding count. For all other
+embeddings $T$ is independent. The exact identity
+\[
+ R(T)=(1-p)^{-|T|}
+ \Pr(I\cap T=\varnothing,\ I\cup T\ \text{is independent})
+\]
+follows by comparing the weights of $I$ and $I\cup T$ on the
+event on the right. Removing the first condition and replacing the
+factor by one costs $O_T(p)$. To test independence of $I\cup T$,
+consider the edges meeting $T$. Those also containing a second site
+of $U$ number $O_U(1)$ by the pair bound. Each requires at least one
+site outside $T$ to belong to $I$ and so contributes at most $p$ to
+the probability of failure. The other edges are precisely those
+attached to a parent in $T$ with all $h$ remaining sites outside $U$.
+For each such edge the bad event is that all its children lie in $I$.
+
+For a fixed integer $a\ge1$ consider the ordered lists of $a$
+distinct such edges. Call a list clean if its groups of children
+are disjoint. For a clean list with union of children $T'$ the
+intersection probability is exactly $p^{ha}R(T')$. For nonclean
+lists the sum of intersection probabilities, summed also over
+old tree embeddings and divided by $mD^l$, is $o(1)$. Here is a
+detailed count. Charge $p$ for each distinct child, using the
+inequality $R\le1$. An attachment with fresh children costs
+$O_T(Dp^h)=O_T(1)$. An attachment reusing a child costs $O_{T,a}(1)$
+choices by the pair bound, and is cheaper by a factor $p$ whenever
+it brings even one fresh child. If the first nonclean edge brings
+no fresh child, the preceding clean attachments have formed a
+larger embedded tree and that edge is an unintended extra edge of it.
+For any fixed list of parents the preceding tree count saves a
+factor $D$ in its embeddings. Multiplication by $p^h$ per preceding
+attachment and division by $mD^l$ thus give $O_{T,a}(1/D)$.
+The extra edge lies among a bounded number of sites and each later
+attachment costs at most a bounded factor. This proves the asserted
+negligible contribution. The same bounds show that ignoring
+exceptional old embeddings costs $o(1)$ even in each fixed
+intersection sum.
+
+\paragraph{Contraction of the averaged errors.}
+For each tree $F$ and chosen frontier of size $u$ let
+\[
+ L_F=\limsup \frac1{mD^l}\sum_{\text{embeddings}}|R(T)-q(T)|.
+\]
+Allow also the empty frontier, with $L_F=0$. For fixed $a$ the
+inclusion-exclusion term of order $a$ for the no-bad-event probability
+is $(-1)^a/a!$ times the sum of ordered intersection probabilities.
+Truncating before order $b$ has error at most the unsigned term of
+order $b$, by the elementary Bonferroni inequalities. By the counts
+above its normalized sum is at most $(u\chi)^b/b!+o(1)$.
+For comparison, expand
+\[
+ q(T)=\exp\left(-p^h\sum_{x\in T}\sum_{E\ni x}
+                                     q(E\setminus\{x\})\right)
+\]
+to the same order. Its absolute Taylor remainder is at most
+$(u\chi)^b/b!$. At each fixed order the terms with repetitions,
+any second old site or a shared child cost $O_{F,b}(D^{-1})$,
+because the first such edge has only boundedly many choices and
+every edge still carries the multiplier $p^h$. The other terms
+are exactly those clean lists, with $q(T')$ in place of $R(T')$.
+
+Each ordered list of $a$ parents prescribes a larger ordered tree
+$F'$ by appending clean attachments, with frontier precisely the
+$ha$ new children. The $(h!)^a$ choices of ordering the new groups
+give the same new frontier, exactly compensating their factors in
+the embedding weights. For that list the averaged error of its clean
+terms is bounded in limsup by $\chi^a L_{F'}$, since $p^{ha}D^a\le
+\chi^a$. There are $u^a$ lists of parents. Taking the limsup first
+at fixed $b$ and then letting $b\to\infty$ therefore gives
+\[
+ L_F\le\sum_{a\ge1}\frac{(u\chi)^a}{a!}
+                    \sup_{F':\,|\text{frontier}|=ha}L_{F'} .
+\]
+Set $\theta=\exp(1/h)$ and
+$L=\sup_F\theta^{-|\text{frontier}|}L_F\le1$.
+The last inequality implies, for $u\ge1$,
+\[
+ \theta^{-u} L_F
+ \le L\theta^{-u}\big(\exp(u\chi\theta^h)-1\big)
+ \le L\exp\big(-(\log\theta-\chi\theta^h)\big).
+\]
+The final factor is strictly below one by $\chi<1/(eh)$.
+Hence $L=0$. The one-vertex tree gives \eqref{eq:sp-marginal}.
+Since the sequence of positive parameters $s\le S$ was arbitrary,
+this estimate is uniform in that range.
+
+\paragraph{Partition function.}
+Write $Z(p)=\sum_{I\text{ independent}}(p/(1-p))^{|I|}$.
+Then, uniformly for $0<s\le S$,
+\begin{equation}\label{eq:sp-pressure}
+ \log Z(p)=p\sum_x q_x+h p^k\sum_E q(E)+o(mp).
+\end{equation}
+Indeed $\frac{d}{dp}\log Z(p)=\sum_x R(\{x\})/(1-p)$.
+The fixed point is differentiable since the derivative of the
+defining map in its vector variable has norm at most $h\chi<1$.
+Differentiate the logarithms of \eqref{eq:sp-fixed}, multiply by
+$pq_x$ and sum to obtain
+\[
+ p\sum_x q'_x=-khp^h\sum_E q(E)-hp^k\sum_E q(E)'.
+\]
+Thus the derivative of the asserted main term is exactly $\sum_x q_x$.
+Integrating from zero and using \eqref{eq:sp-marginal} proves
+\eqref{eq:sp-pressure}.
+
+Write $M(s)=s\sum_x q_x/m$. Differentiating the contraction gives
+$\|s\,dq/ds\|_\infty\le h\chi/(1-h\chi)<1/(e-1)$.
+In particular $M'(s)$ lies between two fixed positive constants since
+$q_x\ge\exp(-\chi)>\exp(-1/(2e))>1/(e-1)$.
+Also $M(1)\le1$ and $M(S)\ge S\exp(-\chi)>1$.
+This proves the existence and uniqueness of $s_*$, and bounds it
+away from $S$ uniformly in the sequence.
+
+\paragraph{Extraction at a specified size.}
+Set $p_*=s_*/d$ and $B_i=i^{-1}\log(A_i/m^i)$ for $i\ge1$,
+with value $-\infty$ if $A_i=0$. We claim
+\begin{equation}\label{eq:sp-extract}
+ B_j=\frac{\log Z(p_*)}{j}-1-\log s_*+o(1).
+\end{equation}
+The upper bound follows by taking the single term
+$A_j(p_* /(1-p_*))^j/j!$ in the partition function and using
+$\log(j!)=j\log j-j+O(\log(2j))$.
+
+For the reverse bound let $\varepsilon>0$ be a sufficiently small
+fixed number, $s_0=s_*+\varepsilon$ and $p_0=s_0/d$. The distance
+of $s_0$ from $S$ is bounded below uniformly.
+We have $\mathbb E_{p_0}|I|=j M(s_0)+o(j)$ by
+\eqref{eq:sp-marginal}. Moreover $|I|/j-M(s_0)$ tends to zero in
+probability. Indeed, multiplying the odds $p_0/(1-p_0)$ by $e^u$
+changes $s_0$ to $s(u)=s_0 e^u/(1-p_0+p_0e^u)$, in $(0,S)$
+for all sufficiently small $|u|$. The derivative in $u$ of the
+logarithmic moment generating function is the tilted mean
+$j M(s(u))+o(j)$ uniformly on this interval. Since $M'$ and $s'$
+are uniformly bounded, integration gives
+\[
+ j^{-1}\log\mathbb E_{p_0}e^{u|I|}
+    =u M(s_0)+O(u^2)+o(1).
+\]
+Taking each sign of a small fixed $u$ in the exponential Markov
+inequality gives the claimed concentration.
+
+The bounds on $M'$ now show that with probability tending to one,
+$j\le |I|\le(1+C\varepsilon)j$ for a fixed $C$. In that interval
+some integer $i$ consequently has probability at least
+$1/(2(C\varepsilon j+1))$. Its partition function term gives
+\[
+ B_i\ge\frac{\log Z(p_0)}{i}-1-\log(s_0 j/i)+o(1)
+     \ge\frac{\log Z(p_*)}{j}-1-\log s_*-O(\varepsilon)+o(1).
+\]
+The last inequality uses monotonicity of $Z$ and
+$\log Z(p_*)\le -m\log(1-p_*)=O(j)$.
+For a hereditary family $B_i\le B_j$ for $i\ge j$.
+Indeed the entropy of a uniform allowed ordered $i$-tuple is
+$\log A_i$. The chain rule applied to each $j$-coordinate projection,
+conditioning further on all preceding coordinates, gives
+$\log A_j\ge(j/i)\log A_i$ after averaging over the projections.
+Thus letting $\varepsilon\downarrow0$ proves \eqref{eq:sp-extract}.
+
+\paragraph{Optimization and equality.}
+Substitution of \eqref{eq:sp-pressure} at $p_*$ into
+\eqref{eq:sp-extract} yields
+\[
+ B_j=-\log s_*+\frac h{m d^h}\sum_E\prod_{x\in E}z_x+o(1).
+\]
+Multiplying the logarithms of \eqref{eq:sp-fixed} at $s_*$ by
+$z_x$, summing and using $\sum z_x=m$ converts this to
+\eqref{eq:sp-count}. At this vector the gradient of the displayed
+functional multiplied by $m$ is constant, equal to $-1-\log s_*$.
+In the positive cube its Hessian has diagonal entries $-1/z_x$
+and off-diagonal absolute row sums at most
+$h c S^{h-1}=h\chi/S<1/S$. Thus the functional is strictly concave
+there, by $2|uv|\le u^2+v^2$. Continuity gives maximality also on
+the boundary. Evaluation at the all-ones vector proves the lower
+bound. For regular hypergraphs the gradient is already constant
+at that vector, giving equality. This completes the proof.
+
+\paragraph{Implication at the critical scale.}
+In the notation of the stopping problem fix $x>1$, let
+$m=\lceil x r\rceil$, and assume $g\to\infty$, $g=o(r)$.
+If $F_g/r\to1$ then for any sequence $B$ of size $m$ with
+\[
+ \limsup\frac{\Delta(B)}{(xg)^{k-1}}< c_*
+\]
+one necessarily has
+\begin{equation}\label{eq:sp-necessary}
+ \liminf\frac{e(B)}{r g^{k-1}}\ge x^k\log x .
+\end{equation}
+Indeed take $j=t_g\sim r/g$ and use $A_j(B)\le(gj)^j$.
+In regular sets of these degrees the same density threshold is
+sufficient for $A_{\lceil r/g\rceil}(B)^{1/\lceil r/g\rceil}
+\le(1+o(1))r$, by the equality case. For general sets in the
+stated degree range the optimization in \eqref{eq:sp-count} gives
+the corresponding necessary and sufficient count test. At $x=1+\eta$
+the threshold is
+$\eta+(k-\tfrac12)\eta^2+O_k(\eta^3)$. The upper bound on maximum
+degree cannot simply be dropped from this argument.

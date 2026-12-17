@@ -1,0 +1,11 @@
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+open Finset
+#check Finset.sum_mul_sq_le_sq_mul_sq
+#check sum_mul
+#check sum_sub_distrib
+#check Finset.exists_le_of_sum_le
+#check Finset.exists_le_of_sum_le'

@@ -1,0 +1,381 @@
+\section{A sharp obstruction for a common convex function and odd folding}
+\label{geom:gradientsec}
+
+Continue with the first-moment model of
+Corollary~\ref{geom:dyadicfirst}. Thus $z=(j+y)/m$,
+$H_j$ are the support charts, $F(z)=f(y)$ with
+$f-\|\cdot\|_2^2/d$ convex on the closed unit cube and
+$f$ Lipschitz for the sup norm with constant $\Lambda\ge1$.
+Use the same $f$ on every chart. Put $S=H\cap\{F\in I\}$,
+where $I$ is a closed interval. As before, $\beta$ is
+the mass of any measurable collection of sites in $S$
+with measurably assigned boxes in their support charts
+whose products of radii are at least $e^{-Dd}$, $D\ge1$.
+Let $Q(S)$ denote the probability that $z,z-h,z+h\in S$
+for independent uniform $z,h$. All logarithms are natural. We take
+$\log(1/0)=+\infty$.
+
+\begin{theorem}\label{geom:gradientbound}
+Assume $d(D+\log(m\Lambda))=o(\log N)$ and
+$Q(S)\le N^{-1+o(1)}$. For odd $m$ one has
+\[
+   \liminf_{N\to\infty}\frac{\log(1/\beta)}{\sqrt{\log N}}
+                 \ge\sqrt{8\log 2}.
+\]
+The constant is sharp in this model. If $m$ is twice an
+odd integer, the same conclusion holds with
+$\sqrt{8\log(1/0.833845)}$ on the right.
+\end{theorem}
+
+The odd coefficient lies between $2.3548200450$ and
+$2.3548200451$. Run \texttt{verify\_gradient.sh} for
+the arithmetic, including eight Lean results on local
+inequalities. The geometric and asymptotic steps are
+written arguments.
+
+For odd $m$, two sites differing by a nonzero element of
+order two give a progression with coincident endpoints.
+Perturbing it needs a common direction in which the two
+projected levels can both be increased. Separate directions
+pointing into opposite half-spaces would not suffice.
+The main issue is getting this common direction on a large
+enough set even for a nonsmooth $f$. We first prove a
+packing estimate for the gradients of a smooth approximation,
+with no bound on its second derivatives.
+
+\subsection{Local gradients in few dimensions}
+
+Write $K=[0,1]^d$ and use Euclidean distances and volumes
+unless specified otherwise. Let $g$ be smooth and convex
+on $\mathbb R^d$ with $\|\nabla g\|_1\le M$ on $K$, $M\ge1$.
+For $0<R<1$ let
+\[
+     G(x)=\{\nabla g(y): y\in K,\ \|y-x\|_\infty\le R\}.
+\]
+For $1\le k\le d$, call $x$ exceptional if there exist
+$p_1,\ldots,p_k\in G(x)$ such that, writing
+$p_0=\nabla g(x)$, each $p_i-p_0$ has distance at least
+$\delta_0>0$ from the span of the preceding differences.
+The exceptional set is measurable. Indeed membership can
+be tested by existence of a tuple in compact sets, using
+the distance inequalities for every linear combination
+of preceding differences.
+
+\begin{lemma}\label{geom:gradientpacking}
+The measure of the exceptional set is at most
+\[
+               35^d\,2^k k!\,(M\sqrt R/\delta_0)^k .
+\]
+Elsewhere $G(x)$ lies within distance $\delta_0$ of a
+linear space of dimension at most $k$.
+\end{lemma}
+\begin{proof}
+The last assertion follows by taking a maximal such list
+and adjoining $p_0$ to its differences.
+For $u\in\mathbb R^d$, let $P(u)$ be the unique minimizer of
+\[
+                  g(z)+(M/2)\|z-u\|_2^2 .
+\]
+Existence follows from an affine lower bound for $g$.
+The equation $MP(u)+\nabla g(P(u))=Mu$ and gradient
+monotonicity show that $P$ is $1$-Lipschitz.
+
+If $p\in\operatorname{conv}G(x)$ then for all $z$,
+\[
+        g(z)\ge g(x)+p\cdot(z-x)-2MR .
+\]
+For a single gradient this is the supporting plane bound
+and the Lipschitz estimate on $K$. Average to obtain the
+general case. Comparing the minimum for $u=x+p/M$ with
+the value at $x$ and expanding the square gives
+$\|P(u)-x\|_2\le 2\sqrt R$.
+
+For each exceptional $x$, the simplex
+$x+M^{-1}\operatorname{conv}\{p_0,\ldots,p_k\}$
+has $k$-dimensional volume at least
+$(\delta_0/M)^k/k!$. Thicken it by a ball of radius
+$\sqrt R$ in the orthogonal complement to its direction
+space. Its entire thickening maps by $P$ into the
+$3\sqrt R$ ball at $x$, and lies in $[-2,3]^d$.
+Take a maximal $7\sqrt R$-separated collection of exceptional
+sites. Their thickenings are disjoint and the balls of
+radius $7\sqrt R$ at the selected sites cover the
+exceptional set. For $V_j$ the volume of the unit ball in
+dimension $j$ with $V_0=1$, its measure is at most
+\[
+ 5^d\frac{V_d(7\sqrt R)^d k!}
+             {(\delta_0/M)^k V_{d-k}(\sqrt R)^{d-k}} .
+\]
+Use $V_d\le2^kV_{d-k}$ by projection.
+\end{proof}
+
+\subsection{A shared increasing direction}
+
+Let $L=\log N$. As in the reduction of (T30) in the
+offline report, it suffices to work on a subsequence with
+\[
+ \log(1/\beta)=O(\sqrt L),\qquad d\asymp\sqrt L,\qquad
+                   D+\log(m\Lambda)=o(d).
+\]
+The two excluded dimension regimes in that reduction use
+only the old small-box argument and the old odd-prime bound,
+valid for arbitrary folding. Clip $I$ to the range of $f$
+and call its length $W$. The line-section inequality of
+(T27) gives $W\ge\beta^2/(4d)$.
+
+Use the enlarged set $H^+$ of (T31), allowing any rational
+radii with product at least $e^{-(D+2)d}$ and the closed
+box in the interior of the support chart. Set
+\[
+ \begin{gathered}
+  \delta=(D/d)^{1/4},\qquad s=e^{-(D+2)/\delta},\qquad
+  n=\lfloor(1-\delta)d\rfloor,\qquad M=\Lambda+6,\\
+  u=\sqrt{d(1+\log(dM/s))},\quad
+  R=e^{-u},\quad k=\lceil100d/u\rceil,\\
+  c=\frac1{100d^4},\quad
+  \mathcal R=\frac{R}{100d},\quad
+  \sigma=\frac c4,\qquad
+  \epsilon_0=\frac{\sigma\mathcal R}{1000}.
+ \end{gathered}
+\]
+Then $\log(dM/s)=o(u)$, $u=o(d)$ and $R=o(s)$.
+The positive quantities here and their reciprocals are
+$\exp(o(d))$ or smaller. Put $\omega=\min(W,\epsilon_0)$,
+so $\log(1/\omega)=O(d)$.
+
+Take a smooth strongly convex approximation $g$ on
+$\mathbb R^d$ with $g-\|\cdot\|_2^2/d$ convex,
+$\|\nabla g\|_1\le M$ on $K$, and
+$|g-f|\le\omega/100$ there. To construct it, extend
+$f-\|\cdot\|_2^2/d$ by the supremum of its supporting
+planes at interior points. Their slopes have $\ell^1$
+norm at most $\Lambda+2$, giving equality on the closed
+cube by continuity. Restore the quadratic and convolve
+with a smooth probability density supported in a
+sufficiently small ball. On $[-1,2]^d$ before smoothing,
+the added gradient has $\ell^1$ norm at most four.
+The error can thus be made as small as required.
+
+\begin{lemma}\label{geom:gradientcommon}
+Suppose a measurable part of $H^+$ has mass at least
+$e^{-2d}$. On a fraction $\exp(-o(d))$ of that part one
+can use a single set $J$ of $n$ coordinates with assigned
+radii at least $s$, and a single vector $v$ supported on $J$,
+$\|v\|_2\le3\sqrt d$, such that for all its sites with
+projected coordinate $y$,
+\begin{equation}\label{geom:direction}
+                 p\cdot v\ge c\quad(p\in G(y)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use a first qualifying vector of rational radii at each
+site. At most $\delta d$ radii are below $s$.
+Since $\binom dn=\exp(o(d))$, pass to a single $J$
+at the stated fractional cost.
+Discard the projected exceptional set of
+Lemma~\ref{geom:gradientpacking} with $\delta_0=c$.
+Its mass under $z\mapsto y$ is at most
+\[
+ \exp\big(d\log35-ku/2+O(k\log(dM))\big)< e^{-40d}
+\]
+for large $d$, since this projection preserves uniform
+measure. Also discard $y$ with $f(y)$ less than $1/d$
+above its minimum on fixing the coordinates off $J$.
+On each such section strong convexity confines the
+discarded part to a ball of radius one about the
+minimizer. Its volume is at most $(2\pi e/n)^{n/2}$.
+Both discards are negligible.
+
+Write $y_*$ for this sectional minimizer. The unit vector
+$e_y=(y-y_*)/\|y-y_*\|_2$ is supported on $J$.
+The same plane estimate as in the packing lemma gives
+\[
+      p\cdot e_y\ge
+      \frac{1/d-2\omega/100-2MR}{\sqrt d}
+          \ge\frac1{2d^{3/2}}
+                  \quad (p\in G(y)).
+\]
+The projections of all $p\in G(y)$ on $J$ are within $c$
+of a space $E$ of dimension at most $k$, by projecting
+the space of Lemma~\ref{geom:gradientpacking}.
+Choose $v$ as a standard Gaussian on the coordinates $J$.
+With probability at least $\exp(-O(k\log(dM)))=\exp(-o(d))$
+we have
+\[
+ \|\operatorname{proj}_E(v-e_y)\|_2\le 1/(10d^3M),
+                      \qquad \|v\|_2\le3\sqrt d .
+\]
+Indeed use a cube inscribed in the indicated ball on $E$,
+where the Gaussian density is at least
+$e^{-2}(2\pi)^{-\dim E/2}$, and a bound $2\sqrt d$
+on the norm in the independently sampled complement
+by the second moment. On this event
+\[
+  p\cdot v\ge 1/(2d^{3/2})-1/(10d^3)-c(3\sqrt d+1)\ge c .
+\]
+Averaging over $v$ proves the lemma. The event
+\eqref{geom:direction} is measurable by continuity of the
+gradient and compactness, and the proof does not require
+making measurable choices of the spaces $E$.
+\end{proof}
+
+\subsection{Correcting three levels with a repeated endpoint}
+
+Use the notation $b=\log 2$ for odd $m$, and
+$b=\log(1/0.833845)$ for twice an odd integer.
+We prove the stronger version of (T31)
+\begin{equation}\label{geom:gradient31}
+ \mu\big(H^+\cap\{|F-t|\le\epsilon_0\}\big)
+                  \le \exp(-bd+o(d)),\qquad t\in I,
+\end{equation}
+uniformly in $t$. Suppose instead that the mass exceeds
+$\exp((-b+\epsilon)d)$ for some fixed $\epsilon>0$ along
+a subsequence. Apply Lemma~\ref{geom:gradientcommon}.
+In the remaining set choose a physical progression
+$z+ih$ for $i=-1,0,1$ with step supported on $J$, as follows.
+\begin{itemize}
+\item If $m$ is odd, take $q=2$. The remaining mass exceeds
+$2^{-n}$, so a translate of the $q$-grid on $J$ contains
+two distinct such sites by averaging. Use one as the
+center and the other as both endpoints.
+\item If $m$ is twice an odd integer, take a power of two
+$q\in[d,2d]$. The mass exceeds $B_q^n$, using $B_q$ from
+Corollary~\ref{geom:noisyrank} and $n=d-o(d)$. Some
+translated grid on $J$ therefore has a progression with
+distinct physical endpoints, by the finite bound in
+Theorem~\ref{geom:dyadic} applied to the zero potential.
+Thus $2h\ne0$.
+\end{itemize}
+In both cases $mh\ne0$ on this grid. Write $y_i$ for the
+three projected sites. The two chords
+$a_i=y_i-y_0$, $i=-1,1$, are supported on $J$ and
+$\|a_i\|_2\ge1/q$. They may be identical.
+For $p_i\in G(y_i)$ and $p_0\in G(y_0)$,
+\[
+       p_i\cdot a_i\ge c,\qquad p_0\cdot a_i\le -c .
+\]
+Indeed the strong supporting plane inequality at a
+perturbation of one endpoint, evaluated at the other
+original site, gives in either orientation at least
+\[
+        1/(4q^2d)-2\epsilon_0-2\omega/100-2MR\ge c,
+\]
+since the distance remains at least $1/(2q)$.
+
+Let $A$ have columns $a_{-1},a_1,v$. In each coordinate
+$l$ use the minimum $r_l$ of the three assigned radii.
+Thus $\prod_l r_l\ge e^{-3(D+2)d}$. Put
+$\tau=\epsilon_0/(10M)$. For arbitrary $a',b'$ with
+$|a'_l|,|b'_l|\le\tau r_l$ and
+$\theta=(\alpha,\gamma)\in[-\mathcal R,\mathcal R]^6$
+define
+\[
+    Y_i(\theta)=y_i+a'+ib'+A(\alpha+i\gamma),
+       \qquad \mathcal G(\theta)=(g(Y_i(\theta)))_{i=-1,0,1}.
+\]
+All these points remain inside the assigned boxes.
+On $J$ the sup displacement is at most
+$2\tau+18\sqrt d\,\mathcal R<R<s$, and off $J$ it is at
+most $2\tau r_l<R$.
+
+For every unit vector $\lambda\in\mathbb R^3$ we have
+\begin{equation}\label{geom:gradient28}
+              \|(D\mathcal G)^{\mathsf T}\lambda\|_2\ge\sigma .
+\end{equation}
+Put $t_{\pm1}=\lambda_{\pm1}$, $t_0=-\lambda_0/2$,
+$u_i=t_i A^{\mathsf T}\nabla g(Y_i)$.
+If the left side is $B$, its two vector components
+$u_{-1}+u_1-2u_0$ and $u_1-u_{-1}$ give
+$\|u_i-u_0\|_2\le B$ for either endpoint.
+For $t_i,t_0$ of the same weak sign, use the component
+of the $i$th chord. For opposite signs use the common
+component from \eqref{geom:direction}. In either case
+$B\ge c(|t_i|+|t_0|)$. Since
+$1\le\sqrt6\max_i|t_i|$, this proves
+\eqref{geom:gradient28}. This step allows $y_{-1}=y_1$.
+
+Take an interval of length $\omega$ inside $I$ containing
+$t$ and let $T$ be the constant three-vector at its
+midpoint. At $\theta=0$ the residual has norm at most
+$\sqrt3(\epsilon_0+\omega/2+\omega/100+2M\tau)
+ <\sigma\mathcal R/4$.
+Minimize
+\[
+       \|\mathcal G(\theta)-T\|_2+(\sigma/2)\|\theta\|_2
+\]
+on the closed Euclidean ball of radius $\mathcal R$.
+A minimizer has norm below $\mathcal R/2$, and its first
+term vanishes by \eqref{geom:gradient28}. Otherwise moving
+opposite the gradient of that term decreases it faster
+than the penalty can increase. Within sup distance
+$\rho=\omega/(1000dM)$ of this minimizer the three
+original $f$ values lie inside the chosen interval, since
+$18\sqrt d\,M\rho+\omega/100<\omega/2$.
+
+Finally choose $a',b',\theta$ independently uniformly
+in their respective boxes. The physical center and step
+are $z+(a'+A\alpha)/m$ and $h+(b'+A\gamma)/m$.
+For each fixed $a',b'$ the probability that their three
+sites all lie in $S$ is at least $(\rho/\mathcal R)^6$.
+For fixed $\theta$ their joint density is at most
+$(m/(2\tau))^{2d}\exp(6(D+2)d)$, by the products of the
+radii. Thus
+\[
+ Q(S)\ge(\rho/\mathcal R)^6(2\tau/m)^{2d}
+                     \exp(-6(D+2)d)=\exp(-o(d^2)).
+\]
+This contradicts the hypothesis and proves
+\eqref{geom:gradient31}.
+
+\subsection{The coefficient and sharpness}
+
+For clarity we state precisely the remaining use of (T30).
+Its paragraphs on separation from the ends of $I$, contacts
+with inner balls, and packing center and step pairs use
+(T31) with a constant $b_*$ and
+$\log(1/\epsilon_0)=o(d)$. With \eqref{geom:gradient31}
+these arguments apply with $b$ in place of $b_*$.
+In detail, covering $I$ first gives $\beta\le e^{-bd+o(d)}$.
+For $0<\epsilon<b$ put
+$\xi=\beta\exp((b-\epsilon)d)$ and
+$h_0=\epsilon_0/(2\Lambda)$.
+The tile estimate for each end of $I$ bounds the
+corresponding mass within $\xi$ by
+\[
+ \binom dn\left((100\pi e/n)^{n/2}
+       +\frac{8d^2\xi}{h_0s^2}\exp(-bd+o(d))\right)=o(\beta).
+\]
+The contact and packing estimates of (T30) therefore give
+$L\le(d/2)\log(1/\xi)+o(d^2)$, since their net exponent
+on $\xi/(100\Lambda)$ is $d/2+o(d)$.
+Consequently
+\[
+      \log(1/\beta)\ge(b-\epsilon)d+2L/d-o(d)
+                      \ge\sqrt{8(b-\epsilon)L}-o(\sqrt L).
+\]
+Letting $\epsilon$ decrease to zero proves both lower
+bounds in Theorem~\ref{geom:gradientbound}.
+
+To see sharpness for odd $m$, one may take $m=1$,
+$d=\lfloor\sqrt{2L/\log2}\rfloor$,
+$H_0=[0,1/2)^d$, $f(y)=\|y\|_2^2/d$ and
+$W=\exp(-2L/d)$. The core $[1/d,1/2-1/d]^d$
+has admissible radii $1/(2d)$ for $D=\log(2d)$.
+Pigeonhole its values in intervals of length $W$ on
+$[0,1/4]$. Some interval captures mass
+$\beta\ge(1/2-2/d)^d/(1+1/(4W))$.
+On a progression in this slab the projected midpoint
+is real by the half-cube constraint. The two endpoints
+are each within Euclidean distance $\sqrt{dW}$ of its
+center. Thus
+\[
+ Q(S)\le(2\sqrt{dW})^d=\exp(-L+O(d\log d)),
+ \qquad
+ \log(1/\beta)\le d\log2+2L/d+O(1).
+\]
+This example also works on taking all the charts with
+the same support when $m$ is any fixed odd integer.
+The obstruction concerns this common strongly convex
+function and the stated first-moment test. It places
+no such restriction on general midpoint potentials,
+including the signed construction.

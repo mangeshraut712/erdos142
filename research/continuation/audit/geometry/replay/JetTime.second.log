@@ -1,0 +1,14 @@
+JetTime.lean:26:9: error: unsolved goals
+case zero
+p : ℕ
+hp : Fact (Nat.Prime p)
+x y : ℕ
+h : ∀ i < 0, x.choose (p ^ i) ≡ y.choose (p ^ i) [MOD p]
+⊢ x % 1 = y % 1
+'JetTime.digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetTime.recover_residue' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'JetTime.probe_modulus_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetTime.separate' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'JetTime.ten_sites' depends on axioms: [propext, Quot.sound]
+'JetTime.digit_separation_two' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'JetTime.grid_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]

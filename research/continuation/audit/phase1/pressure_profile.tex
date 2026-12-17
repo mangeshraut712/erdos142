@@ -1,0 +1,223 @@
+\section{Absolute dispersion at the unweighted penalty maximum}
+\label{ph:pressure}
+Put $[N]=\{0,\ldots,N-1\}$ and fix $k\ge3$. Let $e(B)$ count
+its increasing arithmetic progressions of length $k$ with
+positive step, and let $r=r_k(N)$ be the independence number.
+For real $H>0$ use the unweighted statistic
+\[
+ C_H(N)=\max_{B\subseteq[N]}\left(|B|-\frac{e(B)}{H}\right),
+ \qquad L_H=\log(N/C_H(N)).
+\]
+It is useful to let $H$ vary with $N$ arbitrarily. The largest
+degree of any maximizer is at most $H$. By considering a single
+addition, the number of edges created at each omitted vertex is
+at least $H$. In an inclusion-minimal maximizer the first inequality
+is strict, and in an inclusion-maximal one the second is strict.
+
+\paragraph{The reduction used here.}
+Take $h=k-1$, $b=\lceil\log_2(2N)\rceil$, $G=b^{4h}$ and
+$H=2^kG$. The criterion for $C_H$ in the unweighted estimator
+argument identifies
+\begin{equation}\label{ph:pressure-target}
+ \liminf_{N\to\infty}
+ \min_{\substack{B\subseteq[N]\\ |B|=\lceil(1+\eta)r\rceil}}
+          \frac{e(B)}{rG}\ \ge\ 2^k\eta
+     \qquad(0<\eta\le1)
+\end{equation}
+with $C_H(N)/r\to1$. We recall the short verification since the
+normalization matters. Testing any such subset proves necessity.
+If $C_H(N)\ge(1+\xi)r$ along a subsequence with $\xi>0$, choose
+a maximizer $B$ and pass to $|B|/r\to y\in[1+\xi,\infty]$.
+A uniform subset of size $\lceil(1+\eta)r\rceil$ for
+$0<\eta<y-1$ has expected edge count divided by $Hr$ at most
+\[
+        (1+\eta+o(1))^k
+               \frac{|B|/r-1-\xi}{(|B|/r)^k}.
+\]
+For $y=\infty$ this tends to zero. For finite $y$ use that
+$(z-1)/z^k$ is maximized for $z\ge1$ at $1+1/h$, taking $\eta$
+equal to $1/h$ if possible or just below $y-1$ otherwise.
+This contradicts \eqref{ph:pressure-target}. In particular any
+failure gives a sequence of maximizers with a fixed relative gap.
+This reduction, already available for the unweighted score, is
+independent of the dispersion argument below.
+
+\subsection{A projection retaining an arbitrary degree bound}
+
+Write $\gamma=1/\lceil\log_2 k\rceil$. We use the elementary
+sphere estimate $\log(q/r_k(q))\ll_k(1+\log q)^\gamma$.
+Here and below the constants are independent of $H$.
+
+\begin{theorem}\label{ph:pressdisp}
+Let $Y\subseteq[N]$ have maximum induced degree at most $H$ and
+let $\varnothing\ne T\subseteq Y$. Put $M=|T+T|$ in the integers.
+For every positive integer $q$ with $(2q-1)5M\le N$ one has
+\begin{equation}\label{ph:pressfinite}
+           C_H(N)\ge \tfrac12(1-1/k)|T|\,r_k(q).
+\end{equation}
+If $\mu$ is a probability supported on $Y$ with
+$\max_x\mu(x)\le e^a/C_H(N)$, $a\ge0$, then for every
+$S$ with $\mu(S)\ge w>0$,
+\begin{equation}\label{ph:pressprofile}
+ \log N\le\log(|S+S|/w)+a+
+             O_k\big((1+a+\log(1/w))^\gamma\big).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Apply the circle projection with $s=5M$ bins to $T$. We check
+explicitly the required property of the map in the presence of
+old progressions. With $u,v$ independent uniform circle elements put
+\[
+ j_x=\lfloor s\{ux+v\}\rfloor,\qquad w_x=s\{ux+v\}-j_x .
+\]
+Delete one site per collision of bins, costing in expectation at
+most $\binom{|T|}{2}/s$ by pairwise independence. Also delete $y$
+whenever some $z\in T+T$, $z\ne2y$, satisfies
+\[
+       su(z-2y)\bmod s\ \in[-2w_y,2-2w_y)\bmod s.
+\]
+This costs at most $2|T|(M-1)/s$ in expectation by independence
+of $u,w_y$. The total is at most $|T|/2$ using $|T|\le M$.
+For any surviving arithmetic triple of bins the two source
+endpoints have sum twice the middle source site, since otherwise
+the displayed deletion would apply. Consequently every surviving
+progression of bins lifts in order to an original progression,
+up to reversal. Distinct progressions lift to distinct edges.
+In particular some projected set $U\subseteq[s]$ has size at least
+$|T|/2$ and maximum degree at most $H$.
+
+Take a free $A\subseteq[q]$ of size $r_k(q)$. In $U+2sA$
+the second differences in the first coordinate must vanish
+separately on every progression by reduction modulo $2s$. Hence
+all the high digits coincide and the maximum degree remains at
+most $H$. This set lies in $[(2q-1)s]$ and its edge count is at
+most $H|U||A|/k$ by summing degrees. This proves
+\eqref{ph:pressfinite}.
+
+For \eqref{ph:pressprofile} take $T=S\cap Y$ and
+$q=\lfloor N/(10M)\rfloor$. The case $q=0$ is immediate.
+Otherwise $|T|\ge w e^{-a}C_H(N)$, whence
+$r_k(q)\le 2k e^a/((k-1)w)$. The sphere estimate first gives
+$\log q=O_k(1+a+\log(1/w))$ by absorption, then
+$\log q\le a+\log(1/w)+O_k((1+a+\log(1/w))^\gamma)$
+by substitution. Use $N<10M(q+1)$ to conclude.
+\end{proof}
+
+\paragraph{A version for arbitrary average degree.}
+For every nonempty $V\subseteq[N]$ of size $n$, writing
+$D=e(V)/n$, one has
+\begin{equation}\label{ph:presslarge}
+ n\le C_H(N)\exp\big(O_k((1+\log^+(D/H))^\gamma)\big)
+\end{equation}
+with $\log^+0=0$. Take $m=\lceil1+2kD/H\rceil$ and a free
+alphabet $A\subseteq[m]$ of size $r_k(m)$. Select $x\in V$
+when $\{ux+v\}\in(A+[0,1/2))/(2m)$. The site probability is
+$p=r_k(m)/(4m)$. Every surviving edge has a single label by
+taking second differences, since each rounding error in such a
+difference has magnitude strictly below one. Two distinct sites
+have independent images, so the probability of retaining any
+given edge is at most $p/(4m)$. Delete vertices of degree above
+$H$ until none remain. At most the retained edge count divided
+by $H$ deletions are necessary. The expected number remaining
+is at least $pn(1-D/(4mH))\ge pn/2$, proving
+\eqref{ph:presslarge} by the sphere estimate and the degree sum.
+
+The same procedure applied to any $T\subseteq V$ with
+$|T|\ge w n e^{-a}$ produces $U\subseteq T$ of maximum degree
+at most $H$ with
+\[
+  |U|\ge w n e^{-a}\exp\big(-O_k(
+        (1+\log^+(D/H)+a+\log(1/w))^\gamma)\big).
+\]
+In the proof of \eqref{ph:pressprofile} use this $U$ to get,
+for $\mu$ supported on $V$ with $\max\mu\le e^a/n$,
+\begin{align}
+ J_H&=1+a+\log^+(C_H(N)/n)+(\log^+(D/H))^\gamma,\notag\\
+ \log N&\le \log(|S+S|/w)
+             +O_k\big(J_H+(\log(1/w))^\gamma\big)
+                 \qquad(\mu(S)\ge w>0).           \label{ph:pressJ}
+\end{align}
+For a maximizer the direct estimate \eqref{ph:pressprofile}
+has the sharper displayed coefficient of $a$.
+
+\subsection{Consequences for a possible failure of the profile}
+
+For every maximizer $B$ one has
+$C_H(N)\le |B|\le k C_H(N)/(k-1)$. On each such set, for every
+probability of atom at most $e^a/|B|$, the atom and sumset
+hypotheses in the finite paired frequency estimate hold with
+$L=L_H$ and $J=1+a$. This removes any dependence of $J$ on the
+size of the degree bound. To see the character gap directly on
+a prime cycle $2N\le P\le8N$, the inverse image in $B$ of an
+arc of length $\epsilon$ at a nonzero character has sumset of
+size at most $2\epsilon P+1$. Integer sums are injective modulo
+$P$. By \eqref{ph:pressprofile}, for $a$ bounded and $N$ large,
+an arc of sufficiently small fixed width cannot capture half
+the probability. Thus every nontrivial Fourier modulus is
+at most $1-c_{k,a}$, by an arc about the mean direction.
+
+In particular put $\kappa=1/\log_2(4/3)$. At fixed $a$,
+independent summands with these laws, including mixtures of their
+invertible affine images, satisfy
+\begin{equation}\label{ph:pressmix}
+ \max_x\left|P\Pr\left(\sum_{i=1}^s X_i=x\right)-1\right|
+ \le e^{-c_{k,a}s},\qquad
+          s\ge C_{k,a}\big(\log(2+L_H)\big)^\kappa .
+\end{equation}
+Here we used the pointwise conclusion of the finite paired
+frequency estimate. For arbitrary inputs as in
+\eqref{ph:pressJ} the corresponding atom bound is
+$N\max\mu\le e^{L_H+J_H}$, so that estimate applies with
+$J=J_H$ and the same $L_H$.
+
+More precisely, failure of \eqref{ph:pressure-target} yields,
+on a subsequence and for some fixed $\xi>0$, either of the
+following alternatives.
+\begin{enumerate}
+\item Some $T$ with $0<T\le H$ has a maximizer $B$ with
+$|B|\ge(1+\xi)r$ and $e(B)=o(T|B|)$. Deleting $o(|B|)$ sites
+gives a set of maximum degree $o(T)$. The profile and mixing
+above apply with $H$ replaced by $T$ on the original maximizer
+and every fixed positive fraction of it.
+\item At $T=H$ a maximizer $B$ has $C_H(N)\ge(1+\xi)r$,
+$|B|=O_{k,\xi}(r)$ and $e(B)\gg H|B|$. At every one of the $k$
+positions the site law on a uniformly random edge has largest
+atom $O(1/|B|)$. The same is true after retaining an arbitrary
+fixed positive fraction of the edges. All these laws satisfy
+\eqref{ph:pressprofile} and \eqref{ph:pressmix} with constants
+allowed to depend on the fraction and the lower bound for
+$e(B)/(H|B|)$.
+\end{enumerate}
+
+Indeed start at $C_H(N)\ge(1+2\xi)r$. If $C_H(N)/r$ is
+bounded along a subsequence, take $T=H$ and split according to
+whether $e(B)/(H|B|)$ tends to zero or is bounded below after
+further passage. Decreasing $\xi$ if necessary makes
+$C_H(N)\le r/\xi$ on this subsequence. In the first case delete
+the vertices of degree exceeding $T\sqrt{e(B)/(T|B|)}$, using
+the degree sum and omitting this deletion if $e(B)=0$.
+In the second case use the bound $H$ on each induced degree.
+
+For $C_H(N)/r\to\infty$, choose $\tau\to\infty$ sufficiently
+slowly with $\tau=o(\log H)$ and
+$\tau^\gamma=o(\log(C_H(N)/r))$. Applying
+\eqref{ph:presslarge} to an $H$-maximizer with the smaller
+penalty scale $H e^{-\tau}$ gives
+\[
+ 0\le \log C_H(N)-\log C_{H e^{-\tau}}(N)\ll_k (1+\tau)^\gamma .
+\]
+Consequently $C_{H e^{-\tau}}(N)/r\to\infty$.
+Take $\tau$ integral. Telescoping gives some $T=H e^{-i}$,
+$1\le i\le \tau$, with $C_{eT}(N)/C_T(N)\le
+\exp(O_k(\tau^{\gamma-1}))$, where $e=\exp(1)$ in the
+subscript. Testing a $T$-maximizer $B$ at scale $eT$ gives
+\[
+      (1-e^{-1})e(B)/T\le C_{eT}(N)-C_T(N)
+                    \ll_k \tau^{\gamma-1}|B|.
+\]
+This gives the first alternative.
+
+This is a reduction to a smaller class of possible failures.
+Neither absolute dispersion nor the control of long sums in
+\eqref{ph:pressmix} excludes such a maximizer.

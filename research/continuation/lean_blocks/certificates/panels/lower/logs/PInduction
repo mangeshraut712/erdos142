@@ -1,0 +1,6 @@
+checking PInduction
+'Signed.Lower.allHighPaid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Lower.positiveFromEnvelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.Lower.rateFromBounds {H : Shape} (panel : PanelTarget) (cash : CellTarget) (ret : Retained) (e : Envelope H)
+  (m : ℕ) (hm : 2 ≤ m) : ∀ᶠ (d : ℕ) in atTop, ∃ A, Good A ∧ (562123 / 1000000 * ↑m) ^ d ≤ ↑A.card
+'Signed.Lower.rateFromBounds' depends on axioms: [propext, Classical.choice, Quot.sound]

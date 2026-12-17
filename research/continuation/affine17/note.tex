@@ -1,0 +1,325 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\calP}{\mathcal P}
+\title{Prime divisors and the interval score}
+\author{Private research note for review}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope.} We bound every reconstructed score by a weighted
+average of ranks of shorter intervals. We derive a restriction on the steps
+of a counterexample when that average is small. We also determine a sharp
+limit of a method that counts surviving edges of affine restrictions.
+The all-length comparison with the ambient rank remains open.
+
+Use $[N]=\{0,\ldots,N-1\}$, fix $k\ge3$, and put $h=k-1$,
+$X=\log N$, $b=\lceil\log_2(2N)\rceil$, $H=2^k b^{4h}$ and $a=4h+1$.
+Write $r=r_k(N)$ for the maximum size without an increasing $k$-term
+progression. For a subset $B$ let $e(B)$ count these progressions once.
+For weights in the unit cube put
+\[
+ S(w)=\sum_i w_i-\frac1H\sum_F\prod_{i\in F}w_i,\qquad
+ C=\max_B (|B|-e(B)/H).
+\]
+Independent rounding gives $S(w)\le C$ and $C\ge r$. The previous
+short-list construction (product17, equation (3)) proves that its
+best final score $A_N$ satisfies $A_N/C\to1$. Thus the disputed
+asymptotic upper bound is equivalent to $C/r\to1$. The upper bounds
+below apply to all final trials without invoking the reconstruction proof.
+
+For primes $p\le N$, write $N=jp+s$, $0\le s<p$, and define
+\[
+ R_p=(p-s)r_k(j)+s r_k(j+1).
+\]
+This is the sum of the ranks of the residue classes. For a nonempty
+prime family $\calP$ write $W=\sum_{p\in\calP}\log p$,
+$\overline R=W^{-1}\sum_{p\in\calP}R_p\log p$. The ranks are used in
+the analysis only. For $0<\rho\le1$ define
+\[
+ f(d)=\int_0^1(1-u^h)^d\,du,\qquad
+ A(\rho)=\min_{\substack{d\ge1\ {\rm integer}\\f(d)<\rho}}
+      \frac{\rho d}{k(\rho-f(d))}.
+\]
+Our finite bound, including endpoints, is
+\begin{equation}\label{bound}
+ W\ge HX/A(\rho)\quad\Longrightarrow\quad
+ S(w)\le C\le\overline R/\rho .
+\end{equation}
+
+\newpage
+\section*{A degree correction inside residue classes}
+At $\rho=1$ we have $A=1$. For $0<\rho<1$, $A>\rho^{-h}$.
+Indeed $f(d)\to0$ by dominated convergence, and the displayed ratio
+exceeds $d/k$, so the minimum exists. Bernoulli's inequality integrated
+up to $\rho$ gives $f(d)\ge \rho-d\rho^k/k$, strictly for $\rho<1$
+by the remaining positive integral. Moreover
+\[
+ A(\rho)=\frac{\rho}{k\rho-k+1}\qquad
+ \left(1-\frac1{2k-1}\le\rho\le1\right).
+\]
+The successive differences of $f$ are nondecreasing by the integrand.
+Thus $f(d)\ge f(1)+(d-1)(f(2)-f(1))$ for $d\ge1$.
+Since $2f(1)-f(2)=1-1/(2k-1)$, in this range
+$f(d)\ge\rho-d(\rho-f(1))$. Degree one attains equality and degree
+two ties at the left endpoint.
+
+In any finite $k$-uniform hypergraph assign independent uniform
+priorities in $[0,1]$. Discard the last site of each edge. Conditional
+on a site's priority $u$, its survival events for the incident edges
+are increasing in the other priorities. Their intersection has
+probability at least the product $(1-u^h)^d$ at degree $d$.
+Indeed the events depend only on independent indicators for priorities
+above $u$; conditioning on one indicator and using the nonnegative
+covariance of two increasing functions of a bit proves the product
+bound by induction. The remaining set is free almost surely.
+Summing $f(d)\ge\rho-\rho d/(kA(\rho))$ (also valid for $d=0$)
+bounds its expected size below.
+
+Take $B$ with $m$ sites and $e$ edges. Let $e_p$ count its edges whose
+step is divisible by $p$. These are precisely the edges internal to
+the residue classes. A free subset for these edges has size at most $R_p$,
+since division by $p$ after translation preserves progressions.
+Thus $R_p\ge \rho m-\rho e_p/A(\rho)$. Since a positive step is at most
+$N-1$, unique factorization gives $\sum_p e_p\log p\le Xe$.
+Consequently
+\[
+ \overline R\ge \rho(m-e/H)+
+ \rho e\left(1/H-X/(WA(\rho))\right),
+\]
+which proves \eqref{bound}. For example at $k=3$, $\rho=9/10$
+requires $W/(HX)\ge7/9$, below the $81/100$ sufficient by plain
+thinning and deletion. Indeed thinning at rate $\rho$ gives only
+$R_p\ge\rho m-\rho^k e_p$. The improvement is at fixed tolerance.
+It does not give $\overline R\sim r$.
+
+\newpage
+\section*{Steps forced by a hypothetical failure}
+Suppose on an unbounded sequence $C\ge(1+\delta)r$ with fixed
+$\delta>0$. Choose a smallest maximizing $B$. Then $e>0$ and all
+degrees are below $H$, since deleting a site of degree at least $H$
+would preserve or improve the score. Put $\rho=(1+\delta/2)/(1+\delta)$,
+$A=A(\rho)$. Suppose there are prime families with
+\[
+ \max\calP\le X^{a+o(1)},\qquad W\ge c HX,\qquad
+ \overline R\le(1+\delta/2)r
+\]
+for fixed $c>0$. This is a conditional branch. Without such a family
+there is a drop in density as measured by the corresponding average.
+
+The preceding proof gives $c\le1/A$ and $e\ge c\delta Hr/2$
+(the latter by $R_p\ge m-e_p$). For each prime, delete all sites
+of internal degree at least $D$ in its residue graph, costing at
+most $ke_p/D$. Let $\ell_p$ count edges remaining. Applying the
+priority argument afterwards gives
+\[
+ R_p\ge\rho(m-ke_p/D)-\rho\ell_p/A,\qquad
+ \sum_{p\in\calP}\ell_p\log p
+ \ge A(W/H-kX/D)e .
+\]
+Here we used $\overline R\le \rho C$. Put $D=\lceil\log X\rceil$.
+Each edge contributes at most $X$ to the sum. At least $e/D$ edges
+therefore contribute at least $(Ac-(Ak+1)/D)X$ each, eventually.
+For each such edge the contributing primes divide its step and
+all its sites have internal degree below $D$ for those primes.
+Greedy selection gives at least $e/(DkH)$ disjoint edges of this type.
+
+There are at most $N^{1-Ac/a+o(1)}$ possible steps for these edges.
+Indeed each has a squarefree divisor composed of the indicated primes
+of size at least $N^{Ac-o(1)}$. For fixed $0<z<1/a$, summing the
+multiples of these divisors gives the upper bound
+\[
+ N^{1-z(Ac-o(1))}\prod_{p\in\calP}(1+p^{z-1}).
+\]
+The logarithm of the product is at most
+$\sum_{j\le X^{a+o(1)}}j^{z-1}=o(X)$. Take a limsup before letting
+$z$ increase to $1/a$. Since $r=N^{1-o(1)}$, one step occurs in
+at least $N^{Ac/a-o(1)}$ disjoint progressions of the matching.
+We use the elementary digit lower bound
+$r_k(n)\ge n\exp(-O(\sqrt{\log(2n)}))$ proved in the local
+small-sets paper. No contradiction from this multiplicity is known.
+
+\newpage
+\section*{How far counting surviving edges can go}
+Let $Q\asymp X^a$ be real, $M=\lceil N/Q\rceil$,
+$\theta(y)=\sum_{p\le y}\log p$ over primes. Consider any
+nonnegative weights $v_I$ on arithmetic progressions $I$ of length
+at least $M$ inside $[N]$ with $\sum_{I\ni x}v_I\ge1$ for every site.
+For an edge $F$ its exposure is $\sum_{I\supseteq F}v_I$.
+The minimum possible maximum exposure is
+\begin{equation}\label{minimax}
+ (1+o(1))X/\theta(Q).
+\end{equation}
+In fact the lower bound holds for the average over the induced edges
+of one integer set $B$ independent of the weights, with
+\[
+ |B|\ge r\exp(-O_k(\sqrt{\log X})),\qquad
+ \Delta(B)<H,\qquad
+ |B|-e(B)/H=(1-1/(2h)+o(1))|B|.
+\]
+Here and below constants may also depend on the comparison constants
+in $Q\asymp X^a$. This size is $N^{1-o(1)}$, but the loss relative to
+$r$ is material.
+
+For the upper bound take all the residue partitions for primes
+$p\le U=\lfloor N/M\rfloor$, weighted by $\log p/\theta(U)$.
+Every part has length at least $M$. Each edge survives precisely
+for primes dividing its step. This bounds exposure by $X/\theta(U)$.
+The largest possible step of a test is
+$R=\lfloor(N-1)/(M-1)\rfloor$. Both $R,U=Q+O(1)$ since $Q^2/N=o(1)$,
+so both prime sums are asymptotic to $\theta(Q)$. We need only
+$\theta(y)\asymp y$, from the binomial argument in the small-sets paper.
+
+\paragraph{A distribution of highly divisible steps.}
+Choose a prime $L\asymp X^{6a}$ using the same prime bounds,
+$D=\lfloor N/(L X^{4a})\rfloor$ and $\pi=(1-X^{-1/10})X/\theta(R)$.
+Independently include each prime power $z=p^j\le R$, $j\ge1$,
+with probability $\min(1,\max(X^{7/10}/z,\pi))$. Multiply the
+selected integers, replacing the product by one if it exceeds $D$.
+Call the result $d$ and set $d'=d\lceil D/d\rceil\in[D,2D)$.
+Then uniformly for integers $1\le q\le R$,
+\begin{equation}\label{hit}
+ \Pr(q\mid d')\ge(1-o(1))X/\theta(Q).
+\end{equation}
+For $q=1$ the probability is exactly one.
+
+\newpage
+\section*{An induced integer construction}
+To prove \eqref{hit}, require the maximal power of each prime dividing
+$q$ to be selected. If at most one required probability is less than
+one, their product is at least $\pi$. With two or more such factors
+the product is at least $X^{1.4}/R\gg\pi$.
+The expected logarithm of the original product is at most
+\[
+ (1-X^{-1/10})X+
+ O(X^{7/10}\log^2 R+X R^{-1/2}\log^2 R).
+\]
+Indeed sum $X^{7/10}\log z/z$ over all integers, and charge the baseline
+$\pi$ for primes and for at most $O(\sqrt R\log R)$ higher powers.
+Forcing the required choices adds at most $\log R$ to this mean.
+The conditional variance is $O(X\log R)$ by independence and the
+maximum term size. Since $\log D=X-O_k(\log X)$, Chebyshev bounds
+the conditional truncation probability by $o(1)$. Scaling retains
+all divisors. This proves \eqref{hit}.
+
+Take free sets $T,A_0,C_0$ of maximum sizes in intervals starting at
+zero of lengths $\lfloor L/2\rfloor,\lfloor D/2\rfloor,J$,
+where $J=\lfloor X^{4a}/(H\log X)\rfloor$. Set $S=4HDJ$.
+For each tag $t\in T$ independently draw $d'_t$ as before and an
+independent integer $Z_t$ uniform on $[-S,\lceil N/L\rceil]$.
+For each $u\in A_0,v\in C_0$ take the column
+\[
+ t+L(Z_t+u+d'_t i+4HDv),\qquad 0\le i<H ,
+\]
+only if all its sites lie in $[N]$. Let $B$ be the union.
+
+There are no collisions or progressions across distinct columns.
+Indeed tags lie in a half interval, so their second differences
+divisible by $L$ vanish as integers. Thus in a progression the tag
+is constant, since a nonconstant arithmetic word in either direction
+is forbidden. The low value $u+d'_t i$ lies in $[0,2HD)$.
+Its second differences divisible by $4HD$ vanish, forcing $v$ constant
+by the same reasoning. Finally $u$ lies in $[0,d'_t/2)$, forcing
+$u$ constant and leaving a progression in $i$. The successive
+remainders also prove uniqueness of representation.
+Each column has $\sum_{j=1}^{\lfloor(H-1)/h\rfloor}(H-hj)
+=H^2/(2h)+O_k(H)$ edges. At a fixed site, the two endpoint roles
+together allow at most $(H-1)/h$ steps, and each of $h-1$ interior
+roles allows at most that many. Hence its degree is at most $H-1$.
+
+\newpage
+\section*{Uniformity, size and limitations}
+Fix a test progression of length $m\ge M$ and step $q\le R$.
+Conditional on $q\mid d'_t$, a column is inside the test if its base
+lies among the first $m-\lceil 2HDL/q\rceil$ test entries.
+Since $L$ is prime and larger than $R$, at least
+$(m-\lceil 2HDL/q\rceil)/L-1$ such entries have residue $t$.
+Each gives a distinct allowed translation: $0\le u+4HDv<S$.
+Divide by $\lceil N/L\rceil+S+1$ to get probability at least
+$(1-o(1))m/N$ uniformly, since $HDL/M=o(1)$ and $SL/N=o(1)$.
+A column inside a test is automatically retained.
+
+For each tag the fraction of its original columns inside the test
+is in $[0,1]$. These fractions are independent across tags with
+means at least $(1-o(1))(X/\theta(Q))m/N$, of order at least
+$X^{1-2a}$. Hoeffding's inequality at absolute error $X^{-2a}$
+gives failure probability at most $2\exp(-2|T|X^{-4a})$.
+Since $|T|=X^{6a-o(1)}$, a union bound works over at most $N^3$
+tests. For $[N]$ itself use probability one in \eqref{hit}, so the
+retained fraction is $1-o(1)$. Fix a simultaneous realization.
+
+Each retained column supplies the same number of edges. The fraction
+inside a test is therefore at least the lower bound on whole columns,
+using the original number of columns in the denominator.
+Multiply by $v_I$ and sum. Site coverage gives $\sum_I v_I |I|\ge N$,
+proving the lower bound in \eqref{minimax}. For the size, partitioning
+$[N]$ into blocks gives $|A_0|\ge r/\lceil N/\lfloor D/2\rfloor\rceil$.
+Apply the digit bound to $T,C_0$ in
+$|B|=(1-o(1))H|T||A_0||C_0|$ to get the claimed estimate.
+
+\paragraph{Relation to actual trials.}
+The final enumeration in product17 even has a trial assigning weight
+one to every member of this $B$. In its notation let $a_s$ be its
+error tolerance and $q_s$ its sampling rate. Sample the trial list
+from probabilities $q_s p_i$ with $p=(1-10a_s)1_B$. The simultaneous
+estimate there applies to any fixed vector. On $B$ the link derivative
+is at most $(1-10a_s)H$, hence its safe upper estimate is at most $H$.
+Also $|B|\le kC/h$ by the degree sum. Markov gives a list of size
+at most $8q_s C$ with positive probability jointly with these estimates,
+within the proven prefix cap. Exterior weights and crossing penalties
+remain uncontrolled. The construction obstructs counting raw surviving
+edges. It does not defeat degree-sensitive deletion or establish a
+counterexample at fixed excess over $r$.
+
+\newpage
+\section*{Two attempts to falsify the comparison}
+\paragraph{A failed shortcut.}
+The averaging weights in (1) matter. One cannot in general replace
+$\overline R$ by $\min_{p\in\calP}R_p$ under the same condition
+on $W$. Here vary the finite denominator $H$ independently.
+At $N=16,k=3,H=3,\rho=1$ use the six primes through 13.
+Their product $30030$ exceeds $16^3$, yet in one-based indexing
+\[
+ B=\{1,2,3,5,6,10,12,13,15,16\}
+\]
+has just five progressions, given by starts and steps
+$(1,1),(1,2),(2,4),(5,5),(10,3)$. Its score is $25/3$, whereas
+$R_2=2r_3(8)=8$ by exhaustive enumeration. This is a counterexample
+to the modified finite lemma only. The denominator is not the prescribed
+asymptotic one.
+
+\paragraph{A test on the exterior of a reconstructed set.}
+Let $T_s$ be any trial list and reduce it modulo an integer $l\ge2$
+to a set $U$. Define the missed residue classes
+\[
+ V=\{x\bmod l:x\notin 2\cdot U-U,\quad 2x\notin U+U\},
+ \qquad 2\cdot U=\{2u:u\in U\}.
+\]
+Link counts vanish throughout $V$. Indeed any position in a progression
+belongs to a consecutive triple. The two other sites of that triple
+would have to be in the list. The displayed tests handle the endpoint
+and center positions, including noninvertible doubling. For sufficiently
+large $N$ the safe upper estimate at zero is $a_sH/(1-a_s)\le H$,
+so all such sites have weight one. For their union $Y$ inside $[N]$,
+write $n=\lfloor N/l\rfloor$ and
+$E_k(n)=\sum_{j\ge1}(n-hj)_+$. Setting these weights to zero improves
+the score by at least $|V| E_k(n)/H-|Y|$. Consequently every trial
+satisfies
+\[
+ |V|\left(E_k(n)/H-\lceil N/l\rceil\right)\le C-S(w).
+\]
+A nonnegative score also requires $|V|E_k(n)\le NH$.
+In particular for $l=o(\sqrt{N/H})$ there can be no missed class.
+
+Replace the tag interval length on page 5 by $\lfloor L/32\rfloor$.
+All preceding asymptotic estimates persist, since this changes only a
+constant in the tag size bound. For any list contained in this $B$,
+every residue between $L/4$ and $L/3$ is missed modulo $L$.
+Indeed $2u-v$ lies between $-L/32$ and $L/16$ and $u+v<L/16$
+for the available representatives. Since $L$ is polylogarithmic,
+these lists have strictly negative scores for large $N$. This includes
+the list recovering all of $B$ on page 6. Lists meeting other residues
+are not covered by this rejection argument.
+\end{document}

@@ -1,0 +1,182 @@
+\section{Simultaneous exclusions at an endpoint in a grid}
+\label{ph:sieve}
+
+We give a counting consequence of the digit argument from
+Sections~\ref{ph:smooth}--\ref{ph:smoothrec}. It permits many
+forbidden step residues at each modulus, different at every
+endpoint. The exceptional set of endpoints can be chosen before
+specifying any exclusions. Throughout this section the rate $F$
+is the one already in the 13 December restricted-grid paper.
+
+\subsection{Statement}
+
+Fix $0<\delta<1$. There are constants $C_1,C_2$ depending only on
+$\delta$ for which the following holds for all sufficiently large
+integers $X$. Put
+\begin{equation}\label{ph:sievedim}
+ n=\lceil C_1 X^3\rceil,\qquad
+ e^{C_2 X\log X/F(X)}\le q\le 2e^{C_2 X\log X/F(X)},\qquad
+ q\ \text{odd},\qquad Y=X^{1/50}.
+\end{equation}
+Let $\mathcal M$ consist of all integers $2\le m\le q$ with every
+prime factor greater than $Y$. Given any
+$A\subseteq\{1,\ldots,q\}^n$, there is a set $E_A\subseteq A$
+with
+\[
+                     |E_A|< e^{-X}q^n
+\]
+such that for \emph{each} $a\in A\setminus E_A$ and \emph{every}
+family
+\[
+   \mathcal R_m\subseteq(\mathbb Z/m\mathbb Z)^n,\qquad
+   |\mathcal R_m|\le m^{(1-\delta)n}\quad(m\in\mathcal M)
+\]
+there are at least $q^{(1-\delta)n}$ distinct vectors $d\ne0$
+satisfying
+\begin{equation}\label{ph:sievestep}
+ \begin{gathered}
+     a+d,\ a+2d\in A,\qquad d\bmod m\notin\mathcal R_m
+                                  \quad(m\in\mathcal M),\\
+ p\mid\gcd(d_1,\ldots,d_n),\ p\ \text{prime}
+                             \quad\Longrightarrow\quad p\le Y .
+ \end{gathered}
+\end{equation}
+All the arithmetic in the first line except for the residue tests
+is in the integer box. Different endpoints may use different
+families of exclusions.
+
+In particular the number of oriented progressions satisfying these
+requirements, for any prescribed families at their starting
+points, is at least
+\[
+          (|A|-e^{-X}q^n)_+\,q^{(1-\delta)n}.
+\]
+This is a count on a grid whose dimension and side are chosen as
+in \eqref{ph:sievedim}. It does not give the desired count at
+fixed proportional excess over the extremum on an interval.
+
+\subsection{Uniform mass estimates on trial neighborhoods}
+
+Use precisely the index test supplied in the induction of
+Section~\ref{ph:smoothrec} at outer height $X$. For large $X$ its
+gain is at least $cF(X)/2$ with $c>0$ fixed there. The grid used
+\emph{as that test} keeps its old constants. The $C_1,C_2$ in
+\eqref{ph:sievedim} are only for the physical box being tested
+and can be larger. The smaller grid has height
+$1000 S(X)+2\ll(\log X)^{1/4}$, so all prime factors of its
+common multiple $D_0$ are at most $O((\log X)^{1/2})\le Y$.
+In particular all prime factors of $b_\pi$ or of the product
+$A_0$ of the inherited scalar denominators are at most $Y$.
+The short relation in CB Theorem~1 at order eight has
+\[
+    k_\xi\le (32\cdot 10^{40}X^2 e^{20S(X)})^{1/120}
+          =X^{1/60+o(1)}\le Y .
+\]
+The rank, polynomial and iteration bounds of the preceding section
+continue to hold with absolute constants, once $X$ is sufficiently
+large in terms of $\delta,C_1,C_2$.
+
+We claim that at every trial $B$ of this iteration,
+\begin{align}
+   |B| &\ge q^{(1-\delta/4)n},\label{ph:sievevolume}\\
+ \sup_{u,r}\Pr_{w\sim\mu_B}\big\{u+b_\pi w
+       \ \text{lies in the centered integer box and is }
+                           r\bmod m\big\}
+      &\le 2 m^{-(1-\delta/4)n}
+                \quad(m\in\mathcal M).\label{ph:sieveprob}
+\end{align}
+Here $u$ is an arbitrary element of the Chinese remainder group,
+$r$ is a residue vector, and coordinates for the residue test use
+the unique representative in the centered box.
+
+Put $\eta=\delta/10$ and $D=\lceil q^{1-\eta}\rceil$.
+With $C_2$ sufficiently large the room conditions
+$D\le (q/2)Q^{-t-1}$ and $X A_0D<q$ hold throughout. Indeed
+$t=O(X/F(X))$, $\log Q=O(\log X)$ and $A_0\le(2X)^t$, with
+the constants independent of $C_1,C_2$ for large $X$.
+Repeat the record construction using \emph{base $m$} in place
+of $p$, with $R=m^{\lfloor\log D/\log m\rfloor}$ if $m\le D$
+and $R=D$ otherwise. Each division by $m^j$ in the
+same-cell comparison is valid, since $k_\xi$ is coprime to $m$.
+The scalar $A_0$ acts injectively on digit vectors for the same
+reason. These are the only uses of primality in that construction.
+The record count now has logarithm
+\[
+      O\big(X^3(\log R+t\log X)+X^3\log^2 X\big)
+                         \le \eta n\log R,
+\]
+taking $C_1$ sufficiently large. In fact $\log R\ge\tfrac12\log D$.
+Hence at least $R^{(1-\eta)n}$ points have identical records.
+The digit comparison and selection of translation representatives
+give a set $S_m$ in the narrow trial neighborhood with distinct
+residues modulo $m$ and
+\[
+           |S_m|\ge\min(m,D)^{(1-\eta)n}
+                    \ge m^{(1-\delta/4)n}.
+\]
+The last inequality uses $m\le q$ and $(1-\eta)^2\ge1-\delta/4$.
+Their integer coordinates have magnitudes at most $A_0D$.
+The injective translation argument with shifts $b_\pi S_m$ gives
+\eqref{ph:sieveprob} since $m$ is coprime to $b_\pi$ and
+$b_\pi A_0D<q$. For \eqref{ph:sievevolume} use the record
+construction with $R=D$ directly. Subtract one member from all
+members of a largest cell and use only $j=0$.
+The resulting $D^{(1-\eta)n}$ or more distinct short vectors
+already suffice, by injectivity in the residue circles.
+
+\subsection{Exceptional endpoints and selection of steps}
+
+Let $E_A$ consist of those points at which some family violates
+the conclusion. If $|E_A|\ge e^{-X}q^n$, choose a witnessing
+family separately for each of its members and run the argument of
+Section~\ref{ph:smoothrec} with the indicator of $E_A$. The height
+input $e^{-X}$ is enough in the CS physical test.
+For a fixed occupied first site $a=t_0+2z-y$ on an edge, the
+middle site $t_0+h+z$ has law a translate of $b_\pi\mu_B$.
+When all three sites are occupied, their step in integer coordinates
+is the difference between this middle site and $a$. For each
+$m\in\mathcal M$ the residue exclusions at $a$ rule out at most
+$m^{(1-\delta)n}$ possible middle-site residues. Also exclude
+the zero residue of the step at every such $m$. This accounts for
+every nonzero step with a prime factor of its common divisor
+above $Y$. All other nonzero steps number less than $q^{(1-\delta)n}$
+by the choice of $a$, since $E_A\subseteq A$. Include the constant
+step separately. Consequently by
+\eqref{ph:sievevolume}--\eqref{ph:sieveprob} the probability
+of occupation of the other two sites is at most
+\[
+   (1+q^{(1-\delta)n}) q^{-(1-\delta/4)n}
+        +2\sum_{m\in\mathcal M}
+                (1+m^{(1-\delta)n})m^{-(1-\delta/4)n}
+     \le 4(q+1)2^{-3\delta n/4}<e^{-20X}.
+\]
+This verifies the edge test for every candidate, while
+\eqref{ph:sievevolume} verifies its size. Iteration would pass
+density one. This contradiction proves the statement.
+
+\paragraph{A simultaneous distribution on the steps.}
+For every $a\in A\setminus E_A$ put
+$J=\lceil q^{(1-\delta)n}\rceil$.
+One can choose $J$ distinct nonzero steps, all meeting the endpoint
+and common-divisor conditions of \eqref{ph:sievestep}, with
+\[
+      \max_{r\in(\mathbb Z/m\mathbb Z)^n}
+        \Pr(d\bmod m=r)\le 2m^{-(1-\delta)n}
+                    \quad(m\in\mathcal M)
+\]
+for $d$ uniform among the chosen steps. At each stage before $J$
+choices, forbid every residue already selected at least
+$\lceil J m^{-(1-\delta)n}\rceil$ times. There are fewer than
+$m^{(1-\delta)n}$ such residues at each $m$. The theorem provides
+at least $J$ permitted steps, so one is still unused. No final
+count exceeds its ceiling, and $1/J\le m^{-(1-\delta)n}$, as
+required.
+
+One can instead demand that every nonzero difference of two
+chosen steps also have only prime factors at most $Y$ in the
+greatest common divisor of its coordinates. In this case choose
+$\lfloor Y^{(1-\delta)n}\rfloor$ steps, each time forbidding all
+previous residues at each $m\in\mathcal M$. The Cartesian box
+ensures that at a fixed first site each coordinate of a difference
+of two steps has magnitude less than $q$, so a violating prime
+would belong to $\mathcal M$.

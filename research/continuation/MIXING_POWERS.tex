@@ -1,0 +1,154 @@
+\section{Using different numbers of summands in the three labels}
+\label{mp:sec}
+
+The preceding iteration uses the same measure in every role.
+We improve the exponent by assigning different convolution powers
+to the two endpoint tests and the differences in the path argument.
+Keep $L,\gamma,H$ and the ambient group of Section~\ref{pf:sec},
+and set
+\[
+          \beta_*=\frac{613}{1000},\qquad
+          \theta_*=\frac1{1+\beta_*}=\frac{1000}{1613}<0.62 .
+\]
+Every conclusion below is uniform over the interval lengths.
+
+\begin{theorem}\label{mp:main}
+For the mixtures of Theorem~\ref{pf:main}, with possibly different
+laws $\mu_i$ in each slot, one has for every integer $M\ge1$
+\begin{equation}\label{mp:moment}
+  \log\big(N\|\mu_1*\cdots *\mu_M\|_2^2\big)
+      \ll_k 1+H+L/M^{\beta_*}.
+\end{equation}
+Under the size condition in \eqref{pf:mix}, the same relative
+error bound holds as soon as $t\ge C_{k,\kappa}(1+L)^{\theta_*}$,
+with a possibly different exponential constant.
+\end{theorem}
+
+\begin{proof}
+Consider a single mixture law $\mu$, with finite support.
+For real $j\ge1$ use
+\[
+ H_j=\left(\int|\widehat\mu|^{2j}\right)^{-1},
+ \qquad X_j=\max(0,\log(N/H_j)).
+\]
+The subscript distinguishes these inverse moments from the
+size parameter $H$. All integrals over characters use Haar
+probability measure. Thus $X_j$ is nonincreasing and
+$X_1\le L+H$. For a positive even integer $j$, let $p_j$ be the
+symmetric law of the difference of two independent sums of
+$j/2$ variables with law $\mu$. Its transform is
+$|\widehat\mu|^j$ and
+\[
+           \sum p_j^2=1/H_j,\qquad
+            0\le p_j(x)\le p_j(0)=1/H_{j/2}.
+\]
+
+Let $t,u,w$ be positive even integers with $t+u+w=2M$.
+Set $v=2(u+w)/3$, $G=H_{w/2}$, and $T=1/H_M$.
+In particular $v$ need not be integral. We first prove
+\begin{equation}\label{mp:rec}
+ 8X_M\le X_t+X_u+2X_w+3X_v+
+ H+C_k(1+H+X_{w/2})^\gamma .
+\end{equation}
+Assume $X_M>0$, as otherwise this holds immediately.
+
+Use $f=p_t$, $g=G p_w$, and
+$U=\{x:f(x)>0,\ p_{u+w}(x)\ge T/2\}$.
+For each $c$ put
+\[
+  h_c(x)={\bf1}_U(x)f(x)g(x+c),\qquad
+  b_c=\sum_x h_c(x).
+\]
+The correlation identity $\sum_x f(x)p_{u+w}(x)=T$ and symmetry
+give $\sum_c p_u(c)b_c\ge GT/2$. Define the unnormalized
+$\omega(x,y)=\sum_a g(x+a)^2g(y+a)^2$, and
+\[
+ V_c=\sum_{x,y\in\operatorname{supp}h_c}
+               \frac{h_c(x)^2 h_c(y)^2}{f(y)\omega(x,y)} .
+\]
+As in Lemma~\ref{pf:extract}, $\sum_c V_c\le\sum f^2=1/H_t$.
+On restricting to $b_c\ge GT/4$ the correlation sum remains at
+least $GT/4$. H\"older with
+$\sum p_u^{4/3}\le H_u^{-1/3}$ supplies a fourth moment
+at least $H_u(GT/4)^4$ there. We may choose
+\[
+              b=b_c\ge GT/4,\qquad
+              V=V_c\le (4b/(GT))^4/(H_t H_u).
+\]
+Minimize $Q(h)$ below the cap $h_c$ at mass $B=b/2$.
+With $Q=Q(h)$, Parseval and H\"older give
+\[
+ \frac{BT}{2}\le\sum_x h(x)p_{u+w}(x)
+ \le \left(\int|\widehat h|^4\right)^{1/4}
+         \left(\int|\widehat\mu|^{4(u+w)/3}\right)^{3/4}
+ =Q^{1/4} H_v^{-3/4}.
+\]
+This use of the possibly fractional moment $v$ will permit a
+bound by several other powers, including one slightly larger
+than $M$.
+
+Apply the residual-level argument of Lemma~\ref{pf:extract},
+now with $\sum f=1$ and the unnormalized $\omega$.
+For precision, take $s=h_c-h$, impose
+$s(y)V_y'/f(y)\le4V/B$ and $s(y)/f(y)\ge z$.
+The levels with $f(S_z)\ge b/4$ contribute at least $b/8$
+to the integral of the retained mass.
+For a sum in $S_z+S_z$ the path weight is at least
+$Q^2 z/(4 B V)$ and total path weight is $Q G^4/H_w^2$.
+Thus some level $S$ with $a=f(S)\ge GT/16$ satisfies
+\begin{equation}\label{mp:cost}
+ \frac{|S+S|}{a}\le\frac{16 V G^4}{Q H_w^2}
+    \le \frac{2^{20} H_M^8}{H_t H_u H_w^2 H_v^3}.
+\end{equation}
+The estimate uses $0\le g\le1$ and $Q\ge(BT/2)^4H_v^3$.
+All the auxiliary capacities are finite, since $f$ has finite
+support.
+
+The law $p_t$ is a mixture of the required kind, by conditioning
+on all but one summand. Undo a translation and dilation as before.
+The same projection and product proof yields
+\[
+       \log N\le \log(|S+S|/a)
+                 +H+O_k((1+H+\log(1/a))^\gamma).
+\]
+Since $\log(1/a)\le\log16+\log(H_M/H_{w/2})
+\le\log16+X_{w/2}$, insertion of \eqref{mp:cost} proves
+\eqref{mp:rec}, enlarging the right by taking positive parts.
+
+We give exact numerical details for iterating this inequality.
+For $M\ge10^5$, round $0.424M,0.622M$ down to even integers $t,u$
+and set $w=2M-t-u$. Use $\lfloor v\rfloor$ in place of $v$ on
+the right. Absorb the error in \eqref{mp:rec} into
+$10^{-4}X_{w/2}+C_k'(1+H)$ using $\gamma<1$.
+The five indices $j$ so obtained satisfy $j/M\ge r_j/10^4$
+in the following table. The numbers in the last row are upper
+bounds for $10^5 (j/M)^{-\beta_*}$.
+\[
+ \begin{array}{c|rrrrr}
+ j&t&u&w&\lfloor v\rfloor&w/2\\ \hline
+ r_j&4239&6219&9539&10505&4769\\
+ A_j&169234&133798&102936&97026&157444
+ \end{array}
+\]
+For instance $v=2(2M-t)/3\ge1.050666 M$. The last row is
+verified by the five integer inequalities
+$A_j^{1000}r_j^{613}\ge10^{5000+2452}$.
+With the coefficients $c_j=(1,1,2,3,10^{-4})$ in the same order,
+\[
+  \sum_j c_j A_j=799982+15.7444<800000 .
+\]
+Their sum $\sum_j c_j=7.0001$ is strictly less than eight as well.
+
+For sufficiently large $C_k''$,
+$Y_M=C_k''(1+H+L/M^{\beta_*})$ dominates $X_M$ for
+$M<10^5$. At all larger integers it satisfies the reversed
+recursion $8Y_M\ge\sum_j c_jY_j+C_k'(1+H)$ by the two strict
+inequalities. The positive part of $X_M-Y_M$ has finite
+supremum over positive integers, since $X_M\le L+H$.
+By subtraction this supremum is at most $7.0001/8$ times itself,
+so vanishes. This deals with the use of an index larger than
+the current one. It proves the homogeneous moment bound.
+Heterogeneous laws, approximation and pointwise mixing follow
+exactly by the last Fourier estimates of Section~\ref{pf:sec},
+now with $\beta_*,\theta_*$.
+\end{proof}

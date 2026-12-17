@@ -1,0 +1,163 @@
+\section{Threshold tests without a cap on the candidate}\label{ph:threshold}
+
+We can eliminate one of the two weighted difficulties in the
+preceding method by passing from second to fourth moments in the
+inexpensive test. In particular, each successful score increase
+can be made independent of the maximum of the candidate average.
+A cost depending on that maximum persists in the frequency count.
+
+\subsection{A finite selection from level sets}
+
+Let $b\ge e^{.04}$, $[R]=[S]=1$, $0\le R\le e^L$, $S\ge0$,
+\[
+       B_2=[R^2]\ge .999 b,\qquad
+                   \|S\|_4\le e^{.002} b^{.005}.
+\]
+Set $c=10^{-4}$, $c_1=2c$ and $\eta=e^{-1.3L}$. For sufficiently large $L$
+there is a level set $E=\{R>t\}$, $0\le t\le e^L$, such that
+\begin{equation}\label{ph:lev}
+           [R1_E]\ge e^{.011} b^{.1}([S1_E]+\eta)^{1-c_1}.
+\end{equation}
+
+To see this set $p(t)=[S1_{\{R>t\}}]$ and $A=e^{.002}b^{.005}$.
+By interpolation $\|S\|_2\le A$ using the first moment. Hence
+$\int_0^\infty p(t)\,dt=[RS]\le A\sqrt{B_2}$.
+Also $p(t)\le1$, and H\"older gives
+$p(t)\le A(B_2/t^2)^{3/4}$ at $t>0$. Thus
+\[
+ \int_0^\infty p(t)^{3/4}\,dt
+   \le \sqrt{B_2}
+         + A^{3/4} B_2^{9/16}
+                     \int_{\sqrt{B_2}}^\infty t^{-9/8}\,dt
+   \le 9A\sqrt{B_2}.
+\]
+Interpolating with exponents $1-4c_1,4c_1$ and bounding the added
+$\eta$ by subadditivity gives
+\[
+    \int_0^{e^L}(p(t)+\eta)^{1-c_1}\,dt
+          \le 9^{4c_1} A\sqrt{B_2}+e^L\eta^{1-c_1}.
+\]
+The integral of $[R1_{\{R>t\}}]$ is $B_2$. Its ratio to the
+last upper bound has logarithm at least
+\[
+       .495\log b+\tfrac12\log(.999)-.002-4c_1\log9-o(1)
+                       > .011+.1\log b.
+\]
+This proves \eqref{ph:lev}. In particular the padding in that
+estimate costs a negligible amount even if the selected set is
+very small.
+
+\subsection{Application at one observation}
+
+Use Section~\ref{ph:channel} with $T=1$, so $D_*=10^4m$.
+In a step take $Q=\psi*\kappa$ and $b=[Q^2]$ from
+\eqref{ph:lasttest}. For now suppose
+\[
+    \log b\ge .04,\qquad
+    [Q(Q*\mu_U)]\ge .9999 b,\qquad
+                        \|Q*\rho\|_4\le e^{.002}b^{.005}.
+\]
+Let
+\[
+               R=Q*\mu_U,\qquad S=Q*\rho*\mu_{U^+}.
+\]
+Then $[R^2]\ge .999 b$ by Cauchy--Schwarz. The other hypotheses
+of the level selection are immediate. For its selected $E$, take
+\[
+         X=1_E*\widetilde\kappa*\mu_U,\qquad
+         X^+=1_E*\widetilde\kappa*\mu_{U^+}.
+\]
+Now $X\le1$, $[\psi X]=[R1_E]$ and $[(\psi*\rho)X^+]=[S1_E]$.
+The observation construction gives $0\le Y\le1$ and
+\eqref{ph:read} with failure at most $\Delta$.
+For $A_1=\langle v^rY\rangle$ the same computation as in the
+finite update gives
+\[
+  (1-\Delta)e^{-L/2}\lambda(v)[\psi X]\le A_1
+                    \le e^{.0011}([S1_E]+\eta).
+\]
+In particular $A_1\ge e^{-1.9L}$ for large $L$ and $A_1\le1$.
+The normalized $v'\propto vY^{1/r}$ has
+\[
+   D(v')\le D(v)-\log A_1\le2L,\quad
+   \lambda'(v')\ge (1-\Delta)^r\lambda(v)[\psi X]/A_1.
+\]
+Consequently
+\[
+  \begin{aligned}
+ s'(v')-s(v)&\ge r\log(1-\Delta)+\log[\psi X]-(1-c)\log A_1\\
+     &\ge .009+.1\log b+c\log(1/A_1)\ge .013 .
+ \end{aligned}
+\]
+No estimate on $\|\psi*\mu_U\|_\infty$ is needed for this step.
+
+\subsection{An alternative with only an inexpensive weighted case}
+
+Use the same arithmetic hypotheses as in the local alternative
+of Section~\ref{ph:channel}, now with $1\le m\le L^{1/10}$.
+One may use either its original $H,J$ or the choice in
+Section~\ref{ph:arbit} with the corresponding midpoint hypothesis.
+Write $P_*=H^2/J$ again. At least one of the following holds.
+\begin{enumerate}
+\item A regular neighborhood gives actual log gain $g\ge .0001$
+at costs $O(Jg\log L)$ and $O(Jg)$.
+\item A regular neighborhood gives $g\ge m$ at costs
+$O(P_*g\log L)$ and $O(P_*g)$.
+\item A regular neighborhood gives $g\ge .011m$ at costs
+$O(P_*m^2\log L)$ and $O(P_*m^2)$. The lower bound holds for
+every law supported there.
+\item At some $i<m$ the maximizing weight has $D(v)<10^4m$,
+$s(v)\ge .013i-.0001$, and there is a law $A$ on $V_o$
+violating
+\begin{equation}\label{ph:four}
+             \log\|\psi*A\|_4\le .001+D_o(A)/(1000J).
+\end{equation}
+There is also an individual weighted gain
+$.00025\le g'<2(D(v)-\log\lambda(v))$ at costs $O(Jg'\log L)$
+and $O(Jg')$ on the original scale.
+\end{enumerate}
+All width and relation conventions are as before.
+
+\paragraph{Proof.}
+In the previous argument replace the inexpensive test by
+\eqref{ph:four}. On failure use CB Theorem 1 with $s=4$,
+$\Lambda=250J$ and threshold $.004$. The gain estimate is
+$.004/(4\cdot4)=.00025$, giving the first outcome or the last.
+Otherwise the large-prior estimate applies as before and yields
+the second outcome if needed.
+
+Use TC Section 4 at order four. If its individual weighted gain
+$g'$ is at least $4D_*$, it transfers to actual gain at least
+$g'/2$ and gives the second outcome. In all other cases use its
+test irrespective of $g'$. The same Fourier comparison as for
+\eqref{ph:lasttest} gives the factor $.9999$ for sufficiently
+large $L$. In the deletion of large atoms of $C*\rho$ use
+\eqref{ph:four} on the normalized remainder, obtaining
+\[
+       \|\psi*C*\rho\|_4
+       \le \exp\left(.001+\frac{2R(C)+3L+1}{1000J}\right)
+                    + e^{-2L}\le e^{.002}b^{.005}.
+\]
+Here $R(C)$ is the collision price of the preceding section.
+Convolution contraction gives the asserted comparison for $Q$.
+Thus the threshold update is available.
+
+Before any stopping step the observed rank is
+$O(P_*m D_*\log L)=O(P_*m^2\log L)\le L^{5/2}$, so all uses of
+the prior estimate are justified. On reaching the cutoff or after
+$m$ successful steps we have $\log\lambda(v)\ge .013m-.0001$
+for a weight with $D(v)\le2L$. The final regularization proves the
+third outcome with the claimed costs.
+
+The price of obtaining this form is that the third rank bound is
+quadratic in the requested gain. More precisely it was obtained by
+summing $O(P_*g'_i\log L)$ over the observed lists. It would improve
+if their actual charges were smaller. For example, stop also when
+$\log\lambda(v)\ge m$. If at each successful step
+$g'_i\ll1+\log b_i+\log(1/A_{1,i})$, the score increments pay
+for all the lists except possibly the last. That last list costs
+$O(P_*m\log L)$ by the cap $4D_*$. Thus the third costs improve
+to $O(P_*m\log L),O(P_*m)$ under this additional hypothesis.
+There is still no general transfer of the fourth-moment failure
+on $\psi$ when the gain is small compared with $D(v)$.
+

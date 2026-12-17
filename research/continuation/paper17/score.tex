@@ -1,0 +1,188 @@
+\section{Scoring finite subsets}\label{scores}
+Use finite lists of real functions. We require the list of defects
+at a midpoint to be zero or lexicographically positive, with zero
+excluded for distinct endpoints. On any finite subset this gives a
+score by weighting the entries by $1,\epsilon,\epsilon^2,\ldots$
+for small enough $\epsilon>0$. Each nonzero defect polynomial has
+positive leading coefficient at zero and there are only finitely
+many triples. Pad shorter lists with zeros. A function appended
+after earlier entries is tested only when all their defects vanish.
+We use this induction at a \emph{fixed} block parameter. The
+varying-parameter assertion was needed in Section~\ref{wrap}.
+
+\subsection{Recurrent blocks}
+For the initial boxes use the sum of coordinate squares. Their
+coordinate widths and open upper endpoints give real midpoint
+identities. For a recurrent block first take $(1-w)_+^2$, then $w^2$.
+If the center is high and any endpoint is low the first defect is
+positive. Two high endpoints and a low center are impossible by
+the ranges and the positive-wrap exclusion. For a low center and
+one high endpoint, the outer midpoint is real. In fact the only
+possible positive multiple of four in the defect is excluded,
+and a negative multiple is impossible since $w>-0.41$ and $w_y<1$.
+Convexity, strict below one, gives a positive first defect.
+With all points on one side of one, the interval has width at most
+two with the upper end excluded. The midpoint is real and equality
+through both entries implies common $w$.
+
+On a high slice append the score of the preceding family at
+$w-2$. On a low slice append $\tau,\tau^2$. For fixed $w$ the
+projected defect is even. In the ordinary, initial and negative
+windows it vanishes by the width bound. In the offset case
+the only possibilities are $0,\pm2$. A defect $-2$ would
+require different endpoint lift bits by the congruence modulo
+four. But the sum of their projections would then be at least
+$1.772+\gamma$, whereas $2\tau_y-2<1.772$.
+Thus the first new defect is nonnegative, and equality through
+both forces common $\tau$. The two endpoint lift bits agree,
+although the center bit can differ. All three residual inputs now
+belong to the same earlier block or the same free set. Undo any
+common translation and append its score, using the unrestricted
+score also on a restricted input. This preserves the midpoint
+equation. Distinct endpoints still differ in the residual input,
+as their two outer coordinates agree. These rules define a list
+on each finite set by taking the union of all required preimages
+on each common slice before choosing the earlier score.
+
+\subsection{Inequalities for the terminal set}
+We specify the finite linear assertions used with
+Table~\ref{cl:planes}. For $a<1$ on the nonnegative part
+of $Y$, $E_p(r,a)>\sigma$ implies $r,a<1/2$.
+On
+\[
+       0\le r,a\le1/2,\qquad a\ge U(r)-1,
+\]
+$E_p\le\min(0.563999,V(a)-p)$ and its slopes in $p$
+have absolute value below two. For
+$0\le r\le1/2$, $a\ge\max(0,U(r)-1)$,
+$a+0.3r\le0.68$, $b\ge-r$, $U(b)\le v\le1-a$,
+every knot satisfies
+\begin{equation}\label{geom:mainmirror}
+  2R_p((r+b)/2,(a+v)/2)+2\nu
+            \le E_p(r,a)+D(v)+J(b,v).
+\end{equation}
+
+We give the finite verification procedure to make the role of the
+tables precise. Work throughout with rational numbers. Test both
+ceilings for every form at the vertices of the indicated polygon.
+For the slope test, subdivide according to which affine form attains
+the maximum at the first of two neighboring knots, including both
+branches of $D$. Compare with each form at the other knot at each
+vertex, and reverse the order. For support at $r\le1/2$, $a\ge1/2$,
+compare each form with $V(a)-1$ on the rectangle.
+At $r\ge1/2$ use each segment of $g$ and the zero extension,
+with $U(r)-1+g(r)\le a\le1$. Subdivide according to the maximum of
+$D$ and the deletion forms. This maximum is $D+H_0$ on the region.
+
+For \eqref{geom:mainmirror}, set $x=U(b)$. At fixed $r,a$,
+$x\ge U(-r)$ and $x\le v\le1-a$. Split the $(x,v)$ polygon
+at the two branch changes for $D$ and $J$. Its boundaries are affine,
+so intersect every nonparallel pair to obtain candidate vertices
+affine in $r,a$. Impose all defining half-planes on each candidate.
+Split the remaining $(r,a)$ domain by the active form of $E_p$.
+For every center form the required inequality is now affine on each
+polygon and it suffices to test its vertices. This covers degenerate
+faces as well, since each nonempty bounded polygon is the convex hull
+of its extreme points. The least difference before subtracting $2\nu$
+in units of $\nu$ is $248466227/38648000>2$.
+These calculations are carried out by \texttt{gates.py}.
+
+For negative $\sigma$ in \eqref{geom:mainterminal},
+$a<0.309$, and $r<1/2$ since $U(r)-1+g(r)>0.4$ on the right
+half by its knots. Thus the support assertion extends to these
+points. We always have $0<q\le1$ where $q$ is defined.
+
+\subsection{The ordered terminal score}
+On $Y$ take the following entries in order, extending each by zero on $H$.
+\begin{enumerate}
+\item $\Phi_p=(E_p(r,a)-\sigma)_+$ for $a<1$, zero otherwise,
+in \emph{decreasing} order on the uniform mesh of spacing $10^{-8}$
+from $1/2$ to zero.
+\item $\Psi_u=(u-h_0-\kappa(u)r)_+$, with
+$\kappa(u)=\max(0,\max_{(y,z)}(u-z)/y)$ over the knots of $g$,
+in \emph{increasing} order from zero to one at spacing $e/8$.
+\item $(1-r)^2$.
+\end{enumerate}
+Then take $w^2$ on $H$ and $a^2$ on $Y$, followed by the relevant
+input score. The meshes are finite and need never be stored.
+For $r\ge1/2$, $u-\kappa(u)r\le g(r)$ by the knot inequalities,
+linear interpolation and the nonpositive slope beyond the final
+knot. Both hinge lists therefore vanish there.
+
+\paragraph{High points.}
+Three points of $H$ have a real midpoint in $w$, and equality of
+the square defect gives common $w$. Use the $Z$ input at $w-2$.
+A high center with a low endpoint has nonnegative hinge defects
+and a strict third entry if needed. Two high endpoints and a
+center in $Y$ force $w_x+w_z=4+2r_y$ by range. Affinity of $U$
+then gives $t_x+t_z\ge2U(r_y)>2a_y$. By \eqref{geom:maincarry}
+the sum is $4+2a_y$ with $a_y<1$, contradicting the exclusion
+in $Z$ at indices $w_x-2,r_y,w_z-2$.
+
+\paragraph{Within $Y$.}
+Reduction modulo two gives real midpoints in $r$ and then $a$,
+since $a-U(r)\in[-1,0)$ and $U$ is affine. Endpoint bits in
+each coordinate agree by reduction modulo four. When $\Phi_p$
+is positive at the center, $a_x+a_z=2a_y<1$ and all three
+$\sigma$ projections exist. Their defect is even and lies strictly
+between $-2$ and $2$ by the width-one windows relative to $V$.
+Convexity gives nonnegative hinge defect. This also holds when
+the center hinge vanishes. The $\Psi$ entries are convex in $r,a$.
+Equality through the squares forces common $r,a$. Use the score of
+the projected $Z$ input at common index $r$ or of $F_{j-2}$ if
+$a>1$. As before, distinct endpoints remain distinct.
+
+\paragraph{One high endpoint.}
+Take $x,y\in Y$, $z\in H$. For $x\in L$, congruence and range give
+$w_z=2r_y-r_x$, hence $r_y>1/2$. Both hinge lists vanish at
+$y$, and $(1-r_x)^2>2(1-r_y)^2$ since $w_z>1$.
+Otherwise write $b=w_z-2$. We have $r_x+b=2r_y$, so
+$b\ge-r_x>-1/2$.
+
+For $x\in Q\cup Q_+$ put $a=a_x,r=r_x,v=t_z$. Both
+$a+v$ and $2a_y$ lie in $[0,4)$, so $a+v=2a_y$ and
+$2h_{0,y}\ge1+h_{0,x}$. The convex quotient from the first
+knot of $B$ lies below its chord $1-1.682r$ on $[0,1/2]$.
+Hence $a\le0.676-0.513r$ on $Q$ and $a+0.3r\le0.68$ on
+both pieces. Fix $p$. When the center hinge is positive,
+$v<1-a$, and $\sigma_x+\sigma_z=2\sigma_y$ by the same
+width argument. The gate at $z$ and \eqref{geom:mainmirror}
+control the $R_p$ branch at the knots. For the $D$ branch use
+\[
+ 2D(a_y)\le D(a)+D(v)\le E_p(r,a)+\sigma_z.
+\]
+Interpolating the maxima therefore gives
+$2E_p(r_y,a_y)\le E_p(r,a)+\sigma_z$. Subtracting the real
+identity proves nonnegative $\Phi_p$ defect. If the center
+hinge vanishes this sign is immediate.
+
+For $x\in Q_+$ the zero-parameter entry has strict defect.
+If the center hinge vanishes use $\Phi_0(x)\ge\nu$. Otherwise
+$E_0(r_y,a_y)>D(a_y)$, because either $\sigma_y\ge D(a_y)$
+or $\sigma_y<0$ and the first form exceeds $0.14$ while
+$D(a_y)=0$. Thus the mirror estimate retains $2\nu$ slack.
+No sign restriction on subsequent entries is needed.
+
+For $x\in Q$ put $\theta=(1+h_{0,x})/2$. At $u=\theta$
+the hinge at $x$ has height at least $e/2$. Indeed the inequality
+for each slope is equivalent to
+$(y-r+2rz)-(y+r)h_{0,x}\ge ye$ for the corresponding knot
+$(y,z)$, and the zero slope uses $h_{0,x}\le1-e$.
+Move left by between $e/8$ and $e/4$ to a mesh point. The
+hinge stays positive since $\kappa$ is nondecreasing. At this
+point and all earlier ones the center terms vanish by
+$h_{0,y}\ge\theta$. This proves lexicographic strictness.
+
+For $x\in Q'$, the alternative $t_z=2a_y-a_x-2$ gives
+$2a_y\ge2+a_x+U(b)\ge1+2U(r_y)$, impossible.
+Hence $t_z=2+2a_y-a_x>1$ and $a_y<0.75$. Here
+$-0.218\le\sigma_x\le0.563999$ and $-0.41<s_z<3$.
+Since $-0.436\le2\sigma_y<2V(0.75)=3.249$, the defect
+$s_z+\sigma_x-2\sigma_y$ lies strictly between $-4$ and $4$.
+It is divisible by four in the real congruence sense, so vanishes.
+The high cut gives $s_z\ge V(2a_y-a_x)$, hence $2q_y\le q_x$.
+A mesh point within $5\cdot10^{-9}$ of the witness at $x$
+has positive hinge by the slope bound and exceeds $q_x/2$.
+Every positive center hinge has parameter below $q_y$ by the
+ceiling estimate. Thus the descending list gives strict gain.
+This completes the score induction, including repeated endpoints.

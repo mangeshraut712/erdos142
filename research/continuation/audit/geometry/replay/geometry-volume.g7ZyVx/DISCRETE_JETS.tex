@@ -1,0 +1,198 @@
+\section{Sampling interpolation sites on the integer grid}
+\label{dj:sec}
+
+The restriction $D\le\sqrt k/1000$ in Section~\ref{geom:jets}
+comes from rounding the continuous interpolation sites in
+Lemma~\ref{geom:jetcheb}. We replace that argument by a
+distribution supported directly on lists of integers.
+This allows an improvement at all but $O(\log\log k)$
+of the doubling steps.
+
+\begin{theorem}\label{dj:main}
+For all integers $k\ge3$, with $n=\lceil\log_2 k\rceil$,
+\[
+ B_k=\limsup_{N\to\infty}\frac{\log(N/r_k(N))}{(\log N)^{1/n}}
+             \ll \frac{(\log k)^3}{\log\log k}.
+\]
+The implied constant is absolute.
+\end{theorem}
+
+\subsection{A bound for a single polynomial value}
+
+Use $I_M=\{0,\ldots,M-1\}$ and $1\le h\le M$.
+For $0\le t<M$, let $W_t=(t+1)(M-t)$.
+For every real polynomial $p$ of degree less than $h$,
+\begin{equation}\label{dj:point}
+        |p(t)|^2\le C\frac h{\sqrt{W_t}}
+                                \sum_{x\in I_M}|p(x)|^2 .
+\end{equation}
+
+To see this put $u_x=(x+1)(M-1-x)$, so $u_{-1}=u_{M-1}=0$.
+Consider the operator
+\[
+  \mathcal Lp(x)=u_x(p(x)-p(x+1))
+                      +u_{x-1}(p(x)-p(x-1)).
+\]
+It is self-adjoint with respect to counting measure, by the
+identity
+\[
+ \langle q,\mathcal Lp\rangle
+    =\sum_{x=0}^{M-2}u_x(q(x+1)-q(x))(p(x+1)-p(x)).
+\]
+It preserves the spaces of polynomials up to each degree.
+Indeed, for $p(x)=x^d$ the first binomial terms give
+$d x^{d-1}(u_{x-1}-u_x)$ with leading term $2d x^d$.
+The second give $-\binom d2 x^{d-2}(u_{x-1}+u_x)$ with
+contribution $d(d-1)x^d$. All others have lower degree.
+Terms with indices exceeding $d$ are absent. Thus the diagonal
+in the monomial basis comprises $d(d+1)$ for $0\le d<h$,
+since evaluation is injective. The spectral theorem gives
+\begin{equation}\label{dj:energy}
+     \sum_{x=0}^{M-2}u_x(p(x+1)-p(x))^2
+                            \le h(h-1)\sum_{x\in I_M}p(x)^2 .
+\end{equation}
+
+The pointwise bound is immediate when $8h\ge\sqrt{W_t}$.
+Otherwise let $\ell=\lceil\sqrt{W_t}/(8h)\rceil$ and take
+$\ell$ successive sites beginning at $t$ and going to the right
+if $t\le(M-1)/2$, to the left otherwise. These sites exist
+and every traversed edge has weight at least $W_t/4$.
+Indeed $\ell-1\le(M+1)/16$ and, in the rightward case, the
+first factor in $u_x$ is at least $t+1$ and the second at
+least $M-t-(\ell-1)$ on the traversed edges. Use reflection
+in the other case. Telescope $p(t)-p(y)$ to any of the
+$\ell$ sites and use Cauchy--Schwarz and \eqref{dj:energy}.
+Averaging $p(t)^2\le2p(y)^2+2(p(t)-p(y))^2$ yields
+\[
+             |p(t)|^2
+           \le \left(\frac2\ell+\frac{8\ell h^2}{W_t}\right)
+                                         \sum_{x\in I_M}p(x)^2 .
+\]
+This proves \eqref{dj:point}.
+
+\subsection{Sampling by squared determinants}
+
+For any set $E\subseteq I_M$ of at least $h$ sites, take
+the matrix $V$ with rows $v_t=(1,t,\ldots,t^{h-1})$ indexed
+by $t\in E$. Draw an $h$-set $T$ with probability proportional
+to $\Delta(T)^2$, the square of the Vandermonde determinant.
+The probability of including $t\in E$ equals
+\begin{equation}\label{dj:leverage}
+ \lambda_E(t)
+    = v_t(V^{\mathsf T}V)^{-1}v_t^{\mathsf T}
+    =\sup_{\deg p<h,\ p\ne0}
+              \frac{p(t)^2}{\sum_{x\in E}p(x)^2}.
+\end{equation}
+Indeed Cauchy--Binet identifies the total weight with
+$\det(V^{\mathsf T}V)$. Removing one row replaces the Gram
+matrix by $V^{\mathsf T}V-v_t^{\mathsf T}v_t$, with determinant
+multiplied by $1-\lambda_E(t)$ by the rank-one determinant
+formula. The last equality follows from Cauchy--Schwarz for
+the inner product given by $V^{\mathsf T}V$.
+
+For $M\le k$ and $k\ge3$ restrict to lists with
+\begin{equation}\label{dj:det}
+            \Delta(T)\ge k^{-h}\max_{U\subseteq E,\ |U|=h}
+                                                    \Delta(U).
+\end{equation}
+At most $k^h$ lists are excluded, each of original probability
+less than $k^{-2h}$. The new inclusion probabilities are at
+most $2\lambda_E(t)$.
+
+For an interval $J=[a,b]\cap\mathbb Z$ with $k/2\le M=|J|\le k$,
+translate $I_M$ onto $J$ and take $E=I_M$.
+By \eqref{dj:point},
+\[
+ \mathbb P(t\in T)\ll \frac h{\sqrt{(t-a+1)(b-t+1)}}
+    \ll \frac hk\left(\sqrt{\frac k{t-a+1}}
+                           +\sqrt{\frac k{b-t+1}}\right).
+\]
+This proves the whole conclusion of Lemma~\ref{geom:jetcheb}
+for every $1\le h\le |J|$.
+
+\subsection{Extending the degree range}
+
+With $S=\log k$ and $A=\log S$, impose
+$S^6\le D\le k/1000$ and use $R,L,Q,U$ as in
+Section~\ref{geom:jets}. We detail the checks needed for the
+larger range. We still have $L/D\le201/S^5$, $h=D+L+1\le2D$,
+$h\le|J|/4$ and $128R_0\le D/2$. The jet evaluation and
+monic exponents are below $k$, and the elementary inequalities
+using $\log L\le S$ and $U>16k$ remain valid.
+The estimates on the sum of valuations, the kernel and the
+variation at the endpoints require only these comparisons and
+the class size condition. The equalities of the input labels,
+all conditional counts with anchors on $J$ and ER's scalar bound
+in the many-class case still use $k\ge16D$.
+The averaging that gave \eqref{geom:jetf} now uses
+\eqref{dj:point}--\eqref{dj:det}. Thus Proposition~\ref{geom:jetcount}
+holds up to $k/1000$, with the same cost and the same absolute
+implicit constant after enlargement.
+
+For fixed sufficiently large $k$ the random selection, folding
+and integer transfer therefore permit $a_D\ll D^2 S^2/(kA)$
+throughout this range. Among $D=2^j$, $0\le j\le n-2$, only
+$O(\log S)$ stages use the previous $a_D\ll D^2S^2/k$.
+Substituting into (11) of ER proves
+\[
+           B_k\ll n S^{2(n-1)/n}A^{-1+O((\log S)/n)}
+                    \ll S^3/A .
+\]
+Here the cancellation of the powers of two and $k$ is the same
+as in Section~\ref{geom:jets}, and $(\log S)(\log A)/n=o(1)$.
+Bounded $k$ are covered by increasing the absolute constant.
+This proves Theorem~\ref{dj:main}.
+
+\subsection{A less expensive treatment of early stages}
+
+There is a further useful refinement, independent of the preceding
+extension. In \eqref{geom:jetanchor} let $B\subseteq J$ be the
+sites in bad classes at stage $j$, so $j|T(t)|<10L$. Write $b_0=|B|$.
+One may use the following upper bound on the base-$k$ logarithm
+of the conditional count:
+\begin{equation}\label{dj:anchor}
+ C\left(
+    D+\frac{D^2 b_0}k+
+    \frac Dk\sum_{t\in J\setminus B}c_{j,t}
+       +\frac Dk\sum_{t\in J} w_t(J)\,\widetilde f_{j,t}
+ \right),
+\end{equation}
+where
+$\widetilde f=f$ on good sites and $L$ on bad ones.
+In particular, no term of size $D$ per bad site is multiplied
+by the endpoint weight.
+
+Indeed if $b_0>|J|/2$, use the unrestricted $O(D^2)$ count
+from ER. Otherwise use $E=J\setminus B$ in
+\eqref{dj:leverage}--\eqref{dj:det}. Relative to the maximum
+on $J$, the additional log determinant loss is
+$O(h^2 b_0/k)$ by the gap-closing proof of ER (4).
+To recall it, a list of $|E|$ integer sites has distances at
+least those of the consecutive list in the same order.
+Passing from $l$ to $l-1$ consecutive sites, delete a uniform
+site outside a maximizing $h$-set and close the gap. Each
+pair of distance $d\ge2$ loses in expectation at most
+$(d-1)\log(d/(d-1))/(l-h)\le1/(l-h)$ in log distance.
+For $d=1$ it loses nothing, and $l-h\gg k$ at every step.
+
+The consecutive block in the original anchor proof is unchanged,
+including the $O(D^2 b_0/k)$ cost there. For the second list the
+new inclusion probabilities are at most $2\lambda_E(t)$.
+On $E$, \eqref{dj:leverage} gives $\lambda_E(t)\ge\lambda_J(t)$.
+Both sums of the inclusion probabilities before conditioning
+are $h$, so
+\[
+    \sum_{t\in E}(\lambda_E(t)-\lambda_J(t))
+                                   =\sum_{t\in B}\lambda_J(t).
+\]
+As $f_{j,t}=O(L)$ on $E$, replacing $\lambda_J$ by $\lambda_E$
+there adds at most $O(L)\sum_{t\in B}\lambda_J(t)$ to the
+expected charge. This proves \eqref{dj:anchor}.
+
+In the sum of the unweighted bad-site terms each restricted
+class contributes at most $10L$ to $\sum_j b_0$. The right side
+of~\eqref{geom:jetf} with $\widetilde f$ can now be reduced to
+$O(L|T_0|+L^2S^{5/2})$, since the $DL\sqrt S$ term becomes
+$L^2\sqrt S$. This saves a factor in the real estimates.
+The main loss in the bound proved here still comes from the
+denominators in Lemma~\ref{geom:jetpadic}.

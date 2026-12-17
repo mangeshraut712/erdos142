@@ -1,0 +1,266 @@
+% Private fragment after rankin_profile and frozen_profile.
+\section{Induced obstruction at the polynomial construction scale}
+\label{sec:rankin-induced}
+
+\begin{theorem}\label{ri:main}
+Fix $k\ge5$, $s=\lceil\log_2 k\rceil$, $\gamma=1/s$,
+a block $B$ as in Theorem~\ref{rg:main} and
+$0<\lambda<|B|^{1/d}$. For all sufficiently large $N$
+there are sets $W\subseteq[0,N)$ of size $n_W$ with
+\begin{align}
+ n_W&\ge N\exp\big(-C_s(\log(1/\lambda))(\log N)^\gamma\big),
+             & n_W&=o(r_k(N)),                            \label{ri:size}\\
+ \Delta_k(W)&\le1000,
+             &P_{\lfloor\tau n_W\rfloor}(W)-\alpha_k(W)
+                         &\ge c n_W.                       \label{ri:gap}
+\end{align}
+The constants $\tau,c>0$ depend only on the fixed parameters.
+All progressions are induced. Every nonempty $S\subseteq W$
+of size at most $n_W/2$ has at least $c|S|$ disjoint
+crossing progressions. The matching and affine assertions
+of Corollary~\ref{dg:match} hold, and so does \eqref{fs:spec}
+for the uniform law with $L_W=\log(N/n_W)\asymp(\log N)^\gamma$.
+For each law $p$ on $W$ there is a coupling of two variables
+of this law satisfying
+\begin{equation}\label{ri:profile}
+         H(Z+Z')\ge\log N-D_p-O\big((1+D_p)^\gamma\big),
+                   \qquad D_p=\log n_W-H(p).
+\end{equation}
+In particular every nonempty $S\subseteq W$ with
+$w=|S|/n_W$ satisfies
+\[
+    |S+S|\ge Nw\exp\big(-C(1+\log(1/w))^\gamma\big).
+\]
+\end{theorem}
+
+\begin{proof}
+Use the graph with one fixed auxiliary coordinate per type
+in Section~\ref{sec:frozen-profile}. We specify the data,
+all comparisons of scales and the changes to the row arguments.
+
+\paragraph{Sizes.}
+Take the same fixed integer $L\ge2^{2005}$. Put
+$D=(\log N)^\gamma$, $a=\log(1/\lambda)$ and use the block
+choice $a_0<a$ of Lemma~\ref{rg:encoded}. Take the fixed
+constant $C_k$ of \eqref{rp:size}. Choose $\sigma>0$ small,
+then $\delta,\eta>0$ sufficiently small to have
+\begin{equation}\label{ri:choose}
+ \begin{split}
+  L\delta&<1/4,\qquad
+  \sigma+L C_k\delta^\gamma<C_s(a)-C_s(a_0),\\
+            2(L-1) C_k\delta^\gamma+2\eta&<\sigma .
+ \end{split}
+\end{equation}
+Take $R=\lceil e^{\delta D^s}\rceil$ and $U$ the first integer
+at least $e^{\sigma D}$ congruent to $1$ modulo $l!$.
+Use $\mathcal C$ from \eqref{rp:size} at length $R$ with
+parameters $d_C,q_C,b_C,\rho_C^*$, writing $\rho_C^*$
+for its mask density. Use the same construction, independently
+of this choice, for the palette $\mathcal U$ at length $U$.
+Then
+\begin{align*}
+ d_C&\asymp D,\qquad b_C^{d_C}\sim R,\qquad
+ n_C=|\mathcal C|\asymp q_C^{d_C}\rho_C^*,\\
+ 0&\le\log(R/n_C)\le(C_k\delta^\gamma+o(1))D,\qquad
+ J=|\mathcal U|=e^{(\sigma+o(1))D}.
+\end{align*}
+In particular the palette is $k$-free and its own digit
+dimension tends to infinity.
+
+Use Lemma~\ref{rg:encoded} with parameter $\eta$ and
+\[
+          T=\left\lfloor\frac{N}{C_* U R^L}\right\rfloor ,
+\]
+where $C_*$ is a fixed constant taken sufficiently large
+in terms of $k,L$ for the encoding below. Its data
+$X,Y,n_X,\mathcal K,\pi,C_T,f,P,B_0$ replace the torus
+data of Section~\ref{sec:frozen-profile}. They have
+\[
+ \begin{split}
+ T&=N^{1-L\delta+o(1)},\qquad P\asymp T,\qquad
+   \log(T/n_X)=\big(C_s(a_0)(1-L\delta)^\gamma+o(1)\big)D,\\
+ \log C_T&\le\eta D,\qquad
+ \log B_0=o(D),\qquad \max_h\pi(h)\le T^{-1+o(1)} .
+ \end{split}
+\]
+
+\paragraph{Graph bounds.}
+Take $n=n_C^L n_X$. Partition $\mathcal U$ into $L$ types
+with sizes differing by at most one, as before.
+At a label $u$ of type $j$ and fixed $c_j$, the independent
+draws are the auxiliary shifts in the other $L-1$ coordinates,
+the shift $h$ of the entire product $X$ and its pair color.
+Use the same acceptance rule
+$\mathcal K(x,z)/(C_T\pi(h))$ with both endpoints in $Y$
+and the chosen pair color. Now
+\[
+  \rho=\frac{1}{B_0 C_T}\left(\frac{n_C}{2R+1}\right)^{L-1}
+\]
+satisfies $J\rho^2\gg(\log n)^{10}$ by \eqref{ri:choose}.
+Moreover
+\[
+      (JR)^2\max_h\pi(h)\le N^{(L+2)\delta-1+o(1)}=o(1),
+\]
+so we can again take nonzero shifts distinct even up to sign.
+The ambient product of an odd cycle and integer coordinates
+has no nonzero elements of order two.
+At a single label the symmetric candidate matrix has
+row sums at most two, with expectation the restriction of
+$2\rho(\mathcal P_j\otimes\mathcal K)$ for the same auxiliary
+conditional averaging projection $\mathcal P_j$.
+The factor bounds of Lemma~\ref{rg:encoded} give exactly
+\eqref{fr:quad}. The independent-label matrix estimate and
+thinning at $25/(J\rho)$ from that proof therefore give
+the same graph conclusions and permission to delete
+the endpoints of $o(n)$ more edges.
+
+
+\paragraph{Conditional rows.}
+Use the same projected entries, deletion of rare values,
+common independent translations modulo $P_1$ with
+$2lP<P_1\ll_l P$, $P_1\equiv1\bmod l!$, and root labels
+in $[0,U)$ as in Section~\ref{sec:frozen-profile}.
+For clarity, each auxiliary tuple $\underline c$ gets
+its own uniform translation $\theta_{\underline c}$,
+and $F(\underline c,x)=f(x)+\theta_{\underline c}$.
+The moving projections at position $i$ have reference law
+$\Pi_i$, a product of the laws of $(l-i)c+i c'$ for
+independent uniform $c,c'\in\mathcal C$. Formula
+\eqref{fr:items} for the expected number $m_{\underline y}$
+at fixed $i,u,\underline y$ and fixed coordinate $c_j$
+is unchanged, with
+$\kappa=n_X^{-1}\sum_{x,z\in Y}\mathcal K(x,z)=1-o(1)$.
+It uses only the means and the shift rule.
+There are $O_{k,L}(R^{L-1})$ possible $\underline y$.
+Discarding $\Pi_i(\underline y)<e^{-D}R^{-(L-1)}$
+at any row again costs $o(n)$ endpoints with probability
+tending to one. The others satisfy
+\[
+                   n_X e^{-O(D)}\le m_{\underline y}\le25 n_X/J
+\]
+by \eqref{rp:size} and $\max\pi_i\le1/n_C$ for one projection.
+
+The list in the fixed coordinate uses the last entry
+$(l-i)F(\underline c,x)+i F(\bar{\underline c},z)$
+reduced modulo $P_1$. At each fixed coordinate value its
+size is at most $n_X$ and its multiplicity at most one,
+by the shift rule and the injection in Lemma~\ref{rg:encoded}.
+It has expected measure $m_{\underline y}$ times uniform
+by the independent translations. Different fixed coordinate
+values have independent lists, as their entire data belong
+to disjoint slices. As before, for each test supplement the
+unused words of the full cube by independent copies with
+the same bounds and means.
+Thus the hypotheses for \eqref{rp:mask} hold with
+$\Gamma=\mathbb Z/P_1$, using
+\[
+      \log P_1=O(d_C^s),\qquad
+        \log(P_1/m_{\underline y})\le O(d_C).
+\]
+There are only $\exp(O(d_C^s))$ experiments.
+This certifies the lists prior to arbitrary item deletions.
+For each opposite row and each type, group by $(u,\underline y)$.
+In Lemma~\ref{rp:cross} use
+\[
+          T_{u,\underline y}
+               =2q_C^{d_C}\rho_C^*m_{\underline y}
+               =T'J^{-1}\Pi_i(\underline y),\qquad
+        T'=50\kappa q_C^{d_C}\rho_C^*n_X n_C^{L-1}\asymp n .
+\]
+The corresponding further outputs have size parameter $R P_1$.
+Corollary~\ref{rp:combine} with the full uniform palette
+and moving projections, using empty groups as necessary,
+gives the row estimate with count $T'$ and size $UR^L P_1$.
+
+On all remaining rows use the same completion to $1000$
+slots per $x\in X$ after conditioning on the graph, with
+first auxiliary coordinate fixed, as in
+Section~\ref{sec:frozen-profile}. The two entries using
+the root label and the translated value have expected list
+measure $m=1000 n_X$ times uniform on
+$\Gamma=\mathbb Z/U\times\mathbb Z/P_1$.
+They have multiplicity at most $1000$ by injectivity of $f$.
+They meet the bounds
+$\log|\Gamma|=O(d_C^s)$, $\log(|\Gamma|/m)\le O(d_C)$,
+so \eqref{rp:mask} applies again. The joint choice of graph
+and translations follows with positive probability by the
+same union bounds. Lemma~\ref{rp:cross} and
+Corollary~\ref{rp:combine}, with the $L-1$ uniform indices
+as the other groups, now give size $UR^L P_1$ and count
+$2q_C^{d_C}\rho_C^*m n_C^{L-1}\asymp n$ on each such row.
+
+\paragraph{Integer sites and rank.}
+Use the same triangle interpolation and header as before,
+with the bases
+\[
+   H_*=(2l+1)^2,\quad A_*=2lU+1,\quad
+   R_*=l b_C^{d_C}\left(1+\left\lceil2R/b_C^{d_C}\right\rceil\right)
+\]
+and repeat the last base $L$ times. We have $2lR<R_*\le4lR$.
+Since $P\le T$, the choice of $C_*$ ensures
+$H_* A_* R_*^L(2lP_1)\le N$, and $UR^L P_1\asymp N$.
+As before, all consecutive second differences vanish separately
+in each entry of a progression. The arguments on the sides
+from the origin need only $k$-freeness of the endpoint set
+$(\underline c,F(\underline c,x))$ and the palette.
+Indeed the endpoint entries first identify a constant endpoint
+by $k$-freeness, then its root label is fixed. On a fixed
+nonzero header the palette forces the label, and on a whole
+side the interpolation is forced by the two endpoint labels.
+
+At the opposite headers, a progression fixes the palette label
+and its type, then the fixed auxiliary index by $k$-freeness.
+Subtracting the prescribed affine shifts on all moving
+coordinates now identifies a single source tuple by the
+same freeness. The translation terms in the last entry
+are affine, so after their removal \eqref{rg:test} forces
+a common source in $X$ as well. This gives precisely the three
+intended progressions per graph edge. The injection for one
+site also follows as before, using the fixed-shift injection
+of Lemma~\ref{rg:encoded}. Thus the rank and crossing-matching
+proof of Theorem~\ref{dg:main} gives $W$ with $n_W\asymp n$
+and \eqref{ri:gap}.
+
+
+\paragraph{Final estimates.}
+The size satisfies
+\begin{align*}
+   \log(N/n_W)&=\log U+L\log(R/n_C)+\log(T/n_X)+O(1)\\
+   &\le\left(\sigma+L C_k\delta^\gamma+
+           C_s(a_0)(1-L\delta)^\gamma+o(1)\right)D .
+\end{align*}
+The leading upper coefficient is below $C_s(a)$ by
+\eqref{ri:choose}, and $\log(N/n_W)\ge(\sigma+o(1))D$.
+The $n$ endpoint vectors on the whole product encode
+a $k$-free set of length $O_{k,L}(R^L P_1)$ by no carries
+and $k$-freeness of $\mathcal C$ and $f(X)$.
+Its separated product with a $k$-free set of length
+$\lfloor c' U\rfloor$ fits in length $N$ for a sufficiently
+small fixed $c'>0$. By \eqref{pf:sphere} the latter can
+have size tending to infinity, giving $n_W=o(r_k(N))$.
+
+The lower entries of sums have no carries, so the sum
+on each row determines the corresponding output sum in
+the conditional estimates. Split by the same fixed number
+of rows and types as for Theorem~\ref{fr:main}. Their
+reference counts are $\asymp n_W$ and their output sizes
+$\asymp N$. Conditioning on one common class for both
+marginals, the mean of the conditional deficits is at most
+$D_p+O(1)$ by the entropy chain rule. Concavity of entropy
+and Jensen for $x^\gamma$ give \eqref{ri:profile}.
+This implies the asserted sumset estimate and in particular
+$|S+S|\gg N w^2$, proving the affine and matching assertions
+by Corollary~\ref{dg:match}.
+
+For \eqref{fs:spec}, the root sites again have mass bounded
+below by the rank gap. Their first auxiliary digits are
+in $[1,q_C-2]$ with at least $d_C/3$ central digits.
+The same frequencies $(H_* A_* l b_C^j)^{-1}$ recover
+the digit phases up to the same small root-label term,
+since $l b_C^{d_C}$ divides $R_*$. The separation estimate
+of Section~\ref{sec:fiber-spread} uses
+$N/(H_* A_* l b_C^{d_C})\gg P_1$ and
+$\log P_1\asymp D^s$, which suffices even at thresholds
+$\exp(-O(D))$. The sign averaging and sampling in that proof
+apply with $d_C\asymp L_W\asymp D$. This completes the proof.
+\end{proof}

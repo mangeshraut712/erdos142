@@ -1,0 +1,57 @@
+# Private Lean verification checkpoint, 17 December 2026
+
+**TableLower and LowComparison are proved in Lean. The fixed-modulus rate still depends on TerminalStep.** The first file to inspect is LowComplete.lean. This directory extends the parent and nested proof sets without editing their historical manifests. The historical statement in nested that the runtime check still needs a kernel proof is superseded by TableProof.lean here.
+
+The checkout was at 61362eb1fac09d59f0da5765848fceede614be73 on codex/sparse-counts-142. The private files are ignored by Git. The manifest identifies the private inputs separately from the Git revision. Nothing in this checkpoint authorizes public release.
+
+## What is proved
+
+* Signed.Fast.formulaExact identifies the mathematical three-level sum with Scalar.Gval at every natural index below 886. Step.exactCheck gives the original program equality in Signed.Fast.checkG. Signed.Fast.tableLower then supplies Step.TableLower without premises. Signed.Fast.signedCredit still takes Earlier, the earlier ordinary profiles and volume bounds. Its use in Induction.lean no longer needs a table hypothesis.
+* HighPiece and UpperVolume integrate an open part of the high piece, using the region above one. FlowSeed proves positive lower estimates for high P and Z by induction. MassStart proves the actual mass inequality for every chart and every dimension from 1 through 77, extending the earlier bound through 41. The high-piece estimate used here is (1/20)(33/100)ⁿ/16 at dimension n+3. It falls short for n = 75. That is a limit of the estimate only.
+* LowSeed and StrongStart prove LowX for every chart through frame 50 before using the full comparison. Signed.Flow.extendedCredit covers 4 ≤ n ≤ 47 with no Earlier hypothesis. These n are frame offsets, with the actual P slice at n+4.
+* LowInput and LowWindow establish the ordinary low recurrence on actual slices. The input is the signed cumulative density below zero, the scaled bilinear data between zero and one, and freeFloor above one. It vanishes at zero and one. ModelBounds proves measurability and interval integrability. Trim proves that the omitted part costs at most 1/2 in the scaled comparison, with the allowance increased to 1 at exactly 1.886 where both lifts pay.
+* Exchange proves the affine offset estimate, both sides of the break at 2, the ceiling for the integer exchange and the signed integral after clipping to −0.41. The tail of the signed primitive is zero below the cut at zero. GridIntegral proves that the rounded positive prefix is at most the actual model integral and differs by less than one for every integer r ≤ 2000 and every millionth up to 1, including the terminal partial cell of length zero. Its value is independent of single-point choices at 0 and 1.
+* RealKnots proves Signed.Flow.knotProxy at 0 ≤ i ≤ 200 and 0 ≤ k ≤ 1000. The crossing payment cancels the 460000 bill after division by four. This includes the endpoints a = 0, a = 1 and v = ±1 as model comparisons, without asserting that the geometric open windows contain their boundary points. The 201,201 knots do not exhaust the continuum.
+* ControlStep proves that the shape conditions in Controls imply LowComparison. Its proof uses the actual knot inequalities, the interpolation payments and the full unit allowed at the equality cut. This does not prove Controls.
+
+* JumpBound proves a cumulative slope estimate through 0.51, a two-sided bound on the error of the tangent to the signed area, and an upper chord estimate for the signed part of a moving window. SignedMesh proves signedPaid for every point of every low cell. Its bound is two units plus the interpolated crossing payment. For a crossing, the maximum surcharge 112500 is covered by 115000. Off the crossing, the positive-part function is affine throughout the cell and costs zero. The proof includes cells touching the crossing on their boundary.
+* PositiveData verifies the two endpoint inequalities and the slope data. WindowData identifies the interpolant on each open positive panel and propagates the slope bounds across mesh boundaries. WindowIntegral integrates the two affine bounds in both directions. Glue and Pieces prove the supporting quadratic inequality on all four subintervals of [0.41, 2.11], with the sign of each join checked. AffineReturn proves affinity across a closed parameter cell at fixed window and bounds the two interpolation errors by 4215/16 and 425/4 given SupportEstimate.
+* LowComplete proves SupportEstimate, RegularEstimate and LowComparison unconditionally. The alternative condition Controls is unnecessary on this proof path. The low profile LowX is now available unconditionally up to frame 78. The signed section is available through offset 75, corresponding to P frame 79. These are different quantities from the whole-set mass bound through dimension 77.
+
+## Induction and its limits
+
+The normalization is U(d) = 10⁻²⁸ μᵈ with μ = 562123001/10⁹. The required block is d = 35,975,872,000. For every fixed m ≥ 2 the intended conclusion holds for all sufficiently large n, with the threshold allowed to depend on m. In the target subset of (ℤ/mℤ)ⁿ the relation x+z=2y forces x=z. The proof does not assume that doubling is injective. This project gives no full-sequence asymptotic for Erdős problem 142.
+
+Signed.Flow.lowPropagation in LowComplete.lean proves LowX at d assuming only the whole-set volume bounds at strictly smaller positive dimensions. The step d = n+5 uses ordinary profiles at n, n+3 and n+4 and volumes at n, n+1 and n+4. The base profile through 50 avoids small-index exceptions.
+
+For each low cell the 742 available units cover 739 for interpolation of regularCell, two for the signed contribution and one for the worst trim. The crossing surcharge has its own payment. The identity removeSigned proves that regularCell is positiveProxy at the physical parameters. The actual positive error bound is 5915/16. POSITIVE.md explains this argument. The separate arithmetic check in positive.py found maximum consecutive differences 1618129 and 1184599.
+
+**The remaining premise in Signed.Flow.rateFromTerminal is Signed.Flow.TerminalStep**, defined in Induction.lean. For every j ≥ 76 it asks for Assembly.SliceBounds j from mass and low profiles through j+1 and signed sections through frame j+1. The target dimension is j+2. The first unproved whole-set dimension in this route is 78.
+
+## Terminal ledger
+
+* ZKnots, ZComparison and ZPhysical prove LowZ on the open low range 0 < v < 1. The terminal window uses V instead of the ordinary cut, without the offset penalty or the negative input. At the knots the scaled margin is 742. The interpolation proof spends 260. zLowPropagation uses only earlier volumes and gives zInitial for frames 2 through 78.
+* GateVolume proves an open inclusion and the two-lift bound inside the actual upper terminal set at low v, using the gate when b ≥ −1/2. GateBound gives the signed correction below −1/2 and deducts only the comparison integral above it. GateCostLink and GateFubini bound the corresponding charge by the earlier polynomial majorant, verify the change of variables including its Jacobian, and swap the integrals on a measurable rectangle. gateTotal gives at most 16795 for the scaled integral. upperLowPaid excludes the single outer parameter b = −1/2. Its use in the outer integral needs the corresponding almost-everywhere comparison.
+* SignedTop proves the signed high contribution on all 308 mesh intervals, using right endpoints for density and left endpoints for width. signedArea bounds the integral of extraRow from below by Scalar.signedHigh times mu times 16. Scalar.highTotal in ../SignedCells.lean fixes signedHigh at 233250. BonusFubini proves bonusTotal for the double integral over [−1,1] × [0,1]. Its upperWithCosts combines the bonus and the gate charge for interior b away from −1/2 and 0 < v < 1 with U b < v, assuming earlier masses. Passing this pointwise comparison to the actual terminal mass is still required.
+
+The remaining obligation includes the real panels, the high piece and the seven low pieces of the actual terminal region. Work remains on the restricted free comparison and debit in the high P recurrence, the full high Z input (1 < v < 3), triangle deletions on the prescribed comparison integrals, the 663671 cell credit, and both terminal inequalities with the joint gap allowance. The earlier executable for the cell credit does not prove the sum in the kernel or geometric inclusion of all accepted cells. The high-piece seed alone falls short at dimension 78.
+
+The strong induction allMass checks the smaller indices. No proof of Signed.Remaining or unconditional rate is recorded here. The standard axiom report for rateFromTerminal does not discharge its explicit TerminalStep argument.
+
+### First unresolved dependencies
+
+The numerical debit in Bills.lean cannot be applied directly to freeSet in Translation.lean. The lower lift i = 0 imposes LeftPath for n ≥ 7. A bound on massRegion alone does not give a bound on the mass surviving this restriction. The needed inequality must compare the surviving prescribed densities, including their domains and edge deletions. Using the mass being proved at the same dimension as an input would be circular.
+
+The separate CheckCells.lean regression checks 22,095,093 parameter rectangles at runtime. The executable reads an array from standard input. A complete certificate must connect the checked row data to the geometric set and prove its accepted sum without assuming the regression output. The TableLower certificate covers a different table.
+
+## Arithmetic proof and independent calculation
+
+SumsProof decomposes 1999−j as 50q+r. An exact quotient term and one of 50 residue prefixes recover the full base row. It proves that the other relevant integer windows agree within each group of five consecutive indices, including the skipped inner tail. CoeffData and 31 Group files check the finite witnesses by kernel reduction. Blocks telescopes cumulative differences. Compare checks all 886 final entries. TableProof joins the 372 group certificates and invokes the mathematical specification of the original program. Packed words are witnesses, with the decoded values checked by Lean.
+
+The independent Python calculation in direct.py reconstructs all 4,000,000 base terms and uses ungrouped rows. It checks intermediate differences and compares all 886 outputs to Moments.lean. The sum is 497981927, with minimum 261564 and maximum 762455. This calculation is a cross-check. No Python result is a premise of the formal proof.
+
+## Local reproduction
+
+Run `sh verify.sh` here to check the parent and nested source and evidence hashes, the local manifests, import order, saved compilation reports, axiom lists and replay transcripts. The older status messages in scratch/parent-check.log apply to the earlier checkpoint. The source set is exactly the top-level Lean files. The proof order after the arithmetic batch is in proofs. Scratch files are outside this set.
+
+With the parent and nested modules built, `sh verify.sh rebuild` makes a separate private sibling directory, regenerates the witnesses byte for byte, runs direct.py, rebuilds these modules with the local Lean 4.34.1 and mathlib, and replays them with leanchecker. This uses the existing project-relative toolchain paths and substantial memory. The saved verification was done in stages. A second complete source rebuild is separate from replaying compiled modules.

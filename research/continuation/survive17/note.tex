@@ -1,0 +1,272 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\begin{document}
+\begin{center}
+{\Large Balanced conflicts surviving all short parity shifts}\\[4pt]
+Private working paper $\cdot$ survive17 $\cdot$ three terms
+\end{center}
+Write $[n]=\{0,\ldots,n-1\}$. A label is an increasing arithmetic
+triple. A matching is induced if its labels are disjoint and their
+union has no other increasing arithmetic triple. In an even-step
+matching each label has a parity. For odd $a$ fold the sites by
+$F_a(x)=(x-a(x\bmod 2))/2$ as in parity17.
+A mixed conflict uses three original sites of both parities whose
+distinct images form a progression. Join all labels participating
+in each such conflict. A component is balanced if it contains equally
+many labels of each parity. Adding collision edges between labels
+whose sites have equal images can only merge components.
+
+\paragraph{Theorem.}
+There are induced matchings on arbitrarily long intervals with
+$s=n^{1-o(1)}$ labels for which the following hold simultaneously
+for every odd $|a|\le n/22$.
+\begin{itemize}
+\item Every component is balanced. Each site is the endpoint of at
+least ten mixed conflicts each using three distinct labels.
+There are at least $15s$ mixed conflicts.
+\item The parity17 removal procedure cannot make even its first
+move. Indeed every site of each label occurs alone from that label
+in a conflict, so no one site hits all incident conflicts.
+\end{itemize}
+The step sizes can all be multiples of $\operatorname{lcm}(1,\ldots,j_0)$
+with $j_0\to\infty$, have maximum span $o(n)$, and have no step
+on more than $o(s)$ labels. In a different regime with a fixed
+divisibility requirement and without the dispersion requirement one
+can achieve $s\gg r_3(n)$. These are separate size claims.
+
+\paragraph{Scope.}
+This refutes universal removal or imbalance based on short dispersed
+divisible steps alone. It does not refute a strict gap relative to
+$r_3(n)/2$. The dispersed construction below has $s=o(r_3(n))$ if
+the common divisor is chosen as specified on page 6. Both constructions
+have a further modular obstruction to being the near-saturating
+matchings from parity17 in the band considered on page 6.
+No claim concerning the unrestricted gap follows.
+\newpage
+\section*{1. Ternary facts and the high coordinates}
+Let $C_j$ be the integers with $j$ ternary digits in $\{0,1\}$,
+$C_0=\{0\}$, and $L_j=(3^j-1)/2=\max C_j$. These sets are free
+by reduction modulo 3 and induction. The sums $C_j+C_j$, differences
+$C_j-C_j$ and $2\cdot C_j-C_j$ fill respectively $[0,2L_j]$,
+$[-L_j,L_j]$ and $[-L_j,2L_j]$ in integers. Here $2\cdot$ denotes
+dilation. Indeed their digit sets are consecutive with at least
+three values, so translates of the preceding interval touch or overlap.
+
+Let $G_j(h)$ have vertices $C_j$, loops allowed, joining $t,t'$ when
+$t+t'=2s+h$ for some $s\in C_j$. It has no isolated vertices for
+$|h|\le L_j$ by the last difference formula. The union
+$G_j(h)\cup G_j(h+1)$ is connected with a loop whenever
+$-L_j-1\le h\le L_j$. The even shift in the pair gives a loop by
+$C_j-C_j$. To see connectivity induct from a singleton. Write
+$h=3u+r$, $0\le r<3$, and $l=L_{j-1}$. Then $-l-1\le u\le l$.
+Writing $R_i=G_{j-1}(i)$, the edges by low digit layer are
+\[
+\begin{array}{c|ccc}
+r&00&01&11\\\hline
+0&R_u\cup R_{u+1}&R_u&R_u\\
+1&R_{u+1}&R_u\cup R_{u+1}&R_u\\
+2&R_{u+1}&R_{u+1}&R_u\cup R_{u+1}
+\end{array}
+\]
+as follows by substituting $t=3v+i$ and similarly for the other
+digits. In rows 0 and 2 the cross relation has no isolates since
+respectively $|u|\le l$ or $|u+1|\le l$. In row 1 the cross
+relation is the bipartite double cover of a connected graph with
+a loop and is connected. Indeed a walk via the loop can be made
+either parity. This proves the assertion.
+
+Set $L=L_m$, $M=5L+2$, $W=5C_m+\{0,1,2\}$ for large $m$.
+This gives induced labels $\{5t,5t+1,5t+2\}$, since second
+differences of the low digits have absolute value below 5.
+Also $W+W=[0,2M]$ and $2\cdot W-W=[-M,2M]$ in integers by the
+preceding formulas. For $|h|\le L/2+2$ the equation
+$U+V=2Z+h$ in $W$ gives on endpoint labels the relations
+$G_m(j)$ with $|5j-h|\le4$, since the low correction takes every
+value from $-4$ to 4. They have no isolates, and when $5\nmid h$
+there are two consecutive shifts giving connectivity with a loop.
+\newpage
+\section*{2. Modular graph certificate}
+Use $q=251$, $X=C_5$, $Y=76X\bmod q$ with standard representatives.
+For each orientation $(A,B)=(X,Y),(Y,X)$ and each $r\in[ q ]$,
+form the undirected graph on $A$ with an edge $x,z$ when
+\[
+ x+z=2y+r\bmod q,\qquad y\in B .
+\]
+The center $y$ is unique. A finite certificate gives these facts.
+\begin{itemize}
+\item Both sets have size 32 and no nonconstant modular triple.
+Every graph is connected with a loop, with at least two distinct
+neighbors at each vertex counting self once.
+\item Removing the vertex 36 on side $X$ or 1 on side $Y$ leaves
+a connected graph with a loop. The integers $(x+z-2y-r)/q$
+over all edges attain at least two residues modulo 5.
+\end{itemize}
+The supplied verify.py checks all $502$ graphs by enumerating triples
+and growing reachable sets. The separate program independent.cpp
+computes centers by modular inversion and merges components directly.
+An arbitrary integer in place of $r$ merely translates the carries.
+
+Write $A^{[j]}$ for numbers of $j$ radix-$q$ digits in $A$.
+The same endpoint graph modulo $q^j$ is connected with a loop and
+has minimum neighbor count $2^j$ or larger. To prove this, project
+onto the low digit. Each allowed pair fixes the low center and a
+carry. Above two distinct digits the lift is the double cover of
+the higher graph for that carry, connected by page 2. Above a
+loop it is the higher graph itself. Induction proves connectivity
+and existence of a loop, and the neighbor counts multiply. The
+same argument proves modular freeness by successively removing
+equal low digits of a progression.
+
+Use three digits as a prefix (least significant first), then a fourth
+digit, so $Q=q^4$. In each side mark every prefix except the one
+formed by the special vertex repeated three times. The graph induced
+on marked prefixes is connected with a loop. Indeed above all first
+digits except the special one the preceding lift works unchanged
+by the deletion certificate. Each remaining vertex over the special
+digit attaches to an intact fiber by a different low neighbor.
+For any fixed endpoint prefix and shift there are at least five
+different other endpoint prefixes with both that neighbor and its
+center marked. Of at least eight choices exclude self, the unmarked
+neighbor and the neighbor giving the unmarked center. Each center
+determines just one neighbor.
+\newpage
+\section*{3. The low coordinate and the integer set}
+Fix a positive integer $D$. Take $j\ge1$ large enough that with
+$p=3^{j-1}$ we can choose a multiple $R$ of $D$ in
+$[3p,7p/2]$. Both sides use low digit set $C_j$, free modulo $R$
+since $2L_j<R$. For a shift $b$ the low incidence graph has parts
+$C_j,C_j$. In the first orientation join endpoints $x,z$ on the
+first side to center $y$ on the second if $x+z=2y+b\bmod R$.
+Also use the reverse orientation with $-b$.
+
+This graph has balanced components and every vertex occurs as an
+endpoint. Represent $b$ with $|b|\le R/2$. If $|b|\le L_j$, express
+$b$ with digits $-1,0,1$ by balanced ternary. Fix both sides' digits
+off the nonzero positions to the same arbitrary vector. Every endpoint
+on the first side can use the same second-side center, with digits 0
+on positive positions and 1 on negative ones. Use complementary
+endpoint bits there, and unchanged bits elsewhere. The reversed
+construction gives a common first-side center, and the two stars meet.
+These connected balanced blocks partition the vertices.
+If $L_j<b\le R/2$, use first-side leading bit 1 and second-side
+leading bit 0 with residual shift $b-2p$. For the opposite leading
+bits use $b-R+2p$. Both residuals are in $[-L_{j-1},L_{j-1}]$
+by $3p\le R\le7p/2$ and integrality. Apply the same stars to the
+remaining digits. Negative shifts follow by swapping sides. Additional
+edges can only merge balanced blocks. This needs no division by 2
+modulo $R$.
+
+On each side take all integers
+\[
+ u=i+R(w+Q U),\quad i\in C_j,\quad w\in A^{[4]}.
+\]
+Use $A=X$ on the first side, $A=Y$ on the second.
+The high set for $U$ is $W$ on marked prefixes and the same auxiliary
+induced matching $V\subseteq[0,M]$ on unmarked prefixes, with at
+least one site in $[M/3,2M/3]$. Define the actual sites as $4u$
+on the first side and $4u+1$ on the second, with $n=4RQ(M+1)$.
+They induce precisely the lifted labels. Modulo 4 every triple
+in $\{0,1\}$ is constant, and successive reductions modulo $R$
+and $Q$ force equal lower digits. The remaining triple is in $W$
+or $V$. Every step is a multiple of $4RQ$.
+\newpage
+\section*{4. Why every short shift survives}
+The folded sides are $2u$ and $2u+b$ with $b=(1-a)/2$.
+For $|a|\le n/22$ and large $m$ we have $|b|\le RQL/2$.
+A mixed triple with both endpoints on the first side requires
+$u_1+u_2=2u_3+b$; the reverse uses $-b$. For any compatible low
+digits and four-digit tags, the residual high equation is
+$U_1+U_2=2U_3+h$, $|h|\le L/2+2$ since all lower coordinates lie
+in $[0,RQ)$. A pair of distinct endpoint labels always gives distinct
+endpoint images, so its center image is distinct too.
+
+For any site choose a low endpoint relation from page 4. For its
+prefix take the five or more other neighbors with marked neighbor
+and center from page 3. Each gives at least two top-digit neighbors.
+The site has high digit $U\in[0,M]$. Since $U-h\in[-M,2M]$ there
+is a solution $U-h=2Z-V'$ with $Z,V'\in W$. This gives ten distinct
+mixed triples involving the site as endpoint, each using three
+different labels. Summing over $3s$ sites counts each such triple
+at most twice. This proves the density and removal claims.
+
+For connectivity fix one low relation. First, over any marked
+endpoint prefix all its labels belong to a single component.
+Pair this prefix with a different marked neighbor having marked
+center. The top-digit graph between these two fibers is a connected
+bipartite double cover from page 3. Each top edge relates high
+$W$ labels on opposite fibers as on page 2. At least one such edge
+has $5\nmid h$ by the carry certificate. Over that edge the high
+double cover is connected. Along every other edge there are no
+isolated labels on either end, so connectivity propagates to all
+top fibers. Each unmarked prefix also has all its labels attached
+to a single marked neighbor selected as in the previous paragraph.
+
+Between marked prefixes the graph for the low relation is connected
+by page 3, using its double cover if the low endpoints differ.
+Every needed edge between distinct fibers lifts, even with unmarked
+center. Choose any compatible top edge and a central high site in
+the center set. Twice this site plus $h$ lies in $[0,2M]$, hence
+is in $W+W$. Loops at a single vertex need no actual edge to itself.
+Thus all endpoint labels over the low relation connect. Every low
+vertex occurs as endpoint, and each low incidence is realized by
+a genuine mixed triple using different prefixes. Consequently full
+components merge whole low balanced blocks. Each low vertex carries
+the same label count on both sides by construction, proving balance.
+\newpage
+\section*{5. Sizes and the missing extremal hypothesis}
+Take $B=m$, $t=\lfloor M/(100B)\rfloor$ and a maximum free set
+$E\subseteq[t]$. In $V$ put triples with centers
+$\lfloor M/2\rfloor+10B x$ for $x\in E$ and steps cycling through
+$1,\ldots,B$ as $x$ increases. These lie in the central third
+for large $m$. Second differences of the offsets have absolute value
+at most $4B<10B$, so mixed labels cannot produce a triple.
+There are $r_3(t)$ labels here, compared to $2^m$ in $W$.
+Since $r_3(t)=t^{1-o(1)}$ by the elementary digit construction
+and $t$ grows as $3^m$ up to polynomial factors, the unmarked
+fibers dominate even with the fixed $32^3-1$ factor for marked ones.
+The maximum frequency fraction is at most
+$1/B+1/r_3(t)+o(1)$. Spans are $O(RQB)=o(n)$.
+
+For example choose $j=\lfloor m^{3/4}\rfloor$ and
+$D=\operatorname{lcm}(1,\ldots,\lfloor\log m\rfloor)$,
+which fits the required interval since $D\le(\lfloor\log m\rfloor)!$.
+Then $\log n=m\log 3+o(m)$ and $s=n^{1-o(1)}$.
+Nevertheless $s=o(r_3(n))$. Indeed $s=O(2^j r_3(t))$, so
+$s/n=O((2/3)^j)$ whereas the elementary bound gives
+$r_3(n)/n\ge\exp(-O(\sqrt{\log n}))$.
+With fixed $D,j,R$ and $B=1$ one has instead
+$r_3(n)\le\lceil n/t\rceil r_3(t)$ by partitioning into intervals,
+so $s\gg_{D,j}r_3(n)$ without a near-equality claim.
+
+\paragraph{What an isolated cutoff would require.}
+Assume the hypotheses of parity17 page 3, with $k=3$ and good primes
+in a compact band $0<p/T<f/4$, $f=2/3$. Use $m_0$ for the original
+optimizer size. Its trimmed matchings have $s\sim m_0/3$ labels in
+total. For each class split the class coordinates again modulo 4.
+The $4p$ lengths are at most $J=\lceil N/(4p)\rceil$.
+Each subclass has at most $r_3(J)/2$ whole labels by deletion.
+Their summed capacity $4p\,r_3(J)/2\sim f m_0/2$ by joint17 at
+$N/J\sim4p$. Thus whenever all but $o(s)$ labels have steps divisible
+by 4 in class coordinates, the summed unused capacity is $o(s)$.
+This divisibility holds since $e_{4p}\ge m_0(1-v(4p))=m_0/3-o(m_0)$
+and trimming lost only $o(m_0)$ internal edges.
+The examples above use only two of four subclasses, so cannot fill
+the entire matching on a positive fraction of the $p$ classes
+in native coordinates. Each such class wastes at least $r_3(J)$
+of the summed capacity.
+
+\paragraph{An unconditional gap for this modular support.}
+If all triples stay in just two classes modulo 4 and each has
+step divisible by 4, then $2s\le 2r_3(n/4)$ at $4\mid n$.
+For any positive integer $a$ consider $n_i=4^i a$ for $1\le i\le4$.
+Two separated copies show $r_3(3a)\ge2r_3(a)$.
+Since $4^4\ge3^5$, $r_3(4^4a)\ge32r_3(a)$.
+Multiplying the four ratios $2r_3(n_i/4)/r_3(n_i)$ gives at most
+$1/2$. Thus at some $n_i$ every such matching has
+$2s/r_3(n_i)\le 2^{-1/4}$. This does not cover arbitrary supports.
+The unrestricted asymptotic gap and isolated-length problem remain open.
+\end{document}

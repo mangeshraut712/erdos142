@@ -1,0 +1,26 @@
+Posterior.lean:18:15: error(lean.unknownIdentifier): Unknown identifier `sum_div`
+Posterior.lean:17:67: error: unsolved goals
+Y : Type u_1
+C : Type u_2
+inst✝¹ : Fintype Y
+inst✝ : Fintype C
+p : Y → ℝ
+weight amp : C → ℝ
+kernel : C → Y → ℝ
+Z : ℝ
+hn : ∀ (c : C), amp c ≠ 0
+hz : Z ≠ 0
+i j : Y
+⊢ ∑ c, weight c * amp c ^ 2 / Z * (p i * kernel c i / amp c * (p j * kernel c j / amp c)) =
+    (∑ i_1, p i * p j * (weight i_1 * kernel i_1 i * kernel i_1 j)) / Z
+Posterior.lean:35:0: error: automatically included section variable(s) unused in theorem `Prediction.lift`:
+  [Fintype Y]
+  [Fintype L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Y] [Fintype L] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Prediction.pair' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Prediction.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prediction.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prediction.cost' depends on axioms: [propext, Classical.choice, Quot.sound]

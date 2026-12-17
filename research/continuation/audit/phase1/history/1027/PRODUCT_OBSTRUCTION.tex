@@ -1,0 +1,145 @@
+\section{An obstruction for the order in the product test}\label{ph:ob}
+
+The moment condition in the finite selection lemma of
+Section~\ref{ph:prod} cannot be relaxed to any fixed order. In fact
+one can have all its hypotheses except the lower bound on $p$,
+with $p=\lfloor m^{1/3}\rfloor$ and $T=O(\log m)$, while
+$\log\|\varphi\|_\infty=o(m)$. The example uses an odd cyclic group,
+a normalized indicator and regular Bohr sets for $W_A$. It extends
+the idea of disjoint tags from the example on the information
+inequality. Here each test observes many tags through different
+linear forms, so any small collection of previous tests predicts
+only a small fraction of the forms in the next test. We impose no
+progression condition. The functions in this section need not arise
+from the TC optimization.
+
+\subsection{The lists of forms}
+
+Let $m$ be a sufficiently large integer. Put
+\[
+  \begin{gathered}
+  p=\lfloor m^{1/3}\rfloor,\quad K=m^8,\quad
+  T=\log(2K),\quad N=\lceil e^{10mT}\rceil,\\
+  n=K^{6p},\quad r=n/K,\quad D=8p,\quad q=nK .
+  \end{gathered}
+\]
+There are $n$ tags. For $i=1,\ldots,N$ choose $R_i$ of size $r$
+from the tags, and vectors $l_{ia}\in\{1,\ldots,K\}^D$ for $a\in R_i$.
+We require that whenever $j\notin A$, $|A|\le m$, there are
+fewer than $\ell=rK^{-2p}$ tags $a\in R_j$ for which
+\begin{equation}\label{ph:oldform}
+    l_{ja}\in\operatorname{span}_{\rm Q}
+             \{l_{ia}:i\in A,\ a\in R_i\}.
+\end{equation}
+The span of the empty set is zero.
+
+To see existence, take independent uniform $R_i$ and independent
+uniform vectors. Fix $j,A$ and condition on $R_j$. For any specified
+$\ell$ of its tags, call a tag heavy if it occurs in at least $4p$
+of the sets indexed by $A$. For $h$ specified tags to be heavy,
+select $4p$ witnesses per tag in at most $m^{4ph}$ ways. A prescribed
+set of $b$ tags is included in one uniform $r$-set with probability
+at most $(r/n)^b$. Hence all $h$ are heavy with probability at most
+$(m/K)^{4ph}$. Conditional on the sets and all vectors of the previous
+tests, each remaining nonheavy tag obeys \eqref{ph:oldform}
+with probability at most $K^{-4p}$ independently. Indeed any
+rational subspace of dimension at most $4p$ admits an injective
+projection on at most $4p$ coordinates. Summing over the choices
+of the heavy tags, the probability that all $\ell$ obey
+\eqref{ph:oldform} is at most
+\[
+                  ((m/K)^{4p}+K^{-4p})^\ell
+                            \le (2K^{-7p/2})^\ell .
+\]
+There are at most $(eK^{2p})^\ell$ choices of the $\ell$ tags.
+The bound summed over all $j,A$ is then at most
+$(N+1)^{m+1}(2eK^{-3p/2})^\ell=o(1)$, since
+$\ell=K^{4p-1}$. Fix a successful choice.
+
+\subsection{Realizing the forms on a cyclic group}
+
+Take a prime $B$ as large as necessary after fixing these parameters.
+Use the cyclic group of order $B^{Dn}$. Number the $Dn$ digits of
+$x$ in base $B$ from the least significant one, and assign each
+tag a separate block of $D$ digits. Write $k(a,b)$ for the index
+of digit $b$ of block $a$ and $x_{ab}$ for that digit. Use the
+following two expressions in turns modulo one.
+\[
+    L_{ia}(x)=\sum_{b=1}^D (l_{ia})_b\frac{x_{ab}}B,\qquad
+    \chi_{ia}(x)=\sum_{b=1}^D (l_{ia})_b\frac{x}{B^{k(a,b)}} .
+\]
+The second expression is a group homomorphism, and their distance
+is at most $\Delta=DK/B$ by the contributions of the less
+significant digits. Under uniform $x$, all digits are independent
+uniform elements of the field of $B$ elements. Each $L_{ia}$ is
+uniform on the multiples of $1/B$. If \eqref{ph:oldform} fails,
+$L_{ja}$ is independent of the entire vector of forms $L_{ib}$
+with $i\in A$, $b\in R_i$. Indeed reduction modulo $B$ preserves
+each relevant rank as soon as $B>D!K^D$, by expanding minors.
+A linear form outside the row span is uniform on each nonempty
+fiber, by translating along the kernel.
+
+Set $\zeta=1/(mq)$. For any nonempty $A$, $|A|\le m$, take $W_A$
+to be the set where all $\chi_{ia}$ for $i\in A,\ a\in R_i$ have
+distance to zero at most a common $u_A\in[\zeta/2,\zeta]$.
+We may choose it regular by the width argument of CB with any
+fixed rank cap at least $mr$ for this construction.
+For $\chi_{ja}$ with \eqref{ph:oldform} false and any $x$ we have
+\begin{equation}\label{ph:digit}
+      {\rm Pr}_{y\in W_A}\{\|\chi_{ja}(x-y)\|\le2/q\}
+                               \le 10/q .
+\end{equation}
+Indeed the new condition implies that $L_{ja}(y)$ is in an
+interval of length $4/q+2\Delta$. The old conditions are bounded
+above and below by the corresponding tests on the $L_{ib}$ with
+widths $u_A+\Delta$ and $u_A-\Delta$. The difference of their
+probabilities is at most $mr(4\Delta+4/B)$ by the uniform digit
+marginals. The lower probability is at least
+$(\zeta/(8DK))^{Dn}$ for large $B$, by taking all digit fractions
+at most $\zeta/(8DK)$. For each fixed $m$ we can take $B$ so
+large that the ratio of the upper and lower probabilities is at
+most two, simultaneously for all these choices of widths.
+Independence and $4/q+2\Delta+1/B\le5/q$ prove \eqref{ph:digit}.
+
+\subsection{Tests and cap}
+
+Call a tag active if each of its digit fractions is at most
+$1/(4DKq)$. Let $E$ be the event that exactly one is active,
+and $\varphi=1_E/{\rm Pr}(E)$ with $\beta=1$. The tags are
+independent and exchangeable. A specified one is active with
+probability between $(4DKq)^{-D}$ and $(2DKq)^{-D}$ for large $B$.
+Thus
+\[
+   {\rm Pr}(E)\ge n(4DKq)^{-D}/2,\qquad
+   \log\|\varphi\|_\infty\ll p^2\log m=o(m).
+\]
+
+For $0\le t\le m$ write
+\[
+  A_i(t)=\{x:\|\chi_{ia}(x)\|\le(1+t/m)/q
+                              \text{ for some }a\in R_i\},\qquad
+  X_i(t)=\tfrac12(1+K1_{A_i(t)}).
+\]
+These functions are bounded by $e^T$. An active tag in $R_i$
+ensures $A_i(0)$ for large $B$. Its conditional probability of
+lying in $R_i$ given $E$ is $1/K$, so $[\varphi X_i(0)]\ge1$.
+Unconditionally $[X_i(t)]\le(1+5Kr/q)/2=(1+5/K)/2\le .6$
+by the digit comparison. If $i\in A$ and $y\in W_A$, then
+$A_i(t)+y\subset A_i(t+1)$ for $t<m$. This gives the required
+volume inequality with $v_i(t)=1$.
+
+Finally consider $j>\max A$. The contribution from tags failing
+\eqref{ph:oldform} to $1_{A_j(t)}*\mu_{W_A}$ is at most $10r/q$
+pointwise by \eqref{ph:digit}. For the others their union before
+convolution has measure at most $5\ell/q$, and convolution contracts
+the $p$-norm. Therefore
+\[
+   \|X_j(t)*\mu_{W_A}\|_p
+       \le\tfrac12\big(1+10Kr/q+K(5\ell/q)^{1/p}\big)
+       \le\tfrac12(1+13/K)\le .6 < e^{-.0378}.
+\]
+This proves the asserted obstruction even at increasing moment
+orders. It concerns the finite lemma. In particular, it does not
+rule out using additional properties of the averaging laws or a
+stronger test for progression-free inputs.
+

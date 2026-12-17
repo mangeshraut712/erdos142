@@ -1,0 +1,382 @@
+% Self-contained private proof fragment. Needs amsmath and amssymb.
+\section{Sparse arithmetic examples with a local rank gap}\label{sec:arithmetic-gap}
+
+In this section the edges really are \emph{all} three-term progressions
+on the indicated integer set. The construction tests how strongly one
+must use the size of a near-maximizer. The examples are much smaller than
+the existing sphere lower bound for $r_3(N)$, so they do not decide the
+proposed extremal criterion.
+
+For a finite set $W$ of integers, let $\alpha(W)$ be its maximum
+three-term-progression-free size and let
+\[
+ P_t(W)=\max\left\{\sum_{v\in W}u_v:\quad u_v\ge0,\quad
+      \sum_{v\in S}u_v\le\alpha(S)
+      \ \text{for every } S\subseteq W,\ 1\le |S|\le t\right\}.
+\]
+
+\paragraph{Theorem.}
+There are integers $N\to\infty$ and sets $W\subseteq[N]$ such that
+\begin{align}
+ \log\frac{N}{|W|}
+   &=(3\log 2+o(1))\,\frac{\log N}{\log\log\log N},
+       \label{eq:agloss}\\
+ \Delta_3(W)&\le (\log N)^2,\qquad
+ P_{\lfloor |W|/(\log N)^4\rfloor}(W)-\alpha(W)
+       \ge |W|/2000 . \label{eq:aggap}
+\end{align}
+Here $\Delta_3$ counts the maximum number of induced progressions
+through a single site. In particular $|W|=N^{1-o(1)}$ alone, even
+with the displayed degree bound, does not force a small relative rank
+gap at the corresponding local order.
+
+\subsection{A regular graph on balanced words}
+
+Take an integer $q\to\infty$, $s=\lceil\log q\rceil\ge2$,
+$H=qs$, and let $X$ consist of all words of length $H$ in
+$\{0,\ldots,q-1\}$ with exactly $s$ occurrences of each symbol.
+All these vectors have the same coordinate sum and squared Euclidean
+norm. Join two words when one is obtained from the other by swapping
+two entries of values $a,a+1$. The graph has degree
+$d=(q-1)s^2$. Let $Q$ be its normalized adjacency acting on uniform
+probability measure. An edge lies in exactly one of the following
+cliques. Fix $a$, keep all positions fixed except $s+1$ of them
+containing one copy of $a$ and all copies of $a+1$, and allow any
+placement of the unique lower symbol among these positions. This
+partitions the edges into copies of $K_{s+1}$. Since each vertex
+lies in $d/s$ such cliques, summing the elementary inequality
+$\sum_{i\ne j}v_i v_j\ge-\sum_i v_i^2$ on every clique gives
+\begin{equation}\label{eq:agmin}
+ \langle f,Qf\rangle\ge -\|f\|_2^2/s .
+\end{equation}
+
+We need a quantitative improvement of the $L^2$ contraction on
+indicators of small sets in a tensor product. Here are details,
+including a proof of the dependence on $q$.
+For nonnegative $Y$ on a finite probability space put
+$\operatorname{Ent}(Y)=\mathbb E(Y\log(Y/\mathbb E Y))$,
+with zero terms interpreted by continuity, including $Y=0$.
+
+\paragraph{An entropy bound for permutations.}
+For a uniform permutation $\pi$ of $m\ge2$ tokens into $m$ positions
+and a real function $F$, define
+\[
+ D_{ij}=\mathbb E\big(F(\pi)-F(\pi\circ(ij))\big)^2
+\]
+where $(ij)$ exchanges two tokens. Then
+\begin{equation}\label{eq:agentropy}
+ \operatorname{Ent}(F^2)
+    \le\frac{2(\log m+2)}{m-1}\sum_{i<j}D_{ij}.
+\end{equation}
+First, on $m$ equally likely points a nonnegative function $f$
+satisfies $\operatorname{Ent}(f^2)\le2(\log m+2)\operatorname{Var}(f)$.
+Normalize $\mathbb E f^2=1$ in the nonzero case.
+For $0\le x\le\sqrt m$ the function
+$x^2\log x^2-x^2+1$ is at most $(\log m+2)(x-1)^2$ by its second
+derivative bound and its value and slope at one. Taking expectations
+and using $1-\mathbb E f\le1-(\mathbb E f)^2$ proves this inequality.
+
+For a fixed token $j$, decompose entropy by conditioning on its
+position $Z=\pi(j)$. The conditional entropy term is bounded by the
+induction hypothesis on the remaining $m-1$ tokens, or is zero for
+$m=2$. The other term is $\operatorname{Ent}(b(Z)^2)$ where
+$b(z)=(\mathbb E[F^2\mid Z=z])^{1/2}$. Couple the permutations
+conditioned at two positions $z,z'$ by swapping $j$ with the token
+currently at $z'$. This bijection and the reverse triangle inequality
+for the $L^2$ norm show that
+\[
+ \operatorname{Var}(b(Z))\le\frac1{2m}\sum_{i\ne j}D_{ij}.
+\]
+Indeed averaging the squared difference of the two coupled values of
+$F$ first over $\pi$ and then a uniform destination position is the
+same as averaging over the token to be swapped. The variance uses half
+the mean squared difference. Average the two entropy bounds over $j$.
+Each pair is avoided in a fraction $(m-2)/m$ of the conditional terms.
+The total coefficient of $\sum_{i<j}D_{ij}$ is therefore at most
+\[
+ \frac{2(\log m+2)}{m}+\frac{2(\log m+2)}{m^2}
+   \le \frac{2(\log m+2)}{m-1}.
+\]
+This proves \eqref{eq:agentropy}, including the base case.
+
+\paragraph{Comparison with adjacent-symbol exchanges.}
+Label the $H$ tokens by symbols, $s$ per symbol, and lift $f:X\to
+\mathbb R$ to the permutation function that forgets the distinctions
+between equal-symbol tokens. Its law is uniform on $X$.
+Same-symbol transpositions have $D_{ij}=0$.
+For tokens of symbols $a<b$, choose one uniformly random token
+independently in every intermediate symbol class.
+The resulting path of consecutive symbols implements the desired
+transposition by going forward along the path and then backward
+except for the last edge. Its length is at most $2q$.
+By Cauchy--Schwarz, invariance of the uniform permutation law under
+each intermediate permutation, and the fact that an edge is used at
+most twice, $D_{ij}$ is at most $4q$ times the expected sum of the
+adjacent $D$ values on that path. When summing over all pairs, at most
+$H^2/4$ paths cross any particular class boundary. By symmetry the
+expected count for each one of its $s^2$ possible token edges is at
+most $q^2/4$. Consequently
+\[
+ \sum_{i<j} D_{ij}
+ \le q^3\sum_{\{i,j\}\text{ adjacent symbols}}D_{ij}
+ = 2q^3 d\,\langle f,(1-Q)f\rangle .
+\]
+The equality follows since the $d$ possible exchanges act exactly as
+the $d$ different neighbors of the current word.
+Combining with \eqref{eq:agentropy}, put
+\[
+ C_q=\frac{4(\log H+2) q^3 d}{H-1},
+ \qquad \operatorname{Ent}(f^2)\le C_q\langle f,(1-Q)f\rangle .
+\]
+
+Take $p=2-1/(4 C_q)$, which lies in $(1,2)$ for large $q$.
+We claim $\|Qf\|_2\le\|f\|_p$.
+Indeed, after normalizing $\|f\|_2=1$ and applying Jensen to
+$\mathbb E |f|^p$ under the probability measure with density $f^2$,
+\[
+ \|f\|_p^2
+ \ge \exp\left(-\frac{2-p}{p}\operatorname{Ent}(f^2)\right)
+ \ge 1-\frac{2-p}{p}\operatorname{Ent}(f^2).
+\]
+Zero entries have zero mass for this measure.
+For the symmetric stochastic $Q$, \eqref{eq:agmin} and diagonalization
+give
+\[
+ 1-\|Qf\|_2^2\ge (1-1/s)\langle f,(1-Q)f\rangle
+       \ge \tfrac12\langle f,(1-Q)f\rangle ,
+\]
+proving the claim. The same contraction holds for the walk $Q_0$
+on a triangle, which averages the two other vertices. Its nonconstant
+eigenvalue is $-1/2$, so the preceding finite-space variance bound
+applied to $|f|$ and $\operatorname{Var}(|f|)\le\operatorname{Var}(f)$
+give the claim for this same $p$ once $C_q$ is large.
+
+\subsection{Tensor products and random thinning}
+
+Set
+\[
+ l=\left\lceil\exp(q^3(\log q)^3)\right\rceil,\qquad
+ n=3|X|^l,\qquad D=2d^l.
+\]
+Take the graph on $\{1,2,3\}\times X^l$ joining vertices of different
+first labels if the corresponding words are adjacent in \emph{every}
+coordinate. Its normalized adjacency is
+$P=Q_0\otimes Q^{\otimes l}$ and its degree is $D$.
+Its eigenvalues are products of eigenvalues of the factors, hence
+are at least $-1/2$. For a set $S$ of relative size $a$, its induced
+edge count is
+\[
+ e_P(S)=\tfrac12 nD\langle{\bf1}_S,P{\bf1}_S\rangle
+ \ge \tfrac12 nD\big(a^2-a(1-a)/2\big).
+\]
+In particular $e_P(S)\ge nD/50$ for $a\ge2/5$.
+
+The $L^p$ to $L^2$ contraction also holds for the product.
+For two factors apply the first contraction with the second variable
+held fixed, use
+$\|u\|_{L^2_y L^p_x}\le\|u\|_{L^p_x L^2_y}$
+by Minkowski for $2/p$, and then use the second contraction.
+Induction gives the claim for all factors.
+By Cauchy--Schwarz,
+\begin{equation}\label{eq:aglocal}
+ e_P(S)\le\tfrac12 nD a^{1/2+1/p}
+         =\tfrac12 D |S| a^\beta,\qquad
+ \beta=1/p-1/2\gg1/(q^3(\log q)^2).
+\end{equation}
+The last estimate uses $C_q=O(q^3(\log q)^2)$.
+Write $m_0=\lfloor n/(\log n)^2\rfloor$ and
+$\xi=(\log n)^{-2\beta}$. Since $\log\log n\ge q^3(\log q)^3$
+eventually, $\xi\to0$.
+
+Keep each edge of the product graph independently with probability
+$100/D$ and denote the resulting graph by $G_0$. We record four
+events of probability tending to one.
+\begin{enumerate}
+\item The independence number is below $2n/5$. The chance of an
+independent set at least this large is at most $2^n e^{-2n}$
+by the lower edge bound.
+\item There are at most $100n$ edges and maximum degree at most
+$(\log n)^2$. The total count has mean $50n$ and variance at most
+its mean. For the degrees the tail at
+$j=\lfloor(\log n)^2\rfloor+1$ is at most $(100 e/j)^j$ per site
+by counting $j$-subsets of the incident edges.
+\item The total number of vertex occurrences on cycles of length
+at most $50$ is $o(n)$. For each fixed length $a\ge3$ there are
+at most $nD^{a-1}$ ordered candidate cycles, each retained with
+probability $(100/D)^a$. Sum and apply Markov.
+\item For $\epsilon=1/50$, the total number of vertex occurrences
+in connected sets $S$ with $1\le |S|\le m_0$ and
+$e_{G_0}(S)>(1+\epsilon)|S|$ is $o(n)$.
+For size $u$ there are at most $n(4D)^{u-1}$ embeddings of possible
+rooted plane spanning trees in the host graph. The factor $4^{u-1}$
+bounds the number of shapes by the up and down sequence of a tree
+traversal, and each new child has at most $D$ choices. Count injective
+embeddings only. The tree edges survive with probability $(100/D)^{u-1}$.
+Conditional on them, at least $j=\lceil\epsilon u\rceil$ further
+edges are needed. The host has at most $Du\xi/2$ edges on this set
+by \eqref{eq:aglocal}, so the probability of this event is at most
+\[
+ \left(\frac{50 e\,\xi}{\epsilon}\right)^{\epsilon u}
+\]
+for large $q$, by counting $j$-subsets of the remaining edges.
+The expected total number of occurrences divided by $n$ is at most
+\[
+ \sum_{u\ge1}u\,400^{u-1}
+       \left(\frac{50 e\,\xi}{\epsilon}\right)^{\epsilon u}=o(1).
+\]
+Another use of Markov proves the event. Counting all spanning trees
+can only increase this upper estimate.
+\end{enumerate}
+
+Choose a realization with these properties. Delete every vertex
+occurring in the third or fourth event. The induced graph $G$ on
+$m=(1-o(1))n$ remaining vertices has independence number at most
+$2n/5$, $E\le100n$ edges, and girth greater than $50$.
+Every vertex set $T$ of size at most $m_0$ spans at most
+$(1+\epsilon)|T|$ edges by summing the connected components.
+In fact
+\begin{equation}\label{eq:aglocalrank}
+ \alpha_G(T)\ge0.48 |T|,\qquad |T|\le m_0.
+\end{equation}
+To see this, let $U$ be the union of components of $G[T]$ containing
+a cycle. Their number is at most $|U|/51$ by the girth bound. After
+selecting a spanning tree in each, there are at most
+$(\epsilon+1/51)|U|$ excess edges. Removing one endpoint of each
+leaves a forest throughout $T$. Taking a larger color class proves
+\eqref{eq:aglocalrank}.
+
+\subsection{Integer realization of the exact incidence relation}
+
+We give every vertex of $G$ an integer label and include one further
+integer for every edge, its midpoint. The construction forces these
+to be the only progressions. The orientation of each pair in every
+coordinate is important. Unordered sums by themselves would allow
+independent exchanges of the two words from block to block.
+
+Number the positions of each word $1,\ldots,H$. Define the weights
+and an integer statistic by
+\[
+ w_j=j+2Hj^2,\qquad c(x)=\sum_{j=1}^H w_j x_j,\qquad
+ C=(q-1)H(H+2H^3).
+\]
+Then $0\le c(x)\le C$, and each nonzero ordered difference
+$w_i-w_j$ specifies $(i,j)$. Reduction modulo $2H$ gives the signed
+difference $i-j$ of absolute value below $H$, then the quotient
+gives $i^2-j^2$, yielding $i+j$. In particular, for adjacent words
+$x,y$, the difference $c(y)-c(x)$ identifies the signed vector
+$y-x$.
+
+Use mixed radix notation, from low digits to high, and write $e_i$
+for the $i$th coordinate vector in $\mathbb Z^3$. Give each vertex
+$(i,x_1,\ldots,x_l)$ the following integer digits.
+\begin{enumerate}
+\item Three header digits $2 e_i$, each of base $9$.
+\item For each block $a$, the six digits
+$(2c(x_a)e_i,2c(x_a)^2e_i)$, each of base $8C^2+1$.
+Place all these digits before the data.
+\item The $lH$ data digits of $x_1,\ldots,x_l$, each of base $2q-1$.
+\end{enumerate}
+The product of the bases is
+\begin{equation}\label{eq:agambient}
+ N=9^3(8C^2+1)^{6l}(2q-1)^{Hl}.
+\end{equation}
+All bases are odd. The low digits of the vertex labels are even,
+and the total data digit sum is fixed by the histogram. All vertex
+labels therefore have the same parity, so every edge midpoint is an
+integer. After adding one, the labels and their midpoints lie in $[N]$.
+
+In checking equalities and midpoint equations work before the shift
+by one. Represent twice each site by the weighted vector of doubled
+digits for a vertex, or the sum of the two digit vectors for an edge.
+The data part of this vector need not be a standard digit expansion.
+The header and the six-digit statistics, however, have coordinate
+values at most $4$ and $4C^2$, respectively. Their second differences
+have magnitude strictly less than their bases. Thus reducing from
+the bottom upward forces an exact coordinatewise relation on all
+these low digits, both for an equality and for a midpoint equation.
+There is no carry into the data part.
+
+Dividing the doubled headers by two gives headers $2e_i$ or
+$e_i+e_j$ with $i\ne j$. The endpoints of an arithmetic progression
+must have headers congruent modulo two. Thus either the three
+headers are identical or the endpoints are vertices of different
+rows and the center is of their common edge type. The following
+checks also show that a midpoint never represents two different edges.
+\begin{itemize}
+\item For one vertex row the data relation divides by two.
+Differences of order two have magnitude at most $2(q-1)<2q-1$,
+so the relation holds in each coordinate. Equal norms and strict
+convexity force equality of the three words in every block.
+\item For one midpoint row $\{i,j\}$, the low statistics force a
+progression in both $c$ and $c^2$ separately for the words of row
+$i$, and likewise for row $j$. Hence each of these two $c$ values
+is constant in the three sites, in each block. Their difference
+determines the signed displacement $y-x$, with $x$ from row $i$
+and $y$ from row $j$. Thus every doubled data vector has the form
+$2x+v$ in that block, with the same $v$ across the three sites.
+The displacements cancel. Dividing the resulting weighted relation
+by two gives ordinary data digits of the row-$i$ words, whose second
+differences are again strictly smaller than their bases. Equal
+norms force equal words and equal partners. The same argument for
+two equal midpoint labels uses equality of the two $c$ values and
+cancellation of the common displacement. This gives equality of
+both original vertices, so the midpoint labels are distinct.
+\item For vertices in two different rows and an edge of that type,
+divide the remaining data equation by two. Each block now has
+$x+z=x'+z'$ coordinatewise, where $(x',z')$ is the adjacent word
+pair of the edge. Indeed each digit difference of sums has magnitude
+at most $2(q-1)$. Since all words have the same norm, the identity
+$\|x-z\|^2=2\|x\|^2+2\|z\|^2-\|x+z\|^2$ gives $\|x-z\|^2=2$.
+The differences have sum zero, so they are one $+1$ and one $-1$.
+Their positions are the two odd coordinates of the sum.
+The pair is therefore determined up to interchange. The low
+statistics give $c(x)=c(x')$ and $c(z)=c(z')$, and these two values
+are distinct by the nonzero ordered difference property. They
+fix the orientation separately in every block. The vertices are
+exactly the original endpoints of the edge.
+\end{itemize}
+Different vertex labels are distinct by the mixed radix expansion,
+and the header distinguishes vertices from centers. All progressions
+in the resulting $W$ are precisely the $E$ encoded triples. Each
+midpoint belongs to only its own triple. The endpoint degrees are
+the graph degrees.
+
+\subsection{The global and local optima}
+
+Given a selected set $T$ of graph vertices, one may retain at most
+$E-e_G(T)$ centers. Deleting one endpoint for each graph edge of
+$G[T]$ shows $|T|-e_G(T)\le\alpha(G)$. Conversely an independent
+set in $G$ allows every center. Hence
+\[
+ |W|=m+E,\qquad \alpha(W)=E+\alpha(G)\le E+2n/5.
+\]
+Assign load $1$ to each center and $0.48$ to every vertex.
+For a local test $S\subseteq W$, let $T$ consist of its graph vertices
+and $R$ consist of \emph{only the centers actually in $S$}.
+When $|S|\le m_0$, take all of $R$ and a largest graph-independent
+subset of $T$. They form a free subset of $S$, giving
+$\alpha(S)\ge|R|+0.48|T|$ by \eqref{eq:aglocalrank}.
+The loads obey every local rank constraint. As $|W|\le101n$,
+$\lfloor |W|/(\log N)^4\rfloor\le m_0$ eventually. Therefore
+\[
+ P_{\lfloor |W|/(\log N)^4\rfloor}(W)-\alpha(W)
+    \ge0.48m-2n/5\ge |W|/2000
+\]
+for all sufficiently large $q$. Also
+$\Delta_3(W)\le(\log n)^2\le(\log N)^2$ eventually.
+
+Finally $|X|=H!/(s!)^q$. Integral bounds on the factorial logarithm
+give $\log |X|=H\log q+O(q\log(s+1))=H\log q+o(H)$.
+Since $\log C=O(\log q)$, \eqref{eq:agambient} gives
+\[
+ \log N=lH(\log q+\log 2+o(1)),\quad
+ \log |W|=lH(\log q+o(1)),\quad
+ \log\log\log N=(3+o(1))\log q .
+\]
+These formulas imply \eqref{eq:agloss}. In particular the loss
+divided by $\sqrt{\log N}$ tends to infinity. Even the elementary
+sphere lower bound $r_3(N)\ge N\exp(-O(\sqrt{\log N}))$ implies
+$|W|=o(r_3(N)/(\log N)^A)$ here for every fixed $A>0$.
+Thus replacing $|W|$ by the true maximum in the test order destroys
+the gap in these examples. No exceptional length for the actual
+extremal problem is constructed.

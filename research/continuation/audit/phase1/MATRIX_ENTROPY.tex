@@ -1,0 +1,636 @@
+\section{A transfer with width depending only on the function bound}
+\label{ph:matrixentropy}
+
+We strengthen Theorem~\ref{gt:transfer}. The price of the narrower
+directions inside the old space will increase, while the number of
+new dimensions is unchanged. The two changes in the argument are a
+comparison of matrix fields by relative entropy and a sum of squared
+differences of conditional expectations at successive precisions.
+
+\paragraph{Theorem.}
+Keep the hypotheses and notation of Theorem~\ref{gt:transfer} with
+the following parameters in place of \eqref{gt:pars}.
+\begin{equation}\label{ph:strongpars}
+ \ell=\log L,\quad 1\le u\le2L,\quad M=M_0+u,\quad
+ \eta=M^{-1/4},\quad w=u/\eta,\quad
+ \theta=w^{-6}/8,\quad \theta_f=L^{-200}.
+\end{equation}
+Here $M_0$ is a sufficiently large absolute constant and $L$ is
+sufficiently large depending on $M_0$. Then all the conclusions
+hold with the following two replacements.
+\begin{align}
+ \dim(E\ominus W)&\ll K L^{1/8}\ell,\label{ph:weakerold}\\
+ \mathbb E_{Z\sim{\cal G}_{v-2\theta}^{\Lambda}(a)}
+      \left(\mathbb E_{Y\sim {\cal G}_\Sigma^\Gamma(c)}
+                       Q(Z+z+pY)\right)^2
+      &\ge (1-O(M^{-1/8})) b .\label{ph:strongout}
+\end{align}
+In particular the bound $d'\le d+O(K/\log w)$ and the covolume
+bound \eqref{gt:vol} are retained. All implicit constants are
+absolute, independent of $M_0$. Thus the loss in \eqref{ph:strongout}
+can be made smaller than any fixed positive tolerance by taking
+$M_0$ sufficiently large.
+
+\paragraph{Preliminary reductions.}
+Use $A=M^{1/8}$ in place of $\ell^{20}$ and retain
+$t_0=(A+1)L^{-600}$. In particular $1\le A\le L$ and
+$L^{-600}\le t_0\le L^{-590}$. We have
+$L^{-10}\le\theta$ and both $\theta$ and $u\theta$ are as small
+as needed by the choice of $M_0$. The estimates of
+Section~\ref{gt:rules} still apply. The first shift and
+Sections~\ref{gt:fine}--\ref{gt:base} give
+\begin{equation}\label{ph:startingdrop}
+             {\cal B}(t_0 I)\ge(1-O(M^{-3/16}))b .
+\end{equation}
+Indeed the frequency parameters $p_0=M^{1/32}$ and
+$m=\lfloor\sqrt{p_0}\rfloor$ obey the same lower bounds needed
+in the two entropy tests, uniformly for large $M_0$.
+Now $\eta p_0^2=M^{-3/16}$ need not be smaller than a power of
+$1/\ell$. Keep the loss $O(M^{-3/16}+L^{-100})b$ in
+\eqref{gt:short} and in averaging the two initial residual draws.
+This proves \eqref{ph:startingdrop}. The lift of the second
+experiment in Section~\ref{ht:main} gives \eqref{ht:cost} and
+\eqref{ht:pred} unchanged.
+
+\subsection{Entropy of a positive matrix field}
+\label{ph:entropymatrix}
+
+Let $X_1,Y_1$ be jointly Gaussian with standard Gaussian marginals
+in the same dimension and diagonal cross covariance $D_0$, where
+$0\le D_0\le\rho I$ and $\rho<1$. Suppose $F(X_1)$ is a bounded
+measurable positive semidefinite real symmetric $n$ by $n$ matrix,
+$n\ge1$, with $\mathbb E\operatorname{tr}F=1$ and
+$\operatorname{tr}F\le B_0$. For a measurable field of orthogonal
+projections $P(Y_1)$ suppose $\mathbb E P\le aI$, $0<a<1$.
+We claim
+\begin{equation}\label{ph:matclaim}
+ \mathbb E\operatorname{tr}\big(P(Y_1)F(X_1)\big)
+       \le\frac{\rho^2\log(n B_0)+\log 2}{\log(1/a)} .
+\end{equation}
+We include a proof allowing the two fields to have different
+eigenbases at every point.
+
+For positive definite matrices $A_1,A_2$ write
+\[
+ {\cal D}(A_1,A_2)=
+ \operatorname{tr}\big(A_1(\log A_1-\log A_2)-A_1+A_2\big).
+\]
+This is jointly convex. On the space of real matrices with
+inner product $\langle V,W\rangle=\operatorname{tr}(V^{\mathrm T}W)$
+let $L_A,R_A$ denote multiplication by $A$ on the left and right.
+The logarithmic part of $\mathcal D$ is
+\begin{equation}\label{ph:matres}
+ \int_0^\infty
+ \left(\langle A_1,(L_{A_2}+t R_{A_1})^{-1}A_1\rangle
+             -\frac{\operatorname{tr}A_1}{1+t}\right)\,dt .
+\end{equation}
+To check this use the eigenvectors $v_i$ of $A_2$ and $w_j$
+of $A_1$ with eigenvalues $b_i,a_j$. In the orthonormal basis
+$v_i w_j^{\mathrm T}$ the first term has summands
+$a_j^2|\langle v_i,w_j\rangle|^2/(b_i+t a_j)$.
+Subtract $a_j|\langle v_i,w_j\rangle|^2/(1+t)$ and integrate.
+For a positive definite operator $T$,
+\[
+ \langle V,T^{-1}V\rangle
+       =\sup_Z\{2\langle Z,V\rangle-\langle Z,T Z\rangle\}.
+\]
+Its joint convexity in $T,V$ proves the assertion by
+\eqref{ph:matres}. In particular $\operatorname{tr}(A\log A)$
+is convex in $A$.
+
+Define the entropy
+\[
+ {\cal E}(F)=\mathbb E\operatorname{tr}(F\log F)
+                -\operatorname{tr}(\bar F\log\bar F),
+ \qquad \bar F=\mathbb E F .
+\]
+For the moment suppose $F$ has a strictly positive uniform lower
+bound. Let
+\[
+    F_t(x)=\mathbb E F(e^{-t}x+\sqrt{1-e^{-2t}}\,Y),
+\]
+where $Y$ is a fresh standard Gaussian. We prove
+$\mathcal E(F_t)\le e^{-2t}{\cal E}(F)$. For symmetric $V$ put
+\[
+  I(A,V)=\operatorname{tr}(V\,D\log_A[V])
+        =\int_0^1\langle V,((1-s)L_A+s R_A)^{-1}V\rangle\,ds .
+\]
+In an eigenbasis of $A$ the weight of $V_{ij}^2$ on either side
+is $(\log a_i-\log a_j)/(a_i-a_j)$, interpreted as $1/a_i$
+at equality. For the derivative formula differentiate
+$\log A=\int_0^\infty((1+t)^{-1}I-(A+tI)^{-1})\,dt$.
+Thus $I(A,V)$ is jointly convex, by the same supremum formula.
+
+For $t>0$, Gaussian integration by parts gives
+\[
+     -\frac{d}{dt}{\cal E}(F_t)
+             =\mathbb E\sum_j I(F_t,\partial_j F_t)=:{\cal I}(t).
+\]
+Indeed the evolution is $\partial_t F_t=\Delta F_t-x\cdot\nabla F_t$,
+and the differential of $\operatorname{tr}(A\log A)$ in direction
+$V$ is $\operatorname{tr}((I+\log A)V)$. These differentiations
+are justified by smooth Gaussian convolution at each positive time
+and the two uniform spectral bounds. Composing the kernels at $t$
+and $s$ gives the kernel at $t+s$, and a first derivative gains
+$e^{-s}$ when taken through the latter averaging at time $s$.
+Joint convexity and homogeneity in the derivative give
+$\mathcal I(t+s)\le e^{-2s}{\cal I}(t)$. The limit entropy at
+infinite time is zero by bounded convergence. Integrating from any
+$t>0$ to infinity gives
+$\mathcal E(F_{t+s})\le e^{-2s}{\cal E}(F_t)$.
+Jensen gives $\mathcal E(F_t)\le\mathcal E(F)$, so the claimed
+contraction follows by letting $t$ decrease to zero at fixed $s>0$.
+
+The conditional expectation $G(Y_1)=\mathbb E[F(X_1)\mid Y_1]$
+uses the Gaussian kernel with coefficient $D_0$. For $0<\rho<1$
+this is the composition of the scalar kernel at $s=-\log\rho$
+and the averaging kernel of coefficient $D_0/\rho$. The second
+operation can only decrease entropy by Jensen. The case $\rho=0$
+is immediate. Consequently
+\[
+ \mathbb E{\cal D}(G,\bar F)={\cal E}(G)
+       \le \rho^2{\cal E}(F)\le\rho^2\log(nB_0).
+\]
+Here $\operatorname{tr}\bar F=1$ and the entropy of its eigenvalues
+is at most $\log n$.
+
+At each $Y_1$ use a basis diagonalizing $P$. Taking the diagonal
+parts of $G,\bar F$ cannot increase $\mathcal D$, by averaging their
+simultaneous conjugates by diagonal sign matrices. Group the
+diagonal entries according to whether the eigenvalue of $P$ is
+one or zero, and average over $Y_1$. The scalar log-sum inequality
+gives
+\[
+ \mathbb E{\cal D}(G,\bar F)\ge
+ p\log(p/q)+(1-p)\log((1-p)/(1-q)),
+\]
+where $p=\mathbb E\operatorname{tr}(PG)$ and
+$q=\mathbb E\operatorname{tr}(P\bar F)\le a$.
+The grouping depends measurably only on the traces against $P$
+and $I-P$. The right side is at least $p\log(1/a)-\log2$.
+The case $q=0$ gives $p=0$. This proves \eqref{ph:matclaim}
+for uniformly positive fields. For a semidefinite field use
+$(F+\epsilon I)/(1+n\epsilon)$ and let $\epsilon$ decrease to zero.
+
+\subsection{Measuring the directions of large conditional variance reduction}
+\label{ph:matrixscan}
+
+Use the same dyadic scales $s=s_j=2^j L^{-600}$ for $0\le j\le J$,
+stopping at the largest $j$ with $(A+1)s_j\le\theta/8$.
+Let $V\subset E$, $W=E\ominus V$ and
+$S=s\Pi_W+\epsilon_0\Pi_V$ with $\epsilon_0=L^{-700}$.
+In the experiment of Section~\ref{ht:select}, take
+\[
+   \mathcal H=(t,B),\quad\mathcal J=(t,B,C),\quad
+   Z_0=\Pi_W(T_E-B)/\sqrt s,\quad
+   m=\mathbb E[Z_0\mid\mathcal J] .
+\]
+Write
+\[
+ M_s=\mathbb E[mm^{\mathrm T}\mid\mathcal H],\qquad
+ N_s=\mathbb E[\operatorname{Cov}(Z_0\mid\mathcal J)\mid\mathcal H].
+\]
+Uniformly up to null sets,
+$M_s+N_s=I+O(e^{-L^2})$ in operator norm by \eqref{gt:theta}.
+Let $P_s$ be the orthogonal spectral projection of $M_s$ on
+eigenvalues at least $1/2$. We claim that a deterministic $V$
+containing the projection of the auxiliary space onto $E$ can
+be chosen with
+\begin{equation}\label{ph:smallproj}
+       \dim V\ll K L^{1/8}\ell,\qquad
+       \mathbb E P_s\le L^{-1/8} I_W\quad(0\le j\le J).
+\end{equation}
+We will account for off-diagonal covariances as well as the
+individual scalar measurement costs.
+
+In the reference model from \eqref{ht:cost} the conditional law on
+the fiber given $\mathcal J$ has precision
+$S^{-1}+(t_C^{-1}-\theta^{-1})I$. In the coordinates of $Z_0$
+its ordinary Gaussian center and covariance parameter are
+denoted by $\mu$ and $\lambda I_W$, with
+\[
+      \lambda=(1+s(t_C^{-1}-\theta^{-1}))^{-1}\in[8/9,1].
+\]
+The center is given by completing the square before restricting
+to the lattice. Throughout this argument a negligible error,
+denoted by $\mathrm{negl}$, is at most $e^{-L^2}$ in absolute
+value, with room from \eqref{gt:theta} for polynomial factors.
+For any vector $v_1\in W$,
+\[
+  \log\mathbb E_0[\exp\langle v_1,Z_0-\mu\rangle
+                       \mid\mathcal J]
+       \le \lambda |v_1|^2/2+\mathrm{negl},
+\]
+where $\mathbb E_0$ uses the conditional reference law. This is
+uniform even for unbounded centers and vectors since the lattice
+normalizer comparison is uniform under translation. Apply the
+entropy inequality at $v_1=m-\mu$, then average the conditional
+divergences. The chain rule and \eqref{ht:cost} give
+\begin{equation}\label{ph:meanpot}
+           0\le\Phi_s(V):=\mathbb E|m-\mu|^2\ll K .
+\end{equation}
+
+Start with the projected auxiliary space. If \eqref{ph:smallproj}
+fails in a direction $e$ at some scale, take a violating unit
+vector in $W$ and adjoin it to $V$. Choices use the joint law
+only. As in Lemma~\ref{ht:scan}, retain an experiment at every
+scale through all additions, including additions made at another
+scale. For this step, at a fixed scale write the added scalar
+measurement, after subtracting the observed center and rescaling,
+as
+\[
+ Y=\langle e,Z_0\rangle+\xi,\qquad
+     \xi\sim G_\beta,\qquad
+ \beta=(s/\epsilon_0-1)^{-1}\le 2L^{-100}.
+\]
+Its noise is fresh and independent. Let $D_s$ be the conditional
+divergence of this measurement from its reference given
+$\mathcal J$, averaged under the actual law.
+For each fixed scale the sum of $D_s$ over all steps is $O(K)$.
+Indeed the rescalings are invertible given the old observations
+and the precision argument in Lemma~\ref{ht:scan} applies at
+every step. The same exponential test as in \eqref{ph:meanpot},
+now at scalar variance $\lambda+\beta\le2$, gives
+\begin{equation}\label{ph:gone}
+        \mathbb E|\langle e,m-\mu\rangle|^2\le4D_s+\mathrm{negl}.
+\end{equation}
+
+Write $W'=W\cap e^\perp$, $V'=V+\mathbb R e$. Put
+\[
+  \mathcal A_s=\mathbb E\left|
+       \mathbb E[\Pi_{W'} Z_0\mid\mathcal J,Y]-\Pi_{W'}m
+                      \right|^2 .
+\]
+Here the new observation leaves both the old
+coordinates of $B$ in $W'$ and the ordinary reference center in
+those coordinates unchanged. The other measurements reduce to
+the updated precision and independent excess noise, exactly as
+in Lemma~\ref{ht:scan}. The orthogonality of conditional expectation
+therefore gives the identity
+\[
+   \Phi_s(V')-\Phi_s(V)=\mathcal A_s-\mathbb E|\langle e,m-\mu\rangle|^2 .
+\]
+Summing at the fixed scale and using \eqref{ph:meanpot} and
+\eqref{ph:gone} shows that the sum of $\mathcal A_s$ is also $O(K)$.
+
+For the diagonal variance write
+$d_e=\langle e,N_s e\rangle-\bar\lambda$,
+where $\bar\lambda=\mathbb E[\lambda\mid\mathcal H]$. We show
+$\mathbb E d_e^2\le32D_s+\mathrm{negl}$. For $|l|\le 1/8$ use
+the conditional exponential test $\exp(l(Y-c)^2)$ given
+$\mathcal J$. For $l\ge0$ take $c=\langle e,\mu\rangle$, and
+for $l<0$ take $c=\mathbb E[Y\mid\mathcal J]$. In either case
+\[
+ \log\mathbb E_0[\exp(l(Y-c)^2)\mid\mathcal J]
+ \le-\tfrac12\log(1-2l(\lambda+\beta))+\mathrm{negl}
+ \le l(\lambda+\beta)+8l^2+\mathrm{negl}.
+\]
+Indeed integrate the ordinary noise, then complete the square
+on the lattice. At negative $l$ any center displacement decreases
+the ordinary integral. At positive $l$ the center displacement
+is zero. The covariance parameter in the modified direction
+changes by a factor between $1/2$ and $2$, so \eqref{gt:theta}
+applies. In the actual law $l\mathbb E[(Y-c)^2\mid\mathcal J]$
+is at least $l\operatorname{Var}(Y\mid\mathcal J)$.
+Now take $l=d_e/16$, measurable given $\mathcal H$, which is in
+the allowed range. Averaging the test yields
+$D_s\ge\mathbb E d_e^2/32-\mathrm{negl}$.
+
+For the off-diagonal part, $\Pi_{W'}N_s e$ equals
+\[
+ \mathbb E\left[
+    \big(\mathbb E[\Pi_{W'} Z_0\mid\mathcal J,Y]-\Pi_{W'}m\big)
+    \big(Y-\mathbb E[Y\mid\mathcal J]\big)\ \middle|\ \mathcal H
+             \right].
+\]
+Use conditional Cauchy--Schwarz and
+$\langle e,N_s e\rangle+\beta\le2$.
+This gives $\mathbb E|\Pi_{W'}N_s e|^2\le2\mathcal A_s$.
+On the range of $P_s$, the eigenvalues of
+$M_s-(1-\bar\lambda)I$ are at least $1/2-1/9$.
+It follows that
+\[
+ \mathbb E\langle e,P_s e\rangle
+  \le 16\mathbb E|(N_s-\bar\lambda I)e|^2+\mathrm{negl}
+  \ll D_s+\mathcal A_s+\mathrm{negl}.
+\]
+In particular one cannot gain a large projection by spreading
+a variance change over many off-diagonal entries without paying
+in the two telescoping bounds.
+
+At each scale every violating step contributes more than
+$L^{-1/8}$ on the left. There can be at most $L^{16}$ steps
+even without this estimate, so the sum of negligible errors is
+harmless. The two bounds for a fixed scale give
+$O(K L^{1/8})$ violations there and hence \eqref{ph:smallproj}.
+Fix $V$ and $W$ for the remainder of the proof.
+
+\subsection{Testing a gradient against the projection}
+
+Set $r=v-\theta$ as before. At one of the chosen scales let
+$R'$ be a covariance on $E$ diagonal in coordinates adapted to
+$W,V$, with $0<R'\le(\theta/2)I$. Use independent variables
+\[
+ x\sim{\cal G}_r^\Delta(\bar a_\perp),\qquad
+ t\sim{\cal G}_\theta^\Delta(0),\qquad
+ X'\sim\bar a_E+G_{rI-R'},\qquad B\sim G_{\theta I-S}.
+\]
+Let $D_1$ be any measurable vector in $W$ with $|D_1|\le4e^u$
+depending only on $x+t,X'+B$ and independent extra randomness.
+We claim
+\begin{equation}\label{ph:gradienttest}
+ \mathbb E\langle D_1,M_s(t,B)D_1\rangle
+       \le .6\mathbb E|D_1|^2+O(L^{-8})b .
+\end{equation}
+We may assume $W$ is nonzero. Use
+$M_s\le\frac12 I+2 P_s$. We need a bound on the proportion
+of the weighted gradient energy seen by $P_s$.
+
+First the mean of $P_s$ in the indicated product law is at most
+$(1+e^{-L^2})L^{-1/8} I$ by the two uniform Gaussian comparisons
+in the proof of Lemma~\ref{ht:conditional}. Replace $x,t$ by
+ordinary independent Gaussians with the same centers and covariance
+parameters. In this model round the sum $x+t$ and the point $t$
+separately to their nearest lattice points in $\Delta$ before
+evaluating $D_1$ and $P_s$.
+On the product of the two rounding cells at $d_1,t$ the density is
+the product of the ordinary densities at
+$d_1-t-\bar a_\perp$ and $t$, up to factors $1+O(L^{-40})$
+provided the two central arguments are within $2L^{12}$ standard
+deviations. Indeed the two displacements are at most
+$2L^{-60}$ and $L^{-60}$, and the standard deviations exceed
+$L^{-6}$. The remaining cells have negligible total probability
+in both models by the ordinary and lattice tails.
+Thus the mean of $P_s$ after rounding is at most $2L^{-1/8}I$,
+and each of the nonnegative quantities
+$\mathbb E|D_1|^2$ and $\mathbb E|P_sD_1|^2$ changes by a
+relative $O(L^{-40})$ and a negligible additive error.
+This use of a relative estimate avoids multiplying a polynomial
+error by the square of the function cap.
+
+Write $\omega$ for the mean of $|D_1|^2$ in the rounded continuous
+model. If $\omega<L^{-8}b$ the claim follows directly. Otherwise
+standardize the observed and hidden vectors
+$(x+t,X'+B)$ and $(t,B)$ as in Lemma~\ref{ht:conditional}.
+Their cross covariance is diagonal, with squared norm at most
+$4\theta$ from the variance ratios. Apply \eqref{ph:matclaim}
+with the hidden projection $P_s$ and
+\[
+ F=\mathbb E[D_1 D_1^{\mathrm T}\mid x+t,X'+B]/\omega,\qquad
+       B_0=16e^{4u}L^8 ,
+\]
+where the conditioning uses the continuous sums. The trace bound
+uses $b\ge e^{-2u}$. The auxiliary randomness is independent of
+all these variables so the matrix test estimates precisely
+$\mathbb E|P_sD_1|^2/\omega$. Since $\dim W\le L^{16}$,
+\[
+   \frac{\mathbb E|P_sD_1|^2}{\omega}
+        \le\frac{4\theta(25\ell+4u)+\log2}
+                     {\ell/8-\log2}<.02
+\]
+for sufficiently large $M_0$ and $L$. Here we used the uniform
+smallness of $\theta$ and $u\theta$. Returning to the lattice
+model proves \eqref{ph:gradienttest}.
+
+\subsection{Differences of nested physical observations}
+\label{ph:dyadics}
+
+We next avoid summing the same prediction error over all the
+dyadic scales. For $j=0,\ldots,J+1$ set
+\[
+ R_j=As_j\Pi_W+(t_0-\epsilon_0)\Pi_V,\qquad
+ s_j=2^j L^{-600}.
+\]
+We also use $R_{-1}$ defined by this formula in a later estimate.
+For $0\le j\le J$ set $S_j=s_j\Pi_W+\epsilon_0\Pi_V$ and
+$U_j=R_j+S_j$. For $j<J$ write $\widetilde U_j=R_{j+2}+S_j$.
+In particular $R_{J+1}\le(\theta/2)I$ and all these covariances
+obey the range used for \eqref{gt:energy}.
+
+Take a predictor $P_*(X,C)$ attaining \eqref{ht:pred}, bounded by $e^u$,
+and write $H=Q'(X+T)-P_*(X,C)$. We construct decreasing
+information about $X_E$, independently of $(T,C)$.
+Keep $x=X_\perp$. Given $x$, first take
+$X^{[J+1]}\sim\bar a_E+G_{rI-R_{J+1}}$, then successively add
+independent Gaussian increments of covariances $R_{j+1}-R_j$
+to obtain $X^{[j]}$ from $X^{[j+1]}$. The increments are on
+$W$ only. Complete this path with a point $X_E\in\Gamma_x$ by
+multiplying the path measure by the counting weight
+\begin{equation}\label{ph:bridge}
+   \frac{\det\Gamma\,g_{R_0}(X_E-X^{[0]})}
+        {\Theta^{\Gamma_x}_{r}(\bar a_E)} .
+\end{equation}
+This is normalized after integration over the path. The marginal
+of $X_E$ is exactly its required fiber law. Integrating the
+earlier increments shows that, conditional on $x$ and
+$X^{[k]},\ldots,X^{[J+1]}$, the law of $X_E$ is exactly
+$\mathcal G^{\Gamma_x}_{R_k}(X^{[k]})$. Also the completed
+path marginal differs from the initial path measure by the
+factor $\Theta^{\Gamma_x}_{R_0}(X^{[0]})/
+\Theta^{\Gamma_x}_{r}(\bar a_E)$, uniformly negligible in log.
+
+Take the conditional expectations $H_k$ of $H$ given
+$x,T,C,X^{[k]},\ldots,X^{[J+1]}$. Orthogonality of successive
+conditional expectation differences gives
+\begin{equation}\label{ph:marterr}
+   \sum_{j<J}\mathbb E|H_j-H_{j+2}|^2+\mathbb E|H_J|^2
+                  \le3\mathbb E|H|^2\ll\eta b .
+\end{equation}
+Here and below $\sum_{j<J}$ starts at zero. Each one-step
+difference occurs at most twice, and the last term is bounded
+by $\mathbb E|H|^2$. At $d_1=x+t$ with $t=T_\perp$,
+\begin{equation}\label{ph:marttarget}
+ H_k=f_{d_1,R_k}(X^{[k]}+T_E)
+                   -P_k(x,X^{[k]},C)+\mathrm{negl}.
+\end{equation}
+Indeed averaging $P_*$ on the conditional fiber gives a predictor
+depending only on the variables shown, denoted here by $P_k$.
+For the target, translation sends the fiber to $\Gamma_{d_1}$,
+and the normalizer differs negligibly from one.
+
+In each summand at scale $j$ now reveal $B$ for $T_E$ with
+residual covariance $S_j$. For calculations within that summand
+we may take $x,t$ independent with the projected lattice laws from
+the preceding subsection, take the Gaussian path before the
+reweighting \eqref{ph:bridge}, and take
+\[
+   B\sim G_{\theta I-S_j},\qquad
+   T_E\sim{\cal G}_{S_j}^{\Gamma_t}(B),\qquad
+   C\sim{\cal L}(C\mid T).
+\]
+The center $B$ is taken independently of the path and $x,t$.
+The joint law changes only by negligible factors from the
+experiment with the exact priors and their measurement kernels.
+In particular \eqref{ph:marterr} holds in the indicated separate
+experiments up to these factors. The conditional law of $T_E,C$
+given $t,B$ is unchanged exactly. This last point ensures that
+the matrix used below is still $M_s$ of the preceding argument.
+
+\subsection{Summing the nonlinear remainders}
+
+Use the pairs $(j,k)=(j,j),(j,j+2)$ for $j<J$, together with
+$(J,J)$. In the experiment at $j$ put
+\[
+  Z_k=X^{[k]}+B,\quad Y=T_E-B,\quad U_{j,k}=R_k+S_j,\quad
+  F_{j,k}=f_{d_1,U_{j,k}}(Z_k),\quad
+  g_{j,k}=\nabla f_{d_1,U_{j,k}}(Z_k).
+\]
+We have
+\begin{equation}\label{ph:allrem}
+ \sum_{(j,k)}
+ \mathbb E\big| f_{d_1,R_k}(Z_k+Y)-F_{j,k}
+                  -\langle g_{j,k},\Pi_W Y\rangle \big|^2
+                      \ll b/A^2 .
+\end{equation}
+To prove this first use the full $Y$ in the linear term.
+The proof of \eqref{ht:lin} applies with $R_k,S_j$ in place of
+$R,S$. Indeed $R_k\ge A S_j$, the conditional lattice-to-ordinary
+replacement has the same lower bound $\epsilon_0 I/3$ on its
+parallel covariances and
+$Z_k\sim\bar a_E+G_{vI-U_{j,k}}$.
+For $g(l)={\cal B}(R_k+lS_j)$ keep the more precise estimate
+\[
+    g(0)-g(1)+g'(1)
+       \le\tfrac12 g''(0)
+       \le\frac4{A^2}\big(g(-A/2)-g(0)\big).
+\]
+The second inequality uses $g'(0)\le0$ and the same integral of
+$g''$ on $[-A/2,0]$ as in Section~\ref{ht:grad}.
+
+We have $R_k-(A/2)S_j\ge R_{k-1}-(A/2)\epsilon_0\Pi_V$.
+By monotonicity of the heat energy and convexity in the $V$ direction,
+\[
+ g(-A/2)-g(0)\le
+    {\cal B}(R_{k-1})-{\cal B}(R_k)+O(A\epsilon_0 b/t_0).
+\]
+For the last estimate, compare the $V$ derivative to a drop over
+a further $t_0/4$ in that direction, where the energy is $O(b)$.
+Each $k$ occurs at most twice, so the nonnegative successive drops
+sum to at most $2{\cal B}(R_{-1})\ll b$. Also
+$A\epsilon_0/t_0\le L^{-100}$. This sums the remainders for
+the full linear terms. Finally
+$\mathbb E|\langle g_{j,k},\Pi_V Y\rangle|^2\ll\epsilon_0 b/t_0$
+as in Section~\ref{ht:grad}. The total over the $O(\ell)$ pairs
+is $o(b/A^2)$, proving \eqref{ph:allrem}.
+
+\subsection{Recovering the heat drop}
+
+For $j<J$ define
+\[
+  D_j=\sqrt{s_j}\,\Pi_W(g_{j,j}-g_{j,j+2}),\qquad
+  D_J=\sqrt{s_J}\,\Pi_W g_{J,J}
+\]
+with the latter definition also when $J=0$.
+The linear variables $L_j=\langle D_j,\Pi_W Y/\sqrt{s_j}\rangle$
+have predictors from $x,t,B,C$ and the physical centers
+$X^{[j]},X^{[j+2]}$ (just $X^{[J]}$ at the terminal index)
+whose total mean squared error is $O((\eta+A^{-2})b)$.
+Indeed for $j<J$ use
+\[
+ \big(P_j(x,X^{[j]},C)-F_{j,j}\big)
+       -\big(P_{j+2}(x,X^{[j+2]},C)-F_{j,j+2}\big),
+\]
+and use the single term at $J$.
+Subtracting the predictor from $L_j$ gives the corresponding
+difference from \eqref{ph:marttarget} up to the remainders
+in \eqref{ph:allrem}. Apply the squared triangle inequality,
+\eqref{ph:marterr} and \eqref{ph:allrem}.
+
+For a lower bound on the optimal prediction error, condition
+first without $C$. The second moment of $L_j$ is at least
+$(1-e^{-L^2})|D_j|^2$ and the mean square of its conditional
+prediction after adding $C$ is
+$\langle D_j,M_{s_j}(t,B)D_j\rangle$. The gradient estimate in
+Section~\ref{ht:grad} gives $|D_j|\le4e^u$. For $j<J$ the vector
+$D_j$ depends only on $d_1,Z_{j+2}$ and the independent increment
+$X^{[j]}-X^{[j+2]}$. Use \eqref{ph:gradienttest} with $R'=R_{j+2}$.
+At $J$ use the single center and $R'=R_J$.
+This bounds the optimal mean squared error below by
+$.3\mathbb E|D_j|^2-O(L^{-8})b$. Summing yields
+\begin{equation}\label{ph:gradienttotal}
+          \sum_{j=0}^J\mathbb E|D_j|^2\ll(\eta+A^{-2})b .
+\end{equation}
+
+Set $D(U)=-\partial_{\Pi_W}\mathcal B(U)$, a nonnegative
+quantity decreasing in the $W$ variance. The conditional
+expectation of $g_{j,j}$ given $d_1,Z_{j+2}$ is $g_{j,j+2}$
+by ordinary Gaussian convolution of the derivative. Thus
+the summands in \eqref{ph:gradienttotal} are, up to negligible
+errors,
+\[
+    s_j\big(D(U_j)-D(\widetilde U_j)\big)\quad(j<J),\qquad
+                      s_J D(U_J)\quad(j=J).
+\]
+This uses \eqref{ht:der} and the uniform comparison for $d_1$.
+Since $\widetilde U_j\ge U_{j+1}$ with the same $V$ variance,
+the first expression dominates $s_j(D(U_j)-D(U_{j+1}))$.
+For any decreasing nonnegative sequence $d_j$,
+\[
+ \sum_{j=0}^J s_j d_j\le
+       2\left(\sum_{j<J}s_j(d_j-d_{j+1})+s_J d_J\right)
+\]
+by expanding each $d_j$ in differences and summing the geometric
+weights. With $d_j=D(U_j)$, convexity now gives
+\[
+ \mathcal B(t_0 I)-\mathcal B(\Sigma)
+   \le(A+1)\sum_{j<J}s_j D(U_j)
+   \ll(A\eta+A^{-1})b\ll M^{-1/8}b,\qquad \Sigma=U_J .
+\]
+Together with \eqref{ph:startingdrop} and the independent
+translation argument of Section~\ref{ht:return} this proves
+\eqref{ph:strongout}. The stronger scan \eqref{ph:smallproj}
+accounts for \eqref{ph:weakerold}. All other statements about
+the lattice and the kernel of the projection follow as in
+Theorem~\ref{gt:transfer}.
+
+\subsection{A common restriction for a mixture of physical variances}
+\label{ph:ensemble}
+
+The preceding theorem remains true for a mixture of physical
+experiments. More precisely take a parameter
+$\alpha$ on a standard Borel probability space. For each value
+choose measurably a variance $1/2\le v_\alpha\le1$, a center
+$a_\alpha$ and a function $0\le Q_\alpha\le e^u$ on the same
+lattice. Average the definition of $b$ and the left side of
+\eqref{ph:strongout} over $\alpha$, assuming only the averaged
+lower bound $b\ge e^{-2u}$. In the two experiments
+$(T,C)$ must have laws independent of $\alpha$. Given $\alpha$,
+draw $X$ independently of $(T,C)$ at the specified variance
+$v_\alpha-t$ and center $a_\alpha$. Use the hypothesis
+\[
+        \mathbb E\operatorname{Var}
+          (Q_\alpha(X+T)\mid\alpha,X,C)\le100\eta b.
+\]
+Then the same $\Gamma,E,W,\Sigma,z,c$ work in the averaged
+conclusion. There is no dependence of these choices on the
+sampled parameter.
+
+Here are the checks for this assertion. In the first shift select
+one observation by Markov applied to the prediction error already
+averaged over $\alpha$. With
+$f_\alpha=Q_\alpha\sqrt{\mathcal G_{v_\alpha}^\Lambda(a_\alpha)}$,
+where the square root is taken on the point masses,
+\eqref{gt:four} holds with
+$\mathbb E_\alpha|\widehat f_\alpha|^2$ in place of
+$|\widehat f|^2$. The selected shift law and its reference are
+common. The two lists, lift and primitive cuts therefore work
+simultaneously. All changes of weights on central regions have
+uniform relative bounds, and the tail errors are absorbed by
+the averaged lower bound on $b$. This proves
+\eqref{ph:startingdrop} for the averaged energy.
+
+The stronger scan sees only the joint law of $T,C$ at the
+second shift, so $V$ is common. In \eqref{ph:gradienttest}
+one may use the same comparison for each $\alpha$ separately,
+using the threshold $L^{-8}b$ with the averaged $b$. The
+proof uses the threshold only for the trace cap and hence needs
+no lower bound on individual physical energies. All conditional
+expectations in \eqref{ph:marterr} now include $\alpha$ and its
+associated centers. The derivative identities, convexity
+comparisons and sums apply to the averaged energy by integration.
+Finally in Section~\ref{ht:return} the extra variables
+$d_2\sim\mathcal G^\Delta_{2\theta}(0)$ and
+$y\sim G_{2\theta I-\Sigma}$ have laws independent of $\alpha$.
+Fix them only after averaging over $\alpha$. This gives the
+common translate and center.
+

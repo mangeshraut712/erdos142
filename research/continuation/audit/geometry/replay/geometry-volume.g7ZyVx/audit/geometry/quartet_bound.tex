@@ -1,0 +1,233 @@
+\section{A restriction on torus blocks that exclude positive wraps}
+\label{geom:quartetsec}
+
+The following estimate addresses the model where a designated
+coordinate never has a positive wrap. It allows that coordinate to
+range over the full period. Normalize each circle to
+$\mathbb T=\mathbb R/\mathbb Z$, use Haar probability measure in
+all dimensions, and write $[2]A=\{2x:x\in A\}$. This distinguishes
+pointwise doubling from $A+A$.
+
+\begin{theorem}\label{geom:quarter}
+Let $E\subset\mathbb T^h\times[0,1)$ be Borel, $h\ge1$, with
+a real-valued Borel function $f$ satisfying
+\[
+    f(x)+f(z)>2f(y)
+    \qquad (x,y,z\in E,\quad x+z=2y\ \text{on the torus},\quad x\ne z).
+\]
+For the displayed real representatives of the last coordinate,
+suppose that no torus midpoint in $E$, even with equal endpoints,
+has $w_x+w_z=2w_y+1$. Then $|E|\le5/16$.
+\end{theorem}
+
+In particular a two-dimensional block satisfying these hypotheses
+has volume per coordinate at most $\sqrt5/4<0.56$. Its direct powers
+cannot attain a volume per coordinate above $0.56$. This places no
+such restriction on larger blocks or unrestricted two-dimensional
+outputs. The estimate follows from a sumset inequality on the
+remaining coordinates. We give the argument for arbitrary $h$.
+
+\subsection{Sumset estimates and dyadic projections}
+
+We use Kneser's finite addition theorem in the form given in
+M.~DeVos, \emph{A short proof of Kneser's addition theorem for abelian
+groups}, arXiv:1303.3539, Theorem~1. If $X,Y$ are nonempty subsets
+of a finite abelian group and $H$ stabilizes the sumset as its full
+period group, then
+\[
+       |X+Y|\ge |X+H|+|Y+H|-|H|.
+\]
+In a group of order $M$ a power of two, sizes at least $i,j$ thus
+give a sumset of size at least
+\[
+ k_M(i,j)=\min_{u\mid M}u\big(\lceil i/u\rceil+\lceil j/u\rceil-1\big).
+\]
+In particular for $1\le i,j\le n$ and $n$ a power of two,
+\begin{equation}\label{geom:quartetdyadic}
+ k_{2n}(n+i,j)=n+k_n(i,j),\qquad k_n(1,j)=j.
+\end{equation}
+The first identity uses the divisors of $n$ and the one extra
+value $2n$, which cannot decrease the minimum.
+For nonempty compact $X,Y\subset\mathbb T^h$ one also has
+\begin{equation}\label{geom:connected}
+      |X+Y|\ge\min(1,|X|+|Y|).
+\end{equation}
+Indeed approximate each set by all cubes of side $1/p$ meeting it,
+with $p$ prime. Apply the finite theorem to the two sets of addresses
+in $(\mathbb Z/p\mathbb Z)^h$. Unless the sum fills the group,
+the period group occupies at most $1/p$ of the group. The cubes
+indexed by the sumset lie in the $2/p$ neighborhood of $X+Y$ in
+the maximum metric. Passing to the limit proves
+\eqref{geom:connected}.
+
+\begin{lemma}\label{geom:projection}
+Let $B,D\subset\mathbb T^h$ be compact with measures $b,d>0$
+satisfying $[2]B\cap(D+D)=\varnothing$. Put $s=2d$.
+There is a homomorphism $P$ obtained by successive doublings of
+single coordinates, of kernel size $m=2n$, with
+\[
+       |PD|\ge s,\qquad |PB|\le1-s,\qquad |P_0D|<s ,
+\]
+where $P_0$ omits the final doubling.
+\end{lemma}
+\begin{proof}
+The hypothesis and \eqref{geom:connected} imply
+$s\le1-|[2]B|\le1-b<1$. Double one coordinate at a time,
+cycling through the coordinates. After $j$ complete cycles, the
+measure of the image of $D$ tends to one as $j$ tends to infinity.
+Indeed the union of all dyadic cubes of side $2^{-j}$ meeting $D$
+has measure tending to $d$. Some such cube has relative density at
+least $d$ divided by this measure. Its image covers that fraction
+of the torus. Stop at the first step giving $|PD|\ge s$.
+
+At a partial composition $Q$ before stopping, keep compact subsets
+$X,Y$ of $QD$, both of positive measure, with
+\[
+        |X|+|Y|\ge s,\qquad [2](QB)\cap(X+Y)=\varnothing.
+\]
+Initially use $X=Y=D$. Write $L$ for the next doubling of a single
+coordinate. Since the remaining coordinates can then be doubled
+to obtain $[2]$, and the measure of an image under these maps
+cannot decrease,
+\[
+              |LQB|\le|[2](QB)|\le1-s.
+\]
+For $Z=X,Y$ let $Z^+=LZ$ and let $Z^-$ consist of the points
+with both lifts in $Z$. These are compact and
+$|Z^+|+|Z^-|=2|Z|$. The set $[2](LQB)$ is disjoint from
+$X^++Y^-$ and from $X^-+Y^+$. Indeed a purported equality
+can be lifted by correcting the summand with both lifts available.
+Choose the pair with larger sum of measures. That sum is at least
+$s$ and both measures are positive if $|LQD|<s$. This continues
+the induction up to the stopping step.
+\end{proof}
+
+\subsection{The upper half of the fiber levels}
+
+\begin{lemma}\label{geom:packing}
+Suppose $n$ is a power of two. Let $x_i,y_i,c_i$, $1\le i\le n$,
+be three nonincreasing lists in $[0,1]$. Assume that $x_1>0$,
+$x_1\le1-s$, $\sum_i y_i=ns$ with $0<s\le1/2$,
+and more than half the $y_i$ are positive. Suppose
+\[
+      c_{k_n(i,j)}\ge\min(1,x_i+y_j)
+        \quad\text{whenever }x_i y_j>0.
+\]
+Then $\sum_i c_i\ge\sum_i x_i+ns$.
+\end{lemma}
+\begin{proof}
+Let $G$ be the vector space over the field of two elements of
+order $n$, indexed by the binary expansions of $0,\dots,n-1$.
+Write $\oplus$ for its addition on these indices. For every
+$u\mid n$,
+\[
+  \left\lfloor\frac{(i-1)\oplus(j-1)}{u}\right\rfloor
+  \le\left\lfloor\frac{i-1}{u}\right\rfloor+
+     \left\lfloor\frac{j-1}{u}\right\rfloor .
+\]
+Thus $1+((i-1)\oplus(j-1))\le k_n(i,j)$.
+
+For a prime $p>n$ pack the list $x$ into $G\times\mathbb Z/p\mathbb Z$
+using the first $\lfloor px_i\rfloor$ residues from zero at index
+$i-1$. Call this set $X$. Similarly obtain $Y,C$ from $y,c$.
+The inequality for the indices and the list hypotheses imply
+$X+Y\subset C$. Take $p$ large enough that each positive entry
+yields a nonempty fiber. If the period group of $X+Y$ has order
+at most $n$, Kneser's theorem gives $|C|\ge|X|+|Y|-n$.
+Otherwise its order is divisible by $p$ and it contains the
+entire last factor. In that case the sumset occupies whole fibers.
+
+Write $t$ for the number of positive $x_i$. The projections of
+$X,Y$ have sizes $t$ and greater than $n/2$, respectively.
+If $t>n/2$, their sum fills $G$ and
+$\sum_i x_i+ns\le n$. Otherwise the projection of the sum
+has at least $n/2+t$ elements by \eqref{geom:quartetdyadic} with $n/2$
+in place of $n$. Here
+$\sum_i x_i+ns\le t(1-s)+ns\le t+n/2$.
+This proves the claimed estimate in the case of whole fibers
+as well. Divide by $p$ and let $p$ tend to infinity.
+\end{proof}
+
+\begin{proposition}\label{geom:obstruction}
+Let $B,D\subset\mathbb T^h$ be compact, with measures
+$b,d\le1/2$ and $b+d>1/2$. If
+$[2]B\cap(D+D)=\varnothing$, then
+\begin{equation}\label{geom:sumgoal}
+                   |B+D|\ge2b+2d-1/2.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use Lemma~\ref{geom:projection}. For $Z=B,D,B+D$ form the compact sets
+\[
+ Z_i=\{t:|P^{-1}(t)\cap Z|\ge i\},\qquad 1\le i\le m .
+\]
+Here the vertical bars inside the braces count elements. Write
+$b_i,d_i,a_i$ for the measures of the three lists of sets. Their
+averages are $b,d,|B+D|$, respectively. The sum of two fibers,
+after translation, is a sum in the kernel of $P$, a group of order
+$m$. Using \eqref{geom:connected} for their base points gives
+\begin{equation}\label{geom:levels}
+    a_{k_m(i,j)}\ge\min(1,b_i+d_j)
+                  \qquad (b_i d_j>0).
+\end{equation}
+In particular $a_i\ge b_i+s$ whenever $b_i>0$, since
+$d_1\ge s$ and $b_1\le1-s$. Moreover
+\[
+       b_{n+1}\ge2b-b_1\ge2b+s-1>0.
+\]
+
+If $s\ge1/2$, let $\tau$ be the fraction of positive $b_i$.
+Then $\tau>1/2$, $b\le\tau(1-s)$, and
+\[
+     |B+D|-(2b+s-1/2)
+       \ge b+\tau s-(2b+s-1/2)
+       \ge(1/2-s)(1-2\tau)\ge0 .
+\]
+For $s<1/2$ first suppose $d_n>0$. The first $n$ levels each
+gain at least $s$ over $b_i$. The last $n$ gain at least
+$2b+s-1$. Indeed at an index $n+j$ with $b_{n+j}=0$, apply
+\eqref{geom:levels} with $i=n+1$ and the same $j$ to get
+$a_{n+j}\ge b_{n+1}$ by \eqref{geom:quartetdyadic}. Averaging the gains
+gives \eqref{geom:sumgoal}.
+
+Finally, suppose $d_n=0$. Then $\sum_{j=1}^n d_j=ns$.
+More than half of these entries are positive. Otherwise almost every
+fiber of $P$ would contain at most $n/2$ points of $D$.
+For the preceding projection $P_0$ the kernel is a subgroup of
+$\ker P$ of order $n$, so almost every fiber of $P_0$ would obey
+the same bound. This would give $d\le|P_0D|/2<s/2$, a contradiction.
+Apply Lemma~\ref{geom:packing} with $x_i=b_{n+i}$, $y_i=d_i$,
+$c_i=a_{n+i}$. Its last hypothesis follows from
+\eqref{geom:levels} and \eqref{geom:quartetdyadic}.
+The upper half therefore also gains at least $s$ on average,
+and $|B+D|\ge b+s\ge2b+s-1/2$.
+\end{proof}
+
+\subsection{Four fibers of a block}
+
+\begin{proof}[Proof of Theorem~\ref{geom:quarter}]
+Each fiber of $E$ at a fixed $w$ has measure at most $1/2$.
+Otherwise write $e>1/2$ for its measure. Choose a point $y$
+in the fiber such that the set of points with strictly larger
+potential has measure below $e-1/2$. Such a point exists by using
+the supremum, finite or infinite, with an attained supremum
+handled directly. The remaining set has measure above $1/2$, so
+its reflection about $y$ meets it in positive measure. This gives
+distinct endpoints violating the strict inequality.
+
+Fix $t\in[0,1/4)$ and take the four fibers $A,B,C,D$ at
+$t,t+1/4,t+1/2,t+3/4$ with measures $a,b,c,d$.
+Absence of a positive wrap gives
+\[
+  [2]A\cap(C+C)=\varnothing,\qquad
+  [2]A\cap(B+D)=\varnothing,\qquad
+  [2]B\cap(D+D)=\varnothing .
+\]
+We may first work with compact subsets of these fibers and then
+approximate the four measures from below. By \eqref{geom:connected},
+$a+2c\le1$, including the case $c=0$. Hence
+$a+c\le(1+a)/2\le3/4$. If $b+d\le1/2$ we obtain
+$a+b+c+d\le5/4$. Otherwise Proposition~\ref{geom:obstruction}
+and $|[2]A|\ge a$ give $a+2b+2d\le3/2$. Again
+$a+b+c+d\le5/4$. Integrate in $t$ to obtain $|E|\le5/16$.
+\end{proof}

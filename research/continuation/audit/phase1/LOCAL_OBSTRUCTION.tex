@@ -1,0 +1,230 @@
+\section{Linear moment orders on a local host}\label{ph:layer}
+
+For the local normalization even an order proportional to the
+number of selected indices, with a sufficiently small constant of
+proportionality, can be inadequate for the finite selection lemma.
+The key is that a narrow initial neighborhood allows a finite
+vector space on each tag at small cost in the relative density.
+This also makes it possible to check which hypotheses in the
+application to TC are missing.
+
+\subsection{Parameters and target}
+
+Fix a sufficiently large prime $Q$, put $K=\lfloor Q/100\rfloor$
+and require $K\ge10^{10}$. For large integers $m$ set
+\[
+ \begin{gathered}
+      p=\left\lfloor\frac{m}{K\log K}\right\rfloor,\qquad
+      T=4\log K,\qquad N=\lceil e^{10mT}\rceil,\qquad n=K^{12p},\\
+      a=\lceil100m/K\rceil,\quad D=2a,\quad r=n/K,\quad
+                      \ell=rK^{-8p}.
+ \end{gathered}
+\]
+There is an odd cyclic group with a regular host $B$ and a
+normalized indicator $\varphi$ supported there, where brackets
+use $\beta=|B|/|G|$. The neighborhoods of
+Section~\ref{ph:buffob} can be constructed with this normalization
+so that \eqref{ph:taglower} and \eqref{ph:tagupper} hold and
+\[
+    10\le b_i\le e^{g_i}< e^T,\qquad
+                       \log\|\varphi\|_\infty< .001m .
+\]
+In particular the same $X_i(t)$ still satisfy the two finite
+selection hypotheses, while the log cap excludes the conclusion
+\eqref{ph:prodgain}. The added frequencies relative to the host
+can all be distinguished. The examples also allow the numerical
+cost and initial moment requirements in the application to TC.
+The inexpensive test in TC fails substantially.
+
+\subsection{A finite auxiliary group}
+
+Take $r$-sets $R_i$ of the $n$ tags and nonzero vectors $l_{ih}$
+in the $D$-dimensional vector space over the field of $Q$ elements,
+for each $h\in R_i$. We again require that for any $j\notin A$,
+$|A|\le m$, fewer than $\ell$ tags $h\in R_j$ have $l_{jh}$ in
+the span of the corresponding previous vectors, now over this
+field. Use the independent construction from
+Section~\ref{ph:ob}. With heavy threshold $a$, a specified collection
+of $b$ tags can be heavy with probability at most
+\[
+           \bigg(\binom ma K^{-a}\bigg)^b
+                 \le (e/100)^{ab}.
+\]
+A nonheavy tag has conditional probability at most
+$Q^a/(Q^{2a}-1)\le2Q^{-a}$ of giving a vector in the old span.
+Thus the bound for $\ell$ designated tags is
+\[
+         \big((e/100)^a+2Q^{-a}\big)^\ell
+                 \le e^{-3a\ell}\le K^{-300p\ell}.
+\]
+This beats $(N+1)^{m+1}(eK^{8p})^\ell$ in the union bound
+since $\ell=K^{4p-1}$. We fix the resulting system.
+
+Use the finite group
+\[
+       H=\big(({\rm Z}/n{\rm Z})\times
+                          ({\rm Z}/Q{\rm Z})^D\big)^n .
+\]
+Call the first component of each tag its scalar. A flag occurs
+when that scalar is zero. Let $E_H$ mean that there is exactly one
+flag, and the private vector on that tag is zero. Let $f_H$ be its
+normalized indicator, of height
+\[
+        \alpha_H^{-1},\qquad \alpha_H=(1-1/n)^{n-1}Q^{-D}.
+\]
+For large $m$ we have
+$\log(1/\alpha_H)\le1+D\log Q< .0005m$
+by $Q\le200K$ and the choice of $K$.
+Write $S_i$ for the subgroup requiring zero scalar and zero private
+form $l_{ih}$ at each $h\in R_i$. Put $S_A=\bigcap_{i\in A}S_i$,
+with $S_\emptyset=H$.
+
+Conditioning on the observables of $S_i$, the mean of $f_H$ is
+zero for two or more observed flags and otherwise equals
+\[
+ \begin{cases}
+   (1-r/n)(1-1/n)^{-r}
+     &\text{for no observed flag},\\
+   (1-1/n)^{1-r}Q\,1_{\{l_{ih}\cdot z_h=0\}}
+     &\text{for a unique observed flag at }h .
+ \end{cases}
+\]
+Here $z_h$ is its private vector. Thus
+$\|f_H*\mu_{S_i}\|_\infty\le Q e^{2/K}$.
+For $j\notin A$, convolution of the analogous formula for $j$
+with $\mu_{S_A}$ makes the private factor
+$Q1_{\{l_{jh}\cdot z_h=0\}}$ average to one unless $h$ is retained.
+This follows by translating along the kernel of the previous forms.
+A retained scalar remains fixed, and the probability that at least
+one such scalar is zero is at most $\ell/n$. Consequently
+\begin{equation}\label{ph:finiteupper}
+     \|f_H*\mu_{S_j}*\mu_{S_A}\|_p
+        \le e^{2/K}\big(1+Q(\ell/n)^{1/p}\big)
+        \le e^{2/K}(1+200K^{-7}) .
+\end{equation}
+
+\subsection{Realizing the finite laws on a local cyclic host}
+
+Use $d=n(D+1)$ circles. For each coordinate $t$ let its modulus
+$c_t$ be $n$ or $Q$ according to the component. For $0<w<1/2$
+write
+\[
+       B[w]=\{x:\|c_t x_t\|\le w \text{ for every }t\}.
+\]
+A uniform point of $B[w]$ has the form
+$x_t=(h_t+e_t)/c_t\bmod 1$, where $h$ is uniform on $H$ and the
+errors $e_t$ are independent uniform on $[-w,w]$, independent of
+$h$. The label $h$ adds exactly when the sum of the error bounds
+is below $1/2$.
+
+Put $L=(ndm)^2$, $R_*=\lceil L^{20}\rceil$,
+$\varepsilon=10^{-12}$, $\lambda=\varepsilon/(100R_*)$ and
+\[
+            \eta=\lambda^2/10^6,\qquad
+            \tau=1/(10nQ),\qquad v_0=\tau/(100D).
+\]
+Use a host $B=B[v]$ with $v\in[v_0/2,v_0]$. Let $E\subset B$
+be given by $h\in E_H$, and use the function $f=1_E/\alpha_H$.
+The following lists may each use any common regularizing multiplier
+in $[1/2,1]$ on their initial widths.
+\begin{itemize}
+\item For $U_i$, use the inherited conditions of $B$ at initial
+width $\eta v$, and the scalar and private forms of $S_i$, on
+the circle coordinates, at initial width $\tau$. Lift each vector
+entry to an integer in $[0,Q-1]$.
+\item For $W_A$, use the inherited conditions at initial width
+$\lambda\eta v/(10m)$ and all the added forms indexed by $A$
+at initial width $\lambda\tau/(10m)$. This also specifies the
+empty prior, using only inherited conditions.
+\end{itemize}
+These sets impose exactly the indicated subgroup conditions on
+the labels, independently of their error coordinates. Indeed
+the phase perturbation in a private form is at most $D$ times
+the inherited width, and that in a scalar is smaller. Every
+nonzero grid value has distance at least $1/\max(n,Q)$ to
+zero. The choices of widths separate the two cases, also after
+regularization.
+
+A single or double convolution of $f$ with the displayed laws,
+using at most two summands, is supported on $B[(1+2\eta)v]$.
+There it is bounded by the corresponding expression for $f_H$
+on the label, since the restriction on the final errors can
+only decrease the value and the laws on labels are uniform on
+the required subgroups. For the normalized $p$-norm this costs at
+most the factor $(1+2\eta)^{d/p}$, by the ratio of the volumes.
+Thus the upper bounds from the finite model apply with ample
+slack, by \eqref{ph:finiteupper} and $d\eta=o(1)$.
+
+Under $f$ with the bracket measure, the probability of a flag in
+$R_i$ is $1/K$. That event is sent by any three summands from $U_i$
+into the part of $B[(1+3\eta)v]$ where some $h\in R_i$ has
+both observed coordinates zero. The relative volume of this
+last part is at most
+\[
+              (1+3\eta)^d\,r/(nQ)\le .02/K^2 .
+\]
+Thus the square bound follows by Cauchy--Schwarz as before.
+
+Use the homomorphism $\theta$ and the coupling from
+Section~\ref{ph:buffob} with $d$ coordinates and arbitrarily large
+odd base, taking inverse images in the finite cyclic group.
+Every additional label condition on the grid is a finite union of
+products of intervals inside a host. Its probability converges by
+the same boundary estimate. All sets have widths in fixed compact
+intervals for fixed $m$, and every neighborhood has a positive
+lower bound on its continuous probability. With $v$ chosen first,
+all subsequent widths can be regularized by CB Section 2. The
+normalized indicator now uses the exact relative density of its
+finite support inside $B$. The errors in all probabilities and
+in the single and double convolution comparisons tend to zero.
+The support statements for the grid labels are exact under the
+homomorphism. This proves the asserted bounds. The width ratios
+again allow the collar argument for $X_i(t)$ in
+Section~\ref{ph:prod}.
+
+\subsection{Costs and the inexpensive test}
+
+Take $V_o$ at inherited initial width $\lambda v/8$ and choose
+the inner $V$ of TC with the same regularization conventions as
+in Section~\ref{ph:prod}. Let $q_0=\lceil L\rceil$, $H_0=10^8L^2$
+and $L^{3/2}\le J\le H_0$. The widths just used are polynomially
+comparable in $L$, and $U_i\subseteq V$, while $W_A$ has inherited
+width at most $\lambda w_o/10$. In particular each prior has
+\[
+      q_0\log b_{q_0}(\mu_{W_A})\le q_0\log\|\varphi\|_\infty
+                                           =o(J).
+\]
+Here the moment notation uses $Z$ as in Section~\ref{ph:prod}.
+The cost of $C_i=\mu_{U_i}$ relative to $V^+$ is $O(d\log L)$
+by the width ratio and the factor $(nQ)^r$ on cardinalities
+from the subgroup. The same bound holds with $V_o^+$, and also
+for the logarithm of the collision quantity
+$|V_o^+|\sum_x(C_i*\mu_{W_A})(x)^2$ by contraction.
+The cardinality estimates hold on the finite groups by the
+uniform approximation above. All these costs are $o(J)$.
+There are only $2r$ additions per $U_i$, and no further relations
+are required if all of them are distinguished.
+
+For a fixed tag take $P$ uniform on points of $V$ whose label is
+zero on the scalar and the whole private block of that tag.
+Its cost relative to $V$ or $V_o^+$ is $O(\log(nQ^D)+d\lambda)=O(m)$.
+Indeed the ratio of the outer and inner sizes is at most two,
+and the label proportion tends to $1/(nQ^D)$. The input assigns at
+least $1/(2n)$ of its mass to the chosen active tag for large base.
+After adding a point of the support of $P$, this part remains
+in the same zero-label region of $B^+$, of relative volume at
+most $2/(nQ^D)$. Hence
+\[
+         [(\varphi*P)^2]\ge Q^D/(8n).
+\]
+The logarithm grows at least as a positive constant times $m$
+by $D\ge200m/K$, $\log n\le12m/K$. Under domination of $P$
+by $e^{O(m)}\mu_V$, the power mean inequality applied to $Z$
+gives $b_{q_0}(\mu_V)\ge e^{-O(m)/q_0}[(\varphi*P)^2]>1.06$.
+At the same time the second-moment inexpensive test
+$\log[(\varphi*P)^2]\le .002+D_o(P)/(500J)$ is violated.
+Its higher-order form (9) in TC fails too, by interpolation with
+the first moment one. Thus neither this example nor the previous
+one excludes exploiting that test or the progression hypothesis
+to reduce the order.
+

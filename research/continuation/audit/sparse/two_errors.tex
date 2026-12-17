@@ -1,0 +1,344 @@
+% Private fragment. Uses the ordered extension bound.
+\section{An exact obstruction at the two smaller magnitudes}
+\label{sec:two-errors}
+
+We give a reduction of the question with just
+$\{\pm d,\pm2d\}$ for triples. Write $r(N)=r_3(N)$ and
+$r=r(N)$, using zero-based intervals. Call $X\subseteq[N]$
+admissible here if every ordered triple of \emph{distinct} sites
+has second difference outside $\{0,\pm d,\pm2d\}$.
+Let $P(N,d)$ be the maximum size of such a set. Let $J(N,d)$
+denote the maximum size of $C\subseteq[N]$ with
+\begin{equation}\label{tw:center}
+   a-2b+c\in d\{-4,-3,\ldots,4\},\quad a,b,c\in C
+                  \quad\Longrightarrow\quad a=b=c .
+\end{equation}
+In this test repeated entries are allowed. Then for $1\le d<N$,
+\begin{equation}\label{tw:bounds}
+  2J(N-d,d)\le P(N,d)
+        \le \tfrac45 r(N+d)+\tfrac25 J(N,d),\qquad
+  2J(N,d)\le r(N+d).
+\end{equation}
+
+Indeed from $C$ satisfying \eqref{tw:center} form $C+\{0,d\}$.
+These pairs are disjoint, since starts a distance $d$ apart are
+excluded. Distinct sites from the pairs cannot all come from one
+start, and correcting their three shifts changes the second
+difference by a multiple of $d$ of magnitude at most $2d$.
+This proves admissibility, and hence both lower comparisons.
+
+Conversely the adjacent pairs $a,a+d$ of an admissible $X$ are
+disjoint. Write $C$ for their starts and $S$ for all remaining
+sites. In a single residue modulo $d$, three sites in a span of
+$4d$ or less would have a forbidden error in increasing order.
+Thus two distinct starts in the same residue are more than $4d$
+apart. For three distinct starts the independent choices of the
+two sites in each pair allow all corrections in
+$d\{-2,-1,0,1,2\}$. This excludes every error in
+\eqref{tw:center}. If the first start equals the second, or the
+second equals the third, the residue separation handles the case.
+If the first equals the third but differs from the second, one
+can correct the error by $d$ or $-d$ with distinct endpoints.
+This excludes the range through magnitude $3d$, and magnitude
+$4d$ would require starts a distance $2d$ apart. Thus
+\eqref{tw:center} holds.
+
+On $S$ join sites at distance $d/2$ or $2d$, with the first
+distance possible only for even $d$. No member of $S$ can have
+a neighbor at either distance in an adjacent pair. At distance
+$2d$ use the single-residue observation and at distance $d/2$
+take the neighboring pair as endpoints and the member of $S$
+as middle. At any site there is at most one neighbor to its
+right and at most one to its left. Two on the same side would
+give error of magnitude $d$ by taking the nearer as middle.
+Along a path in increasing order the step lengths alternate,
+since a repetition would give a progression. Three successive
+steps $d/2,2d,d/2$ are impossible, since the first, second and
+fourth sites then have error $2d$. Thus each component is an
+increasing path on at most four sites, including isolated sites.
+Add $x+d$ at each rightmost site $x$ of such a path.
+The argument in Section~\ref{sec:three-errors} still applies,
+since two possible shifts give corrections of size at most
+$2d$. The result is free. Hence
+\[
+    |X|+|S|/4\le r(N+d),\qquad
+    |S|=|X|-2|C|,
+\]
+proving \eqref{tw:bounds}.
+
+\paragraph{Meaning at the interval scale.}
+The following conditions are equivalent.
+\begin{enumerate}
+\item There is an $\epsilon>0$ such that at every sufficiently
+large $N$, for all $1\le d\le\epsilon N$, every free set of
+size at least $(1-\epsilon)r$ has at least $\epsilon r$
+disjoint triples of distinct sites with errors
+$\pm d$ or $\pm2d$.
+\item There is no sequence $N\to\infty$, $1\le d=o(N)$
+on which $J(N,d)\sim r/2$.
+\end{enumerate}
+Indeed a failing sequence of matchings gives admissible sets
+of size $(1-o(1))r$ by deleting a maximal family. In the
+reverse direction $J(N-d,d)\ge J(N,d)-r(d)$ by deleting the
+last $d$ sites, and $r(d)=o(r)$ when $d=o(N)$ by repeated
+tripling. Apply \eqref{tw:bounds} and subadditivity. Equivalently
+one can require a uniform strict deficit from $1/2$ for
+$J(N,d)/r$ at all small fixed fractions of $N$, by diagonalization
+and the last inequality of \eqref{tw:bounds}.
+
+\subsection{Consequences of a failing sequence}
+
+Assume for the rest of this section there is a sequence as
+in 2 with a set $C$ satisfying \eqref{tw:center} of size
+$(1/2+o(1))r$. We derive necessary conditions, not an example
+of such a sequence.
+
+First, $C+\{0,d,2d\}$ has only the individual column progressions,
+by the maximum correction $4d$. Truncate at $N$ by first dropping
+starts in the last $2d$ sites. This drops $o(r)$ starts.
+Consequently
+\begin{align}
+   M_1(N)&\ge(3/2-o(1))r,\label{tw:degree}\\
+   F_g(N)&\ge(3/2-o(1))r\qquad(g\to\infty),\label{tw:count}\\
+   \sum_{I\subseteq[N]\ \mathrm{free}} z^{|I|}
+       &\ge(1+3z+3z^2)^{(1/2-o(1))r}\qquad(z\ge0).
+                                                    \label{tw:pressure}
+\end{align}
+For \eqref{tw:count} use the ordered extension inequality.
+In particular a uniform upper bound strictly below $3/2$
+for the relative first-crossing statistic would already suffice
+for the two-magnitude matching statement.
+
+Next, consider any real $\lambda>0$ and any real translation $b$.
+Give each start $a\in C$ all candidates
+\begin{equation}\label{tw:scale}
+    y\equiv a\bmod d,\qquad
+            \lambda a+b\le y<\lambda a+b+(5\lambda/2)d .
+\end{equation}
+The lists are disjoint by residue separation. Every progression
+lies within one list since its source error has magnitude
+strictly below $5d$ and is divisible by $d$. Thus the rank
+in a list of $u$ sites is $r(u)$, and the maximum degree is
+at most $u-1$. In particular, using $\lambda=4/5$ gives two
+free sites per start, and $\lambda=2$ gives five sites with
+rank four. Allowing the $O(d+1)$ boundary cost and using
+monotonicity and subadditivity gives
+\begin{equation}\label{tw:plateau}
+           r(\lfloor4N/5\rfloor)\sim r,\qquad
+           r(2N)\sim2r .
+\end{equation}
+
+In fact the count obstruction persists on a growing interval.
+Write $g(m)=\lceil\log_2(2m)\rceil^4$, $G(m)=g(m)^2$.
+Uniformly for $1\le\lambda=o(G(N))$ with $m=\lfloor\lambda N\rfloor$,
+\begin{equation}\label{tw:window}
+     M_{\lceil5\lambda/2\rceil}(m),\quad F_{g(m)}(m)
+          \ \ge\ (5/4-o(1))\lambda r .
+\end{equation}
+For this, first discard starts in the last $4d+4$ sites so
+that with $b$ uniform on $[0,d)$ the candidates in
+\eqref{tw:scale} fit in $[m]$. The expected number per
+remaining start is $5\lambda/2$. Take a realization attaining
+at least this and use the degree bound. For the count apply
+the ordered extension inequality, since $\lambda/G(m)=o(1)$.
+The errors are uniform for $\lambda$ up to any specified upper
+bound of order $o(G(N))$. As $r(m)\le\lceil\lambda\rceil r$,
+this gives relative error at least $1/9-o(1)$ in the first
+crossing for every integer length from $8N$ through $N g(N)$,
+for example. This conclusion concerns an entire window following
+each hypothetical failure, rather than prescribing a single
+exceptional length.
+
+
+\paragraph{Some congruence-dependent consequences.}
+A useful supplement to \eqref{tw:scale} uses integers $p,q\ge1$
+coprime to $d$ and a finite set $U\subseteq\mathbb Z$ with
+\[
+ \Delta^2 u\in p\mathbb Z\Longrightarrow|\Delta^2 u|\le4p
+       \quad(u\in U^3),
+\]
+such that the portion of $U$ in each residue modulo $q$ is
+progression-free. For each start take the integral values of
+\[
+          y=(pa+d u+b)/q,\qquad u\in U ,
+\]
+where $b$ is a common integer chosen uniformly modulo $q$.
+Any image progression forces $d\mid\Delta^2 a$,
+$p\mid\Delta^2 u$ and then $|\Delta^2a|\le4d$.
+This includes constant images, so starts never collide.
+All actual progressions would be in one column, impossible
+since $q$ is coprime to $d$. The expected size is
+$|U||C|/q$. Hence for fixed $p,q,U$,
+\begin{equation}\label{tw:rational}
+         r(\lfloor pN/q\rfloor)
+            \ge \frac{|U|}{2q}r-o(r).
+\end{equation}
+Here we use $r(O_{p,q,U}(d+1))=o(r)$ as before.
+With $p=1$, $U=\{0,1,2\}$ one gets $r(\lfloor N/3\rfloor)
+\sim r/2$ when $3\nmid d$, by taking $q=3$ and applying
+tripling in the reverse direction. With $q=2$ one gets
+$r(\lfloor N/2\rfloor)\ge(3/4-o(1))r$ when $d$ is odd.
+If $d$ is coprime to six, $p=3,q=4,U=\{0,\ldots,7\}$ gives
+the stronger plateau $r(\lfloor3N/4\rfloor)\sim r$.
+
+There is a limitation on \eqref{tw:rational}.
+One always has
+\begin{equation}\label{tw:limit}
+       |U|\le\lceil5p/2\rceil.
+\end{equation}
+In a residue modulo $p$, any two labels differ by at most $2p$
+by testing a repeated endpoint, so there are at most three
+labels. For each residue with three there is a first label
+$w$, followed by $w+p,w+2p$. If the residues of three first
+labels form a progression modulo $p$, even allowing repetitions,
+their second difference must vanish over the integers.
+Otherwise using the last labels in the two endpoint positions
+or in the middle position would violate the bound $4p$.
+Fix the least first label $w_0$. If $b$ residues have three
+labels, at least $2b-p$ ordered pairs among those residues have
+sum $2w_0$ modulo $p$. Only the pair of least labels can meet
+that equation over the integers. Thus $b\le(p+1)/2$, proving
+\eqref{tw:limit}.
+
+\subsection{A limitation on periodic choices of arbitrary width}
+
+A stronger bound applies to \eqref{tw:rational} whenever $p\le q$,
+and extends to alphabets varying periodically with the start.
+We first give the averaging observation behind the result.
+
+\paragraph{A span lemma.}
+Let $G$ be a finite abelian group of order $m$. At each
+$i\in G$ put a finite real set $V_i$, possibly empty, with
+distinct entries at distance at least one. Suppose
+\begin{equation}\label{tw:spanhyp}
+ |x-2y+z|\le4 \qquad
+   (x\in V_i,\ y\in V_j,\ z\in V_l,\quad i+l=2j).
+\end{equation}
+Repeated indices are allowed and the entries can be chosen
+independently even at repeated indices. Then
+\[
+       \sum_i |V_i|>2m
+          \quad\Longrightarrow\quad
+       \operatorname{diam}\Big(\bigcup_i V_i\Big)<3 .
+\]
+In fact each set has width at most two by taking a repeated
+endpoint. Let $D$ be the occupied indices, $h=m-|D|$.
+If the total size is greater than $2m$, then $h<m/3$.
+Translate to put the least entry at zero and the largest
+at $M$, and suppose $M\ge3$. Write $l_i,u_i$ for the minimum
+and maximum at occupied indices. For any $j\in D$, the set
+$D\cap(2j-D)$ has at least $m-2h$ members and is invariant
+under reflection about $j$. Taking $j$ at the global maximum,
+the sum of the minima at any reflected pair is at least
+$2M-4$. This gives
+\[
+ \sum_{i\in D}l_i\ge (m-2h)(M-2).
+\]
+At the global minimum, the sum of the maxima at a reflected
+pair is at most four. Bounding all uncovered maxima by $M\ge3$
+gives
+\[
+  \sum_{i\in D}u_i\le 2(m-2h)+hM.
+\]
+Thus
+\[
+ m+h<\sum_i|V_i|-(m-h)
+     \le\sum_{i\in D}(u_i-l_i)
+     \le(m-2h)(4-M)+hM\le m+h,
+\]
+where the last inequality follows from $m>3h$ and $M\ge3$.
+This proves the lemma.
+
+\paragraph{Uniform alphabets.}
+For the set $U$ used in \eqref{tw:rational}, apply the lemma to
+$V_i=\{u/p:u\in U,\ u\equiv i\bmod p\}$ on the group of order
+$p$. Condition \eqref{tw:spanhyp} is exactly the assumption
+on second differences divided by $p$. If $|U|>2p$, then its
+diameter is less than $3p$. Consequently, for every $p\le q$
+one has
+\begin{equation}\label{tw:barrier}
+                   |U|\le2q .
+\end{equation}
+Indeed otherwise the diameter would be below $3q$, and each
+residue modulo $q$ would have room for at most three consecutive
+sites of that residue. At most two can be present by freeness.
+
+\paragraph{Periodic alphabets.}
+Fix positive integers $p\le q$, $d$ coprime to $pq$, an integer
+$b$ and a period parameter $m\ge1$. For each start class
+$a\bmod qm$ choose a free set $U_a$ of integers with
+$pa+d u+b$ divisible by $q$ for $u\in U_a$. The output
+$y=(pa+d u+b)/q$ is then defined modulo $pm$. Suppose that
+\emph{whenever} three outputs form a progression modulo $pm$,
+including the constant case, their labels satisfy
+$|u_0-2u_1+u_2|\le4p$. Then
+\begin{equation}\label{tw:perbarrier}
+                 \sum_{a\bmod qm}|U_a|\le 2qm.
+\end{equation}
+For each output class $y\bmod pm$ take the set $V_y$ of all
+$u/p$ reaching it. At fixed $u,y$ the input class is unique,
+by multiplying by $q$ and canceling $p$ in the modulus $pqm$.
+At fixed $y$ all $u$ agree modulo $p$, by coprimality with $d$.
+Thus the total count is preserved, the entries are separated
+as required and \eqref{tw:spanhyp} holds. If the count exceeded
+$2qm\ge2pm$, the diameter of all the labels $u$ would be
+less than $3p\le3q$. In each input class the labels agree
+modulo $q$, so there could be at most two, as before.
+This proves \eqref{tw:perbarrier}. The special case $p=q=1$
+handles the direct periodic lift $y=a+du$ at every $d$.
+
+In particular no such universally valid periodic rule can give
+a mean of more than two labels per start by a uniform phase at
+a fixed scale no larger than the original one. The restriction
+to all output progressions modulo the indicated period matters.
+These bounds do not exclude an improvement tailored to the
+specific center set, an argument using the actual positions of
+the outputs, or comparisons between several scales.
+
+
+\paragraph{A necessary balance at equality.}
+There are periodic patterns achieving mean exactly two with
+unequal local sizes. They give another restriction on the
+hypothetical sets $C$. Fix $m\mid 5d$ with $m\nmid 6d$
+and $5d/m$ odd. At least $m=5d$ is available.
+Write $C_{r,j}$ for those starts congruent to
+$r+jm\bmod 4m$, with $0\le r<m$ and $j\bmod4$.
+Then for every $r,j$ we have
+\[
+  \left||C_{r,j}|-|C_{r,j+1}|\right|
+                       \le 3\big(r_3(N+3d)-2|C|\big).
+\]
+In particular these differences are $o(r(N))$ along a failing
+sequence. At $d=1$, for example, the four counts in each class
+modulo five must be asymptotically equal up to $o(r(N))$.
+
+To check this, fix a class $r$ and put $w=5d/m$.
+Outside this class use the two labels $1,2$.
+Within the class, at $a=r+m z$ use the following labels according
+to $w^{-1}z\bmod4$, allowing any common rotation of the four
+columns:
+\[
+ \begin{array}{c|cccc}
+  &0&1&2&3\\ \hline
+ T&\{0,1,3\}&\{2,3\}&\{0,1\}&\{3\}.
+ \end{array}
+\]
+The chosen sites $a+td$ are distinct by the residue separation.
+In a progression of the sites, a constant start is impossible
+by freeness of each alphabet. For different starts a source
+error of magnitude $6d$ would require all labels in $\{0,3\}$,
+so all starts would be in the class $r$, impossible since
+$m\nmid6d$. For magnitude $5d$, labels $0,3$ must both occur,
+so two starts and then also the third are in that class.
+In the displayed indices their second difference must be
+$1$ for the label pattern $(0,3,1)$ and $-1$ for $(3,0,2)$,
+allowing reversal. For $(0,3,1)$ both endpoint indices are even,
+and for $(3,0,2)$ the middle index is even, the last equals
+one and the first cannot equal two. Neither equation holds
+modulo four. All smaller possible errors are excluded by
+\eqref{tw:center}. Thus the number of chosen sites is at most
+$r_3(N+3d)$. Rotating the table bounds each difference of
+successive counts in one cyclic direction by $r_3(N+3d)-2|C|$.
+A difference in the reverse direction is a sum of three of
+these, giving the claim.
+

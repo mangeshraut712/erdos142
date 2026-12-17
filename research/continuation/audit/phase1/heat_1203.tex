@@ -1,0 +1,465 @@
+\section{Increasing the widths by Gaussian smoothing}
+\label{ht:main}
+
+We continue the proof of Theorem~\ref{gt:transfer} with the
+second shift experiment. Its observation $C$ is allowed to be
+different from the one used to obtain $\Lambda'$. We retain the
+notation of Section~\ref{gt:main}.
+
+\subsection{Lifting the broad experiment}
+
+Write $r=v-\theta$. We can work on $\Lambda'$ with
+$X\sim{\cal G}_r^{\Lambda'}(\bar a)$ independent of $(T,C)$,
+$T\sim{\cal G}^{\Lambda'}_\theta(0)$, and
+\begin{align}
+ \mathbb E D\big({\cal L}(T\mid C)\mid
+            {\cal G}^{\Lambda'}_{t_C}((z_C,0))\big)&\ll K,\label{ht:cost}\\
+ \mathbb E\operatorname{Var}\big(Q'(X+T)\mid X,C\big)
+                          &\le 101\eta b .\label{ht:pred}
+\end{align}
+Here is the justification. Lift the original shift using the
+conditional distribution of the extra coordinates under
+$\mathcal G^{\Lambda'}_\theta(0)$ given the original point.
+Under the comparison law these coordinates instead have
+variance $t_C$ before restriction to the mesh. The pointwise ratio
+of the projected comparison masses is within negligible factors of
+one. The conditional divergence on the mesh is $O(1+h)$ by the
+Gaussian formula. Indeed the log ratio is
+\[
+       \tfrac h2\log(t_C/\theta)
+       +\tfrac12(t_C^{-1}-\theta^{-1})|y|^2
+\]
+up to a negligible term at auxiliary point $y$, and the standardized
+second moment is bounded by Section~\ref{gt:rules}.
+Thus the joint divergence from the law with the old $C$ marginal
+and the displayed conditional reference is $O(K)$.
+The lifted shift marginal differs by negligible factors from
+$\mathcal G^{\Lambda'}_\theta(0)$. Reweight to this exact marginal.
+The joint divergence remains $O(K)$ since the negative part of
+any log likelihood ratio has expectation at most $1/e$ under the
+numerator law. Drop the divergence of the new $C$ marginal by
+the chain rule. This proves \eqref{ht:cost}. For \eqref{ht:pred}
+use the earlier predictor at the projected $X$ and $C$. Projection
+and the reweighting change the mean squared error by negligible
+factors.
+
+\subsection{Noisy measurements at several scales}
+\label{ht:select}
+
+Use the scales
+\[
+ s=2^j L^{-600},\quad j=0,\ldots,J,\qquad
+ J=\max\{j\ge0:(A+1)2^j L^{-600}\le\theta/8\}.
+\]
+Thus $J=O(\ell)$, and $t_*=(A+1)2^J L^{-600}$
+has the required size. For a subspace $V\subset E$ write
+$W=E\ominus V$ and
+\[
+             \epsilon_0=L^{-700},\qquad
+             S=s\Pi_W+\epsilon_0\Pi_V .
+\]
+First reveal $t=T_\perp\in\Delta$. Then take the continuous
+observation $B$ of $T_E$ from Section~\ref{gt:rules} with
+prior covariance $\theta I$, prior center zero, and residual
+covariance $S$. In the actual experiment this gives exactly
+\[
+       {\cal L}(T_E\mid t,B)={\cal G}^{\Gamma_t}_S(B).
+\]
+The observation is generated independently of $C$ given $T$.
+It is equivalent, by an invertible linear change of output,
+to observing $T_E$ with independent Gaussian noise of precision
+$S^{-1}-\theta^{-1}I$, where precision means inverse covariance.
+In fact, for this noisy observation $U$, the statistic is
+$B=S(S^{-1}-\theta^{-1}I)U$.
+
+Define a positive semidefinite matrix on $W$ by
+\begin{equation}\label{ht:matrix}
+ M_s(t,B)=\mathbb E[mm^{\mathsf T}\mid t,B],\qquad
+ m=\mathbb E[s^{-1/2}\Pi_W(T_E-B)\mid t,B,C] .
+\end{equation}
+Here $\mathsf T$ denotes transpose. The matrix depends on $V$
+as well as $s$. By conditional Jensen and \eqref{gt:theta},
+$0\le M_s\le(1+e^{-L^2})I$ almost surely. We take a bounded
+measurable version everywhere.
+
+\begin{lemma}\label{ht:scan}
+There is a subspace $V$ containing the projection onto $E$ of the
+entire auxiliary space $\{0\}\oplus\mathbb R^h$ with
+\[
+       \dim V\ll K\ell,\qquad
+       \mathbb E M_s(t,B)\le\tfrac34 I_W
+                          \quad\text{at every indicated scale}.
+\]
+\end{lemma}
+\begin{proof}
+Start with the stated projected space. If the inequality fails,
+choose a violating scale and unit vector $e\in W$, and adjoin $e$
+to $V$. All choices are deterministic from the joint law.
+The scalar $U_e=\langle T_E,e\rangle$ has a predictor
+$P_e=\mathbb E[U_e\mid t,B,C]$ with
+\[
+            \mathbb E(U_e-P_e)^2\le .251s ,
+\]
+by subtracting the predicted component in \eqref{ht:matrix}
+from the second moment about $\langle B,e\rangle$.
+
+To price this step, at each fixed scale keep the previous noisy
+observations and add the observation of $U_e$ with independent
+Gaussian noise of variance
+$\nu=(\epsilon_0^{-1}-s^{-1})^{-1}$. The normal product formula
+shows that the expanded data give exactly the same conditional
+laws as the observation for the new space, both under the actual
+and comparison experiments. More explicitly, coordinates in the
+old $W$ were observed with precision $s^{-1}-\theta^{-1}$.
+The precisions in direction $e$ add, giving
+$\epsilon_0^{-1}-\theta^{-1}$ there. The two noisy measurements
+in that direction are equivalent to their precision-weighted
+average and a difference independent of that average, $T$ and $C$.
+
+At the violating scale let $Y$ be the added scalar output.
+Its actual mean square error about $P_e$ is at most $.26s$.
+Under the comparison experiment from \eqref{ht:cost}, conditional
+on $C,t,B$, the law of $T_E$ is a lattice Gaussian with precision
+\[
+                S^{-1}+(t_C^{-1}-\theta^{-1}) I .
+\]
+In direction $e$ its covariance parameter is
+$\sigma_e^2\ge(s^{-1}+\theta^{-1})^{-1}\ge .88s$.
+For any value of $P_e$ the conditional comparison average satisfies
+\[
+       \mathbb E_0\exp\big(-(Y-P_e)^2/(2s)\big)
+          \le (1+(\sigma_e^2+\nu)/s)^{-1/2}+e^{-L^2}.
+\]
+Indeed integrate the added ordinary noise first and complete
+squares on the fiber. The scalar Gaussian factor is largest when
+the means coincide. The lattice normalizer ratio uses
+\eqref{gt:theta} since all resulting covariance eigenvalues are
+at least $\epsilon_0/4$. This estimate is uniform even in the
+comparison center. The entropy inequality with the displayed
+exponential prices the added conditional observation, averaged
+in the actual law, at least
+\[
+                      \tfrac12\log(1.88)-.13-o(1)>.1 .
+\]
+
+For each scale separately the full experiment is nested, including
+the directions added at other scales. Its conditional costs are
+nonnegative and sum to at most the right side of \eqref{ht:cost}
+by the chain rule, since the same observation kernels are applied
+to $T$ in both models. Thus each scale can cause $O(K)$ additions.
+There are only $O(\ell)$ scales, and the initial dimension is
+at most $h\ll K$.
+\end{proof}
+
+We fix this $V$ and $W$ for the rest of the transfer.
+In particular $W\subset D$. This is why no auxiliary coordinate
+will need the larger width.
+
+\subsection{A matrix estimate for a weak Gaussian observation}
+\label{ht:matrixsection}
+
+The average estimate of Lemma~\ref{ht:scan} is unconditional.
+We will use it against a gradient depending on a sum of the
+observation and another Gaussian. We first give the required
+concentration argument.
+
+\begin{lemma}\label{ht:bessel}
+Let $U$ be a measurable field of real symmetric $n$ by $n$
+matrices on $\mathbb R^m$ with $0\le U\le2I$. Let $D_0$ be
+diagonal with $0\le D_0\le\frac12 I$, and for standard Gaussian
+$Y$ put
+\[
+ H(y)=\mathbb E U(D_0 y+G_{I-D_0^2}),\qquad
+ H_0=\mathbb E H(Y)=\mathbb E U(Y).
+\]
+For each integer $k\ge1$,
+\[
+   \mathbb E\operatorname{tr}(H(Y)-H_0)^{2k}
+            \le n(C_1 k\|D_0\|_{\rm op}^2)^k
+\]
+with an absolute $C_1$.
+\end{lemma}
+\begin{proof}
+Differentiate the Gaussian kernel. For each fixed vector $v_0$,
+the derivatives $(\partial_j H)v_0$ are the linear Gaussian
+coefficients of the vector function
+$U(D_0 y+(I-D_0^2)^{1/2}Y)v_0$, multiplied by
+$(D_0)_{jj}/\sqrt{1-(D_0)_{jj}^2}$. Bessel's inequality in the
+orthonormal coordinates $Y_j$ therefore gives
+\[
+       \sum_j(\partial_j H)^2
+                 \le 6\|D_0\|_{\rm op}^2 I .
+\]
+Write $F=H-H_0$, $Y_\rho=\rho Y+\sqrt{1-\rho^2}Y'$ with
+$Y'$ independent standard Gaussian. Interpolate from zero to one
+in $\mathbb E\operatorname{tr}(F(Y_\rho) F(Y)^{2k-1})$.
+For smooth scalar functions $u_0,v_0$ with bounded derivatives
+the derivative of $\mathbb E u_0(Y_\rho)v_0(Y)$ is
+$\sum_j\mathbb E(\partial_j u_0)(Y_\rho)(\partial_j v_0)(Y)$.
+Indeed differentiate and integrate by parts in $Y,Y'$ to cancel
+the second derivatives. Here Gaussian convolution supplies all
+needed bounds. Apply the identity entry by entry.
+
+Each of the $2k-1$ terms in the derivative is the expectation of
+a sum
+\[
+ \sum_j \operatorname{tr}
+     \big(R_j F(Y)^i S_j F(Y)^{2k-2-i}\big),\qquad
+ R_j=(\partial_j H)(Y_\rho),\quad S_j=(\partial_j H)(Y).
+\]
+In an eigenbasis of $F(Y)$ bound each product of entries of
+$R_j,S_j$ by half the sum of their squares. Bound each product
+of absolute eigenvalue powers by the weighted arithmetic mean
+of the two powers $2k-2$. For $k=1$ use the constant one.
+Since the sum of squares of entries along any row or column,
+summed over $j$, is at most $6\|D_0\|_{\rm op}^2$ for either
+family, the result is bounded by
+\[
+ 6\|D_0\|_{\rm op}^2\operatorname{tr} F(Y)^{2k-2}.
+\]
+Integrate in $\rho$ and iterate the resulting inequality starting
+with trace $n$. This proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{ht:conditional}
+Use the scales, spaces and matrices of Lemma~\ref{ht:scan}.
+For each such scale put
+\[
+ R=As\Pi_W+(t_0-\epsilon_0)\Pi_V,\qquad r=v-\theta.
+\]
+Make the following independent draws:
+\[
+ x\sim{\cal G}_r^\Delta(\bar a_\perp),\quad
+ t\sim{\cal G}_\theta^\Delta(0),\quad
+ X_0\sim\bar a_E+G_{rI-R},\quad
+ B\sim G_{\theta I-S}.
+\]
+Then, except for probability at most $e^{-50(u+\ell)}$,
+\begin{equation}\label{ht:point}
+    \mathbb E[M_s(t,B)\mid x+t,X_0+B]\le .9 I_W .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The mean matrix with $t,B$ in this lemma differs by a negligible
+amount in operator norm from the one in Lemma~\ref{ht:scan}.
+Indeed the joint law of those variables agrees up to negligible
+factors by Section~\ref{gt:rules}, both in the projection to
+$\Delta$ and in the continuous center representation. In
+particular the new mean is at most $.751 I$ for large $L$.
+The assertion is vacuous if $W$ has dimension zero.
+
+Extend $M_s(t,B)$ to a function of a continuous pair by rounding
+its first input to a nearest point of $\Delta$. Consider first
+the model with $x,t$ ordinary Gaussians of their indicated
+parameters. Standardize the hidden variables $t,B$ and the
+observed sums $x+t,X_0+B$ in coordinates adapted to $W,V$.
+The cross covariance is diagonal with entries bounded by
+$2\sqrt\theta$. This follows from the variance ratios
+$\theta/v$ and $(\theta I-S)(vI-R-S)^{-1}$.
+The conditional average of the extended function thus has the
+form in Lemma~\ref{ht:bessel}. The operator distance from its
+continuous mean is at most $.04$, except for probability
+$e^{-100(u+\ell)}$. Indeed take
+$k=\lceil 200(u+\ell)\rceil$, use that the trace of an even
+power dominates the corresponding operator norm power and that
+$k\theta=o(1)$ uniformly, and absorb the dimension factor $L^{16}$.
+
+Here are details of the rounding comparison. On $\Delta$ the law
+of $x+t$ agrees with $\mathcal G_v^\Delta(\bar a_\perp)$ to
+negligible factors. Given the sum $d_1$, the hidden point $t$
+has the exact law
+\[
+        {\cal G}_{r\theta/v}^\Delta
+                \big((\theta/v)(d_1-\bar a_\perp)\big).
+\]
+This is the restriction of the ordinary conditional Gaussian
+to the lattice. A Gaussian of any of these scalar variances
+(including the marginal $\theta$) has standard deviation at
+least $L^{-6}$ and arbitrary center. On a Voronoi cell whose
+lattice point is within $2L^{12}$ standard deviations of the
+center, the ordinary density differs from the central cell value
+by factors $\exp(O(L^{-40}))$: the displacement is at most
+$L^{-60}$ by Section~\ref{gt:rules}. The other cells have
+negligible total probability in both models. Integration and
+\eqref{gt:theta} prove that the rounded continuous mean differs
+from the discrete mean by $O(L^{-40})$ in operator norm for
+bounded matrix fields of norm at most two. This applies uniformly
+also to the conditional hidden law for each fixed observed sum.
+
+Finally, on changing the continuous observed transverse sum to
+its nearest lattice point, the ordinary conditional average itself
+changes by $O(L^{-40})$ in operator norm. For example the change
+of its mean parameter in standard-deviation units is at most
+$L^{-54}$, and integration of the directional derivative of
+a translated Gaussian bounds the change of expectation against
+any bounded test. Thus a failure of \eqref{ht:point} persists
+as a deviation larger than $.04$ throughout the corresponding
+observed cell in the continuous model. Compare probabilities
+using the multiplicative cell bound for the observed sum, plus
+the negligible tails. This proves the asserted exceptional
+probability.
+\end{proof}
+
+\subsection{The gradients tested by the larger shift}
+\label{ht:grad}
+
+We use two elementary properties of the heat transform
+\eqref{gt:heat}. First, ordinary Gaussian averaging of
+$f_{d_1,R}$ with covariance $S$ gives $f_{d_1,R+S}$ exactly.
+Second, for any positive semidefinite $P$ and covariance $U$
+in the interior of the range in \eqref{gt:energy}, one has
+\begin{equation}\label{ht:der}
+  -\partial_P{\cal B}(U)=
+  \mathbb E_{d_1,Z}
+        |P^{1/2}\nabla f_{d_1,U}(Z)|^2,\qquad
+               Z\sim\bar a_E+G_{vI-U}.
+\end{equation}
+Indeed the derivative of $f_{d_1,U}$ is
+$\tfrac12\operatorname{tr}(P\nabla^2 f_{d_1,U})$, and in
+differentiating the outer Gaussian the sign is reversed.
+The product rule gives \eqref{ht:der}. Repeating the calculation
+on each derivative of $f$ shows that the second derivative of
+$\mathcal B$ along $P$ is nonnegative and its third derivative
+is nonpositive. Equivalently the signed derivatives are averages
+of squared norms of higher derivatives with each slot contracted
+by $P^{1/2}$. These differentiations use Gaussian convergence
+of the series and its derivatives. For each fixed lattice they
+are uniformly dominated on the required compact covariance
+ranges by the corresponding sums on a fundamental domain,
+independently of the translate, since $|q_{d_1}|\le e^u$.
+The same estimates hold in dimension zero by the evident
+constant convention.
+
+For the indicated scale $s$ use $S,R$ as in
+Lemma~\ref{ht:conditional}, and write
+\[
+        U=R+S=(A+1)s\Pi_W+t_0\Pi_V,\qquad
+        d_1=x+t,\quad Z=X_0+B .
+\]
+We will prove
+\begin{equation}\label{ht:gradsmall}
+                     -s\,\partial_{\Pi_W}{\cal B}(U)
+                             \ll (\eta+A^{-2}) b .
+\end{equation}
+In the independent experiment of Lemma~\ref{ht:conditional}
+complete $X,T$ by the two independent draws
+\[
+   X_E\sim{\cal G}^{\Gamma_x}_R(X_0),\qquad
+   T_E\sim{\cal G}^{\Gamma_t}_S(B),
+\]
+and generate $C$ conditionally on $T$ as before.
+This product construction changes the joint law of $X,T,C$
+in \eqref{ht:pred} only by negligible factors. Also the
+conditional law of $T_E,C$ given $t,B$ is exactly the one
+defining \eqref{ht:matrix}. These observations follow from
+the last rule of Section~\ref{gt:rules}.
+Let $Y=T_E-B$. A predictor of $Q'(X+T)$ using $(X,C)$ with
+the mean square error in \eqref{ht:pred} can be averaged over
+$X_E$ at fixed $x,X_0,C$. Average the target over the very same
+draw, keeping $T$ fixed. The result is
+$f_{d_1,R}(Z+Y)/\Theta^{\Gamma_x}_R(X_0)$, since translation by
+$T_E$ sends $\Gamma_x$ onto $\Gamma_{d_1}$. The latter normalizer
+is within negligible factors of one. By Jensen we get a predictor
+$P_1(x,X_0,C)$ with
+\begin{equation}\label{ht:afterx}
+       \mathbb E|f_{d_1,R}(Z+Y)-P_1|^2\ll\eta b .
+\end{equation}
+
+\paragraph{Bounding the nonlinear part.}
+We claim
+\begin{equation}\label{ht:lin}
+ \mathbb E\big|f_{d_1,R}(Z+Y)-f_{d_1,U}(Z)
+             -\langle\nabla f_{d_1,U}(Z),Y\rangle\big|^2
+                                         \ll b/A^2 .
+\end{equation}
+First replace $Y$ conditionally on $x,t,X_0,B$ by an ordinary
+independent $G_S$. For this calculation $C$ is integrated out.
+The constant and the linear terms are the orthogonal projections
+onto the constant and first-degree Gaussian polynomials.
+The constant follows from convolution. The linear coefficient
+follows by integration by parts. The law of $Z$ is the ordinary
+Gaussian with covariance $vI-U$ and center $\bar a_E$, while
+$d_1$ has the law of \eqref{gt:energy} up to negligible factors.
+Consequently the mean square on the left for this replacement is,
+up to negligible error,
+\[
+            {\cal B}(R)-{\cal B}(U)+\partial_S{\cal B}(U).
+\]
+Let $g(l)={\cal B}(R+lS)$ for $-A/2\le l\le1$.
+Here $R\ge AS$ and all covariances are within the bounds used
+after \eqref{gt:energy}. By \eqref{ht:der} and its two
+derivatives, $g$ is nonnegative decreasing and $g''$ is nonnegative
+decreasing. Taylor's integral formula gives
+\[
+   g(0)-g(1)+g'(1)\le g''(0)/2
+                 \le 4g(-A/2)/A^2\ll b/A^2 .
+\]
+The second inequality follows by integrating the lower bound
+$g''(l)\ge g''(0)$ on $[-A/2,0]$.
+
+We justify the ordinary Gaussian replacement for the lattice
+residual. In the expanded square each term integrates a polynomial
+of degree at most two against $g_S(y)$ times zero, one or two
+factors $g_R(n-Z-y)$ from \eqref{gt:heat}. The discrete integral
+uses the lattice $\Gamma_t-B$ with weight $\det\Gamma$ divided
+by $\Theta^{\Gamma_t}_S(B)$. The parallel covariance after completing
+squares is $(S^{-1}+jR^{-1})^{-1}$ with $0\le j\le2$,
+hence at least $\epsilon_0 I/3$. When $|n-Z|\le L^{30}$ for
+each such point $n$, the resulting center has length bounded
+by a fixed power of $L$. The second rule of
+Section~\ref{gt:rules} applies to the polynomial moments.
+The coefficients involving $f_{d_1,U}$ and its first derivatives
+are bounded by $e^{O(u)}$ times fixed powers of $L$, by
+\eqref{gt:theta} and Gaussian Cauchy--Schwarz. In particular,
+for any unit vector $e$,
+\[
+ |\langle e,\nabla f_{d_1,U}(Z)\rangle|
+         \le 2e^u |U^{-1/2}e|.
+\]
+The integrals of the products without the polynomial, summed
+with the lattice weights on the $n$'s, are bounded by a constant:
+at each $y$ every such sum is a normalizer from \eqref{gt:theta}.
+Powers of the cap may be absorbed in the negligible error.
+Terms with $|n-Z|>L^{30}$ have negligible total even in absolute
+value, in both calculations. Indeed for $|y|\le L^{15}$ use
+the uniform Gaussian tail in the sum on $n$, and on the complement
+use the tail of $g_S$ and the uniform normalizers in the other
+variables. These estimates prove \eqref{ht:lin} for the
+discrete law as asserted.
+
+\paragraph{The part in the measured directions.}
+For $Y_V=\Pi_VY$, \eqref{gt:theta} and \eqref{ht:der} give
+\[
+ \mathbb E|\langle\nabla f_{d_1,U}(Z),Y_V\rangle|^2
+       \le 2\epsilon_0(-\partial_{\Pi_V}{\cal B}(U))
+       \ll (\epsilon_0/t_0)b .
+\]
+In fact the second moment conditional on $x,t,X_0,B$ uses
+covariance parameter $\epsilon_0$, and convexity bounds the
+last derivative by $2{\cal B}(U-(t_0/2)\Pi_V)/t_0$ in
+absolute value. Combine this with \eqref{ht:lin} and
+\eqref{ht:afterx}. Even after revealing $t,B$ the best mean
+squared error in predicting
+\[
+ J_0=\langle D_1,\Pi_W Y/\sqrt s\rangle,\qquad
+ D_1=\sqrt s\,\Pi_W\nabla f_{d_1,U}(Z)
+\]
+from $(x,X_0,t,B,C)$ is at most $O((\eta+A^{-2})b)$.
+Indeed use $P_1-f_{d_1,U}(Z)$.
+
+On the other hand, the second moment of $J_0$ conditional on
+$x,X_0,t,B$ is at least $(1-e^{-L^2})|D_1|^2$. The squared
+conditional prediction given also $C$, averaged in $C$, is
+exactly $\langle D_1,M_s(t,B)D_1\rangle$. Since $D_1$ depends
+only on the sums $d_1,Z$, Lemma~\ref{ht:conditional} gives a
+lower bound on the best mean squared error of
+\[
+        .09\mathbb E|D_1|^2-O(\ell^{-100}b).
+\]
+For the exceptional event use $|D_1|^2\le4e^{2u}$ by the
+directional gradient bound and $U\ge s\Pi_W$, together with
+$b\ge e^{-2u}$. Finally the distribution of the two sums and
+\eqref{ht:der} give
+$\mathbb E|D_1|^2=-s\,\partial_{\Pi_W}{\cal B}(U)$ to negligible
+factors. This proves \eqref{ht:gradsmall}.

@@ -1,0 +1,365 @@
+\section{A moving plane on the terminal input}
+\label{geom:planesec}
+
+The translation of Section~\ref{geom:highinputsec} can use a
+larger slope. At the next coordinate this creates a surplus
+which varies affinely with the outer endpoint. We retain each
+terminal point on which that surplus pays for the desired
+midpoint inequality. The cost depends on the outer endpoint,
+so we integrate it before estimating the profile derivatives.
+
+\begin{theorem}\label{geom:planeinput}
+Let $\lambda_8=561390/10^6$. For all sufficiently large $N$,
+\[
+ r_3(N)\ge N\exp\left(-\sqrt{8\log(1/\lambda_8)}\sqrt{\log N}\right),
+ \qquad
+ 2.1491196854<\sqrt{8\log(1/\lambda_8)}<2.1491196855 .
+\]
+\end{theorem}
+
+\subsection{The two changes to the low rule}
+
+Use the same symbols $W,V,U,T_j,P_j,F_j$, and keep $C=1.912$.
+Use $w,t,s,a,b$ from outside to inside with residues
+$\tau,\sigma,\eta,\phi$ modulo two of $t,s,a,b$.
+The low rule of $T_j$ and the common high rule are unchanged.
+Replace the two low rules of $P_j$ as follows.
+
+\paragraph{At $0\le w<1$.}
+As before the low rule differs from that of $T_j$ only at
+the free input $\tau>1$. Define
+\begin{equation}\label{geom:planeshear}
+   d(t)=1.5(t-C)+0.3,\qquad A(t)=2.15t-3.152.
+\end{equation}
+On both free lifts translate the last coordinate $s_0$ of
+the input by $s\equiv s_0+d(\tau)\pmod4$. On the upper
+lift $t=2+\tau$ continue to use $F_{j-2}$. On the lower
+lift $t=\tau$ use $F_{j-2}^{(t)}$, defined as follows.
+For $i\le4$ set $F_i^{(t)}=F_i$. For $i\ge5$ retain
+from $F_i$ only the following parts.
+\begin{itemize}
+\item Keep the entire surviving $L$.
+\item Keep points of $H,Q$ which satisfy, before translation,
+\begin{equation}\label{geom:clip}
+                   a\ge A(t)+1.5(s_0-2).
+\end{equation}
+\end{itemize}
+Thus the two deletions in $L$ and \eqref{cl:drop} in $H$
+are still in force. The potentials are inherited before
+translation.
+
+\paragraph{At $w<0$.}
+Keep \eqref{geom:largerfull}, with the usual two lifts and the
+same ordinary input $T_{j-1}(w)$. Keep every such point with
+$\tau\ge0.456$ from $j=4$ onwards. From $j=9$ onwards include
+also $0\le\tau<0.456$ subject to
+\begin{equation}\label{geom:planecaps}
+   0.15\le\sigma<\min(1,0.416+1.5\tau),\qquad
+   \phi<0.439+1.5\eta\quad\text{if }\eta<1 .
+\end{equation}
+The first restriction is unconditional. There is no further
+restriction on $\eta$.
+
+\subsection{The mixed exclusion}
+
+\begin{lemma}\label{geom:planeexclude}
+These rules give the required midpoint and wrap properties.
+\end{lemma}
+\begin{proof}
+In a mixed positive wrap into a negative center $y$ let $x$
+be low and $z$ high. Put $t=t_x$ and write
+$\tau,\sigma,\eta,\phi$ for the residues at $y$. The
+argument of Lemma~\ref{geom:hiMixed} still forces
+\[
+        t+t_z=4+2\tau,\qquad 1+2\tau<t<C .
+\]
+In particular $\tau<0.456$ and the point at $x$ uses the
+lower free lift. Its unshifted input belongs to $F_{j-2}^{(t)}$.
+Put
+\[
+      q=\sigma-d(t)/2=\sigma-0.15+0.75(C-t)\ge0 .
+\]
+Move the translation to the center in the congruence to get
+$s_0+s_z\equiv2q\pmod4$. The high endpoint obeys
+\[
+ s_z\ge W(w_z-2,t_z-2)
+   >0.532+3\tau+1.5(C-t)>2q.
+\]
+In the last inequality use \eqref{geom:planecaps}.
+Now $0\le s_0<3$ and $s_z<3$, so \eqref{geom:forcewrap}
+gives
+\[
+             s_0+s_z=4+2q,\qquad s_0,s_z>1 .
+\]
+This argument needs no bound by three on the translated
+representative.
+
+Only $H,Q$ remain at $x$. By \eqref{geom:clip},
+\begin{align*}
+ a_x+a_z
+ &\ge A(t)+1.5(s_0-2)+W(t_z-2,s_z-2)\\
+ &=A(t)+3q+0.5-0.1(t_z-2)
+   =2W(\tau,\sigma)>2\eta .
+\end{align*}
+The two terms in $t$ cancel by \eqref{geom:planeshear}.
+For the last inequality, $\sigma<1$ and the ordinary
+projected input at the center always has $\eta<W(\tau,\sigma)$,
+including in \eqref{geom:shortoffset}.
+Both $a$ endpoints are below three. Thus
+$a_x+a_z=4+2\eta$, with $a_x,a_z>1$ and $\eta<1$.
+In particular $Q$ is impossible. As in
+Lemma~\ref{geom:hiMixed} we now have
+\[
+ b_x+b_z\ge V(a_x-2)+W(s_z-2,a_z-2)
+           \ge0.878+3\eta>2\phi.
+\]
+This gives a positive wrap with $b_x,b_z>1$. The two high
+slices agree with those of $T_{j-4}$ at indices
+$a_x-2,a_z-2$, and the projected center lies in $T_{j-4}$
+at index $\eta$. Its wrap exclusion gives the contradiction.
+
+For a real midpoint of three free inputs, undo
+\eqref{geom:planeshear}. The underlying points belong to a
+common $F_{j-2}$ even if the three restrictions are different.
+The extra coefficient needed for the squared distance in $s$
+is now $2(1.5)^2$ on $(\tau_x-\tau_z)^2$, covered as before
+by the quadratic term in CE~(8d). The other comparisons of
+Section~\ref{geom:highinputsec} are unchanged. In particular
+no other positive-wrap argument uses agreement of the low
+slices of $P_i$ and $T_i$.
+\end{proof}
+
+\subsection{A scalar estimate uniform in the plane}
+
+Put $\mu=\lambda_8+10^{-9}$ and use $S,D,K,c_0$ as in
+Section~\ref{geom:highinputsec}. Let $X,Z,R$ be the final
+state below. Use the additional targets
+\begin{align}
+ |F_i^{(t)}|&\ge c_0\mu^i\big(R-S\mathcal D(t)/\mu\big),
+                      \qquad 1<t<C,\label{geom:planescalar}\\
+ \mathcal D(t)&=0.00061+
+       \min\{0.00855,0.041(A(t)+0.4895)_+\}
+             +0.135(A(t)-0.345)_+^2 .\nonumber
+\end{align}
+The constants in $\mathcal D$ are costs in the scalar update
+\emph{before} division by the rate.
+
+\begin{lemma}\label{geom:planecost}
+If the ordinary scalar comparison is obtained from the
+state below, the same inputs and error allowances give
+\eqref{geom:planescalar} for every $t$ simultaneously.
+\end{lemma}
+\begin{proof}
+In each case insert the old lower comparison integrands
+on the retained domain. The following costs bound only the
+decrease in that comparison.
+First drop the entire credits from CE~(10a), $Q''$ and the
+additional strip in $\widehat Z$. Their sum in the witness
+is $594522+5750+2540<0.00061S$. The lower comparison $Z$
+itself is available in $\widehat Z$ off the same small gaps,
+since there is no core loss on cut~0. Keep both scalar
+removal charges in full, even if the new plane also excludes
+some of the removed points.
+
+For $Q$ write $r=s_0-2\in[0,1/2]$. Its $a$ interval starts at
+least at $U(r)-1$ and ends at most at $0.676$. Indeed the
+first knot $(1/2,0.159)$ in the replacement of CE~(4)
+gives the upper bound
+\[
+ U(r)-1+\frac{1/2-r+2r\cdot0.159}{1/2+r}\le0.676 .
+\]
+The deleted length is at most
+$(A(t)+0.324+0.331r)_+\le(A(t)+0.4895)_+$.
+On $0\le a\le0.676$ the comparison $Z$ is at most
+$1157793384<1.3S$ by its knots. The two circle factors
+give a cost at most
+$1.3S(A(t)+0.4895)_+/32$.
+Alternatively discard the entire $Q_Z$ trapezoid of CE~(10).
+With both scalar totals rounded down, their difference is
+$8482973<0.00855S$. The same quadrature allowance suffices
+for the three remaining trapezoids. Taking the better of
+these two valid lower bounds gives the minimum in
+\eqref{geom:planescalar}.
+
+For $H$ put $r=s_0-2\in[-1,1]$. The lower bound on $a$ is
+$U(r)$ or higher. The global maximum of $Z$ is
+$1426023086<1.429S$. Thus the loss is bounded by
+\[
+ \frac{1.429S}{16}\int_{-1}^1(A(t)-0.676+0.331r)_+\,dr
+ \le \frac{1.429S}{16\cdot0.662}(A(t)-0.345)_+^2.
+\]
+The last coefficient is less than $0.135S$. All estimates
+are pointwise in $t$. Only the ordinary integrals undergo
+quadrature, with the removed portions bounded directly.
+\end{proof}
+
+\subsection{The charge in the high integral}
+
+For $1\le t\le C$ use
+\begin{align*}
+ D_+(t)={}&0.0009+0.060\big((2.15t-2.6625)_+
+                         -(2.15t-2.8665)_+\big)\\
+            &\hspace{16mm}{}+0.192(2.15t-3.497)_+^2 .
+\end{align*}
+Then
+\[
+     0\le\frac{\mathcal D(t)}{4\mu^3}<D_+(t)<0.086 .
+\]
+For the first inequality comparing the two costs use
+$\mu>0.561$ and compare the constant, the increasing linear
+term, its cap and the square separately. The cap of the
+linear term in $D_+$ is $0.060\cdot0.204$. Its maximum and
+that of the square occur at $C$. In the positive low slices
+of $P_j(v)$ the target is now
+\begin{equation}\label{geom:planeprofile}
+       X(v,w)-S\int_1^{\min(C,W(v,w))} D_+(t)\,dt,
+\end{equation}
+using zero when the top is below one. The lower edge on the
+first lift in \eqref{geom:shortoffset} is below one.
+Consequently the changed interval is exactly the one in
+\eqref{geom:planeprofile} before gaps. To see the divisor
+$4\mu^3$, use the single lift and the two dimensions from
+$F_{j-2}^{(t)}$ to $P_j$, in addition to the $1/\mu$
+already in \eqref{geom:planescalar}.
+
+Put
+\[
+ \mathcal B(y)=\int_1^C(y-t)_+D_+(t)\,dt.
+\]
+At the next high slice $2+r$ with raw cut $u$, subtract
+from the undivided output
+\begin{equation}\label{geom:planecharge}
+ \frac{2S}{3}\left[\mathcal B(W(r,1))-
+              \mathcal B(W(r,\min(u,1)))\right] .
+\end{equation}
+This is the integral of the charge in
+\eqref{geom:planeprofile} over $0\le w<1$ with $w\ge u$.
+For $y\le C$ the primitive is
+\begin{align*}
+ \mathcal B(y)={}&0.00045(y-1)_+^2\\
+ &+\frac{0.060}{6(2.15)^2}
+    \big((2.15y-2.6625)_+^3-(2.15y-2.8665)_+^3\big)\\
+ &+\frac{0.192}{12(2.15)^2}(2.15y-3.497)_+^4 .
+\end{align*}
+Continue linearly above $C$ using the derivative from the
+left. At each endpoint floor the three lines separately after
+multiplication by $2S/3$. Form the difference of the sums
+and add three to get an upper charge at every knot.
+
+\subsection{Integrating the negative region}
+
+Retain $P^0,E$, the extensions of the rows above index $K-1$
+and the operator $\mathcal I$ exactly as in
+\eqref{geom:phirows}. Use the $0.562$ denominator.
+The minimum gap for the initial profile is $1841628/S$.
+For $0\le i<912$ and $0\le j<K$ set
+\begin{align}
+ T_{ij}&=\mathcal I(E_j;A_{ij},\min(B_{ij},C)),\nonumber\\
+ G_i&=\mathcal I\left(T_i;
+    \max\left(0.15,\frac{43(i+1)}{30K}-0.46\right),
+    \min\left(1,0.416+\frac{1.5i}{K}\right)\right) .
+ \label{geom:planeseries}
+\end{align}
+Use zero for the other $G_i$. The first integration now
+uses the full ordinary window in $\eta$, apart from the
+ceiling and the same trim allowance as in
+\eqref{geom:phirows}. The next one uses the new interval
+for $\sigma$, retaining the earlier lower bound for
+$W(w,\tau)-1$. On this range $W(w,\tau)<1.25$, so
+the $\sigma$ window is ordinary. These formulae therefore
+implement \eqref{geom:planecaps}. The 912 entries of
+\eqref{geom:planeseries} have minimum $158575$, maximum
+$726586$ and sum $429341582$. Keep $H,J,L$ of
+Section~\ref{geom:highinputsec}, using this new $G$ and
+summing now over $0\le i<912$. The affine bound for
+$\tau\ge0.456$ has gap $610390/S$.
+
+At the derivative change $u=0$ we have
+$-0.4\le r\le-0.26$, hence $z=0.5-0.1r\le0.54$.
+Using $z-0.456\le0.084$ gives
+\[
+ \frac{1.5L'(z)}{S}
+ \le \frac{2(0.9632)(0.084)+0.95(0.084)^2}{4\cdot0.562}
+    +\frac{429341582}{2\cdot0.562\cdot KD}
+ <0.27<\frac{319117698}{S}\le \frac{X(r,0)}{S}.
+\]
+The new charge has continuous derivative here. In the
+negative of \eqref{geom:planecharge} the first term is
+concave, and the second has a downward derivative jump
+at $u=1$. The piecewise second derivative of $\mathcal B$
+is bounded by $0.086$. Therefore the added upper bound
+for the second derivative after division by four, in
+units of $S$, is at most
+\[
+ (0.1)^2\left(
+  \frac{2(0.9632)+1.9(0.144)}{16\cdot1.5\cdot0.562}
+   +\frac{0.8}{12\cdot0.562}\right)
+   +\frac{0.086(2.15)^2}{6}<0.070
+\]
+in the slice direction and $0.086(0.15)^2/6<0.00033$ in
+the parameter direction. The bound $0.8$ uses the maximum
+of $G_i/D$. At the low end of the exchange use the
+unchanged tail minorant with slope $0.424$. The minimum
+gap is $1369574/S$. The new maximum $X(w,1^-)$ there is
+$1259527507$, so the derivative jump at $W=2$ still has
+the required sign. The profile allowance is
+\[
+ \frac{(2.0925+0.070)S}{8\cdot1000^2}
+ +\frac{(0.0085+0.00033)S}{8\cdot100^2}=\frac{6091}{16}.
+\]
+
+\subsection{The certificate and the induction}
+
+Start every integer entry of $X,Z,R$ at $1003000000$.
+Use 40 simultaneous updates with the same subtractions
+$450,320$ as before, paying \eqref{geom:planecharge} throughout.
+The unscaled right charge $103451$ gives $105003$ after
+scaling. The high charge is $13901$. The two majorant
+gaps are at least $3295076488/10^{12}$ and $3525161/S$.
+The gaps for the $Q''$ profile and CE~(10c) are
+$7017632/S$ and $11274205/S$. The floors for $Q''$ and
+the strip are $5775,2543$, and we use $5750,2540$.
+The final data include
+\[
+\begin{array}{lr@{\qquad}lr}
+ R&803093122&M&1430544046\\
+ \text{CE (10a)}&594522&\text{exchange sum}&300207681776\\
+ \text{net high change in }X&4064824882460&
+        \text{net high row in }Z&17791473174\\
+ \text{part from }J\text{ in }X&4432396695247&
+        \text{part from }J\text{ in }Z&19660891774\\
+ \text{charge in }X&864835774827&
+        \text{charge in }Z&4214506164
+\end{array}
+\]
+The old slope and one-sided bounds hold, and the new
+targets \eqref{geom:planescalar} and \eqref{geom:planeprofile}
+are positive. The three margins are $683,843,1203$.
+The trim and the total allowance of ten for gaps and rates
+are unchanged. The resulting surplus is at least
+\[
+   \min\{683-6091/16-1/2,\ 1203-25625/96\}-10=4669/16 .
+\]
+
+In the initial dimensions through nine the uniform lower
+bound $32^{-i}$ holds also for $F_i^{(t)}$. For $i\ge5$
+take $2\le s_0<2.5$ and $2\le a<3$ in $H$. Then
+$A(t)+1.5(s_0-2)<0.9588+0.75<2$. There is no removal
+in this rectangle and its two circle factors give $1/32$.
+The other initial comparisons follow as before.
+Equation~\eqref{geom:planescalar} uses only the earlier
+profiles, and \eqref{geom:planeprofile} uses only an earlier
+restricted free volume. All targets thus propagate by
+simultaneous induction. The final transfer is that of CE.
+
+The two programs compared in \texttt{plane\_replay.sh}
+use different integrations for the negative region and
+different integer units for the polynomial charge.
+Their outputs agree with \texttt{plane\_witness.json},
+including every entry of \eqref{geom:planeseries}.
+The script \texttt{verify\_plane.py} checks 211 linear
+implications. Nine results in \texttt{PlaneInput.lean}
+cover the local mixed contradiction, the first-knot bound,
+the derivative jumps and the charge comparison. The
+interpretation of memberships and the volume induction
+are written arguments.

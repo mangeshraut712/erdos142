@@ -1,0 +1,187 @@
+% Private fragment, after contact_defects.tex
+\section{Multiscale slopes and sharp coefficients for the defect test}
+\label{sec:angular-defects}
+
+\subsection{All sign words at bounded cost}
+
+The one-scale argument of Section~\ref{sec:contact-defects} has a
+finite exceptional-step error for weights, and a sharper uniform
+estimate using an unweighted cost. We next retain the actual areas
+on the nonzero types even at bounded cost, outside finitely many
+offsets. The number of exceptions here is large as a function of
+the accuracy.
+
+\begin{theorem}\label{ad:multi}
+Use the notation of Theorem~\ref{cd:finite}, except that the
+exceptional-step count is now $L^*_d$, defined below. There is an
+absolute $R(K)<\infty$ such that
+\[
+        L^*_d\le R(K)m,\qquad
+        \sum_{d\le N/K^4}L^*_d\le R(K)e .
+\]
+For every $1\le d\le N/K^4$ and every $S\subseteq B$,
+\begin{align*}
+ 2e-2t|S|-\tfrac2h e_k(B\setminus S)
+ &\le (1+O_k(K^{-1/2}))\overline D^\circ_d(B\setminus S)+2L^*_d\\
+ &\hspace{10mm}+O_k(K^{-1/2}e+K^{-2}t C).
+\end{align*}
+In particular if $e/(tC)$ is bounded below by a fixed $c>0$,
+then for each $\zeta>0$ there exists $K=K(c,\zeta,k)$ such that
+for all $N\ge K^4$ and outside at most $K R(K)$ offsets in
+$[1,N/K^4]$ we have
+\begin{equation}\label{ad:bounded}
+ \overline D^\circ_d(B\setminus S)\ge
+        (2-2/h-\zeta)e-2t|S|
+       \qquad(S\subseteq B).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Set $\epsilon=K^{-4}$ and
+\[
+      M=\prod_{p\le K,\ p\ {\rm prime}}p^{\lceil\log_p K\rceil}.
+\]
+For a nonzero integer step $s$, write $s/d=r_0/q$ in lowest terms.
+Let $L^*_d$ count the increasing edges of $B$ for which
+\[
+         q\mid M^K,\qquad |s|/d<K^{2K+5}.
+\]
+There are at most $R(K)=2K^{2K+5}M^{2K}$ possible ratios, since
+$q\le M^K$ and $|r_0|<K^{2K+5}q$. The bounds on the counts follow.
+
+Independently choose $i,j$ uniform in $\{0,\ldots,K-1\}$.
+Conditionally choose $u$ uniform from the units modulo $d$ congruent
+to $1$ modulo $\gcd(d,M^j)$, and $\lambda$ uniform on
+$[1,1+\epsilon K^{-2i}]$, independently of each other.
+Use the map and independent $\beta$ of Theorem~\ref{cd:finite}.
+The injection, the score bound and the list of allowed sign words
+remain valid.
+
+Fix a source word of first difference $s\ne0$.
+Put $Q_j=q/\gcd(q,M^j)$. At most one $j$ can satisfy $1<Q_j<K$.
+In fact $Q_j$ is nonincreasing. If $1<Q_j<K$ and $j\ge1$,
+a prime $p$ dividing $Q_j$ has $p\le K$, so the full $p$-power of
+$M$ divides $Q_{j-1}/Q_j$. This gives $Q_{j-1}\ge K$.
+For $Q_j\ge K$ the discrepancy of $V_s=\{(u-\lambda)s/d\}$
+conditional on $\lambda$ is $O(K^{-1/2})$. The proof is as before,
+using $L=\gcd(q,M^j)$ and $Q=Q_j$. In the parametrization
+$u=1+Lz\bmod q$ there is one excluded residue of $z$ at each prime
+dividing $Q$ and not dividing $L$, and no exclusions at the others.
+This includes $j=0$.
+
+For $Q_j=1$ we have $(u-1)s/d\in\mathbb Z$. At most one $i$
+has $K^{-1}<\epsilon K^{-2i}|s|/d<K$. Above this window the
+discrepancy is at most $K^{-1}$ by wrapping a uniform interval.
+Below it, $\|V_s\|_{\mathbb T}\le K^{-1}$. If the type is nonzero,
+take any subtriple of nonzero second difference. Its first difference
+$s'$ satisfies $s'-s\in d\mathbb Z$ and $|s'-s|\le k d$, hence
+$\|V_{s'}\|_{\mathbb T}\le K^{-1}+k\epsilon$. The conditional
+survival probability is at most this by the triple calculation
+in Theorem~\ref{cd:finite}.
+If the type is zero, the case below the window requires
+$q\mid M^K$ and $|s|/d<K^{2K+5}$, so its increasing orientation
+is charged to $L^*_d$.
+
+The two transition windows together cost at most $2/K$ in
+probability. The fixed thickened start region used earlier bounds
+each surviving contribution in a discrepancy case by
+$w_\sigma+O_k(K^{-1/2})$. We have thus bounded each nonzero type,
+without any exceptional steps, and the zero type except for the
+charged edges. Summing and using \eqref{cd:score} proves the first
+inequality. Excluding $L^*_d>e/K$ and taking $K$ sufficiently large
+gives \eqref{ad:bounded}.
+\end{proof}
+
+\subsection{The largest area}
+
+\begin{proposition}\label{ad:area}
+For $h=k-1\ge2$ the maximum weight $w_\sigma$ of a nonzero type
+is exactly
+\[
+       W_h^*=\begin{cases}
+           1/(4(h-1))&h\ \text{even},\\[2mm]
+           (1/(h-2)+1/h)/8&h\ \text{odd}.
+        \end{cases}
+\]
+The alternating types with no zero entries attain this bound.
+For $h\ge6$ they are the only ones attaining it.
+\end{proposition}
+
+\begin{proof}
+The first differences of a low word with $\Delta^2 z=-\sigma$
+are $v-\xi_i$, $0<v<1$, with both binary values of
+$\xi_i$ present. The vector $\xi$ is determined by $\sigma$
+since $\xi_{i+1}-\xi_i=\sigma_i$ and both values occur.
+Put $n_i=\sum_{j<i}\xi_j$ and $f_i(v)=iv-n_i$ for $0\le i\le h$.
+The feasible length in the starting coordinate is
+\[
+        L(v)=\big(1-\max_i f_i(v)+\min_i f_i(v)\big)_+ .
+\]
+Hence $w_\sigma=\int_0^1 L(v)\,dv$.
+On its positive interval $L$ is concave, piecewise linear, and has
+nonzero integer slopes on each open linear piece. Indeed away from
+the finitely many line intersections its extreme indices are unique
+and distinct. It vanishes at $0,1$. Thus its maximum is at a
+breakpoint $p/q$ in lowest terms with $2\le q\le h$.
+At that point the $f_i$ have denominator dividing $q$, represent
+all $q$ residues modulo one, and have range less than one. The range
+must be $(q-1)/q$, and the maximum of $L$ is $1/q$.
+
+At $p/q$ let $I$ be the indices attaining the minimum of $f_i$,
+and $J$ those attaining its maximum. Each is a full residue class
+modulo $q$ inside $[0,h]$ since coincident residues have equal
+values. The two classes differ. The left and right slopes of $L$
+at its maximum are $a=\max I-\min J$ and $-b=\min I-\max J$.
+Thus $a,b$ are positive integers,
+$a,b\ge h-2(q-1)$, and $a+b$ is a positive multiple of $q$.
+Bounding $L$ by the two supporting lines on its positive interval,
+\begin{equation}\label{ad:tent}
+    w_\sigma\le \frac1{2q^2}\left(\frac1a+\frac1b\right)
+     \le \min\left(\frac1{2q(q-1)},
+                  \frac1{q^2\max(1,h-2q+2)}\right).
+\end{equation}
+For the first inequality in this minimum use $a+b\ge q$ and
+$(a-1)(b-1)\ge0$.
+
+When $q=2$, $f_0=0$ and every even index has value zero.
+All odd indices have the same value, either $1/2$ or $-1/2$.
+This is exactly the alternating case. Up to complementing the bits
+take $f_i(1/2)=1/2$ for odd $i$. At $1/2+v'$ the even values are
+$iv'$, and the odd ones $1/2+iv'$. For $v'\ge0$ the minimum is the
+initial zero and the maximum is the last odd value until the range
+reaches one. For $v'\le0$ the minimum is the last even value and the
+maximum the first odd value until the range reaches one. More
+explicitly the right and left widths of the positive interval are
+$1/(2b)$ and $1/(2a)$, with $b$ the largest odd index and $a$ one
+less than the largest even index. The asserted orders hold up to
+these widths by comparing the outermost even and odd values.
+Thus equality holds in the first bound of \eqref{ad:tent}, giving
+exactly $W_h^*$.
+
+For $q\ge4$ and $h\le2q-1$ we have
+$2(h-1)\le4(q-1)\le q(q-1)$. The first term in the minimum of
+\eqref{ad:tent} is at most $1/(4(h-1))$, strictly below $W_h^*$
+since equality in both comparisons would require $q=4,h=7$,
+where $h$ is odd. For $h\ge2q$ we have
+$q^2(h-2q+2)>4(h-1)$, first at $h=2q$ and then by linearity,
+so the other term suffices.
+For $q=3$ the same two bounds suffice for $h\le4$ and $h\ge7$
+respectively, with strict inequality for $h\ge7$. At $h=5,6$
+every class has at least two representatives, hence $a+b\ge6$.
+For $h=5$ this gives $1/a+1/b\le6/5$ and $w_\sigma\le1/15$.
+For $h=6$ use also $a,b\ge2$ to get
+$1/a+1/b\le3/4$ and $w_\sigma\le1/24<1/20$.
+\end{proof}
+
+In particular at any first contact in
+Section~\ref{sec:contact-defects}, for every fixed $\zeta>0$
+the unweighted necessary estimate becomes
+\[
+ D^\circ_d(B\setminus S)\ge
+       \frac{(2-2/h-\zeta)e-2t|S|}{W_h^*}.
+\]
+It holds for all offsets in \eqref{cd:large} when $t\to\infty$
+and for the offsets in \eqref{ad:bounded} when $t$ stays bounded.
+The sharpness in Proposition~\ref{ad:area} refers to the area of
+one low-word polygon. It does not imply sharpness of a count for
+maximizers.

@@ -1,0 +1,298 @@
+\section{A centered odd moment and the mixture of posterior laws}
+\label{ph:odd}
+
+Use the notation of Section~\ref{pr:main}. The likelihood kernel
+$Z$ is a Gram kernel in the physical variable. We exploit this
+positivity after centering, restricting the labels before taking
+a high odd moment. This gives an exponentially small contribution
+from bad pairs of otherwise good labels. The same experiment also
+gives a bound for the mean conditional variance that is linear in
+the losses before applying a triangle inequality.
+
+\subsection{Statement with an adjustable error}
+
+Take $u\ge1$, $0<\eta\le10^{-10}$, $w=u/\eta$, $\delta=w^{-4}$,
+and choose $\zeta$ with $\eta\le\zeta\le\sqrt\eta$. Put
+\begin{equation}\label{ph:oddparams}
+ W=\frac{u}{\zeta},\qquad n=\lceil10^5 W\log w\rceil,\qquad
+ H\ge H_*:=10^8\left(\frac{u+\log w}{\zeta}+u\log w\right).
+\end{equation}
+Keep all the hypotheses of Theorem~\ref{pr:thm}, with $H,n$
+as here. In particular $d_0\le5Hu$, the two comparison bounds
+hold on common sets of full measure simultaneously for all trial
+laws, and the reference pair satisfies \eqref{pr:hyp} with
+$r\le w^{-6}$ and $\kappa\le w^{-8}$.
+
+\paragraph{Theorem.}
+There is a deterministic integer $n\le i<2n$ and a random variable
+$C$ which includes an actual history of length $i$. There are
+probability laws $\sigma_C\ll\tau_i^0$ satisfying
+\begin{align}
+ {\mathbb E}(\sigma_C\mid O_1,\ldots,O_i)&=\tau_i,\qquad
+                  {\mathbb E}\sigma_C={\cal L}(T),\label{ph:mix}\\
+ {\mathbb E}D(\sigma_C\mid\tau_i^0)&\le6\cdot10^6 Hu\log w,
+                                                     \label{ph:mixkl}\\
+ {\mathbb E}_{C,X}\operatorname{Var}_{t\sim\sigma_C} Q(X+t)
+                     &\le64\zeta b,\label{ph:mixvar}\\
+ {\mathbb E}_{C,X}\left(\int Q(X+t)\,d\sigma_C(t)\right)^2
+                     &\ge(1-64\zeta)b.\label{ph:mixretain}
+\end{align}
+Here $X$ is independent of $(C,t)$, and the reference posterior
+$\tau_i^0$ uses the history in $C$. The first two equalities are
+equalities of probability laws. In particular one may generate a
+shift with the original law by sampling $C$ and then $t$ from
+$\sigma_C$. A single realization simultaneously gives the selected
+conclusions of Theorem~\ref{pr:thm} with $\sqrt\eta$ replaced by
+$\zeta$.
+
+\paragraph{Sizes of the parameters.}
+At $\zeta=\eta$ one has $H_*\ll w\log w\ll w^{3/2}$ and the mean
+variance loss is $O(\eta)$. At $\zeta=\sqrt\eta$,
+\[
+       H_*\le10^8(4w+u\log u)
+             \ll_\epsilon u^{1+\epsilon}/\eta
+               \qquad(\epsilon>0).
+\]
+Indeed $\log u\le u$ and $\sqrt\eta\log(1/\eta)\le1$.
+In particular for fixed $A\ge10^{10}$,
+$w=A(u+1)^{11/10}$, $\eta=u/w$ and $1\le u\le L$, even
+$\zeta=\eta$ permits $H_*\ll_A (L+1)^{11/10}$, since
+$\log w\ll_A u^{1/10}$. Thus $H=C_A L^2$ suffices uniformly
+for sufficiently large $C_A$.
+
+\subsection{Controlling the lower tail of the Gram kernel}
+
+Write $V(y,y';t)=Z(t+y,t+y')/b$. At fixed $t$ use independent
+labels $Y,Y'$ of law $P$, and put
+\[
+ p_t(y)={\mathbb E}_{Y'} V(y,Y';t),\qquad
+ \ell_t={\mathbb E}_Y p_t(Y).
+\]
+All assertions about fixed $t$ hold almost surely under the law of
+$T$. We omit $t$ when no confusion can arise. We have
+$\ell\le e^\delta$ by \eqref{pr:physical}, and
+$\mathbb E_T\ell_T=1$. Also $V\ge e^{-4u}$.
+For every positive integer $j$,
+\begin{equation}\label{ph:oddhigh}
+     {\mathbb E}_{Y,Y'} V^j
+              \le\exp\big(j\delta+j(j-1)u/H\big).
+\end{equation}
+Indeed expand $j-1$ kernel factors with independent copies $X_k$
+of the physical sample, and tilt $P$ by
+$\prod_{k=1}^{j-1}F(X_k+t+y)$, with a separate normalization
+for every sample. Its domination cost is at most $d_0+2(j-1)u$.
+The mean of the remaining factor $V$ under two independent tilted
+labels is at most $e^{\delta+2(j-1)u/H}$ by \eqref{pr:physical}.
+The normalization factors restore the previous moment. Iteration
+from the zeroth moment proves \eqref{ph:oddhigh}.
+
+For the imbalance of the rows we have the better estimate
+\begin{equation}\label{ph:oddrows}
+   {\mathbb E}_Y(p(Y)-1)_+\le 2\delta+1/H.
+\end{equation}
+If $a=P(p>1)$ is positive, compare $P$ with the law conditioned
+on this event. Cauchy--Schwarz in $X$ and \eqref{pr:physical}
+give an upper bound
+$a(\exp(\delta+\log(1/a)/(2H))-1)$ for the left side.
+Writing $l=\log(1/a)$, the contribution of $e^\delta-1$ is at
+most $2\delta$ and the rest is at most
+$l e^{-l/2}/(2H)\le1/H$. If $a=0$ there is nothing to estimate.
+After averaging over $T$, the positive and negative parts of
+$p_T(Y)-1$ have equal means. Hence the probability that either
+row mean is less than $.99$ is at most $400\delta+200/H$.
+
+The centered kernel
+\[
+ K(y,y')=V(y,y')-p(y)-p(y')+\ell
+\]
+is the inner product in $L^2(X)$ of the functions
+$(F(X+t+y)-Q(X+t))/\sqrt b$ and their counterparts at $y'$.
+Let $G=\{y:p(y)\ge.99\}$. Restrict the two labels to $G$ while
+keeping the original centering. For each positive integer $h$,
+\[
+       \int_{G\times G} K^h\,d(P\otimes P)\ge0 .
+\]
+Indeed this is the squared norm of the mean $h$th tensor power
+integrated on $G$, equivalently the integral of a square over
+$h$ independent copies of $X$. The restricted measure need
+not be normalized. For odd $h$, the $L^h$ norm of $K_-$ on
+this restriction is at most that of $K_+$.
+On $G\times G$,
+\[
+ K_+\le(V-1)_++ .021,\qquad V<1/2\ \Longrightarrow\ K<-.4 .
+\]
+
+Now let $j=\lfloor H/(100u)\rfloor$ and take the largest odd
+integer $h\le j/100$. We have $j\ge400$ and
+$j/200\le h\le j/100$. For $v\ge0$ the elementary bound
+$(v-1)_+^h\le (h/j)^h v^j$ follows by maximizing the ratio at
+$v=j/(j-h)$ for $v>1$. Thus \eqref{ph:oddhigh} gives
+\[
+ \|(V-1)_+\|_{L^h(P\otimes P)}
+     \le (h/j)\exp\big((j/h)(\delta+(j-1)u/H)\big)
+     \le .01 e^{2.01}<.08 .
+\]
+By the triangle inequality the restricted norm of $K_-$ is at
+most $.101$. Markov's inequality bounds the probability of
+$V<1/2$ with both labels good by $.3^h\le e^{-H/(40000u)}$.
+Combining this with \eqref{ph:oddrows} gives the unconditional
+estimate
+\begin{equation}\label{ph:oddlow}
+   \Pr(V<1/2)\le400\delta+200/H+e^{-H/(40000u)} .
+\end{equation}
+Here and in the following estimates the unrestricted variable
+is $V=V(Y,Y';T)$.
+
+The variance estimate in the proof of \eqref{pr:logmean} still
+gives $\mathbb E(V-1)^2\le2\delta+4u/H$. It follows also by
+using just the last step of \eqref{ph:oddhigh} at $j=2$ and
+averaging $\ell_T$. For $v\ge1/2$ use
+$-\log v\le v^{-1}-1\le1-v+2(v-1)^2$. Below $1/2$ the floor
+allows an extra error $4u$. Thus
+\begin{align}
+ -\mathbb E\log V
+  &\le (4+1600u)\delta+808u/H+4u e^{-H/(40000u)}
+      \le\zeta .\label{ph:oddlog}
+\end{align}
+In the last inequality $u\delta=\eta/w^3$,
+$u/H\le10^{-8}\zeta$ and
+$H/(40000u)\ge2500\log w$. This proves the required replacement
+for \eqref{pr:logmean}.
+
+\subsection{Choosing the history length}
+
+We give the parameter checks since the reference cost $H$ can
+be smaller than $w^2$. The identity \eqref{pr:chain} and the
+bin argument for \eqref{pr:bins} are unchanged. Indeed
+$4n\le w^2$, $D\le5Hu$, and
+\[
+ n\le2\cdot10^5 W\log w,\qquad
+ W,\ \log w,\ u\le10^{-8}H
+\]
+give $(i+1)D+2\le H^4$ for $i<2n$. Also $H_*\le w^3$ since
+$w\ge10^{10}$ and $H_*\le 3\cdot10^8w\log w$.
+Monotonicity in $H$ implies
+\[
+ \frac{1+6\log H}{H}\le\frac{1+18\log w}{H_*}\le.001\zeta.
+\]
+Together with \eqref{ph:oddlog} the comparison lemma now gives
+\begin{align*}
+ J_i&\ge m e_i/H-4m\zeta-6m^2u/H-10Hu w^{-4},\\
+ J_i&\ge-10Hu w^{-4}.
+\end{align*}
+Here $2w^{-6}(i+1)D+w^{-8}\le10Hu w^{-4}$ and
+$\delta+12w^{-6}u\le\zeta$.
+For $e_i\ge16\zeta H$ the choice $m=\lfloor e_i/(24u)\rfloor$
+is at least $e_i/(48u)$ since $H/W\ge10^8$.
+The two middle errors together consume at most half the first term,
+and $10Hu w^{-4}\le (10/(256w^2))e_i^2/(Hu)$.
+Consequently $J_i\ge e_i^2/(200Hu)$ in this range.
+Below $16\zeta H$ the possible upward step costs less than
+$4\zeta H$. As in the proof of Theorem~\ref{pr:thm}, reciprocals
+increase by at least $1/(200Hu)$ until the barrier at
+$20\zeta H$ is reached, while successors remain positive.
+This gives
+\[
+ e_i\le20\zeta H+\frac{210Hu}{i+1},\qquad
+ K_j\le5\cdot10^6Hu\log w
+\]
+for $i\le2n$, $j\le2n+1$, using $2n+1\le w^2$.
+The triangular sum
+$\sum_{i=n}^{2n-1}(2n-i)J_i=n e_n+K_{n+1}-K_{2n+1}$
+is at most $10^7Hu\log w$.
+Its total weight is at least $10^{10} W^2(\log w)^2/2$.
+Some $n\le i<2n$ thus has $J_i\le Hu/W^2$.
+
+\subsection{Keeping the entire mixture}
+
+At this fixed index take $m=\lfloor H/W\rfloor\ge H/(2W)$.
+Apply Lemma~\ref{pr:couple} conditionally on the actual history
+and include both that history and the resulting random law $A$
+in $C$. By \eqref{pr:relative} and \eqref{ph:oddlog},
+\[
+   \mathbb E B(A;X)\ge b e^{-4\zeta}.
+\]
+Indeed the logarithmic losses total at most
+$\zeta+(J_i+10Hu w^{-4})/m+12uw^{-6}\le4\zeta$.
+Lift by the density $(dA/d\nu_i)(t+y)$ with respect to
+$\tau_i(dt)P(dy)$ exactly as in Section~\ref{pr:main}.
+Write the resulting law as $\sigma_C(dt)P_{C,t}(dy)$.
+The exact marginal \eqref{pr:balanced} gives \eqref{ph:mix},
+and averaging the divergence as there gives
+\[
+ {\mathbb E}D(\sigma_C\mid\tau_i^0)
+      =K_i+\mathbb E D(\sigma_C\mid\tau_i)
+      \le K_i+6mu\le6\cdot10^6Hu\log w .
+\]
+For $f=Q(X+t)$ and $g=Q_{P_{C,t}}(X+t)$, take expectations over
+$C,t\sim\sigma_C$ and an independent $X$. The conditional mean
+of $g$ given $C,X$ is $Q_A(X)$. Averaging the joint lift restores
+the original law of the shift and label, so
+\[
+ \mathbb E f^2=\mathbb E(fg)=b,\qquad
+ \mathbb E g^2\le b e^{\delta+12mu/H}\le(1+14\zeta)b .
+\]
+The last bound uses \eqref{pr:physical}, the conditional domination
+cost $12mu$ and $\zeta\le10^{-5}$. Compare $f$ to $Q_A(X)$
+as a predictor given $C,X$. We obtain
+\begin{align*}
+ {\mathbb E}\operatorname{Var}(f\mid C,X)
+  &\le {\mathbb E}(f-Q_A(X))^2\\
+  &\le2{\mathbb E}(f-g)^2+2{\mathbb E}(g-Q_A(X))^2\\
+  &=2({\mathbb E}g^2-b)+2({\mathbb E}g^2-{\mathbb E}B(A;X))
+      \le64\zeta b .
+\end{align*}
+This proves \eqref{ph:mixvar}, and \eqref{ph:mixretain} follows
+from the unconditional second moment. For a single realization,
+the deficit of the retained moment below $e^\delta b$ dominates
+its integrated conditional variance by \eqref{pr:physical}.
+The mean deficit is at most $65\zeta b$. Markov's inequality at
+$100\zeta b$ and at $10^8Hu\log w$ for the divergence gives the
+two selected bounds simultaneously. This proves the theorem.
+
+\subsection{Any smaller comparison variance}
+
+Fix any $0<\theta\le w^{-6}/4$. In
+Corollaries~\ref{pr:gauss} and \ref{pr:lattice} take the parameters
+\eqref{ph:oddparams}, the shift variance $\theta$ and physical
+variance $v-\theta$ for $X$. In the lattice case assume
+\begin{equation}\label{ph:oddradius}
+                          R\le\theta^2 w^{-12}.
+\end{equation}
+Keep the original optimized objective loss $\delta$. In both
+cases the theorem above supplies \eqref{ph:mix}--\eqref{ph:mixretain}
+with
+\[
+  v'=(\theta^{-1}+i/s)^{-1}\in[\theta/2,\theta].
+\]
+The initial shift law is $G_\theta$ or $G_\theta^\Lambda(0)$,
+respectively. The reference posterior in \eqref{ph:mixkl} is
+$z_C+G_{v'}$ or $G_{v'}^\Lambda(z_C)$ with the conditional center
+from the corresponding corollary. In the lattice version one may
+replace $b=B(P;X+T)$ by $b_*=B(P;G_v^\Lambda(a))$ in
+\eqref{ph:mixvar} and \eqref{ph:mixretain} at the cost of changing
+$64$ to $65$.
+
+Indeed, use step $\theta$ for $\lceil20u/\delta\rceil$ steps in
+the variance ranges of the optimizing argument. The total change
+is at most $5u/w^2+\theta<1/2$. An adjacent increase is at most
+$\delta/4$, and approximate the earlier supremum within $\delta/4$.
+One has $i\le2n\le w^2$ so the asserted interval for $v'$ holds.
+The Gaussian comparison correlation is at most $\theta$.
+
+For the lattice pair estimate \eqref{pr:pt}, use $t\in[\theta/2,\theta]$.
+All periodic Gaussian variances in the completion of the square
+are at least $\theta/3$, also in the single marginal estimate with
+$1/3\le s\le2$. The log error is at most
+$24 R^2/\theta\le w^{-16}=\epsilon$ by \eqref{ph:oddradius}.
+The rounding and density comparison \eqref{pr:rn} then hold with
+the same $\epsilon$. Indeed $p=1+t/(s+t)\le1+w^{-6}/4$ for
+$s\ge1$, so the required H\"older exponent is still at most $4w^6$.
+The density comparison costs at most
+$2\epsilon+2R^2+2w^6R^2\le3\epsilon$ after taking the root.
+The same unused $\delta/2$ covers the pointwise errors for
+$X+T$ and for the predictive marginal. In particular
+$|\log(b/b_*)|\le2\epsilon$, which justifies the final changes
+of constants. These statements retain the full distribution of
+conditional shifts, including their exact average.
+

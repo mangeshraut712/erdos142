@@ -1,0 +1,646 @@
+\section{Comparing two predictions of a shared shift}
+\label{pr:main}
+
+Here is an alternative to the uniform-volume argument in CB.
+It permits a distribution of shifts far from translation invariant.
+Two models predict the next two observations. One uses the original
+label law before thinning. Both models learn the shift. Subtracting
+the two information costs removes a dimension-dependent term in the
+Gaussian case.
+
+Write $D(P\mid\mu)$ for relative entropy and
+$d(P\mid\mu)=\log\|dP/d\mu\|_\infty$, with either cost infinite if
+$P$ is not absolutely continuous. Put $I(\pi)=D(\pi\mid\nu\otimes\nu)$
+for a coupling of $\nu$ with itself. Work on a countable abelian group or
+$\mathbb R^d$, with measurable functions and probability laws. Put
+\[
+ Q_A(x)=\int F(x+y)\,dA(y),\qquad
+ B(A;X)={\mathbb E}\,Q_A(X)^2,\qquad e^{-u}\le F\le e^u .
+\]
+The argument $X$ specifies a law, and $u\ge1$.
+A small positive floor keeps all logarithms finite.
+
+\subsection{A posterior with two prescribed marginals}
+
+Let $0\le r\le1$, $\kappa\ge0$. Suppose $\gamma$ has both marginals $\lambda$ and
+\begin{equation}\label{pr:hyp}
+ \int h(o)h(o')\,d\gamma(o,o')
+       \le e^\kappa\left(\int h^{1+r}\,d\lambda\right)^{2/(1+r)}
+                                          \qquad(h\ge0).
+\end{equation}
+Let $\pi\ll\gamma$ have both marginals $\nu\ll\lambda$ with finite
+relative entropies. Define
+\[
+ Z(o,o')={\mathbb E}_X F(X+o) F(X+o'),\qquad
+ J=D(\pi\mid\gamma)-2D(\nu\mid\lambda).
+\]
+
+\begin{lemma}\label{pr:couple}
+For every positive integer $m$ there is a random probability law $A$
+with
+\begin{equation}\label{pr:balanced}
+ {\mathbb E}A=\nu,\qquad e^{-6mu}\nu\le A\le e^{6mu}\nu .
+\end{equation}
+For the coupling $R={\mathbb E}(A\otimes A)$ it satisfies
+\begin{equation}\label{pr:relative}
+ J\ge m\left(\int\log Z\,d\pi-\int\log Z\,dR\right)
+               -2rD(\nu\mid\lambda)-12rmu-\kappa .
+\end{equation}
+We also have $J\ge-2r D(\nu\mid\lambda)-\kappa$.
+\end{lemma}
+
+\begin{proof}
+First we construct the scaling of $K=Z^m$. There is a probability
+$\xi$ equivalent to $\nu$ such that
+\[
+ dR=K\,d(\xi\otimes\xi)/c,\qquad
+ c=\int K\,d(\xi\otimes\xi)
+\]
+has both marginals $\nu$. We include an argument for the continuous
+case. On bounded real functions modulo constants, use the oscillation
+norm. The map
+\[
+ a\longmapsto -\log\int K(\,\cdot\,,o')e^{a(o')}\,d\nu(o')
+\]
+is a contraction. Its directional derivative integrates the negative
+of the direction against a probability law depending on the first
+coordinate. All these laws dominate $e^{-4mu}$ times the probability
+proportional to $e^a\nu$. The oscillation of the derivative is
+therefore at most $1-e^{-4mu}$ times that of the direction. Integrate
+on a segment. This quotient is complete, as is seen by fixing
+mean zero, so iteration gives a fixed class. Taking $\xi$ proportional
+to $e^a\nu$ in the fixed class gives the claimed equality of marginals.
+In particular
+\[
+ e^{-4mu}\le d\xi/d\nu\le e^{4mu}
+\]
+by the bounds on $K$ and $c$. The iteration, normalized at each
+step, can be taken measurable in any conditioning history, by using
+the displayed integral at every point and starting from zero.
+
+Expand $K$ using $m$ independent copies $X_j$ of $X$, and let
+$h(o)=\prod_j F(X_j+o)$. Bias this experiment by
+$(\int h\,d\xi)^2/c$ and take $A=h\xi/\int h\,d\xi$.
+The pair of draws then has law $R$, proving
+\eqref{pr:balanced} including both pointwise bounds.
+
+Set $v=d\xi/d\lambda$. Apply \eqref{pr:hyp} for each realization of
+$h$ to $v^{1/(1+r)}h$. Since $e^{-mu}\le h\le e^{mu}$,
+\[
+ \left(\int v h^{1+r}\,d\lambda\right)^{2/(1+r)}
+    \le e^{4rmu}\left(\int h\,d\xi\right)^2.
+\]
+Averaging the original experiment gives
+\[
+ \int (v(o)v(o'))^{1/(1+r)} K(o,o')\,d\gamma
+                    \le e^{4rmu+\kappa}c .
+\]
+Use the entropy inequality $\int\log f\,dP\le
+D(P\mid Q)+\log\int f\,dQ$ with these measures. It is Jensen's
+inequality applied to $f/(dP/dQ)$. On the support of $\nu$ the logs
+of the densities used here are integrable. We obtain
+\[
+ J\ge m\int\log Z\,d\pi-\log c+2\int\log(d\xi/d\nu)\,d\nu
+                 -2rD(\nu\mid\lambda)-12rmu-\kappa .
+\]
+The two terms after the integral against $\pi$ equal
+$I(R)-m\int\log Z\,dR$ by the scaling equation. Drop $I(R)\ge0$.
+Using \eqref{pr:hyp} directly with $(d\nu/d\lambda)^{1/(1+r)}$
+proves the last bound.
+\end{proof}
+
+\subsection{The two observation experiments}
+
+Fix independent $X,T$ and laws $P\ll\mu$. Write
+\[
+ Q=Q_P,\quad b=B(P;X+T),\quad
+ d_0=d(P\mid\mu),\quad D=D(P\mid\mu).
+\]
+Observe $O_j=Y_j+T$ for independent $Y_j\sim P$ independent of $T$.
+The comparison experiment uses $Y_j\sim\mu$ instead, with the same
+initial law of $T$. After $i$ observations use the notation
+\[
+\begin{array}{c|cc}
+ \text{conditional law}&\text{actual}&\text{comparison}\\ \hline
+ T&\tau_i&\tau_i^0\\
+ O_{i+1}&\nu_i&\lambda_i\\
+ (O_{i+1},O_{i+2})&\pi_i&\gamma_i
+\end{array}
+\]
+at the same history in both experiments. Unless otherwise specified
+expectations over histories are in the actual law.
+All statements about conditional distributions only need to hold
+almost surely.
+
+\begin{theorem}\label{pr:thm}
+Use the parameters
+\[
+ 0<\eta\le10^{-10},\qquad w=u/\eta,\qquad
+ H\ge w^2,\qquad \delta=w^{-4},\qquad
+ n=\lceil10^5 w\log w\rceil .
+\]
+Suppose $d_0\le 5Hu$ and for $0\le i<2n$ the comparison prediction
+$\gamma_i$ satisfies \eqref{pr:hyp} with $\lambda_i$, $r\le w^{-6}$ and $\kappa\le w^{-8}$.
+Suppose also that
+\begin{align}
+ \log B(A;X+t)&\le\log b+\delta+
+                   (d(A\mid\mu)-d_0)/H,\label{pr:physical}\\
+ \log B(A;X)&\le\log b+\delta+
+                   (d(A\mid\lambda_i)-d_0)/H\label{pr:predict}
+\end{align}
+on common sets of full measure in $t$ and the respective histories,
+simultaneously for every law $A$.
+Then for some $i<2n$, some history and a law $\sigma\ll\tau_i^0$,
+\begin{align}
+ D(\sigma\mid\tau_i^0)&\le10^8 H u\log w,\label{pr:def}\\
+ {\mathbb E}_X\left(\int Q(X+t)\,d\sigma(t)\right)^2
+                        &\ge(1-100\sqrt\eta)b .\label{pr:retain}
+\end{align}
+The expected conditional variance in the $t$ variable here is
+at most $101\sqrt\eta\,b$.
+\end{theorem}
+
+The first upper comparison controls the effect of narrowing the
+physical distribution. The second allows the reference label law
+to widen slightly. The Gaussian application below explains why they
+can be obtained at once.
+
+\paragraph{The mean of the log kernel.}
+With $Z$ as in Lemma~\ref{pr:couple}, put
+$Z_0=Z(T+Y_1,T+Y_2)$. Then $\mathbb E Z_0=b$ and
+\begin{equation}\label{pr:logmean}
+              {\mathbb E}\log Z_0\ge\log b-\eta .
+\end{equation}
+For fixed $t$ tilt $P$ by $F(X+t+y)$ in the variable $y$,
+normalizing separately for each $X$. This costs at most $2u$.
+Thus
+\[
+ \mathbb E_{Y_1,Y_2} Z(t+Y_1,t+Y_2)^2
+       \le b e^{\delta+2u/H}\,
+                     \mathbb E_{Y_1,Y_2} Z(t+Y_1,t+Y_2).
+\]
+Indeed expand one of the factors using $X$ and apply
+\eqref{pr:physical} to the tilted law in the other factor.
+Consequently $V=Z_0/b$ has mean one and
+$\mathbb E(V-1)^2\le e^{\delta+2u/H}-1\le2\delta+4u/H$.
+For $v\ge e^{-4u}$ we have
+\[
+       -\log v\le 1-v+20u(v-1)^2 .
+\]
+Use the second derivative for $v\ge1/2$ and $-\log v\le4u$
+otherwise. This proves \eqref{pr:logmean} since $40u\delta+80u^2/H\le\eta$.
+
+\paragraph{Information identities.}
+Set
+\[
+ K_i=\mathbb E D(\tau_i\mid\tau_i^0),\qquad
+ e_i=D-\mathbb E D(\nu_i\mid\lambda_i),\qquad
+ J_i=\mathbb E\big(D(\pi_i\mid\gamma_i)-2D(\nu_i\mid\lambda_i)\big).
+\]
+We allow $e_i$ to be negative.
+The chain rule applied to the history and $T$ gives
+\begin{equation}\label{pr:chain}
+ K_0=0,\qquad K_{i+1}-K_i=e_i,\qquad e_i-e_{i+1}=J_i .
+\end{equation}
+Indeed the joint relative entropy before discarding $T$ is $iD$,
+since subtracting $T$ recovers the labels. The next marginal cost
+is $\mathbb E D(\nu_i\mid\lambda_i)$ and the cost of the next
+two observations together is the sum of the two successive marginal
+costs. In particular $K_i\ge0$, $e_i\le D$ and
+$\mathbb E D(\nu_i\mid\lambda_i)\le(i+1)D$.
+
+\paragraph{The cost of the marginal constraint.}
+Fix $i$ and apply Lemma~\ref{pr:couple} with any positive integer $m$.
+We abbreviate the displayed conditional laws by omitting $i$.
+For the law $A$ in the lemma, bin $o$ by
+$j=\lfloor\log(d\nu/d\lambda)(o)\rfloor$. Write $p_j$ for the
+$A$-mass of this bin and $A_j$ for its conditional law when $p_j>0$.
+By \eqref{pr:balanced},
+\[
+        d(A_j\mid\lambda)\le j+1+6mu+\log(1/p_j).
+\]
+Jensen on each pair of bins and Cauchy--Schwarz give
+\[
+ \int\log Z\,d(A\otimes A)
+       \le\sum_j p_j\log B(A_j;X).
+\]
+Indeed the mean on a bin pair is the inner product of the two
+conditional averages. This use of the logarithm before merging bins
+is important when the likelihood ratio has a long tail.
+
+Average over $A$ and histories. The expected value of $j$ is at most
+$D-e_i$ by the exact marginal in \eqref{pr:balanced}. The mean entropy
+of $(p_j)$ is at most $6\log H$. In detail,
+$\int(-\log(d\nu/d\lambda))_+\,d\nu\le1/e$ from $x\log(1/x)\le1/e$.
+Thus $\mathbb E|j|\le (i+1)D+2\le H^4$ for $i<2n$.
+Comparison with the probability proportional to
+$\exp(-|j|/H^4)$ on the integers gives the entropy bound.
+Using \eqref{pr:predict} and $D\le d_0$ now yields
+\begin{equation}\label{pr:bins}
+ \mathbb E\int\log Z\,dR
+    \le \log b+\delta+\frac{-e_i+1+6mu+6\log H}{H}.
+\end{equation}
+
+\paragraph{Choosing how many observations to make.}
+Use $4n\le w^2$ and $D\le5Hu$. Combining
+\eqref{pr:relative}, \eqref{pr:logmean} and \eqref{pr:bins} gives
+\begin{align}
+ J_i&\ge \frac{m e_i}{H}-4m\eta-\frac{6m^2u}{H}
+                             -10Hu w^{-4},\label{pr:step}\\
+ J_i&\ge -10Hu w^{-4}.\nonumber
+\end{align}
+Here the comparison pair contributes at most
+$2w^{-6}(i+1)D+12w^{-6}mu+w^{-8}$, and
+$\delta+(1+6\log H)/H+12w^{-6}u\le3\eta$.
+For $e_i\ge16\eta H$ choose $m=\lfloor e_i/(24u)\rfloor$
+so $m\ge e_i/(48u)$. The two middle terms in \eqref{pr:step}
+cost at most half the first term. Hence
+\[
+                J_i\ge e_i^2/(200Hu).
+\]
+Once $e_i\le20\eta H$ the same upper bound $20\eta H$ holds for
+$e_{i+1}$, by the second inequality in \eqref{pr:step} below
+$16\eta H$. Until then the reciprocals increase by at least
+$1/(200Hu)$ on each step with positive successor. Using also
+$e_0\le5Hu$ we get
+\[
+ e_i\le 20\eta H+\frac{210Hu}{i+1}\quad(0\le i\le 2n),
+ \qquad K_j\le5\cdot10^6Hu\log w\quad(0\le j\le 2n+1).
+\]
+For the first bound at $i=0$ use $1/e_0\ge1/(5Hu)$ when
+$e_0>0$, and for $i\ge1$ the same initial contribution.
+For the second sum the bound and use $\log(2n+1)\le 2\log w$.
+In particular
+\[
+ \sum_{i=n}^{2n-1}(2n-i)J_i
+     =n e_n+K_{n+1}-K_{2n+1}\le10^7 H u\log w .
+\]
+It follows that some $n\le i<2n$ has $J_i\le\eta^2 H/u$.
+The triangular weights avoid a lower bound assumption on $e_{2n}$.
+
+\paragraph{Restoring the original law of the labels.}
+For this $i$ take $m=\lfloor H/w\rfloor$ in the coupling lemma.
+Since $m\ge H/(2w)$, \eqref{pr:relative} and \eqref{pr:logmean}
+imply
+\[
+ \mathbb E\int\log Z\,dR\ge\log b-4\eta,\qquad
+ \mathbb E B(A;X)\ge b e^{-4\eta}.
+\]
+Indeed the correction in \eqref{pr:relative}, averaged and divided
+by $m$, is at most $10Hu w^{-4}/m+12uw^{-6}\le\eta$.
+The second inequality follows by Jensen.
+
+Given the history and $A$, tilt $\tau_i\otimes P$ by the density
+$(dA/d\nu_i)(t+y)$. Its image at $t+y$ is $A$. Write $\sigma$
+for the law of $t$ after tilting, and $P_t$ for the conditional
+distribution of $y$. Equation \eqref{pr:balanced} gives
+\[
+ d(\sigma\mid\tau_i)\le6mu,\qquad
+ d(P_t\mid P)\le12mu,\qquad
+             \mathbb E_A\big(d\sigma(t)\,dP_t(y)\big)=d\tau_i(t)\,dP(y).
+\]
+The last identity is conditional on the history. Thus
+\[
+ \mathbb E D(\sigma\mid\tau_i^0)
+    =K_i+\mathbb E D(\sigma\mid\tau_i)\le 6\cdot10^6 Hu\log w .
+\]
+Although $P_t$ may depend on $t$, it averages back to $P$ with
+exactly the right weights. Using \eqref{pr:physical},
+\begin{align*}
+ &\mathbb E\int\mathbb E_X
+       (Q_{P_t}(X+t)-Q(X+t))^2\,d\sigma(t)\\
+ &\hspace{16mm}=\mathbb E\int B(P_t;X+t)\,d\sigma(t)-b
+                    \le b\left(e^{\delta+12mu/H}-1\right)
+                    \le 14\eta b .
+\end{align*}
+Integrating the difference over $t$ first only decreases its square
+norm. The first term then becomes $Q_A(X)$. By the triangle
+inequality the average of the left side of \eqref{pr:retain} is at
+least $b(e^{-2\eta}-\sqrt{14\eta})^2\ge b(1-9\sqrt\eta)$.
+Each realization is bounded above by $b e^\delta$ by Jensen and
+\eqref{pr:physical}. Apply Markov to the deficit below that upper
+bound and to the relative entropy to get \eqref{pr:def} and
+\eqref{pr:retain} simultaneously. The variance assertion follows
+from \eqref{pr:physical} again. This proves Theorem~\ref{pr:thm}.
+\qed
+
+\subsection{Ordinary Gaussian shifts}
+
+Write $G_s$ for a centered Gaussian of covariance $sI$ on
+$\mathbb R^d$, $s>0$, using the same notation for its law.
+If a standard jointly Gaussian pair has cross covariance $rI$,
+$0\le r\le1$, then \eqref{pr:hyp} holds with $\kappa=0$. We recall the proof.
+For $p=1+r$ let
+$U_t(x)=\big(\mathbb E\,h(x+G_{1-t})^p\big)^{1/p}$, $0\le t\le1$,
+starting with positive smooth bounded $h$ with bounded derivatives
+and a positive lower bound. For a pair $X_0,Y_0$ with this joint
+law put
+$A(t)=\mathbb E U_t(\sqrt t X_0)U_t(\sqrt t Y_0)$.
+The heat equation gives
+\[
+  (\partial_t+\tfrac12\Delta)U_t
+               =-\frac{r}{2U_t}|\nabla U_t|^2.
+\]
+Differentiating the expectation by Gaussian integration by parts,
+including the cross covariance, gives
+\[
+ A'(t)=-\tfrac r2\mathbb E\, U_t(x)U_t(y)
+         |\nabla\log U_t(x)-\nabla\log U_t(y)|^2\le0,
+ \qquad (x,y)=\sqrt t(X_0,Y_0).
+\]
+Thus $A(1)\le A(0)$. Approximation in $L^p$ by such functions, with
+almost everywhere convergence on a subsequence, and Fatou's lemma
+give the general case. A common scalar change of scale and translation
+are harmless.
+
+\begin{corollary}\label{pr:gauss}
+Keep $u,w,\eta,H,\delta$ from Theorem~\ref{pr:thm}. For any law $P_0$
+with $d(P_0\mid G_1)<\infty$ there are $1\le s\le2$,
+$1/2\le v\le1$, a center $a$ and a law $P$ such that
+\[
+ \log B(P;a+G_v)-d(P\mid G_s)/H
+     \ge \log B(P_0;G_1)-d(P_0\mid G_1)/H-\delta .
+\]
+For $Q=Q_P$, $b=B(P;a+G_v)$, $X=a+G_{v-w^{-6}}$,
+there is a law $\sigma$ satisfying \eqref{pr:retain}, the variance
+bound of Theorem~\ref{pr:thm}, and
+\[
+ D(\sigma\mid z+G_{v'})\le10^8Hu\log w,\qquad
+ \tfrac12 w^{-6}\le v'\le w^{-6}
+\]
+for some $z\in\mathbb R^d$. All constants are independent of $d$.
+\end{corollary}
+
+\begin{proof}
+For integer $0\le j\le \lceil 10u/\delta\rceil$ take the supremum
+of $\log B(A;a+G_v)-d(A\mid G_s)/H$ over all centers and laws
+and over
+\[
+ 1\le s\le1+jw^{-6},\qquad 1-jw^{-6}\le v\le1 .
+\]
+These ranges are inside the asserted bounds. The supremum lies
+in $[-2u,2u]$ by the floor, the cap and the availability of $A=G_s$.
+Some adjacent increase is at most $\delta/2$. Take $P,a,s,v$
+within $\delta/2$ of the earlier supremum. Then $d_0\le5Hu$.
+Use $\mu=G_s$, $T=G_{w^{-6}}$, with $X$ as stated.
+The first comparison \eqref{pr:physical} follows from the later
+supremum. In the comparison experiment completing squares gives
+\[
+ \tau_i^0=z_i+G_{s_i},\qquad s_i=(w^6+i/s)^{-1},\qquad
+ z_i=\frac{s_i}s\sum_{j'=1}^i O_{j'} .
+\]
+Thus $\lambda_i=z_i+G_{s+s_i}$, so shifting $z_i$ into the physical
+center gives \eqref{pr:predict}. The correlation in the comparison
+pair is $s_i/(s+s_i)\le w^{-6}$. Also $2n\le w^2$ gives
+$s_i\ge w^{-6}/2$. Apply Theorem~\ref{pr:thm}.
+\end{proof}
+
+\subsection{The corresponding statement for fine lattices}
+\label{pr:discrete}
+
+Let $\Lambda\subset\mathbb R^d$ be a full lattice, with covering
+radius $R$ in Euclidean norm. For any $c\in\mathbb R^d$ write
+$G_s^\Lambda(c)$ for the probability on the lattice proportional
+to $\exp(-|x-c|^2/(2s))$. The bound below depends on $R$ alone,
+with no other dimension factor. The hypothesis on $R$ can be
+restrictive in high dimension.
+
+\begin{lemma}\label{pr:theta}
+Let $C$ be the Voronoi cell at zero, $v_C$ its volume and $g_s$ the
+ordinary centered Gaussian density of covariance $sI$. For $R^2/s\le
+1/4$ we have
+\[
+       |\log \Theta_s(c)|\le 2R^2/s,\qquad
+       \Theta_s(c)=v_C\sum_{x\in\Lambda} g_s(x-c).
+\]
+\end{lemma}
+\begin{proof}
+Integrate the density on $x+C$. By symmetry of $C$ and Jensen on
+the linear exponent this is at least
+$v_C g_s(x-c)e^{-R^2/(2s)}$. Summing gives the upper estimate
+$\Theta_s(c)\le e^{R^2/(2s)}$. On the quotient by $\Lambda$,
+$\Theta_s$ is the autocorrelation of $\Theta_{s/2}$ in probability
+Haar measure, by unfolding one of the sums and integrating the
+Gaussian product. Both functions have mean one.
+Cauchy--Schwarz after subtracting one gives
+$|\Theta_s(c)-1|\le\Theta_s(0)-1$.
+These estimates imply the claimed logarithmic bound.
+\end{proof}
+
+\begin{lemma}\label{pr:latpair}
+Suppose $w\ge10^{10}$, $R\le w^{-12}$, $1\le s\le2$ and
+$w^{-6}/8\le t\le w^{-6}/4$. Let $Y,Y'$ independently have
+law $G_s^\Lambda(c)$ and independently let $T$ have law
+$G_t^\Lambda(a)$, with arbitrary real centers. The law $\gamma$
+of $(Y+T,Y'+T)$ satisfies \eqref{pr:hyp} for its marginal $\lambda$
+with $r=w^{-6}$ and $\kappa=w^{-8}$.
+\end{lemma}
+\begin{proof}
+Write $v=s+t$, $z=c+a$, $\epsilon=w^{-16}$.
+Let $g(o,o')$ be the joint density obtained in the same experiment
+using ordinary Gaussians. At lattice points,
+\begin{align}
+ \left|\log\frac{\lambda(o)}{v_C g_v(o-z)}\right|&\le\epsilon,
+ &
+ \left|\log\frac{\gamma(o,o')}{v_C^2 g(o,o')}\right|
+                                                &\le\epsilon .\label{pr:pt}
+\end{align}
+Indeed the ratios are
+$\Theta_{t_j}(b_j)/(\Theta_t(a)\Theta_s(c)^j)$ for $j=1,2$
+respectively. Complete the square in the common variable,
+where $t_j=(1/t+j/s)^{-1}$ and
+$b_j=t_j(a/t+\sum_{\ell=1}^j(o_\ell-c)/s)$
+with $o_1=o$, $o_2=o'$. Since $t_j\ge w^{-6}/10$,
+Lemma~\ref{pr:theta} gives the asserted errors.
+The first estimate likewise holds for $1/3\le s\le2$ with the
+same error bound.
+
+Round the continuous pair to the two Voronoi cells and denote the
+resulting law and its marginal by $\bar\gamma,\bar\lambda$.
+The smallest covariance eigenvalue of the continuous pair is $s$.
+The same Jensen bound as in Lemma~\ref{pr:theta} on $C\times C$
+gives $\gamma\le e^{2\epsilon}\bar\gamma$.
+For $1\le q\le 4w^6$ we claim
+\begin{equation}\label{pr:rn}
+      \left\|\frac{d\bar\lambda}{d\lambda}\right\|_{L^q(\lambda)}
+                      \le e^{3\epsilon}.
+\end{equation}
+In fact for $D$ uniform on $C$, the ratio is at most
+$e^\epsilon\mathbb E\exp(-\langle o-z,D\rangle/v)$.
+Apply Jensen to the $q$th power. For each fixed $D$, summing the
+resulting exponential against $\lambda$ and completing a square
+gives at most
+$e^\epsilon\Theta_v(z-qD)\exp(q^2R^2/(2v))$.
+Taking the $q$th root proves \eqref{pr:rn}.
+
+Apply the continuous comparison to the function constant on each
+cell. It gives the right side of \eqref{pr:hyp} for $\bar\lambda$
+with $p=1+t/v$ as exponent and no prefactor. H\"older applied to
+$\int h^p\,d\bar\lambda$ with $q=(1+r)/(1+r-p)\le4w^6$ gives
+\[
+     \|h\|_{L^p(\bar\lambda)}^2
+          \le e^{6\epsilon}\|h\|_{L^{1+r}(\lambda)}^2.
+\]
+The net logarithmic cost is at most $8\epsilon\le w^{-8}$.
+\end{proof}
+
+\begin{corollary}\label{pr:lattice}
+Assume $R\le w^{-12}$ and use the parameters of Theorem~\ref{pr:thm}.
+For any $P_0$ of finite $d(P_0\mid G_1^\Lambda(0))$ there are
+$1\le s\le2$, $1/2\le v\le1$, centers $a,c$ and a law $P$ with
+\begin{align*}
+ &\log B(P;G_v^\Lambda(a))-d(P\mid G_s^\Lambda(c))/H\\
+ &\hspace{10mm}\ge\log B(P_0;G_1^\Lambda(0))
+                      -d(P_0\mid G_1^\Lambda(0))/H-\delta .
+\end{align*}
+Set $\theta=w^{-6}/4$, $X\sim G_{v-\theta}^\Lambda(a)$,
+$Q=Q_P$ and $b_*=B(P;G_v^\Lambda(a))$. Some $\sigma$ satisfies
+\[
+ \mathbb E_X\left(\int Q(X+t)\,d\sigma(t)\right)^2
+                        \ge (1-101\sqrt\eta)b_* ,
+ \qquad D(\sigma\mid G_{v'}^\Lambda(z))\le10^8 H u\log w
+\]
+for some real center $z$ and $\theta/2\le v'\le\theta$.
+The integrated conditional variance is at most $102\sqrt\eta\,b_*$.
+\end{corollary}
+\begin{proof}
+Use the proof of Corollary~\ref{pr:gauss} with both centers free,
+$0\le j\le\lceil 20u/\delta\rceil$ and step $\theta$
+in the variance ranges. Use adjacent increase at most $\delta/4$
+and approximate the earlier supremum within $\delta/4$.
+Set $T\sim G_\theta^\Lambda(0)$, $\mu=G_s^\Lambda(c)$.
+By \eqref{pr:pt} and Lemma~\ref{pr:theta}, the law of $X+T$ differs
+from $G_v^\Lambda(a)$ by pointwise factors in
+$[e^{-2w^{-16}},e^{2w^{-16}}]$. With the common variable in
+the comparison experiment, completing squares gives the exact
+posterior $G_{s_i}^\Lambda(z_i)$ with
+$s_i=(\theta^{-1}+i/s)^{-1}$, $z_i=s_i\sum_{j=1}^i(O_j-c)/s$.
+Here $\theta/2\le s_i\le\theta$. Lemma~\ref{pr:latpair}
+gives \eqref{pr:hyp}, and the same pointwise factors control
+$\lambda_i$ relative to $G_{s+s_i}^\Lambda(c+z_i)$.
+A multiplicative error $e^{\pm l}$ in a reference law affects
+$d$ by at most $l$. Thus the unused $\delta/2$ covers both errors
+in \eqref{pr:physical} and \eqref{pr:predict}. Apply the theorem,
+absorbing the error for $b$ once more in both conclusions.
+\end{proof}
+
+\subsection{An arithmetic input without near invariance}
+\label{pr:arithmetic}
+
+The three sites can be supplied using the same reference law for
+the physical point and for both labels. This avoids a change of
+width depending on the number of coordinates in the initial test.
+
+Let $G$ be a countable abelian group where multiplication by two
+is injective, $\mu$ a probability, $L\ge10$ and
+$\max_x\mu(x)\le e^{-6L}$. Write $M$ for the law of $Y-Z$,
+$Y,Z$ independent with law $\mu$, and $D_+,D_-$ for the laws of
+$\pm 2(Y+Z)$. Use the following base law $\Theta$. For each of
+$M,D_+,D_-$ independently choose an integer uniformly in
+$\{1,\ldots,10^8\}$ and add that many independent samples of the
+chosen type. Take the sum of all three groups, with all samples
+independent given the multiplicities. Let $E\subset G$ contain no
+nonconstant three-term progression. Suppose
+\[
+             \alpha=\Pr(x_0+\Theta\in E)\ge e^{-L}
+\]
+for some $x_0$, using the law symbol for a draw. We can also
+randomize $x_0$ independently.
+
+\begin{proposition}\label{pr:ap}
+Either some translate of a law of $\pm Y$ or $\pm 2Y$ assigns $E$
+mass greater than $(1+10^{-7})\alpha$, or for $u=L+10$
+there are $a\in G$, $\epsilon_0\in\{1,-1\}$ and $P_0$ with
+\[
+ F(x)=e^{-u}+\alpha^{-1}1_E(a+2\epsilon_0 x),\qquad
+ d(P_0\mid\mu)\le450u^2,\qquad B(P_0;Y)\ge1.1 .
+\]
+\end{proposition}
+\begin{proof}
+Assume all four translate bounds. Write $U=(1+10^{-7})\alpha$.
+The three probabilities of membership at $a+M,a+D_+,a+D_-$,
+viewed as functions of $a$, are each at most $U$.
+Averaging $a=x_0+\Theta$ gives each at least $\alpha-10^{-8}U$.
+Indeed adding a sample of one type replaces one of the $10^8$
+multiplicity choices by a new one. Every discarded law has
+probability at most $U$ by conditioning on all but one summand.
+Thus at some $a$ all three probabilities are at least
+$(1-10^{-6})\alpha$, by adding the three shortfalls from $U$.
+
+Take $X,Y,Z$ independent with law $\mu$. Use functions of $X$
+\[
+ f_y(X)=e^{-u}+\alpha^{-1}1_E(a+2X+2y),\qquad
+ g_z(X)=e^{-u}+\alpha^{-1}1_E(a-2X-2z).
+\]
+Keep the labels on each side with mean at least $.999$,
+separately. The discarded probability on each side is below $.002$
+by the preceding estimates and the translate bounds. A label pair
+is an edge if $a+y-z\in E$. Every row and column has edge
+probability at most $U$. The edge probability after normalizing the
+retained labels separately is therefore at least $.99\alpha$.
+
+On an edge the sites defining the two indicators have the specified
+midpoint. If both indicators are one, the three sites coincide.
+The equation $2X=-y-z$ has at most one solution, so
+\[
+ \mathbb E_X f_y g_z\le e^{2L} e^{-6L}+2e^{-u}(1+10^{-7})+e^{-2u}<.001 .
+\]
+Consequently the inner product of $f_y-1$ and $g_z-1$ is below
+$-.99$ on retained edges. For the least even $j\ge10L$, its
+$j$-norm under the two retained laws exceeds $.8$. Its $j$th moment
+is the inner product of the two mean $j$th tensor powers. By
+Cauchy--Schwarz one of the two centered self kernels has $j$-norm
+at least $.8$. Use that side, say $f$, and denote the centered
+kernel by $K$. All positive integer moments of $K$ are nonnegative
+by the same tensor identity. For $q=16j+1$ the uncentered self
+kernel $Z_f$ satisfies
+\[
+ \mathbb E Z_f^q
+    \ge\mathbb E(.998+K)^q
+    \ge .998^{q-j}\binom qj .8^j
+    \ge .998^q(16\cdot.8)^j>1.1^q.
+\]
+Here odd $q$ permits the first inequality even for negative inputs.
+Expand the kernel power, biasing $q$ physical draws by the squared
+mean product as in the proof of \eqref{pr:logmean}.
+The expected squared norm of the average under the resulting law
+on labels is the ratio of successive moments, at least the $q$-norm.
+The law costs at most $2qu+\log(1/.998)\le450u^2$ from $\mu$
+including the discarded fraction, since $e^{-u}\le F\le e^u$.
+Choose a realization. The other side gives the negative sign.
+\end{proof}
+
+\begin{corollary}\label{pr:apcon}
+Take $G=\Lambda$, $\mu=G_1^\Lambda(0)$ in Proposition~\ref{pr:ap}
+and suppose the translate alternative fails. Fix $\eta$ as in
+Theorem~\ref{pr:thm}, use $u=L+10$, $w=u/\eta$, $H=w^2$, and
+assume $R\le w^{-12}$. There are laws $P,\sigma$ with the
+reference variances and costs of Corollary~\ref{pr:lattice},
+satisfying its variance bound and
+\[
+          b_*\ge1.09,\qquad
+    \mathbb E_X\left(\int Q(X+t)\,d\sigma(t)\right)^2\ge1.08 .
+\]
+In particular a translate of the law of $2\epsilon_0 t$ for
+$t\sim\sigma$ assigns $E$ probability at least $1.03\alpha$.
+\end{corollary}
+\begin{proof}
+The initial penalty is at most $450\eta^2$. Apply the two preceding
+results and use $\log(1.1)-450\eta^2-\delta>\log(1.09)$.
+Take a physical point with the stated average at least $\sqrt{1.08}$
+and a maximizing or sufficiently near-maximizing label for that
+point, then remove the positive floor.
+\end{proof}
+
+\paragraph{What is retained.}
+The density assertion alone would be too weak, since a general law
+can concentrate on occupied sites at a small entropy cost.
+The point is the simultaneous control on $Q$ after the shift,
+its near-maximal penalized second moment, and the comparison with
+a Gaussian having variance bounded below independently of the
+dimension. An iteration would need to turn this information into a
+new set of arithmetic restrictions. In particular, Parseval with
+uniform counting measure does not directly transfer a variance
+bound measured against the physical Gaussian. Controlling the
+covering radii through a sequence of restrictions is a separate
+issue. No stronger exponent for intervals follows here.

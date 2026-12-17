@@ -1,0 +1,214 @@
+% Private fragment, after contact_defects.tex.
+\section{A sharp derivative test at translates of a near-maximizing set}
+\label{sec:binary-contact}
+
+Here we can start either from an actual maximizing score or from
+a free set of nearly maximum size under the proposed linear profile.
+No positive lower bound on $e/(tm)$ is needed. At three terms
+the result compares the two individual magnitudes $d,2d$ and all
+their residual counts after small deletions. At longer lengths the
+test involves binary shifts of the positions.
+
+Use $t\ge1$, $C=C_t(N)$ and $B\subseteq[0,N)$ of size $m>0$.
+For $S\subseteq B$ write $T=B\setminus S$, and put
+\[
+    E=C-|T|+e_k(T)/t,\qquad E_d=E+C_t(d),\qquad
+    R_d(T)=|T\cap(T+d)|.
+\]
+We use zero for $R_v$ if $v$ is nonintegral. For $d>0$ an integer,
+let
+\[
+ \mathcal R_d(T)=\sum_{a=1}^{2h}\sum_{b=1}^h R_{ad/b}(T).
+\]
+For a nonconstant word $\xi\in\{0,1\}^k$, write $M_{\xi,d}(T)$
+for the number of ordered words $a\in T^k$ of distinct entries
+with $\Delta^2a=-d\Delta^2\xi$. Put $|\xi|=\sum_i\xi_i$.
+Here $\Delta^2\xi$ can have entries of size two. Each nonconstant
+binary word has nonzero second difference vector as $k\ge3$.
+
+\begin{theorem}\label{bc:finite}
+For any $0<p\le1$,
+\begin{align}
+ \frac12\sum_\xi \big(p^{|\xi|-1}+p^{k-|\xi|-1}\big)M_{\xi,d}(T)
+ &\ge 2t\big(|T|-R_d(T)\big)-2t E_d/p \notag\\
+ &\hspace{1cm}-2p^{k-1}e_k(T)-O_k(\mathcal R_d(T)),
+ \label{bc:shift}
+\end{align}
+where the sum is over nonconstant binary words. For $k=3$ the
+left side is
+\[
+      (1+p)\big(D^\circ_d(T)+\tfrac12D^\circ_{2d}(T)\big)
+\]
+in the notation of Section~\ref{sec:contact-defects}, and the
+last loss on the right can be taken to be exactly
+\[
+        (1+p)\big(2 R_d(T)+2 R_{d/2}(T)+2 R_{2d}(T)\big).
+\]
+\end{theorem}
+
+\begin{proof}
+Add to $T$ those sites of $T+d$ selected independently with
+probability $p$. The mean size of the union is
+$|T|+p(|T|-R_d(T))$. Its score is at most
+$C_t(N+d)\le C+C_t(d)$, giving a lower bound
+\[
+        e_k(T)+pt(|T|-R_d(T))-t E_d
+\]
+on the expected count. Every ordered progression in the union
+has at least one representation as $(a_i+d\xi_i)_i$ with
+$a_i\in T$ and the indicated translates selected. Its shifted
+positions all use different sources, so a fixed representation
+survives with probability $p^{|\xi|}$. The constant words together
+contribute at most $2(1+p^k)e_k(T)$ to the expected ordered count.
+For a nonconstant word, require that $a+d\xi$ be a nonconstant
+progression. Representations with distinct sources have count at
+most $M_{\xi,d}(T)$ before selection.
+
+If $a_i=a_j$, $i<j$, then the two shift bits differ and the image
+step is $\pm d/(j-i)$. At least one position $\ell$ has
+$a_\ell\ne a_i$, since a progression has $k\ge3$ distinct entries.
+Then
+\[
+ a_\ell-a_i=
+   d\left((\ell-i)\frac{\xi_j-\xi_i}{j-i}+\xi_i-\xi_\ell\right).
+\]
+This nonzero difference has magnitude $ad/b$ for some
+$1\le a\le2h$, $1\le b\le h$. For given positions and bits
+one pair of sites determines the representation. Thus there
+are $O_k(\mathcal R_d(T))$ repeated-source representations,
+each selected with probability at most $p$.
+For the negative shift the same argument holds after translating
+the enlarged interval. Replacing each $\xi$ by its complement
+identifies its source equation with that for the positive shift.
+Sum both expected bounds, divide ordered counts by two and then
+divide by $p$. This proves \eqref{bc:shift}.
+
+For $k=3$, there are two binary words for each second difference
+$\pm1$ and one for each $\pm2$. These all have
+$p^{|\xi|-1}+p^{2-|\xi|}=1+p$. At a given nonzero signed second
+difference $v$, words with a repeated source have count
+$2R_{|v|}(T)+R_{|v|/2}(T)$ by considering the repeated pair.
+Using all of them would give a coefficient $5$ on $R_d(T)$
+inside the parenthesis. For each of the six words we can subtract
+$R_d(T)$ corresponding to constant images, since in that case
+$a_i=y-d\xi_i$ for some $y\in T\cap(T+d)$, always with a repeated
+source. After division by two this reduces the coefficient to $2$.
+\end{proof}
+
+\begin{corollary}\label{bc:near}
+Suppose along a sequence $N\to\infty$ that
+\[
+     C_t(N)-m+e_k(B)/t=o(m),\qquad |S|=o(m),\qquad 1\le d=o(N).
+\]
+Then the sum $\mathcal M_d(T)=\frac12\sum_\xi M_{\xi,d}(T)$ satisfies
+\begin{equation}\label{bc:nearbound}
+ \mathcal M_d(T)\ge
+       2t\big(m-R_d(B)\big)-o(tm)-O_k(\mathcal R_d(B)).
+\end{equation}
+If the offsets are in an arbitrary arithmetic list of $L$ distinct
+positive integers of maximum $o(N)$ with
+$L/(1+e_k(B)/m)\to\infty$, then outside $o(L)$ members,
+uniformly for all such deletions,
+\begin{equation}\label{bc:almost}
+                  \mathcal M_d(T)\ge(2-o(1))tm.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The assumptions give $C\le(1+o(1))m$, $e_k(B)\le(1+o(1))tm$
+and $E\le C-m+e_k(B)/t+|S|=o(m)$. By repeated tripling,
+$C_t(d)=o(m)$. Take $p=\sqrt{E_d/m}=o(1)$, which is positive
+as $C_t(d)\ge1$. In \eqref{bc:shift} each weight inside the
+parentheses is at most $1+p$. This proves \eqref{bc:nearbound}.
+For uniformity one can choose $p$ using the largest allowed $|S|$
+and $d$ and the same upper bound for $E$.
+
+Here is the estimate on offsets. For any $\alpha>0$ there is a
+constant $c_{\alpha,k}>0$ such that every set of at least
+$\alpha L$ sites in a sufficiently long interval of $L$ integers
+contains at least $c_{\alpha,k}L^2$ increasing progressions.
+Indeed by Szemer\'edi's theorem choose $q$ with
+$r_k(q)\le\alpha q/4$. Use all $q$-term progressions inside the
+interval with steps at most $D=\lfloor\alpha L/(4q)\rfloor$.
+The central sites after omitting $qD$ from either end include
+at least $\alpha L/2$ of the selected sites, each in $qD$
+progressions. Each progression lacking a selected $k$-term
+progression contributes at most $\alpha q/4$ sites, and there
+are at most $LD$ progressions in all. Thus at least $\alpha LD/4$
+of them have a selected $k$-term progression. A fixed such
+progression occurs in at most $q^2$ of the $q$-term ones, by
+the positions of its first two sites.
+
+For each integer $s>0$, split every residue class modulo $s$ into
+blocks of $L$ consecutive sites in the class, padding terminal
+blocks if needed. With $b_i$ the populations from $B$, the last
+bound on blocks of population at least $\alpha L$ gives
+\[
+       \sum_i b_i^2\le\alpha Lm+e_k(B)/c_{\alpha,k}.
+\]
+Pairs separated by $js$ for $1\le j\le L$ occur within or between
+adjacent blocks. Hence
+$\sum_{j=1}^L R_{js}(B)\le\frac32\sum_i b_i^2=o(Lm)$
+uniformly in $s$, by taking $\alpha$ arbitrarily small.
+For the arithmetic list $d_i=d_0+is$, $1\le i\le L$, apply
+Cauchy--Schwarz to the inner product of the indicator of $B$
+with the sum of the indicators of $B+d_i$. We obtain
+\[
+ \left(\sum_i R_{d_i}(B)\right)^2
+       \le m\left(Lm+2\sum_{j=1}^{L-1}(L-j)R_{js}(B)\right)
+       =o(L^2m^2).
+\]
+For each fixed $a,b$ in the definition of $\mathcal R$, the
+integral values of $ad_i/b$ are either absent or form an arithmetic
+list of length at least $L/b-1$. Thus
+$\sum_i\mathcal R_{d_i}(B)=o(Lm)$. Excluding $o(L)$ members
+makes every remaining loss $o(tm)$, proving \eqref{bc:almost}.
+\end{proof}
+
+\paragraph{Consequence of the proposed profile.}
+Let $H=2^k\lceil\log_2(2N)\rceil^{4h}$. The proposed profile implies
+$C_H(N)=(1+o(1))r$. To recall the short argument, a score at least
+$(1+\delta)r$ on $m$ sites for fixed $\delta>0$ would allow passing
+to a limit $y=\lim m/r\in[1+\delta,\infty]$. Uniform sampling at
+size $\lceil(1+\eta)r\rceil$, $1+\eta<y$, would give liminf at that
+layer, divided by $Hr$, at most
+$(1+\eta)^k(y-1-\delta)/y^k$, read as zero at infinity.
+The function $(u-1)/u^k$ increases up to $u=k/h$ and then decreases,
+so some fixed $1+\eta\le k/h$ strictly below $y$ gives a bound
+strictly below $\eta$.
+
+Consequently every free $B$ of size $(1-o(1))r$ must satisfy
+\begin{equation}\label{bc:profile}
+       \mathcal M_d(B\setminus S)\ge(2/h-o(1))Hr
+               \qquad(1\le d=o(N),\ |S|=o(r)).
+\end{equation}
+Indeed $R_d(B)\le(1-1/h)m$, since each maximal run of consecutive
+sites in a residue modulo $d$ has length at most $h$, and
+$\mathcal R_d(B)=O_k(m)=o(Hm)$.
+The coefficient improves to $2-o(1)$ outside $o(L)$ members of
+\emph{any} arithmetic list of such offsets of length $L\to\infty$.
+At $k=3$ this says
+\[
+  D^\circ_d(B\setminus S)+\tfrac12D^\circ_{2d}(B\setminus S)
+                         \ge (1-o(1))Hr
+\]
+at every offset, with the larger coefficient on the indicated lists.
+Thus finding a single sequence of such free sets, offsets and
+deletions with a fixed deficit below the coefficient would disprove
+the requested profile. This argument does not find such a sequence.
+
+There is also a matching consequence of \eqref{bc:profile}. Fix
+any positive sequence $d_{\max}=o(N)$, and consider all integral
+offsets in $[1,d_{\max}]$. There exists a fixed $c>0$ so that
+$\mathcal M_d(B\setminus S)\ge Hr/h$ uniformly for $|S|\le cr$,
+all such offsets and all sufficiently large lengths in the sequence.
+Otherwise choose counterexamples successively with $c\to0$.
+For some $c'>0$ one can thus execute $\lfloor c'H\rfloor$ rounds
+of matching selection, each specifying its offset adaptively.
+Each round has $\lfloor c'r\rfloor$ disjoint words, and no pair of
+sites is used twice across all rounds. For the current round delete
+the sites already used in it, taking $kc'<c$. At a fixed offset
+a pair determines at most $k(k-1)2^k$ words with bits fixed as
+part of the word data. Excluding every previously used pair thus
+costs $O_k((c')^2Hr)$ in count, which permits greedy selection for
+small enough $c'$.

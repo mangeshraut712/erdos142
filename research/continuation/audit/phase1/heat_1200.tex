@@ -1,0 +1,143 @@
+\section{Increasing the widths by Gaussian smoothing}
+\label{ht:main}
+
+We continue the proof of Theorem~\ref{gt:transfer} with the
+second shift experiment. Its observation $C$ is allowed to be
+different from the one used to obtain $\Lambda'$. We retain the
+notation of Section~\ref{gt:main}.
+
+\subsection{Lifting the broad experiment}
+
+Write $r=v-\theta$. We can work on $\Lambda'$ with
+$X\sim{\cal G}_r^{\Lambda'}(\bar a)$ independent of $(T,C)$,
+$T\sim{\cal G}^{\Lambda'}_\theta(0)$, and
+\begin{align}
+ \mathbb E D\big({\cal L}(T\mid C)\mid
+            {\cal G}^{\Lambda'}_{t_C}((z_C,0))\big)&\ll K,\label{ht:cost}\\
+ \mathbb E\operatorname{Var}\big(Q'(X+T)\mid X,C\big)
+                          &\le 101\eta b .\label{ht:pred}
+\end{align}
+Here is the justification. Lift the original shift using the
+conditional distribution of the extra coordinates under
+$\mathcal G^{\Lambda'}_\theta(0)$ given the original point.
+Under the comparison law these coordinates instead have
+variance $t_C$ before restriction to the mesh. The pointwise ratio
+of the projected comparison masses is within negligible factors of
+one. The conditional divergence on the mesh is $O(1+h)$ by the
+Gaussian formula. Indeed the log ratio is
+\[
+       \tfrac h2\log(t_C/\theta)
+       +\tfrac12(t_C^{-1}-\theta^{-1})|y|^2
+\]
+up to a negligible term at auxiliary point $y$, and the standardized
+second moment is bounded by Section~\ref{gt:rules}.
+Thus the joint divergence from the law with the old $C$ marginal
+and the displayed conditional reference is $O(K)$.
+The lifted shift marginal differs by negligible factors from
+$\mathcal G^{\Lambda'}_\theta(0)$. Reweight to this exact marginal.
+The joint divergence remains $O(K)$ since the negative part of
+any log likelihood ratio has expectation at most $1/e$ under the
+numerator law. Drop the divergence of the new $C$ marginal by
+the chain rule. This proves \eqref{ht:cost}. For \eqref{ht:pred}
+use the earlier predictor at the projected $X$ and $C$. Projection
+and the reweighting change the mean squared error by negligible
+factors.
+
+\subsection{Noisy measurements at several scales}
+\label{ht:select}
+
+Use the scales
+\[
+ s=2^j L^{-600},\quad j=0,\ldots,J,\qquad
+ J=\max\{j\ge0:(A+1)2^j L^{-600}\le\theta/8\}.
+\]
+Thus $J=O(\ell)$, and $t_*=(A+1)2^J L^{-600}$
+has the required size. For a subspace $V\subset E$ write
+$W=E\ominus V$ and
+\[
+             \epsilon_0=L^{-700},\qquad
+             S=s\Pi_W+\epsilon_0\Pi_V .
+\]
+First reveal $t=T_\perp\in\Delta$. Then take the continuous
+observation $B$ of $T_E$ from Section~\ref{gt:rules} with
+prior covariance $\theta I$, prior center zero, and residual
+covariance $S$. In the actual experiment this gives exactly
+\[
+       {\cal L}(T_E\mid t,B)={\cal G}^{\Gamma_t}_S(B).
+\]
+The observation is generated independently of $C$ given $T$.
+It is equivalent, by an invertible linear change of output,
+to observing $T_E$ with independent Gaussian noise of precision
+$S^{-1}-\theta^{-1}I$, where precision means inverse covariance.
+In fact, for this noisy observation $U$, the statistic is
+$B=S(S^{-1}-\theta^{-1}I)U$.
+
+Define a positive semidefinite matrix on $W$ by
+\begin{equation}\label{ht:matrix}
+ M_s(t,B)=\mathbb E[mm^{\mathsf T}\mid t,B],\qquad
+ m=\mathbb E[s^{-1/2}\Pi_W(T_E-B)\mid t,B,C] .
+\end{equation}
+Here $\mathsf T$ denotes transpose. The matrix depends on $V$
+as well as $s$. By conditional Jensen and \eqref{gt:theta},
+$0\le M_s\le(1+e^{-L^2})I$ almost surely. We take a bounded
+measurable version everywhere.
+
+\begin{lemma}\label{ht:scan}
+There is a subspace $V$ containing the projection onto $E$ of the
+entire auxiliary space $\{0\}\oplus\mathbb R^h$ with
+\[
+       \dim V\ll K\ell,\qquad
+       \mathbb E M_s(t,B)\le\tfrac34 I_W
+                          \quad\text{at every indicated scale}.
+\]
+\end{lemma}
+\begin{proof}
+Start with the stated projected space. If the inequality fails,
+choose a violating scale and unit vector $e\in W$, and adjoin $e$
+to $V$. All choices are deterministic from the joint law.
+The scalar $U_e=\langle T_E,e\rangle$ has a predictor
+$P_e=\mathbb E[U_e\mid t,B,C]$ with
+\[
+            \mathbb E(U_e-P_e)^2\le .251s ,
+\]
+by subtracting the predicted component in \eqref{ht:matrix}
+from the second moment about $\langle B,e\rangle$.
+
+To price this step, at each fixed scale keep the previous noisy
+observations and add the observation of $U_e$ with independent
+Gaussian noise of variance
+$\nu=(\epsilon_0^{-1}-s^{-1})^{-1}$. The normal product formula
+shows that the expanded data give exactly the same conditional
+laws as the observation for the new space, both under the actual
+and comparison experiments. More explicitly, coordinates in the
+old $W$ were observed with precision $s^{-1}-\theta^{-1}$.
+The precisions in direction $e$ add, giving
+$\epsilon_0^{-1}-\theta^{-1}$ there. The two noisy measurements
+in that direction are equivalent to their precision-weighted
+average and a difference independent of that average, $T$ and $C$.
+
+At the violating scale let $Y$ be the added scalar output.
+Its actual mean square error about $P_e$ is at most $.26s$.
+Under the comparison experiment from \eqref{ht:cost}, conditional
+on $C,t,B$, the law of $T_E$ is a lattice Gaussian with precision
+\[
+                S^{-1}+(t_C^{-1}-\theta^{-1}) I .
+\]
+In direction $e$ its covariance parameter is
+$\sigma_e^2\ge(s^{-1}+\theta^{-1})^{-1}\ge .88s$.
+For any value of $P_e$ the conditional comparison average satisfies
+\[
+       \mathbb E_0\exp\big(-(Y-P_e)^2/(2s)\big)
+          \le (1+(\sigma_e^2+\nu)/s)^{-1/2}+e^{-L^2}.
+\]
+Indeed integrate the added ordinary noise first and complete
+squares on the fiber. The scalar Gaussian factor is largest when
+the means coincide. The lattice normalizer ratio uses
+\eqref{gt:theta} since all resulting covariance eigenvalues are
+at least $\epsilon_0/4$. This estimate is uniform even in the
+comparison center. The entropy inequality with the displayed
+exponential prices the added conditional observation, averaged
+in the actual law, at least
+\[
+                      \tfrac12\log(1.88)-.13-o(1)>.1 .
+\]

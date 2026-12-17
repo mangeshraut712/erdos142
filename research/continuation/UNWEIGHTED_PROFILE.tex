@@ -1,0 +1,214 @@
+\section{A finite lower profile sufficient for the stopping rule}
+\label{up:sec}
+
+The condition of divergence can be relaxed even when testing only
+unweighted subsets of a prescribed size. Unlike a required bound
+that increases without limit as the excess tends to zero, the next
+sufficient profile itself tends to zero at that endpoint. Fix $k\ge3$,
+$h=k-1$, $g\to\infty$, $g=o(r)$, $r=r_k(N)$ and $G=g^h$. Define
+\[
+ J(\eta)=\liminf_{N\to\infty}
+   \min_{|B|=\lceil(1+\eta)r\rceil}\frac{e(B)}{rG}.
+\]
+An empty minimum is $+\infty$. All comparisons hold also along
+any prescribed infinite sequence, using the same sequence in every
+liminf and in the conclusion.
+
+\begin{theorem}[A sufficient unweighted profile]\label{up:main}
+For every $\delta>0$ there is a finite $C=C(k,\delta)$ such that
+\begin{equation}\label{up:profile}
+ J(\eta)\ge(1+\delta)\eta\log^2(1/\eta)+C\eta
+                 \qquad(0<\eta\le1)
+\end{equation}
+implies $F_g\sim r$. In the other direction, $F_g\sim r$ requires
+\begin{equation}\label{up:necessary}
+ J(\eta)\ge(1+\eta)^k\log(1+\eta)\qquad(\eta>0).
+\end{equation}
+For the different estimator $D_G$ of \eqref{qt:D}, a sufficient
+condition for $D_G\sim r$ is simply $J(\eta)\ge2^k\eta$ for
+$0<\eta\le1$.
+\end{theorem}
+
+This theorem does not establish any of the hypotheses on the actual
+intervals. It gives an alternative target at exactly the proposed
+power of $b$ when $g=b^4$. In particular the sufficient bound for
+the count near zero is of order $\eta\log^2(1/\eta)$, while the
+necessary bound from the uniform test there is of order $\eta$.
+We do not assert sharpness of either.
+
+\subsection{An extraction with a square loss}
+
+\begin{lemma}\label{up:selection}
+Let $k\ge3$ and $\theta>0$ be fixed. There is a constant $A_0$
+depending only on these parameters such that, for every $A\ge A_0$
+and every positive vector $z$ on a finite integer set $V$, there is
+a random subset $B$ with pairwise independent membership indicators
+such that
+\begin{align}
+ \Pr(x\in B)&\le A z_x,\qquad
+ \Pr(x\in B)\ge\min\{f(z_x),A z_x\},\label{up:marg}\\
+ \Pr(F\subseteq B)&\le (1+\theta)A^2\prod_{x\in F}z_x
+                      \quad\text{for every progression edge }F.
+                      \label{up:joint}
+\end{align}
+Here $f(z)=z(1-\log z)$. Coordinates greater than one are allowed.
+\end{lemma}
+
+\begin{proof}
+Choose $\epsilon$ so small that $e^{(k-2)\epsilon}\le1+\theta$.
+Use the preselection in Lemma~\ref{es:affine} for $\min(z_x,1)$.
+In particular sites with $z_x>1$ are high, with inclusion
+probability one, which dominates $f(z_x)$. Every pair of
+different membership indicators is independent at this stage.
+Indeed the decisions at a site depend only on the affine images
+of that particular site, and the two arrays of images are independent.
+This includes the exclusions of intermediate sites via the fixed
+forbidden set $D$.
+
+Keep the high and preselected intermediate sites. Thin the low
+sites by further independent coins to have exactly the lower marginal
+in \eqref{up:marg}. This is possible for all sufficiently large $T$
+because $(1+t)e^{-t}\le \delta_0\exp(-C_k\sqrt t)$ for $t\ge T$,
+where $\delta_0$ is the fixed interval length in that lemma.
+Pairwise independence is preserved. The upper marginal holds
+for the other sites as soon as $A\ge e^T$.
+
+With no low site the joint probability is at most
+$e^{kT}\prod z_x$, and with one it is at most
+$A e^{hT}\prod z_x$. With at least two and an intermediate site
+it is zero. With two and the others high it is at most
+$A^2 e^{(k-2)\epsilon}\prod z_x$. Finally with $l\ge3$ low sites
+and the others high, use \eqref{es:third} and the independent
+thinnings. In decreasing order of $t_i$ among the low sites this gives
+the bound
+\[
+ e^{k\epsilon}e^{-t_3/4} A^2(1+t_3)^{l-2}\prod z_x .
+\]
+Take $T$ large enough for $e^{k\epsilon}e^{-t/4}(1+t)^{k-2}\le1$
+for all $t\ge T$, then take $A_0$ large enough for the cases of
+zero or one low site. This proves the lemma.
+\end{proof}
+
+The square in \eqref{up:joint} comes from two sites with possibly
+large relative amplification. Independent site rounding without
+the affine tests could incur $A^k$ in the same argument.
+
+\subsection{Passing from a variational gap to a fixed excess}
+
+We use an elementary sampling observation. Suppose along a sequence
+$S\ge r\to\infty$ and a random set $B$ has pairwise independent
+indicators, mean size $O(S)$ and expected edge count at most
+$(K+o(1))SG$. If $|B|\ge (1+\eta)S$ with probability tending to one
+and $(1+\eta)S\ge\lceil(1+\eta)r\rceil$, then
+\begin{equation}\label{up:crop}
+ J(\eta)\le K .
+\end{equation}
+In fact choose an outcome meeting the size bound with edge count
+at most the conditional mean, which is at most $(K+o(1))SG$.
+For $n=\lceil(1+\eta)r\rceil$ a uniform $n$-subset has expected
+edge count at most $(n/|B|)e(B)$, since each edge must retain
+a given one of its sites. This proves \eqref{up:crop}. In our
+applications a fixed positive margin in the mean yields the
+size event by $\operatorname{Var}|B|\le\mathbb E|B|$.
+If $S/r\ge1+\xi$ for fixed $\xi>0$, the same argument with the
+$k$th power $(n/|B|)^k$ gives the sharper upper bound
+$K/(1+\xi)^{k-1}$. This uses
+$(n)_k/(|B|)_k\le(n/|B|)^k$.
+
+Suppose that the stopping rule fails along a subsequence.
+By \eqref{mc:stop}, after restriction
+\[
+ S=U_g\ge(1+\xi)r
+\]
+for a fixed $\xi>0$. Take $p$ attaining $T_{S/g}$,
+put $z=Sp$ and $W=\mathcal P(z)/(SG)$. Thus
+\[
+ \sum_x f(z_x)=S(1+W),\qquad
+ z_x\le e^{hW},\qquad W\le K_k .
+\]
+The last two bounds follow from \eqref{gg:stationary} and the bin
+estimates of Section~\ref{sec:greedy-global}, valid for the real
+parameter $S/g$ with $S/(S/g)=g\to\infty$. The same bin estimates
+give uniformly for $A\ge2$
+\begin{equation}\label{up:tail}
+ \sum_{z_x<e^{1-A}} f(z_x)
+ \le S \exp\big(-A+O_k(\sqrt A)\big).
+\end{equation}
+Pass to a further subsequence with $W\to\sigma\in[0,K_k]$.
+
+If $\sigma=0$, independently retain sites with probabilities
+$z_x e^{-hW}$. The mean size is $(1-o(1))S$ and the expected
+edge count is $o(SG)$. With probability tending to one the size
+exceeds $(1-\nu)S$ for any fixed small $\nu>0$.
+Choose a fixed $0<\eta\le1$ with $1+\eta<(1-\nu)(1+\xi)$.
+The same conditional-mean and restriction argument gives $J(\eta)=0$.
+
+Suppose $\sigma>0$. Take $0<\theta<1/8$ small in terms of $\delta$
+and write $s=\min(\sigma,1)$. Use
+\[
+ A=(1+\theta)\log(1/s)+C_0,\qquad
+ \eta=(1-2\theta)s .
+\]
+Choose $C_0=C_0(k,\theta)$ so large that $A\ge A_0$ and the right
+side in \eqref{up:tail} is at most $\theta s S$ simultaneously
+for $0<s\le1$. Indeed the negative additional linear term
+$-\theta\log(1/s)$ absorbs the square-root error uniformly after
+increasing $C_0$. The choice of $A$ is fixed on this subsequence.
+By Lemma~\ref{up:selection},
+\[
+ S(1+W-\theta s)\le\mathbb E|B|\le A S,\qquad
+ \mathbb E e(B)\le(1+\theta) A^2 W S G .
+\]
+Thus \eqref{up:crop} gives $J(\eta)\le(1+\theta)A^2\sigma$.
+For $\sigma\le1$ use
+$(x+y)^2\le(1+\theta)x^2+(1+1/\theta)y^2$ and
+$\log(1/s)\le\log(1/\eta)$. The result is
+\[
+ J(\eta)\le
+ \frac{(1+\theta)^4}{1-2\theta}\,\eta\log^2(1/\eta)
+       + C_1(k,\theta)\eta .
+\]
+For $\sigma>1$ the bound $\sigma\le K_k$ gives the same conclusion
+by increasing $C_1$, since $\eta=1-2\theta$. Choose $\theta$ so that
+the first coefficient is below $1+\delta$, then take $C>C_1$.
+In each case the assumed profile is contradicted. Necessity of
+\eqref{up:necessary} is \eqref{ge:critical}.
+
+\paragraph{The polynomial estimator.}
+If $S=D_G\ge(1+\xi)r$ on a subsequence, take a maximizing $z$
+and pass to a limit $q(z)/S\to\sigma\in[0,1]$.
+The selection $p_x=\min(1,2z_x)$ of Lemma~\ref{qt:cap} gives
+mean size at least $S+q(z)$ and at most $2S$, with expected
+edge count at most $2^k G q(z)$. The case $\sigma=0$ is handled
+as above. Otherwise for every $0<\eta<\sigma$ the sharpened
+version of \eqref{up:crop} gives
+$J(\eta)\le2^k\sigma/(1+\xi)^{k-1}$. Taking $\eta$ just below
+$\sigma$ contradicts $J(\eta)\ge2^k\eta$. This proves the final
+claim of Theorem~\ref{up:main}.
+
+\paragraph{Logical strength.}
+The right side of \eqref{up:profile} is bounded on $(0,1]$ and
+tends to zero with the excess. These inequalities alone cannot
+force divergence by monotonicity of the minimum. There is also
+a strict separation in the abstract examples of
+Section~\ref{sec:abstract-countermodels}. In their large-$K$
+case, $K$ can be chosen to meet any given finite lower profile
+bounded above on $(0,1]$. We justify that strengthening here.
+
+For any fixed $\eta>0$, a set of the tested size with $O(n g^h)$
+edges has $o(n)$ sites in the $C_i$ blocks by the degree deletion
+estimate there. It must therefore have at least $\eta n/2$ sites
+in $B_0$ eventually. It cannot also have $\epsilon n$ sites in
+$A$ for any fixed $\epsilon>0$. Indeed for the crossing edges the
+mean on such a pair of subsets is $\gg_{k,\epsilon,\eta} n g^{2h}$.
+The same lower Chernoff estimate, summed over at most $2^{3n}$
+choices, gives the contradiction simultaneously. For uniformity
+over fixed positive fractions one may impose this estimate already
+for sizes at least $n/g^{1/4}$ on both sides, since
+$2h-k/4>0$. It follows that at least $(1-o(1))n$ sites must lie
+in $B_0$. The internal lower estimate there gives a lower bound
+$c_k K n g^h$ with $c_k>0$ independent of the fixed excess.
+As $r\sim n$, this meets any desired bounded profile for $K$
+sufficiently large. Yet for $0<\eta<1$ the normalized minimum is
+bounded above by taking the tested set entirely inside $B_0$.
+These abstract examples have no asserted arithmetic realization.

@@ -1,0 +1,428 @@
+% Private fragment. Uses the torus grid, coloring and shift sampling.
+\section{Equal small induced counts with different independence numbers}
+\label{sec:same-deck}
+
+Fix $k\ge3$. Let $V$ be a finite integer set with the relation of
+strictly increasing arithmetic progressions of length $k$. Its
+\emph{induced counts through $t$} give, for every $j\le t$ and
+every isomorphism type of a $j$-vertex relation, the number of
+$j$-subsets of $V$ with that induced relation. An isomorphism must
+preserve the order of the entries in each progression. No separate
+total order or numerical labels are supplied. These data include
+all independent-set counts $a_0,\ldots,a_t$.
+
+\paragraph{Result.}
+Let $\lambda$ be strictly below the volume rate of an admissible
+block of the torus construction above. There are constants
+$c_*,\tau>0$ depending on this choice and $k$ such that for all
+sufficiently large $N$ there are sets $V_0,V_1\subseteq[N]$ of
+equal cardinality $s$ with
+\begin{align}
+ N\exp\big(-\sqrt{8\log(1/\lambda)\log N}\big)
+ &\le s=o(r_k(N)),\label{sd:size}\\
+ \alpha(V_0)-\alpha(V_1)&\ge c_* s. \label{sd:gap}
+\end{align}
+Their maximum induced progression degrees are at most $1002\cdot
+1024$. They have \emph{identical} induced counts through
+$t=\lfloor\tau s\rfloor$. In particular their first-crossing
+statistics agree exactly at every $g$ with
+$\lceil s/g\rceil\le t$, since $j!a_j\le s^j$.
+
+There is also equality, on both examples, of the following two
+bounds at order $t$, both equal to $\alpha(V_0)$. The first is the
+local rank bound $P_t$. The second is a semidefinite strengthening.
+For every at most $t$ sites require a probability distribution on
+independent subsets of those sites, consistent under all
+restrictions. Write $m(S)$ for the probability of including $S$
+and require the matrix
+\begin{equation}\label{sd:psd}
+ \big(m(S\cup T)\big)_{|S|,|T|\le\lfloor t/2\rfloor}
+\end{equation}
+to be positive semidefinite. Maximize $\sum_x m(\{x\})$.
+A fixed independent set gives a feasible family. Every feasible
+family supplies rank-feasible singleton marginals. The matrix
+is included to test even squares of polynomials involving
+arbitrarily many sites in total, provided the degree is at most
+$\lfloor t/2\rfloor$. The method of using local solutions to
+linear equations and a signed equivalence relation for the
+moment matrix is related to the parity lower bounds of
+D.~Grigoriev (Theoretical Computer Science 259, 2001, 613--622)
+and the Lasserre lower bounds for constraint problems of
+G.~Schoenebeck (FOCS 2008, 593--602). We prove the version
+needed here directly.
+
+The theorem concerns induced sets. In particular \eqref{sd:size}
+leaves room for the true near-extremality hypothesis in the
+full-interval question. Neither example violates an asserted
+bound at a fixed excess over $r_k(N)$.
+
+\subsection{A sparse graph carrying many parity equations}
+
+Use the graph before the progression encoding in the torus
+construction, with original grid size $n$, shift count $J$, group
+$\Gamma$ of odd order, horizontal representatives $\widetilde x$,
+integer heights $H(x)$ and payloads $A(x)=(\widetilde x,H(x))$.
+We require a graph $G$ on a subset $Y'$ of the grid with
+\begin{equation}\label{sd:host}
+ \begin{gathered}
+ 0.99n\le n'=|Y'|\le n,\qquad 20n\le E=e(G)\le100n,\qquad
+ \Delta(G)\le1000,\\
+ e_G(S)\le1.02 |S| \qquad (|S|\le an)
+ \end{gathered}
+\end{equation}
+for some fixed $a>0$, with the same shifts as in that construction.
+
+For precision, these constants follow from the proof of the
+shift sampling lemma. For the full typical set $Y$ the sum of
+kernel entries on $Y\times Y$ is $(1-o(1))n$, by stochasticity
+on the whole product and $|Y|=(1-o(1))n$. Thus the intermediate
+graph $G_*$ has $(1+o(1))nD_*/4$ edges, where
+$D_*=4J/C$ is the degree bound used in that lemma. The sample
+at probability $100/D_*$ has $(25+o(1))n$ edges with probability
+tending to one by the variance bound. The expected sum of the
+degrees at sites of degree exceeding $1000$ is at most
+\[
+ 100n(100e/1000)^{1000}.
+\]
+Indeed count each incident retained edge and then bound the
+probability of at least $1000$ additional incident edges.
+The connected-set enumeration of the sampling lemma marks
+fewer than $10^{-6}n$ sites in expectation for violating the
+small-set edge bound. With positive probability the first deletion
+thus costs at most $n$ edges and $0.001n$ sites, and there are
+at most $0.001n$ further marks. Removing the latter costs at most
+$n$ more edges. This gives \eqref{sd:host}, with the edge bound
+on arbitrary small sets by summing over connected components.
+
+Put $L=\mathbb F_2^{10}$, $q=|L|=1024$. At each vertex $x\in Y'$
+give its incident edges distinct nonzero vectors
+$u_{x,e}\in L$. This is possible by the degree bound.
+For an assignment $b=(b_x)_{x\in Y'}$ with $b_x\in L$ define
+\[
+      A_e b=u_{x,e}\cdot b_x+u_{y,e}\cdot b_y\in\mathbb F_2
+                  \quad(e=xy).
+\]
+We use $A_e$ only for a row of this binary matrix, distinct from
+the geometric payload $A(x)$. Write $A_F=\sum_{e\in F}A_e$
+for a subset of edges, and let the support of a row count
+\emph{blocks} $x$ having nonzero vector there. Put
+$\ell=\lfloor an/2\rfloor$, reducing $a$ to at most one if needed.
+
+A key fact, valid for $0<|F|\le\ell$, is
+\begin{equation}\label{sd:expand}
+ |\operatorname{supp}(A_F)|
+     \ge |F|/1.02-2|F|/3 > |F|/4 .
+\end{equation}
+The endpoints of $F$ form a set of size at most $an$, so there
+are at least $|F|/1.02$ by \eqref{sd:host}. At most $2|F|/3$
+of these have degree at least three in $F$. All vertices of degree
+one or two belong to the support since the vectors are nonzero
+and pairwise distinct at a vertex. Thus any at most $\ell$
+equations are linearly independent.
+
+Choose a right-hand side $c=(c_e)$ for which every assignment
+violates more than $E/32$ equations $A_e b=c_e$.
+Indeed for a uniformly random right-hand side the probability
+of at most $E/32$ violations for any fixed assignment is at most
+$2^{-E}(32e)^{E/32}<2^{-3E/4}$ by the binomial bound.
+There are at most $2^{10n}$ assignments, so this choice exists.
+The other right-hand side will be zero.
+
+
+\subsection{From the equations to an induced progression relation}
+
+For right-hand side $d=0$ or $c$, form a graph $G_d$ on the
+$q n'$ sites $(x,b)$ with $x\in Y'$ and $b\in L$.
+At a common $x$ put a clique on its labels. Across an original
+edge $e=xy$ join two labels if they violate its equation.
+An independent set is a partial assignment satisfying all
+equations on its chosen blocks. Consequently
+\[
+ \alpha(G_0)=n',\qquad \alpha(G_c)<n'-n/1600 .
+\]
+Indeed a partial assignment omitting $u$ blocks can be completed
+arbitrarily with at most $1000u$ violations. The number of
+\emph{ordered} adjacent pairs in either graph is
+\[
+   R=n' q(q-1)+E q^2\le101 q^2 n,
+\]
+since each cross equation excludes exactly half the pairs.
+
+For each ordered adjacent pair $P=((x,b),(y,b'))$ put a separate
+path from the first vertex to the second via two private vertices
+$B_P,C_P$. Replace every path edge by one progression comprising
+its endpoints and $k-2$ private interior sites. Use both directions
+of every graph edge, with separate private sites. This makes it
+possible to preserve the order on each progression. A path
+contributes $3k-4$ private sites in total. Once membership of
+both original endpoints is decided, it can supply at most
+$3k-5$ of its sites, or $3k-6$ if both endpoints are selected.
+These bounds are attained. To see this, omitting one internal path
+vertex breaks its two incident edges, and when both endpoints are
+chosen the first and last edges require two separate omissions.
+For endpoint choices other than both, omit the internal vertex
+next to a chosen endpoint, choosing arbitrarily if neither occurs.
+The positive cost of each violated graph edge suffices to remove
+one endpoint if necessary. Thus the resulting hypergraph has
+\begin{equation}\label{sd:alpha}
+ s=q n'+(3k-4)R\le C_k n,\qquad
+ \alpha=(3k-5)R+\alpha(G_d),\qquad
+ C_k=q+101(3k-4)q^2.
+\end{equation}
+The maximum degree is at most $2(q-1)+1000q$.
+
+We spell out the arithmetic realization. Let $h=k-1$, and use
+$q+2$ special header coordinates with unit vectors
+$\mathbf e_b$ ($b\in L$), $\mathbf e_B$, $\mathbf e_C$ in that
+order, the last coordinate most significant. For each ordered
+pair $P$ take a tag as in the torus proof, including the shift
+$y-x$ and the coarse bin, residue and progression-free color of
+$H(y)-H(x)$. Include the two labels $b,b'$ as further fields.
+For a reversed edge use its actual signed shift and increment,
+and for a same-block pair take both quantities zero. The number
+of tags increases by at most a constant factor, allowing a new
+progression-free assignment of tag integers $u_P$ with
+$\log R_*\le\log J+o(D)$ as before, $1\le u_P\le R_*$,
+where $D$ denotes the grid dimension of the torus proof.
+The header, index and payload at the four path vertices are
+\[
+\begin{array}{c|ccc}
+ &\text{header}&\text{index}&\text{payload}\\ \hline
+ (x,b)&h\mathbf e_b&0&hA(x)\\
+ B_P &h\mathbf e_B&h u_P&hA(x)\\
+ C_P &h\mathbf e_C&h u_P&hA(y)\\
+ (y,b')&h\mathbf e_{b'}&0&hA(y).
+\end{array}
+\]
+Interpolate at all $k-2$ internal positions on each segment.
+This gives integer vectors. Encode by mixed radix with the
+payload lowest, then index, then the header, and add one.
+Take each radix larger than twice the largest value of that
+coordinate, for example twice that value plus three. This
+prevents carries in all second differences. Compared with the
+torus proof the added length factor from the headers depends
+only on $k,q$. The logarithmic length bound remains
+$\log M+2\log Q+\log J+o(D)$ with the grid parameters $M,Q$,
+so the construction fits inside $[N]$ by the strict margin there.
+
+Here are the checks for unintended sites and progressions.
+Every header has nonnegative integral coordinates summing to $h$.
+A nonconstant arithmetic progression of $h+1$ headers must run
+along a whole simplex edge. Indeed any changing coordinate
+increases or decreases by one and runs between zero and $h$,
+leaving room for just one opposite change. There are no headers
+in the interiors between two assignment vectors.
+A fixed non-assignment header determines its position on one of
+the displayed segment types, and the index then determines its
+tag. At the internal path vertices, either endpoint and the
+fixed shift identify $P$ once the tag and payload are known.
+At an interpolated site on the middle segment the horizontal
+payload is $h x+i(y-x)$ in $\Gamma$, for some $0\le i\le h$.
+It determines $x$ since $h$ is a unit for large $N$.
+On the first and last segments the payloads are simply $hA(x)$
+or $hA(y)$. These observations prove injectivity, remembering
+that an original vertex is listed just once.
+
+At a constant header the indices in any progression must be
+constant by the progression-free tag set. The payloads there
+are free by the same argument as for a fixed header in the
+torus construction. Explicitly on the middle segment the
+horizontal equation forces a modular progression of both sources
+and targets, since the shift is fixed. A nonconstant consecutive
+triple has positive rounded-height defects on both sides.
+Their combination with nonnegative coefficients $h-i,i$
+cannot vanish. On the other segments one uses directly that
+$A(Y')$ is free. At an assignment vertex the index is always zero
+and the same freeness applies.
+
+On a full first or last segment, linearity of the index from
+zero to $h u_P$ fixes a common tag away from the assignment
+endpoint. Freeness of the payloads forces all the same source
+or all the same target, so the segment is the indicated one.
+For the middle segment the progression-free tags force a common
+tag. The last step of the torus proof applies verbatim for
+nonzero shifts. In detail, writing $x_i$ for the sources and
+$w_i=H(x_i+(y-x))-H(x_i)$, one has modular progressions of the
+sources and targets and an ordinary progression of the heights
+$hH(x_i)+i w_i$. The coarse bin makes the successive defects of
+the unrounded source small enough for the local quadratic identity
+at source and target. Their defects therefore agree before
+rounding. This gives $|w_{i-1}+w_{i+1}-2w_i|<4$, which forces zero
+by the common residue modulo eight. The common color forces
+all $w_i$ equal, hence all $x_i$ equal by positive rounded
+defect. For a zero shift all increments are already zero.
+Thus only the indicated progressions occur. Reading them in
+increasing integer order goes forward on the first and middle
+segments and backward on the last, by the order of the header
+coordinates, independently of $b,b'$.
+
+Let $V_0,V_1$ correspond to right-hand sides $0,c$ respectively.
+Equations \eqref{sd:gap} and \eqref{sd:size} follow from
+\eqref{sd:alpha} and the ambient cardinality argument of the torus
+proof, including its larger free grid with the same dimension.
+The additional fixed constants in $C_k$ do not affect that
+little-oh bound.
+
+
+\subsection{Equality on all small induced configurations}
+
+Take $\tau=a/(256C_k)$, $t=\lfloor\tau s\rfloor$.
+For large $n$ we have $2t\le\ell/16$.
+Assign support $\{x\}$ to each original site $(x,b)$ and
+support $\{x,y\}$ to every private site belonging to a path
+from $(x,b)$ to $(y,b')$, allowing $x=y$. For any $T\subseteq Y'$
+with $|T|\le2t$, the edges of $G[T]$ number at most $1.02|T|$
+and their equations are linearly independent by
+\eqref{sd:expand}. Thus one can solve $A_e f=c_e$ on this graph.
+The bijection $(x,b)\mapsto(x,b+f_x)$ takes the $0$ graph
+to the $c$ graph on these blocks, preserving all adjacencies and
+non-adjacencies there. Extend it to the private sites of every
+ordered pair by keeping all path positions unchanged. This is an
+isomorphism between the relations restricted to sites supported
+in $T$, preserving each support and the increasing order on
+every progression.
+
+Now count $j$-subsets for $j\le t$ by the \emph{union} of their
+supports. This union has size at most $2t$, and for each exact
+union $T$ the displayed isomorphism preserves the type of every
+induced relation. Summing proves the equality of induced counts.
+The maps for different $T$ need not be chosen compatibly for
+this assertion.
+
+\subsection{Consistent distributions and the moment matrix}
+
+The following construction does give compatibility for the
+relaxation on $V_1$. For $|T|\le2t$ let $\mathcal R_T$ consist
+of the rows
+\[
+  A_F,\qquad |F|\le\ell,\quad \operatorname{supp}(A_F)\subseteq T.
+\]
+Each such $F$ has $|F|\le4|T|\le\ell/4$ by \eqref{sd:expand}.
+The representation is unique, since a symmetric difference of
+two representatives of the same row has size at most $\ell$
+and gives zero. Also $\mathcal R_T$ is a subspace, since sums
+can be represented by symmetric differences still of size at most
+$\ell$. On it the map
+$\beta(A_F)=\sum_{e\in F}c_e$ is well-defined and linear.
+If $T'\subseteq T$, the rows in $\mathcal R_T$ supported on
+$T'$ are exactly $\mathcal R_{T'}$.
+
+Let $\mu_T$ be uniform on those assignments $b_T$ on $T$
+satisfying $A b_T=\beta(A)$ for every $A\in\mathcal R_T$.
+Here and below rows supported on $T$ are evaluated only on those
+blocks. Such assignments exist by extending the linear functional
+from a basis. Every edge equation internal to $T$ holds.
+For the binary characters $\chi_A(b)=(-1)^{A b}$ supported
+on $T$,
+\begin{equation}\label{sd:char}
+ \mathbb E_{\mu_T}\chi_A=
+ \begin{cases}
+ (-1)^{\beta(A)} & A\in\mathcal R_T,\\
+ 0 & \text{otherwise}.
+ \end{cases}
+\end{equation}
+Indeed outside $\mathcal R_T$ there is a translation preserving
+all its equations and flipping the character. The right side
+depends only on the row, not on the chosen $T$ containing its
+support. Since these characters are a basis for functions on a
+binary vector space, the distributions are consistent.
+
+For every collection of at most $t$ integer sites, draw this
+assignment on the union of their supports. Treat the original
+site $(x,b)$ as selected exactly when its label equals the drawn
+value at $x$. Select every private interior site of every
+progression. On a path select exactly one of $B_P,C_P$, choosing
+$C_P$ if the first endpoint is selected and $B_P$ otherwise.
+Both original endpoints cannot be selected together, since their
+adjacency means incompatible labels. Consequently this rule never
+selects a full progression. Every output bit is a function of the
+assignment on its specified support. Its local distributions are
+consistent under restrictions, and the expected total is
+$n'+(3k-5)R$ by summing the $q$ exclusive indicators at each block
+and the fixed contributions of each path.
+
+To verify \eqref{sd:psd}, consider all characters supported on
+at most $t$ blocks. Relate $A$ and $A'$ if
+$A+A'=A_F$ for a representative of size at most $\ell$.
+Each representative arising from a related pair has size at
+most $\ell/4$ since the union support has size at most $2t$.
+Thus this is an equivalence relation. In a transitive step the
+two representatives can be added with size at most $\ell$,
+and the signs $(-1)^{\beta}$ multiply. The matrix on characters
+with entries given by \eqref{sd:char} for $A+A'$ is therefore
+a direct sum of rank-one sign Gram matrices, hence positive
+semidefinite. For each set of at most $\lfloor t/2\rfloor$
+integer sites, the indicator of their simultaneous selection is a
+function of at most $t$ blocks. Expand it in the character basis.
+Products of two such functions use at most $2t$ blocks, so
+their expectations are exactly the bilinear pairings of those
+coefficient vectors in the character Gram matrix. This proves
+\eqref{sd:psd}, with no need for a global law.
+
+Finally $P_t$ itself is at most $n'+(3k-5)R$ on both examples.
+Use one rank test per block on its $q$ assignment sites and all
+private sites of the ordered paths \emph{within} that block.
+By the same path count their rank is $1+(3k-5)q(q-1)$.
+For every remaining path test just its $3k-4$ private sites,
+of rank $3k-5$ by their middle progression. These sets partition
+the sites and have bounded size, hence at most $t$ eventually.
+This also proves the equality of both relaxations asserted
+above. Since the order can be reduced to any $t'$ between the
+largest such local test size and $t$, the equalities persist
+throughout that range.
+
+
+\subsection{Arbitrarily many sites arranged in small bags}
+
+The agreement extends to certain statistics involving an unbounded
+number of sites. Allow any finite system of tests on variables
+taking values in the integer set, each test being equality,
+membership of an ordered tuple in the progression relation, or the
+negation of such a test. Suppose there is a tree with bags of at
+most $t$ variables covering all variables, such that the bags of
+each variable form a connected subtree and each test lies inside
+one bag. Then the number of assignments passing every test is
+identical on $V_0,V_1$. There is no bound on the number of bags.
+This is a direct version of a local isomorphism argument. Related
+methods for graphs include the construction of Cai, F\"urer and
+Immerman (Combinatorica 12, 1992, 389--410) and the connection
+with bounded-treewidth homomorphism counts in Dell, Grohe and
+Rattan (\texttt{arXiv:1802.08876}).
+
+Indeed call two tuples of length at most $t$ related if a
+support-preserving isomorphism induced by a translation in the
+support of $\mu_T$ carries one to the other, where $T$ is the
+union of supports. Related tuples remain related on restriction.
+Given a related pair of length less than $t$, fix a witnessing
+translation. For each possible support $U$ of one more site, extend
+the translation to an element in the support of $\mu_{T\cup U}$.
+This is possible by consistency, since $|T\cup U|\le2t$.
+Use this extended map on the sites having support exactly $U$.
+Combining over $U$ gives a bijection of the two whole integer
+sets under which \emph{every} one-site extension of the first tuple
+is related to the corresponding extension of the second tuple.
+Equalities, progressions and their negations on the two tuples
+agree by construction.
+
+Root the tree, placing each test at one bag containing it.
+For each bag fix values of the variables shared with its parent.
+We claim that related choices of these values have the same number
+of extensions satisfying the tests in the subtree. Extend to all
+variables of the current bag one at a time, using the bijections
+above. This matches the assignments on the bag preserving its tests.
+For a matched choice the factors from each child subtree are
+equal by induction. They multiply because the variables outside
+the bag involved in different subtrees are disjoint by the
+connectedness condition. Summation proves the claim, beginning
+at the leaves. At the root the choices of shared values are empty,
+which gives the conclusion.
+
+For the same reason every first-order sentence with counting
+quantifiers using at most $t$ variable names has the same truth
+value on the two relations. Induct on formulas, using the one-site
+bijection to compare the counts of possible values at a quantified
+variable after temporarily forgetting that variable. These
+statements allow tests of the progression relation alone and
+equality. An algorithm supplied with the actual integer labels
+has other information.
+

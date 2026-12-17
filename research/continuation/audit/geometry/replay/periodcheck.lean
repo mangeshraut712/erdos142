@@ -1,0 +1,26 @@
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Data.Fintype.Prod
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Data.Finset.Card
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+#check Finset.card_sdiff_add_card_eq_card
+#check Finset.card_union_add_card_sdiff
+#check Finset.card_union_of_disjoint
+#check Finset.card_union_le
+#check Finset.card_union_add_card_inter
+#check Finset.card_le_card
+#check Finset.subset_union_left
+#check Finset.sdiff_union_self_eq_union
+#check Finset.union_sdiff_self_eq_union
+#check Finset.disjoint_sdiff
+#check Fintype.sum_prod_type
+#check Fintype.card_prod
+#check Fintype.card_pos
+#check Nat.le_of_mul_le_mul_right
+#check Fintype.sum_congr
+#check Finset.sum_boole
+#check List.Vector
+#check Fintype.sum_equiv
+example (α : Type*) [Fintype α] : True := by trivial

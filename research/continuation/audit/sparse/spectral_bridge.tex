@@ -1,0 +1,252 @@
+% Private fragment following spectrum_energy.tex.
+\section{Conditioning a sum of large frequencies}
+\label{sec:spectral-bridge}
+
+The fourth moment estimate can be applied with one factor
+supported on a much lower spectral level than the input.
+Conditioning independent frequencies on a single event gives an
+asymmetric recurrence with an arbitrarily large number of
+summands.
+
+Use the laws, $J$, and dual group $\Omega$ of
+Theorem~\ref{se:main}, with probability Haar measure denoted
+by $d\xi$. Write
+\[
+ \Gamma_a=\{\xi:|\widehat\mu(\xi)|\ge e^{-a}\},\qquad
+ m(a)=\log(N|\Gamma_a|),\qquad
+ T_j=2^{j(j+1)/2},\quad B_j=(j+1)2^j\quad(j\ge0).
+\]
+Here the bars on $\Gamma_a$ denote Haar measure. Use
+$m(a)=-\infty$ for a null level. For $x\ge0$ put
+\[
+ j(x)=\min\{j\ge0:T_j\ge x\},\qquad
+ {\cal B}(x)=B_{j(x)}.
+\]
+In particular
+\begin{equation}\label{sb:order}
+ {\cal B}(x)\ll (1+\sqrt{\log^+x})\,
+                   \exp\left(\sqrt{2\log 2\,\log^+x}\right)
+\end{equation}
+with $\log^+0=0$.
+
+\begin{theorem}\label{sb:main}
+For every integer $j\ge0$ and real $a\ge0$,
+\begin{equation}\label{sb:all}
+       m(a)\le C_k\left(J+B_j a+2^j L/T_j\right).
+\end{equation}
+Consequently for $a>0$,
+\begin{equation}\label{sb:spec}
+          m(a)\le C_k'\big(J+a\,{\cal B}(L/a)\big)
+\end{equation}
+and $m(0)\le C_kJ$. For sums of possibly different laws
+$\mu_i$ in these classes with common bound $J$,
+\begin{equation}\label{sb:mom}
+ \log\big(N\|\mu_1*\cdots *\mu_s\|_2^2\big)
+       \le C_k''(J+2^j L/T_j)
+          \qquad (s\ge C_k'' B_j).
+\end{equation}
+All these estimates hold in both ambient groups.
+\end{theorem}
+
+\begin{proof}
+In \eqref{se:weighted} take
+$h_v(\xi)=|f(\xi)g(\xi-v)|$ where $f$ is supported on
+$\Gamma_b$ and $g$ is unrestricted. For bounded measurable
+functions use $w(d)=\int |g(u+d)g(u)|^2\,du+\epsilon$ as
+in \eqref{se:restriction}. The integral over $v$ of the
+quotient is now at most $|f(\xi)|^2|f(\eta)|^2$.
+Thus
+\begin{equation}\label{sb:op}
+   N\int_\Omega
+      \left(\int_\Omega |f(\xi)g(\xi-v)|\,d\xi\right)^4dv
+       \le \exp(C_k(J+b))\|f\|_2^4\|g\|_2^4 .
+\end{equation}
+No symmetry of $g$ or lower bound on its support is needed.
+
+\paragraph{A comparison involving mutual information.}
+For a random variable $Y$ with bounded density $p_Y$ on
+$\Omega$, write
+\[
+       h(Y)=-\int p_Y\log p_Y,\qquad h_N(Y)=\log N+h(Y).
+\]
+For joint laws use product Haar as reference. The relative
+entropy definition of mutual information is unchanged.
+When $P$ is finite, $h_N$ is ordinary Shannon entropy plus
+$\log(N/P)$. All joint densities used below are bounded.
+For bounded densities on the compact probability spaces the
+entropy integrals are finite even when the densities vanish.
+
+Let $(U,X)$ have a bounded joint density, write $V=U-X$,
+and suppose $U$ is supported in $\Gamma_b$. We claim
+\begin{equation}\label{sb:info}
+      h_N(X)\le C_k(J+b)+2I(U;X)+2I(V;X).
+\end{equation}
+Set $f=\sqrt{p_U}$, $g=\sqrt{p_V}$ and
+$A(x)=\int f(u)g(u-x)\,du$. Both functions have norm one
+in $L^2$. For almost every $x$ under the law of $X$, Jensen
+under the conditional law of $U$ at $x$ gives
+\[
+  2\log A(x)\ge
+        -D(p_{U\mid x}\Vert p_U)-D(p_{V\mid x}\Vert p_V).
+\]
+To check this, insert the density $p_{U\mid x}(u)$ and apply
+the logarithm to the conditional mean of
+$f(u)g(u-x)/p_{U\mid x}(u)$ on its positive support.
+Omitting the complement can only reduce $A(x)$.
+The conditional density of $V$ is the translate given by $p_{V\mid x}(u-x)=p_{U\mid x}(u)$.
+The two averaged divergences are finite. Finally
+\[
+      h(X)+4\mathbb E\log A(X)\le\log\int A(x)^4\,dx
+\]
+by Jensen applied to $A(X)^4/p_X(X)$. This and \eqref{sb:op}
+give \eqref{sb:info}.
+
+\paragraph{The conditioning event.}
+Assume $|\Gamma_a|>0$ and $a>0$. Fix any positive even
+integer $t$ and $\epsilon>0$. Start with independent
+$X_1,\ldots,X_t$ uniform on $\Gamma_a$, and put $U=\sum_i X_i$.
+Let $b=(1+\epsilon)ta$. Then the event $U\in\Gamma_b$ has
+probability at least
+\begin{equation}\label{sb:event}
+           e^{-ta}\frac{\epsilon}{1+\epsilon}.
+\end{equation}
+In fact choose phases $c_\xi$ as for \eqref{se:weighted} and
+define
+\[
+ F(x)=|\Gamma_a|^{-1}\int_{\Gamma_a} c_\xi e(x\xi)\,d\xi .
+\]
+Its $\mu$-mean is at least $e^{-a}$. Jensen gives
+$\mathbb E_\mu |F|^t\ge e^{-ta}$. Expanding the $t/2$
+factors and their conjugates, then using the triangle
+inequality, bounds this by $\mathbb E|\widehat\mu(U)|$.
+Here the last $t/2$ frequencies may be reflected because
+$\Gamma_a$ is symmetric. The event probability is therefore
+at least
+\[
+       \frac{e^{-ta}-e^{-b}}{1-e^{-b}}
+       =e^{-ta}\frac{1-e^{-\epsilon ta}}{1-e^{-(1+\epsilon)ta}} .
+\]
+Concavity of $1-e^{-y}$ proves \eqref{sb:event}.
+
+Condition all the variables on this event. They are now
+exchangeable with relative entropy
+\[
+       D\le ta+\log(1+1/\epsilon)
+\]
+from the original product, and
+$h(X_1,\ldots,X_t)=t\log|\Gamma_a|-D$.
+Write $X=X_t$, $V=\sum_{i<t}X_i$, so $V=U-X$.
+All necessary pairs, including $(U,X)$, have bounded
+densities because $t\ge2$, the original product density is
+bounded and the event has positive probability.
+Subadditivity and the support give
+\begin{equation}\label{sb:entropy}
+ m(a)-D/t\le h_N(X)\le m(a),\qquad
+ I(V;X)\le I((X_i)_{i<t};X)\le D.
+\end{equation}
+The map from the full vector to
+$(X_1,\ldots,X_{t-1},U)$ preserves product Haar measure.
+Conditional subadditivity and exchangeability give
+\[
+ \begin{split}
+ (t-1)I(U;X)
+   &\le (t-1)h(X)-h(X_1,\ldots,X_t)+h(U)\\
+   &\le m(b)-m(a)+D .
+ \end{split}
+\]
+The omitted coordinate avoids any appeal to the entropy of
+a point in the continuous group. Inserting these inequalities
+into \eqref{sb:info} yields, uniformly for $0<\epsilon\le1$,
+\begin{equation}\label{sb:rec}
+ m(a)\le\frac{2}{t+1}m((1+\epsilon)ta)
+     +C_k'\left(J+ta+\log(1+1/\epsilon)\right).
+\end{equation}
+For $a=0$ with positive measure the conditioning event
+$|\widehat\mu(U)|=1$ has probability one by the same Jensen
+bound. In this case \eqref{sb:info} and \eqref{sb:entropy}
+directly give $m(0)\ll_k J$ since $U\in\Gamma_0$ and the
+mutual informations vanish. Alternatively one may pass down
+to zero from \eqref{sb:all}.
+
+\paragraph{Iterating with decreasing even arities.}
+Fix $j\ge1$. At step $i=1,\ldots,j$ choose
+\[
+ t_i=2^{j-i+1},\quad \epsilon_i=i^{-2},\quad
+ a_0=a,\quad a_i=(1+\epsilon_i)t_i a_{i-1},\quad
+ P_i=\prod_{l=1}^i t_l,\quad
+ Q_i=\prod_{l=1}^i \frac{2}{t_l+1}.
+\]
+Set $P_0=Q_0=1$. We have $a_i\le C P_i a$ since
+$\prod(1+i^{-2})$ is bounded, and
+$Q_i\le\min((2/3)^i,2^i/P_i)$.
+Iterating \eqref{sb:rec}, the terms in
+$J+\log(1+i^2)$ contribute $O_k(J)$.
+The other costs satisfy
+\[
+     \sum_{i=1}^j Q_{i-1}t_i a_{i-1}
+       \le C a\sum_{i=1}^j2^{i-1}t_i=C a j2^j .
+\]
+By the atom bound on $\mu$ and Parseval,
+$m(a_j)\le L+J+2a_j$. As $P_j=T_j$, the final term is at
+most $2^jL/T_j+J+O(2^j a)$. This proves \eqref{sb:all}
+for $a>0$, including the case of a null starting level and
+the case $j=0$ by Parseval. Choosing $j=j(L/a)$ proves
+\eqref{sb:spec}, and \eqref{sb:order} follows from
+$j(x)\le1+\sqrt{2\log^+x/\log 2}$.
+
+\paragraph{Moments.}
+For a single law, nonnegative integration gives
+\[
+ N\int |\widehat\mu|^{2s}=
+           2s\int_0^\infty e^{-2sa}N|\Gamma_a|\,da .
+\]
+Using \eqref{sb:all} at fixed $j$ shows this is at most
+$2\exp(C_k(J+2^j L/T_j))$ whenever $s\ge C_k B_j$.
+Apply H\"older in the Fourier variables for different laws.
+Finite mixtures suffice throughout because the starting
+physical bound on a set of mass at least $e^{-b}/2$ holds
+also for countable mixtures by taking a component giving mass
+at least $e^{-b}/4$. One may also approximate in total
+variation, with the superlevels treated by an arbitrarily
+small lowering of their thresholds. This proves
+\eqref{sb:mom}.
+\end{proof}
+
+\paragraph{Relative pointwise errors.}
+For a maximum free set on the cycle $P=2N+1$ one has
+\[
+        \max_z|P\mu^{*s}(z)-1|\le e^{-c_ks}
+            \qquad(s\ge C_k{\cal B}(1+L)).
+\]
+The same holds with constants depending also on $\kappa$
+under the stronger size hypothesis of \eqref{pf:mix}, and
+for the mixtures and heterogeneous variants allowed there.
+Indeed use $j=j(1+L)+1$. Then $2^jL/T_j\le1$,
+$B_j\le4{\cal B}(1+L)$. Apply \eqref{sb:mom} to one part
+of the Fourier inversion as in Section~\ref{pf:sec}, using
+the character gap on the remaining factors. In the prime
+setting under the hypotheses of \eqref{smx:full}, this gives
+\[
+        \max_z|P\mu^{*s}(z)-1|\le \exp(-s e^{-C_kJ})
+        \qquad
+        \left(s\ge C_k{\cal B}(1+L)+\exp(C_kJ)\right)
+\]
+after increasing $C_k$.
+
+\paragraph{Mixed collisions.}
+With the notation of \eqref{smx:asym}, for $R\ge C_kJ$
+one has
+\begin{equation}\label{sb:asym}
+           \frac{E(Y,B)}{n^2 b'}
+               \le \exp\left(-\frac{c_k R}{{\cal B}(L/R)}\right).
+\end{equation}
+In fact with $j=j(L/R)+h$, where $h$ is sufficiently large
+and fixed in terms of $k$, one has
+$2^j L/T_j\le 2^{-h(h-1)/2}R$.
+Choose $s=\lceil C_k'' B_j\rceil\ll_k{\cal B}(L/R)$.
+For the uniform law on $Y$, \eqref{sb:mom} is then at most
+$R/2$ by the choice of $h,C_k$. Applying the Jensen argument
+for \eqref{smx:asym} gives \eqref{sb:asym}. All these conclusions
+concern convolution powers or collisions. They do not count
+progressions in $Y$.
+

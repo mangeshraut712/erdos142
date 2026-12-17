@@ -1,0 +1,27 @@
+WeightedCuts.lean:43:17: error: unexpected token '\'; expected ':=' or '|'
+WeightedCuts.lean:43:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  SDiff (Type u_1)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+WeightedCuts.lean:43:7: error: Missing cases:
+WeightedCuts.lean:30:35: error: unsolved goals
+α : Type u_1
+inst✝ : DecidableEq α
+E : Finset (Finset α)
+u : α → ℚ
+a : ℚ
+W S C : Finset α
+ne : ∅ ∉ E
+sub : S ⊆ W
+an : 0 ≤ a
+localRank : ∑ x ∈ S, u x ≤ ↑(rank E S)
+csub : C ⊆ W \ S
+drop : weightedScore E u a (W \ (S ∪ C)) < weightedScore E u a W
+hc : Covers E W S C
+nc : S ⊆ W \ C
+cut : Covers E (W \ C) S ∅
+eq : sorry
+⊢ a * ↑(rank E S) < ∑ x ∈ C, u x
+'LocalCuts.weighted_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalCuts.weighted_boundary' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LocalCuts.weighted_critical' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

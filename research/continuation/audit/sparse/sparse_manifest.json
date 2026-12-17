@@ -1,0 +1,816 @@
+{
+  "bundles": {
+    "base": [
+      "extension",
+      "scaled",
+      "localization",
+      "rigidity",
+      "countermodels",
+      "indistinguishable",
+      "cut_equivalence",
+      "adaptive_cuts"
+    ],
+    "pressure": [
+      "sparse_pressure",
+      "sharp_pressure",
+      "greedy_entropy",
+      "greedy_global",
+      "fractional_entropy",
+      "critical_limit",
+      "soft_greedy"
+    ],
+    "profile": [
+      "power_budget",
+      "flat_budget",
+      "profile_sharpen",
+      "profile_obstruction",
+      "profile_lift",
+      "profile_general"
+    ],
+    "scaling": [
+      "interval_boxes",
+      "circle_chain",
+      "interval_scale",
+      "polynomial_chain",
+      "large_k_degree",
+      "large_k_containers",
+      "large_k_pressure"
+    ],
+    "intervals": [
+      "interval_defects",
+      "interval_compression",
+      "interval_growth",
+      "three_errors",
+      "two_errors",
+      "strict_seven",
+      "strict_endpoint",
+      "near_union",
+      "thin_sums"
+    ],
+    "contact": [
+      "critical_lift",
+      "critical_cover",
+      "contact_defects",
+      "angular_defects",
+      "binary_contact",
+      "small_angle"
+    ],
+    "spectra": [
+      "step_sharpness",
+      "tag_increment",
+      "intercept_entropy",
+      "variance_growth",
+      "conditional_entropy",
+      "dependent_growth",
+      "tilted_entropy",
+      "difference_obstruction",
+      "spectrum_energy",
+      "spectral_bridge"
+    ],
+    "moments": [
+      "dual_powers"
+    ],
+    "shift": [
+      "arithmetic_gap",
+      "shift_gap",
+      "kernel_transfer"
+    ],
+    "geometry": [
+      "paraboloid_spread",
+      "paraboloid_profile",
+      "finite_pl",
+      "spread_gap",
+      "horizontal_gap",
+      "local_transport",
+      "local_spread",
+      "fiber_spread",
+      "fiber_profile",
+      "conditional_profile",
+      "frozen_profile",
+      "rankin_grid",
+      "rankin_profile",
+      "rankin_induced",
+      "chart_induced"
+    ]
+  },
+  "volumes": {
+    "counts": [
+      {
+        "file": "../../SPARSE_COUNTING.tex",
+        "sha256": "1c12c73d781865ed5eeb520d913d4304aa592556286b466455fe24dc539cda47",
+        "explicit_inputs": []
+      },
+      {
+        "file": "../../EXCEPTIONAL_DROPS.tex",
+        "sha256": "b80eee8de3c625b7397b9f7e695f264cef62cf01ea3523ff4a9a3add00a1040d",
+        "explicit_inputs": [
+          "../../SPARSE_COUNTING"
+        ]
+      },
+      {
+        "file": "extension.tex",
+        "sha256": "500846bccf32d09a6ba2db1f3755b4124681062246fd64171953449cdf550646",
+        "explicit_inputs": []
+      },
+      {
+        "file": "scaled.tex",
+        "sha256": "c44e7c403742814729a954198fb325c7cc019414ab4b09872d3ccd3ccc090e8e",
+        "explicit_inputs": []
+      },
+      {
+        "file": "localization.tex",
+        "sha256": "6de29a59075f9842aa0179384bc2c6b8657f3d7b94c2b849fc7798520e27cc0d",
+        "explicit_inputs": []
+      },
+      {
+        "file": "rigidity.tex",
+        "sha256": "54afe51d2bd6bcaa1990d1f60eb2778ebbf2a701e929aaeee42c92bb56900db5",
+        "explicit_inputs": []
+      },
+      {
+        "file": "countermodels.tex",
+        "sha256": "1c621279e7cd4f479b6261772c5e5e9febba8de62bdbf589ddab8ef05624252e",
+        "explicit_inputs": []
+      },
+      {
+        "file": "indistinguishable.tex",
+        "sha256": "c09c3c461bf704bd195df41f5a9ca58978d35cae5df25aca19f7cdba015dca44",
+        "explicit_inputs": []
+      },
+      {
+        "file": "cut_equivalence.tex",
+        "sha256": "c366a46677ba25ea52a97d30b0699da99d0bdbbe9e8089df5bcd4e590606cf95",
+        "explicit_inputs": [
+          "indistinguishable"
+        ]
+      },
+      {
+        "file": "adaptive_cuts.tex",
+        "sha256": "d8c5e4515f43264bfb676ce4d1065ff419935640cd62f7126cb157680e2f4ad7",
+        "explicit_inputs": [
+          "../../EXCEPTIONAL_DROPS",
+          "../../SPARSE_COUNTING",
+          "cut_equivalence"
+        ]
+      },
+      {
+        "file": "sparse_pressure.tex",
+        "sha256": "3b24233bf6b29263c18eb9adbd7e30e49d48daed0c3f4634fe40724ffd7266bb",
+        "explicit_inputs": []
+      },
+      {
+        "file": "sharp_pressure.tex",
+        "sha256": "b4537087092b1151930a02e3d476844c191ffd85061da15489aa91ad1823d516",
+        "explicit_inputs": [
+          "sparse_pressure"
+        ]
+      },
+      {
+        "file": "greedy_entropy.tex",
+        "sha256": "fca300f1403b5c2b63af54073d8f79461acc74589cbc04a5abc33cadde26f987",
+        "explicit_inputs": []
+      },
+      {
+        "file": "greedy_global.tex",
+        "sha256": "7113e0e3d3055e8fba6bed03139c32ae14c2e9e52ad1ac13f7bb7a437da36ad5",
+        "explicit_inputs": [
+          "greedy_entropy"
+        ]
+      },
+      {
+        "file": "fractional_entropy.tex",
+        "sha256": "7bfbb3272812d348cfd661f43d9335a8fc78c3d9702cf398282a55ea7ab25216",
+        "explicit_inputs": [
+          "greedy_global"
+        ]
+      },
+      {
+        "file": "critical_limit.tex",
+        "sha256": "24842a9abb15acd967a9f39797e91c635d76346d499aeb82b9a0c5457e7a10cb",
+        "explicit_inputs": []
+      },
+      {
+        "file": "soft_greedy.tex",
+        "sha256": "3e178b28506106ed242426e373a82cf89e19b1f7d6fa7699195645f3c60c0ec2",
+        "explicit_inputs": [
+          "greedy_entropy"
+        ]
+      },
+      {
+        "file": "../../MATCHING_COUNT.tex",
+        "sha256": "317220b711c640ee5c2cee24febe03960b573219ee9b04b50055c8dcc444cac8",
+        "explicit_inputs": [
+          "../../SPARSE_COUNTING",
+          "fractional_entropy",
+          "greedy_global"
+        ]
+      },
+      {
+        "file": "../../ENTROPY_SCALES.tex",
+        "sha256": "36191b7cd9a1a2b3f7c63008f64c20c34a3e1e735cb6b41380f9b1eb1940a443",
+        "explicit_inputs": [
+          "../../MATCHING_COUNT",
+          "../../SPARSE_COUNTING",
+          "greedy_global"
+        ]
+      },
+      {
+        "file": "../../QUADRATIC_TEST.tex",
+        "sha256": "d2e12ef46f2703ff89fc42e0b9eef0d73e994c10a62f454ec8c46b73151fa6c5",
+        "explicit_inputs": [
+          "../../MATCHING_COUNT"
+        ]
+      },
+      {
+        "file": "../../UNWEIGHTED_PROFILE.tex",
+        "sha256": "50bc16300492f43ff2437439d1d00e2aeca14be9b6e5851c913dbce94da3a428",
+        "explicit_inputs": [
+          "../../ENTROPY_SCALES",
+          "../../MATCHING_COUNT",
+          "../../QUADRATIC_TEST",
+          "countermodels",
+          "greedy_entropy",
+          "greedy_global"
+        ]
+      },
+      {
+        "file": "../../SAMPLE_OPTIMIZER.tex",
+        "sha256": "e5b201e29ed56f8d58e451a53b329e479211857fa612c400ccd9567f8dad9f5c",
+        "explicit_inputs": [
+          "../../QUADRATIC_TEST",
+          "../../SPARSE_COUNTING",
+          "../../UNWEIGHTED_PROFILE"
+        ]
+      },
+      {
+        "file": "power_budget.tex",
+        "sha256": "3f597adbce014cf35b7d95b30ece2d2f160ea57795857809a43b89a45cfc685b",
+        "explicit_inputs": []
+      },
+      {
+        "file": "flat_budget.tex",
+        "sha256": "5eed1d18ef2f5ff7c89f7c4d9e811cebaa0292aa8961ec585771b789ae094d1c",
+        "explicit_inputs": []
+      },
+      {
+        "file": "profile_sharpen.tex",
+        "sha256": "66ed1c4dcb26d74dc222ca1307b6914f154c47ca0b6aa7267e5e81569532f525",
+        "explicit_inputs": []
+      },
+      {
+        "file": "profile_obstruction.tex",
+        "sha256": "e27a7c47fdfa557092d72541b8c69866e8ca899f8af9c12dcffdccb3f6aeb81e",
+        "explicit_inputs": []
+      },
+      {
+        "file": "profile_lift.tex",
+        "sha256": "91528ca6debb0580fba5ac34c2f148c58b77a1457a17a24201ef3723d747ebe9",
+        "explicit_inputs": [
+          "profile_obstruction"
+        ]
+      },
+      {
+        "file": "profile_general.tex",
+        "sha256": "4c53c91118930f7c61ee4369c8ecdd3fbabe1bafffaad122948235185301f0ae",
+        "explicit_inputs": [
+          "profile_lift",
+          "profile_obstruction"
+        ]
+      },
+      {
+        "file": "interval_boxes.tex",
+        "sha256": "ab59157fa549e7546b9e6c7f93f4a81d6ad61544e4a3d8b1b2107f36b8af585d",
+        "explicit_inputs": []
+      },
+      {
+        "file": "circle_chain.tex",
+        "sha256": "924f3772c860bfa73e2ce312d631511238f123d3ba7f511ff194ecdeaa37201b",
+        "explicit_inputs": []
+      },
+      {
+        "file": "interval_scale.tex",
+        "sha256": "39ed12444483a3e1e14f5fd75067594758c7fe7467ab57254f22527d59c4b5f7",
+        "explicit_inputs": [
+          "circle_chain"
+        ]
+      },
+      {
+        "file": "polynomial_chain.tex",
+        "sha256": "cff070e28a8307982173024c9dce9685b370f88ff19b41951bdc17b864690399",
+        "explicit_inputs": []
+      },
+      {
+        "file": "large_k_degree.tex",
+        "sha256": "e97f5f9abc2bd334b5c1d11e9b4c71e094b6a2041621284de6add52ba8038d95",
+        "explicit_inputs": [
+          "circle_chain",
+          "interval_scale"
+        ]
+      },
+      {
+        "file": "large_k_containers.tex",
+        "sha256": "30ac1e0aa39e1abb6f4b20ea47ae5f97a17cfbcd94df60d842e54c59e4bb6438",
+        "explicit_inputs": [
+          "large_k_degree"
+        ]
+      },
+      {
+        "file": "large_k_pressure.tex",
+        "sha256": "f1a7c404293f686cf9db47868ec281ee4f6a7a89119cff9b6fef744f8a641197",
+        "explicit_inputs": [
+          "large_k_containers",
+          "large_k_degree"
+        ]
+      }
+    ],
+    "intervals": [
+      {
+        "file": "extension.tex",
+        "sha256": "500846bccf32d09a6ba2db1f3755b4124681062246fd64171953449cdf550646",
+        "explicit_inputs": []
+      },
+      {
+        "file": "interval_defects.tex",
+        "sha256": "7533c81d06f2721e3f1c9ffc6daaa509837a15e4377a22fca7f81e594835b0c9",
+        "explicit_inputs": []
+      },
+      {
+        "file": "interval_compression.tex",
+        "sha256": "1735a465b88ae961c1220367943f90347d33e34007c6c35ffb7cebc544dbc0da",
+        "explicit_inputs": []
+      },
+      {
+        "file": "interval_growth.tex",
+        "sha256": "6a81fe8628b592fcac0b6d632993f15472f3aa90ab8ab40bc6f380d645bf8fe1",
+        "explicit_inputs": [
+          "interval_compression"
+        ]
+      },
+      {
+        "file": "three_errors.tex",
+        "sha256": "9e9f7100a33081be53edd07000ed89813f469dc00cd6aa2660d2914356de6210",
+        "explicit_inputs": []
+      },
+      {
+        "file": "two_errors.tex",
+        "sha256": "4760df0fcf8e4f5324b3e99f5944ef312fb0c5843784f2d84c0ef8e549097fea",
+        "explicit_inputs": [
+          "three_errors"
+        ]
+      },
+      {
+        "file": "strict_seven.tex",
+        "sha256": "dff021760bec5ad61f926700475e63f1b19ab0320884a8eecfa66b655ee5d49a",
+        "explicit_inputs": [
+          "interval_growth"
+        ]
+      },
+      {
+        "file": "strict_endpoint.tex",
+        "sha256": "23a6dd737004d9416483b52f0a5ad2eec30835183fbc0d211b20f5afd355a103",
+        "explicit_inputs": [
+          "interval_growth",
+          "strict_seven"
+        ]
+      },
+      {
+        "file": "near_union.tex",
+        "sha256": "ac3ba03c0f114165587a36099a4f5b9547c695dd618bd8aa9da9334d8a7ed373",
+        "explicit_inputs": []
+      },
+      {
+        "file": "thin_sums.tex",
+        "sha256": "27c0335cf104a6b4fafd175fbbe2405c0e2f2551dba10df2a65460dcd5190879",
+        "explicit_inputs": [
+          "near_union"
+        ]
+      },
+      {
+        "file": "critical_lift.tex",
+        "sha256": "eed44f2058ca52d57706e70e19db96590d217a1fcfbc4dee3b576e1b30fd6fcc",
+        "explicit_inputs": [
+          "interval_defects"
+        ]
+      },
+      {
+        "file": "critical_cover.tex",
+        "sha256": "c5046daba75ee52af04e2050f4783a0c686699064e4236bb82d5e9adcd9c4d8c",
+        "explicit_inputs": [
+          "critical_lift"
+        ]
+      },
+      {
+        "file": "contact_defects.tex",
+        "sha256": "60d91ab31350e5f7dabe90f699e74c5a6aad4b78857bf97b22239d9b7c96977e",
+        "explicit_inputs": [
+          "interval_defects"
+        ]
+      },
+      {
+        "file": "angular_defects.tex",
+        "sha256": "d35bb08cdac0b7b2011d24906445910b908692cc0ae094fb25cc1ae9736a97b7",
+        "explicit_inputs": [
+          "contact_defects"
+        ]
+      },
+      {
+        "file": "binary_contact.tex",
+        "sha256": "f8842cd3878a66457bce100881100a9439d60661d94182303efef77b03701151",
+        "explicit_inputs": [
+          "contact_defects"
+        ]
+      },
+      {
+        "file": "small_angle.tex",
+        "sha256": "de849f3b0b450f7459da24fac626eed92eb93a5da1e3d762fb81cd5eb5deadb7",
+        "explicit_inputs": [
+          "contact_defects",
+          "interval_compression"
+        ]
+      }
+    ],
+    "dispersion": [
+      {
+        "file": "../../SPARSE_COUNTING.tex",
+        "sha256": "1c12c73d781865ed5eeb520d913d4304aa592556286b466455fe24dc539cda47",
+        "explicit_inputs": []
+      },
+      {
+        "file": "../../POWER_FLATTENING.tex",
+        "sha256": "e732eac42fa0d0194af734c9f02629b6f8fe063f79a40f194a85331ceffd19ec",
+        "explicit_inputs": []
+      },
+      {
+        "file": "../../MIXING_POWERS.tex",
+        "sha256": "0103a8e932f187efcbef1fdb9b16a44c825b996c737745c653c996b535d963b7",
+        "explicit_inputs": [
+          "../../POWER_FLATTENING"
+        ]
+      },
+      {
+        "file": "../../SPARSE_MIXING.tex",
+        "sha256": "ab1f1faeb5d2a9863dacaaad0e1cf1059509da5ec2d82b7817103f1435bfb8ec",
+        "explicit_inputs": [
+          "../../MIXING_POWERS",
+          "../../POWER_FLATTENING"
+        ]
+      },
+      {
+        "file": "../../AFFINE_CUTS.tex",
+        "sha256": "e1aa0e2e7f8a915b763fdab685a4c0481a38951ea58fd80a8e2262dd1fac87d1",
+        "explicit_inputs": [
+          "../../SPARSE_MIXING"
+        ]
+      },
+      {
+        "file": "step_sharpness.tex",
+        "sha256": "dd524bcd7b81773aca97a4fa113e0ed208ab77230f5e4e1c2956d959a70e7a06",
+        "explicit_inputs": []
+      },
+      {
+        "file": "tag_increment.tex",
+        "sha256": "0bb57b3e98b221a650e3482eb6ca4377387572fa5acf5564da16fcfd2e5595ec",
+        "explicit_inputs": [
+          "step_sharpness"
+        ]
+      },
+      {
+        "file": "intercept_entropy.tex",
+        "sha256": "4669966dd3b6f6f4e3f98fe2a133ae94c631b45b56d6fcc00e5f2720aebe956b",
+        "explicit_inputs": [
+          "../../AFFINE_CUTS",
+          "../../SPARSE_MIXING",
+          "step_sharpness"
+        ]
+      },
+      {
+        "file": "variance_growth.tex",
+        "sha256": "f253e51ed302e089d7a5845509dda126b7d8de5d39d982eff09c224cf8ee2c38",
+        "explicit_inputs": [
+          "intercept_entropy",
+          "step_sharpness"
+        ]
+      },
+      {
+        "file": "conditional_entropy.tex",
+        "sha256": "7c911ff8e7100664810165689262fc979108ea5d54026967ff3d34b05d0a56e3",
+        "explicit_inputs": [
+          "../../MIXING_POWERS",
+          "../../POWER_FLATTENING",
+          "../../SPARSE_MIXING",
+          "variance_growth"
+        ]
+      },
+      {
+        "file": "dependent_growth.tex",
+        "sha256": "54b8d9841f702401d4c3f30639f47154e770aaa0a13a7b0b439d86cf3489c5dc",
+        "explicit_inputs": [
+          "variance_growth"
+        ]
+      },
+      {
+        "file": "tilted_entropy.tex",
+        "sha256": "2a74aef362bdf230cad87f42fa94f57f05e04560a2f4059cbbd983a528aef81c",
+        "explicit_inputs": [
+          "conditional_entropy"
+        ]
+      },
+      {
+        "file": "difference_obstruction.tex",
+        "sha256": "43c6913bc46797fbb29ef63441de16e23b024a47f4d5fa387f761fc4d2cacc01",
+        "explicit_inputs": [
+          "../../POWER_FLATTENING"
+        ]
+      },
+      {
+        "file": "spectrum_energy.tex",
+        "sha256": "3b4355486932ab0bd4bf8f3026109fa3dff02aed5f95a72b11e2b92e4eb4d195",
+        "explicit_inputs": [
+          "../../MIXING_POWERS",
+          "../../SPARSE_MIXING"
+        ]
+      },
+      {
+        "file": "spectral_bridge.tex",
+        "sha256": "85333a8720528431d6441272c4e890f4ea979272d7cd3638cd2f8ea2eea813a6",
+        "explicit_inputs": [
+          "../../POWER_FLATTENING",
+          "../../SPARSE_MIXING",
+          "spectrum_energy"
+        ]
+      },
+      {
+        "file": "../../PAIRED_SPECTRUM.tex",
+        "sha256": "65ae3e19dc5f5fad2fedaadb54159dfbd691913f1cbe26c307ab32e8fe64f139",
+        "explicit_inputs": [
+          "../../POWER_FLATTENING",
+          "../../SPARSE_MIXING",
+          "spectral_bridge",
+          "spectrum_energy"
+        ]
+      },
+      {
+        "file": "dual_powers.tex",
+        "sha256": "0a7c208494e97e1762a94d4a930261e608ca8e5362a0446a6791266b7166a1bd",
+        "explicit_inputs": [
+          "../../PAIRED_SPECTRUM",
+          "../../SPARSE_MIXING",
+          "spectral_bridge",
+          "spectrum_energy"
+        ]
+      },
+      {
+        "file": "arithmetic_gap.tex",
+        "sha256": "d7668dee78fb387aa78bb06872c408ef5000fd951c5562b2298031d0d6f00a91",
+        "explicit_inputs": []
+      },
+      {
+        "file": "shift_gap.tex",
+        "sha256": "e425fe9712bfcdf8852b9686e94d147d4682d94f7d5c42c878ea28afe4e9d12f",
+        "explicit_inputs": []
+      },
+      {
+        "file": "kernel_transfer.tex",
+        "sha256": "b0bf2fcd84b51b5cda6a3d21610ef8b5067d89b84b5b55854906cb2939d7f69c",
+        "explicit_inputs": []
+      },
+      {
+        "file": "../../TORUS_OBSTRUCTION.tex",
+        "sha256": "113f2de9fb68ecd7184a89de1e582ac5e494ea500a92fa01f9cc78802c65ad96",
+        "explicit_inputs": [
+          "../../SPARSE_COUNTING",
+          "kernel_transfer",
+          "shift_gap"
+        ]
+      },
+      {
+        "file": "paraboloid_spread.tex",
+        "sha256": "e68543cd0305ae0357fb693a52ecb0aee88cb7612ab42e4aae6fd80ee2626296",
+        "explicit_inputs": [
+          "../../PAIRED_SPECTRUM",
+          "../../SPARSE_MIXING",
+          "dual_powers"
+        ]
+      },
+      {
+        "file": "paraboloid_profile.tex",
+        "sha256": "03b97a0dacd601f1655ed919d749746fc915348bc76f3ca944278b407b1b64e6",
+        "explicit_inputs": [
+          "paraboloid_spread"
+        ]
+      },
+      {
+        "file": "finite_pl.tex",
+        "sha256": "b8afe88d86a179e85842c0910954d7b956ed3dab2f0e266ad3e58dd8ce3300a8",
+        "explicit_inputs": [
+          "paraboloid_profile"
+        ]
+      },
+      {
+        "file": "spread_gap.tex",
+        "sha256": "1bfb3cc3c4182afd665e2e5cf7c14e889d457f7bef9d7c208fb0f6313a20ceb8",
+        "explicit_inputs": [
+          "../../AFFINE_CUTS",
+          "paraboloid_spread",
+          "shift_gap"
+        ]
+      },
+      {
+        "file": "horizontal_gap.tex",
+        "sha256": "fb01a8edf2187231a4be472025709585ec0cbd68b6b79630da6176edf8116710",
+        "explicit_inputs": [
+          "paraboloid_spread",
+          "shift_gap",
+          "spread_gap"
+        ]
+      },
+      {
+        "file": "local_transport.tex",
+        "sha256": "d13856f2e5cc168861bd55f20dc1311057eb6ad31485b8bb2abb5d789d7d2f4d",
+        "explicit_inputs": [
+          "paraboloid_spread"
+        ]
+      },
+      {
+        "file": "local_spread.tex",
+        "sha256": "80effc53a6551256ea41ff2e58755596895857248f60f0850e49903ab2e165e9",
+        "explicit_inputs": [
+          "horizontal_gap",
+          "kernel_transfer",
+          "local_transport",
+          "paraboloid_spread",
+          "shift_gap",
+          "spread_gap"
+        ]
+      },
+      {
+        "file": "fiber_spread.tex",
+        "sha256": "faf77b1dce41aead3af5433d273e684fb884493faecd46b86c8dad6bccc600cd",
+        "explicit_inputs": [
+          "../../TORUS_OBSTRUCTION",
+          "kernel_transfer",
+          "paraboloid_spread",
+          "shift_gap",
+          "spread_gap"
+        ]
+      },
+      {
+        "file": "fiber_profile.tex",
+        "sha256": "0031600a0b62c097e5399c5ed6e50705410de57e68989d5d54acd164c0bdc725",
+        "explicit_inputs": [
+          "paraboloid_profile",
+          "paraboloid_spread"
+        ]
+      },
+      {
+        "file": "conditional_profile.tex",
+        "sha256": "55839384cb07675c33f251bf9275b2a64a53e57493ba63fd8b5fecce30656796",
+        "explicit_inputs": [
+          "fiber_profile",
+          "paraboloid_profile",
+          "paraboloid_spread"
+        ]
+      },
+      {
+        "file": "frozen_profile.tex",
+        "sha256": "9797249508d49829b23f2c66ea7a8393fd48393589f702ff47ddb2371d65fff4",
+        "explicit_inputs": [
+          "conditional_profile",
+          "fiber_spread",
+          "kernel_transfer",
+          "paraboloid_spread",
+          "spread_gap"
+        ]
+      },
+      {
+        "file": "rankin_grid.tex",
+        "sha256": "13da6a136a980e460992f4d8c89f1ac7764b51101b97b793614e50d9b726dec9",
+        "explicit_inputs": [
+          "../../POWER_FLATTENING",
+          "../../TORUS_OBSTRUCTION",
+          "kernel_transfer"
+        ]
+      },
+      {
+        "file": "rankin_profile.tex",
+        "sha256": "e2054d50ad214def67c7bd040621f55abd45a2e168ed570efd299b4763bb7f41",
+        "explicit_inputs": [
+          "../../POWER_FLATTENING",
+          "../../TORUS_OBSTRUCTION",
+          "conditional_profile",
+          "fiber_profile",
+          "paraboloid_profile"
+        ]
+      },
+      {
+        "file": "rankin_induced.tex",
+        "sha256": "df82bbdc43deeb7eb0deb9333be42f40fdde94ac15116d24274afb6321dcb1fc",
+        "explicit_inputs": [
+          "../../POWER_FLATTENING",
+          "fiber_spread",
+          "frozen_profile",
+          "rankin_grid",
+          "rankin_profile",
+          "spread_gap"
+        ]
+      },
+      {
+        "file": "chart_induced.tex",
+        "sha256": "913edab809cee1ec853a7a1b073038fdf0f87c13efc894e6e1506742ae4863df",
+        "explicit_inputs": [
+          "../../POWER_FLATTENING",
+          "../../TORUS_OBSTRUCTION",
+          "rankin_grid",
+          "rankin_induced"
+        ]
+      }
+    ]
+  },
+  "integration_order": [
+    "../../SPARSE_COUNTING.tex",
+    "../../EXCEPTIONAL_DROPS.tex",
+    "extension.tex",
+    "scaled.tex",
+    "localization.tex",
+    "rigidity.tex",
+    "countermodels.tex",
+    "indistinguishable.tex",
+    "cut_equivalence.tex",
+    "adaptive_cuts.tex",
+    "sparse_pressure.tex",
+    "sharp_pressure.tex",
+    "greedy_entropy.tex",
+    "greedy_global.tex",
+    "fractional_entropy.tex",
+    "critical_limit.tex",
+    "soft_greedy.tex",
+    "../../MATCHING_COUNT.tex",
+    "../../ENTROPY_SCALES.tex",
+    "../../QUADRATIC_TEST.tex",
+    "../../UNWEIGHTED_PROFILE.tex",
+    "../../SAMPLE_OPTIMIZER.tex",
+    "power_budget.tex",
+    "flat_budget.tex",
+    "profile_sharpen.tex",
+    "profile_obstruction.tex",
+    "profile_lift.tex",
+    "profile_general.tex",
+    "interval_boxes.tex",
+    "circle_chain.tex",
+    "interval_scale.tex",
+    "polynomial_chain.tex",
+    "large_k_degree.tex",
+    "large_k_containers.tex",
+    "large_k_pressure.tex",
+    "../../POWER_FLATTENING.tex",
+    "../../MIXING_POWERS.tex",
+    "../../SPARSE_MIXING.tex",
+    "../../AFFINE_CUTS.tex",
+    "step_sharpness.tex",
+    "tag_increment.tex",
+    "intercept_entropy.tex",
+    "variance_growth.tex",
+    "conditional_entropy.tex",
+    "dependent_growth.tex",
+    "tilted_entropy.tex",
+    "difference_obstruction.tex",
+    "spectrum_energy.tex",
+    "spectral_bridge.tex",
+    "../../PAIRED_SPECTRUM.tex",
+    "dual_powers.tex",
+    "arithmetic_gap.tex",
+    "shift_gap.tex",
+    "kernel_transfer.tex",
+    "../../TORUS_OBSTRUCTION.tex",
+    "paraboloid_spread.tex",
+    "paraboloid_profile.tex",
+    "finite_pl.tex",
+    "spread_gap.tex",
+    "horizontal_gap.tex",
+    "local_transport.tex",
+    "local_spread.tex",
+    "fiber_spread.tex",
+    "fiber_profile.tex",
+    "conditional_profile.tex",
+    "frozen_profile.tex",
+    "rankin_grid.tex",
+    "rankin_profile.tex",
+    "rankin_induced.tex",
+    "chart_induced.tex",
+    "interval_defects.tex",
+    "interval_compression.tex",
+    "interval_growth.tex",
+    "three_errors.tex",
+    "two_errors.tex",
+    "strict_seven.tex",
+    "strict_endpoint.tex",
+    "near_union.tex",
+    "thin_sums.tex",
+    "critical_lift.tex",
+    "critical_cover.tex",
+    "contact_defects.tex",
+    "angular_defects.tex",
+    "binary_contact.tex",
+    "small_angle.tex"
+  ]
+}

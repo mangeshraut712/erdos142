@@ -1,0 +1,38 @@
+PowerExtract.lean:19:78: error: unsolved goals
+G : Type u_1
+inst✝¹ : Fintype G
+inst✝ : AddCommGroup G
+f : G → ℝ
+⊢ ∑ x, (sm f f x / ∑ x, f x * f x) * (sm f f x / ∑ x, f x * f x) =
+    (∑ x, sm f f x * sm f f x) / ((∑ x, f x * f x) * ∑ x, f x * f x)
+PowerExtract.lean:20:44: error: This simp argument is unused:
+  div_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [energy, kernel, alpha, fourth, ← sum_div, div_div, pow_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PowerExtract.lean:20:53: error: This simp argument is unused:
+  ← sum_div
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [energy, kernel, alpha, fourth, div_pow, div_div, pow_two]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PowerExtract.lean:66:33: error: unsolved goals
+V E A Q b : ℝ
+hE : 0 < E
+hA : 0 < A
+hQ : 0 < Q
+hb : 0 < b
+cv : V * (A / 4) ^ 4 ≤ b ^ 4 * E * E
+cq : (b / 2 / 2) ^ 4 * (A * E) ≤ Q
+⊢ 16 * V * A ^ 5 ≤ E * Q * 1048576 ↔ V * A ^ 5 ≤ E * Q * 65536
+'PowerPaths.alpha_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerPaths.kernel_energy' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PowerPaths.cap_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerPaths.cap_correl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerPaths.budget_cost' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PowerPaths.extract' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

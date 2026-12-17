@@ -1,0 +1,359 @@
+% Private standalone fragment. No hypothesis on supersaturation.
+\section{Uniform matching tests by compression in one residue}
+\label{sec:interval-compression}
+
+Use zero-based intervals, put $h=k-1$, $r=r_k(N)$ and fix $k\ge3$.
+For a real word $a=(a_0,\ldots,a_h)$ define
+\[
+ \mathcal W(a)=\min_{u\in\mathbb R}
+  \left(\max_{0\le i\le h}(a_i-ui)-\min_{0\le i\le h}(a_i-ui)\right).
+\]
+Write $\Delta^2 a$ for the successive second differences of $a$.
+The minimum is attained since the width grows at either infinity.
+For integers $d\ge1$ and $\theta>0$ count ordered words of
+\emph{distinct} elements of a free set $A\subseteq[N]$ satisfying
+\begin{equation}\label{ic:defect}
+  0\ne\Delta^2 a\in d\mathbb Z^{k-2},\qquad
+                   \mathcal W(a)<\theta d .
+\end{equation}
+Let $\nu_{\theta,d}(A)$ denote the maximum number of these words
+with pairwise disjoint sets of entries.
+
+\paragraph{An unconditional consequence.}
+For all sufficiently large $N$, every free set with
+$|A|\ge47r/48$ has
+\begin{equation}\label{ic:matching}
+    \nu_{k,d}(A)\ge r/(48k)\qquad
+                   (1\le d\le N/(100k)).
+\end{equation}
+For triples, $\mathcal W(a)=|a_0-2a_1+a_2|/2$, by the endpoint
+line and the triangle inequality for second differences.
+Thus for \emph{each} such $d$ there is a matching of this size
+with errors in $\{\pm d,\pm2d,\pm3d,\pm4d,\pm5d\}$.
+For odd $d$ one can omit $\pm5d$. No coprimality is needed in
+\eqref{ic:matching}. This gives one matching at a bounded list
+of permitted errors. It does not supply arbitrarily many rounds
+at a single prescribed error.
+
+\subsection{The finite comparison}
+
+For any $\lambda>1$ set
+\[
+  w=h-(h-1)/\lambda,\qquad
+  \theta=\lambda w=1+h(\lambda-1),\qquad
+  m=\left\lceil (N-1)/\lambda+wd\right\rceil .
+\]
+We claim
+\begin{equation}\label{ic:finite}
+    |A|\le r_k(m)+k\nu_{\theta,d}(A).
+\end{equation}
+Remove every site of a maximal disjoint family in
+\eqref{ic:defect} and call the remainder $A'$. For $x\in A'$
+use the set of candidate integers $y$ satisfying
+\[
+ y\equiv x\bmod d,\qquad x/\lambda\le y<x/\lambda+wd .
+\]
+We prove these sets have distinct representatives, a point
+needed because repetitions in \eqref{ic:defect} are excluded.
+Each candidate set is nonempty since $w\ge1$. Suppose Hall's
+condition fails. Restrict to a single residue and a contiguous
+component of the candidate union within that residue where
+there are more sites than candidates. Each individual set is
+a discrete interval in the residue, so it lies wholly in one
+component. Write $x_1<\cdots<x_j$ for the sites in this failure.
+The union contains every integer of that residue between the
+first and last available candidates, so its size is at least
+\[
+          \left\lfloor\frac{x_j-x_1}{\lambda d}+w\right\rfloor .
+\]
+Consequently
+\[
+ \sum_{i=1}^{j-1}\left(\frac{x_{i+1}-x_i}{d}-1\right)
+       <(\lambda-1)(j-h).
+\]
+The summands are nonnegative. Thus $j\ge h+1=k$, and among
+the $j-h$ windows of $h$ summands some window has sum less
+than $h(\lambda-1)$, since each summand occurs at most $h$ times.
+The corresponding $k$ sites are distinct and in one residue.
+Subtracting the line of slope $d$ from them gives width less than
+$h(\lambda-1)d<\theta d$. Their second differences cannot be
+all zero by freeness. This contradicts the deletion and proves
+the matching condition. The usual alternating path proof gives
+the distinct representatives.
+
+All representatives lie in an interval of $m$ integers.
+If any of them formed a nonconstant increasing progression,
+the corresponding sites would be distinct with second differences
+divisible by $d$, and subtracting the line $\lambda y$ would
+give width less than $\lambda wd=\theta d$. The old sites cannot
+already form a progression, even read backward. Thus we would
+have another forbidden word, proving \eqref{ic:finite}.
+
+\paragraph{The odd case for triples.}
+At $\lambda=2$, when $d$ is odd, delete a maximal matching
+of distinct triples with errors in $\{\pm d,\ldots,\pm4d\}$.
+In the remaining set put
+\[
+     y=(x+u d)/2,\quad
+     u=0\ \text{for even }x,\qquad u\in\{-1,1\}\ \text{for odd }x.
+\]
+The graph joining sites at distance $d$ or $2d$ has maximum
+degree one. Otherwise three sites of one residue in a span of
+at most $4d$ in increasing order either form a progression or
+give a forbidden triple. Only neighbors can have a common candidate,
+and each adjacent pair has a choice of distinct candidates,
+since the only singleton choices come from even sites with
+distinct halves. The resulting set is free since in any image
+progression the original second difference has magnitude at
+most $4d$ and is divisible by $d$. All images lie in an interval
+of at most $\lceil (N-1)/2+d\rceil+1$ integers.
+
+\paragraph{A growth inequality.}
+For any positive integer $u$, a free digit set
+$T\subseteq\{0,\ldots,s-1\}$ gives
+$r_k((2s-1)u)\ge |T|r_k(u)$ by using $2u T$ and adding a
+largest free set of $[u]$. The low digit second differences
+are too small in magnitude to be nonzero multiples of $2u$.
+The choices $\{0,1\}$ and $\{0,1,3\}$, with respective $s=2,4$,
+work for every $k$. Repeating the first three times also gives
+$r_k(27u)\ge8r_k(u)$. Hence for
+\[
+     m\le\lfloor N/3\rfloor+\lfloor N/7\rfloor+\lfloor N/27\rfloor
+\]
+partition into three intervals of those capacities to get
+\begin{equation}\label{ic:growth}
+       r_k(m)\le(1/2+1/3+1/8)r=23r/24 .
+\end{equation}
+Since $1/3+1/7+1/27=97/189>0.51$, for all sufficiently
+large $N$ the comparison at $\lambda=2$ and $d\le N/(100k)$
+is in this range. Equations \eqref{ic:finite} and
+\eqref{ic:growth} give \eqref{ic:matching}, as does the slightly
+shorter interval of the odd case.
+
+\paragraph{When the possible errors become smaller.}
+Suppose $k=3$ and
+$r_3(\lceil 4N/5\rceil)\le(1-c)r$ for fixed $c>0$.
+For every $d=o(N)$ and $|A|\ge(1-c/2)r$, the comparison
+at $\lambda=5/4$ gives at least $(c/6-o(1))r$ disjoint triples
+of distinct elements with errors in $\{\pm d,\pm2d\}$.
+Indeed $\theta=3/2$ and the extra interval of length $O(d+1)$
+has rank $o(r)$, by iterating $r_k(3u)\ge2r_k(u)$ for each fixed
+number of iterations. In particular this applies if the interval
+densities at $N$ and $\lceil 4N/5\rceil$ are asymptotically equal.
+It is complementary to a test requiring a density drop in the
+opposite direction of scale.
+
+
+\subsection{Isolated arithmetic columns}
+
+Here is a different compression bound for sets with a common
+internal step. Write
+\[
+ \kappa_h=\begin{cases}
+     (h-1)/2& h\ \text{even},\\
+     (h-1)^2/(2h)& h\ \text{odd}.
+   \end{cases}
+\]
+Let $l\ge k$. Suppose $Y\subseteq[N]$ is the disjoint union of
+columns $a+d\{0,\ldots,l-1\}$ for $a\in A$, and no progression
+in $Y$ touches two columns. Then, for $\lambda=l-\kappa_h$,
+\begin{align}
+ \alpha(Y)&=r_k(l)|A|,\label{ic:columnrank}\\
+ |A|&\le r_k\left(\left\lceil
+       \frac{N-1-(l-1)d}{\lambda}+d\right\rceil\right).
+                                               \label{ic:column}
+\end{align}
+The statement of \eqref{ic:column} assumes $A\ne\varnothing$.
+We will verify the rounding constant exactly.
+
+\paragraph{Integer slopes.}
+For an integer word $z=(z_0,\ldots,z_h)$ write $\mathcal W_{\mathbb Z}$
+for the width with the slope restricted to integers. We claim
+\begin{equation}\label{ic:round}
+ \mathcal W_{\mathbb Z}(z)\ge l
+     \quad\Longrightarrow\quad
+ \mathcal W(z)\ge l-\kappa_h .
+\end{equation}
+Subtract an integer slope and if necessary negate $z$ so that a
+minimizing real slope $t$ lies in $[0,1/2]$. Let $i,j$ minimize
+and maximize $z$, and $p,q$ maximize and minimize $z_a-a$.
+Write $u=l-\mathcal W(z)$ and assume $u>0$. From the widths
+at slopes zero and one we have
+\[
+ u\le (j-i)t,\qquad u\le(q-p)(1-t).
+\]
+In particular $i<j$ and $p<q$. Since $l>h$, $i\ne p$ and
+$j\ne q$. Indeed a minimum at slope zero cannot give a maximum
+at slope one with width at least $l$, and conversely.
+Thus $(j-i)+(q-p)\le2h-2$, and maximizing the smaller bound
+over $t$ gives
+\[
+      u\le\frac{(j-i)(q-p)}{(j-i)+(q-p)}
+        \le(h-1)/2 .
+\]
+This suffices when $h$ is even.
+
+Let $h=2m+1$ and suppose $u>2m^2/h>m-1/2$.
+Then $j-i\ge h-1$ since $t\le1/2$. We may take $i=0$
+by replacing $z_a$ by $-z_{h-a}$ if needed. Put
+$r_0=h-q$, $s=p\ge1$ and $c=z_q-z_0\in\mathbb Z$.
+The width at $t$ is at least the difference between positions
+$j,q$ and also between $p,0$. Thus
+\[
+   u\le c+(j-q)t,\qquad
+   u\le h-r_0-s+st-c .
+\]
+If $j=h$, then $r_0\ge1$. Adding gives
+$2u\le h-(r_0+s)(1-t)$, so $r_0+s\le3$. For $(r_0,s)=(1,1)$
+the smaller bound is at most $m-1+t$ by integrality of $c$.
+For $(1,2)$ or $(2,1)$, if $c=m-1$ the smaller bound is again
+$m-1+t$. Otherwise one of the bounds is at most $m-2+2t$.
+In every case $u\le m-1/2$, a contradiction.
+If $j=h-1$, then $r_0\ne1$. Addition now gives
+$2u\le h-t-(r_0+s)(1-t)$ so $r_0+s\le2$.
+Thus $r_0=0$ and $s=1$ or $2$. For $c\le m$ we get
+$u\le m-t$, and for $c\ge m+1$ the second bound gives
+$u\le m-1+t\le m-t$. Consequently
+$u\le\min(2mt,m-t)\le2m^2/h$, a contradiction.
+
+The width assertion is sharp as a statement on integer words.
+For $h=2m$ take $t=1/2$ and values
+$z_0=0,z_h=m,z_1=l-m+1,z_{h-1}=l$.
+For $h=2m+1$ take $t=m/h$ and
+$z_0=0,z_h=m,z_1=l-m,z_{h-1}=l$.
+Fill all other positions by $\lceil ta\rceil$ at position $a$.
+When $h=2$ the two prescriptions at position one agree.
+The difference at positions $h-1,0$ gives width at least $l$
+at any nonpositive slope, and positions $1,h$ do so at any
+slope at least one. The width at $t$ is $l-\kappa_h$ in each
+case. This sharpness does not assert optimality of the interval
+comparison by other methods.
+
+\paragraph{Application.}
+The rank in \eqref{ic:columnrank} is additive by assumption.
+For each $a$ choose the unique integer $y$ congruent to $a$
+modulo $d$ in $[a/\lambda,a/\lambda+d)$.
+Two distinct sites of $A$ in one residue are at distance at
+least $ld$ by disjointness of the columns, so this map is
+injective. The representatives fit in the interval of
+\eqref{ic:column}. If they contain a progression
+$y_0,\ldots,y_h$, then the word $z_i=(a_i-y_i)/d$ is integral
+with $\mathcal W(z)<\lambda$ by subtracting the line
+$(\lambda-1)y_i/d$. By \eqref{ic:round} some integer slope
+makes its width at most $l-1$. Subtracting an integer affine
+word and changing sign in the remainder gives
+$b_i\in\{0,\ldots,l-1\}$ with $z_i+b_i$ affine in $i$.
+Then $a_i+db_i$ form a progression meeting different columns,
+a contradiction.
+
+For example suppose along some lengths that
+$\rho(\lfloor vN\rfloor)/\rho(N)\to1$ for every fixed
+$0<v<1$, where $\rho(n)=r_k(n)/n$. For fixed $k,l$ and
+arbitrary $d$, the preceding inequality and
+$|A|\le r_k(N-(l-1)d)$ give
+\[
+ \frac{\alpha(Y)}r
+ \le r_k(l)
+ \begin{cases}
+ \lambda/(l(\lambda-1)+1)& \lambda\ge l-1,\\
+ 1/\lambda& \lambda< l-1
+ \end{cases}
+ +o(1).
+\]
+Indeed along a subsequence with $d/N\to z$ take the smaller
+of $1-(l-1)z$ and $(1+(\lambda-l+1)z)/\lambda$ for $|A|/r$,
+and maximize over $0\le z\le1/(l-1)$. The density assumption
+suffices even at variable arguments by squeezing between nearby
+fixed ratios and using monotonicity of $r_k$. The zero-ratio
+case follows from repeated tripling. In particular for $k=l=3$
+the ratio is at most $10/11+o(1)$ and for $k=l=4$ it is at most
+$30/31+o(1)$. For any fixed $k$ it is bounded away from one
+when $\lfloor l/k\rfloor>\kappa_h$, by
+$r_k(l)\le l-\lfloor l/k\rfloor$.
+
+These restrictions concern isolated columns with a common step.
+They give neither isolation nor a dominant step in a general
+bounded-degree obstruction.
+
+
+\subsection{Successive matchings without a density-drop assumption}
+
+A wider candidate interval gives distinct representatives for
+\emph{every} free set even before deleting any defect words.
+Let $\lambda>1$ be fixed and suppose $w$ satisfies
+\begin{equation}\label{ic:w}
+    r_k(s)\le w+(s-1)/\lambda\qquad(s\ge1).
+\end{equation}
+For $\lambda=2$ one may take $w=s_k$ for any fixed $s_k$
+with $r_k(s_k)\le s_k/2$, by partition into intervals of
+length $s_k$. Existence is the usual density theorem for
+progressions. For $k=3$ take $w=2$. Indeed the successive ranks
+for $s=1,\ldots,8$ are $1,2,2,3,4,4,4,4$, by testing all
+subsets, and one can split into intervals of length eight and a
+remainder. For $1<\lambda\le k/(k-1)$, the earlier
+$w=h-(h-1)/\lambda$ works for every $k$, by partition into
+intervals of length $k$ and using $r_k(s)\le s-\lfloor s/k\rfloor$.
+
+Use the same candidates $y$ congruent to $x$ modulo $d$ with
+$x/\lambda\le y<x/\lambda+wd$. Hall failure on one residue
+would give $j$ points in a progression of length
+$s=(x_j-x_1)/d+1$ with $j>w+(s-1)/\lambda$. This contradicts
+\eqref{ic:w}. Thus without deletion the image set $B$ has
+$|B|=|A|$ and fits in an interval of length
+$\lceil (N-1)/\lambda+wd\rceil$. Every progression of the
+image gives a word in \eqref{ic:defect} with $\theta=\lambda w$.
+This particular family of words has pair degrees at most
+$\binom k2$, since the compression is injective and an image pair
+fixes a progression once its two positions are chosen.
+
+Now take $\lambda=2$ and the indicated $w$ for each $k$, and put
+\[
+   M=\lfloor0.51N\rfloor,\qquad
+   G(N)=\lceil\log_2(2N)\rceil^{4(k-1)} .
+\]
+For large $N$, \eqref{ic:growth} gives $r_k(M)\le23r/24$.
+The image fits in $[M]$ for every $d\le N/(200w)$.
+For any free $A\subseteq[N]$ with $|A|\ge47r/48$ the following
+implications hold.
+\begin{enumerate}
+\item If the critical supersaturation assertion holds at lengths
+$M$ with scale $G(M)$, then for each fixed $K>0$ and large
+enough $N$ one can answer any sequence of
+$\lceil K G(N)\rceil$ offsets $1\le d\le N/(200w)$ with
+matchings of at least $c_k r$ words of \eqref{ic:defect}
+at $\theta=2w$. Offsets may repeat and may be specified after
+seeing all previous answers. No unordered pair of entries is
+used twice in the whole list.
+\item If only $F_g(M)\sim r_k(M)$ at
+$g=\lceil\log_2(2M)\rceil^4$ is assumed, the same conclusion
+holds for $\lfloor c_k' G(N)\rfloor$ answers.
+\end{enumerate}
+In particular for triples the list of possible errors is
+$\{\pm d,\ldots,\pm7d\}$, at every offset. There is no assumption
+on a particular ratio of the two interval densities.
+
+Indeed after deleting at most $r/96$ arbitrary sites of $A$,
+the compressed residual still has at least $r_k(M)+r/96$
+sites. Since $r/3\le r_k(M)\le r$ for large $N$ by partition
+and $G(M)\sim G(N)$, the number of residual image progressions
+is $\omega(rG(N))$ in the first case. In the second it is at
+least $c rG(N)$ for some $c=c(k)>0$, by the ordered extension
+bound applied at $M$. Each previous answer uses at most
+$\binom k2 r$ pairs and each pair blocks at most $\binom k2$
+image progressions. Thus at every stage there is a progression
+avoiding all old pairs, taking $c_k'$ small enough in the
+second case. Greedily choose disjoint progressions within one
+answer until at least $r/(100k)$ have been taken. For large
+$r$ this takes fewer than $r/96$ sites up to the last choice.
+One fixed injection for the requested $d$ suffices throughout
+that answer.
+
+More generally one may replace $M$ by
+$\lceil N/\lambda+wd_0\rceil$ with any fixed $\lambda,w$
+as in \eqref{ic:w}, and use offsets $d\le d_0$, whenever
+$M=\Theta(N)$ and $|A|\ge r_k(M)+\epsilon r$ for some fixed
+$\epsilon>0$. The constants then depend also on these fixed
+parameters. For triples, $\lambda=5/4$ permits just the errors
+$\pm d,\pm2d$ in this version. These are consequences of
+the hypotheses at the smaller lengths, not proofs of them.
+

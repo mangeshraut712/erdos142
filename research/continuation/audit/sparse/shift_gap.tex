@@ -1,0 +1,323 @@
+% Standalone private proof fragment. Needs amsmath, amssymb.
+\section{Sparse arithmetic sets with a rank gap at linear order}\label{sec:shift-gap}
+
+For a finite integer set $W$ write $\alpha(W)$ for its largest size
+free of nonconstant three-term progressions and $\Delta_3(W)$ for its
+maximum internal progression degree. The rank bound $P_t(W)$ maximizes
+the total nonnegative vertex load subject to
+$\sum_{v\in S}u_v\le\alpha(S)$ for every $S\subseteq W$ of size at
+most $t$. This section uses the actual integer relation for all its
+edges. In particular the examples are induced progression hypergraphs,
+including every edge forced by the labels.
+
+\paragraph{Theorem.}
+Let $F\subseteq[M]$ be free of three-term progressions, of size $n$,
+with $M\to\infty$ and $L=\log(M/n)=O(\sqrt{\log M})$. There exist
+$N\ge M$, $W\subseteq[N]$ and an absolute $\tau=2^{-2010}$ such that
+\begin{align}
+ 0.99n\le |W|&\le501n,\qquad
+ \log(N/|W|)\le2L+O(\sqrt{1+L}+\log\log M),\label{eq:sg-density}\\
+ \Delta_3(W)&\le1000,\qquad
+ P_{\lfloor\tau |W|\rfloor}(W)-\alpha(W)\ge |W|/8000.
+ \label{eq:sg-gap}
+\end{align}
+In particular any available coefficient $c$ in
+$L\le(c+o(1))\sqrt{\log M}$ gives coefficient $2c+o(1)$ for
+the logarithmic loss of such examples. This does not say that their
+size is comparable to $r_3(N)$. The constant $\tau$ is chosen for a
+simple proof and no attempt at its numerical optimization is intended.
+
+\subsection{A graph from a short list of allowed integer shifts}
+
+Put $m=2M+1$, view $F$ in $\mathbb Z/m\mathbb Z$, and let
+$\rho=n/m$. Take
+\[
+ J=\lceil\rho^{-1}(\log m)^4\rceil
+\]
+independent uniform shifts $d_j$ in this group. With probability tending
+to one all are nonzero and no two agree up to sign, since
+$J=m^{o(1)}$ and the failure probability is $O(J^2/m)$.
+For each shift define a symmetric matrix on $F$ by
+\[
+ R_j(x,y)={\bf1}_{y-x=d_j}+{\bf1}_{y-x=-d_j},\qquad
+ A_j=R_j-(2/m){\bf1}{\bf1}^{\top}.
+\]
+The matrices $A_j$ are independent and have mean zero.
+We claim that with probability tending to one
+\begin{equation}\label{eq:sg-norm}
+ \left\|\sum_{j=1}^J A_j\right\|\le20p\sqrt{J\rho}=o(J\rho),
+ \qquad p=\lceil\log m\rceil ,
+\end{equation}
+where the norm is the Euclidean operator norm.
+
+Here is a direct trace proof, including the dependence on $\rho$.
+In the expansion of the expected trace of the $2p$th power, every
+word in the matrix indices having an index that occurs exactly once
+has expectation zero by conditioning on the other matrices.
+If the word has $v$ distinct indices, the absolute value of its
+expected trace is at most
+\[
+ n\,4^{2p}\rho^v.
+\]
+Indeed expand the trace along paths in $F$, take absolute values and
+drop the final condition of returning to the starting vertex. At a
+first encounter with an index, reveal its random shift. Conditional
+on the previously revealed shifts and on any current vertex, its
+expected absolute row sum is at most $4\rho$, using
+$\mathbb E R_j(x,y)=2/m$. On later occurrences its absolute row
+sum is at most $2+2\rho\le4$. These bounds multiply because after
+any prefix the same upper bound on the remaining path weight holds
+uniformly in every current vertex and every revealed collection of
+shifts, by backward induction on the remaining word length.
+There are at most $J^v v^{2p}$ words with $v$ distinct indices and
+every nonvanishing word has $v\le p$. Since $J\rho\ge1$,
+\[
+ \mathbb E\operatorname{tr}\Big(\sum_j A_j\Big)^{2p}
+ \le np(4p)^{2p}(J\rho)^p .
+\]
+For a real symmetric matrix this trace dominates the $2p$th power
+of its norm. Markov gives failure probability at most $np\,5^{-2p}$
+in \eqref{eq:sg-norm}.
+
+The row sum of each $R_j$ is in $[0,2]$ and has mean $2\rho$.
+For a sum of independent $[0,1]$ variables of mean $\mu$ the
+exponential moment at $\log 2$ is at most $e^\mu$, by
+$2^x\le1+x$ on that interval. Apply this to half the row sums.
+A union bound gives maximum row sum of $\sum R_j$ at most $4J\rho$
+with probability tending to one, since $J\rho\ge(\log m)^4$.
+Choose shifts satisfying all these conditions.
+The matrix $\sum R_j$ is then the adjacency matrix of a simple graph
+$G_*$ with maximum degree at most $D=4J\rho$.
+Each edge has a unique shift index $j$ and unique orientation
+$x\to z$ with $z=x+d_j$ in the group. Represent each $d_j$ by
+the unique integer in $[-M,M]$. Since the actual difference of
+two members of $F$ belongs to this interval, now $z=x+d_j$ holds
+as integers.
+
+For every vertex subset $S$ of size $u$, the quadratic form of the
+adjacency matrix gives, uniformly,
+\begin{equation}\label{eq:sg-discrepancy}
+ e_{G_*}(S)=J u^2/m+o(J\rho u).
+\end{equation}
+In particular for all sufficiently large $M$ this implies both
+\begin{align*}
+ e_{G_*}(S)&\ge nD/50
+                    &&\text{if }u\ge2n/5,\\
+ e_{G_*}(S)&\le \xi D u/2,\qquad \xi=2^{-2000}
+                    &&\text{if }u\le\xi n.
+\end{align*}
+In the second inequality the main term is at most $\xi D u/4$.
+The fact that $\xi$ is fixed before taking the limit is essential.
+
+\subsection{Thinning and control on every small induced graph}
+
+Retain edges of $G_*$ independently with probability $100/D$, which
+is at most one eventually since $D\to\infty$. Call the result $G_0$.
+With probability tending to one it contains no independent set of
+size at least $2n/5$, by the union bound $2^n e^{-2n}$.
+Its total edge count has mean at most $50n$ and variance at most its
+mean, so it is at most $100n$ with probability tending to one.
+A given vertex has probability at most $(100e/1001)^{1001}$ of
+having degree above $1000$, by counting $1001$-subsets of its incident
+edges. For every fixed $3\le a\le50$, the expected number of ordered
+cycles of length $a$ is at most $nD^{a-1}(100/D)^a=o(n)$.
+Thus the expected number of vertices marked for excessive degree
+or membership in these short cycles is below $10^{-6}n$ eventually.
+
+Set $\epsilon=1/50$. Also mark all vertices in each connected induced
+set $S$ of size $u\le\xi n$ with more than $(1+\epsilon)u$ edges
+in $G_0$. To bound the total marked, count embeddings of rooted plane
+spanning trees in $G_*$. There are at most $n(4D)^{u-1}$ candidate
+embeddings. The tree traversal gives the bound $4^{u-1}$ for the
+number of shapes, and each child has at most $D$ choices in the host.
+Use only injective embeddings. Each tree survives with probability
+$(100/D)^{u-1}$. Given survival, at least $\lceil\epsilon u\rceil$
+additional edges would have to survive among at most $\xi D u/2$
+edges available on $S$. Counting subsets of the additional edges
+bounds the conditional probability by
+$(50 e\xi/\epsilon)^{\epsilon u}$, since the base is below one.
+The expected number of marked vertices counted with repetitions,
+divided by $n$, is therefore at most
+\[
+ \sum_{u\ge1} u\,400^{u-1}(50e\xi/\epsilon)^{\epsilon u}
+ <10^{-6}.
+\]
+Indeed $(50 e\xi/\epsilon)^\epsilon<2^{-39}$ and the sum is a
+differentiated geometric series. Overcounting a set with multiple
+trees is harmless.
+
+By Markov there exists an outcome satisfying the independence and
+edge count bounds and with fewer than $0.01n$ marked vertices in all.
+Delete the marked vertices and take the induced graph $G$ on the rest.
+Write $n'\ge0.99n$ for its number of vertices and $E\le100n$ for
+its number of edges. Its maximum degree is at most $1000$, its girth
+exceeds $50$, and its independence number is below $2n/5$.
+Every set $T$ of at most $\xi n$ graph vertices spans at most
+$(1+\epsilon)|T|$ edges, by summing its connected components.
+Moreover, for every such $T$ there is a distribution on independent
+subsets $I\subseteq T$ with
+\begin{equation}\label{eq:sg-local}
+ \mathbb E |I|\ge 0.48 |T|,\qquad \Pr(x\in I)\le1/2\quad(x\in T).
+\end{equation}
+To prove it, let $U$ be the union of the components of $G[T]$
+containing a cycle. Their number is at most $|U|/51$.
+After choosing a spanning tree in each there are at most
+$(\epsilon+1/51)|U|$ surplus edges. Remove an endpoint of each,
+leaving a forest throughout $T$. Choose uniformly between the two
+classes of any proper two-coloring of this forest. As
+$(1-\epsilon-1/51)/2>0.48$, both claims follow.
+
+\subsection{Two subdivisions and the integer labels}
+
+Replace each edge $x\to z=x+d_j$ of $G$ by a path
+\[
+ x\ --\ B_{j,x}\ --\ C_{j,x}\ --\ z
+\]
+using two private graph vertices. Denote this subdivided graph by $H$.
+For a subset $T$ of its original vertices, an independent set containing
+exactly $T$ there can contain one internal vertex on each path except
+those with both endpoints in $T$, and zero on those paths.
+Consequently
+\[
+ \alpha(H)=E+\alpha(G),
+\]
+since $|T|-e_G(T)\le\alpha(G)$ by deleting an endpoint per edge, with
+equality attained at a largest independent $T$.
+
+Choose distinct positive labels $u_j\in[R]$, $1\le j\le J$, forming
+a progression-free set. We can take
+$\log R\le\log J+O(\sqrt{1+\log J})$.
+For completeness, in an interval of large length $T$ take
+$a=\lceil\sqrt{\log T}\rceil$ digits less than
+$b=\lfloor T^{1/a}/2\rfloor$ in base $2b$ and retain the largest
+squared-norm class. There are at least $b^a/(1+ab^2)$ vectors in
+this class. An integer midpoint equation holds digitwise by reduction
+and division by the base, and strict convexity then forces equality.
+This gives at least $T\exp(-O(\sqrt{\log T}))$ sites, sufficient by
+taking $T=\lceil J\exp(C\sqrt{1+\log J})\rceil$ with sufficiently
+large fixed $C$.
+
+Represent each site by three integer coordinates $(a,b,c)$ via
+\[
+     (a,b,c)\ \longmapsto\ 1+a+21 b+21(4R+1)c .
+\]
+Use the following sites for every graph vertex and edge. In the
+first row $w$ ranges over the original vertices of $G$, a subset of
+$F$. Each of the five remaining rows occurs once for every oriented
+edge $x\to z=x+d_j$ of $G$.
+\[
+\begin{array}{c|rrr}
+ \text{site}&a&b&c\\ \hline
+ A(w)&0&0&2w\\
+ AB(j,x)&1&u_j&2x\\
+ B(j,x)&2&2u_j&2x\\
+ AC(j,x)&5&u_j&2x+d_j\\
+ BC(j,x)&6&2u_j&2x\\
+ C(j,x)&10&2u_j&2x
+\end{array}
+\]
+Here $A,B,C$ give graph vertices of $H$, while $AB,BC,AC$ are
+the private midpoints of its three path edges. All labels are in
+$[N]$ with $N=21(4R+1)(2M+1)$, since
+$2x+d_j=x+z\in[2,2M]$. Within each row the tag determines $j$
+when applicable, and $x$ determines the edge of that shift. Thus
+all labels are distinct.
+
+We check \emph{every} progression. The first two coordinate second
+differences have magnitudes below their bases. Reduction forces a
+midpoint equation in each of the three coordinates separately.
+The only nonconstant progressions among $\{0,1,2,5,6,10\}$ are
+$(0,1,2),(0,5,10),(2,6,10)$, by direct listing. Within one row the
+second coordinate forces the same $j$ by freeness of the labels.
+The third coordinates then form a subset of an affine image of
+$F$, so no nonconstant same-row progression is possible.
+For a mixed triple the second coordinate identifies a single index
+$j$, by equality of labels in the first two types and the free-label
+condition in the third. After fixing this index the checks are as
+follows.
+\begin{itemize}
+\item In $A,AB,B$ the last equation is $w+x'=2x$ for $w,x',x\in F$.
+All three coincide.
+\item In $A,AC,C$ the equation is $w+x'=2x+d_j$. Equivalently
+$w+(x'+d_j)=2(x+d_j)$. All three entries lie in $F$, since both
+coded edges have their other endpoint in $F$. Thus
+$w=x+d_j$ and $x'=x$.
+\item In $B,BC,C$ the equation is $x'+x''=2x$ in $F$, forcing
+all three equal.
+\end{itemize}
+Conversely every indicated path midpoint produces its progression.
+The resulting set $W$ has precisely the $3E$ prescribed progressions.
+Its maximum progression degree is at most $1000$.
+
+\subsection{Checking all rank constraints, including partial paths}
+
+Every graph edge of $H$ has its own private midpoint. If $T'$ is the
+chosen set of graph vertices, at most $3E-e_H(T')$ such midpoints
+are allowed. Deleting one endpoint per induced graph edge shows that
+$|T'|-e_H(T')\le\alpha(H)$, and a largest independent set allows
+all the midpoints. Therefore
+\[
+ |W|=n'+5E,\qquad \alpha(W)=3E+\alpha(H)=4E+\alpha(G)<4E+2n/5.
+\]
+
+Assign load $0.48$ to the original vertices, $1/2$ to the internal
+graph vertices $B,C$ and $1$ to the private midpoints.
+For any local test $S\subseteq W$ with $|S|\le\xi n$, use
+\eqref{eq:sg-local} on the set $T$ of original vertices present in
+$S$. If both internal vertices of a path are present, at least one
+can be selected since the two original endpoints cannot both lie in
+$I$. Select one such internal vertex. If exactly one is present,
+select it when its adjacent original endpoint is absent from $I$.
+The latter event has probability at least $1/2$, including the case
+that the endpoint is absent from $S$. These choices form a graph
+independent set, since the paths have private internal vertices.
+Now include every private midpoint \emph{actually present in $S$}.
+The resulting set is free and its expected cardinality is at least
+the load on $S$. Thus $\alpha(S)$ dominates that load for every such
+$S$. In particular $\lfloor\tau |W|\rfloor\le\xi n$ by $|W|\le501n$
+and the choice of $\tau$. The gap is at least
+\[
+ 0.48n'+4E-(4E+2n/5)
+   \ge (0.48\cdot0.99-0.4)n>|W|/8000 .
+\]
+
+Finally $\log J=L+O(1+\log\log M)$ and
+$\log(N/|W|)\le L+\log R+O(1)$ by the explicit ambient interval.
+This gives \eqref{eq:sg-density} and proves the theorem.
+The examples concern a local relaxation using the order determined
+by $|W|$. The proof does not establish the gap at an order determined
+by the unknown maximum in $[N]$.
+
+\subsection{An expanding induced subset of comparable size}
+
+Here is an additional consequence for the same examples. There are
+absolute constants $\lambda,\kappa>0$ and $W'\subseteq W$ with
+$|W'|\ge\lambda |W|$ and rank gap at order $t=\lfloor\tau |W|\rfloor$
+at least $\kappa|W|$, such that every nonempty $S\subseteq W'$ of
+size at most $|W'|/2$ has more than $\kappa |S|$ pairwise disjoint
+progressions crossing the cut. The constants are allowed to be small.
+
+Indeed let $G_t(U)=P_t(U)-\alpha(U)$ for $U\subseteq W$.
+If $U=S\sqcup T$ has a maximal matching of $a$ crossing progressions,
+deleting its $3a$ sites destroys all crossing edges. Combining
+independent sets on the two sides and restricting any feasible load
+to each side gives
+\[
+ G_t(U)\le G_t(S)+G_t(T)+3a .
+\]
+Fix $\lambda=\tau/2$, and split every piece $U$ of size greater than
+$t$ along any nonempty smaller side $S$ admitting a crossing
+\emph{maximum} matching of size at most $\theta |S|$, if one exists.
+Here $\theta>0$ is a sufficiently small absolute constant.
+Pieces of size at most $t$ have zero gap. Each vertex is charged for
+membership of a smaller side at most
+$1+\log_2(|W|/t)\le1+\log_2(1/\lambda)$ times, since every such
+charge halves its containing size and no piece of size at most $t$
+is split. The total gap lost in splitting is at most
+$3\theta |W|(1+\log_2(1/\lambda))$. Take $\theta$ so small this is
+below $|W|/16000$. The remaining positive-gap pieces each have more
+than $t\ge\lambda|W|$ vertices for large $W$, hence there are at
+most $1/\lambda$ of them. One has gap at least $\lambda|W|/16000$
+and has the claimed matching property by the stopping rule.
+Take $\kappa=\min(\theta,\lambda/16000)$.
+This does not give a near-maximizer of the original interval problem.

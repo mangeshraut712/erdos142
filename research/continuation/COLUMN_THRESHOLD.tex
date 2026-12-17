@@ -1,0 +1,275 @@
+\section{Optimizing a three-term test on exceptional ratios}
+\label{ct:sec}
+
+Here $k=3$, $G=\lceil\log_2(2N)\rceil^8$, $H=8G$ and $r=r_3(N)$.
+The proposed inequality would impose a family of explicit
+constraints on the actual densities. We optimize one family
+using nested subintervals. We also prove a limitation of the
+whole method of taking one rectified low alphabet.
+For this section no estimate for a sparse count or its entropy
+is needed.
+
+\begin{theorem}\label{ct:bound}
+Assume the profile \eqref{cs:target} on any given sequence of lengths
+and take integers $q\to\infty$ with $q/G\to c<\infty$.
+Then, with $m=\lfloor N/q\rfloor$,
+\begin{equation}\label{ct:upper}
+       \limsup\frac{q r_3(m)}r\le \frac{2}{D(c)}.
+\end{equation}
+For $0\le c\le16$, $D(c)=1-c/64$.
+For $c>16$ put $\lambda=16/c$, $\tau_j=(2/9)^j$ and
+$\lambda_j=7/(3^j(6+\tau_j))$. Choose the unique $j\ge1$
+such that $\lambda_j\le\lambda<\lambda_{j-1}$, and put
+$x=3^j\lambda$. Then
+\begin{equation}\label{ct:formula}
+        D(c)=\left(\frac23\right)^j
+          \frac{7+(1-\tau_j)x-7/(4x)}{8-\tau_j}.
+\end{equation}
+For every $c>16$ this bound is strictly smaller than
+\begin{equation}\label{ct:old}
+      \begin{cases}
+          2/(1-c/64),& c\le64/3,\\
+          \sqrt{27c/64},& c\ge64/3 ,
+      \end{cases}
+\end{equation}
+the bound from the untrimmed half interval and its uniform samples.
+For $0\le c\le16$, no single rectified alphabet in this product
+test can improve the asymptotic score.
+\end{theorem}
+
+In particular a fixed positive violation of \eqref{ct:upper}
+along an unbounded sequence of actual lengths would disprove
+the proposed profile. We do not exhibit such a sequence.
+Conversely \eqref{ct:upper} is just a necessary test.
+For perspective the right hand side from \eqref{ct:formula} is
+of order $c^{\log_3(3/2)}$ as $c\to\infty$. For this observation
+$N\to\infty$ is taken first. Different alphabets built from
+large free sets are preferable at sufficiently large $c$.
+
+\subsection{The score product}
+
+Call $S\subseteq[0,q)\cap\mathbb Z$ rectified when
+$x+z\equiv2y\pmod q$ for any $x,y,z\in S$ implies
+$x+z=2y$ in the displayed representatives. Repetitions
+are allowed in this definition. If $A\subseteq[0,m)$ is
+three-term free, all progressions of $qA+S$ lie over a
+constant high digit. Consequently
+\begin{equation}\label{ct:product}
+ C_H(N)\ge |A|\left(|S|-\frac{e_3(S)}{H}\right).
+\end{equation}
+We use an $A$ of size $r_3(m)$ to prove a constraint on the
+unknown densities, not in the definition of any estimator.
+By the profile, $C_H(N)=(1+o(1))r$. Thus in order to prove
+\eqref{ct:upper} we seek a rectified $S$ with
+\[
+              \frac2q\left(|S|-e_3(S)/H\right)
+                        \ \ge\ D(c)-o(1).
+\]
+Taking $S=[0,\lceil q/2\rceil)\cap\mathbb Z$ works for
+$c\le16$, using $e_3([0,l))=\lfloor(l-1)^2/4\rfloor$.
+Every subset of this half interval is rectified.
+
+\subsection{Nested endpoint intervals}
+
+Write $l=\lceil q/2\rceil$ and use normalized lengths in $[0,1]$,
+representing label $i$ by $i/l$. Start with length $a_0=1$.
+At level $i=1,\ldots,j$ retain in every parent exactly the
+two endpoint intervals of length $a_i$, with
+\[
+        a_{i-1}/3\le a_i\le a_{i-1}/2,\qquad
+        z_i=3a_i-a_{i-1}.
+\]
+Intervals can be taken left-closed, right-open.
+A progression spanning the two children of one parent has
+either two sites on the left or two on the right. For two
+on the left let $u$ be its first site measured from the
+left edge and $v$ the distance of the middle site from the
+right end of the left child. The third site belongs to the
+right child exactly when $u+2v\le z_i$, up to endpoints.
+Each of $u,v$ has grid spacing $1/l$.
+This triangle has area $z_i^2/4$. The other orientation
+of the child counts gives the same area, now with two
+sites on the right. The count here is for increasing
+triples. Classifying by the first split, and allowing
+all later deletions to be ignored at a split, gives
+\begin{align}
+ |S|&=l\,2^j a_j+O_j(1),\notag\\
+ e_3(S)&\le l^2\left(\frac{2^j a_j^2}4+
+                 \sum_{i=1}^j 2^{i-2}z_i^2\right)+O_j(l).
+                   \label{ct:count}
+\end{align}
+The errors follow from counting the grid squares meeting the
+boundary segments, or by summing over the first point.
+Each terminal interval uses the ordinary one-interval formula.
+If all $z_i\le a_j$, every possible crossing survives subsequent
+splits apart from endpoints, since the three distances to the
+relevant ends are $u,v,z_i-u-2v$. Thus the leading expression
+is exact for that choice. The bound itself needs no such equality.
+
+To optimize this expression let $w=3^j a_j$. Then
+\[
+  w-1=\sum_{i=1}^j3^{i-1}z_i,\qquad
+  K_j=\sum_{i=1}^j(9/2)^{i-1}
+           =\frac{2(1-\tau_j)}{7\tau_j}.
+\]
+Cauchy's inequality gives the least possible quadratic sum
+for given $w$, before imposing the width constraints, by
+\[
+           z_i=\frac{w-1}{K_j}(3/2)^{i-1}.
+\]
+At this choice the coefficient in parentheses in
+\eqref{ct:count} is
+$\tau_j(w^2+7(w-1)^2/(1-\tau_j))/4$.
+As $l/H\to1/\lambda$, the normalized score therefore has
+lower bound, up to $o(1)$,
+\begin{equation}\label{ct:quad}
+ \left(\frac23\right)^j
+ \left(w-\frac{w^2+7(w-1)^2/(1-\tau_j)}{4x}\right).
+\end{equation}
+Its maximum is attained at
+\[
+          w=\frac{7+2x(1-\tau_j)}{8-\tau_j}.
+\]
+For this choice, $\lambda_j\le\lambda\le\lambda_{j-1}$
+means $7/(6+\tau_j)\le x\le14/(4+3\tau_j)$.
+It follows that $1\le w\le7/(4+3\tau_j)$.
+In particular
+\[
+          \frac{z_j}{a_j}
+            =\frac{7(w-1)}{3(1-\tau_j)w}\le1 .
+\]
+Define the earlier $a_i$ by the forward recurrence
+$3a_i=a_{i-1}+z_i$. The telescoping equation for $w$
+gives the prescribed final value. Since $z_j\le a_j$,
+$a_{j-1}\ge2a_j$, and descending induction using
+$z_i\le z_j$ gives all the required width inequalities.
+This verifies feasibility, including the transition points.
+Substitution in \eqref{ct:quad} gives \eqref{ct:formula}.
+Since $x$ is between one and $7/2$, the factor multiplying
+$(2/3)^j$ is bounded above and below by positive constants.
+This proves the bound and its stated growth order.
+
+\paragraph{Strict comparison.}
+At $\lambda=\lambda_{j-1}$ the formula from level $j$
+agrees with that from level $j-1$, including the empty split
+at $j=1$. For example write $\tau=\tau_j$,
+$x=14/(4+3\tau)$ and substitute
+$(x/3,9\tau/2)$ for the preceding level, using
+$1-1/(4\lambda)$ at level zero. The common normalized
+value divided by $(2/3)^j$ is
+$(7+(1-\tau)x-7/(4x))/(8-\tau)$.
+For $3/4\le\lambda<1$ we are at level one.
+The untrimmed half interval is available there by
+$a_1=1/2$, and the maximizing $a_1$ is strictly smaller,
+so the strictly concave quadratic gives strict improvement.
+For $\lambda\le3/4$, consider $D(16/\lambda)/\sqrt\lambda$.
+Within any of the indicated levels its derivative in $x$
+has the sign of
+\[
+              (1-\tau_j)x^2-7x+21/4,
+\]
+negative on $[1,7/2]$. By continuity at the transitions,
+the ratio is at least its value at $\lambda=3/4$, which is
+strictly larger than $(2/3)/\sqrt{3/4}=4/(3\sqrt3)$.
+This is equivalent to the strict comparison with the second
+branch of \eqref{ct:old}.
+
+
+\subsection{Why the factor cannot be improved at small cost ratios}
+
+The following upper bound uses all rectified alphabets, of any
+shape. We include the even moduli because collisions of antipodal
+sites can otherwise be missed by the product test.
+
+\begin{lemma}\label{ct:cap}
+For every rectified $S$ in $q$ residues, put $d=q/2-|S|$.
+Then
+\begin{equation}\label{ct:all}
+      d\ge-1,\qquad
+      e_3(S)\ \ge\ q^2/16-(q/2)d-O(q).
+\end{equation}
+In particular, for any $H>0$,
+\[
+    \frac2q \max_{S\ {\rm rectified}}\left(|S|-e_3(S)/H\right)
+       =1-\frac{q}{8H}+o(1)
+ \quad\text{if }q\to\infty,\quad q/H\to c/8,\quad 0\le c\le16 .
+\]
+\end{lemma}
+
+\begin{proof}
+The empty case is immediate for the first assertion. Translate a
+nonempty $S$ by minus its smallest member using ordinary integer
+translation. Then $0\in S$ and $S\cap(-S)=\{0\}$ on the cycle,
+since any nonzero opposite pair would be a wrapped progression
+with center zero. This proves the size bound.
+
+For a set $U$ on the cycle let $T(U)$ count all ordered triples
+$x+z=2y$, including constants, and write $f={\bf1}_U$. Put
+\[
+  B_y=\sum_x f(x)f(2y-x),\qquad
+  R_y=\sum_x f(x)f(2x-y),\qquad
+  D_y=\sum_x f(x)f(x-2y).
+\]
+A single deletion at $y$ costs at most $B_y+2R_y$ in this
+ordered count, by charging each position separately.
+
+First let $q$ be odd. Complete $S\setminus\{0\}$ to a set $U$
+containing exactly one representative of each nonzero pair
+$\{x,-x\}$ and no zero. Write $s=|U|=(q-1)/2$.
+Since $f(-x)=1-f(x)-{\bf1}_{x=0}$,
+\[
+    B_y=s-D_y+O(1),\qquad R_{-y}=R_y+O(1)
+\]
+uniformly in $y$. The latter identity follows by replacing
+$x$ by $-x$ and expanding the two complements, using that
+doubling is a bijection. For zero-one values $a,b$ one has
+$a+b\le1+ab$. Hence
+\[
+ R_y+R_{-y}
+  \le s+\sum_x f(2x-y)f(2x+y)=s+D_y .
+\]
+Thus $B_y+2R_y\le q+O(1)$ for every $y$.
+Also $D_y=D_{-y}$ and $\sum_y D_y=s^2$.
+Consequently
+\[
+      T(U)=\sum_{y\in U} B_y
+                =s^2-\tfrac12(s^2-s)+O(q)=q^2/8+O(q).
+\]
+Only $d+O(1)$ deletions are needed to recover
+$S\setminus\{0\}$.
+
+Now suppose $q$ is even. The set $S$ contains at most one
+member of each antipodal pair $\{x,x+q/2\}$, by considering
+a repeated endpoint. Complete it to a transversal $U$ of these
+pairs with the numbers of even and odd representatives
+$s_0,s_1=q/4+O(1)$. If $4\mid q$ the counts are automatically
+equal. Otherwise each pair has one of each parity, and the
+condition $S\cap(-S)=\{0\}$ gives the upper bound $q/4+O(1)$
+on each existing count. Thus one may fill the pairs one by
+one toward balance. Doubling maps $U$ bijectively onto the
+even residues. This gives
+\[
+ T(U)=s_0^2+s_1^2\ge q^2/8,\qquad
+ R_y=s_{y\bmod 2},\qquad B_y\le q/2.
+\]
+In this case $d$ deletions suffice and $B_y+2R_y\le q+O(1)$.
+
+In either case $T(S)\ge q^2/8-q d-O(q)$.
+By rectification $T(S)=2e_3(S)+|S|$, proving
+\eqref{ct:all}. It follows that
+\[
+       |S|-e_3(S)/H
+       \le q/2-q^2/(16H)+d(q/(2H)-1)+O(q/H).
+\]
+In the stated range the positive part of the correction is
+$o(q)$ since $-1\le d\le q/2$. At $c=16$ this uses convergence
+of $q/(2H)$ to one, with no required side of approach.
+The half interval attains the leading expression. This finishes
+the proof of the lemma and Theorem~\ref{ct:bound}.
+\end{proof}
+
+The limitation applies to the score of a single low alphabet
+required to rectify every modular triple. It does not limit
+an alphabet adapted to a particular high digit or a test
+using interactions between distinct high digits.
+

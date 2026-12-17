@@ -1,0 +1,90 @@
+% Private fragment. Uses the bounded-rank step (lc:cover).
+\section{A sharper pressure bound from the final containers}
+\label{sec:large-k-pressure}
+
+There is a useful way to remove the factor $\log\log k$ in
+\eqref{lc:main}. For any nonempty integer set $V$ and $z>0$
+write $w=z/(1+z)$, $m=M_{w^{-h}}(V)$ and let $h=k-1$.
+Uniformly in $V$ and $z$ as $k\to\infty$,
+\begin{equation}\label{lp:main}
+ \left(1-\frac1k\right)m
+ \le \frac{\log Z_V(z)}{\log(1+z)}
+ \le \left(1+O(1/\log k)\right)m .
+\end{equation}
+With $p_k\sim k$ in \eqref{ld:dilate} the upper factor is
+$1+(1+o(1))/\log k$. For the upper bound one can also take
+$m=M_{z^{-h}}(V)$, or $m=\alpha(V)$ if $z\ge1$, at the cost
+of replacing $1+o(1)$ in the numerator by
+$1+\log 2+o(1)$.
+
+For the lower bound, apply the positive association argument of
+\eqref{lc:main}. The logarithmic penalty is at most
+$(m/k)w^{-h}[-\log(1-w^k)]$. As
+\[
+  \sum_{j\ge1}\frac{w^{k(j-1)+1}}j\le
+  \sum_{j\ge1}\frac{w^j}j=\log(1+z),
+\]
+this suffices.
+
+For the first upper bound take $a=\lfloor w^{-h}\rfloor$,
+$u=w$. For the other options take
+$a=\lfloor z^{-h}\rfloor$ or $a=0$, respectively, and
+$u=\min(1,z)$. In all cases
+\[
+    m=M_a,\quad (a+1)^{-1}\le u^h,\qquad w\le u\le \min(2w,z).
+\]
+Proceed as in the size-dependent tree, retaining its choices
+$L=\log k$, $P=L^2\log L$, $\delta=1/L$ and
+$p=u/(P x^2)$ at $x=s/m$. Stop already at $x\le2$.
+Each large child ratio is still at most $3/4$.
+Writing the outgoing weight bound as in that proof gives a total
+logarithmic contribution $O(m\log(1+z)/L)$.
+To make this negligible for the constant, use instead
+$P=L^2(\log L)^2$. Then the size bound $A$ there still satisfies
+$A\to1$ since $\log P=O(\log L)$, while the total logarithmic
+contribution becomes $O(m\log(1+z)/(L\log L))$.
+Indeed the record fraction is now $2u/(x^2 L(\log L)^2)$ and
+$u(1+\log(z/u))=O(\log(1+z))$ as before.
+
+It remains to bound $Z_B(z)$ on each leaf $B$ with $|B|\le2m$.
+For $0<t\le z$ put $y=t/(1+t)$. Let $X$ have the hard-core law
+on $B$, that is, select with probability $y$ conditioned on
+independence. Let $U$ be the set of sites of $B$ which are not
+blocked by $X$, including all sites of $X$.
+By the singleton identity in the covering step,
+\[
+ \frac{d\log Z_B(t)}{d\log(1+t)}
+       =\frac{\mathbb E|X|}{y}=\mathbb E |U|.
+\]
+The same fragment switch, on the induced hypergraph itself,
+gives $\mathbb E e(U)\le Q y^{-h}|B|$, where $Q=\binom{k}{2}$.
+Remove from $U$ all sites of induced degree above $k^2 Q y^{-h}$.
+The expected cost is at most $|B|/k$. Hence
+\[
+ \mathbb E |U|\le M_{k^2 Q y^{-h}}(V)+2m/k
+ \le K m (u/y)^{h\lambda}+2m/k,
+ \quad
+ K=\frac{(1+k^3Q)^\lambda}{\gamma(1-1/p_k)(1-1/k)}
+       =1+O(k^{-1/2}).
+\]
+Here the last comparison uses \eqref{ld:dilate} and $y\le u$.
+
+Set $\nu=h\lambda=O(1/L)$. The function $y^{-\nu}$ is
+decreasing, whereas $(1-y)^{-1}$ is increasing. Thus their
+integrated product on $[0,w]$ is no larger than the product of
+their integrals divided by $w$, by expanding the integral of
+the product of differences at two points. Consequently
+\[
+ \int_0^w (u/y)^\nu\frac{dy}{1-y}
+ \le \frac{(u/w)^\nu}{1-\nu}\log(1+z).
+\]
+Since $d\log(1+t)=dy/(1-y)$, integration bounds the pressure on
+each leaf by
+\[
+ \log Z_B(z)\le
+ \left(\frac{K(u/w)^\nu}{1-\nu}+\frac2k\right)m\log(1+z).
+\]
+Together with the smaller contribution from the records this
+proves \eqref{lp:main} and its variants. With $p_k\sim k$ one
+has $\nu\sim1/\log k$ and $u/w\le2$, giving the stated constants.
+

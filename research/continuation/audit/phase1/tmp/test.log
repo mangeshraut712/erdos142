@@ -1,0 +1,33 @@
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Real.log_rpow {x : ℝ} (hx : 0 < x) (y : ℝ) : Real.log (x ^ y) = y * Real.log x
+Real.rpow_mul {x : ℝ} (hx : 0 ≤ x) (y z : ℝ) : x ^ (y * z) = (x ^ y) ^ z
+Real.rpow_inv_rpow {x y : ℝ} (hx : 0 ≤ x) (hy : y ≠ 0) : (x ^ y⁻¹) ^ y = x
+Real.rpow_rpow_inv {x y : ℝ} (hx : 0 ≤ x) (hy : y ≠ 0) : (x ^ y) ^ y⁻¹ = x
+Real.rpow_natCast (x : ℝ) (n : ℕ) : x ^ ↑n = x ^ n
+Real.rpow_le_rpow {x y z : ℝ} (h : 0 ≤ x) (h₁ : x ≤ y) (h₂ : 0 ≤ z) : x ^ z ≤ y ^ z
+Real.rpow_le_rpow_of_exponent_le {x y z : ℝ} (hx : 1 ≤ x) (hyz : y ≤ z) : x ^ y ≤ x ^ z
+Real.log_le_log {x y : ℝ} (hx : 0 < x) (hxy : x ≤ y) : Real.log x ≤ Real.log y
+Real.log_le_sub_one_of_pos {x : ℝ} (hx : 0 < x) : Real.log x ≤ x - 1
+Real.exp_log {x : ℝ} (hx : 0 < x) : Real.exp (Real.log x) = x
+Real.exp_le_exp {x y : ℝ} : Real.exp x ≤ Real.exp y ↔ x ≤ y
+Real.le_log_iff_exp_le {x y : ℝ} (hy : 0 < y) : x ≤ Real.log y ↔ Real.exp x ≤ y
+Real.log_le_iff_le_exp {x y : ℝ} (hx : 0 < x) : Real.log x ≤ y ↔ x ≤ Real.exp y
+Real.log_pow (x : ℝ) (n : ℕ) : Real.log (x ^ n) = ↑n * Real.log x
+Real.exp_sub (x y : ℝ) : Real.exp (x - y) = Real.exp x / Real.exp y
+Real.log_pos {x : ℝ} (hx : 1 < x) : 0 < Real.log x
+Real.log_mul {x y : ℝ} (hx : x ≠ 0) (hy : y ≠ 0) : Real.log (x * y) = Real.log x + Real.log y
+Real.log_div {x y : ℝ} (hx : x ≠ 0) (hy : y ≠ 0) : Real.log (x / y) = Real.log x - Real.log y
+mul_le_mul_of_nonneg_left.{u_1} {α : Type u_1} [Mul α] [Zero α] [Preorder α] {a b c : α} [PosMulMono α] (hbc : b ≤ c)
+  (ha : 0 ≤ a) : a * b ≤ a * c
+Real.tendsto_log_atTop : Tendsto Real.log atTop atTop
+Real.one_le_rpow {x z : ℝ} (hx : 1 ≤ x) (hz : 0 ≤ z) : 1 ≤ x ^ z
+Real.log_le_log_iff {x y : ℝ} (h : 0 < x) (h₁ : 0 < y) : Real.log x ≤ Real.log y ↔ x ≤ y
+Real.one_le_exp {x : ℝ} (hx : 0 ≤ x) : 1 ≤ Real.exp x
+tmp/Test.lean:29:7: error(lean.unknownIdentifier): Unknown constant `Real.lt_exp_iff_log_lt`
+Real.log_exp (x : ℝ) : Real.log (Real.exp x) = x
+Nat.floor_le.{u_1} {R : Type u_1} [Semiring R] [LinearOrder R] [FloorSemiring R] {a : R} (ha : 0 ≤ a) : ↑⌊a⌋₊ ≤ a
+Nat.lt_floor_add_one.{u_1} {R : Type u_1} [Semiring R] [LinearOrder R] [FloorSemiring R] (a : R) : a < ↑⌊a⌋₊ + 1
+tendsto_rpow_atTop {y : ℝ} (hy : 0 < y) : Tendsto (fun x => x ^ y) atTop atTop
+tendsto_natCast_atTop_atTop.{u_2} {R : Type u_2} [Semiring R] [PartialOrder R] [IsOrderedRing R] [Archimedean R] :
+  Tendsto Nat.cast atTop atTop
+Nat.cast_ofNat.{u_1} {R : Type u_1} {n : ℕ} [NatCast R] [n.AtLeastTwo] : ↑(OfNat.ofNat n) = OfNat.ofNat n

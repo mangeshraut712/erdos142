@@ -1,0 +1,136 @@
+% Private standalone fragment.
+\section{A strict growth comparison for three terms at seven elevenths}
+\label{sec:strict-seven}
+
+Here $R(N)=r_3(N)$ and intervals are half open and zero based.
+We prove
+\begin{equation}\label{sv:main}
+ \limsup_{N\to\infty}\frac{R(\lfloor 7N/11\rfloor)}{R(N)}
+                 \le 1-\frac{1}{500000}.
+\end{equation}
+The same strict growth assertion, with the smaller gap $10^{-6}$,
+holds at $7/11+3^{-20}$. This improves the range
+\eqref{ig:strict} for triples. The point is to copy some sites
+of a free set twice, using different translations. Three
+distinct parts may have crossing progressions if taken as
+whole intervals. For the selected sites one can exclude the
+crossings when the three translations are affine.
+
+\begin{proof}
+Let $L=24$, let $m$ be a positive multiple of $2^L$ and
+write
+\[
+    r=R(11m),\quad e=R(2^{-L}m),\quad c=2L-1 .
+\]
+The elementary separated product $R(3t)\ge2R(t)$ gives
+\begin{equation}\label{sv:small}
+                 R(m)\le r/4,\qquad e\le2^{-17}r ,
+\end{equation}
+since $3^{17}<11\cdot2^{24}$.
+For a free $A\subset[0,7m)$ write $D=r-|A|$.
+Translate and reflect $A$ as needed, counting only its
+actual sites. We will bound the middle mass
+$W=|A\cap[3m,4m)|$ and the two masses
+\[
+       U=|A\cap[m,2m)|,\qquad V=|A\cap[2m,3m)|.
+\]
+
+Use the following family of $c-1$ disjoint test intervals
+$[p,q)\subset[0,m)$, taking for $2\le j\le L$ both
+\[
+       [2^{-j}m,2^{1-j}m),\qquad
+                 [m-2^{1-j}m,m-2^{-j}m).
+\]
+They cover all except the two end intervals of length
+$2^{-L}m$. Writing $w=q-p$, they satisfy
+\begin{equation}\label{sv:cuts}
+                        w\le p,\qquad p+2w\le m .
+\end{equation}
+
+In each table select all the sites of $A$ in each source
+interval and place them at the listed translate. If the
+source intervals overlap, the shared sites contribute
+twice. Two disjoint destination intervals with gap at
+least their larger length cannot support a crossing
+progression using just those two intervals. Its step
+would exceed the larger length. We check this separation
+for every adjacent pair, which implies the same for all
+pairs. Within an interval freeness is preserved.
+
+For $W$ use the placements
+\[
+ \begin{array}{c|r|c}
+ \text{source}&\text{translation}&\text{destination}\\ \hline
+ {}[0,3m+q)     &0 &[0,3m+q)\\
+ {}[3m+p,7m)    &4m &[7m+p,11m)
+ \end{array}
+\]
+whose gap $4m-w$ suffices by \eqref{sv:cuts}.
+Thus $|A\cap[3m+p,3m+q)|\le D$.
+Adding these bounds gives
+\begin{equation}\label{sv:W}
+                       W\le(c-1)D+2e .
+\end{equation}
+
+Next use
+\[
+ \begin{array}{c|r|c}
+ \text{source}&\text{translation}&\text{destination}\\ \hline
+ {}[0,m+q)       &0 &[0,m+q)\\
+ {}[m+p,3m)      &2m &[3m+p,5m)\\
+ {}[4m,7m)       &4m &[8m,11m)
+ \end{array}
+\]
+with gaps $2m-w,3m$, again sufficient by \eqref{sv:cuts}.
+A progression through all three would lift to a progression
+in $A$ by subtracting the listed translations. The three
+sources cannot all agree since the last source is disjoint
+from the others. We have omitted the middle mass $W$ and
+gained the overlap $|A\cap[m+p,m+q)|$. Hence
+\begin{equation}\label{sv:U}
+                       U\le(c-1)(D+W)+2e .
+\end{equation}
+
+For the final placement take
+\[
+ \begin{array}{c|r|c}
+ \text{source}&\text{translation}&\text{destination}\\ \hline
+ {}[0,m)         &0 &[0,m)\\
+ {}[2m,2m+q)     &m &[3m,3m+q)\\
+ {}[2m+p,3m)     &2m &[4m+p,5m)\\
+ {}[4m,7m)       &4m &[8m,11m)
+ \end{array}
+\]
+with gaps $2m,m-w,3m$. These suffice by \eqref{sv:cuts}.
+Triples in rows $(1,2,3)$ or $(1,3,4)$ lift as before
+because their translations are affine. For $(1,2,4)$
+the sum of the endpoints is at least $8m$ while twice
+the middle is smaller. For $(2,3,4)$ the bounds are
+at least $11m$ and less than $10m$ respectively.
+This rules out every new progression and proves
+\begin{equation}\label{sv:V}
+                        V\le(c-1)(D+W+U)+2e .
+\end{equation}
+
+Writing $B=D+W$ we have
+$U+V\le(c^2-1)B+2(c+1)e$.
+The same bound holds after reflection about $(7m-1)/2$,
+which leaves $W$ unchanged. The two outermost intervals
+of length $m$ contribute at most $r/2$ together by
+\eqref{sv:small}. Thus
+\begin{align*}
+        r/2
+           &\le(2c^2-1)B+4(c+1)e\\
+           &\le(2c^2-1)cD+(4c^2+4c+2)e .
+\end{align*}
+For $c=47$ and $e\le2^{-17}r$ this yields
+$D/r>1/500000$, with a fixed positive margin.
+
+Taking $m$ the greatest multiple of $2^{24}$ below or
+equal to $N/11$ changes the input lengths by bounded
+amounts. Since $R(N)$ tends to infinity and its increments
+are at most one, this proves \eqref{sv:main}.
+Finally the increase of length by $3^{-20}N$ costs at most
+$2^{-20}R(N)+O(1)$ by tripling and subadditivity. This proves
+the second assertion.
+\end{proof}

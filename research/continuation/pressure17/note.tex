@@ -1,0 +1,207 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\newcommand{\e}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\newcommand{\W}{W}
+\title{Counting subsets of an interval under a progression budget}
+\author{Private working note for review}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope.} These estimates are uniform in the interval length. They
+do not evaluate the extremal number or prove the supersaturation conjecture.
+All logarithms are natural. Fix $k\ge3$, put $h=k-1$, and let $e(B)$ count
+increasing nonconstant $k$-term arithmetic progressions in $B\subseteq[N]$.
+Write $r=r_k(N)$, and let $M_d$ be the largest size of an induced set with
+maximum progression degree at most $d$. Define
+\[
+ W(z,u)=\sum_{B\subseteq[N]}z^{|B|}u^{e(B)},\qquad
+ Z(z)=W(z,0),\qquad P(s)=\log W(1,\e^{-1/s})
+\]
+with $0^0=1$ and $s>0$. Each progression contributes one factor, regardless of
+how many other progressions share its sites.
+
+\paragraph{Results.} Uniformly for $s\ge1$ and $m\ge0$,
+\begin{align}
+ P(s)&\asymp_k M_{\lfloor s\rfloor},\label{scale}\\
+ \log\#\{B:e(B)\le m\}&\asymp_k
+ \inf_{s\ge1}(M_{\lfloor s\rfloor}+m/s).\label{count}
+\end{align}
+For any sequence $t=t(N)\ge1$, the following are equivalent:
+\begin{enumerate}
+\item For every fixed $0<\eta\le1$, the minimum of
+$e(B)/(rt)$ at $|B|=\lceil(1+\eta)r\rceil$ tends to infinity.
+Empty minima equal infinity.
+\item For every fixed $L>0$, $P(Lt)/r\to\log 2$.
+\item For every fixed $L>0$,
+$\log\#\{B:e(B)\le Lrt\}/r\to\log 2$.
+\end{enumerate}
+The third criterion uses the unknown $r$ in its cutoff. It is a comparison
+statement only. None of these three assertions is assumed in
+\eqref{scale} or \eqref{count}.
+
+\paragraph{Inputs.} We use two estimates from
+\texttt{output/erdos142\_sparse\_counts/small\_sets.tex},
+labels \texttt{dilate} and \texttt{weighted}. For integers $D\ge d\ge0$
+and fixed $\delta>0$,
+\[
+ M_D\ll_{k,\delta} M_d((D+1)/(d+1))^\delta .
+\]
+With $b=\binom{k}{2}$, $D\ge b$, $\sigma=(b/D)^{1/h}$,
+$0<\epsilon\le1/2$, $\sigma\le c'_k\epsilon$ and $z>0$,
+\[
+ \log Z(z)\le M_D\left[(1+\epsilon)\log(1+z)
+       +C_k(\sigma/\epsilon)\log(2+z/\sigma)\right].
+\]
+These inputs are written mathematical arguments. The Lean file accompanying
+this note proves the next finite layer comparison only.
+
+\newpage
+\section*{Layers and random sampling}
+For $0\le u\le1$, $z\ge0$,
+\[
+ W(z,u)\le Z(z) W(zu,u).
+\]
+Indeed, select a largest free $I\subseteq B$ with fixed tie breaking and put
+$R=B\setminus I$. Each $x\in R$ completes a progression in $I\cup\{x\}$.
+These witnesses are distinct and none lies in $R$, so
+$e(B)\ge |R|+e(R)$. The pair $(I,R)$ recovers $B$. Summing over all pairs
+can only increase the bound. Iterating, for $0<u<1$,
+\begin{equation}\label{layers}
+ \log W(z,u)\le\sum_{i\ge0}\log Z(zu^i).
+\end{equation}
+Here the residual $W(zu^n,u)$ tends to one at each fixed $N$, and the
+series converges by $\log Z(v)\le Nv$.
+
+\paragraph{Entropy inequality.} Write $H$ for entropy and
+$h_2(x)=-x\log x-(1-x)\log(1-x)$ with the continuous endpoint values.
+Given $0<p\le1$, put
+\[
+ z=p/(2-p),\qquad c=\log(1+z)/\log2.
+\]
+Then $p/(2\log2)\le c\le p$ by the tangent and chord bounds for
+$-\log(1-p/2)$. We claim
+\begin{equation}\label{entropy}
+ h_2(px)+px\log z\ge c h_2(x)\qquad(0\le x\le1).
+\end{equation}
+For $p=1$ this is equality. Otherwise the difference $f$ vanishes at
+$0,1/2$ and $f'(1/2)=0$. Its second derivative has sign
+$c-p+p(1-c)x$, with positive denominator $x(1-x)(1-px)$.
+Rolle's theorem gives an earlier zero of $f'$ in $(0,1/2)$ and hence a
+zero of $f''$ between it and $1/2$. The sign changes once from negative
+to positive. Thus $f'$ is positive, negative and positive successively,
+giving the assertion by continuity.
+
+For a random $B$, retain its sites independently with probability $p$ to
+form $Y$. Given the past of both indicator sequences, the next site of
+$Y$ has probability $px$, where $x$ is its probability in $B$ given the
+past of $B$ alone. Conditioning reduces entropy, so the chain rule and
+\eqref{entropy} give $H(Y)+\E|Y|\log z\ge cH(B)$. Also
+$\E e(Y)=p^k\E e(B)$. For $A>0$ and $2As\ge1$, choose
+\[
+ p=(2As)^{-1/h}.
+\]
+Then $Ap^k=p/(2s)\le c/s$. Applying the finite variational identity
+$\log\sum \exp w=\max_\nu(H(\nu)+\E_\nu w)$ first to $Y$, then maximizing
+over laws of $B$, proves
+\begin{equation}\label{master}
+ cP(s)\le\log W(z,\e^{-A})\le\sum_{i\ge0}\log Z(z\e^{-iA}).
+\end{equation}
+The identity follows by subtracting relative entropy to the normalized
+exponential weights. The factor two in $p$ ensures the required direction
+of the penalty inequality.
+
+\newpage
+\section*{Uniform estimates}
+Take $A$ sufficiently large depending only on $k$, $2As\ge1$, and set
+\[
+ \epsilon=A^{-1/2},\qquad
+ D_i=\lceil A^{2h}p^{-h}\e^{iAh}\rceil,\qquad
+ \sigma_i=(b/D_i)^{1/h}.
+\]
+Then $D_i\ge b$, $\sigma_i\asymp_k A^{-2}p\e^{-iA}\le c'_k\epsilon$
+for sufficiently large $A$, and $z\e^{-iA}/\sigma_i\ll_k A^2$.
+Dilation with $\delta=1/(2h)$ gives $M_{D_i}\ll_k\e^{iA/2} M_{D_0}$.
+Use the weighted estimate in \eqref{master}, keeping the main term for
+$i=0$ exactly. For $i\ge1$ use $\log(1+z\e^{-iA})\le p\e^{-iA}$.
+The sum of errors is at most
+$O_k(M_{D_0}p A^{-3/2}\log A)\sum_{i\ge0}\e^{-iA/2}$.
+Dividing by $c$ yields
+\begin{equation}\label{sharp}
+ P(s)\le M_{\lceil 2 A^{2h+1}s\rceil}
+ \left[(1+A^{-1/2})\log2+
+ O_k(A^{-3/2}\log A+\e^{-A/2})\right].
+\end{equation}
+Conversely the uniform law on subsets of any $B$ gives
+\begin{equation}\label{jensen}
+ P(s)\ge |B|\log2-e(B)/(2^k s).
+\end{equation}
+At fixed large $A$, dilation in \eqref{sharp} and \eqref{jensen}
+with a maximizing host of degree at most $\lfloor s\rfloor$ give
+\eqref{scale}, since $\log2-1/(k2^k)>0$.
+
+For \eqref{count}, each counted set contributes at least $\e^{-m/s}$.
+For the reverse bound choose the largest integer $d\ge0$ with $d M_d\le m$.
+This exists since $1\le M_d\le N$ for $N\ge1$. Every subset of such a
+maximizing host qualifies by the degree sum. Evaluate the infimum at
+$s=d+1$. Since $m/(d+1)<M_{d+1}\ll_k M_d$, this proves the lower bound,
+including $d=0$.
+
+\paragraph{Equivalence.}
+Under assertion 1, for each fixed $C>0$ we have $M_{\lceil Ct\rceil}/r\to1$.
+Otherwise restrict a maximizing host to exactly $\lceil(1+\eta)r\rceil$
+sites along a subsequence with fixed positive excess. Its edge count is at
+most $(2r+1)(C+1)t/k$, a contradiction. Apply \eqref{sharp} with
+$s=Lt$, first fixing $A$ sufficiently large for $2AL\ge1$, then taking
+the limsup in $N$ and finally sending $A$ to infinity. A free set of size
+$r$ gives the matching lower bound. For the reverse implication use
+\eqref{jensen} to obtain a liminf at least $2^k L\eta\log2$ for each $L$,
+then let $L$ grow.
+Assertion 2 gives assertion 3 by bounding the logarithm of the count by
+$P(Kt)+Lr/K$ for arbitrary fixed $K>0$, then letting $K$ grow. Conversely
+one violating host for assertion 1 would supply all its subsets to the
+count in assertion 3 for some fixed $L$, violating that limit.
+
+\newpage
+\section*{What this leaves open}
+Take $t=\lceil\log_2(2N)\rceil^{4(k-1)}$. Even the single upper bound
+\[
+ P(t/\log2)\le(\log2+o(1))r
+\]
+would suffice for the earlier linear test. Indeed \eqref{jensen} then
+gives the liminf at least $2^k\eta$ in the normalization $e(B)/(rt)$.
+Equivalently for this implication, writing
+$C_H=\max_B(|B|-e(B)/H)$, one has
+\[
+ r\le C_{2^kt}\le P(t/\log2)/\log2.
+\]
+The private estimator comparison in \texttt{BRIDGE\_LEDGER.md} would then
+apply. The upper bound \eqref{sharp} still involves $M_d$ at an enlarged
+scale. There is no proof here that this is $(1+o(1))r$.
+
+\paragraph{Why a seemingly explicit formula is insufficient.}
+For $q\ge2$, put $S(q)=W(q,1/q)$. The layer comparison yields
+\[
+ r\log q\le\log S(q)\le r\log q+O_k(r).
+\]
+Indeed $Z(q)\le q^r Z(1)$, and $Z(1)\le W(1,\e^{-1})$ has
+logarithm $O_k(r)$ by \eqref{scale} and dilation. For $0<v\le1$, the
+weighted estimate with $\epsilon=1/2$ and $D=\lceil C_k v^{-h}\rceil$
+for a sufficiently large constant gives $\log Z(v)\ll_k r\sqrt v$ by
+dilation from zero with $\delta=1/(2h)$. Sum this at $v=q^{1-i}$ for
+$i\ge1$. The lower bound is the contribution of a largest free set.
+
+Thus $\log S(q(N))/\log q(N)$ is asymptotic to $r$ for arbitrarily slowly
+diverging $q(N)$. Yet deleting a site from each progression proves
+$\max_B(|B|-e(B))=r$ exactly. The sum smooths this very maximum over all
+subsets. It supplies no independent evaluation of the growth rate.
+In particular we withhold any claim that this resolves Erd\H{o}s
+problem 142.
+
+\paragraph{Checks and limitations.}
+The comparisons involving entropy, dilation and the weighted estimate
+are pen-and-paper deductions. The finite layer step and its iteration
+have separate Lean proofs. The small interval tests are regression checks.
+The work is private, with priority unassessed and no submission authorized.
+\end{document}

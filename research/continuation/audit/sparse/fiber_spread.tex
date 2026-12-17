@@ -1,0 +1,629 @@
+% Private fragment after spread_gap.tex and TORUS_OBSTRUCTION.tex.
+\section{Translating the fibers of a dispersed auxiliary set}
+\label{sec:fiber-spread}
+
+The rank obstruction can be made dispersed at every coefficient
+supplied by the torus construction. A second free set indexes
+many copies of the torus set. Each copy receives an independent
+translation. The arithmetic edges prescribe a common shift in
+the index set, so each progression test first identifies which
+copies can occur. The translations then cancel from the test.
+
+\begin{theorem}\label{fs:main}
+Let $B\subseteq\mathbb T_4^d$ satisfy the assumptions of
+Theorem~\ref{ob:main}. Fix $0<\lambda<|B|^{1/d}$ and
+an integer $k\ge3$. For every sufficiently large $N$ there
+is a set $W\subseteq[0,N)$ of size $n_W$ satisfying
+\begin{align}
+    n_W&\ge N\exp(-\sqrt{8\log(1/\lambda)\log N}),
+            & n_W&=o(r_k(N)),                          \label{fs:size}\\
+    \Delta_k(W)&\le1000,
+            &P_{\lfloor\tau n_W\rfloor}(W)-\alpha_k(W)
+                   &\ge c n_W,                         \label{fs:gap}\\
+    |S+S|&\ge cN(|S|/n_W)^2
+            &&(S\subseteq W).                          \label{fs:spread}
+\end{align}
+All induced arithmetic edges are counted. Every nonempty
+subset of size at most $n_W/2$ has at least $c|S|$ disjoint
+crossing edges, and the affine conclusions and matching with
+a separate free complement in Corollary~\ref{dg:match} hold.
+Moreover, for $L_W=\log(N/n_W)$ and the uniform law $\mu_W$,
+on the circle and on the dual of every cycle of order $P\ge2N$,
+\begin{equation}\label{fs:spec}
+ \log\!\left(N|\{|\widehat\mu_W|\ge e^{-a'}\}|\right)
+       \ge c a'\log(1+L_W/a')
+              \qquad(C\le a'\le cL_W).
+\end{equation}
+Here $c,\tau,C>0$ may depend on $B,\lambda,k$ and the bars
+on the frequency set denote probability Haar measure.
+\end{theorem}
+
+\subsection{Two free sets and the shift palette}
+
+Put $l=k-1$, $a=\log(1/\lambda)$ and take $D$ a nearest
+multiple of $d$ to $\sqrt{2\log N/a}$.
+Choose the fixed block $K$ from Lemma~\ref{ob:flat} with
+$\beta=|K|>\lambda^d$, $\beta<1$, and set
+$a_0=d^{-1}\log(1/\beta)<a$.
+Write $c_{\rm B}=2\sqrt{2\log2}$. Choose an integer $r=8$,
+a fixed $\sigma>0$, and then $0<\delta<a/4$ sufficiently
+small that
+\begin{equation}\label{fs:choose}
+ \begin{split}
+    a_0+(r+2)\sigma+c_{\rm B}\sqrt\delta&<a,\\
+                  2c_{\rm B}\sqrt\delta&<(r-2)\sigma .
+ \end{split}
+\end{equation}
+All constants below may depend on these choices.
+
+\paragraph{A free indexing set.}
+Put $R=\lceil\exp(\delta D^2)\rceil$. Use the set
+$\mathcal C\subseteq[0,R)$ from Theorem~\ref{pb:main},
+with size $n_C$ and parameters $q_C,b_C,h_C,d_C=h_C^2,H_C$
+as there. Thus
+\begin{align}
+ \log(R/n_C)&=(c_{\rm B}\sqrt\delta+o(1))D,   \label{fs:Crate}\\
+ d_C&\asymp D,\qquad\log q_C\asymp D,\qquad
+                    H_C b_C^{d_C}\sim R.                 \label{fs:Cdigits}
+\end{align}
+There is a symmetric nonnegative matrix $K_C$ indexed by
+$\mathcal C$ with
+\begin{align}
+ \sum_{c,c'}K_C(c,c')v_cv_{c'}&\gg n_C^{-2}
+        \left(\sum_c v_c\right)^2
+                          &&(v_c\ge0),                 \label{fs:Cpsd}\\
+ \sum_{c+c'=s} K_C(c,c')&\ll 1/R &&(s\in\mathbb Z),    \label{fs:Ccap}\\
+ \max K_C&\le R^{-1}\exp(-\Omega(D^{3/2})).             \label{fs:Ctiny}
+\end{align}
+Indeed take the same matrix as in the proof of
+Theorem~\ref{dg:main}, now choosing the number of refreshed
+positions uniformly from $\lceil h_C/2\rceil,\ldots,h_C$.
+The positive semidefinite lower bound there is independent
+of the number refreshed. The occupation proof for the height
+in Theorem~\ref{pb:main} still works because only some
+nonnegative terms in the sum over that number have been
+removed, and its normalization changes by at most a constant.
+Each entry is at most
+$b_C^{-d_C}(2/q_C)^{\lceil h_C/2\rceil}$, proving
+\eqref{fs:Ctiny} by \eqref{fs:Cdigits}.
+
+
+\paragraph{The palette and torus grid.}
+Use the progression-free palette $\mathcal U\subseteq[0,U)$
+of \eqref{dg:palette} with $Q_0=\lceil e^{\sigma D}\rceil$
+in place of its digit size, so
+\begin{equation}\label{fs:palette}
+ J=|\mathcal U|=Q_0^r,\quad
+ U=(2Q_0-1)^r(r Q_0^2+1),\quad
+ \max_t|\{(u,v)\in\mathcal U^2:u+v=t\}|\ll J^2/U .
+\end{equation}
+For the torus grid of Section~\ref{ob:sec} use
+\[
+      Q=\left(\frac{N}{C_* D R U}\right)^{1/(D+2)}
+\]
+with a large fixed constant $C_*$ specified by the fit
+below. In particular
+$\log Q=(a/2-\delta+o(1))D$. Select the $D$ primes as
+in that section to get the cyclic group $\Gamma$ of
+order $M$ with $Q^D/10\le M\le10Q^D$. The prime selection,
+the common boxes and all local estimates there only
+require $D$ a multiple of $d$, $\log Q\asymp D$ and the
+given comparability of the prime sizes and product.
+Use the corresponding $X\subseteq\Gamma$, $Y\subseteq X$,
+symmetric stochastic kernel $\mathcal K$ on $X$ and law
+$\pi$ of shifts. We list the input properties with the
+current scales. Writing $n_X=|X|$,
+\begin{align}
+ n_X&=M\exp(-a_0 D+o(1)),\qquad |Y|=(1-o(1))n_X,
+                                                    \label{fs:grid}\\
+ \max_h \pi(h)&\le e^{O(D)}/M,\qquad
+  \mathcal K(x,z)\le C_T\pi(z-x)\quad (x,z\in Y).
+                                                    \label{fs:dom}
+\end{align}
+Indeed \eqref{fs:grid} is \eqref{ob:grid} with the same
+trimming, and \eqref{fs:dom} follows from \eqref{ob:dom}.
+Choose the fixed local step parameter there sufficiently
+small to have
+\begin{equation}\label{fs:choices2}
+         2c_{\rm B}\sqrt\delta+2D^{-1}\log C_T
+                         < (r-2)\sigma
+\end{equation}
+with a fixed positive margin. This is possible by
+\eqref{fs:choose} since $D^{-1}\log C_T$ can be made
+arbitrarily small. The full matrix $\mathcal K$ is the
+product of positive semidefinite factors satisfying the
+hypotheses of Lemma~\ref{sg:tensor} with fixed constants.
+
+
+Write $\widetilde x\in[0,M)$ for the representative of
+$x\in\Gamma$ and use the integer height $H(x)$ from
+Section~\ref{ob:sec}. Define
+\[
+     f(x)=\widetilde x+(2lM+1)H(x),\qquad
+     P=(2lM+1)\lceil C_H DQ^2\rceil ,
+\]
+where $C_H$ is large enough in terms of the fixed block
+that $0\le f(x)<P$ for every $x\in X$. Thus
+\begin{equation}\label{fs:Prate}
+       P\asymp MDQ^2,\qquad P/n_X=e^{O(D)} .
+\end{equation}
+The height and horizontal coordinate are a free pair
+by Section~\ref{ob:sec}, so $f(X)$ is three-term free.
+For an edge $x\to z=x+h$ use the same three fields for
+the integer height increment as in that section, namely
+the coarse bin, residue modulo eight and progression-free
+color. Call the resulting triple its color. The number
+$B_0$ of possible colors can be taken with
+$\log B_0=o(D)$, by the same bounds on $H$ and its range.
+The shift is kept separately.
+
+We will use two more consequences of this encoding.
+For a fixed $h$, the interpolated values
+\[
+                 (l-i)f(x)+i f(x+h),\qquad 0\le i\le l,
+\]
+at a specified $i$ determine $x$. Indeed the horizontal
+sums are less than $2lM+1$ and reduce modulo $M$ to
+$lx+ih$, and $l$ is invertible for large $D$ by the
+prime sizes. Also the opposite-side progression tests
+of Corollary~\ref{ob:k} apply to these integer values.
+Any progression at fixed $i$, or along the full sequence
+$i=0,\ldots,l$, with a common shift and color must use
+a common source. Each second difference separates into
+the horizontal equation and the height equation by
+reduction modulo $2lM+1$, so these are exactly the tests
+proved there.
+
+
+\subsection{A sampled graph on the product}
+
+Let $n=n_C n_X$. Work on $\mathcal C\times Y$.
+Independently for each $u\in\mathcal U$, draw three
+independent variables
+\[
+   d_u\text{ uniform in }[-R,R]\cap\mathbb Z,\qquad
+   h_u\sim\pi,\qquad b_u\text{ uniform among the }B_0
+                            \text{ colors}.
+\]
+For a candidate
+\[
+       e:\quad(c,x)\ \longrightarrow\
+                    (c+d_u,x+h_u)=(\bar c,z)
+\]
+require both endpoints in $\mathcal C\times Y$ and
+the increment $H(z)-H(x)$ of color $b_u$.
+Declare it valid with the further probability
+$\mathcal K(x,z)/(C_T\pi(h_u))$, using conditionally
+independent draws. By \eqref{fs:dom} this is well-defined
+for every shift actually drawn. Write
+\[
+  \rho_X=1/(B_0 C_T),\qquad
+  \rho_C=n_C/(2R+1),\qquad \rho=\rho_X\rho_C.
+\]
+By \eqref{fs:Crate}, \eqref{fs:choices2} and $\log B_0=o(D)$,
+\begin{equation}\label{fs:rates}
+       J^2\rho^2/U\gg(\log N)^{10},\qquad
+                      J\rho^2\gg(\log N)^{10}.
+\end{equation}
+The second estimate also follows from the first since
+$U\ge J$. The shifts $h_u$ are all nonzero and distinct
+up to sign with probability tending to one, by
+$J^2\max_h\pi(h)=o(1)$.
+
+The mean symmetric matrix of valid candidates at a
+fixed label is the restriction of
+$2\rho(\mathcal J_C\otimes\mathcal K)$, where
+$\mathcal J_C$ has every entry $1/n_C$.
+Indeed a given directed pair has probability
+$\rho_X\mathcal K(x,z)/(2R+1)$ and both factors are
+symmetric. In particular each label matrix has row
+sums at most two and different labels are independent.
+The full product satisfies the large-set and small-set
+bounds used in Lemma~\ref{sg:kernel} by
+Lemma~\ref{sg:tensor}, with cutoff $c_0 n$ for a
+sufficiently small fixed $c_0>0$.
+
+Apply the proof of Lemma~\ref{sg:kernel}. Its trace
+estimates have error $O(\log n\sqrt J)=o(J\rho)$ by
+\eqref{fs:rates} both on the centered matrices and
+their centered diagonal row sums. Those estimates use
+independence only between labels. With high probability
+the valid graph is simple of maximum degree at most
+$4J\rho$. After independent thinning with probability
+$p=25/(J\rho)$ and graph vertex deletions, with
+probability bounded below by a positive constant we
+obtain a graph $G$ with at least $0.99n$ vertices, at
+most $100n$ edges, maximum degree at most $1000$ and
+independence number below $2n/5$, satisfying
+\eqref{eq:sg-local} up to size $c_0 n$. The estimates
+proved next hold with probability tending to one and
+persist after deletions.
+
+
+\subsection{How much weight has the same label sum and index sum?}
+
+For a source index $c$ and label $u$ let $a_u(c)$ be
+$1/n_X$ times the number of valid edges there before
+thinning, and $a'_u(c)$ the analogous quantity after
+thinning. These numbers lie in $[0,1]$ and are zero
+unless $c,c+d_u\in\mathcal C$. For each $0\le i\le l$,
+write
+\[
+    S_i(u,c)=lc+i d_u,\qquad
+    C_i(u,c)=
+    \begin{cases}
+       c,& i<l,\\
+       c+d_u,& i=l .
+    \end{cases}
+\]
+Fix a label pair $u,v$, an index sum $s$ and a row
+$i$. Put
+\[
+ Z_{uv}=\sum_{S_i(u,c)+S_i(v,c')=s}
+ K_C(C_i(u,c),C_i(v,c'))a_u(c)a_v(c').
+\]
+Only terms with both endpoints of each index shift
+in $\mathcal C$ are used. Define $Z'_{uv}$ using
+$a'_u,a'_v$. We claim that simultaneously for all
+integers $t,s$ and all these rows,
+\begin{equation}\label{fs:tagcap}
+               \sum_{u+v=t} Z'_{uv}\ll 1/(UR).
+\end{equation}
+
+For fixed shifts the sum of the two arguments of
+$K_C$ is prescribed, hence $Z_{uv}\ll R^{-1}$ by
+\eqref{fs:Ccap}. Also for $u\ne v$,
+\begin{equation}\label{fs:tagmean}
+                  \mathbb E Z_{uv}\ll \rho^2/R .
+\end{equation}
+Indeed conditional on $d_u$ and an allowed index $c$,
+$\mathbb E a_u(c)\le \rho_X$ by averaging over $h_u$,
+the color and the validity draw, then summing a row of
+$\mathcal K$. For distinct labels use independence.
+For $i<l$, averaging the remaining expression over
+$d_u,d_v$ gives at most
+\[
+  \frac{\rho_X^2}{(2R+1)^2}
+       \sum_{\bar c,\bar c'\in\mathcal C}
+       \sum_{\substack{c,c'\in\mathcal C\\
+          (l-i)(c+c')+i(\bar c+\bar c')=s}} K_C(c,c') .
+\]
+Each inner sum is $O(1/R)$. For $i=l$ put
+$K_C(\bar c,\bar c')$ inside and sum first over the
+target indices. This proves \eqref{fs:tagmean}.
+
+With $u+v=t$ the unordered pairs of distinct labels are
+disjoint. By \eqref{fs:palette} and the exponential moment
+estimate in Section~\ref{sec:spread-gap}, their total
+weight is $O(J^2\rho^2/(U R))$ except with probability
+$\exp(-\Omega(J^2\rho^2/U))$. The one possible equal-label
+term is absorbed by \eqref{fs:rates}. This proves the bound
+for all $O_l(UR)$ tests at once, before thinning.
+
+
+For the thinning, condition on all valid edges.
+Simultaneously for every $c,u$ with high probability,
+\[
+                  a'_u(c)\le 3p a_u(c)+3J^{-3}.
+\]
+Indeed the independent draws for the edges there have
+total mean $p n_X a_u(c)$ and one may use
+$n_X(p a_u(c)+J^{-3})$ as a mean bound. The probability
+of failure at one pair is at most $\exp(-n_X J^{-3})$,
+sufficient for a union bound over $O(RJ)$ pairs since
+$\log n_X\asymp D^2$. Multiplying for two labels, even
+with repetitions, bounds the product by
+$9p^2a_u(c)a_v(c')+O(J^{-3})$. Thus
+$Z'_{uv}\le9p^2Z_{uv}+O(J^{-3}/R)$ by \eqref{fs:Ccap}.
+Summing over the $O(J^2/U)$ ordered pairs proves
+\eqref{fs:tagcap}. Fix the resulting graph $G$.
+
+\subsection{An independent translation for each index}
+
+Choose independent uniform integers $\theta_c\in[0,P)$
+for $c\in\mathcal C$ and write
+\[
+                 F(c,x)=f(x)+\theta_c .
+\]
+For an edge $e$ of label $u$ and source $(c,x)$ put
+\[
+   T_i(e)=(l-i)F(c,x)+iF(c+d_u,x+h_u).
+\]
+Use the weight
+\[
+   W_i(e,e')=n_X^{-2} K_C(C_i(u,c),C_i(v,c'))
+\]
+when $e'$ has label $v$ and source $(c',y)$.
+The following bounds hold with probability tending to one.
+For all $0\le i\le l$ and all three integer sums $t,s,z_0$,
+\begin{equation}\label{fs:cap}
+ \sum_{\substack{e,e'\in G,\ u+v=t\\
+       S_i(u,c)+S_i(v,c')=s,\ T_i(e)+T_i(e')=z_0}}
+       W_i(e,e')\ll (U R P)^{-1} .
+\end{equation}
+Also for every pair $s,z_0$ of integers,
+\begin{equation}\label{fs:root}
+  \sum_{\substack{(c,x),(c',y)\in\mathcal C\times X\\
+      c+c'=s,\ F(c,x)+F(c',y)=z_0}}
+       n_X^{-2}K_C(c,c')\ll (R P)^{-1}.
+\end{equation}
+
+For \eqref{fs:cap} first fix $u,v,i,s,z_0$.
+Group the summands by the ordered pair $(c,c')$.
+Given such a pair, the translation contribution to the
+sum is
+\[
+     (l-i)(\theta_c+\theta_{c'})
+          +i(\theta_{c+d_u}+\theta_{c'+d_v}).
+\]
+All coefficients are nonnegative with positive total.
+Even if indices coincide, any prescribed total has
+probability at most $1/P$, by fixing all but one variable
+of positive coefficient. Thus the total expectation for
+these two labels is at most $Z'_{uv}/P$.
+
+
+For any translations each group contributes at most
+\[
+    (\max K_C)/n_X
+            \ \le\ (RP)^{-1}\exp(-\Omega(D^{3/2}))
+\]
+by \eqref{fs:Ctiny} and \eqref{fs:Prate}. In fact
+the value of $T_i(e)$ at fixed $u,c$ determines $x$
+by the injectivity proved above. So given $x$ there
+is at most one $y$ in this group, and at most $n_X$
+ordered pairs are counted.
+
+The sum condition fixes $c+c'$. Any one translation
+variable can therefore occur in at most four groups,
+once for each of the roles $c,c',c+d_u,c'+d_v$.
+The groups can be partitioned into at most $13$ classes
+of independent variables. Indeed join groups if they
+use a common translation, giving a graph of degree at
+most $4\cdot3$, and color it greedily. Use the exponential
+moment bound on each class with mean bound
+\[
+                   Z'_{uv}/P+J^{-3}/(RP).
+\]
+The ratio of this bound to the maximum summand is at
+least $\exp(\Omega(D^{3/2}))$, since $\log J=O(D)$.
+There are at most $\exp(O(D^2))$ tests including all
+choices of $u,v,i,s,z_0$. Thus with probability tending
+to one their sums are simultaneously
+$O(Z'_{uv}/P+J^{-3}/(RP))$. Now sum over $u+v=t$ and
+apply \eqref{fs:tagcap} and \eqref{fs:palette} to obtain
+\eqref{fs:cap}.
+
+For \eqref{fs:root}, use groups indexed by $c+c'=s$
+in the same way. The expectation is $O((RP)^{-1})$
+by \eqref{fs:Ccap}, each group is bounded by
+$(\max K_C)/n_X$ by injectivity of $f$, and each
+translation appears in at most two groups.
+The preceding argument proves \eqref{fs:root} for
+all sums simultaneously. Fix translations meeting
+both sets of requirements.
+
+
+\subsection{Encoding and testing all progressions}
+
+Use the boundary triangle of Theorem~\ref{dg:main}.
+Give each original graph vertex $(c,x)$ a root label
+$r_{c,x}\in[0,U)$ to be chosen. Its site at $(0,0)$
+has three further entries
+\[
+                   (l r_{c,x},\,lc,\,lF(c,x)).
+\]
+For each edge of label $u$ give the two corners $(l,0)$
+and $(0,l)$ the respective entries
+\[
+        (lu,\, lc,\, lF(c,x)),\qquad
+        (lu,\, l\bar c,\, l F(\bar c,z)).
+\]
+On each side interpolate all entries linearly with the
+appropriate endpoints, using the two corresponding roots
+at the common origin header. In particular the opposite
+site at $(l-i,i)$ has entries $(lu,S_i(u,c),T_i(e))$.
+
+Take the header code $j_1+(2l+1)j_2$ for $(j_1,j_2)$.
+Define
+\[
+    H_*=(2l+1)^2,\qquad A_*=2lU+1,\qquad
+    R_*=l b_C^{d_C}\left(1+\left\lceil2R/b_C^{d_C}
+                                                 \right\rceil\right).
+\]
+For the three further entries $(b',s',t')$ add
+$H_*(b'+A_*(s'+R_* t'))$ to the header code.
+Since $2lR<R_*\le4lR$ and $0\le t'<2lP$, the total
+ambient length is at most $H_* A_* R_*(2lP)$.
+Choose $C_*$ in the definition of $Q$ large enough that
+this is at most $N$, using $M\le10Q^D$ and the stated
+definition of $P$. Conversely $M\ge Q^D/10$, so
+\begin{equation}\label{fs:fit}
+                         N\asymp U R P.
+\end{equation}
+
+The pairs $(c,F(c,x))$ form a free set, since first the
+indices must be equal, then the common translation cancels.
+At each open side from the origin, the last two entries
+therefore specify the corresponding endpoint, and the
+first of the three entries then gives the edge label.
+For a fixed label either endpoint determines the edge.
+On the opposite side the first entry gives $u$, the second
+gives the source index $c$ and the third determines $x$
+by the injectivity of the interpolation at a fixed torus
+shift. These facts give distinct sites.
+
+All consecutive second differences vanish coordinatewise
+in an integer progression by the choices of the bases.
+The arguments of Theorem~\ref{dg:main} apply to the
+constant headers other than the opposite side, and to
+the whole sides from the origin, using freeness of
+$(c,F(c,x))$ and of the palette. In particular on each
+whole side from the origin the corresponding endpoint
+is fixed first, then the endpoint labels specify the
+interpolation and a common edge label.
+
+For a constant opposite header, the palette forces a
+single label $u$. The second coordinate is $lc+i d_u$,
+so the source indices form a progression and are all
+equal by freeness of $\mathcal C$. The translation
+terms in the third entry are now constant, leaving
+exactly the fixed-row torus test above. For an entire
+opposite side the label is again fixed. Subtracting
+$i d_u$ from the second entry forces a common source
+index $c$. This time the terms
+$(l-i)\theta_c+i\theta_{c+d_u}$ in the third entries
+are affine in $i$. After their removal we obtain
+the full opposite-side torus test. In either case
+all sources agree. Since any nonconstant progression
+of headers must run along a whole side, we have proved
+that the induced family consists of exactly the three
+designated progressions per graph edge.
+
+
+\subsection{Rank, sumsets and the spectrum}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{fs:main}]
+On the opposite side use $C_i(u,c)$ as the auxiliary
+index associated to a site. For all other sites take
+the auxiliary index of the endpoint determined by the
+last two entries. Assign a pair of sites in one row
+the weight $n_X^{-2}K_C(c_1,c_2)$ at their associated
+indices $c_1,c_2$. On each opposite row and at every
+fixed sum of the three entries after the header the
+total weight is $O((URP)^{-1})$ by \eqref{fs:cap}.
+
+Choose the $r_{c,x}$ independently and uniformly among
+the integers of $[0,U)$. On a remaining row the sum of
+the last two entries specifies the sums in \eqref{fs:root}.
+There are at most $1000$ sites per endpoint there. For
+any such pair of sites the probability of a prescribed
+sum of the first entries after the header is at most
+$1/U$, since the sum contains a positive multiple of
+the corresponding root labels. This holds for a repeated
+endpoint as well. Thus by \eqref{fs:root} the expected
+total weight at each prescribed sum of all three entries
+is $O((URP)^{-1})$. As in Theorem~\ref{dg:main}, group by
+unordered pairs of endpoints. The groups are independent
+because the given pair sums of their last two coordinates
+determine each partner uniquely. Each group contributes
+at most $2\cdot1000^2(\max K_C)/n_X^2$, sufficient by
+\eqref{fs:Ctiny} and \eqref{fs:Prate} for the exponential
+moment bound and a union bound over the $O_l(URP)$ tests.
+Fix labels with the simultaneous bound.
+
+For any subset $S$ of one row, taking the multiplicity
+at each associated index in \eqref{fs:Cpsd} shows that
+its total pair weight is $\gg |S|^2/n^2$.
+Adding two site codes causes no carries in the lower
+entries. Thus $|S+S|\gg N|S|^2/n^2$ by the simultaneous
+bound and \eqref{fs:fit}. Taking a largest row intersection
+extends this to every subset of the construction.
+
+The subdivided graph, the load assignment and the
+argument on partial paths in Theorem~\ref{dg:main}
+are unchanged, with the local order $\lfloor c_0 n\rfloor$.
+So is the extraction of a piece with crossing matchings,
+giving $n_W\asymp n$, \eqref{fs:gap}, the matching
+condition and \eqref{fs:spread}. The argument of
+Corollary~\ref{dg:match} applies using these bounds and
+$N=n_W^{1+o(1)}$ by the size calculation below.
+
+Indeed \eqref{fs:Crate}, \eqref{fs:palette}, \eqref{fs:grid}
+and \eqref{fs:fit} imply
+\[
+  \log(N/n_W)=
+  \big(a-2\delta+a_0+(r+2)\sigma+c_{\rm B}\sqrt\delta
+                                      +o(1)\big)D .
+\]
+The coefficient is positive and strictly below $2a$
+by \eqref{fs:choose}. Since $D\sim\sqrt{2\log N/a}$
+this gives the lower bound in \eqref{fs:size}. On the
+other hand the free set of pairs $(c,F(c,x))$ on all
+$\mathcal C\times X$, encoded in base $2R+1$ before
+the last entry, has size $n$ and length $O(RP)$.
+Its separated product with a free set of length
+$\lfloor c' U\rfloor$ for a small enough fixed $c'>0$
+fits in $[0,N)$ by \eqref{fs:fit}. The latter set can
+have size tending to infinity by the elementary digit
+construction. Reduction at twice the length of the
+lower factor shows freeness of the product, so
+$n_W=o(r_3(N))$ and hence $n_W=o(r_k(N))$.
+
+
+\paragraph{The many large coefficients.}
+Let $W_0$ be the root sites of $W$. Then
+$|W_0|\ge c n_W$. Indeed after deleting the roots the
+remaining arithmetic edges form a matching, a subfamily
+of the opposite sides. At order at least $k$ its rank
+test is exact by the single-edge and singleton constraints.
+Deleting the roots loses at most their number from the
+feasible load and cannot increase the independence number.
+The asserted lower bound now follows from \eqref{fs:gap}.
+
+For $1\le j\le d_C$ take the frequency
+\[
+                    \xi_j=(H_* A_* l b_C^j)^{-1}.
+\]
+If $v\in W_0$ is associated to $(c,x)$, we have
+\[
+        \xi_j v=\frac{c+r_{c,x}/A_*}{b_C^j}\pmod1
+\]
+because $R_*$ is divisible by $b_C^{d_C}$.
+The fractional part belongs to $[0,1/2]$. Indeed all
+digits of $c$ below its height lie in $[1,q_C-2]$
+and $0\le r_{c,x}/A_*<1/(2l)$. The sine
+$\sin(2\pi\xi_j v)$ is at least $1/2$ for large $D$
+whenever digit $j$ is central. At least $d_C/3$ digits
+are central at every such site.
+
+Use the sign averaging in the proof of
+Theorem~\ref{pb:main} with the uniform law on $W_0$.
+For $1\le b'\le d_C/6$, at least a fraction
+$\Delta=12^{-b'}/2$ of the $2^{b'}\binom{d_C}{b'}$
+signed sums of $b'$ distinct frequencies have modulus
+at least $\Delta$ for that law. Each such sum $\xi$
+gives a coefficient of $\mu_W$ of modulus at least
+$c\Delta$ at some $\xi+t/H_*$, $0\le t<H_*$.
+In fact the roots are precisely the zero residue class
+modulo $H_*$ in $W$, and
+\[
+ \frac{|W_0|}{n_W}\widehat\mu_{W_0}(\xi)
+       =\frac1{H_*}\sum_{t=0}^{H_*-1}
+                           \widehat\mu_W(\xi+t/H_*).
+\]
+The frequencies obtained this way are distinct and
+separated on the circle by at least
+$(H_* A_* l b_C^{d_C})^{-1}$. Indeed distinct signed
+digit words give distinct sums by $b_C>3$, and the
+range of the small signed sums has diameter less than
+$1/H_*$ for large $D$. The common denominator then gives
+the stated separation.
+
+Since $N/(H_*A_* l b_C^{d_C})\gg P$ and
+$\log P\asymp D^2$, the circle neighborhoods of radius
+$C'/(\Delta N)$ are disjoint even for the largest
+$b'$ being used. The derivative and finite-grid sampling
+arguments of Theorem~\ref{pb:main} therefore give, both
+on the circle and on every grid of order at least $2N$,
+\[
+  N|\{|\widehat\mu_W|\ge c'\Delta\}|
+          \gg \Delta^2 2^{b'}\binom{d_C}{b'} .
+\]
+Here $C'>0$ is sufficiently large and $c'>0$ sufficiently
+small, depending only on the fixed parameters.
+Taking logarithms and $b'$ a sufficiently small constant
+multiple of $a'$ rounded down gives \eqref{fs:spec} as
+in that theorem because $d_C\asymp L_W\asymp D$.
+\end{proof}
+
+The condition \eqref{fs:spread} implies the same absolute
+dispersion bounds discussed after Theorem~\ref{pb:main},
+including those for arbitrary positive-fraction subsets.
+The lower estimate \eqref{fs:spec} shows that even here
+at least order $\log L_W$ summands can be necessary for
+a bounded logarithmic moment. The construction rules out
+some deductions from dispersion and the attainable leading
+size coefficient alone. Its size comparison in
+\eqref{fs:size} leaves the near-extremal question open.
+

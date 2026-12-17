@@ -1,0 +1,21 @@
+checking MeshVolume
+MeshVolume.lean:35:43: error: linarith failed to find a contradiction
+f : ℝ → ℝ
+fi : ∀ (l u : ℝ), IntervalIntegrable f volume l u
+nn : ∀ (t : ℝ), 0 ≤ f t
+l u d : ℕ
+b : ℕ → ℕ
+hu : u ≤ 4000
+lo : ∀ j ∈ Finset.Ico l u, ∀ t ∈ core j, pay d (b j) ≤ f t
+h : l ≤ u
+z : 0 ≤ edge l
+a : edge l ≤ edge u
+a✝ : 2 < ↑u / 2000
+⊢ False
+failed
+MeshVolume.lean:54:39: error: unsolved goals
+d b : ℕ
+w : 1126000 * NestedCheck.weight b ≤ 500 * b
+r : 1126000 * ↑(NestedCheck.weight b) ≤ 500 * ↑b
+⊢ 1 / (10 ^ 27 * 10) * mu ^ (d + 1) = 1 / (10 ^ 27 * 10) * (mu ^ d * mu)
+'Signed.Step.growBound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

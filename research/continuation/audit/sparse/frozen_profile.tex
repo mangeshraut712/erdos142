@@ -1,0 +1,479 @@
+% Private fragment after fiber_spread.tex and conditional_profile.tex.
+\section{An expanding induced obstruction with the full entropy profile}
+\label{sec:frozen-profile}
+
+To spread all the rows at the stronger scale, we use many
+auxiliary coordinates. Each label keeps just one of them
+fixed. Conditional on that coordinate the shifts are shared
+as in Section~\ref{sec:fiber-spread}. Across its different
+values the shifts can be drawn independently, so one coordinate
+supplies all the randomness for the conditional estimates.
+Varying which coordinate is kept fixed is essential for the
+graph estimate.
+
+\begin{theorem}\label{fr:main}
+Under the assumptions of Theorem~\ref{fs:main}, all its
+conclusions hold simultaneously with the following one.
+For every probability $p$ on $W$ there is a coupling of
+two variables $Z,Z'$ of law $p$ satisfying
+\begin{equation}\label{fr:profile}
+    H(Z+Z')\ge\log N-D_p-O(\sqrt{1+D_p}),
+                          \qquad D_p=\log n_W-H(p).
+\end{equation}
+In particular for every nonempty $S\subseteq W$ of
+relative size $w=|S|/n_W$,
+\[
+             |S+S|\ge Nw\exp(-C\sqrt{1+\log(1/w)}).
+\]
+The constants depend only on the fixed parameters.
+\end{theorem}
+
+The square root here matches the exponent in the physical
+three-term transfer for positive-fraction free sets. For
+larger $k$ we assert this same square root. The construction
+still has size $o(r_k(N))$.
+
+\subsection{Parameters and the graph}
+
+Fix an integer $L\ge2^{2005}$, independent of $N$.
+Keep $k,l=k-1$, the torus dimension $D$, length parameter
+$a$, box parameter $a_0<a$ and constant $c_{\rm B}$ from
+Section~\ref{sec:fiber-spread}. Choose $\sigma>0$ small
+and then $\delta>0$ sufficiently small that
+\begin{equation}\label{fr:params}
+   \begin{split}
+    L\delta&<a/4,\\
+    a_0+\sigma+L c_{\rm B}\sqrt\delta&<a,\\
+                2(L-1)c_{\rm B}\sqrt\delta&<\sigma .
+   \end{split}
+\end{equation}
+Each of the $L$ auxiliary coordinates uses the same
+$\mathcal C\subseteq[0,R)$ of \eqref{fs:Crate}, with
+$R=\lceil e^{\delta D^2}\rceil$, $n_C=|\mathcal C|$,
+$d_C\asymp D$ and $\log q_C\asymp D$. In particular
+$n_C\ge q_C^{d_C}/2$. Write
+$\underline c=(c_1,\ldots,c_L)\in\mathcal C^L$.
+
+Take $U$ the smallest integer at least $e^{\sigma D}$
+congruent to $1$ modulo $l!$. For the shift labels now
+take as $\mathcal U\subseteq[0,U)$ the entire paraboloid
+of Theorem~\ref{pb:main} at this length. It is free and
+\[
+                 J=|\mathcal U|=\exp((\sigma+o(1))D).
+\]
+Partition $\mathcal U$ into $L$ types with numbers
+differing by at most one. Denote their proportions by
+$\lambda_j$, so $\max_j\lambda_j\le2/L$ eventually.
+We will use the full uniform law on $\mathcal U$ as a
+reference distribution even when inspecting one type.
+
+Use the same torus data
+$M,\Gamma,X,Y,n_X,\mathcal K,\pi,C_T,f,P,B_0$
+from Section~\ref{sec:fiber-spread}, with
+\[
+      Q=\left(\frac{N}{C_* D R^L U}\right)^{1/(D+2)},
+          \qquad \log Q=(a/2-L\delta+o(1))D.
+\]
+The estimates \eqref{fs:grid}, \eqref{fs:dom}
+and \eqref{fs:Prate} still hold. Take the local
+step parameter small enough to satisfy
+\[
+        2(L-1)c_{\rm B}\sqrt\delta+
+                          2D^{-1}\log C_T<\sigma
+\]
+with a fixed positive margin. The constant $C_*$
+will be sufficiently large for the fixed radix factors.
+
+
+\paragraph{One fixed coordinate per type.}
+Write $n=n_C^L n_X$. On $\mathcal C^L\times Y$ draw
+candidates as follows. For each label $u$ of type $j$
+and each value of $c_j$ draw independent data, with
+different label and fixed-index pairs independent.
+Use a shift vector $\underline d$ with $d_j=0$ and all
+other $d_s$ uniform on the integers $[-R,R]$. Draw
+a torus shift $h$ with law $\pi$ and an independent
+uniform height color among the $B_0$ colors.
+The directed candidates at this label and value of
+$c_j$ have the form
+\[
+ (\underline c,x)\ \longrightarrow\
+           (\bar{\underline c},z)=(\underline c+\underline d,x+h).
+\]
+Require both endpoints in $\mathcal C^L\times Y$ and
+the chosen height color. As before, declare the
+candidate valid with the further conditional probability
+$\mathcal K(x,z)/(C_T\pi(h))$, independently for each.
+Put
+\[
+ \rho_X=1/(B_0 C_T),\qquad \rho_C=n_C/(2R+1),
+                    \qquad \rho=\rho_X\rho_C^{L-1}.
+\]
+We have $J\rho^2\gg(\log N)^{10}$ by the parameter
+choices. The number of different torus shifts drawn
+is at most $J R$, and
+\[
+             (J R)^2\max_h\pi(h)
+             \le \exp((2\delta-a/2+L\delta+o(1))D^2)=o(1).
+\]
+We can therefore require all of them to be nonzero and
+distinct even up to sign.
+
+For each label the symmetric candidate matrix of the
+valid edges has row sums at most two. Indeed on a fixed
+value of $c_j$ the shifts in the whole product are fixed,
+and sources and targets stay in this same slice.
+The expectation of that matrix is the restriction of
+$2\rho(\mathcal P_j\otimes\mathcal K)$, where
+$\mathcal P_j$ averages over all auxiliary coordinates
+except $j$. This follows by the same computation as for
+a single moving index, multiplying the probabilities
+$1/(2R+1)$ for the prescribed shifts in the other $L-1$
+coordinates.
+
+Let $\mathcal P=\sum_j\lambda_j\mathcal P_j$. On the
+mean-zero subspace its operator norm is at most $2/L$.
+Indeed the mean-zero functions of distinct single
+coordinates are orthogonal and $\mathcal P_j$ projects
+onto those of coordinate $j$ together with the constants.
+Thus the full product kernel
+$\mathcal P\otimes\mathcal K$ is positive semidefinite
+stochastic. For a set of size $s$ in this product its
+indicator has quadratic form, using counting measure,
+between
+\begin{equation}\label{fr:quad}
+               s^2/n \qquad\text{and}\qquad
+                  s\big(2/L+(s/n)^\xi\big)
+\end{equation}
+for some fixed $\xi>0$. For the upper bound subtract
+the projection onto the constants in the auxiliary
+variables, at cost at most $(2/L)s$ since $\|\mathcal K\|
+\le1$. The remaining form is the full product form
+with the uniform averaging factor on the auxiliary
+variables, so Lemma~\ref{sg:tensor} applies.
+
+
+Consequently \eqref{fr:quad} has the required lower bound
+$n/10$ for $s\ge2n/5$ and upper bound $2^{-2000}s$ for
+$s\le c_0 n$, with a fixed $c_0>0$. As in the proof of
+Lemma~\ref{sg:kernel}, independence of the matrices
+between labels suffices to give the two operator
+errors $O(\log n\sqrt J)=o(J\rho)$ with probability
+tending to one. We use the same thinning with
+$p_*=25/(J\rho)$. The graph bounds in
+Section~\ref{sec:fiber-spread} follow, now with local
+order $\lfloor c_0 n\rfloor$. We can also delete the
+endpoints of $o(n)$ additional edges. Indeed the expected
+number of marked vertices in the deletion proof is
+below $10^{-5}n$ for large $n$, so one may first require
+at most $0.005n$ marked vertices, with probability bounded
+below together with the other conclusions. The extra
+deletions still leave at least $0.99n$ vertices and
+cannot spoil the degree, independence, edge count or
+local estimates.
+
+\subsection{Projected values and the number of items}
+
+For a retained edge of label $u$ and type $j$, consider
+one position $0\le i\le l$ on the opposite side of
+the triangle. For each moving coordinate $s\ne j$ its
+auxiliary entry is
+\[
+              y_s=(l-i)c_s+i\bar c_s .
+\]
+Let $\pi_i$ be the probability law of $(l-i)c+i c'$
+for independent uniform $c,c'\in\mathcal C$.
+Write $\underline y=(y_s)_{s\ne j}$ and
+$\Pi_i(\underline y)=\prod_{s\ne j}\pi_i(y_s)$.
+The fixed coordinate entry is simply $lc_j$.
+Write
+\[
+       \kappa=n_X^{-1}\sum_{x,z\in Y}\mathcal K(x,z).
+\]
+We have $\kappa=1-o(1)$ by symmetry, stochasticity and
+$|X\setminus Y|=o(n_X)$.
+
+Fix $i,u,\underline y$ and a particular value of $c_j$.
+After thinning and before any graph deletions, the
+expected number of items at these values is
+\begin{equation}\label{fr:items}
+       m_{\underline y}=
+        \frac{25\kappa\, n_X n_C^{L-1}}{J}\Pi_i(\underline y).
+\end{equation}
+In fact at each moving coordinate the probability of a
+specific pair of endpoints is $1/(2R+1)$ when counted
+over possible sources, so the expected number of pairs
+with the requested projection is
+$n_C^2\pi_i(y_s)/(2R+1)$. At fixed sampled shift there
+can be at most one such pair by the equation
+$lc_s+i d_s=y_s$. The torus factor before thinning
+has expected count $\rho_X\kappa n_X$ as above.
+Their product times $p_*$ gives \eqref{fr:items}.
+
+
+Call $\underline y$ rare when
+$\Pi_i(\underline y)<e^{-D}R^{-(L-1)}$.
+There are at most $(lR+1)^{L-1}$ possibilities, so the
+total probability of rare values is $O(e^{-D})$.
+Summing \eqref{fr:items} over the indices, labels and
+rows gives $O(e^{-D}n)$ as an upper bound for the
+expected number of thinned edges rare at any position.
+By Markov's inequality we may delete their endpoints
+with the additional $o(n)$ cost above, with probability
+tending to one. For every other $\underline y$ in the
+support of $\Pi_i$,
+\begin{equation}\label{fr:items2}
+          n_X e^{-O(D)}\le m_{\underline y}\le 25 n_X/J .
+\end{equation}
+Here use \eqref{fs:Crate} for the first inequality
+and $\pi_i(y)\le1/n_C$ for the second, since a nonzero
+coefficient determines the corresponding input when
+the other input is fixed.
+
+\subsection{The conditional lists for the opposite rows}
+
+Choose $P_1>2lP$ with $P_1\equiv1\bmod l!$ and $P_1=O_l(P)$.
+For every complete index $\underline c$ draw an independent
+uniform integer $\theta_{\underline c}\in[0,P_1)$, independently
+of all graph choices. Put
+\[
+                  F(\underline c,x)=f(x)+\theta_{\underline c}.
+\]
+Fix $i,u,\underline y$ as above, with $\underline y$ not rare.
+Each thinned candidate at these values, prior to graph
+deletions, is an item on its fixed coordinate $c_j$.
+Use the following further entry modulo $P_1$ as its value
+in the list.
+\[
+       V_i(e)=(l-i)F(\underline c,x)+i F(\bar{\underline c},z)
+                                             \pmod{P_1}.
+\]
+The expected list measure at each $c_j$ is
+$m_{\underline y}$ times the uniform measure. Indeed
+conditional on the candidate, its translation terms
+give a uniform residue. At least one of the two
+coefficients is positive and a unit modulo $P_1$.
+If the two translations use the same variable their
+combined coefficient $l$ is a unit as well.
+
+There are at most $n_X$ items at one fixed index.
+Indeed $\underline y$ together with the sampled shifts
+determines the moving sources. Moreover among these
+items the residues $V_i(e)$ are distinct. For a common
+fixed index and label the translations just contribute
+a constant, and the interpolated values of $f$ in
+$[0,lP)$ determine $x$ by the torus injectivity check
+in Section~\ref{sec:fiber-spread}.
+
+
+The lists for different fixed index values are independent
+at fixed $i,u,\underline y$. They use independent graph
+draws. The translation variables of one such list all
+belong to the same fixed slice, even for the targets,
+so these too are disjoint. Enlarge each experiment to
+all digit words of the fixed coordinate before trimming.
+For every extra word use a fresh independent copy of its
+one-word experiment. This gives precisely the same mean
+and the same size and multiplicity bounds. It is used
+only to certify the prefix tests.
+
+Now \eqref{fr:items2} and \eqref{fs:Prate} give
+\[
+  n_X/m_{\underline y}\le e^{O(d_C)},\qquad
+  P_1/m_{\underline y}\le e^{O(d_C)},\qquad
+                    \log P_1=O(d_C^2).
+\]
+The independent-list criterion following
+Lemma~\ref{cp:cross} proves \eqref{cp:mask} simultaneously
+for all these lists with probability tending to one.
+Indeed the number of experiments over labels, rows
+and $\underline y$ is at most $\exp(O(d_C^2))$.
+This argument was unconditional on the graph outcomes.
+The list conclusion permits arbitrary restriction to the
+retained auxiliary words and further arbitrary deletions
+of items. Apply the graph deletions using only the
+graph data. We will fix the joint outcome after testing
+the remaining rows as well.
+
+On a fixed row $i$ and fixed type $j$ group the remaining
+items by $(u,\underline y)$. For each pair of nonempty groups
+Lemma~\ref{cp:cross} now gives its conditional conclusion
+with the further outputs $(c_j,V_i(e))$ and parameters
+\[
+            V=R P_1,\qquad
+            T_{u,\underline y}=2q_C^{d_C}m_{\underline y}
+                 =T\,J^{-1}\Pi_i(\underline y),\qquad
+       T=50\kappa q_C^{d_C} n_X n_C^{L-1}\asymp n .
+\]
+The reference distribution for $(u,\underline y)$ is
+uniform on the full paraboloid $\mathcal U$ times the
+product of the $\pi_i$ on the moving coordinates.
+For the other label types the groups are empty.
+Thus Lemma~\ref{cp:combine} gives its conclusion on these
+row items with the full reference output size
+$U R^L P_1$ and reference count $T\asymp n$.
+The actual coordinate entries on this row are
+$lu$, the projected moving values $y_s$, the value $lc_j$
+and the unreduced vertical interpolation. Their sums
+determine the full output sum used in the lemma.
+
+
+\subsection{The conditional lists on the other rows}
+
+Take the same triangle interpolation, with independent
+uniform root labels $r_{\underline c,x}\in[0,U)$,
+as in Section~\ref{sec:fiber-spread}. At the origin use
+the entries
+\[
+             (l r_{\underline c,x},\,l\underline c,\,
+                            l F(\underline c,x)).
+\]
+At both nonzero corners replace the first entry by $lu$
+and use the appropriate endpoint for the others. Interpolate
+all entries linearly along each side. On an open side from
+the origin at position $0<i<l$, the entries are
+\[
+       ((l-i) r_{\underline c,x}+i u,\,
+                         l\underline c,\,l F(\underline c,x)),
+\]
+using the associated endpoint $(\underline c,x)$, which is
+the target on one of the sides. At $i=0$ this also gives
+the origin.
+
+Condition only on graph data meeting the graph estimates,
+so all translations and root labels are still independent.
+For each such row and each tuple $(c_2,\ldots,c_L)$ use
+$c_1$ as the fixed coordinate and form a list of the
+first and last entries reduced modulo $U$ and $P_1$
+respectively. Complete the list at each $\underline c$
+by dummy slots so that every $x\in X$ has exactly $1000$
+slots. There is room since the graph degree is at most
+$1000$. One can assign the same arbitrary label $u$ to
+all dummy slots. All label choices of the slots are
+made from graph data before drawing the independent
+root labels and translations. Include those variables
+for vertices absent after deletions as well.
+
+The expected list at any fixed word is
+$m=1000 n_X$ times the uniform measure on
+$\mathbb Z/U\times\mathbb Z/P_1$. Indeed $l-i$ is
+invertible modulo $U$, $l$ is invertible modulo $P_1$
+and the two random variables are independent.
+A value is repeated at most $1000$ times, since the
+last coordinate determines $x$ at fixed $\underline c$.
+Different fixed-coordinate words give independent lists
+at a fixed tuple of remaining coordinates. Supplement
+the discarded words as before. The size and multiplicity
+hypotheses use
+$\log(UP_1/m)=O(D)$ and $\log(UP_1)=O(D^2)$.
+The same independent-list criterion applies conditionally
+on any such graph, proving the prefix estimates on all
+these rows with probability tending to one. Thus the
+probability of satisfying the graph requirements and all
+the list conditions on both kinds of rows is positive.
+Fix such an outcome.
+
+
+Apply Lemma~\ref{cp:cross} to the lists at any two tuples,
+retaining only actual sites. This gives the conditional
+output size $R U P_1$ and the count $2q_C^{d_C}m$ per
+tuple. Use Lemma~\ref{cp:combine} with the uniform indices
+$c_2,\ldots,c_L$ as the other outputs. It gives its
+conclusion on every such row with full output size
+$U R^L P_1$ and count
+$2q_C^{d_C}m n_C^{L-1}\asymp n$. Again the integer
+entry sums determine all the indicated output sums.
+
+\subsection{The integer set and the global entropy bound}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{fr:main}]
+For header code $j_1+(2l+1)j_2$ and the subsequent entries
+use the radix factors $H_*,A_*,R_*$ of
+Section~\ref{sec:fiber-spread}, with $U$ as above and
+$R_*$ repeated $L$ times. The vertical entry is strictly
+less than $2lP_1$. The choice of sufficiently large
+$C_*$ in $Q$ ensures
+\[
+   H_* A_* R_*^L (2lP_1)\le N,\qquad N\asymp U R^L P_1
+\]
+by the two-sided estimate for $M$. This constant may
+depend on $L$. No carry occurs in the lower entries of
+a sum of two codes, and every consecutive second
+difference vanishes separately in each entry in a
+progression.
+
+The opposite side first determines a common $u$ in
+any progression test there, by freeness of the palette
+at a single header and by the same argument along
+the full side. Its type $j$ is fixed. The entry $lc_j$
+then forces a single value of $c_j$ by freeness of
+$\mathcal C$. Now all the shifts and the color are fixed.
+For each other coordinate the entry is $lc_s+i d_s$,
+so all the $c_s$ are constant by the same freeness.
+The translations in the vertical entry are constant
+at one header and affine along the side, leaving
+the torus tests in Section~\ref{sec:fiber-spread}.
+Thus the torus sources must also be constant.
+This argument gives injectivity as well, since $u,c_j$
+fix the shift data and the remaining entries then
+recover the source. On the other sides use freeness
+of the endpoint vectors $(\underline c,F(\underline c,x))$
+and the same interpolation of root labels as before.
+This proves that the induced progressions are precisely
+the three per graph edge. In particular the rank proof,
+degree bound and extraction with crossing matchings for
+Theorem~\ref{fs:main} give $W$ of size $n_W\asymp n$
+with the stated rank and matching properties.
+
+
+For the size, we have
+\[
+ \log(N/n_W)=
+ \big(a-2L\delta+a_0+\sigma+
+                 L c_{\rm B}\sqrt\delta+o(1)\big)D .
+\]
+The leading coefficient is positive and strictly below
+$2a$ by \eqref{fr:params}, as required. The free set of
+all endpoint vectors on $\mathcal C^L\times X$ has size
+$n$, encodes in length $O(R^L P_1)$, and can again be
+multiplied by a free set of size tending to infinity in
+length a small fixed multiple of $U$. This gives
+$n_W=o(r_3(N))$ and hence $n_W=o(r_k(N))$.
+
+For the spectrum bound \eqref{fs:spec}, the rank gap
+again guarantees at least a fixed fraction of root
+sites. Use the first auxiliary coordinate at those
+sites. Its digit phases are read at the very same
+frequencies $(H_*A_*l b_C^j)^{-1}$ since all later
+entries have a factor of $R_*$ and
+$l b_C^{d_C}$ divides $R_*$. The frequency separation
+and comparison with $N$ still hold. The proof of
+\eqref{fs:spec} thus applies without change.
+
+Finally split the sites by row, also using the type on
+the opposite rows. This is a partition into a fixed
+number of classes. Given any law $p$ on $W$ choose a
+class with its probability under $p$, and use the
+conditional law $p_j$ on that class for both marginals.
+The row estimates just proved give a coupling whose
+integer sum has conditional entropy at least
+\[
+     \log N-E_j-O(\sqrt{1+E_j}),\qquad
+                    E_j=\log T_j-H(p_j),
+\]
+where $T_j\asymp n_W$ is the corresponding reference
+count. The sums of integer codes do determine the
+row output sums by the no-carry rule. If $w_j$ are
+the class probabilities, omitting zero weights gives
+\[
+       \sum_j w_j E_j
+             =D_p+H((w_j)_j)+O(1)\le D_p+O(1).
+\]
+Averaging and using entropy concavity and Jensen proves
+\eqref{fr:profile}. Taking $p$ uniform on $S$ gives
+the displayed sumset bound. This implies
+\eqref{fs:spread} since $t-C\sqrt{1+t}$ is bounded
+below for $t\ge0$. The matching and affine conclusions
+of Corollary~\ref{dg:match} now follow as before.
+\end{proof}
+

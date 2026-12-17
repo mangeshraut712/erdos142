@@ -1,0 +1,210 @@
+\section{Joint sums of the sites of actual progressions}
+\label{ph:jointsec}
+
+We retain the dependence between the sites on each draw. The
+available signs are important for the conclusions.
+The first theorem uses signs chosen separately for different
+positions, except that the first position can always be positive.
+A later statement uses only reversal of a three-term progression.
+
+\subsection{A finite entropy inequality}
+
+Let $K$ be a finite abelian group of odd order $P\ge3$. Write
+$\mathcal D(Z)=j\log P-\mathcal H(Z)$ for the entropy deficit
+of a variable in $K^j$, where $\mathcal H$ is Shannon entropy
+in natural units. Denote total variation by $\operatorname{TV}$
+and Haar probability by $u_j$.
+
+\begin{theorem}\label{ph:jointfinite}
+Let $Z_1,\ldots,Z_t$ be independent vectors in $K^d$. Their
+coordinates may be arbitrarily dependent. Suppose every coordinate
+of every vector has deficit at most $\beta$. Choose independent
+uniform signs $\epsilon_{ij}$ for $1\le i\le t$, $2\le j\le d$,
+independently of the vectors, and set $\epsilon_{i1}=1$.
+For each sign table let $S$ have coordinates
+$S_j=\sum_i\epsilon_{ij}Z_{ij}$. Then
+\begin{equation}\label{ph:jointfinitebound}
+ \mathbb E_\epsilon\mathcal D(S\mid\epsilon)
+ \le (2^d-1)\beta+
+       \frac{d\log P}{2^t}\binom{t+d-1}{d-1}
+       =:B_t .
+\end{equation}
+Here the expectation means that the deficit is evaluated for
+each fixed sign table before averaging.
+When $t\ge16d$ the last term is at most $2^{-t/2}d\log P$.
+\end{theorem}
+
+\begin{proof}
+Let $D_{j,l}$ be the expected deficit on the first $j$ coordinates
+after $l$ summands, with signs fixed in the calculation. For
+$j=1$ and $l\ge1$ we have $D_{1,l}\le\beta$ since adding
+independent noise cannot lower entropy. For $j\ge2$, $l\ge1$,
+\begin{equation}\label{ph:jointrec}
+             D_{j,l}\le D_{j-1,l}+\tfrac12(D_{j,l-1}+\beta).
+\end{equation}
+Indeed condition on all signs except $\epsilon_{lj}$.
+Write $(U,S_0)$ for the old first $j$ coordinates, with $S_0$
+last, and $(V,X)$ for the corresponding new summand, with the
+last sign still to be applied. Set $W=U+V$. By invertibility
+of the sum and difference map,
+\[
+ \mathcal H(S_0+X\mid W)+\mathcal H(S_0-X\mid W)
+                   \ge \mathcal H(S_0,X\mid W).
+\]
+Given $S_0,X$ the two prefixes $U,V$ remain independent.
+Therefore
+\begin{align*}
+ \mathcal H(W,S_0,X)
+    &\ge\mathcal H(S_0)+\mathcal H(X)+\mathcal H(U\mid S_0)\\
+    &=\mathcal H(U,S_0)+\mathcal H(X).
+\end{align*}
+Use $\mathcal H(W)\le(j-1)\log P$ in the first display after
+expanding its right side. Averaging the conditional deficit in
+the new last position costs at most half the sum of the old
+joint deficit and the deficit of $X$. This proves
+\eqref{ph:jointrec} by the chain rule.
+
+Start at $D_{j,0}=j\log P$. The constant term
+$(2^j-1)\beta$ solves the inhomogeneous recurrence, and Pascal's
+identity shows that the remaining term is at most
+$2^{-l}d\log P\binom{l+j-1}{j-1}$. For $t\ge16d$ use
+$\binom{t+d-1}{d-1}\le\binom{t+d}{d}\le(e(1+t/d))^d
+\le2^{t/2}$, the last inequality holding at $t/d=16$ and
+thereafter by logarithmic differentiation.
+\end{proof}
+
+\paragraph{Pointwise lower bound.}
+Take two independent lists satisfying the hypotheses, of $t$
+vectors each. Write $p,q$ for the two output laws at fixed signs.
+Uniformly over $y\in K^d$,
+\[
+ P^d (p*q)(y)\ge
+       1-\operatorname{TV}(p,u_d)-\operatorname{TV}(q,u_d).
+\]
+Indeed truncate each factor at $P^{-d}$ and expand their
+product about the constant. By Pinsker's inequality and Jensen,
+the expected total error is at most $\sqrt{2B_t}$.
+Thus one fixed choice of signs works for all targets at once,
+and with random signs the probability of an error larger than
+$\eta$ is at most $\sqrt{2B_t}/\eta$.
+
+When all vectors have the same law, one may give a sign table
+in advance. List each of the $2^{d-1}$ possible rows with first
+sign positive exactly $2t$ times. Permutation of the summands
+does not affect their law. Consequently this list contains a
+successful table, and convolution by the remaining independent
+terms preserves its lower bound. This gives an explicit table
+of length $2^d t$ without reference to the law. For $d=2$ it
+amounts to equally many copies of $(X,Y)$ and $(X,-Y)$.
+
+\subsection{A necessary property of a first contact}
+
+Keep the notation of the first-contact criterion. Equivalently
+for this application suppose that a subset $B\subseteq[0,N)$
+contains $M$ increasing $k$-term progressions, each site belongs
+to fewer than $T$ of them, and
+\begin{equation}\label{ph:jointassume}
+ |B|-M/T=C_T(N)\le(1+2\delta)r_k(N),\qquad
+ M\ge \delta T r_k(N)/A(T)
+\end{equation}
+where $\delta>0$ is fixed, $1<T\le H=2^k b^{4(k-1)}$,
+$b=\lceil\log_2(2N)\rceil$, and
+$A(T)=(1+\log T)(1+\log(1+\log T))^2$. Here $C_T(N)$ is the
+maximum of $|V|-e_k(V)/T$ on the interval. Write $L=\log(N/r_k(N))$,
+$\kappa=\log 2/\log(4/3)$, and take a prime $P\in[2N,8N]$.
+
+Fix a positive fraction $\rho$. Let $\mathcal F$ be \emph{any}
+collection of at least $\rho M$ of the progressions in $B$.
+Use their $k$ ordered sites as vectors in $\mathbb F_P^k$.
+For $0<\eta<1/2$ choose integers $m,t$ with
+\begin{align}
+ m&\ge C\big((\log(2+L))^\kappa+
+                 A(T)^C\log(2/\eta)\big),\label{ph:jointm}\\
+ t&\ge C\big(1+\log\log P+\log(2/\eta)\big),
+                                      \label{ph:jointt}
+\end{align}
+where $C$ can depend on $k,\delta,\rho$. Split
+$s=2^k t m$ independent uniform draws into consecutive blocks
+of $m$. Use the explicit table above on the blocks, hence
+a common row of signs on the $m$ draws of each block.
+For each $y\in\mathbb F_P^k$ the number of ordered lists $E_1,
+\ldots,E_s\in\mathcal F$ with
+\begin{equation}\label{ph:jointcount}
+          \sum_{i=1}^s\epsilon_{ij}(E_i)_j=y_j
+                      \quad(1\le j\le k)
+\end{equation}
+is at least $(1-\eta)|\mathcal F|^s/P^k$.
+
+Indeed each position has atom at most
+$A(T)/(\rho\delta r_k(N))$. The pressure projection and
+paired spectral argument, with the stated dependence
+on the atom parameter in the finite paired frequency estimate, give pointwise relative error at most
+$\exp(-m/(C A(T)^C))$ for each position of one block sum.
+The deficit is at most the logarithm of the largest density
+relative to uniform. Increasing $C$ gives
+$\beta\le 2^{-k-3}\eta^2$ in Theorem~\ref{ph:jointfinite}
+and makes its remaining term at most $\eta^2/8$. The explicit
+table therefore gives \eqref{ph:jointcount}. With no need for
+a universal sign table one may instead take $2tm$ draws with
+different eligible families on different draws and choose the
+signs by the pointwise lower bound.
+
+\paragraph{All sites can be distinct.}
+Suppose $\eta^{-1}=N^{o(1)}$ and $s=N^{o(1)}$, as is the
+case with the least indicated choices for fixed $\eta$.
+For sufficiently large $N$ the same count
+$(1-\eta)|\mathcal F|^s/P^k$ holds even when all $ks$ sites
+must be distinct. This uses a separation of two lists before
+applying the pointwise estimate. Directly subtracting the
+total probability of a collision from the pointwise bound
+could lose too much.
+
+Color every site independently with one of two equally likely
+colors. Let $\mathcal F_0,\mathcal F_1$ be the corresponding
+monochromatic families. The expectation of each size is
+$2^{-k}|\mathcal F|$, and its variance is at most
+$kT|\mathcal F|$, since disjoint progressions give independent
+indicators. Thus with probability $1-O_k(N^{-1/2})$ both
+counts are within relative error $N^{-1/8}$ of their means.
+Here $|\mathcal F|\ge N^{1-o(1)}$ by the elementary digit
+bound and $T=N^{o(1)}$.
+
+Fix a successful coloring. Give each half of the sign table
+$t$ copies of each type of row. In each color this table
+contains a choice of $t$ rows realizing the bound
+\eqref{ph:jointfinitebound}, because the independent block
+laws are identical. Adding the remaining independent blocks
+preserves the bound on the deficit. Take $C$ in
+\eqref{ph:jointm}--\eqref{ph:jointt} initially large enough
+for the smaller fraction $\rho/2^{k+2}$ and for accuracy
+$\eta/8$. In particular each half has total variation at
+most $\eta/8$ from uniform. In a half sampled from
+$\mathcal F_i$ the probability of reusing a vertex is at most
+$k s^2 T/|\mathcal F_i|=N^{-1+o(1)}$. Condition each half on
+having no such repetition. This changes its output by at most
+that amount in total variation. No repetition between the two
+halves is possible. The pointwise lower bound and the two
+conditioning probabilities give at least
+\[
+       (1-\eta/2)|\mathcal F_0|^{s/2}
+                    |\mathcal F_1|^{s/2}/P^k
+\]
+successful lists for each target. Every ordered list of disjoint
+edges has probability exactly $2^{-ks}$ of respecting the
+specified color halves. Taking expectations and canceling this
+factor proves the assertion, since $sN^{-1/8}=o(\eta)$.
+
+In particular one can answer
+$\gg_{k,\rho,\delta} M/(s T)$ targets in sequence, each chosen
+after seeing the previous answers, with all sites distinct over
+the entire list. After each answer discard every progression
+meeting a used site. At most $ksT$ edges per answer are lost.
+Take the constants initially for $\rho/2$ to cover every
+remaining family until half the original size has been lost.
+
+The signs in \eqref{ph:jointcount} can vary between positions.
+In particular a row after these changes need not be a progression.
+Its original $k$ sites are from one and the same progression.
+These statements control high-order sums of actual rows.
+They give no positive lower bound for the number $M$ at the
+required fixed excess.

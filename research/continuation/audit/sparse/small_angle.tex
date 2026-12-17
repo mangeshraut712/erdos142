@@ -1,0 +1,183 @@
+% Private fragment, after binary_contact.tex and interval_compression.tex.
+\section{A short projection with uniform control of every surviving pair}
+\label{sec:small-angle}
+
+A sparse supply of defects at one offset forces a density drop
+at shorter lengths. The conclusion for the free number below is
+unconditional. A stronger conclusion at fixed scale discrepancy
+uses the proposed profile. The projection allows both missing
+sites and collisions, charging a collision only in the union of
+the image intervals.
+
+For a fixed $w>0$, an integer $d\ge1$ and $B\subseteq[0,N)$,
+put
+\[
+  g_d(x)=\min\{j\ge1:x-jd\in B\},\qquad
+  L_{d,w}(B)=\sum_{x\in B}\min\{w,g_d(x)\},
+\]
+where the empty minimum is infinite. Let $Q_{d,w}(B)$ count
+ordered words $a\in B^k$ with distinct entries,
+$\Delta^2a\in d\mathbb Z^{k-2}$ and $\mathcal W(a)<wd$,
+using the real width of Section~\ref{sec:interval-compression}.
+This includes true progressions. Throughout, $C_t$ is the interval
+score of Section~\ref{sec:contact-defects}. Write
+$J(v)=1+\log(1+\log v)$ for $v\ge1$.
+
+\begin{theorem}\label{sa:short}
+For every integer $n\ge1$ with
+$\alpha=n/(N+wd)\le\min(1,1/w)$, $0<\delta<1$ and $t\ge1$,
+\begin{equation}\label{sa:finite}
+ C_t(n)\ \ge\
+       (1-\delta/2)\alpha L_{d,w}(B)
+         - O_w\!\left(\frac{\alpha^2 J(1/\alpha)}{\delta t}
+                           Q_{d,w}(B)\right).
+\end{equation}
+The implied constant is independent of $d$ and $k$.
+\end{theorem}
+
+\begin{proof}
+Choose $u$ uniform on the units modulo $d$ (use $u=1$ for $d=1$),
+$\lambda$ uniform on $[(1-\delta)\alpha,\alpha]$, and $b$
+uniform on $[0,d)$, independently. To each $x\in B$ give all
+integer candidates satisfying
+\[
+          y\equiv u x\bmod d,\qquad
+          \lambda x+b\le y<\lambda x+b+w\lambda d.
+\]
+There is at most one per site since $w\lambda\le1$.
+Let $Y$ be their union. All lie in $[b,b+n)$ and translate
+into $[0,n)$. For each residue class of $x$ the corresponding
+real intervals are translated together by $b$. Different classes
+use disjoint lattices of integers. The mean number of occupied
+lattice sites is the total length of the interval union in that
+class divided by $d$. The first interval contributes $w\lambda d$
+and each later one contributes $\lambda d\min(w,g_d(x))$.
+Consequently
+\[
+       \mathbb E|Y|=(1-\delta/2)\alpha L_{d,w}(B).
+\]
+
+Any ordered progression in $Y$ can be read from distinct sources,
+since no source has two candidates. The unit congruence forces
+$\Delta^2 a\in d\mathbb Z^{k-2}$. Subtract the line $y/\lambda$
+from the sources to obtain width less than $wd$. Thus the source
+is counted by $Q_{d,w}(B)$. For a specified word let
+$s=a_1-a_0\ne0$ and put $r_0=|s|/d$. Its survival requires
+a nonzero real $z$ satisfying
+\begin{equation}\label{sa:grid}
+       z\equiv u r_0\bmod 1,\qquad |z-\lambda r_0|<w\lambda,
+\end{equation}
+by multiplying the difference of its first two candidate sites
+by $\operatorname{sgn}(s)/d$. Conditional on $u,\lambda$ the
+probability over $b$ of even the first candidate is at most $w\alpha$.
+
+Write $r_0$ in lowest terms with denominator $q$. Modulo one,
+$u r_0$ is uniform on the unit fractions of denominator $q$,
+using the zero residue for $q=1$. If $q\ge\alpha^{-2}$,
+conditional on $\lambda$ the interval count in \eqref{sa:grid}
+gives probability
+\[
+       O_w(\alpha)+O(2^{\omega(q)}/\varphi(q))=O_w(\alpha)
+\]
+by the elementary discrepancy estimate of Theorem~\ref{cd:finite}.
+For smaller $q$ note that any possible $z$ is a nonzero point
+of the grid of mesh $1/q$. Hence the event is impossible unless
+\[
+                       1\le q\alpha(r_0+w).
+\]
+Throughout the full range of $\lambda$, the possible grid points
+are in an interval of length at most $\alpha(\delta r_0+2w)$.
+There are thus at most $q\alpha((1+\delta)r_0+3w)$ of them, using
+the last necessary inequality to absorb the extra grid point.
+Each is compatible with $u$ with probability at most $1/\varphi(q)$,
+and independently with $\lambda$ with probability at most
+$\min(1,2w/(\delta r_0))$. This proves the uniform bound
+\[
+         \Pr\big(\eqref{sa:grid}\big)
+                        \ll_w \frac{\alpha}{\delta}
+                                     \frac{q}{\varphi(q)}.
+\]
+Using $q/\varphi(q)\ll J(q)\ll J(1/\alpha)$ in the small-$q$
+case and multiplying by $w\alpha$ for the first site gives
+$O_w(\alpha^2 J(1/\alpha)/\delta)$ for the word. Since an ordered
+source gives at most one image word, subtracting the expected
+edge cost from the expected size proves \eqref{sa:finite}.
+
+For completeness the totient estimate can be seen as follows.
+Put $Z=\max(3,\log q)$. Each prime divisor above $Z$ costs
+$O(1/Z)$ in $\log(q/\varphi(q))$, with at most
+$\log q/\log Z$ such primes. For the smaller primes set
+$\sigma=1+1/\log Z$. Then
+\[
+  \prod_{p\le Z}(1-p^{-1})^{-1}
+  \le \prod_{p\le Z}(1-p^{-\sigma})^{-1}
+       \exp\left(\frac2{\log Z}\sum_{p\le Z}\frac{\log p}{p}\right)
+  \ll \log Z.
+\]
+Indeed the finite product at $\sigma$ is at most
+$\sum_{j\ge1} j^{-\sigma}\le1+\log Z$.
+The prime sum is $O(\log Z)$ by dyadic summation, since the product
+of primes in $(a,2a]$ for integral $a$ divides $\binom{2a}{a}$
+and hence is at most $4^a$. This proves the stated estimate.
+\end{proof}
+
+\paragraph{A restriction on the two smaller magnitudes.}
+Let $k=3$, $r=r_3(N)$ and let $B$ be free of size
+$m=(1-o(1))r$. Suppose for one sequence of offsets $1\le d=o(N)$
+and numbers $U\ge1$ that
+\begin{equation}\label{sa:sparse}
+      D^\circ_d(B)+\tfrac12D^\circ_{2d}(B)\le U r.
+\end{equation}
+Here and below one may start with any free set of size
+$(1-o(1))r$ after discarding other sites. For $w=3/2$,
+\[
+  Q_{d,w}(B)=D^\circ_d(B)+D^\circ_{2d}(B)\le2U r,\qquad
+  L_{d,w}(B)=\tfrac32m-\tfrac12 R_d(B)\ge\tfrac54m .
+\]
+The first identity uses twice the real width of a triple being
+its absolute second difference. The last inequality holds because
+adjacent pairs in a residue class are disjoint. Consequently
+for $\rho(n)=r_3(n)/n$ and any integer $n\ge1$ with
+\begin{equation}\label{sa:scale}
+         n=o\big(N/(U J(U))\big)
+\end{equation}
+we have, unconditionally,
+\begin{equation}\label{sa:drop}
+ \frac{\rho(n)}{\rho(N)}
+       \ \ge\ \frac32-\frac{R_d(B)}{2m}-o(1)
+       \ \ge\ \frac54-o(1).
+\end{equation}
+In fact $C_1(n)=r_3(n)$ by deletion. Use \eqref{sa:finite}
+with $t=1$ and $\delta\to0$ slowly. The required cost is negligible
+because $U\alpha J(1/\alpha)=o(1)$. For $u=(U\alpha)^{-1}$
+we have $u/J(U)\to\infty$ and $J(Uu)\le J(U)+J(u)$.
+This justifies the estimate even if $n$ stays bounded.
+
+\paragraph{The stronger consequence of a full-sequence profile.}
+Suppose additionally \eqref{sa:sparse} holds with
+$U=O(H)$, $H=2^3\lceil\log_2(2N)\rceil^8$,
+and the proposed linear profile is true on the full sequence.
+Then \eqref{sa:drop} holds for \emph{every} $n=o(N)$.
+For $n\ge\sqrt N$ take $t=2^3\lceil\log_2(2n)\rceil^8\gg H$
+and use $C_t(n)=(1+o(1))r_3(n)$ in \eqref{sa:finite}. The error
+now only requires $\alpha J(1/\alpha)=o(1)$ before taking
+$\delta\to0$ slowly. Smaller $n$ already satisfy \eqref{sa:scale}.
+In particular, for each fixed $\epsilon>0$, some fixed integer $q_0$
+suffices to give
+\[
+       \frac{\rho(n)}{\rho(N)}\ge
+           \frac32-\frac{R_d(B)}{2m}-\epsilon
+                      \qquad(1\le n\le N/q_0)
+\]
+eventually on the sequence in question. Otherwise one could choose
+a subsequence with $q_0\to\infty$ violating the preceding assertion.
+Thus on any sequence where
+$\rho(\lfloor N/q\rfloor)/\rho(N)\to1$ for each fixed integer $q$,
+the proposed full-sequence profile would force
+\[
+    \frac{D^\circ_d(B)+\tfrac12D^\circ_{2d}(B)}{Hr}\to\infty
+\]
+for every such $B$ and $d$, by excluding a bounded subsequence.
+The same reasoning without the paired bound $R_d(B)\le m/2$
+uses $L_{d,w}(B)$ directly for general $k$. These implications
+do not by themselves prove or refute the profile.

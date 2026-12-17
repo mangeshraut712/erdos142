@@ -1,0 +1,154 @@
+\section{Using a single band of Fourier coefficients}
+\label{bp:sec}
+
+The last label function in the weighted path argument may be
+signed. Only its absolute value is needed in the capacity.
+This allows a further improvement with an algebraic equation for
+the exponent, requiring no search over real parameters. Define
+\[
+ z=\frac{\sqrt{13}-1}{2},\qquad
+ \vartheta=1-\log_2 z,\qquad \beta_0=\vartheta^{-1}-1 .
+\]
+Thus $z^2+z=3$, $0.6184<\vartheta<0.6185$ and
+$0.6170<\beta_0<0.6171$.
+
+\begin{theorem}\label{bp:main}
+In Theorems~\ref{mp:main} and \ref{smx:mixed} and in
+\eqref{smx:asym} one can replace $(\beta_*,\theta_*)$
+by $(\beta_0,\vartheta)$. For example, for a uniform random
+element of a largest free set, the sum modulo $2N+1$ of
+$t\ge C_k(1+L)^\vartheta$ independent copies has relative
+pointwise error at most $e^{-c_k t}$ at every residue.
+\end{theorem}
+
+\begin{proof}
+Use a finitely supported law $\mu$ in the class considered in
+Section~\ref{smx:sec}, allowing mixtures there. It suffices
+to prove
+\[
+            X_M\ll_k J+L/M^{\beta_0}
+\]
+with $H_j,X_j,p_j$ as in Section~\ref{mp:sec}.
+For free laws as in Section~\ref{pf:sec} take $J=1+H$
+with the same proof. We use the size transfer in the form
+\begin{equation}\label{bp:transfer}
+    \log N\le\log\frac{|S+S|}{p_t(S)}+
+       C_k\big(J+\log^\gamma(1/p_t(S))\big)
+\end{equation}
+for every positive even $t$ and $p_t(S)>0$.
+Indeed $p_t$ is a mixture of the same class by conditioning
+on all but one variable.
+
+\paragraph{A localized test.}
+Take two positive even integers $t,u$. Let
+$\Gamma$ be a reflection-symmetric frequency set of positive
+Haar measure $\nu$ such that
+\[
+       e^{-a}\le|\widehat\mu|\le e^{-a+\Delta}
+       \quad\text{on }\Gamma,\qquad a\ge\Delta\ge0.
+\]
+We prove
+\begin{align}
+ 3\log(N\nu)\le{}&X_t+X_u+(8t+4u)a+4u\Delta
+       \nonumber\\[-2pt]
+    &\quad+ O_k\big(J+((t+u)a)^\gamma\big).
+                           \label{bp:band}
+\end{align}
+Let $g$ be the inverse Fourier transform of
+$\mathbf1_\Gamma/\nu$. It is real, even,
+$|g|\le1$, $\sum g^2=1/\nu$.
+With $f=p_t$ set $R=p_u*g$ and
+\[
+ T=\sum_x f(x)R(x)=\nu^{-1}\int_\Gamma
+                         |\widehat\mu|^{t+u}
+                         \ge e^{-(t+u)a}.
+\]
+Use the capacity $h_c(x)=\mathbf1_{R(x)\ge T/2}f(x)|g(x+c)|$
+and let $b_c=\sum h_c$. Then $\sum_c p_u(c)b_c\ge T/2$,
+since on the retained set the average of $|g(x+c)|$
+is at least $R(x)$. Use the unnormalized $\omega,V_c$
+from Section~\ref{mp:sec}, with the new $g$. The same
+averaging and fourth-moment argument gives a choice with
+\[
+       b=b_c\ge T/4,\qquad
+       V=V_c\le(4b/T)^4/(H_t H_u).
+\]
+The summation over translates is valid on the integers since
+$\omega\le\sum g^2<\infty$, all cost terms are nonnegative,
+and the $p_u$-weighted test uses only finitely many translates.
+
+Minimize $Q(h)$ under this capacity at mass $B=b/2$.
+H\"older on $\Gamma$ gives
+\[
+ \frac{BT}2\le\sum_x h(x)R(x)
+ \le Q(h)^{1/4}\nu^{-1/4}e^{-u(a-\Delta)} .
+\]
+The residual levels in the proof of \eqref{mp:cost}, now
+using $\sum g^2=1/\nu$, give a set $S$ of $p_t$-mass
+at least $T/16$ with
+\[
+ \frac{|S+S|}{p_t(S)}\le\frac{16V}{\nu^2 Q(h)}
+ \le \frac{2^{20}\exp((8t+4u)a+4u\Delta)}
+            {H_t H_u\nu^3}.
+\]
+All path weights use squares of $g$, so no sign condition
+was lost. The sum of their weights is $Q(h)/\nu^2$ by
+nonnegative summation. Substitution in \eqref{bp:transfer}
+proves \eqref{bp:band}.
+
+\paragraph{Combining bands.}
+Put $d=z/2$, $c=d^2$. We have $4c+2d=3$.
+At integer $M\ge20$ round $cM,dM$ down to even integers
+$t,u$ and put $m=\lfloor M/2\rfloor$.
+Partition the nonzero moduli of Fourier coefficients by
+\[
+          \ell\le -M\log|\widehat\mu|<\ell+1 ,
+                  \qquad \ell=0,1,\ldots .
+\]
+Writing $\nu_\ell$ for the Haar measure of the corresponding
+band, we have $N\nu_\ell\le\exp(X_m+\ell+1)$ from the moment
+at $m$. Thus in
+$N\int|\widehat\mu|^{2M}\le\sum_\ell N\nu_\ell e^{-2\ell}$
+the terms with $\ell>2X_m+5$ sum to at most one.
+For each remaining nonempty band of positive measure apply
+\eqref{bp:band} with $a=(\ell+1)/M$, $\Delta=1/M$.
+Since $8t+4u\le6M$, the linear term in $\ell$ after
+division by three is absorbed by $e^{-2\ell}$.
+Bounding the logarithm of the number of remaining bands by
+$O_k(1+X_m^\gamma)$ proves
+\begin{equation}\label{bp:rec}
+   X_M\le(X_t+X_u)/3+C_k(J+X_m^\gamma).
+\end{equation}
+
+\paragraph{Keeping the endpoint exponent.}
+Write $Z_j=L/(j+8)^{\beta_0}$. Since $8(1-d)>2$,
+\[
+   t+8\ge c(M+8),\qquad u+8\ge d(M+8).
+\]
+By $d=2^{-\vartheta}$ we have $d^{-\beta_0}=z$ and
+$c^{-\beta_0}=z^2$. Thus
+\[
+   Z_t+Z_u\le3 Z_M,\qquad
+   Z_t^\gamma+Z_u^\gamma
+       \le(z^{2\gamma}+z^\gamma)Z_M^\gamma,\qquad
+   z^{2\gamma}+z^\gamma<3 .
+\]
+Also $Z_m\le2^{\beta_0}Z_M$.
+Induct on the positive integer $M$ with majorant
+$A_k(Z_M+Z_M^\gamma+J)$. For $M<20$ use $X_1\le L+J$.
+In \eqref{bp:rec} the first two terms consume the full
+coefficient of $Z_M$, but leave a fixed fraction of the
+coefficients of $Z_M^\gamma$ and $J$ unused.
+The remaining cost is at most
+$C_k'(1+A_k^\gamma)(J+Z_M^\gamma)$ by $J\ge1$ and
+$Z_M^{\gamma^2}\le1+Z_M^\gamma$. A sufficiently large
+$A_k$ covers it, since $\gamma<1$. This proves the asserted
+bound. The same H\"older, Fourier inversion, spectral-level
+and Jensen arguments as before finish the proof.
+\end{proof}
+
+The displayed decimal enclosures can be read without
+transcendental estimates. For positive $a,b$ compare $z^b$
+with $2^a$ using $z^2=3-z$. The four rational endpoints
+reduce to such comparisons, with the direction reversed
+when passing from $\vartheta$ to $\beta_0$.

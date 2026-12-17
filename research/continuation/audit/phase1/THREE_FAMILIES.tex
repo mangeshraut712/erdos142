@@ -1,0 +1,261 @@
+\section{An arithmetic step for three families of centers}
+\label{ph:three}
+
+This section combines the affine estimate with a progression
+of Gaussian averages. The midpoint moves in a first index set
+and the opposing offsets move in a second index set. In the event
+of a large direct average on the midpoint side, a free index from
+the first set is retained. The other alternatives retain an index
+from the second set. All hypotheses below are local.
+
+Let $\Lambda,\pi,L$ be as in Section~\ref{ph:labels} and
+$\mathcal A\subset\mathbb Z$ contain no nonconstant three-term
+progression. Fix
+\[
+            e^{-L}\le\delta\le 1,\qquad
+            L^{-15}\le\tau\le1/100 .
+\]
+Write $\Lambda_\tau=\tau^{-1/2}\Lambda$,
+$\pi_\tau(y)=\pi(\sqrt\tau\,y)$ and suppose
+$\lambda(\Lambda_\tau)\ge L^{4000}$.
+Assume that each $\pi\mathcal G^\Lambda_{\tau v}(0)$
+with $3/4\le v\le1$ has largest atom at most $e^{-6L}$.
+Write $\pi\mathcal G$ for the distribution of the image
+under $\pi$.
+
+\subsection{Input profiles}
+
+Take finite index sets of $k$ and $j$ as in
+Section~\ref{ph:affine}, possibly of different dimensions
+$m_K,m_J\le L-1$, requiring $|j|\le L^{12}/2$.
+Use $r_k,r_j$ for the corresponding
+augmented vectors, and $D_0$ in either space. Use any
+probability distribution on $k$ and any conditional distribution
+on $j$ given $k$.
+
+Take the three integer centers $b_k,b_k+q_{k,j},b_k-q_{k,j}$
+with $b_k$ integer affine in $k$ and $q_{k,j}$ integer affine
+in $j$ for each $k$. Similarly take lattice-space centers
+$a_k,a_k+A_{k,j},a_k-A_{k,j}$ with the same affine
+dependence. Prescribe variances
+\begin{equation}\label{ph:threevar}
+ M_k=r_k^{\mathrm T}M r_k,\qquad
+ M_k\pm2B_k^{\mathrm T}r_j+r_j^{\mathrm T}C_k r_j.
+\end{equation}
+Here $M,C_k$ are real symmetric matrices and all three
+variances lie in $[3/4,1]$ on the support.
+Assume the mean of the indicator of $\mathcal A$ under the
+first family is at least $\delta$, and the same for each of
+the other two, averaging also over $k,j$. For example, the
+first hypothesis reads
+\[
+  \mathbb E_k\Pr_{Y\sim{\cal G}^\Lambda_{M_k}(a_k)}
+                          (b_k+\pi Y\in\mathcal A)\ge\delta .
+\]
+
+Choose a real symmetric matrix $V_k$ and put
+$v_{k,j}=r_j^{\mathrm T}V_k r_j\in[3/4,1]$.
+Require
+\begin{equation}\label{ph:covsteps}
+ L^{-40}I\le
+ \begin{pmatrix}
+ M_k-2\tau & B_k^{\mathrm T} \\
+ B_k & C_k-4\tau V_k-2\tau D_0
+ \end{pmatrix}\le 100 I .
+\end{equation}
+Also take a real symmetric $R_K$ with
+$r_k^{\mathrm T}R_K r_k\in[3/4,7/8]$ such that
+\begin{equation}\label{ph:rowstep}
+               L^{-40}I\le M-\tau R_K\le100I .
+\end{equation}
+For the opposing offsets require $V_k$ to admit a choice $R_J$
+in \eqref{ph:reswidth}--\eqref{ph:slopecost} for the
+parameters at the last stage of Section~\ref{ph:labels}
+if the inverse is used. For instance it suffices to require
+these two inequalities for every $0\le t\le1/8$ and
+$0\le t_*\le1/8$ with $R_J$ depending on $t,t_*$.
+
+For a simple range where these requirements coexist, take
+$|k|,|j|\le 1$, $M=\operatorname{diag}(4/5,I/100)$,
+$B_k=0$ and
+\[
+ \tau=10^{-3},\quad
+ V_k=R_K=R_J=\operatorname{diag}(4/5,I/100),\qquad
+ C_k=\operatorname{diag}(1/50,I/100).
+\]
+Here equality of the diagonal matrices means use of the same
+formula in their respective dimensions. Every specified variance
+lies between $.8$ and $.84$. The least eigenvalue in
+\eqref{ph:covsteps} is at least $.009$,
+and that in \eqref{ph:rowstep} is at least $.009$.
+The width tests hold uniformly for $t,t_*\in[0,1/8]$.
+
+\subsection{Conclusion}
+
+For some $5\cdot10^{-8}\le G\le L$, the gain $\delta e^G$
+is obtained on an index set of probability
+$\gg e^{-2G}(1+G)^{-2}$. More precisely, for the stated
+probability of indices $i$ the conclusion is
+\[
+ \Pr_{Z\sim{\cal G}^{\Lambda_1}_{w_i}(c)}
+                  (b'_i+\pi_1 Z\in\mathcal A)\ge\delta e^G ,
+\]
+with integer affine $b'_i$, common center $c$, and one of the
+following choices.
+\begin{enumerate}
+\item $i=k$ with its given law, $w_i=r_k^{\mathrm T}R_Kr_k$,
+      $\Lambda_1=\Lambda_\tau$, $\pi_1=\pi_\tau$.
+\item $i=j$ with its specified conditional law for some fixed $k$,
+      $w_i=v_{k,j}$, $\Lambda_1=\Lambda_\tau$,
+      $\pi_1=\pm2\pi_\tau$.
+\item $i=j$ with its specified conditional law for some fixed $k$,
+      $w_i=r_j^{\mathrm T}R_Jr_j$, $\pi_1=\pm2\pi_\tau J$,
+      with $\Lambda_1,J$ satisfying Section~\ref{ph:labels}
+      relative to $\Lambda_\tau$ with $H=10^6L^2$.
+\end{enumerate}
+In the third case the rank and volume bounds use $G$ in
+place of $g$ up to absolute factors. All three cases include
+the initial cost $(d/2)\log(1/\tau)$ of rescaling the old
+lattice, separate from the bounds of the inverse.
+
+\subsection{Proof}
+
+Condition on $k$ and sample $(P,H_0,\ldots,H_{m_J})$ on
+$\Lambda^{m_J+2}$ from the joint Gaussian of covariance
+\eqref{ph:covsteps} tensored with $I_D$. Use center $a_k$
+for $P$, and centers on $H$ given by the affine coefficients
+of $A_{k,j}$. Write $H_j'=T_j H$. Independently draw $Y,Z$
+of law $\mu={\cal G}^\Lambda_\tau(0)$ and a physical sample
+$(j,X)$ with $j$ as specified and $X$ conditionally of law
+$\mathcal G^\Lambda_{\tau v_{k,j}}(0)$. Define
+\begin{align*}
+ W&=b_k+\pi(P+Y-Z),\\
+ U&=b_k+q_{k,j}+\pi(P+H'_j+2X+2Y),\\
+ V'&=b_k-q_{k,j}+\pi(P-H'_j-2X-2Z).
+\end{align*}
+Then $2W=U+V'$. For fixed $k,j$, the three laws have the
+centers and variances of \eqref{ph:threevar} to negligible
+factors. Indeed apply the projection rule to $P$ or
+$P\pm H_j'$, and then to the independent additions with
+coefficients $1,-1$ or $\pm2$. The latter projection uses
+the first coefficient $1$ for the already formed lattice
+sum. At fixed $k,j$ the total ordinary variance of either
+endpoint is
+\[
+ M_k-2\tau\pm2B_k^{\mathrm T}r_j
+      +r_j^{\mathrm T}C_k r_j-4\tau v_{k,j}-2\tau
+      +4\tau(v_{k,j}+1).
+\]
+All covariance bounds in the rule hold, since the variance
+of the intermediate $P\pm H'_j$ is at least $3/4-8\tau$
+and at most one. The input means are therefore at least
+$(1-10^{-10})\delta$ in the new experiment.
+
+Put $I=1_{\mathcal A}$ and define conditional probabilities
+\[
+    F(Y)=\mathbb E_{j,X} I(U),\qquad
+    G_-(Z)=\mathbb E_{j,X} I(V'),\qquad
+    D(Y)=\mathbb E_Z I(W),
+\]
+retaining $k,P,H$ in this notation. Let $u_1=(1+10^{-7})\delta$.
+Consider the three upper excesses
+\[
+ \mathbb E(F-u_1)_+,\quad
+ \mathbb E(G_--u_1)_+,\quad
+ \mathbb E(D-u_1)_+,
+\]
+averaging all displayed conditioning data.
+
+If the first excess exceeds $10^{-8}\delta$, fix $k,P,H,Y$
+giving $F>u_1$. For $G_-$ use the analogous choice.
+The normalized mean on $j$ of the corresponding conditional
+probabilities divided by $\delta$ then exceeds $1+10^{-7}$.
+For the third excess, write
+\[
+ D(Y)=\mathbb E_{Z} I(b_k+\pi(P+Y-Z)).
+\]
+Here $P+Y$ has law $\mathcal G^\Lambda_{M_k-\tau}(a_k)$
+to negligible factors. Split off from $-Z$ the independent
+centered Gaussian with variance
+$\tau(1-r_k^{\mathrm T}R_Kr_k)$, retaining residual variance
+$\tau r_k^{\mathrm T}R_Kr_k$. Conditional Jensen for the
+positive part gives
+\begin{align*}
+ &\mathbb E_{k,T}
+ \left(\mathbb E_{Z'\sim{\cal G}^\Lambda_{\tau r_k^{\mathrm T}R_Kr_k}(0)}
+              I(b_k+\pi(T+Z'))-u_1\right)_+
+                   > 9\cdot10^{-9}\delta,\\
+ &\hspace{65pt} T\sim
+       {\cal G}^{\Lambda}_{M_k-\tau r_k^{\mathrm T}R_Kr_k}(a_k).
+\end{align*}
+All errors are negligible compared with $\delta$.
+By \eqref{ph:rowstep} and the projection rule, $T$ may
+be formed for all $k$ from one shared tuple with covariance
+$(M-\tau R_K)\otimes I_D$ and center given by the affine
+coefficients of $a_k$. Fix the tuple with positive excess
+above $8\cdot10^{-9}\delta$ on average over $k$.
+
+In each of these direct cases the relevant conditional
+probability divided by $\delta$ is in $[0,e^L]$.
+Its truncated expectation above $e^{5\cdot10^{-8}}$
+is at least $10^{-9}$, by the preceding bounds.
+Applying the final level argument of Section~\ref{ph:affine}
+from $5\cdot10^{-8}$ in increments of one gives
+the stated height and probability. This yields alternatives
+two and one respectively, taking $c=0$ after rescaling.
+
+Suppose now that all three excesses are at most $10^{-8}\delta$.
+On each endpoint side the unconditional probability of a
+conditional mean below $.999\delta$ is at most $.00012$.
+Indeed the expected shortfall from $u_1$ is at most
+$(10^{-7}+10^{-8}+10^{-10})\delta$.
+Retain the labels on each side whose conditional means
+are at least $.999\delta$. The average probability of
+$W\in\mathcal A$ and both labels retained is at least
+\[
+    (1-10^{-10})\delta
+        -2(.00012 u_1+10^{-8}\delta)>.999\delta .
+\]
+To see this, the probability lost to a bad $Y$ is bounded
+by integrating $D(Y)$ over that event, and the law of the
+corresponding conditional probability given $Z$ is the same
+since $\mu$ is symmetric.
+
+Fix $k,P,H$ with retained edge mass at least $.999\delta$.
+Each retained label set has $\mu$-measure at least $.999\delta$.
+Use the two retained label laws normalized separately. For
+$u=L+10$ the two functions of the physical sample
+\[
+           e^{-u}+\delta^{-1}I(U),\qquad
+           e^{-u}+\delta^{-1}I(V')
+\]
+have means at least $.999$ on their respective labels.
+Their inner product on a retained edge is below $.001$.
+Indeed the coincidence of the two occupied endpoints with the
+occupied midpoint fixes $2\pi X$ for each given $j$, so the
+indicator product contributes at most $e^{2L}e^{-6L}$.
+The terms involving the floor contribute at most
+$2e^{-u+L}+e^{-2u}$.
+
+Now apply the centered tensor calculation in the proof of
+Proposition~\ref{pr:ap} with the even order $h$ least above
+or equal to $10L$ and odd order $16h+1$. The probability
+of retained edges under the normalized laws is at least
+$.999\delta$, so the centered cross norm still exceeds $.8$.
+The resulting squared mean is at least $1.1$ for one side.
+The cost of the sampling law on labels relative to $\mu$ is
+at most $2(16h+1)u+\log(1/(.999\delta))\le450u^2$.
+The additional term here accounts for the full possible
+loss in retaining labels.
+
+To apply Section~\ref{ph:labels}, use
+$f(x)=\delta^{-1}I(b_k+\pi P+\epsilon x)$ with the
+corresponding sign $\epsilon$. Use $\Lambda_\tau$, the
+homomorphism $2\pi_\tau$, physical offsets $q_{k,j}+\pi H'_j$,
+physical variances $v_{k,j}$ and zero physical centers.
+The labels have reference variance one, center zero and
+integer offset zero. Rescale $X$ and the relevant label
+by $1/\sqrt\tau$. Thus \eqref{ph:mixtrig} holds at
+$H=10^6L^2$, by the squared mean and cost above. The
+affine estimate now gives exactly the third alternative.
+

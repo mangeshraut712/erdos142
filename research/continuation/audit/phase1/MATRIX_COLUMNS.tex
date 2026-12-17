@@ -1,0 +1,198 @@
+\section{A short integer representation of each descendant}
+\label{ph:matrix}
+
+One can reduce the number of columns in the preceding
+construction using a matrix whose inverse has a large entry.
+This also gives the order of the smallest possible number
+of columns in this type of exact representation.
+
+Write
+\[
+   F(x)=\frac{\log(2+x)}{\log(2+\log(2+x))}
+                     \qquad(x\ge0).
+\]
+This function is increasing. For any fixed $c>0$ one has
+$F(cx)\ll_c F(x)$.
+
+\begin{theorem}\label{ph:matrixthm}
+In the setting of Section~\ref{ph:rows} the Shannon deficit for
+arbitrary independent summands satisfies
+\begin{equation}\label{ph:matrixrate}
+ \mathcal D_1(X_1+\cdots+X_m)
+         \le C_k J+C A\exp\!\left(-c\,m/F(m)\right).
+\end{equation}
+Under the individual character hypothesis in
+\eqref{ph:tvblock}, the total variation and pointwise lower
+bounds of \eqref{ph:tvblock} and \eqref{ph:loweruniform}
+can use a block length
+\[
+         B\ll_k T F(T)+\exp(C_kJ),\qquad T=\log(2+L).
+\]
+\end{theorem}
+
+\subsection{A ternary matrix}
+
+Let $h\ge1$ be an integer. Take the smallest power of two
+$n\ge2$ such that $n^{n-1}\ge 8h$. Thus $n\ll F(h)$.
+For instance when $h$ is sufficiently large the least
+power of two at least $4 F(h)$ satisfies this condition,
+by taking logarithms.
+
+Take a matrix $H$ of size $n$ with entries in $\{-1,1\}$
+and $H^{\mathsf T}H=n I$. Such matrices are obtained
+recursively from $[1]$ by replacing $H$ with
+$\left(\begin{smallmatrix}H&H\\ H&-H\end{smallmatrix}\right)$.
+Let $S$ have entries one immediately above the diagonal and
+zero elsewhere. Form the integer matrix
+\[
+            M=\begin{pmatrix}
+                  I&H\\
+                  SH^{\mathsf T}& I
+              \end{pmatrix}.
+\]
+All its entries lie in $\{-1,0,1\}$.
+Subtracting $SH^{\mathsf T}$ times the top block row from
+the bottom one yields lower right block $I-nS$ and lower
+left block zero. Thus $\det M=1$, and the lower right
+block of $M^{-1}$ is
+\[
+             (I-nS)^{-1}=\sum_{a=0}^{n-1}n^a S^a .
+\]
+
+Set $j=n+1$, and put
+$z=M^{-\mathsf T}e_j$, $d=1/\sum_i |z_i|$.
+The entry $z_{2n}=n^{n-1}$ gives $d\le1/(8h)$.
+Multiply row $i$ of $M$ by the sign of $z_i$, taking
+sign one at zero, to get a matrix $R$. There exists
+an integral column $c$ with $Rc=\mathbf1$ because the
+determinant of $R$ is one in absolute value.
+Choose a row $W$ of $R$, with row $i$ selected with
+probability $d|z_i|$. We have
+\begin{equation}\label{ph:matrixrow}
+       Wc=1\quad\text{surely},\qquad
+       \mathbb E W=d\,e_j^{\mathsf T}.
+\end{equation}
+
+\subsection{The coupling}
+
+Let $B$ denote the leaves below a node of height $h$.
+On the full tree below this node start with $1/2$ and add
+independent uniform signs times $d/4$ on the edges.
+At each leaf the resulting parameter is within $1/32$
+of $1/2$. Output conditionally independent bits with these
+parameters and zero outside $B$, giving a column law $\nu_B$.
+It is invariant under complementation within $B$.
+
+For each proper descendant $K$ we construct pairs of columns
+$u_{a,l},v_{a,l}$, $1\le a\le 2n$, $1\le l\le2$.
+Use identical edge signs in all columns with the following
+exception. On the edge entering $K$, for $a=j$, force a
+positive sign for $u_{j,l}$ and a negative sign for $v_{j,l}$.
+For $a\ne j$ retain the original sign.
+
+Outside $K$, match the two bits of each pair. At each
+leaf within $K$, independently draw a row $W$ as in
+\eqref{ph:matrixrow}. For every $a$ assign $W_a$ as the
+bit difference $u-v$ to one of the two pairs $l$ uniformly
+and zero to the other. Let $P_a,Q_a$ be the probabilities
+of differences $1,-1$ respectively for an individual pair.
+By \eqref{ph:matrixrow},
+\[
+        P_a-Q_a=\tfrac d2\mathbf1_{\{a=j\}},\qquad
+        P_a+Q_a\le\tfrac12 .
+\]
+Thus each is at most $9/32$. Write $p$ for the required
+$v$ probability at this leaf. On difference zero assign
+both bits one with probability
+\[
+                  \frac{p-Q_a}{1-P_a-Q_a}
+\]
+and both zero otherwise. The bounds on $p,P_a,Q_a$ make
+this a probability. The two one-bit probabilities are
+$p+P_a-Q_a$ and $p$, as required by the edge signs.
+Use fresh randomness from leaf to leaf so that for every
+individual column the conditional leaf law is correct.
+Each column has law bounded by $2\nu_B$ because at most
+one of its edge signs was fixed. We have identically
+\begin{equation}\label{ph:matrixspan}
+            \sum_{a=1}^{2n} c_a
+                  \sum_{l=1}^2(u_{a,l}-v_{a,l})=1_K ,
+\end{equation}
+by the first identity of \eqref{ph:matrixrow}. This is an
+integer identity and works for every cyclic order.
+
+For the entropy gain $g$ in \eqref{ph:spanentropy},
+\eqref{ph:matrixspan} implies
+\[
+        g_{1_K}(Q)\le 16n\,\mathbb E_{w\sim\nu_B}g_w(Q).
+\]
+There are $8n$ columns and each has the preceding factor
+two in the comparison of laws. Consequently the comparison
+\eqref{ph:treecoin} is valid with
+$\rho_h=1/(32n)$. Indeed the premise there is invariance
+under $1_B$, so complementing the column changes the sign
+of its fresh summand in distribution.
+
+\begin{proof}[Proof of Theorem~\ref{ph:matrixthm}]
+Use the same independent trial procedure at height $s$ as in
+Section~\ref{ph:trees}. There are $\lceil8/\rho_h\rceil$
+columns per internal node with $\lceil8s/\rho_s\rceil$
+extra columns at the root. Since $\rho_h^{-1}\ll F(h)$,
+the number on each path is $O(sF(s))$. The total number
+is $O(2^s)$, by convergence of $\sum_{h\ge1}2^{-h}F(h)$.
+The failure probability is at most $2e^{-4s}$. Thus
+\[
+        \mathcal D_1(X_1+\cdots+X_m)
+            \le A2^{-s}+2Ae^{-4s}+C_kJ
+              \qquad (m\ge C sF(s)+2).
+\]
+Take $s=\lfloor c' m/F(m)\rfloor$ for sufficiently small
+$c'>0$, treating bounded $m$ by the one-summand estimate.
+This proves \eqref{ph:matrixrate}. Taking $m$ of order
+$TF(T)$ with a sufficiently large constant gives deficit
+$O_k(J)$, since $F(TF(T))\ll F(T)$ and $J\ge1$.
+The character and truncation argument for \eqref{ph:tvblock}
+then gives the stated block size.
+\end{proof}
+
+\subsection{A limitation of the exact span comparison}
+
+Suppose $\nu$ is any distribution of binary columns on
+the $2^h$ leaves. For each proper descendant $K$ suppose
+$t\ge1$ coupled columns $V_1,\ldots,V_t$ can be drawn
+with each marginal bounded by $D\nu$, in such a way that
+$1_K$ belongs almost surely to their real linear span.
+Then
+\begin{equation}\label{ph:matrixlower}
+                        h\le D t^{t+2}.
+\end{equation}
+This allows the coefficients to depend on the columns.
+
+Indeed choose linearly independent columns spanning the
+same space and an invertible square minor on these columns.
+Its nonzero determinant is integral. By Cramer's rule and
+Hadamard's inequality we can represent $1_K$ with each
+coefficient at most $t^{t/2}$ in absolute value, filling
+the unused coefficients with zeros.
+
+For an internal node $P$ take $K$ its left child, and let
+$L_P(v)$ be the difference of the two child averages of
+$v$. Since $L_P(1_K)=1$, Cauchy--Schwarz gives
+\[
+       1\le t^{t+1}\sum_{i=1}^t L_P(V_i)^2 .
+\]
+Taking expectation yields
+$1\le D t^{t+2}\mathbb E_\nu L_P(v)^2$.
+The child contrasts are orthogonal over the leaves, so
+\[
+       \sum_P\frac{\#P}{4} L_P(v)^2
+            \le\sum_{\ell}(v_\ell-\bar v)^2
+            \le 2^h/4
+\]
+for every binary column $v$ of mean $\bar v$.
+Here $\#P$ counts leaves under $P$.
+Since $\sum_P\#P=h2^h$, summing proves
+\eqref{ph:matrixlower}. In particular for fixed $D$
+this requires $t\gg_D F(h)$. This limitation concerns
+only the specified coupling method. It leaves open
+faster decay of the deficit by other arguments.

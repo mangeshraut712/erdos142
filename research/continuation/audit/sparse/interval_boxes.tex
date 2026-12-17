@@ -1,0 +1,257 @@
+% Private fragment. Independent product test and scale bounds.
+\section{A comparison with ordinary progressions in integer cubes}
+\label{sec:interval-boxes}
+
+Let $\alpha_k(m,D)$ be the largest size of a subset of
+$[m]^D=\{0,\ldots,m-1\}^D$ with no nonconstant \emph{ordinary}
+$k$-term progression of vectors. Its density is denoted by
+$\beta_k(m,D)=\alpha_k(m,D)/m^D$. Write $h=k-1$. The relevant
+scale is
+\[
+ T=\sum_{j\in\mathbb Z}(m-h|j|)_+
+   =\frac{m^2+s(h-s)}h,\qquad s=m\bmod h,\qquad
+ H=(T/m)^D .
+\]
+In particular $T^D$ is the number of ordered progressions including
+constant ones, and for $D=o(m^2)$ one has $H\sim(m/h)^D$.
+
+\paragraph{An interval-to-cube bound.}
+Suppose $m\ge h$, $D\ge3$, $0<\epsilon\le1$,
+$R=\lfloor\epsilon N/(Dm)\rfloor$ and $2R+1\ge Dm$.
+For every nonempty $B\subseteq[N]$, counting nonconstant
+progressions in either orientation just once for $e_k(B)$,
+\begin{equation}\label{ib:finite}
+ \beta_k(m,D)\ge
+ \frac{|B|}{N(1+2\epsilon)}
+ \left(1-\frac{80h D H}{\epsilon N}
+                  \left(1+\frac{2e_k(B)}{|B|}\right)\right).
+\end{equation}
+The factor $D$ comes from keeping a random linear form in a
+slightly enlarged interval. There is no factor $\log N$ from
+divisibility of the steps. The comparison is to a cube, and cannot
+by itself give the one-dimensional maximum at the shorter length.
+
+\paragraph{Point probabilities in one direction.}
+Choose $w_1,\ldots,w_D$ independently and uniformly in $[-R,R]\cap
+\mathbb Z$. For $u\ne0$ with $\|u\|_\infty<m$, put $a=\gcd_i |u_i|$
+and $j=\|u\|_\infty/a$. At every integer $t$ one has
+\[
+ \Pr(w\cdot u=t)\le
+    \frac{\mathrm e}{2R+1}\frac{a}{\|u\|_\infty}.
+\]
+If $a\nmid t$ the probability is zero. Otherwise divide by $a$ and
+keep a coefficient $\pm j$ to the end. The other coefficients
+generate all residues modulo $j$, so under independent uniform
+residues their linear form hits the required residue with probability
+$1/j$. Each actual residue law is bounded above by $1+j/(2R+1)$
+times uniform, and $(1+j/(2R+1))^{D-1}\le\mathrm e$.
+The last variable then has at most one possible value. This covers
+also $j=1$ and directions parallel to a coordinate axis.
+
+\paragraph{Averaging the directions.}
+With $L(u)=\prod_i(m-h|u_i|)_+$,
+\begin{equation}\label{ib:directions}
+ \sum_{u\ne0} L(u)\frac{\gcd_i |u_i|}{\|u\|_\infty}
+          \ \le\ \frac{53h}{m}T^D .
+\end{equation}
+Draw a direction with probability $L(u)/T^D$, including zero.
+When the first three entries vanish, use the bound one for the
+ratio (zero at the zero vector). This case has probability
+$(m/T)^3\le h/m$. Otherwise the ratio is bounded by that of the
+first three entries. Put $J=\lfloor(m-1)/h\rfloor$. In three
+coordinates the unweighted sum over $0<\|v\|_\infty\le J$ is
+at most
+\[
+ \sum_{a=1}^{J}\sum_{j=1}^{\lfloor J/a\rfloor}
+ \frac{(2j+1)^3-(2j-1)^3}{j}
+ \le 26\sum_{a=1}^{J}(J/a)^2\le52J^2.
+\]
+Indeed write $v=a v'$ with primitive $v'$ and omit primitivity for
+the upper bound. Each three-coordinate mass is at most $(m/T)^3$.
+Since $T\ge m^2/h$, this proves \eqref{ib:directions}.
+
+\paragraph{Proof of \eqref{ib:finite}.}
+Use the map $v\mapsto z+w\cdot v$ with an independent integer
+$z$ uniform from $-DmR$ to $N-1+DmR$. Keep each $v$ whose image
+belongs to $B$. The expected number kept is
+$m^D|B|/(N+2DmR)$. For a nonzero step $u$, there are $L(u)$
+possible ordered starts. An image progression either is one of
+$|B|$ constant words or is one of the $2e_k(B)$ nonconstant
+ordered words. For each target word its step must be $w\cdot u$,
+and then $z$ is uniquely specified. Thus the expected number of
+unoriented nonconstant progressions of vectors retained, divided
+by the expected number of vertices, is at most
+\[
+ \frac{53\mathrm e\, h}{2m(2R+1)}
+       \left(1+\frac{2e_k(B)}{|B|}\right)\frac{T^D}{m^D}.
+\]
+Delete one point per retained edge and take expectations.
+Use $2R+1\ge\epsilon N/(Dm)$ and $53\mathrm e/2<80$ to obtain
+\eqref{ib:finite}. Point collisions under the map need no separate
+deletion. They are already charged when a progression maps to a
+constant word.
+
+\paragraph{A test at equal volume.}
+As in the problem, set $r=r_k(N)$, $G=\lceil\log_2(2N)\rceil^{4h}$.
+Take
+\[
+ D=\left\lceil\log_h\big(G(\log G)^2\big)\right\rceil,\qquad
+ m=\lfloor N^{1/D}\rfloor .
+\]
+Here $m^D=(1-o(1))N$, $D=O_k(\log\log N)$ and $D G H/N=o(1)$.
+Consequently the no-gain condition
+\begin{equation}\label{ib:criterion}
+ \beta_k(m,D)\le(1+o(1))\, r/N
+\end{equation}
+would imply the proposed supersaturation at every fixed positive
+excess. Indeed take $\epsilon=(D G H/N)^{1/2}$ in
+\eqref{ib:finite}. The coefficient condition $2R+1\ge Dm$
+holds for all large $N$ since $m=N^{o(1)}$ and
+$\epsilon\gg_k (\log G)^{-1/2}$. Any sets of size at least
+$(1+\eta)r$ and $O_\eta(G)$ edges per vertex on average would
+contradict \eqref{ib:criterion}.
+In the other direction $\beta_k(m,D)\ge (1-o(1))r/N$ holds
+unconditionally. Indeed the base-$m$ bijection sends every ordinary
+progression of vectors to an ordinary progression of integers, and
+$r_k(m^D)\ge r-r_k(N-m^D)=(1-o(1))r$. The small remainder bound
+follows from the digit product $r_k(2ab)\ge r_k(a)r_k(b)$.
+
+\paragraph{A restriction on any proposed cube comparison.}
+Put $Q=1+\lfloor(m-1)/h\rfloor$ and
+$W=(m-1)(1+Q+\cdots+Q^{D-1})$. For every positive integer $M$,
+\begin{equation}\label{ib:reverse}
+ \beta_k(m,D)\ge \frac{r_k(M)}{M+W}.
+\end{equation}
+Map $v$ to $\sum_{i=1}^D Q^{i-1}v_i$ and use a translate
+of a free interval set of size $r_k(M)$. The step of a nonconstant
+progression of vectors cannot map to zero since its entries have
+absolute value at most $Q-1$. Reduction modulo $Q$ and division
+prove this for $Q\ge2$. For $Q=1$ no such progression exists.
+Averaging the shift over the $M+W$ possibilities gives the bound.
+At the equal-volume parameters $W\sim hN/h^D$. Hence
+\eqref{ib:criterion} would itself imply
+$\rho_k(\lfloor N/G\rfloor)\le(1+o(1))\rho_k(N)$, where
+$\rho_k(n)=r_k(n)/n$. There is no claim that controlling the
+cube is easier than controlling nearby interval densities.
+Neither direction here establishes \eqref{ib:criterion}.
+
+
+\subsection{Removing the dimension factor}
+
+The loss $D$ in \eqref{ib:finite} can be removed. The improvement
+uses two compensating estimates of order $\sqrt D$, one for
+displacement of sites and one for the concentration of random
+steps. In this version take $D$ divisible by three, $D\ge3$, and
+$m\ge2h$. For $0<\epsilon<1$ put
+\[
+ L=\left\lfloor\frac{\epsilon N}{m\sqrt D}\right\rfloor,\qquad
+ A=\lceil\sqrt\epsilon N\rceil .
+\]
+If $2L+1\ge3m$ and $m(2L+1)\ge400h$, then for every nonempty
+$B\subseteq[N]$,
+\begin{equation}\label{ib:improved}
+ \beta_k(m,D)\ge \frac{|B|}{N+2A}
+ \left(1-\epsilon-\frac{4000 h H}{\epsilon N}
+       \left(1+\frac{2e_k(B)}{|B|}\right)\right).
+\end{equation}
+
+\paragraph{Concentration of an independent integer sum.}
+For completeness, if $n\ge1$ independent integer variables of
+finite support have point probabilities at most $c\le1/2$, then
+the largest point probability of their sum is at most
+$10c/\sqrt n$. To verify this, put $J=\lfloor1/c\rfloor$.
+Each distribution is a mixture of uniforms on $J$ distinct
+values. Indeed one can split any pair of probabilities strictly
+between $0$ and $1/J$ by moving mass in the two opposite directions
+to the first boundary in each case and taking a convex combination.
+The induction ends at a uniform distribution. Conditional on the
+choices in the mixtures, order each list increasingly. All choices
+giving one value of the sum form an antichain in $[J]^n$ under
+coordinatewise order.
+
+Here is the standard symmetric chain argument for its size.
+The product of two chains of lengths $a,b$ partitions into chains
+symmetric in rank. Take the entire bottom row followed by the rest
+of the last column. The remaining rectangle has side lengths $a-1,b-1$
+and its ranks start one higher. Induction proves the assertion.
+Taking products with a new chain proves by induction that $[J]^n$
+has such a decomposition, each chain meeting its middle rank.
+The antichain is therefore no larger than that rank. Its proportion
+is bounded by the maximum atom of a sum of $n$ independent uniforms
+on $[J]$.
+
+For $n=1$ this proportion is $1/J$. For $n\ge2$ let
+$\phi(t)=J^{-1}\sum_{x=0}^{J-1}\exp(2\pi i t x)$.
+For $|t|\le1/(2J)$, using $1-\cos(2\pi u)\ge8u^2$ on
+$|u|\le1/2$ and the mean squared difference $(J^2-1)/6$, we have
+\[
+ |\phi(t)|^2\le 1-\tfrac43(J^2-1)t^2\le \exp(-J^2t^2).
+\]
+For $1/(2J)\le|t|\le1/2$ the geometric sum gives
+$|\phi(t)|\le(2J|t|)^{-1}$. Integrating $|\phi|^n$ over these two
+regions gives at most
+$\sqrt{2\pi}/(J\sqrt n)+1/(J(n-1))\le5/(J\sqrt n)$.
+Fourier inversion and $1/J\le2c$ prove the concentration claim.
+
+\paragraph{The step estimate.}
+Take $w$ uniform on the integer cube $[-L,L]^D$. Independently
+draw $u$ from the direction law $L(u)/T^D$ in
+\eqref{ib:directions}, with $L(u)$ there denoting the number
+of possible starts. Split the coordinates into $s=D/3$ triples.
+A triple is active when its three direction entries are not all
+zero, with probability $p=1-(m/T)^3\ge7/8$.
+Conditional on the active set the block dot products are independent.
+For each active block the maximum atom is at most
+\[
+ c=\frac{200h}{m(2L+1)}\le\frac12.
+\]
+Indeed apply the point probability estimate with dimension three
+and $R=L$, then \eqref{ib:directions} in that dimension and divide
+by $p$. We have $53\mathrm e/p<200$.
+
+For the number $n$ of active blocks,
+\[
+ \mathbb E[\mathbf1_{\{n>0\}}/\sqrt n]
+ \le\sqrt{2\mathbb E[1/(n+1)]}
+ \le\sqrt{2/((s+1)p)}\le 2/\sqrt s,
+\]
+with value zero for the integrand at $n=0$. The second inequality
+follows by integrating $(1-p+pt)^s$ on $[0,1]$.
+The concentration claim yields, uniformly in $t$,
+\[
+ \Pr(u\ne0,\ w\cdot u=t)\le
+ \frac{20c}{\sqrt s}\le
+ \frac{8000h}{m(2L+1)\sqrt D}.
+\]
+
+\paragraph{The displacement estimate and the conclusion.}
+Take the image of $v$ to be
+$z+\sum_i w_i(v_i-\lfloor m/2\rfloor)$, now with $z$ uniform
+on the integers from $-A$ to $N-1+A$. For each $v$, the sum
+without $z$ is centered with variance at most
+$Dm^2 L^2\le\epsilon^2 N^2$. Its absolute value exceeds $A$
+with probability at most $\epsilon$. Otherwise the possible
+images cover $[N]$. Hence the expected preimage size is at least
+$(1-\epsilon)m^D|B|/(N+2A)$. The same count of ordered
+progressions as before gives at most
+\[
+ \frac{(|B|+2e_k(B)) T^D}{N+2A}
+ \frac{8000h}{m(2L+1)\sqrt D}.
+\]
+Divide by two and alter the set by one site per edge. This
+proves \eqref{ib:improved}, since
+$m(2L+1)\sqrt D\ge\epsilon N$.
+
+\paragraph{Effective scale.}
+In particular let $\omega\to\infty$ arbitrarily slowly, with
+$\omega=N^{o(1)}$, take
+$D=3\lceil\frac13\log_h(G\omega)\rceil$, and
+$m=\lfloor N^{1/D}\rfloor$. Provided $D=o(m)$, one has
+$m^D\sim N$, $H\asymp N/(G\omega)$, and $W\sim hH$ in
+\eqref{ib:reverse}. Then \eqref{ib:criterion} suffices again,
+by taking $\epsilon=\omega^{-1/2}$. More generally the cube
+captures, up to an $o(1)$ relative loss, the density of every
+interval set having $o(N/H)$ edges per vertex whenever the
+size requirements on $L$ allow $\epsilon\to0$ sufficiently
+slowly. The gain applies to the cube comparison only.
+

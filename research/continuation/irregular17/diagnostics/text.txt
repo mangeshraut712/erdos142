@@ -1,0 +1,141 @@
+            Irregular targets, cheap cuts and the cost of concentration
+                         Private working proof · irregular17 · triples only
+
+Let n = 3b, [n] = {0, . . . , n − 1} and r(n) be the maximum size avoiding increasing arithmetic
+triples. An induced matching consists of s disjoint triples called labels with no further triples on
+their union U . Assume all labels are internal to residue rows modulo three and their counts per row
+are s/3 + o(s), where s → ∞. Empty a target row i and delete one site per remaining label. For an
+exterior target X in row i outside U , let c(X) be the minimum number of extra deletions killing
+all completions of sites in X by two surviving sites, optimizing also the initial deletions. Under the
+hypothetical cutoff and saturation in transfer17, s ∼ r(b) and
+
+                                   c(X)/s ≥ |X|/b − 2/3 − o(1).                                   (1)
+
+This is a conditional comparison for the selected sequence only.
+
+A suﬀicient condition for both a cheap cut and a gap. Suppose that after the initial
+deletions and γs extra deletions the surviving set V is concentrated in the following precise sense.
+Its residues modulo d are contained in a cyclic interval of w consecutive residues, where d → ∞,
+d = o(s), w/d ≤ α < 1/18. The number γ may vary. Then some target satisfies
+
+                               c(X) ≤ γs,      |X|/b ≥ 1 − 5α − o(1).                             (2)
+
+Indeed exclude all residues of 2y − z and of solutions to 2x = y + z modulo d where y, z range
+over the interval. The first image occupies at most 3w − 2 residues. The sums form an interval of
+length 2w − 1 and have at most 2w preimages in total, since for even d at most w sums are even.
+These counts alone must be adjusted when 3 | d. In the target row, the first interval occupies at
+most w + 1 out of d/3 residues in that case. The second condition on x = i + 3j becomes 2i + 6j in
+an interval of 2w − 1 residues. For j uniform modulo d this costs at most (2w + 5)/d by counting
+the relevant coset of gcd(6, d). If 3 ∤ d the first condition costs at most 3w/d. Truncating a period
+costs O(d/b) = o(1), and removing U costs o(1) by 2s ≤ r(n) = o(n) (Szemerédi). This proves (2).
+
+
+
+
+                                                  1
+A pointwise gap without the cutoff
+There is a stronger direct consequence of the concentration hypothesis. The set V is free. Three
+translates of it by 0, t, 3t where t = ⌊d/7⌋ are disjoint and free together for large d. To see
+disjointness, the nonzero differences of shift indices have magnitude at most 3, and the residue
+intervals have length at most αd. For a triple with shift indices a, c, e from {0, 1, 3} the second
+difference of the shifts is (a + e − 2c)t. Unless all indices agree, its coeﬀicient is a nonzero integer
+of magnitude at most 6, since {0, 1, 3} is free. Its distance from dZ is at least d/7 − 6, while the
+original second difference has distance at most 2(w − 1) < d/7 − 6 for all suﬀiciently large d. Thus
+no mixed triple exists. Trim the union to [n] at a cost of at most 3t sites. Consequently
+
+                                r(n) ≥ 3|V | − 3t = (4 − 3γ − o(1))s.
+
+In particular for γ ≤ 1/3 we get 2s/r(n) ≤ 2/3+o(1) at every such length. For γ ≤ 1/3−5α−ϵ and
+fixed ϵ > 0, (2) also beats the numerical threshold in (1). The direct argument needs no assumption
+on rank ratios.
+
+A more general packing test. The same conclusion holds if the residue support P of V has any
+three integer offsets of magnitude o(s) giving disjoint translates modulo d such that every modular
+triple on the three translates uses just one translate. Here a modular triple permits repetitions.
+Trim at both ends at cost o(s). In particular, a hypothetical saturated sequence cannot admit such
+a packing for any γ ≤ 1/3, regardless of the shape of the support. We do not know how to deduce
+this packing from cheapness alone.
+
+A necessary condition without a modulus. Let V be any survivor set as above, dropping
+the concentration hypothesis. Set D = {2v − u − w : u, v, w ∈ V }. If a positive integer t has
+{±t, ±2t} ∩ D = ∅, then V, V + t are disjoint and their union is free. Indeed V − V ⊆ D and a
+mixed triple would require one of the four displayed differences. Therefore
+
+                                           r(n) ≥ 2|V | − t.
+
+Under 2s/r(n) → 1 and γ ≤ 1/3 − ϵ, this forces D to meet {±t, ±2t} for every integer 1 ≤ t ≤ ϵs
+eventually, uniformly over all the deletions. Finding just one missing group of shifts at this scale
+would suﬀice for a strict gap. A small set of mixed completions does not by itself bound D, which
+also uses same-row triples.
+
+
+
+
+                                                   2
+A zero-cost example satisfying the distribution test
+For integers m → ∞ put d = 30m!, w = d/30, Q = 5dm. Choose n = Qj arbitrarily large with
+
+                            r(n) ≥ (1 − 1/m)Qr(n/Q),         d = o(r(n)).
+
+For each fixed m ≥ 2 there are infinitely many such powers for the first inequality. Otherwise
+iteration
+     √ gives a fixed power loss in       r(Qj )/Qj . For completeness r(N ) = N 1−o(1) follows using
+l = ⌈ log N ⌉ digits below D = ⌊N /2⌋ in base 2D. A fixed squared norm class has size at least
+                                     1/l
+
+Dl /(1 + lD2 ) by choosing the largest. There is no carry and no midpoint of distinct vectors on that
+sphere. Choose n large enough also that d/r(n) ≤ 1/m.
+    Take a maximum free set in [n]. Partition into m equal consecutive intervals, each split modulo
+5d. Each of the Q cells has capacity r(n/Q). Total unfilled capacity is o(r(n)). Keep as starts
+only points whose residue modulo 5d is in [w], discarding any above n − 1 − 2d. This retains
+s = (1/150 + o(1))r(n) points. For each start x use {x, x + d, x + 2d}. The labels are disjoint by
+their three residue ranges. A triple has second difference of its start residues of magnitude at most
+2(w − 1) < d. Modulo 5d this forces the second difference of its three shift indices in {0, 1, 2} to
+be zero, since its magnitude is at most four. The actual starts then form a progression and must
+coincide. Thus only the prescribed labels occur.
+    For every fixed p, all labels eventually lie in a single residue per label modulo p, since p | d.
+For every residue and interval of normalized length u, the number of starts there is us/p + o(s)
+uniformly. Indeed p | w eventually, so full blocks have exactly equal selected cell counts per residue
+and their aggregate deficit is o(s). Two boundary blocks cost O(s/m). Moving sites by at most
+2d changes the estimate by o(s). Thus the distribution assumption of cost17 holds for every initial
+deletion. Nevertheless (2) with γ = 0 gives a zero-cost target occupying at least 5/6 − o(1) of each
+row.
+
+
+
+
+                                                  3
+Why ordinary random targets also fail
+For any fixed sequence satisfying the distribution assumption of cost17, select each exterior site in
+one target row independently with fixed probability 0 < θ < 1, giving X. Then in probability
+
+                                          c(X)/s −→ 2/3.
+
+The assertion is for one specified matching per length. The deletion plan can depend on the realized
+target.
+    Fix 0 < η < 2/3. Consider any deletion plan with extra cost at most (2/3 − η)s. At least
+ηs − o(s) survivors remain in each retained row. In fact one parity has linearly many survivors on
+both sides. The combined survivor count is at least (2/3 + η)s − o(s), so one parity contributes
+at least (1/3 + η/2)s − o(s). Since each row initially had s/3 + o(s) sites of that parity after the
+free deletions by cost17 (1), both rows contribute at least ηs/3 for large lengths. Let A, B be the
+two same-parity survivor sets. Every midpoint (a + b)/2 lies in the target row and is exterior, by
+absence of original crossings.
+    The number of these distinct midpoints is ω(s) uniformly over all such plans by the small
+sumset lemma of cost17 page 2. Indeed A is free and both sizes are between ηs/3 and 3s. Failure
+of uniformity would give a sequence of plans violating that lemma. Thus for a specified plan the
+probability of missing all its completions is at most exp(−θω(s)). There are at most 23s different
+survivor sets, so with probability tending to one no such plan succeeds. Deleting one whole retained
+row after the initial deletions gives the matching upper bound. In fact for each fixed η the failure
+probability is exp(−ω(s)) and a union bound works for exp(O(s)) candidate draws as well.
+
+Scope. The zero-cost example escapes the long-progression barrier by using a growing period.
+Its size is far below saturation. The random-target argument concerns independent inclusion, and
+does not exclude a target chosen from the actual completions. We lack a cheap-cut argument for
+unrestricted near-saturated matchings or an argument ruling them out in every fixed-factor band.
+The isolated cutoff and general exceptional lengths remain unresolved.
+
+
+
+
+                                                 4
+

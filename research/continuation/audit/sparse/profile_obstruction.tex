@@ -1,0 +1,500 @@
+% Private fragment. The sharpness statement concerns finite integer subsets only.
+\section{Sharpness of the squared logarithm on induced integer sets}
+\label{sec:profile-obstruction}
+
+We give an obstruction to a further improvement of the unweighted
+profile based only on the induced arithmetic structure.
+Here the sampling parameter is allowed to grow slowly.
+Throughout this section a finite integer set is equipped with
+\emph{all} its nonconstant three-term progressions.
+
+\paragraph{Theorem.}
+For every $0<\delta<1$ and finite $K\ge0$, there are finite integer
+sets $V$ with $r=\alpha(V)\to\infty$ and integers
+$g\asymp_{\delta,K}\log\log r$ along a sequence such that
+\begin{align}
+ \liminf \frac{F_g(V)}r&>1,\label{po:failure}\\
+ J_V(\eta):=\liminf
+ \min_{\substack{B\subseteq V\\ |B|=\lceil(1+\eta)r\rceil}}
+   \frac{e(B)}{rg^2}
+ &\ge (1-\delta)\eta\log^2(1/\eta)+K\eta
+       \qquad(0<\eta\le1).\label{po:profile}
+\end{align}
+The empty minimum is infinite. For some fixed $\eta>0$ the
+normalized minima are bounded above as well.
+The same sequence works for every fixed $\eta$ in \eqref{po:profile}.
+Consequently the leading coefficient one in the sufficient profile
+cannot be lowered uniformly over induced integer sets and arbitrary
+diverging $g=o(r)$. The construction makes no assertion for a full
+interval or for $g$ prescribed to be the fourth power of its bit length.
+
+\paragraph{Idea of the construction.}
+Take sparse random residues of two types and keep a family of sums
+which have many more representations than usual. Use both integer
+lifts of each selected sum as possible midpoints, and twice the
+original residues as endpoints. One endpoint type makes up part
+of a large free set. Combining the two endpoint types costs a
+larger order of edges than using just the other type.
+The main estimates below ensure uniformity over the subsets chosen
+\emph{after} the arithmetic construction, including those formed by
+removing midpoints with many representations in a proposed subset.
+
+\subsection{Residues with prescribed numbers of representations}
+
+Let $P$ tend to infinity through primes. Put
+\[
+ n=\lfloor\sqrt P/\log P\rfloor,\quad n_1=n,\quad
+ n_0=\lfloor a n\rfloor,\quad
+ l=\lfloor\log\log P\rfloor,\quad D=l^2,\quad D'=l^4,
+\]
+where $0<a<1$ is fixed for now. Let $X_0,X_1$ be disjoint sets
+of indices of sizes $n_0,n_1$, respectively. Assign them a uniformly
+random injection $i\mapsto x_i$ into $\mathbb F_P$.
+The pairs of distinct indices with $x_i+x_j=v$ form a matching.
+Call $v$ a candidate if this matching has exactly $D$ unordered
+pairs within $X_1$, exactly $D'$ pairs crossing from $X_0$ to $X_1$
+and no pair within $X_0$. Write $\mathcal R$ for the candidates and
+$M=|\mathcal R|$. Put
+\[
+ \mu_1=\frac{n_1^2}{2P},\qquad
+ \mu_2=\frac{n_0 n_1}{P},\qquad
+ p=\frac{\mu_1^D}{D!}\frac{\mu_2^{D'}}{D'!}=P^{-o(1)} .
+\]
+Here and below constants may depend on the fixed parameters,
+and all random choices are made at a given finite $P$.
+
+\paragraph{Joint occupancy estimate.}
+Fix a bounded number of distinct target residues $v$ and prescribe
+the labels of any bounded number of indices by distinct residues.
+In the prescribed labels, suppose $v$ already has $u_v$ pairs
+within $X_1$ and $w_v$ crossing pairs. If any target already has
+a pair within $X_0$ the joint candidate probability is zero.
+Otherwise the conditional probability that all targets are
+candidates is
+\begin{equation}\label{po:occupancy}
+ (1+o(1))\prod_v
+ \frac{\mu_1^{D-u_v}}{(D-u_v)!}
+ \frac{\mu_2^{D'-w_v}}{(D'-w_v)!} ,
+\end{equation}
+uniformly over the prescribed labels and targets.
+
+\paragraph{Proof.}
+First count lists of the required additional pairs with all their
+indices distinct from each other and the prescribed indices, even
+between different targets. For a within-type pair the number of
+choices is $(1+o(1))n_1^2/2$, and for a crossing pair it is
+$(1+o(1))n_0 n_1$. The accumulated relative error is $o(1)$,
+as the number $b$ of additional pairs is $O(l^4)$ and the total
+loss from previous choices is $O_a(b^2/n)$.
+Divide by the factorials in \eqref{po:occupancy} for the order
+of pairs within a class and target. For a given disjoint list
+the conditional probability of its equations is
+$(1+o(1))P^{-b}$. In fact one endpoint of each pair is freely
+assigned and the other determined. Among these assignments an
+$O((1+b)^2/P)$ fraction at most have a repeated label or a further
+target pair among the assigned labels including the prescribed ones.
+Each such additional coincidence is a nontrivial linear equation
+in the free endpoints. For the two ends of one assigned pair
+distinctness uses $P>2$, and their sum is already prescribed uniquely.
+After the disjoint list has been assigned, the probability of any
+further target pair touching an unassigned index is $O_a(n^2/P)=o(1)$
+by a union bound. Thus disjoint lists with no extra pairs give the
+stated main term, counting each such outcome once.
+
+It remains to bound lists using a prescribed index in a new pair
+or sharing an index between different new pairs. Regard the new
+pairs as a graph with edges colored by target. Duplicate pairs are
+impossible. There are at most $\exp(O((1+b)\log(2+b)))=P^{o(1)}$
+patterns of identification of the index slots, including choices
+among the boundedly many prescribed indices. In any connected
+component the label of one index determines all others. A component
+with $s$ new indices and no prescribed index therefore costs at most
+$O(n)^s P^{1-s}$ after counting the choices of indices and imposing
+the equations. For a component touching a prescribed index the
+bound is $O(n)^s P^{-s}$, and $s\ge1$. These estimates multiply
+up to a factor $1+o(1)$ since the injection denominator on $O(b)$
+labels differs from the unrestricted one by that factor.
+Components with two new indices and no prescribed label cost
+$P^{o(1)}$ in total. Any non-disjoint list incurs a factor at most
+$P^{-1/2+o(1)}$ from a component on at least three new indices or
+one touching a prescribed label. Summing gives $P^{-1/2+o(1)}$,
+negligible relative to \eqref{po:occupancy}.
+
+
+In particular the first and second moments give
+\begin{equation}\label{po:many}
+ M=(1+o(1))Pp
+\end{equation}
+with probability tending to one. In the remaining random estimates
+we take deterministic errors tending to zero on events whose
+probabilities tend to one.
+
+
+\subsection{Uniformity of pairs and of incidences}
+
+There are two graphs on the indices obtained by taking respectively
+all within-$X_1$ pairs and all crossing pairs of candidates.
+For $S\subseteq X_1$ and $T\subseteq X_0$ put
+$\beta=|S|/n_1$, $\alpha=|T|/n_0$. Write $e_1(S)$ and $e_2(S,T)$
+for their respective induced counts. For each candidate $v$ let
+$d_{v,1}(S)$ be the number of sites in $S$ occurring in its
+within-type pairs, and $d_{v,2}(S)$ the number in its crossing pairs.
+Set $d_1=2D$, $d_2=D'$. With probability tending to one,
+uniformly in $S,T$,
+\begin{align}
+ e_1(S)&=M D(\beta^2+o(1)),&
+ e_2(S,T)&=M D'(\alpha\beta+o(1)),\label{po:graphs}\\
+ \sum_{v\in\mathcal R}(d_{v,j}(S)-\beta d_j)^2
+     &=o(M d_j^2)\quad (j=1,2).\label{po:incidence}
+\end{align}
+We give the details because marginal counts alone would not control
+the choice of a subset of the midpoints.
+
+\paragraph{A matrix observation.}
+Let $A$ be a real matrix with nonnegative entries. Let $u,w$ be
+the constant unit vectors on the row and column sets.
+Suppose, for a deterministic $b>0$, that
+$\mathbb E(u^\top A w)=(1+o(1))b$,
+$u^\top A w=(1+o(1))b$ with probability tending to one, and
+\[
+ \mathbb E\operatorname{tr}((AA^\top)^2)\le(1+o(1))b^4 .
+\]
+Then with probability tending to one
+$\|A-buw^\top\|=o(b)$ in Euclidean operator norm.
+Indeed the trace is the sum of fourth powers of singular values,
+so it dominates $(u^\top A w)^4$. Jensen's inequality and Markov's
+inequality on their nonnegative difference imply that this difference
+is $o(b^4)$ with probability tending to one.
+The first singular value is then $(1+o(1))b$ and every remaining
+one is $o(b)$. The leading left and right unit singular vectors
+have scalar products with $u,w$ whose product is $1+o(1)$,
+so after a common sign change they approach $u,w$ in norm.
+This proves the observation.
+
+\paragraph{Graphs of pairs.}
+For the within-type adjacency matrix use
+$b=2PpD/n_1$. Its constant-vector pairing is $2MD/n_1$.
+In the fourth trace, terms with a repeated index number $O(n^3)$.
+For four distinct indices the four consecutive sums of labels are
+distinct and have no additional representations among the four
+labels except on an event of probability $O(1/P)$, by the finitely
+many possible nontrivial linear equalities. Off this event
+\eqref{po:occupancy} gives conditional probability
+$(1+o(1))(p D/\mu_1)^4$ that all four sums are candidates.
+Consequently the expected trace is at most
+\[
+ (1+o(1))n_1^4(p D/\mu_1)^4+O(n^3+n^4/P)
+ =(1+o(1))b^4 ,
+\]
+where $b^4=P^{2-o(1)}$. For the rectangular crossing matrix,
+with rows in $X_1$ and columns in $X_0$, take
+$b=PpD'/\sqrt{n_0 n_1}$. The pairing is $MD'/\sqrt{n_0 n_1}$
+and the same four-cycle argument gives upper bound
+$(1+o(1))n_0^2 n_1^2(pD'/\mu_2)^4+O(n^3+n^4/P)$.
+Applying the matrix observation to both matrices and testing on
+indicator vectors proves \eqref{po:graphs}.
+
+\paragraph{A fourth trace for the incidences.}
+Fix either class $j\in\{1,2\}$ of pairs. Let
+$m=n_1$ for $j=1$ and $m=n_0$ for $j=2$, so $m$ is the size
+of the partner side for a site of $X_1$. Put $D_j^*=D$ or $D'$
+respectively. On $X_1$ define a symmetric matrix $A$ with zero
+diagonal. For distinct indices $i,i'$, $A_{ii'}$ counts candidates
+for which $i,i'$ occur in \emph{different} pairs of class $j$.
+The constant-vector pairing is
+\[
+ M d_j(d_j-b_j)/n_1,\qquad b_1=2,\quad b_2=1 .
+\]
+Use the matrix observation with $b=Pp d_j^2/n_1$.
+The pairing conditions follow from \eqref{po:many} and $d_j\to\infty$.
+
+Expand $\operatorname{tr}(A^4)$. A term chooses cyclically indexed
+$i_1,\ldots,i_4$ in $X_1$, $i_5=i_1$, and, for $t=1,\ldots,4$,
+two partners $u_t,v_t$ on the partner side such that all four
+indices in the following row are distinct and
+\begin{equation}\label{po:row}
+ x_{i_t}+x_{u_t}=x_{i_{t+1}}+x_{v_t}.
+\end{equation}
+Each sum here must be a candidate. This expansion is exact since
+each partner is unique for a given index and sum.
+
+First take all twelve indices distinct. There are at most
+$n_1^4 m^8$ choices. The equations have probability
+$(1+o(1))P^{-4}$, since one can assign the four $x_{i_t}$ and
+the four sums freely, determining all the partner labels.
+Except for a conditional $O(1/P)$ fraction, these labels are
+distinct, the sums are distinct, and no other pairs among the
+assigned indices have a target sum. Indeed every partner label
+is the corresponding free sum minus one of its two indicated free
+site labels. No sum of two partner labels is identically a target
+sum, and pairing a partner with a site label gives that sum
+identically only in its own indicated pair.
+Thus the contribution from these choices is bounded by
+\[
+ (1+o(1)) n_1^4m^8 P^{-4}
+ \left(p\frac{D_j^*(D_j^*-1)}{\mu_j^2}\right)^4
+       +O(n_1^4m^8 P^{-5})=(1+o(1))b^4
+\]
+using \eqref{po:occupancy}. The indicated equality of main scales
+uses $\mu_1=n_1^2/(2P)$ and $\mu_2=n_1 n_0/P$.
+
+For the other choices ignore the candidate conditions.
+Let $w$ be the number of distinct indices and $q$ the rank of the
+four rows \eqref{po:row} over $\mathbb F_P$ after identifying slots.
+For each identification pattern the contribution is
+$O(n^w P^{-q})$. We claim $w/2-q\le3/2$.
+\begin{itemize}
+\item At rank four this follows from $w\le11$.
+\item At rank three take a minimal dependence on $s$ rows.
+A partner slot in these rows using an index outside
+$\{i_1,\ldots,i_4\}$ must share it with another such slot in the
+dependence, since a singly occurring variable has nonzero
+coefficient. Hence $w\le4+s+2(4-s)=12-s$.
+For $s=2$, equality $w=10$ would require four distinct cyclic
+indices and all partner slots in the two rows outside these four.
+But proportional rows have the same support, so they would contain
+the same pair of cyclic indices. This cannot occur on a simple
+four-cycle. Thus always $w\le9$.
+\item At rank two take two basis rows. All indices occur in their
+supports, so $w\le8$. If equality holds the supports are disjoint.
+Any row in their span with four nonzero entries is then proportional
+to one basis row. The cyclic adjacency of the rows, each sharing
+$i_{t+1}$ with its successor, forces all supports to lie in one
+of the two sets, a contradiction. Thus $w\le7$.
+\item At rank one all rows have the same four indices, so $w=4$.
+Rank zero is impossible.
+\end{itemize}
+This proves the claim. There are boundedly many patterns, giving a
+total $O(P^{3/2})=o(b^4)$. This completes the trace bound.
+
+Let $B$ be the incidence matrix of sites in $X_1$ against candidates
+for the class under consideration. Then $BB^\top=A+R$ where
+$R$ is entrywise nonnegative of total sum $M d_j b_j$ from pairs
+of incidences in the same pair, including the diagonal.
+Apply the matrix observation to $A$ and use
+$v={\bf1}_S-\beta{\bf1}_{X_1}$. Since $v$ sums to zero,
+$\|v\|_2^2\le n_1$ and $\|v\|_\infty\le1$, we get
+\[
+ \|B^\top v\|_2^2=v^\top A v+v^\top Rv
+       \le o(b)n_1+M d_j b_j=o(Md_j^2).
+\]
+This is \eqref{po:incidence}.
+
+
+\subsection{Selecting the sums and using integer labels}
+
+Let $0<\epsilon<1/20$ be fixed and let $c$ be a constant satisfying
+\begin{equation}\label{po:choices}
+ c\epsilon^2/8>2\log(2e/a),\qquad
+ c\epsilon^3/8>(1+a)\log2+1,\qquad c>4/\epsilon^2 .
+\end{equation}
+Conditionally on the low labels $x_i$, keep each candidate independently
+with probability $\pi=c n/(Pp)$, which tends to zero.
+The number of kept candidates is $(1+o(1))cn$ with probability
+tending to one by \eqref{po:many} and the binomial variance.
+
+For each $S\subseteq X_1$ call a candidate good for $S$ if
+\[
+ d_{v,j}(S)\le 2\beta d_j\qquad(j=1,2).
+\]
+For every fixed positive lower bound on $\beta$, all but $o(M)$
+candidates are good, uniformly by \eqref{po:incidence}.
+Restricting the counts \eqref{po:graphs} to such candidates
+therefore changes them by at most $o(MD)$ and $o(MD')$
+respectively. For the within-type count with $\beta\ge a/2$,
+the expected number of pairs from good kept candidates is
+$(1+o(1))cnD\beta^2$, each candidate contributing at most $2\beta D$.
+For the crossing count with $\alpha\ge\epsilon$, the corresponding
+mean is $(1+o(1))cnD'\alpha\beta$ with each contribution at most
+$2\beta D'$. The latter estimate holds simultaneously for
+$\beta\ge\beta_P$, with a deterministic $\beta_P\to0$ chosen
+sufficiently slowly. Indeed the graph and incidence estimates hold
+with uniform deterministic errors tending to zero on a common
+event of probability tending to one. One may take $\beta_P$ slowly
+enough that the graph errors are $o(\beta_P)$ and the normalized
+incidence errors are $o(\beta_P^3)$, so the fraction failing the
+two goodness inequalities is $o(\beta_P)$.
+
+For independent variables in $[0,B]$ with total mean $\mu$, the
+probability of falling below $(1-\epsilon)\mu$ is at most
+$\exp(-\epsilon^2\mu/(2B))$. This follows by scaling to $B=1$,
+using $e^{-s x}\le1-(1-e^{-s})x$ there and taking
+$s=-\log(1-\epsilon)$ in the exponential moment.
+Hence the probabilities of falling below $(1-2\epsilon)$ times
+the respective main terms are bounded by
+\[
+ \exp(-c\epsilon^2 n\beta/8),\qquad
+ \exp(-c\epsilon^2 n\alpha/8).
+\]
+In the first case sum over at most $(e/\beta)^{n\beta}$ choices
+of $S$ at each $\beta\ge a/2$. In the second case sum over at
+most $2^{(1+a)n}$ choices of $(S,T)$.
+By \eqref{po:choices} the probability of any failure tends to zero.
+
+For each site $i$ form the low integer label $2x_i$, using representatives
+in $[0,P)$. For every kept candidate $v$ form two high labels
+$v,v+P$ using the same convention. A pair of low sites of sum
+$v$ before doubling has exactly one of these two high labels
+as its integer midpoint. Call these the designated progressions.
+A collision of a high label with a low one will be deleted below.
+
+The preceding simultaneous lower bounds are stable under omitting
+any $2\beta n$ high labels. Each omitted high label removes at most
+$2\beta D$ within-type and $2\beta D'$ crossing pairs from the
+corresponding good counts. In particular, after such omissions,
+the following lower bounds hold for the surviving designated
+relations:
+\begin{align}
+ &(1-3\epsilon)cnD\beta^2
+        &&\text{if }\beta\ge a/2,\label{po:within}\\
+ &(1-3\epsilon)cnD'\alpha\beta
+        &&\text{if }\beta\ge\beta_P,\quad\alpha\ge\epsilon.
+        \label{po:cross}
+\end{align}
+Indeed $4/c\le\epsilon$ and $4\beta/(c\alpha)\le\epsilon$
+in the applicable cases by \eqref{po:choices}. Double counting the
+cost of a residue whose two lifts are omitted only weakens these
+lower bounds.
+
+\paragraph{Extra arithmetic relations.}
+With probability tending to one there are no collisions of low
+and high labels, and the total number of non-designated progressions
+is $o(n)$. Here the expectation is over the initial low labels
+and the independent candidate selection together. For collisions,
+fixing a low label fixes the required residue $v=2x_i$, which by
+\eqref{po:occupancy} is kept with probability $(1+o(1))p\pi$.
+Thus the expected number is $O(n p\pi)=O(n^2/P)=o(1)$.
+For extra progressions, count as follows, using boundedly many
+orientations and choices of lifts in each case.
+\begin{itemize}
+\item Three low labels give expectation $O(n^3/P)$ by the random
+injection.
+\item With two low labels, a high midpoint would already be
+designated. For a high endpoint the required residue is of the form
+$4x_i-2x_j$ with $i\ne j$. It differs from $x_i+x_j$ as $P>3$.
+Thus after fixing these labels there is no prescribed pair of
+this sum. The expected count is $O(n^2p\pi)$.
+\item With one low label and two distinct high residues, fixing
+the low label leaves at most $O(P)$ ordered choices of residues
+by the linear relation. The expected count is $O(nP(p\pi)^2)$
+by \eqref{po:occupancy} with one prescribed label. Equal high
+residues would require that residue to equal twice the original
+low residue, already covered by the collision event.
+\item With three high labels, a repeated residue would force all
+three to agree, impossible with two lifts. Distinct residues give
+expectation $O(P^2(p\pi)^3)$.
+\end{itemize}
+All these bounds for distinct residues are $O(n^3/P)=o(n)$.
+Markov's inequality proves the assertion. Take a realization with
+all the preceding properties, and delete all labels in any extra
+progression. This costs $o(n)$ labels. Since \eqref{po:within}
+and \eqref{po:cross} apply to \emph{all} choices of low subsets
+and high omissions, they still apply to sets of the remaining
+labels whenever the counts of omissions refer to the original
+high labels. Translate by one for positive integer labels.
+Write $V$ for the resulting set. Its induced progression graph
+now consists exactly of the remaining designated relations.
+
+
+\subsection{Choice of parameters and the competing sets}
+
+Fix $\epsilon=\delta/100$. Take $u$ sufficiently large depending on
+$\delta,K$ and set
+\[
+ \tau=e^{-u},\qquad c=u^4,\qquad a=2c\tau,\qquad
+ d_*=\frac{(1-\delta/4)u^2}{8c^2\tau},
+ \qquad g=\left\lceil\sqrt{D/d_*}\right\rceil .
+\]
+For large $u$, $0<a<1$ and \eqref{po:choices} holds since
+$\log(2e/a)=O(u)$. All of these parameters except $g$ are fixed
+before $P\to\infty$. Put $G=g^2$, so $D/G\to d_*$ and
+$D'/G\to\infty$. The number of high labels before or after
+deletion is $2c n+o(n)$.
+
+The high labels together with the remaining labels of $X_0$ are
+free, since each designated progression uses at least one site of
+$X_1$. Thus
+\begin{equation}\label{po:size}
+ r\ge 2cn(1+\tau)-o(n).
+\end{equation}
+In fact equality holds up to $o(n)$. To see this, suppose a free
+subset has size at least $2cn(1+\tau)+\xi n$ on a subsequence
+for some fixed $\xi>0$. Let its low index sets be $T\subseteq X_0$
+and $S\subseteq X_1$, with fractions $\alpha,\beta$ as before.
+Then $\beta\ge\xi/2$ eventually. The number of omitted high labels
+including all earlier deletions is at most $\beta n+o(n)$,
+hence at most $2\beta n$. If $\alpha\ge\epsilon$ then
+\eqref{po:cross} contradicts freeness. Otherwise
+$\beta\ge(1-\epsilon)a-o(1)\ge a/2$, and \eqref{po:within}
+does the same. This proves
+\[
+ r=2cn(1+\tau)+o(n).
+\]
+
+Fix any $\eta>0$. Along any subsequence of sets $B$ of size
+$\lceil(1+\eta)r\rceil$ with $e(B)=O(rG)$, their low fractions
+must have $\beta$ bounded away from zero, and again at most
+$2\beta n$ high labels are omitted eventually.
+By \eqref{po:cross} and $D'/G\to\infty$ we must have
+$\alpha<\epsilon$ eventually. Consequently
+\[
+ \beta\ge 2c\big((1-\epsilon)\tau+(1+\tau)\eta\big)-o(1)
+       \ge a/2
+\]
+eventually. From \eqref{po:within},
+\begin{align*}
+ J_V(\eta)
+ &\ge \frac{(1-3\epsilon)d_*}{2(1+\tau)}
+      \big[2c((1-\epsilon)\tau+(1+\tau)\eta)\big]^2\\
+ &\ge
+ \frac{(1-3\epsilon)(1-\epsilon)^2(1-\delta/4)}{1+\tau}
+       \,\frac{u^2(\tau+\eta)^2}{4\tau}.
+\end{align*}
+This holds also when the liminf is infinite.
+For $x=\eta/\tau$, the ratio of
+$\eta\log^2(1/\eta)$ to $u^2(\tau+\eta)^2/(4\tau)$ is
+\[
+ \left(\frac{2\sqrt x}{1+x}
+        \left(1-\frac{\log x}{u}\right)\right)^2
+ \le (1+C/u)^2
+\]
+for an absolute $C$, since $2\sqrt x|\log x|/(1+x)$ is bounded.
+The ratio for $K\eta$ is at most $K/u^2$.
+Choose $u$ so large that the prefactor in the last bound for
+$J_V$ exceeds $(1-\delta)(1+C/u)^2+K/u^2$.
+This is possible as
+$(1-3\epsilon)(1-\epsilon)^2(1-\delta/4)>1-\delta$.
+This proves \eqref{po:profile}.
+At $\eta=\tau$ the high labels and surviving sites of $X_1$
+have enough sites for such a test set, since
+$2c((1+\tau)^2-1)<1$ for large $u$.
+They have at most $(1+o(1))cnD$ edges in total.
+Thus the limsup at this fixed excess is finite.
+
+\paragraph{An entropy surplus.}
+Put weight $z_H=1+(1+\epsilon)\tau$ on the high labels,
+weight zero on $X_0$ and weight $z_1=4c\tau/u$ on $X_1$.
+After dividing by $2cn$, the entropy budget has left side
+\begin{align*}
+ \frac{\mathcal P(z)}{2cnG}
+ &\le (1+o(1))\frac{D}{2G}z_H z_1^2
+ =\big((1-\delta/4)z_H+o(1)\big)\tau
+\end{align*}
+because the crossing pairs contribute zero. Its right side is
+\[
+ \frac{\sum_x z_x\log(1/z_x)}{2cn}
+ =-z_H\log z_H+\frac{z_1}{2c}\log(1/z_1)+o(1)
+ =\big(1-\epsilon+O(\log u/u)\big)\tau+o(1).
+\]
+Here the second term before expansion is
+$2\tau(1-\log(4c/u)/u)$.
+Increasing the fixed $u$ if necessary, the budget is feasible
+for all sufficiently large $P$. The mass is at least
+$2cn z_H-o(n)$, so
+\[
+ \liminf U_g(V)/r\ge\frac{1+(1+\epsilon)\tau}{1+\tau}>1 .
+\]
+Since $g\asymp_{\delta,K}\log\log r\to\infty$ and $g=o(r)$,
+the entropy lower estimate for the stopping count on integer
+sets gives \eqref{po:failure}. This finishes the proof.
+

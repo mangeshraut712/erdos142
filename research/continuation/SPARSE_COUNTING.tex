@@ -1,0 +1,365 @@
+\section{Certificates from small induced subproblems}\label{sc:sec}
+
+The original stopping rule ignores the shape of the progressions
+inside an almost extremal set. We give an alternative which accounts
+for entire groups of mutually dependent progressions. The upper
+certificate tests fractional loads on small subsets. The lower
+certificate joins actual free subsets after deleting the vertices
+of a few crossing progressions. Both admit an implementation that
+only solves small induced subproblems.
+
+All hypergraphs in this section have vertex set contained in $[N]$
+and one edge per nonconstant increasing $k$-term progression, unless
+specified otherwise. For $B\subseteq[N]$ write $\alpha(B)$ for its
+largest free size, $\Delta(B)$ for its maximum internal degree and
+$e(B)$ for its number of edges. Use zeros on the empty set. Set
+\[
+ r=\alpha([N]),\qquad M_D=\max_{\Delta(B)\le D}|B|,\quad
+ b=\lceil\log_2(2N)\rceil,\qquad g=b^4,\quad D=g^{k-1}.
+\]
+These extrema enter the analysis only. Compute
+\[
+ t=\min\{j\ge1:j!a_j\le(gj)^j\},\qquad F=(g+1)t,
+\]
+where $a_j$ counts free $j$-subsets of $[N]$. A crossing occurs by
+$\lceil N/g\rceil$ because $j!a_j\le N^j$. For $t\le r$, counting
+ordered $t$-tuples in a largest free set gives
+$(r-t+1)^t\le (gt)^t$. Thus $r<F$ even when $t>r$.
+
+For $d\ge1$ define a fractional packing number by
+\begin{equation}\label{sc:rank}
+ P_d(B)=\max\left\{\sum_{x\in B}u_x:
+   u_x\ge0,\quad \sum_{x\in S}u_x\le\alpha(S)
+       \ \ (S\subseteq B,\ 1\le|S|\le d)\right\}.
+\end{equation}
+Each right hand side can be obtained by testing subsets of at most
+$d$ sites. The singleton tests imply $u_x\le1$ and compactness.
+Every independent indicator is feasible. Thus $P_d(B)\ge\alpha(B)$,
+with equality when $|B|\le d$. Use the parameters
+\[
+ \ell=\lceil\log_2 g\rceil,\qquad
+ q=\min\{j\in\mathbb Z_{\ge0}:j^3\ge\ell^2\},\qquad
+ \delta=2^{-q}.
+\]
+
+\begin{theorem}[Two finite certificates]\label{sc:main}
+For each fixed $k\ge3$ there are explicit functions $L_*(N)$,
+$U_*(N)$ described below, using only the progression relation, with
+\[
+ L_*(N)\le r_k(N)\le U_*(N)\le F(N).
+\]
+They can be evaluated deterministically in
+$\exp(r g^{-1+o(1)})$ bit operations as $N\to\infty$.
+Here and throughout the section this expression for cost means an
+upper bound. The following statements hold for every fixed $\eta>0$
+and all sufficiently large $N$.
+\begin{enumerate}
+\item If $U_*-L_*\ge\eta r$, some $W\subseteq[N]$ has
+$\eta r/2\le |W|\le M_D=r g^{o(1)}$ and $\Delta(W)<D$.
+For every nonempty $S\subseteq W$ of size at most $t$,
+more than $\delta |S|$ pairwise disjoint progressions in $W$ meet both
+$S$ and $W\setminus S$.
+\item If $U_*\ge(1+\eta)r$, one may instead take a $W$ in the same
+size and degree range with $P_t(W)-\alpha(W)\ge\eta r/2$.
+For every such $S$ there is a crossing matching of size greater
+than $\delta |S|/k$.
+\item In the second case there is also a disjoint family of sets
+$W_i$ of sizes exceeding $t$, each of maximum degree $<D$, such that
+\[
+ \sum_i(P_t(W_i)-\alpha(W_i))\ge \eta r/2.
+\]
+In each $W_i$ there is a crossing matching of size greater than
+$\delta |S|/k$ for every $S$ with $1\le |S|\le |W_i|/2$.
+\end{enumerate}
+\end{theorem}
+
+A matching here means that no two of its progressions share a vertex.
+The matching may depend on the cut. The theorem does not assert that
+a single set in the last family has a gap comparable to $r$. Even
+with the additional matching and fractional conditions we do not know
+how to rule out these sets on every sufficiently large interval.
+
+\subsection{Growth estimates used by the construction}
+
+We record details to isolate the dependence on prior work.
+For $\rho(n)=r_k(n)/n$ one has the elementary estimates
+\begin{equation}\label{sc:elementary}
+\begin{aligned}
+ \rho(n)&\ge \exp(-C\sqrt{\log(2n)}),\\
+ M_{D'}&\le M_{D_0}
+  \exp\!\left(C\sqrt{1+\log((D'+1)/(D_0+1))}\right)
+ \quad(D'\ge D_0\ge0).
+\end{aligned}
+\end{equation}
+for integral degree bounds. Constants here may depend on $k$.
+For the first, take $h=\lceil\sqrt{\log n}\rceil$,
+$u=\lfloor n^{1/h}/2\rfloor$ for large $n$. Use $h$ digits
+from $[0,u)$ in base $2u$. Keep the most frequent squared Euclidean
+norm. There are at most $1+hu^2$ such norms and at least
+$u^h/(1+hu^2)$ retained vectors. Comparing the lowest digits of a
+midpoint equation and then dividing by the base gives a midpoint
+in every coordinate. Strict convexity forces both endpoints equal.
+Translation by one puts the integers in $[n]$. The log loss is
+$O(h+(\log n)/h+\log h)$, and a three-term-free set works for every
+$k\ge3$.
+
+For the second estimate, start with $B$ attaining $M_{D'}$.
+Let $m=\lceil2(D'+1)/(D_0+1)\rceil$ and take a free set of
+$r_k(m)$ labels in $[0,m)$. Retain $x$ if $ax+c\bmod1$ lies in
+$(j+[0,1/2))/(2m)$ for a chosen label $j$, with $a,c$ independent
+uniform on the circle. Write $p=\rho(m)/4$ for the retention
+probability. On any retained progression the label second
+differences are integers at distance less than one from a multiple
+of $2m$. They have magnitude strictly below $2m$, so vanish. The
+labels must all coincide. Two distinct sites have independent
+uniform images, by first considering the difference and then the
+common translation. Hence the survival probability of an edge is
+at most $p/(4m)$. Deleting vertices of degree above $D_0$ costs in
+expectation at most $D'|B|p/(4m(D_0+1))$. At least $p|B|/2$
+sites survive for some choice. This proves \eqref{sc:elementary}
+and in particular
+\begin{equation}\label{sc:errors}
+ M_D\le r\exp(O_k(\sqrt{\log(2g)})),\qquad
+ \delta M_D=o(r),\quad \delta^{-1}=g^{o(1)}.
+\end{equation}
+
+\subsection{A deterministic sparse cover}
+
+We use the shrinking procedure of the preceding small-set paper
+\cite{small}. The details needed here include how to keep the
+recorded vertices. Denote $c_k=(16k)^{-k}/32$ and $b'=\binom k2$.
+
+\begin{lemma}\label{sc:shrink}
+On $s$ sites let a $j$-uniform multihypergraph, $1\le j\le k$,
+have at least $\zeta Hs$ edges, maximum degree at most $H>0$
+and maximum pair degree at most $\tau^{j-1}H$. Suppose
+$s\tau\ge1$ and $0<\tau\le c_k\zeta$. There is a cover of the
+independent sets by subsets of size at most $(1-c_k\zeta)s$,
+enumerable with at most
+$\exp(C_k\tau s\log(2/\tau))$ trials times polynomial work per
+trial for the graphs used here.
+\end{lemma}
+
+\begin{proof}
+At uniformity one omit the sites supporting singleton edges. Otherwise
+run a deterministic maximum-degree scan on the current graph, deleting
+each processed vertex and its incident edges. For a particular
+independent set, record each yes answer in a set $A$ and put each no
+answer in $W$. For each yes answer put the incident edges with the
+processed vertex removed into a $(j-1)$-graph $J$ on the original
+ground set. Also remove from the current graph all remaining sites
+whose degree in $J$ reaches $\tau H$ and put them in $S$. Do not
+remove edges from $J$. Stop when $|A|\ge\lceil\tau s\rceil$,
+$|W|\ge\zeta s/8$ or $|S|\ge\zeta s/8$.
+
+Before a stopping step fewer than $\zeta s/2$ vertices have been
+removed. Indeed $|A|<\tau s$, and the current $\tau\le\zeta/32$
+will hold at every depth. Thus at least $\zeta Hs/2$ edges remain,
+so the processed vertex has degree at least $\zeta H/2$.
+If $W$ reaches its threshold, omit $W$ and finish.
+Otherwise $J$ has at least $\zeta\tau Hs/(8k)$ edges, by summing
+the recorded degrees or the degrees on $S$. A site can receive at
+most $\tau^{j-1}H$ new incident edges in a step and receives no
+more after saturation. Its final degree is at most $2\tau H$.
+Each pair belongs to at most $\tau^{j-1}H$ edge copies when $j>2$,
+since each original edge copy was used at most once. The target set
+is independent in $J$, since the removed point of each added edge
+belongs to it.
+
+Descend on the original sites with $H$ replaced by $2\tau H$
+and $\zeta$ by $\zeta/(16k)$. There are fewer than $k$ descents,
+giving both the promised bound on $\tau$ at each depth and the final
+omission fraction. No site of the independent set was omitted.
+The list of at most $k$ sets $A$ of size at most $\lceil\tau s\rceil$
+determines the run by answering yes precisely on the recorded sites
+of the current level. Enumerate all such lists, rejecting inconsistent
+replays. The binomial bound on their number gives the stated cost
+since $\lceil\tau s\rceil\le2\tau s$. Rational comparisons of powers
+suffice for the roots used below. The omitted sites alone are
+discarded, so the cover retains the records.
+\end{proof}
+
+\paragraph{Construction of the tree.}
+Break all ties by increasing labels or lexicographic order. If
+$\delta>1/4$ or $(b'/D)^{1/(k-1)}> c_k\delta/k$, use the trivial
+certificates $L_*=1$, $U_*=\min(N,F)$ and stop. The fallback is unnecessary
+eventually for fixed $k$. At a node of size $s$ greedily select edges
+subject to a degree cap $H$ in lexicographic order. Call the sites
+of degree $H$ saturated. Test the caps $D,2D,4D,\ldots$ through the
+first one larger than $b's$. Every pair of sites is in at most $b'$
+progressions by choosing its two positions within the progression.
+
+If fewer than $\delta s$ sites are saturated at $D$, pay for these
+sites as exceptions $E$ and output a leaf $(E,B)$ where $B$ consists
+of the other sites. Every edge induced by $B$ was selected, since
+otherwise it could have been added. Thus $\Delta(B)<D$ and
+\[
+ |B|\le M_D,\qquad |E|\le 2\delta M_D.
+\]
+An empty node simply outputs two empty sets. In the remaining case
+choose the largest tested cap at which at least $\delta s$ sites are
+saturated. This rule does not assume monotonicity of the greedy
+output in the cap. Use Lemma~\ref{sc:shrink} on the selected graph
+with $\zeta=\delta/k$ and $\tau=(b'/H)^{1/(k-1)}$.
+There are at least $\delta Hs/k$ selected edges, and saturation
+implies $H\le b'(s-1)$, so $s\tau\ge1$. The other hypotheses hold
+by the initial tests. Make the resulting sets the children, returning
+to the full induced progression graph in each child. Start at
+$[N]$. This tree covers every free set, including a largest one.
+
+\paragraph{Number of trials.}
+The logarithm of the total leaf count is at most
+\begin{equation}\label{sc:tree}
+ C_k\,\frac{M_D}{\delta g}\log(2g).
+\end{equation}
+Indeed, when $s=K M_D$ with $K$ larger than a fixed $K_0(k)$,
+test the dyadic cap $H'$ between $DK^{3(k-1)}$ and
+$2DK^{3(k-1)}$. By \eqref{sc:elementary},
+$M_{H'}\le C_k K^{1/2} M_D\le s/2$.
+The unsaturated set at this cap has at most $M_{H'}$ sites. This
+also shows $H'\le b's$, so it is among the tested caps.
+The chosen $H$ is at least $H'$. Consequently
+$\tau\le C_k/(gK^3)$. The log cost at this node is at most
+\[
+ C_k\,\frac{M_D}{g}K^{-2}\big(\log(2g)+\log K\big)
+\]
+by monotonicity of $x\log(2/x)$ for small $x>0$.
+There are $O_k(1/\delta)$ steps per dyadic band in $K$ along any
+path. The displayed sum converges over the large bands.
+Below $K_0$ use $\tau\le C_k/g$ and sum the geometrically
+decreasing sizes. The bound on a path bounds the log leaf count
+by following a child of largest remaining leaf count. Empty
+independent sets guarantee a child at every internal node.
+For the work of enumerating even rejected lists, apply the same
+path bound to the product of trial counts down to any level and
+sum over the at most $N+1$ levels. This gives the exponential of
+\eqref{sc:tree} times a polynomial factor.
+
+In particular, if $J$ is the integer ceiling of a sufficiently large
+constant times $M_D\log(2g)/(\delta g)$, the leaf count is at most
+$e^J$, and each leaf has size at most $2M_D$. Thus
+$J!a_J\le e^J(2M_D)^J\le(gJ)^J$. Together with $r<F$,
+this proves $t=r g^{-1+o(1)}$ independently of any regularity
+assumption on $r$. The construction never needs $J$ or $M_D$.
+
+\subsection{Rational calculation of the upper certificate}
+
+For each leaf let $d=t$ and $m=|B|$. Precompute $\alpha(S)$
+for each nonempty $S\subseteq B$, $|S|\le d$, by exhaustive subset
+tests. If $m=0$ put $\widehat P=0$. Otherwise let
+$v_S=1_S/\alpha(S)$. Normalizing a nonzero feasible vector
+in~\eqref{sc:rank} by its sum, and conversely rescaling any probability
+vector, shows that
+\[
+ \lambda=\min_{p\ {\rm a\ probability\ on}\ B}\ \max_S p\cdot v_S
+         = 1/P_d(B)\ge 1/m.
+\]
+Start with unit weights on all vertices. In each of
+$T=\lceil 2m^2/\delta^2\rceil$ rounds, normalize the weights to
+a probability $p$, choose $S$ maximizing $p\cdot v_S$ and multiply
+the weights coordinatewise by $1-\delta v_S$. Let $\kappa$ be
+the smallest coordinate of the average of the $T$ chosen vectors.
+Use $\widehat P=1/\kappa$. Indeed, every feasible vector pairs to at
+most one with their average. The total final weight is at most
+$m\exp(-\delta\lambda T)$. Each coordinate of that weight is at
+least $\exp(-\delta T\overline v_x/(1-\delta))$ where
+$\overline v$ denotes the average, since
+$\log(1-z)\ge-z/(1-\delta)$ for $0\le z\le\delta$. Hence
+\[
+ \kappa\ge(1-\delta)\big(\lambda-\log m/(\delta T)\big)
+       \ge(1-\delta)^2\lambda>0,\qquad
+ P_d(B)\le\widehat P\le P_d(B)/(1-\delta)^2.
+\]
+All selections and weights use exact rational numbers. Finally set
+\[
+ U_*=\min\left(F,\ \max_{(E,B)} (|E|+\widehat P)\right).
+\]
+This is an upper bound by coverage and the feasibility of the
+indicator of every free subset of $B$.
+
+\subsection{Constructing a free set and testing cuts}
+
+On each residual $B$, start with $V=B$. Test nonempty $S\subseteq V$
+of size at most $t$ in lexicographic order. On the edges meeting
+both $S$ and $V\setminus S$ take a greedy maximal disjoint family.
+If some test gives at most $\delta|S|$ edges, delete their entire
+union $C$, record an actual largest free set of $S\setminus C$
+from the small-subset table, and continue with
+$V\setminus(S\cup C)$. No crossing edge remains after deleting
+$C$ by maximality. If no such $S$ exists, stop and denote the
+remaining set by $W$. An empty remainder is allowed. Joining all
+recorded sets gives an actual free set of size $l_B$ in $B$.
+Let $L_*=\max l_B$ over the leaves, allowing also the elementary
+lower bound one. For every leaf
+\[
+ P_t(B)\le l_B + k\delta |B|+|W|.
+\]
+Indeed the small remaining pieces have rank constraints, the deleted
+unions have total size at most $k\delta |B|$ since the tested
+successful $S$ are disjoint, and all singleton weights are at most
+one. Therefore a gap $U_*-L_*\ge\eta r$ forces a remainder $W$
+as in part 1 by \eqref{sc:errors} and the stopping condition.
+
+All work so far is bounded by the exponential in the theorem.
+The original count tests require at most $(t+1)N^t$ trials, which
+alone would introduce a factor $\log N$ in the exponent. Instead
+enumerate subsets of size at most $t$ \emph{inside the leaves},
+sort their encodings and discard duplicates. For the stopping rule
+do this one level at a time, so that no future level is needed.
+Test freeness directly. The tree itself was independent of $t$.
+At level $i\le t$ the work per leaf, including the subset tables,
+is bounded by a polynomial times
+\[
+ \exp\big(O(t\log(2+M_D/t))\big)
+   =\exp(r g^{-1+o(1)}).
+\]
+For $t\ge |B|$ this uses $2^{|B|}\le2^t$. The same bound applies to
+sets meeting the paid exceptions because $|B|+|E|\le 2M_D$.
+There are only polynomially many rounds and successful extractions
+per leaf. Rational numerators and denominators of the weights have
+polynomial bit length, since each update has polynomial bit length
+and there are polynomially many updates. Sorting introduces at most
+a polynomial factor. This proves the bit bound.
+
+\subsection{A necessary gap inside an expanding set}
+
+Write $G(V)=P_t(V)-\alpha(V)$. For every partition $V=S\sqcup T$
+and every maximal family of $a$ disjoint crossing edges,
+\begin{equation}\label{sc:cuts}
+ 0\le G(V)\le G(S)+G(T)+ka .
+\end{equation}
+In fact the fractional upper bound is subadditive by restriction.
+The two optimal free sets can be joined after removing at most the
+$ka$ vertices of the matching. Also $G(S)=0$ for $|S|\le t$.
+If $U_*\ge(1+\eta)r$, some leaf satisfies
+$G(B)\ge 3\eta r/4$ for large $N$ by \eqref{sc:errors}.
+Maximize $G(W)-\delta |W|$ over subsets of $B$ and take an
+inclusion-minimal maximizer. Its score is at least $\eta r/2$.
+For $1\le|S|\le t$ in $W$ the score strictly decreases on removing
+$S$. Applying~\eqref{sc:cuts} gives $ka>\delta |S|$.
+Since $G(W)\le|W|$, this proves part 2.
+
+For part 3 begin again at $B$, and split whenever a cut with smaller
+side $S$ has a maximal disjoint crossing family of size at most
+$\delta|S|/k$. Stop on pieces of size at most $t$. These cuts are
+used only for the mathematical inference. The computation of
+$U_*$ does not search all large cuts. By~\eqref{sc:cuts}, the total
+gap lost is at most
+\[
+ \delta |B|\left(1+\log_2\max(1,|B|/t)\right)=o(r)
+\]
+because each vertex charged on the smaller side then belongs
+to a piece at most half as big. In this last limit the factor
+$\log g$ is absorbed by \eqref{sc:errors} and the definition of
+$\delta$. Remove all zero-gap pieces. The remaining pieces have the
+claimed total gap, and their stopping condition proves the matching
+assertion. This completes the proof of Theorem~\ref{sc:main}.
+
+\paragraph{How this changes the obstruction.}
+An induced subhypergraph with many edges can split into many
+small components. Their full independent sizes are represented in
+\eqref{sc:rank}. For example on an abstract disjoint union of
+one-edge components, the local certificate is exact for $t\ge k$,
+even though deleting one point from each component costs a fixed
+fraction. The analysis of these certificates does not assume uniform
+supersaturation. They also do not imply it.

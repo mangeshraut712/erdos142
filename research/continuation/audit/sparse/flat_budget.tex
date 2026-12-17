@@ -1,0 +1,218 @@
+% Private fragment. May follow the sample estimator section.
+\section{Two estimators using only unweighted edge counts}
+\label{sec:flat-budget}
+
+The uniform necessary test on the entropy budget has its own exact
+interpretation. It is also possible to use a smaller statistic for
+which the condition on the unweighted profile is linear in the excess.
+Both statistics admit rational approximations on short lists.
+
+For a nonempty finite set of integers $V$ with its progression edges,
+$k\ge3$, $h=k-1$ and $G=g^h$, $g\ge2$, define
+\[
+ C_G(V)=\max_{B\subseteq V}(|B|-e(B)/G),\qquad
+ R_G^\circ(V)=\max_{\varnothing\ne B\subseteq V}|B|e^{-t_B},
+ \qquad t_B e^{h t_B}=\frac{e(B)}{G|B|},\quad t_B\ge0 .
+\]
+The last equation determines $t_B$ uniquely. We have
+\begin{equation}\label{fb:order}
+ \alpha\le C_G\le D_G\le U_g,\qquad C_G\le R_G^\circ\le U_g .
+\end{equation}
+Indeed the test $z=e^{-t_B}{\bf1}_B$ is the optimizer among
+constant weights on $B$ in the entropy budget. For
+$x=e(B)/(G|B|)<1$, $z=(1-x){\bf1}_B$ is feasible in the quadratic
+budget, and $e^{-t_B}\ge1-t_B\ge1-x$.
+If $x\ge1$ the score for $C_G$ is nonpositive.
+In fact any inclusion-minimal maximizing set for $C_G$
+has induced maximum degree strictly below $G$, by deleting one
+site. The elementary bounds
+\begin{equation}\label{fb:degree}
+ (1-1/k)M_{\lfloor G\rfloor}\le C_G\le M_{\lfloor G\rfloor}
+\end{equation}
+follow by the degree sum and this deletion rule.
+
+\paragraph{Exact criteria.}
+For $V=[N]$, $g\to\infty$, $g=o(r)$, and
+\[ J(\eta)=\liminf_{N\to\infty}\min_{|B|=\lceil(1+\eta)r\rceil} e(B)/(rG), \]
+we have
+\begin{align}
+ C_G\sim r
+ &\ \Longleftrightarrow\
+ J(\eta)\ge\eta\quad(0<\eta\le1/h),\label{fb:linear}\\
+ R_G^\circ\sim r
+ &\ \Longleftrightarrow\
+ J(\eta)\ge(1+\eta)^k\log(1+\eta)\quad(\eta>0).
+ \label{fb:flat}
+\end{align}
+All such assertions allow restriction to a given infinite sequence.
+Thus $F_g\sim r$ implies both conclusions by the uniform necessary
+bound. Neither criterion is asserted to be sufficient for $F_g$.
+
+\paragraph{Proof.}
+Necessity in \eqref{fb:linear} holds for all $\eta>0$ by testing
+each set in the minimum. For \eqref{fb:flat}, a tested set of
+size $m$ must have $t_B\ge\log(m/R_G^\circ)$, which gives necessity
+using $e(B)/(Gr)=(m/r)t_B e^{h t_B}$.
+
+For sufficiency suppose first that a maximizing $B$ for $C_G$
+has $C_G\ge(1+\xi)r$ on a subsequence, for some $\xi>0$.
+Pass to a limit $|B|/r\to y\in[1+\xi,\infty]$.
+For any $0<\eta< y-1$ uniformly sampling $\lceil(1+\eta)r\rceil$
+of its sites gives
+\[
+ \frac{J(\eta)}{(1+\eta)^k}
+ \le \limsup \frac{(|B|/r)-1-\xi}{(|B|/r)^k}.
+\]
+This uses $(n)_k/(m)_k\le(n/m)^k$ for sample size $n$ from $m$.
+For $y=\infty$ the right side is zero. For finite $y$ it is
+strictly below $(y-1)/y^k$. The function $(u-1)/u^k$ on $u\ge1$
+increases up to $1+1/h$ and decreases thereafter. Thus some
+$0<\eta\le1/h$, $\eta<y-1$ gives a contradiction, taking $\eta$
+just below $y-1$ if necessary.
+
+For a set attaining $R_G^\circ$ we first show $t=t_B=O_k(1)$
+uniformly over $V$. Delete sites of degree above
+$\lceil 2k(1+t e^{h t})G\rceil$. This leaves at least half the
+set by its degree sum. Applying degree dilation and
+\eqref{fb:degree} gives
+\[
+ e^t R_G^\circ=|B|
+ \le C_k C_G\exp(C_k\sqrt{1+t}).
+\]
+Since $C_G\le R_G^\circ$, this bounds $t$ as stated.
+Now suppose $R_G^\circ\ge(1+\xi)r$ on a subsequence and take
+limits $|B|/r\to y$ as before and $t_B\to t<\infty$.
+Uniform sampling now gives
+\[
+ \frac{J(\eta)}{(1+\eta)^k}
+ \le t e^{ht}/y^h,\qquad 0<\eta<y-1 .
+\]
+For infinite $y$ this is zero. Otherwise $y\ge(1+\xi)e^t$,
+so the right side is at most $t<\log y$.
+Choosing $\eta$ sufficiently close to $y-1$ contradicts the
+hypothesis in \eqref{fb:flat}.
+
+
+\subsection{Recovering sets with near-optimal scores}
+
+Take $g\ge2$ an integer and $L=\lceil\log_2(2g)\rceil$. Uniformly
+over $V$, one may compute rational lower estimates of $C_G$ and
+$R_G^\circ$ with relative errors $L^{-1+o(1)}$ as $g\to\infty$,
+together with sets attaining at least the respective lower estimates.
+For fixed $k$, up to factors polynomial in input bit length,
+the cost is at most
+\[
+ \exp\!\left(O_k(C_G L^{18}/g)\right).
+\]
+For $[N]$ and $g=b^4$ this is at most $\exp(rg^{-1+o(1)})$
+by \eqref{fb:degree} and degree dilation.
+
+\paragraph{Linear scores at several scales.}
+We first estimate $C_{cG}$ to additive error at most
+$C_G L^{-1+o(1)}$ simultaneously for any polynomial-size list of
+rational $1\le c\le L$ of polynomial bit length.
+Use the short-list tree with degree cap $D=(gL^6)^h$,
+saturation fraction $1/L$ and $\rho=L^{16}/g$, with the same
+singleton fallback if the initial tests fail or $\rho>1/k$.
+Writing $S=C_G$, we have $M_D\le S L^{o(1)}$ by
+\eqref{fb:degree}. Thus the number $K$ of leaves satisfies
+$\log K\le(S/g)L^{-4+o(1)}$.
+
+Fix any tested $c$. Let $A$ be an inclusion-minimal maximizing
+set for $C_{cG}$. Then $\Delta(A)<cG$ and
+$|A|\le M_D\le S L^{o(1)}$.
+Retain each site of $A$ independently with probability $1/(gL)$.
+The probability of obtaining a free set is at least
+\[
+ (1-(gL)^{-k})^{e(A)}
+ \ge\exp\!\left(-2|A|c/(g L^k)\right)
+\]
+by positive correlation of decreasing events and
+$e(A)\le cG|A|$. The leaf union bound therefore gives a leaf
+$(E,B)$ missing at most
+$gL\log K+2|A|c/L^{k-1}\le S L^{-1+o(1)}$ sites of $A$.
+Since $|E|\le2M_D/L$, restricting $A$ to $B$ decreases the
+linear score by at most $S L^{-1+o(1)}$.
+
+On a leaf piece $B$ write $\epsilon=1/L$ and consider the function
+\[
+ H(z)=s(z)-\mathcal P(z)/(cG)+\epsilon q(z),\qquad z\in[0,1]^B.
+\]
+At a maximizing $z$ the one-variable quadratic gives
+\[
+ z_x=\left[\frac{1+\epsilon-b_x}{2\epsilon}\right]_{[0,1]},
+ \qquad b_x=\frac{\partial_x\mathcal P(z)}{cG},
+\]
+where brackets denote projection to the indicated interval.
+The maximum of $H$ is at least the linear score of every subset
+of $B$ by testing indicator vectors.
+
+Enumerate $T\subseteq B$ of size at most $\lceil4\rho |B|\rceil$
+as in the short-list method. Form a trial $w$ by this projection
+rule replacing $b_x$ by
+\[
+ \widehat b_x=\frac{1}{c(\rho g)^h}
+    \#\{F\subseteq B:x\in F,\ F\setminus\{x\}\subseteq T\}.
+\]
+When $T$ is sampled with probabilities $\rho z_x$, the estimates
+are unbiased and
+$\operatorname{Var}(\widehat b_x)\ll_k b_x/(c(\rho g)^h)$
+by the link intersection bound. For $b_x\le4$ the expected
+absolute error in $w_x$ is $O_k(L^{1-8h})$ by the projection
+Lipschitz bound. For $b_x>4$, a positive trial entry requires
+$\widehat b_x<b_x/2$, so the expected error is $O_k(L^{-16h})$.
+Markov's inequality on size and total error gives an enumerated
+trial with $\sum |w_x-z_x|\ll_k |B| L^{1-8h}$.
+By telescoping, the error in the unregularized score
+$s-\mathcal P/(cG)$ is at most
+$O_k((1+D/G)|B|L^{1-8h})=O_k(|B|L^{1-2h})$.
+The regularization term at $z$ is at most $|B|/(4L)$.
+
+Finally pin each coordinate of $w$ in order to zero or one, choosing
+the endpoint of larger unregularized score, with zero in a tie.
+This score is affine in each coordinate, so the resulting indicator
+does at least as well. Keep the best set from all trials, breaking
+ties lexicographically and also allowing a singleton.
+On the good leaf the resulting score is at least
+$C_{cG}-S L^{-1+o(1)}$. All computations are rational and the tree
+and list counts give the claimed work bound as in the quadratic
+method. In particular fixing coordinates introduces only polynomial
+work per trial.
+
+
+\paragraph{Rational supporting lines.}
+For $x=t e^{ht}$, $t\ge0$, write $f(x)=e^{-t}$.
+Then $f'(x)=-e^{-kt}/(1+ht)$ is increasing, so $f$ is convex
+and the tangent inequality is
+\[
+ f(y)\ge a(t)-b(t)y,\quad
+ a(t)=e^{-t}\frac{1+kt}{1+ht},\qquad
+ b(t)=\frac{e^{-kt}}{1+ht}\qquad(y\ge0).
+\]
+Equality holds at $y=x$.
+For $j=0,\ldots,L^2$ put
+\[
+ E_j=(1+1/L)^{-j},\quad v_j=j/(L+1),\quad
+ a_j=E_j\frac{1+kv_j}{1+hv_j},\qquad
+ b_j=\frac{E_j^k}{1+hv_j},\quad c_j=a_j/b_j .
+\]
+Since $v_j\le t_j=j\log(1+1/L)$,
+$a_j\le a(t_j)$ and $b_j\ge b(t_j)$.
+Retain indices with $c_j\le L$. Always $c_j\ge1$, and $j=0$
+recovers $c_0=1$. For each retained $j$ take the set produced
+by the preceding method at $c_j$ and multiply its linear score
+by $a_j$. Report the largest such value and its set.
+Each value is a lower estimate for that set's score in $R_G^\circ$
+by the tangent inequality. The list and all bit lengths are
+polynomial in the input size.
+
+For a maximizing $B$ in $R_G^\circ$ we proved $t_B=O_k(1)$.
+Take $j$ closest to $t_B/\log(1+1/L)$.
+Then $j=O_k(L)$ and both $t_j,v_j$ equal $t_B+O_k(1/L)$.
+Consequently $c_j=O_k(1)$, so this index is used eventually.
+The coefficients $a_j,b_j$ differ from $a(t_B),b(t_B)$
+by $O_k(1/L)$, and both $|B|$ and $e(B)/G$ are $O_k(R_G^\circ)$.
+Thus $a_j C_{c_jG}\ge R_G^\circ(1-O_k(1/L))$.
+The additive error of the preceding method is within the claimed
+relative error since $C_G\le R_G^\circ$.
+

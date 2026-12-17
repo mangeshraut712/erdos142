@@ -1,0 +1,54 @@
+CyclotomicFilters.lean:16:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'semiring', which is 'noncomputable'
+CyclotomicFilters.lean:21:20: warning: `Polynomial.finset_sum_coeff` has been deprecated: Use `Polynomial.finsetSum_coeff` instead
+CyclotomicFilters.lean:21:20: warning: This simp argument is unused:
+  finset_sum_coeff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [polynomial, coeff_monomial, Fin.val_inj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CyclotomicFilters.lean:29:20: warning: `Polynomial.finset_sum_coeff` has been deprecated: Use `Polynomial.finsetSum_coeff` instead
+CyclotomicFilters.lean:29:20: warning: This simp argument is unused:
+  finset_sum_coeff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [polynomial, coeff_monomial, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CyclotomicFilters.lean:36:22: warning: `Polynomial.finset_sum_coeff` has been deprecated: Use `Polynomial.finsetSum_coeff` instead
+CyclotomicFilters.lean:36:22: warning: This simp argument is unused:
+  finset_sum_coeff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [polynomial, coeff_monomial, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CyclotomicFilters.lean:43:24: error: expected token
+CyclotomicFilters.lean:55:27: error(lean.unknownIdentifier): Unknown identifier `X_pow_dvd_iff`
+CyclotomicFilters.lean:54:51: error: unsolved goals
+k m : ℕ
+a : Fin k → ℤ
+h : X ^ m ∣ (polynomial a).comp (X + C 1)
+j : ℕ
+hj : j < m
+⊢ ∑ i, ↑((↑i).choose j) * a i = 0
+CyclotomicFilters.lean:66:33: error: expected token
+CyclotomicFilters.lean:85:59: error: expected token
+CyclotomicFilters.lean:132:52: error: unsolved goals
+I : Type u_1
+inst✝ : Fintype I
+w : I → I → ℝ
+y : I → ℝ
+⊢ ∑ x, ∑ x_1, w x x_1 * y x ^ 2 + ∑ y_1, ∑ x, w x y_1 * y y_1 ^ 2 = ∑ x, (∑ i, w x i * y x ^ 2 + ∑ i, w i x * y x ^ 2)
+'CyclotomicFilters.index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclotomicFilters.degree_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclotomicFilters.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclotomicFilters.subtract' depends on axioms: [propext, Classical.choice, Quot.sound]
+CyclotomicFilters.lean:157:14: error(lean.unknownIdentifier): Unknown constant `collision_dvd`
+'CyclotomicFilters.moments' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CyclotomicFilters.lean:159:14: error(lean.unknownIdentifier): Unknown constant `collision`
+CyclotomicFilters.lean:160:14: error(lean.unknownIdentifier): Unknown constant `size_collision`
+'CyclotomicFilters.binomial_orthogonal' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CyclotomicFilters.arc' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CyclotomicFilters.diagonal' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CyclotomicFilters.edge_energy' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

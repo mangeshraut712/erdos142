@@ -1,0 +1,162 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\begin{center}
+{\Large A second density interval and a test using independent rows}\\[3pt]
+Private working proof $\cdot$ shelf17 $\cdot$ conditional obstruction
+\end{center}
+Write $[b]=\{0,\ldots,b-1\}$ and $r(b)$ for the maximum size
+avoiding nonconstant increasing $k$-term arithmetic progressions.
+Let $h=k-1$, $f=h/k$. First take $k$ prime, $k\ge3$.
+
+\paragraph{A finite test.}
+For free sets $U_i\subseteq[b]$, $0\le i<k$, form rows
+$i+kU_i$ in $[kb]$. Every progression on their union uses each
+row once. A step divisible by $k$ is impossible by freedom, and
+every other step cycles through the residues. In particular
+\[
+ E(b)=r(kb)-h r(b)\ge0
+\]
+by filling just $h$ rows with maximum sets. Write
+$L=\sum_i(r(b)-|U_i|)$. Fix any two rows. Join two of their
+sites if they appear together on a progression across the rows.
+For the maximum bipartite matching size $\nu$,
+\[
+ \nu\ge r(b)-E(b)-L. \tag{1}
+\]
+Indeed deleting a minimum vertex cover, of size $\nu$ by
+K\"onig's theorem, leaves a free set in $[kb]$.
+Thus arbitrary choices of the other $k-2$ rows have to provide
+extensions of the matched pairs. A different matching is allowed
+for each pair. No simultaneous perfect hypergraph matching follows.
+
+If the specified rows have sizes $u,v$, take all remaining rows
+maximum. Then $u+v-2\nu\le 2E(b)+2r(b)-u-v$.
+In particular (1) is a rank-sensitive test even if the two sets
+are supplied independently. A shortfall of $\gamma r(b)$ in $\nu$
+for some choice of maximum rows proves $E(b)\ge\gamma r(b)$.
+
+\paragraph{Composite obstruction.}
+For composite $k$, choose a proper divisor $d>1$ and allow every
+row except residue zero. Include $1+jd$ for $0\le j<k$, in
+$[k^2]$. These sites use only residues $1\bmod d$ and each
+row has fewer than $k$ sites, yet the union contains a progression.
+This defeats the arbitrary-row proof, without deciding the
+numerical rank inequality for composite $k$.
+\newpage
+\section*{A necessary condition at a single exceptional sequence}
+Use exactly the cutoff hypothesis of joint17, page 1. Put
+$a=N/T$, $\delta=m/N$ and $R=\delta a=m/T$. Here $a,R\to\infty$,
+since $T$ grows polylogarithmically and $m\ge r(N)=N^{1-o(1)}$.
+The inputs from joint17 (1), with linearly interpolated $r$, are
+\[
+ \frac{r(xa)}R=\max(1,fx)+o(1)\quad(x\ge1),\qquad
+ r(y)\ge(1-o(1))\delta y\quad(1\le y\le a).
+\]
+The first estimate is uniform on compact intervals, the second
+uniform as indicated. They are conditional inputs throughout.
+
+\paragraph{An extra interval for prime $k$.}
+For all integers $a/h\le b\le a$ we have
+\[
+ r(b)=\delta b+o(R),\qquad E(b)=o(R). \tag{2}
+\]
+Indeed $kb\ge a/f$, so $r(kb)=h\delta b+o(R)$ by the first
+input. The lower input and $h r(b)\le r(kb)$ squeeze both
+quantities uniformly. Rounding either endpoint by a bounded
+amount costs $O_k(1)$ by unit increments. More generally (2)
+holds within $o(a)$ of this interval by the same argument.
+For $k=3$ the forced profile for $r(xa)/R$ is therefore
+$x$ on $[1/2,1]$, $1$ on $[1,3/2]$, and $2x/3$ above $3/2$
+at fixed $x$. This conclusion uses no neighboring exceptional length.
+
+\paragraph{What becomes tight.}
+Every choice of $k$ free sets in $[b]$ of sizes $r(b)-o(R)$,
+at any length in (2), has $\nu=r(b)-o(R)$ for each specified
+pair. This includes independently translated and reflected sets
+fitting a common length $b'=b+o(a)$, by the uniform estimates in (2).
+The contrapositive gives an exclusion test on the whole interval.
+To exclude the cutoff one must still exhibit sets violating the test
+or obtain a contradiction by other means.
+\newpage
+\section*{Replacing rows of an actual induced matching}
+At a length $b$ as in (2), let $s$ disjoint progressions in $[kb]$
+have no further progressions on their sites, and suppose
+$hs=r(kb)-o(R)$. This saturation follows from joint17 as follows. For $q=N/(kb)$,
+$q/T$ lies within $o(1)$ of $[1/k,f]$. By joint17 (2) and the
+prime number theorem choose $p\ge q$ with $p/q\to1$ and
+$e_p=m/k+o(m)$, using fixed relative windows then shrinking slowly.
+The weight profile is continuous even at $f$. The $p$ classes
+fit in $[kb]$ and have total rank $(f+o(1))m$. Pair intersecting
+internal edges greedily without reusing edges. Each pair saves one
+deletion in a cover, so only $o(m)$ pairs occur. Deleting their
+common sites leaves a matching with at least $m-(f+o(1))m$
+edges by the rank bound. Some class supplies at least
+$(1-o(1))m/(kp)$ labels, enough since $p r(kb)\sim fm$. Write $r=r(b)$,
+so $s=r+o(r)$. Partition modulo $k$ and delete one site per
+internal label. The resulting free rows have total size $hs+g$
+where $g$ labels cross rows. Their only progressions are those $g$
+labels. Choose two largest rows $U,V$ in normalized coordinates.
+Their sizes satisfy
+\[
+ |U|+|V|-r\ \ge\ (1-2/k)r+2g/k-o(r). \tag{3}
+\]
+This follows by averaging. With $k-2$ arbitrary maximum replacement
+rows the matching in (1) is at least the right side of (3) minus
+$o(r)$. The original pair graph has exactly $g$ disjoint edges.
+
+\paragraph{Many distinct pairs.}
+Keep $U,V$ fixed, and keep $k-3$ further maximum rows fixed.
+Vary the last row over disjoint free sets of size at least $11r/12$
+in $[b]$. There are at least $J=\lfloor b/(4096r)\rfloor$ such sets
+for large $b$. Put $w=\lceil b/32\rceil$ and start with a maximum
+set in $[b-w]$. Its size is at least $(31/32-o(1))r$ by the
+uniform lower input on page 2 (or (2) if $b-w>a$).
+If $Z$ is the union already used, the mean intersection over
+integer shifts in $[w+1]$ is at most
+$r|Z|/(w+1)\le Jr^2/(w+1)\le r/128$ by counting ordered pairs.
+Choose a shift attaining at most the mean and remove intersections.
+All translates fit. Here $r/b\to0$ by the qualitative
+Szemer\'edi theorem.
+
+By (1) and (3) each trial gives a matching of size at least
+$(1-2/k-1/12-o(1))r\ge r/5$ eventually. Each chosen pair of sites
+has at most $k(k-1)$ completions to progressions, since two positions
+fix the step and start. Each completion uses exactly one site in
+the varying row and hence occurs in at most one trial.
+Thus at least $Jr/(5k(k-1))=\Omega_k(b)$ distinct pairs occur
+in the chosen matchings. Removing the $g\le s=o(b)$ original pairs
+still leaves $\Omega_k(b)$ distinct pairs. The new progressions
+use replacement sites. They need not be progressions on the original
+union.
+\newpage
+\section*{Limits of the test}
+Comparing the lower bound on page 3 with the trivial upper
+bound $r^2$ on distinct pairs yields no positive lower bound on
+$g$, since $r=b^{1-o(1)}$. A contradiction would require more
+information about the rows or the completions.
+
+\paragraph{A finite obstruction at exact rank equality.}
+For $k=3,b=4$ we have $r(4)=3$, $r(12)=6$ by exhaustive
+enumeration, so $E(4)=0$. In $[12]$ take the two labels
+$(0,3,6)$ and $(1,4,7)$. Their union contains exactly those
+triples. Both are internal modulo three, so $g=0$.
+Delete 6 and 7. Keep $\{0,3\}$ and $\{1,4\}$ and fill the empty
+third row with $\{2,5,11\}$, a maximum row. The two progressions
+$(0,1,2)$ and $(3,4,5)$ now give a perfect pairing of the first
+two rows. Neither pair had any original completion. Thus even
+exact rank equality and a perfect replacement pairing do not
+by themselves force an original crossing. This example has
+$hs/r(12)=2/3$ and does not meet the asymptotic saturation hypothesis.
+
+\paragraph{Remaining dependency.}
+The finite pairing bound holds unconditionally for prime $k$.
+The second density interval and the application on page 3 use
+the hypothetical joint17 cutoff. They neither prove that a
+general score excess attains that cutoff nor eliminate it.
+In particular there is no argument here forcing failure of (1)
+at near-tight rank, or obtaining the unrestricted matching gap
+on every fixed-factor interval. The wider intervals from scale17
+remain a separate unconditional result.
+\end{document}

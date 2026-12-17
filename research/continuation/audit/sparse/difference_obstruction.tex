@@ -1,0 +1,152 @@
+% Private fragment using the small-moment transport theorem.
+\section{Small differences in the presence of dispersed coupled sums}
+\label{sec:difference-obstruction}
+
+The use of sums in the transport theorem matters. We give
+examples with a strong sum certificate and a much more
+concentrated difference set, including genuinely progression-free
+examples. None of the examples with growing parameter $d$
+has size a fixed positive fraction of $r_k(N)$.
+
+\paragraph{Two exact finite certificates.}
+In the displayed order take
+\[
+       A=(0,20,19,7,6,4,3,12)\subset\mathbb Z/21\mathbb Z.
+\]
+The difference set misses precisely $10,11$. Yet the uniform
+law on $A$ admits a coupling with itself making $X+Y$ uniform
+on the whole group, and a possibly different one making $X-2Y$
+uniform. Take the following tables divided by $504,672$,
+respectively:
+\[
+ \begin{pmatrix}
+ 24&24&0&13&0&2&0&0\\
+ 0&18&24&0&3&0&18&0\\
+ 0&0&24&0&13&0&24&2\\
+ 0&0&0&24&24&9&0&6\\
+ 17&21&9&0&2&0&14&0\\
+ 0&0&6&15&11&24&0&7\\
+ 0&0&0&11&10&11&7&24\\
+ 22&0&0&0&0&17&0&24
+ \end{pmatrix}
+ \qquad
+ \begin{pmatrix}
+ 0&0&16&32&0&0&27&9\\
+ 25&0&0&2&28&0&2&27\\
+ 6&0&32&32&0&14&0&0\\
+ 0&29&0&0&0&7&32&16\\
+ 5&0&32&0&5&26&0&16\\
+ 0&25&4&18&32&5&0&0\\
+ 16&0&0&0&0&32&23&13\\
+ 32&30&0&0&19&0&0&3
+ \end{pmatrix}.
+\]
+Every row and column has sum $63,84$ respectively, and
+grouping entries by the indicated linear form gives
+$24,32$ at every residue, respectively.
+
+\paragraph{The integer product.}
+For positive integers $d,M$ put $B=21M$, $q=B^d$ and let
+$Y$ be all $d$-digit integers in base $B$ with digits in
+$M A+[0,M)$ using least nonnegative representatives. Then
+$|Y|=(8M)^d$. For each sign choice of the form $X+Y'$ or
+$X-2Y'$, couple uniform points of $Y$ independently digit
+by digit using the corresponding table on the coarse digits,
+and independent uniform fine digits. In one digit the form
+is uniform modulo $B$: the fine residue modulo $M$ is
+uniform, and given the fine digits the uniform coarse form
+modulo $21$ is shifted by a fixed carry. The full form is
+therefore uniform modulo $q$. Indeed each new digit of the
+output, given all lower input digits, is uniform since the
+incoming carry is then fixed. As ordinary integer laws, the
+two outputs have all atoms at most $1/q$.
+
+For ordinary differences each new output digit omits
+$[10M,11M)$ in spite of the borrow. In fact before that
+borrow the missing coarse residues $10,11$ and the range
+$[-M+1,M-1]$ for the fine difference exclude all the
+integers from $10M$ through $11M$ modulo $B$.
+The possible incoming corrections are $0,-1$. Counting
+possible digits and the final borrow gives
+\begin{equation}\label{do:digits}
+                  |Y-Y|\le 2(20M)^d .
+\end{equation}
+Taking, for instance, $M=\lceil e^d\rceil$ makes the
+logarithm of the reciprocal density of order $\sqrt{\log q}$.
+For every subset $S$ of $Y$, the two coupling bounds give
+$|S+S|,|S-2S|\ge q(2|S|/|Y|-1)$ by the union bound, which
+is useful for a majority of the sites. This unmodified
+construction can contain many progressions.
+
+\paragraph{A free version.}
+For every fixed $k\ge3$ let $\gamma=1/\lceil\log_2 k\rceil$
+as before. For each $d$ take the preceding $Y$ at $M=1$,
+so $q=21^d$. There is an integer $T=T(k,d)$ with
+$\log T\ll_k d^\gamma$ and a map $a\mapsto t(a)$ from $Y$
+to $[0,T)$ such that
+\[
+             E=\{a+2q\,t(a):a\in Y\}
+\]
+is free. To see this, cover $Y$ greedily by translates of a
+free set of size $r_k(q)$ in $[0,q)$. At each step a translate
+covers at least $r_k(q)/(2q)$ of the remaining fraction since
+the relevant shifts are in $(-q,q)$. At most
+$\lceil(2q/r_k(q))(1+\log|Y|)\rceil$
+translates suffice. This is $\exp(O_k(d^\gamma))$ by
+\eqref{pf:sphere}, and again that bound lets us choose $T$
+as indicated with at least this many free labels. Assign
+each translate its own label and each point the label of the
+first translate covering it. A progression of the lifted
+sites forces every consecutive second difference of the low
+digits to vanish by reduction modulo $2q$. The labels must
+then form a progression, hence be constant. The low digits
+belong to a common free translate, proving the assertion.
+
+The map is injective, $E\subset[0,2qT)$ and $|E|=8^d$.
+The same couplings applied before lifting still give integer
+atoms at most $1/q$ for each of the two forms after lifting,
+by reducing modulo $q$. Moreover
+\[
+         |E-E|\le (2T-1)|Y-Y|\le 4T\,20^d .
+\]
+
+Finally let $F\subset[0,m)$ be any largest free set and put
+\[
+       V=E+6qT F,\qquad N=6qT m.
+\]
+The separated digits show that $V$ is free, by the same
+second difference test. Uniformly in $m\ge1$,
+\begin{align}
+ \log(r_k(N)/|V|)
+      &= d\log(21/8)+O_k(d^\gamma),\label{do:ratio}\\
+ |V-V|&\le 2N(20/21)^d .\label{do:diff}
+\end{align}
+Indeed $|V|=8^d r_k(m)$, while subadditivity and the digit
+product give $r_k(q)r_k(m)\le r_k(N)\le 6qT r_k(m)$.
+For the second bound use $|F-F|<2m$.
+
+There is a single coupling of uniform points of $V$ with
+sum law $Q$ satisfying simultaneously
+\begin{equation}\label{do:sum}
+   \log\big(N^{1-1/a}\|Q\|_a\big)
+       \ll_k d^\gamma+a^{\gamma/(1-\gamma)}
+                     \qquad(1\le a<\infty).
+\end{equation}
+Use the coupling on $E$ and independently the small-moment
+transport theorem on the largest free set $F$, whose parameter
+$J$ is bounded. The low sum and the high sum determine the
+output injectively, so the two norm factors multiply.
+The low factor is at most $q^{1/a-1}$ by the maximum atom
+bound. The remaining factor $(6T)^{1-1/a}$ gives the
+stated loss. Thus every fixed-order sum defect is $O_k(d^\gamma)$
+up to the dependence on the order, whereas every coupling
+with difference output has entropy deficit at least
+$d\log(21/20)-\log 2$ by \eqref{do:diff}. One may choose
+$m$ arbitrarily large compared with $d$.
+
+This separates the two types of estimates when only the
+displayed sum-transport information is used. It does not
+disprove a difference-set bound using the full size hypothesis
+of the interval problem. In particular \eqref{do:ratio}
+loses order $d$ in the logarithm.
+

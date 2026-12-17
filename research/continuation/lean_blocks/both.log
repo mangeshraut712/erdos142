@@ -1,0 +1,8 @@
+checking TwoLift
+TwoLift.lean:16:4: error: Type mismatch
+  IntervalIntegrable.comp_add_right m a enorm_ne_top
+has type
+  IntervalIntegrable (fun x => volume.real (fiber s (ang (x + a)))) volume (l + a - a) (u + a - a)
+but is expected to have type
+  IntervalIntegrable (fun t => g (t + a)) volume l u
+'Signed.both' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

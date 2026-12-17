@@ -1,0 +1,23 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+PeriodHits.lean:25:14: error: unsolved goals
+case succ
+A : Type u_1
+inst✝ : Fintype A
+v r : ℕ
+ih : (draws r fun x => v) = v * Fintype.card A ^ r
+⊢ ↑(Fintype.card A) * v * Fintype.card A ^ r = v * Fintype.card A * Fintype.card A ^ r
+'PeriodHits.draws_const' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PeriodHits.draws_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodHits.draws_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodHits.draws_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodHits.misses_max' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PeriodHits.hits_include' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodHits.gain_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodHits.misses_drift' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PeriodHits.misses_half' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PeriodHits.sample' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
