@@ -1,0 +1,42 @@
+\section*{Sharpening the coefficient by moving the remainder}
+For $1\le d\le Q$ put $a=\lfloor Q/d\rfloor$, $r_0=Q-ad$ and
+\[
+ c_d=\begin{cases}
+ 1&d\mid Q,\\
+ 1+1/a&d\nmid Q.
+ \end{cases}
+\]
+When $r_0>0$, place $a$ blocks of length $dm$ and insert
+one run of length $r_0m$ after $j$ of them, $0\le j\le a$.
+Subdivide the run into consecutive $m$-blocks and split the
+others modulo $d$. The possible runs start at $jdm$ and are
+disjoint since $r_0<d$. In at least $a$ of the $a+1$ partitions
+a prescribed label start lies outside the run. If its step is
+not divisible by $d$, the label crosses in each of those partitions.
+Summing the crossing bound yields
+$\#\{j:d\nmid b_j\}\le c_d\Delta$, including the earlier
+divisor case. Put
+\[
+ C_Q=\frac{\sum_{p^a\le Q}c_{p^a}\log p}{\log L_Q}.
+\]
+Here the sum is over prime powers of positive exponent.
+In (2) one can therefore replace $2\Delta$ by $C_Q\Delta$,
+and in (3) replace $\eta/2$ by $\eta/C_Q$.
+
+For $Q=60$, $C_Q<5/3$. This is an exact integer comparison:
+take $H$ the least common multiple of three and the denominators
+of the $c_{p^a}$, then compare
+$\prod_{p^a\le60}p^{H c_{p^a}}$ with $L_{60}^{5H/3}$.
+The included check script verifies strict inequality.
+Here $L_{60}=9690712164777231700912800$. For triples, taking
+$\eta=1/2$ gives
+\[
+ 2M(60m)\le\frac{20}{23}\,60r(m)
+ \quad (1\le m\le103766362376),
+\]
+where the last allowed integer is $\lfloor\sqrt{4L_{60}}/60\rfloor$.
+The same estimate holds at any larger $m$ for a matching of
+size $s$ in place of $M(60m)$ if
+$\prod_j\gcd(b_j,L_{60})^2\le L_{60}^s$, directly by the
+weighted form of (2). The inequality on this product is
+an additional condition, not an upper bound on arbitrary steps.

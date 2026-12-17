@@ -18,6 +18,10 @@ $$
 
 **The problem remains open here.** This repository presents partial results, computational evidence and corrections. The December manuscripts are AI-assisted working papers awaiting independent mathematical review.
 
+## Matching bounds · 17 December 2026
+
+[Three working notes and current status](output/erdos142_matching/README.md) cover the fixed-factor reduction, subadditive criterion and finite tiling bounds. The uniform inequality for unbounded base lengths remains open.
+
 ## A small example
 
 For $N=8$, the set $\{1,2,4,5\}$ avoids three-term progressions. Checking all subsets shows that five points always contain one. At $N=9$ the set $\{1,2,4,8,9\}$ works, so a single new site can change the optimum. How regular is this growth at much larger scales?
