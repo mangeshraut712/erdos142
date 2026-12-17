@@ -6,7 +6,9 @@
 [![Verification](https://github.com/mangeshraut712/erdos142/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/mangeshraut712/erdos142/actions/workflows/verify.yml)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 
-**An open research notebook by Mangesh Raut · 13 December 2026**
+**An open research notebook by Mangesh Raut · Research paused December 18, 2026**
+
+[Visit the project website](https://mangeshraut712.github.io/erdos142/) · [Try the nine-number experiment](https://mangeshraut712.github.io/erdos142/#example-title) · [Read the research journal](https://mangeshraut712.github.io/erdos142/#journal)
 
 [Study guide](docs/STUDY.md) · [21 working papers](output/erdos142_dec13/README.md) · [Mathematical corrections](docs/audits/REVIEW_21.md) · [Reproduce the calculations](VERIFYING.md) · [Review a claim](docs/PEER_REVIEW_GUIDE.md)
 

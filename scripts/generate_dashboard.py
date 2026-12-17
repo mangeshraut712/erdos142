@@ -545,13 +545,15 @@ def build_dashboard_html() -> str:
 
     const verifierData = {results_json};
 
+    const hosted = location.protocol === "https:" || location.protocol === "http:";
+    const repo = "https://github.com/mangeshraut712/erdos142/blob/main/";
     function populateTable(items) {{
       const tbody = document.getElementById("table-body");
       tbody.replaceChildren();
       for (const r of items) {{
         const row = tbody.insertRow();
         const link = document.createElement("a");
-        link.href = "../verification/results/" + encodeURIComponent(r.name) + ".json";
+        link.href = (hosted ? repo : "../") + "verification/results/" + encodeURIComponent(r.name) + ".json";
         link.textContent = r.name;
         row.insertCell().append(link);
         const status = row.insertCell();
@@ -616,6 +618,14 @@ def build_dashboard_html() -> str:
         }}
       }});
     }});
+    // GitHub Pages serves docs/ only. Preserve relative file links for local readers.
+    if (hosted) {{
+      for (const link of document.querySelectorAll("a[href]")) {{
+        const target = link.getAttribute("href");
+        if (target.startsWith("../")) link.href = repo + target.slice(3);
+        else if (target.endsWith(".md") && !target.includes(":")) link.href = repo + "docs/" + target;
+      }}
+    }}
     populateTable(verifierData);
     updateCalc();
   </script>

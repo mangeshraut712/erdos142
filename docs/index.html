@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Erdős #142 — A research notebook by Mangesh Raut</title>
+<meta name="description" content="104 days exploring progression-free sets with OpenAI Codex. Try the nine-number experiment, read the corrections and explore the working papers.">
+<meta name="theme-color" content="#f9f7ef">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23b33c20'/%3E%3C/svg%3E">
+<style>
+:root{--paper:#f9f7ef;--ink:#192c33;--muted:#526065;--red:#ac391c;--rule:#c8c9bd;--serif:Georgia,'Times New Roman',serif;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+html{scroll-padding-top:28px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+a:hover,button:hover{color:var(--red)}
+:focus-visible{outline:3px solid #007483;outline-offset:5px}
+button{cursor:pointer;background:none;color:inherit;border:0;font:inherit;padding:0}
+.wrap{width:min(88%,1232px);margin:auto}
+header,.brand,nav,.actions,.eyebrow,.figure-head,.figure-foot,footer{display:flex;align-items:center}
+header,footer,.figure-head,.figure-foot{justify-content:space-between}
+header{height:88px;border-bottom:1px solid var(--ink)}
+.brand{font: bold 23px var(--serif);letter-spacing:-.8px;gap:12px}
+nav{gap:34px;font-size:14px;font-weight:500}
+.external:after{content:" ↗";font:1em Arial}
+nav .external{border-left:1px solid var(--rule);padding-left:30px}
+.hero{display:grid;grid-template-columns:46% 49%;justify-content:space-between;align-items:center;padding:clamp(55px,6vw,92px) 0}
+.eyebrow,.tag,.figure-head,.label,time,.counter{font:12px/1.5 var(--mono);letter-spacing:1.25px;text-transform:uppercase}
+.eyebrow,.tag,time{color:var(--red)}
+.eyebrow{gap:10px;flex-wrap:wrap}
+.dot{width:8px;height:8px;background:var(--red);border-radius:50%}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3,.value{font-family:var(--serif);font-weight:400}
+h1{font-size:clamp(70px,7.7vw,108px);line-height:1.05;letter-spacing:-.065em;margin:22px 0}
+h1 span{font-style:italic;color:var(--red);letter-spacing:-.07em}
+.intro{font:clamp(23px,2.05vw,31px)/1.28 var(--serif);letter-spacing:-.025em;max-width:20em}
+.summary{margin:20px 0 30px;max-width:30em;color:var(--muted);font-size:17px}
+.actions{gap:26px;font-size:14px;font-weight:550}
+.primary{background:var(--ink);color:white;padding:13px 20px;border-radius:4px;display:inline-flex;gap:18px;align-items:center}
+.primary:hover{background:#30474c;color:#fff}
+.under{border-bottom:1px solid;padding-bottom:2px}
+figure{border:1px solid #bebfb1;background:#f4f1e7;padding:20px 24px 18px;border-radius:5px}
+.figure-head{font-size:11px;color:var(--muted)}
+.reset{display:inline-flex;align-items:center;gap:6px;font:14px -apple-system,BlinkMacSystemFont,Arial,sans-serif;min-height:32px}
+.plot{position:relative;margin:6px -10px 10px;aspect-ratio:1.94;background-image:radial-gradient(#bdbfb4 .8px,transparent .9px);background-size:16px 16px}
+.plot svg{width:100%;height:100%;display:block}
+.points{position:absolute;top:78%;left:2.3%;right:2.3%;display:grid;grid-template-columns:repeat(9,1fr);transform:translateY(-50%)}
+.pick{display:flex;justify-content:center;align-items:center;min-height:44px;position:relative}
+.pick span{display:grid;place-items:center;border-radius:50%;background:var(--paper);border:1.4px solid #89928b;width:min(75%,39px);aspect-ratio:1;font:16px var(--mono)}
+.pick[aria-pressed=true] span{color:white;background:var(--ink);border-color:var(--ink)}
+.pick.bad span{background:var(--red);border-color:var(--red)}
+.pick:hover span{box-shadow:0 0 0 3px #bb512e4a}
+.figure-foot{border-top:1px solid var(--rule);padding-top:14px;gap:6px;font-size:14px;flex-wrap:wrap}
+#state{color:#226553;font-weight:600}
+#state.fail{color:var(--red)}
+#count{color:var(--muted);font:13px var(--mono)}
+figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--ink);padding:30px 0}
+.stat{padding-left:14%;border-left:1px solid var(--rule)}
+.stat:first-child{padding:0;border:0}
+.value{display:block;font-size:clamp(42px,4.2vw,64px);line-height:1;letter-spacing:-.05em;font-variant-numeric:lining-nums}
+.stat small{display:block;color:var(--muted);margin-top:10px;font-size:14px}
+.section{display:grid;grid-template-columns:32% 63%;justify-content:space-between;padding:80px 0;border-bottom:1px solid var(--rule)}
+h2{font-size:clamp(40px,3.9vw,58px);line-height:1.07;letter-spacing:-.055em;margin:12px 0 20px}
+h3{font-size:28px;line-height:1.2;letter-spacing:-.03em}
+.section p{color:var(--muted);margin:12px 0 16px}
+.section aside p{max-width:305px}
+.row{display:grid;grid-template-columns:19% 1fr;gap:4%;border-top:1px solid var(--rule);padding:26px 0}
+.row:first-child{border:0;padding-top:0}
+.row:last-child{padding-bottom:0}
+time{padding-top:5px}
+.note{font-size:14px;border-bottom:1px solid;color:var(--red)}
+.resources a{display:flex;align-items:center;gap:22px;border-top:1px solid var(--rule);padding:20px 0}
+.resources a:last-child{border-bottom:1px solid var(--rule)}
+.resources a:after{content:'↗';margin-left:auto;font-size:22px}
+.resources strong{font:24px var(--serif);letter-spacing:-.025em}
+.resources small{color:var(--muted);display:block;font-size:14px}
+.counter{color:var(--red)}
+.bar{display:flex;height:28px;margin:25px 0 12px}
+.bar span:nth-child(1),.key:nth-child(1):before{background:var(--ink)}
+.bar span:nth-child(2),.key:nth-child(2):before{background:#c3532d}
+.bar span:nth-child(3),.key:nth-child(3):before{background:#9e9e89}
+.key{display:flex;align-items:center;font-size:15px;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.key:before{content:'';width:10px;height:10px;flex:none}
+.key b{margin-left:auto;font:14px var(--mono)}
+footer{font-size:14px;padding:35px 0 45px;gap:20px;flex-wrap:wrap}
+@media(max-width:980px){
+.wrap{width:92%}.hero{grid-template-columns:47% 49%}.summary{font-size:16px}.actions{gap:16px}.primary{padding:12px}.pick span{font-size:14px}
+figure{padding:14px 16px}.section{grid-template-columns:29% 66%}.row{grid-template-columns:1fr;gap:10px}.stat{padding-left:8%}
+}
+@media(max-width:780px){
+.wrap{width:min(89%,600px)}header{height:72px}.brand{font-size:20px;gap:8px}nav a:not(.external){display:none}nav .external{padding:0;border:0}
+.hero,.section{grid-template-columns:1fr;gap:36px;padding:44px 0}.intro{font-size:25px}.summary{margin:15px 0 24px}
+h1{font-size:clamp(55px,15.9vw,86px);margin:17px 0}.eyebrow{font-size:11px}.actions{flex-wrap:wrap;gap:18px}
+.stats{grid-template-columns:1fr 1fr;row-gap:26px}.stat:nth-child(3){padding:0;border:0}.stat small{font-size:13px}.value{font-size:43px}
+.section aside p{max-width:none}.section{gap:17px}h2{margin-bottom:14px}.figure-head{letter-spacing:.7px}.plot{margin-inline:-11px}.pick span{width:85%;max-width:38px}
+.key{font-size:13px;gap:7px}.key b{font-size:12px}.resources a{gap:12px}.resources strong{font-size:21px}
+}
+@media(max-width:390px){.intro{font-size:22px}.actions{font-size:13px;gap:12px}.primary{gap:9px}.pick span{font-size:12px}.figure-foot{font-size:13px}#count{font-size:11px}}
+</style>
+</head>
+<body id="top">
+<header class="wrap">
+<a class="brand" href="#top"><svg width="38" height="35" viewBox="0 0 38 35" aria-hidden="true"><path d="M3 26a16 16 0 0 1 32 0M3 26a8 8 0 0 1 16 0" fill="none" stroke="#ac391c" stroke-width="2"/><g fill="#192c33"><circle cx="3" cy="26" r="3"/><circle cx="19" cy="26" r="3"/><circle cx="35" cy="26" r="3"/></g></svg>Mangesh Raut</a>
+<nav aria-label="Main"><a href="#journal">Journal</a><a href="#findings">Findings</a><a href="#usage">Token usage</a><a class="external" href="https://github.com/mangeshraut712/erdos142">GitHub</a></nav>
+</header>
+<main class="wrap">
+<section class="hero">
+<div><div class="eyebrow"><span class="dot"></span> Research paused &nbsp; / &nbsp; Sep – Dec 2026</div>
+<h1>Erdős <span>#142</span></h1>
+<p class="intro">How many numbers can you pick without forming an arithmetic progression?</p>
+<p class="summary">Over 104 calendar days, I explored this question with OpenAI Codex. I’m sharing the working papers, the mistakes I found and the gap I still couldn’t close.</p>
+<div class="actions"><a class="primary" href="#journal">Read the journal <span aria-hidden="true">↓</span></a><a class="under external" href="https://www.erdosproblems.com/142">Original problem</a></div></div>
+<figure aria-labelledby="example-title">
+<div class="figure-head"><span id="example-title">Fig. 01 &nbsp; / &nbsp; Pick five numbers</span><button class="reset" id="reset"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 3v6h6M3 9a7 7 0 1 1 1 5"/></svg>Reset</button></div>
+<div class="plot">
+<svg viewBox="0 0 540 278" preserveAspectRatio="none" aria-hidden="true"><path d="M6 217H534" stroke="#8d958b"/><g id="arcs" fill="none"></g></svg>
+<div class="points" id="points" role="group" aria-label="Select numbers from 1 to 9"></div>
+</div>
+<div class="figure-foot" aria-live="polite"><span id="state"></span><span id="count"></span></div>
+<figcaption>Tap a number to add or remove it. Can you pick five without three equally spaced numbers? Try it without 9.</figcaption>
+<noscript>Five work with 9 included. The set {1, 2, 4, 8, 9} has no equally spaced triple. Enable JavaScript to try other sets.</noscript>
+</figure>
+</section>
+<div class="stats" aria-label="Project at a glance">
+<div class="stat"><span class="value">104</span><small>Calendar days</small></div>
+<div class="stat"><span class="value">21</span><small>Working papers</small></div>
+<div class="stat"><span class="value">3</span><small>Matching notes</small></div>
+<div class="stat"><span class="value">63</span><small>Codex sessions logged</small></div>
+</div>
+<section class="section" id="journal">
+<aside><div class="tag">01 / Journal</div><h2>Four months of work</h2><p>September 6 – December 18, 2026</p></aside>
+<div>
+<article class="row"><time datetime="2026-09">September</time><div><h3>Starting with four terms</h3>
+<p>In the example above, adding one number changes the maximum from four to five. The question asks for a formula whose relative error tends to zero as the interval grows, for each fixed progression length of three or more.</p>
+<p>I started with four terms. My first difficulty was showing that a density improvement on a smaller interval could be used repeatedly.</p><a class="note external" href="https://github.com/mangeshraut712/erdos142/blob/main/docs/audits/LOCALIZATION_BRIDGE.md">The missing step</a></div></article>
+<article class="row"><time datetime="2026-10">October</time><div><h3>The claim I withdrew</h3>
+<p>On October 21, I thought I had closed a key gap. On October 22, I withdrew the claim. I’d used an estimate I hadn’t proved. The correction records where the argument breaks and which parts still hold.</p><a class="note external" href="https://github.com/mangeshraut712/erdos142/blob/main/docs/audits/OCT21_CLOSURE_CORRECTION_20261021.md">Read the October 22 correction</a></div></article>
+<article class="row"><time datetime="2026-11">November</time><div><h3>Trying a different argument</h3>
+<p>I used spectral methods to study how pairs of points interact. Some exact identities survived review. The argument still fell short of the estimate I needed.</p><a class="note external" href="https://github.com/mangeshraut712/erdos142/blob/main/docs/audits/ALL_PAIR_OPERATOR_20261103.md">All-pair operator notes</a></div></article>
+<article class="row"><time datetime="2026-12">December</time><div><h3>Looking for counterexamples</h3>
+<p>I used Codex subagents to check arguments, run finite experiments and work on formalization in Lean. I also learned how much time an earlier literature search could have saved me when I found a stronger bound in earlier work.</p><a class="note external" href="https://github.com/mangeshraut712/erdos142/blob/main/docs/audits/REVIEW_21.md">Review the corrections</a></div></article>
+</div></section>
+<section class="section" id="findings">
+<aside><div class="tag">02 / Findings</div><h2>What remains open</h2><p>I haven’t solved #142. These AI-assisted working papers still need independent mathematical review.</p></aside>
+<div><h3>The exceptional lengths</h3><p>A prediction can be accurate for almost every interval length and still fail at infinitely many isolated lengths. I need it to work for every sufficiently large length. One approach leads to an inequality about disjoint progressions. I could only verify it in restricted ranges.</p>
+<div class="resources">
+<a href="https://github.com/mangeshraut712/erdos142/blob/main/docs/STUDY.md"><span class="counter">01</span><span><strong>Study guide</strong><small>Definitions, estimates and proof obligations</small></span></a>
+<a href="https://github.com/mangeshraut712/erdos142/tree/main/output/erdos142_dec13"><span class="counter">02</span><span><strong>21 working papers</strong><small>Manuscripts, PDFs and verification files</small></span></a>
+<a href="https://github.com/mangeshraut712/erdos142/tree/main/output/erdos142_matching"><span class="counter">03</span><span><strong>Three matching notes</strong><small>Finite bounds and the open uniform inequality</small></span></a>
+<a href="dashboard.html"><span class="counter">04</span><span><strong>Interactive dashboard</strong><small>Explore 320 recorded sets</small></span></a>
+</div></div></section>
+<section class="section" id="usage">
+<aside><div class="tag">03 / Usage</div><h2>Where the tokens went</h2><p>December 11–18, 2026<br>63 sessions, including 60 subagent sessions</p></aside>
+<div><h3>3,644,711,385 recorded tokens</h3>
+<p>My local logs start on December 11. This snapshot ends at 00:20 IST on December 18. I couldn’t recover earlier project logs, so the total for all 104 days is unknown.</p>
+<div class="bar" aria-hidden="true"><span style="width:88.1351%"></span><span style="width:11.1957%"></span><span style="width:.6692%"></span></div>
+<div class="key">Estimated research <b>3,212,270,865</b></div>
+<div class="key">Tooling and other work <b>408,050,007</b></div>
+<div class="key">Unresolved attribution <b>24,390,513</b></div>
+<p>About 98.6% of the research tokens were cached input. I used Codex Insights to separate mathematical work from tooling and unrelated activity. These counts alone can’t tell me which attempts were productive.</p>
+<a class="note external" href="https://github.com/mangeshraut712/codex-insights">Explore Codex Insights</a>
+</div></section>
+</main>
+<footer class="wrap"><span>© 2026 Mangesh Raut</span><a href="#top">Back to top ↑</a></footer>
+<script>
+const points=document.getElementById('points'), arcs=document.getElementById('arcs');
+const original=[1,2,4,8,9];
+let selected=new Set(original);
+function render(){
+  const values=[...selected].sort((a,b)=>a-b);
+  const triples=[];
+  for(const a of values)for(const b of values){
+    if(a<b && selected.has(2*b-a))triples.push([a,b,2*b-a]);
+  }
+  const first=triples[0]||[];
+  [...points.children].forEach((button,i)=>{
+    button.setAttribute('aria-pressed',String(selected.has(i+1)));
+    button.classList.toggle('bad',first.includes(i+1));
+  });
+  arcs.replaceChildren();
+  function arc(a,b,highlight){
+    const x=41.04+(a-1)*57.24, r=(b-a)*28.62;
+    const line=document.createElementNS('http://www.w3.org/2000/svg','path');
+    line.setAttribute('d','M'+x+' 217a'+r+' '+r*.86+' 0 0 1 '+2*r+' 0');
+    line.setAttribute('stroke',highlight?'#b23c1b':(b-a)%2?'#274651':'#c15b31');
+    line.setAttribute('stroke-width',highlight?'3.4':'1.65');
+    line.setAttribute('opacity',highlight?'1':first.length?'.18':'.88');
+    arcs.append(line);
+  }
+  for(const a of values)for(const b of values)if(a<b)arc(a,b,false);
+  if(first.length){arc(first[0],first[1],true);arc(first[1],first[2],true)}
+  const state=document.getElementById('state');
+  state.classList.toggle('fail',!!first.length);
+  state.textContent=first.length?'Equal spacing: '+first.join(', '):'No equally spaced triple';
+  document.getElementById('count').textContent=values.length+' / 9 selected';
+}
+for(let i=1;i<=9;i++){
+  const button=document.createElement('button');
+  button.className='pick';
+  const number=document.createElement('span');
+  number.textContent=i;
+  button.append(number);
+  button.onclick=()=>{if(selected.has(i)) selected.delete(i);else selected.add(i);render()};
+  points.append(button);
+}
+document.getElementById('reset').onclick=()=>{selected=new Set(original);render()};
+render();
+</script>
+</body>
+</html>
