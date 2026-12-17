@@ -8,7 +8,7 @@
 
 **An open research notebook by Mangesh Raut · Research paused December 18, 2026**
 
-[Visit the project website](https://mangeshraut712.github.io/erdos142/) · [Try the nine-number experiment](https://mangeshraut712.github.io/erdos142/#example-title) · [Read the research journal](https://mangeshraut712.github.io/erdos142/#journal)
+[Where the proof stopped](NEXT_AUTONOMOUS_ACTION.md) · [Visit the project website](https://mangeshraut712.github.io/erdos142/) · [Try the nine-number experiment](https://mangeshraut712.github.io/erdos142/#example-title) · [Read the research journal](https://mangeshraut712.github.io/erdos142/#journal)
 
 [Open research archive](research/README.md) · [All-moduli draft](research/continuation/paper17/AllModuli.pdf) · [Data and dated snapshots](https://github.com/mangeshraut712/erdos142/releases/tag/open-notebook-2026-12-18)
 

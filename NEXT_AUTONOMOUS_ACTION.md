@@ -1,3 +1,27 @@
+# Research handoff · Paused 18 December 2026
+
+Read this before using earlier prompts. Check for later work with `git log -5 -- research/continuation output/erdos142_matching NEXT_AUTONOMOUS_ACTION.md`. The [archived snapshot](https://github.com/mangeshraut712/erdos142/tree/open-notebook-2026-12-18) records the work before this handoff. The pause remains in effect until the user explicitly resumes research.
+
+## Where the argument stopped
+
+For each fixed $k\ge3$, $r_k(N)$ is the largest size of a subset of an interval of length $N$ avoiding nonconstant $k$-term arithmetic progressions. The goal is an independently specified $f_k(N)$ with $r_k(N)/f_k(N)\to1$ along the full sequence. The [sparse counting approach](output/erdos142_sparse_counts/README.md) leaves room for infinitely many isolated exceptions even with agreement on a set of logarithmic density one.
+
+1. **Intermediate target.** Let $M_k(n)$ be the maximum number of disjoint progressions whose union contains no others. Deleting one point from each gives the baseline $(k-1)M_k(Qm)\le Qr_k(m)$ by subdivision. The [matching notes](output/erdos142_matching/README.md) seek a strict uniform saving
+   $$(k-1)M_k(Qm)\le(1-\epsilon)Q r_k(m)$$
+   for one integer $Q\ge2$ and one $0<\epsilon<1$ depending only on $k$, for **every** $m\ge1$. For triples, the tiling note reaches $m=19{,}381{,}424{,}329{,}554{,}463{,}401{,}825{,}600$ at $Q=60$. Unbounded $m$ remains open, particularly when almost all steps are highly divisible.
+2. **Last #142 attempt, 17 December.** After [joint replacements](research/continuation/jointgain17/README.md), [implication paths](research/continuation/paths17/note.md) modeled conflicts between old triples and proposed new points without requiring independent step variables. For $s>0$ induced triples in length $60m$, equation (2) would give $2s/(60r_3(m))\le16/17$ if a progression-free exterior set of at least $s/2$ points admits a cover of all short contradictions costing at most $s/4$ old sites or targets in total. Here $L=\lceil\log(3s)/\log(25/24)\rceil$ and both opposing paths have length at most $2L$. No such general cover was proved. The [finite tests](research/continuation/paths17/README.md) and local derivation lack independent review.
+3. **Separate missing implication.** Even a uniform matching gap would need a proof that every relevant exceptional length yields the required near-saturated rows. The [isolated-length argument](research/continuation/paths17/note.md#availability-of-pools-and-isolated-lengths) assumes the earlier row estimates. It does not eliminate isolated exceptions.
+
+## Decision for a future restart
+
+First audit the implication from a failing length to the required rows. Write down each hypothesis and check whether it follows from failure alone. If it does, look for a feature of near-saturation that bounds the cover cost or produces a different gain. Test against the chorded cycles and dense dependent examples in the paths note. Constant-radius repair fails for prescribed pools, and many conflicts can coexist with cost-free insertions. Neither example disproves the uniform gap. Stop if the proposal merely increases the finite cutoff, lets $Q$ depend on $m$, or assumes the missing row estimates.
+
+The last separate mathematical project was the [all-moduli review draft](research/continuation/paper17/README.md). It proposes a bound of $(0.562123m)^d$ for fixed $m\ge2$ and sufficiently large $d$ in powers of cyclic groups. Priority, independent review and end-to-end formal verification remain open. Treat this as a separate paper. Later token audits, website publication and CI checks added no proof of #142.
+
+---
+
+## Historical material through 13 December · superseded as restart guidance
+
 > **13 December 2026** · [Study guide](docs/STUDY.md) · [Working papers and checks](output/erdos142_dec13/README.md) · [Current checkpoint](checkpoints/AUTONOMOUS_CHECKPOINT_20261213_release.json)
 >
 > The material below preserves the earlier research record. Later estimates and their dependencies are described in the study guide.

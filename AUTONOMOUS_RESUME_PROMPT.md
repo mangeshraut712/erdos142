@@ -1,3 +1,5 @@
+> **Historical prompt.** Read the [December 18 research handoff](NEXT_AUTONOMOUS_ACTION.md) first. Research is paused.
+
 > **13 December 2026** · [Study guide](docs/STUDY.md) · [Working papers and checks](output/erdos142_dec13/README.md) · [Current checkpoint](checkpoints/AUTONOMOUS_CHECKPOINT_20261213_release.json)
 >
 > The material below preserves the earlier research record. Later estimates and their dependencies are described in the study guide.
