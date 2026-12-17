@@ -48,7 +48,9 @@ Matrix step(const Matrix& G) {
             }
             for(int i=0;i<B;i++){
                 I v=0;
-                for(int j=i*h/B;j<up((i+1)*(h+1),B);j++)v=max(v,U[j%B]);
+                const I first=I{i}*h/B;
+                const I end=up((I{i}+1)*(h+1),B);
+                for(I j=first;j<end;j++)v=max(v,U[j%B]);
                 T[a][b][i]=max(T[a][b][i],up(B*v+(i+1)*U[2*B-1-h],h));
             }
         }

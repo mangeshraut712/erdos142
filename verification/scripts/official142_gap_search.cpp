@@ -2,6 +2,7 @@
 // Build with c++ -std=c++17 -O3. Arguments: k, maximum gap, certified threshold H.
 // A smaller input H exposes a witness via a nonzero exit instead of truncation.
 #include <bitset>
+#include <cstddef>
 #include <cstdint>
 #include <cstdlib>
 #include <iostream>
@@ -45,7 +46,8 @@ class GapSearch {
                 for (int step = 1; step <= next / (k-2); ++step) {
                     bool suffix = true;
                     for (int j = 1; j < k-1; ++j) {
-                        if (!points[j*step]) { suffix = false; break; }
+                        const auto offset = static_cast<std::size_t>(j) * static_cast<std::size_t>(step);
+                        if (!points[offset]) { suffix = false; break; }
                     }
                     if (suffix) banned.set(step);
                 }

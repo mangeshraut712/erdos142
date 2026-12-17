@@ -15,10 +15,15 @@ SUPERSEDED = {
 def read_evidence(path: Path) -> dict:
     raw = json.loads(path.read_text(encoding="utf-8"))
     data = raw if isinstance(raw, dict) else {}
-    count = next((data[k] for k in ("total_checks", "checks", "reported_checks", "counts")
-                  if k in data), None)
-    if isinstance(count, dict):
-        count = sum(n for n in count.values() if type(n) is int)
+    count = None
+    for key in ("total_checks", "checks", "reported_checks", "counts"):
+        value = data.get(key)
+        if type(value) is int:
+            count = value
+            break
+        if isinstance(value, dict):
+            count = sum(n for n in value.values() if type(n) is int)
+            break
     match = re.search(r"_(20\d\d)(\d\d)(\d\d)$", path.stem)
     date = data.get("date") or ("-".join(match.groups()) if match else "—")
     status = data.get("status") or "Recorded"
