@@ -9,3 +9,7 @@
 ## Research continuity
 
 For questions about research status or restarting work, read [the research handoff](NEXT_AUTONOMOUS_ACTION.md) and check for later revisions first. Keep research paused unless the user explicitly resumes it.
+
+## Repository documentation
+
+See [REPOSITORY_GUIDE.md](REPOSITORY_GUIDE.md) for the documentation map and shared maintenance rules. Keep the project-specific instructions above in force.

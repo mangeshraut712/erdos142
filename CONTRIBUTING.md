@@ -122,3 +122,7 @@ By making a contribution to this project, I certify that:
   explicit statement that the claim is purely analytic.
 - Update [docs/PROGRESS.md](docs/PROGRESS.md) if status changes. Never
   upgrade status to "solved" without a complete, peer-checkable proof.
+
+## Documentation map
+
+See [REPOSITORY_GUIDE.md](REPOSITORY_GUIDE.md) for project references and documentation maintenance rules.

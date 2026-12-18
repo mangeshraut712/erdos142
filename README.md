@@ -73,3 +73,5 @@ The runner executes 162 current and 13 legacy scripts in a temporary copy. The [
 A useful review identifies a specific statement, checks its hypotheses and supplies a counterexample or a reproducible calculation where possible. See [open questions](docs/ROADMAP.md), [contributor guidelines](CONTRIBUTING.md) and [issue templates](https://github.com/mangeshraut712/erdos142/issues/new/choose).
 
 Mangesh Raut directed the research. Codex and model-assisted reviews contributed to arguments, software and checks. Please cite the [repository](CITATION.cff) with the commit and paper you used. See [attribution](docs/PRIORITY_AND_ATTRIBUTION.md), [NOTICE](NOTICE) and the [Apache 2.0 license](LICENSE).
+
+[Repository guide](REPOSITORY_GUIDE.md) · [Contributing](CONTRIBUTING.md) · [Agent instructions](AGENTS.md)
