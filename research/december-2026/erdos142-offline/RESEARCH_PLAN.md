@@ -2,6 +2,150 @@
 
 **29 December 2026 · Open** · [Proof summary](FINAL_SOLUTIONS_AND_PROOFS.md) · [Full working record](ERDOS_142.md)
 
+### Simultaneous deletion costs across records
+
+The graph of all attached pairs gives an exact slack identity using disagreement with a cut. Odd cycles crossing records can improve the local triangle count. This is a necessary obstruction to insertion, not a way to produce an improvement in rank. A successful exchange must also address all unselected blockers and progressions involving multiple new sites.
+
+### Two outward completions identify a localized tuple
+
+The three attached completions have pair multiplicity at most six over the entire cube. Either there are at least N/(2R) distinct holes or a surviving family of more than N/2 records has at least R/2 disjoint original blockers at each of its holes. The pair incidence estimate does not yet control overlap among old blocker sites across holes.
+
+### Regrouped blockers are automatic
+
+The energy estimate already forces many missing points with large disjoint blocker matchings near any sufficiently large trimmed subset. This works without block loss, so further counts must preserve the original tuple or modulus incidence. Regrouping centers does not settle the localized alternative.
+
+### Two disjoint blockers per outward completion
+
+The graph of blocking pairs at a missing site is bipartite by sign and 2-adic valuation. An upward extension of an old pair has two disjoint blockers on a maximum-sum optimizer. Either many resulting holes are distinct or at least half the selected triples are localized within 4QB. Investigate the localized case separately. The sum of matching sizes does not count distinct sites across holes.
+
+### The missing points have blockers
+
+The original rooted-box holes cannot improve rank on their own because their blocking pairs are disjoint. On a maximum-sum triple optimizer the integral midpoint construction forces a second blocker outside each tuple, with no repeated midpoint across the global selection. Only the midpoint is guaranteed to move upward. Determine when the extra blocker can share the larger endpoint before attempting simultaneous exchanges.
+
+### Full boxes with common roots
+
+After shrinking the mesh exponent, each fixed box dimension admits one normalized vector and many common roots. The missing completions lie inside the interval and are disjoint translates of the root set. On every face the alternating slot sums are affine in the slot index. Investigate whether these forced coincidences provide an exchange on genuine optimizers, distinguishing triple completion from a full k-term obstruction.
+
+### A cube of moduli with global pair control
+
+One deletion of o(g) sites supports simultaneous matchings on every subset sum shift. A single normalized vector occurs frequently on vertices spanning at least half the dimension. This need not give a full face. Investigate additive configurations among the successful vertices and which of their source sites can coincide without violating the common exclusions.
+
+### Simultaneous exclusions at a common site
+
+One matching per modulus can be chosen on order log(n/g) moduli so every incident set of differences avoids short relations, with a surviving core of comparable minimum degree. The elementary subset sum bound is too weak. Look for additional restrictions across different roots using the common modulus of a matching. Relations inside one root alone leave a logarithmic gap.
+
+### Rigid matchings without pair reuse across moduli
+
+Under inverse-logarithmic density, block failure forces many moduli with order D linear-sized matchings each. Small normalized coefficients and absence of short translation-invariant relations coexist. Pair counts alone still leave room. Investigate interactions involving one site across the different matchings and moduli, accounting for the allowed degree D in each physical matching.
+
+### Distinct slopes and tuples without short integer relations
+
+Admissibility permits at most one repeated pair of slots. In the larger offset range and under inverse-logarithmic density, a block loss forces a linear matching even after excluding all short translation-invariant integer relations among sites. This applies to triples. The next issue is controlling the rank cost of these generic tuples without reverting to counting all tuples in the large range.
+
+### Spread of signed vectors under fixed block loss
+
+Using a row count coprime to k! makes all k labels distinct. Each signed vector has probability at most B^(2−k). Even after excluding η B^(k−2)/(8D) vectors and all short homogeneous relations, substantial cover mass remains necessary. Seek upper bounds on the remaining vectors after removing the largest costs. For triples the ratio test is stronger on relations between different vectors.
+
+### Block test without doubled coefficients
+
+Shortening the sparse mesh by a fixed factor permits a random representative per row. The exact list excludes every ratio with numerator and denominator at most D, and any prescribed D² magnitudes. Under A1 failure, the individual triple covers sum to order at least Dg on each successful list. Look for an independent upper bound using that each coefficient identifies its modular rows up to the repeated-endpoint exchange. The aggregate bound on the full coefficient interval alone may still see doubled pairs.
+
+### A block loss forces a fixed fraction of disjoint tuples
+
+The progression-free representatives amplify a mesh drop to a constant fraction of disjoint supports at every allowed odd modulus. Track the exact coefficient set, since the broad family containing both q and 2q is automatically large on separated sources. Cyclic color classes and palette spacing four exclude those two coefficients. Determine which larger doubling relations remain unavoidable before attempting a cover estimate.
+
+### A weaker sufficient target for the estimator
+
+It suffices to show vanishing total log density drop over disjoint blocks of ⌈(8k+8)log₂ j⌉ doublings starting at recursively spaced j. Isolated losses larger than the old pointwise target are allowed. The abstract profile separates the two tests under elementary rank bounds only. Focus on fixed cumulative loss, including the case in which no one doubling loses a fixed fraction.
+
+### Source budget alone does not exclude collective savings
+
+The cycle construction matches s=⌈G/(48L)⌉ by reusing a baseline at every height. Its local costs are asymptotic to s, far below the B1 lower bound of roughly 36s. At local cost at least 3s the separated pair bound already forbids any saving. Further collective-search examples will not address this gap. Prioritize independent upper bounds on a single local cost or a different joining construction.
+
+### Collective savings can require every height
+
+Separated triple-free sources realize arbitrary simple graphs of shared payments. The complete graph requires every height and quadratically many shared pairs for a strict saving. The example lacks extremality and uses many separate sites per height. Investigate whether the smaller source budget at B1 scale forces reuse of these sites across heights in a way that precludes the example.
+
+### Branch on purchases that cover two matched words
+
+The combined cost has an exact recursion using capped projected matchings. A strict saving requires a purchase covering at least two selected words even if the matching size drops by only one. Finite optimizers exhibit collective savings. Check whether the BF separation constraints exclude such examples or force a bounded collection of purchases with a strict saving.
+
+### One-row test at short odd heights
+
+For triples, fixing one row gives an exact physical minimum and a discounted source minimum via bipartite matching, even with prior shared pair purchases. For (259) seek an explicit first-row deletion rule that drives the forced set and residual matching below the remaining budget. Minimizing over all first-row deletions still includes the original source-cover search when rows coincide.
+
+### Exact middle-site optimization for triples
+
+In two adjacent copies, choosing the surviving middle sites leaves forced endpoints and a bipartite matching on the outer quarters. The doubled odd lift admits a forced-endpoint formula alone. At short heights almost all sites can remain marked. Seek a larger unmarked set meeting each triple at most once, with a bound on the number of forced completions.
+
+### Exact crossing cost and a counterexample to fixed crossing pairs
+
+Minimizing bipartite matching over choices of one cross pair per progression gives the exact cost. Even at constant-factor rank size the last-left and first-right choice overestimates the cost by an unbounded factor for triples, including after summing over heights. Avoid inferring deletion cost from that matching alone. Seek a structural reason for many progressions to share interior sites in a genuine optimizer.
+
+### Crossing graph and long runs
+
+A matching of size at least Δ minus twice the trimming loss is necessary at every height near n. Its edges are determined by two opposite runs. Charging to a long side caps each site's contribution by the number of heights. Investigate whether deletion of interior run sites, which can hit many different crossing pairs, gives a stronger upper bound than the crossing graph.
+
+### One-wrap words without repeated sites
+
+For every maximum a common trimmed subset works on both sides of n. Coprimality removes repetitions and selection gives order w/r_k(w) heights with globally distinct pairs at demand ⌊Δ/(4k)⌋. This uses one parameter. Investigate a small cover for one height, exploiting that each word has one descent. For triples this is exactly the absolute-defect family at that height.
+
+### Removing separation for a growing subfamily
+
+The fixed-slot calculation bounds each remaining coordinate by O_k(r_k(m)) choices even for q=1. Under dyadic loss this forces order (m/r_k(m))^(k−2) independent-offset tests with no pair repeated across the selection. The doubled lift separately gives order m/r_k(m) heights. For distinct sites throughout, the current argument needs the stated density comparison. Investigate whether repeated-site words can be controlled through a different choice of offsets.
+
+### All k−2 second differences
+
+A prime above k and polynomial row offsets allow m^(k−2) additional tests with unique recovery, including when k−1 is composite. This saturates the exponent available from bounded normalized second differences. The remaining issue is the multiplicity of modular windows per vector. Investigate whether a sparse set of vectors carries most windows for genuine optimizers, keeping the density hypothesis explicit.
+
+### Independent prime-row offsets
+
+The source gap range and the repeated label at position p recover all p−1 independent offsets for each prime p below k. This allows all primes together with the original odd heights. Investigate whether the forced vectors overfill modular windows after conditioning on the repeated row and the common physical step. The total pair bound alone is insufficient.
+
+### Joint prime periods on the short height lists
+
+The p rows px+ih force periodic source gaps at every admissible prime p below k. Prime periods with pairwise sums at most k share the same pair multiplicity bound, including periods two and three for k at least five. Investigate how many of these modular windows can coexist on an optimizer. Longer periods require a separate ambiguity count.
+
+### Arithmetic lists for the cut construction
+
+Prime separation gives a full list of consecutive odd multiples near half length on the same optimizer if m g L³ log n / n tends to zero. The range of consecutive source steps recovers the height even after reversal. For triples the position bound is three. For longer words distinguish one transition from the alternating lift. The missing issue is an independent upper bound.
+
+### Duplicating one block forces macroscopic odd defects
+
+Two half-length steps force a loss of at least (3/7−o(1))Δ on one fixed length. For triples this gives (1/14−o(1))Δ disjoint witnesses per typical odd height near n/2. A greedy selection reaches cap ⌊Δ/30⌋ with no repeated pair on ⌊w/(100|A|)⌋ heights. Investigate the cut constraint on step order to enlarge this sublist. Prime separation is unavailable on this full interval. The direction remains a necessary condition under failure.
+
+### Local midpoint tests
+
+After clearing defect h the two directions give exact matching products at opposite even defects. Uniform integration gives a weaker constant than the existing charge-tail estimate. Avoid repeating this average. Seek arithmetic subsets of candidate sites with few distinct opposite midpoints, checking whether they remain individually insertable.
+
+### Two slopes and uniform extension constraints
+
+A steeper final penalty reserves an interval of length n/(2L²) up to rounding for extensions while retaining the dense ends and dyadic loss. At this same rank jump the admissible gain after arbitrary deletions is at most the deletion count plus the integer part of μh. For triples compare the graph of candidates surviving single-site insertion tests with the shared odd-defect pair cover. Keep track of whether the forced edges use even defects.
+
+### Reduction to rank jumps with dense ends
+
+Maximizing the tilted rank preserves a dyadic loss of order g/L up to relative o(1) and forces lower bounds on both ends at every scale. At those lengths all but O(nL²/g) multipliers per large prime expand the span for every phase regardless of defect equations. A positive-proportion compression strategy therefore fails here. Investigate the remaining multipliers via boundary Fourier coefficients or use the two-sided occupancy directly in the joining problem.
+
+### Rank jumps with unrestricted label counts
+
+The signed sum bound now works for every admissible prime at least five by including centers and increments and using a maximal dissociated subset. Boundary offsets can already span all residues cheaply. The next question is whether the actual order constraints on the two ends can prevent such automatic representations from explaining failed compression. The signed sum alone loses those inequalities.
+
+### Rank jumps for all k
+
+A failed compression now gives a bounded modular representation of the endpoint difference from boundary offsets and selected defect increments when the list is short. Investigate replacing the list by a small generating set with controlled coefficient sums. Check whether boundary offsets alone already explain the relation before inferring anything about (259).
+
+### Shared centers and boundary phases
+
+The new simultaneous approximation argument allows unboundedly many equations at shared centers of one sign. It also reduces the span requirement when boundary residues can be controlled cheaply. At zero slack, the end phases need an ordering. Look for an obstruction to that ordering forced by extremality, and distinguish it from a mere failure of the sufficient box condition.
+
+### Exact phase switch under span and sparsity assumptions
+
+The common map permutes residue classes even on an untrimmed maximum. With H units of span slack and at most three relevant equations it can preserve rank while transferring many witnesses. At a rank jump there is no slack. Investigate the joint set of phases that keep the span within n and avoid forbidden carries, especially for many equations sharing one site. A bound for one switched optimizer still leaves the universal upper bound open.
+
+### Simultaneous transfers along progressions of indices
+
+A cheap endpoint j permits one move to create witnesses at every opposite endpoint t with cheap midpoint (j+t)/2. The proof bounds the stage count by 8 times the progression-free independence number of the list. To reach exact optimizers, investigate whether the move can be made without clearing sites, by excluding carries on all existing j-witnesses while retaining the transfers. The present union bound controls only large matchings.
+
 ### Prescribed-list saturation without cheap input assumptions
 
 A fixed prime phase denominator and varying displacement let us create one new matching while preserving earlier defects by zero carry. The inverse square root estimate reaches a prescribed list of order log L with rank deficit O(g/√L). This exceeds the B1 accuracy. Distinguish the cost of clearing a new defect from the loss of old witnesses in future attempts to improve it.

@@ -4,7 +4,15 @@ Mangesh Raut · Research conducted with OpenAI Codex
 
 **The problem remains open.** For a fixed integer $k\ge 3$, how large can a subset of the first $N$ integers be if it contains no nonconstant arithmetic progression of length $k$? Write $r_k(N)$ for this maximum. We seek an independent formula whose ratio to the maximum tends to one.
 
-## Latest update on three-term progressions
+## What changed since the odd-defect construction
+
+The [sparse density test](erdos142-binary-join/sparse_score.md) gives a sufficient condition for the estimator to work for each fixed progression length. It allows individual losses when doubling the interval, provided the total relative loss across each specified block tends to zero. Proving that condition remains open.
+
+For three-term progressions, the [cut bound](erdos142-binary-join/blocker_cut.md) gives a necessary condition for replacing old points with more new ones. It counts conflicts across several proposed insertions together. The [finite example and checks](erdos142-binary-join/blocker_cut.log) illustrate the argument. We have yet to show that it rules out every exceptional optimizer.
+
+The [proof summary](erdos142-offline/FINAL_SOLUTIONS_AND_PROOFS.md) contains the arguments and their assumptions. We welcome independent checks, especially of the transition from finite examples to uniform bounds. We make no priority claim.
+
+## Earlier construction for three-term progressions
 
 The [new argument](erdos142-binary-join/common_carry.md) constructs one nearly maximum progression-free set for any prescribed short list of odd multiples of a suitable prime. At each chosen height, the set has enough disjoint witnesses to force the full capped covering cost. The list can grow with the interval length. The construction uses a common modulus and changes the displacement at each step.
 
