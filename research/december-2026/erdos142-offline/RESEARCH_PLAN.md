@@ -2,6 +2,310 @@
 
 **29 December 2026 · Open** · [Proof summary](FINAL_SOLUTIONS_AND_PROOFS.md) · [Full working record](ERDOS_142.md)
 
+### Prescribed-list saturation without cheap input assumptions
+
+A fixed prime phase denominator and varying displacement let us create one new matching while preserving earlier defects by zero carry. The inverse square root estimate reaches a prescribed list of order log L with rank deficit O(g/√L). This exceeds the B1 accuracy. Distinguish the cost of clearing a new defect from the loss of old witnesses in future attempts to improve it.
+
+### Both odd neighbors from an even matching
+
+Random phase transfer now misses an O(s/g + 1/L²) fraction of prescribed cheap indices, even with repeated steps. One common image works at both odd neighboring multiples. For s of order g/L this covers a complete list from o(L) consecutive cheap odd inputs. The existence of such a cheap input list is not established.
+
+### A limit on uniform upper tests for near-maxima
+
+Even at stable dyadic lengths with joining loss o(s), one near-maximum can saturate integral costs at order sqrt(m) heights with deficit at most 3s plus negligible trim. The fractional version uses 9s. This uses transfer from even defects at multiples of a cheap base. It does not cover exact maxima or the whole list. Keep those distinctions in any proposed universal upper bound.
+
+### Full retention for triples
+
+At unit slope all image midpoint equations are genuine odd defects on the separated source. The fractional comparison loses a factor four. At lower slopes the phase interval test supplies a Fourier lower bound on the deletion bill without separation. To use the upper direction one needs bounds on image cover costs, not merely the size of the ambient rank.
+
+### Exact phase images for all fixed k
+
+Two phase intervals force every image progression to come from an alternating physical word. Even steps shorter than the height are covered by the probability formula. At slope 4/3 the fractional comparison has leading loss 9(k−1). Investigate arithmetic upper bounds on the image bills, remembering that contraction reduces the retained density as well as the interval length.
+
+### Odd defects at all step lengths
+
+Two contractions at each dyadic scale detect every remaining triple after distance-h pairs are covered. Keep the source residue modulo h unless h and q−1 are coprime. For prime heights outside the explicit divisor exceptions, the integer contractions alone work. Seek a common small deletion for the nonextreme image triples. A bound on the size of a maximum image subset alone does not construct that deletion.
+
+### Joint rounding on the unchanged BF instance
+
+The expected residual payment gives factor 119/50 for triples and saves an additive term growing like twice log log of the pair multiplicity bound for large k relative to (581). This changes the cost of rounding only. DZ already handles strict fractional savings after enlarging the common deletion. The remaining task is to construct prices with a strict saving, or avoid this cover formulation.
+
+### Physical cover correction and the limit of label sharing
+
+The designated label determines one physical copy. This halves the joining term and extends the argument to marked consecutive triples for every fixed k. After BF separation each label determines a single sign and height. Seek savings through pooling physical roles or actual shared source pairs. The three labels alone no longer couple the heights.
+
+### A rank-sensitive upper test using labels across heights
+
+Use the weighted three-part cover of endpoint sums and the two extrapolated values. At dyadic first-loss scales a failure forces order n/log log n rows disjoint in these labels, exceeding the source size. Investigate constraints on this joint packing, particularly whether rows with many common source sites force repeated labels. At BF moduli the sufficient bill is below 2ms/3. No upper estimate yet reaches it.
+
+### Simultaneous windows from a single starting modulus
+
+The diagonal shift gives many common nearby moduli with quadratic-exponent support counts from one modulus carrying disjoint matchings. It pays an exponential loss in the index count. This handles smaller index lists without assuming a B1 gap across the window. It does not extend to the whole BF family or give a cover upper bound.
+
+### Window counts from a single matching
+
+One matching forces a cubic-in-b lower bound on total supports across nearby odd heights, even under adaptive deletions of order b²/n per height. The proof uses independent replacements within three disjoint slot pools. Test whether small gaps in an available height set can absorb this mass. Do not assume the output heights lie in the same BF list.
+
+### Prime-modulus version and comparison to iteration
+
+The earlier iterative proof already gave the quadratic exponent. For one common mask, selecting one bad height per prime lets the finite two-exchange bound use Q/(log Q)^2 lists with no index union loss. Class reweighting gives a linear conflict cost. The budget is still o(s) even before conflicts, so improving only the representative selection cannot settle (259).
+
+### Adaptive deletion at the quadratic support exponent
+
+The second exchange loses at most twice the directed mask difference per record because a fixed endpoint sum gives a matching. This retains the quadratic exponent after a larger adaptive budget than raw degree counting. DW still tolerates larger masks at a lower exponent. The persistent loss is the ratio of occupied endpoint sums to ambient length and the need for representatives at all heights.
+
+### Two exchanges eliminate the near-equality regime of DV
+
+The fixed-reference injection and equal-sum substitution force n^(2−o(1)) supports simultaneously at every listed height for almost all good moduli under triple B1 failure, including after common priority deletion. Retire the sparse rectangle question. The explicit lower bound still loses density factors. Investigate whether rank constraints on the pair sums yield an incompatible upper estimate, or whether the many resulting supports permit a different joining construction.
+
+### A fixed source can saturate consecutive moduli
+
+Any subpower block of consecutive odd moduli can support simultaneous packings through nearly one third of the constructed source size. Even restricting to many distinct primes does not force a contradiction. The source has negligible rank ratio and the block has negligible relative length. A modulus-averaging proof should exploit the full range or quantify the rank loss.
+
+### One-modulus dispersion does not suffice for triples
+
+The four-square construction retains full projected flow through nearly one third of its size and reproduces the vanishing-fraction dispersion bounds at its chosen modulus. Retire the proposal to force concentration from those bounds alone. Its rank ratio is at most m^(−1+o(1)). Investigate a fixed source across many moduli or use the rank ratio quantitatively.
+
+### Rank forces dispersion even within the demanded packings
+
+The translation argument rules out concentration on R^(1−ε) bands of relative width 1/R at each height, independently of the unit multiplier for each band. It also excludes concentration on residue sets with small B+B−2·B. To use this for (259), one would need a structural result forcing a positive proportion of the disjoint words to touch such a collection or a different argument for dispersed systems.
+
+### A barrier for triple projections
+
+The quadratic construction saturates all projections simultaneously on one chosen family of odd heights, even after sublinear deletions. Its size has exponent one but negligible ratio to rank. Focus on rank-sensitive arguments or averaging over moduli for a single fixed source. An argument using only separation, freeness and size exponent cannot work.
+
+### Test joint local and global projections
+
+The combined cost equals the minimum projected flow, with all height caps inside the network. Relative to any fixed full projection a closest successful one has deficit exactly one. Each changed original arc joins the source-reachable region to the region reaching the sink. Seek arithmetic constraints on these two regions using the ordered positions of the marked sites.
+
+### Shared phase bound on the original combined cost
+
+The BF modulus permits simultaneous correlated rounding. For triples use exact inclusion-exclusion over lists sharing a designated pair. The important unresolved case is when only a small proportion of sites can have substantial deletion probability. Seek a structural bound on supports surviving those concentrated deletions.
+
+### Stronger capped packing at the selected price
+
+The correlated deletion argument raises the constant in (59) at unchanged edge cap. Check whether an upper obstruction can use the distribution of this packing across differences. The price is selected by N.2 and the edges are ordinary progressions, so a transfer to (259) would require a further argument.
+
+### Local energy excludes the proposed constant fraction for k ≥ 4
+
+The shorter progression count is o(g²/D) at the simultaneous scales. Retire the constant-fraction target. Only a decaying fraction a with aD tending to infinity could yield a vanishing penalty via this estimate. For B1 the improved joining cutoff leaves the larger penalties uncontrolled. The next question is whether optimal rows, after deletions, admit a comparable estimate on the remaining progression counts over that range.
+
+### Strict improvement obstruction on the full interval
+
+Variable translation steps give many expensive shifts of a common maximum. Penalization then produces N^(1−o(1)) separated sets for which even one net gain requires exp(Ω(√log N)) deletions. These sets are already within the target accuracy. A useful local improvement theorem must have a stopping threshold or apply only to a more structured family, such as the two-row joining competitors.
+
+### Full-interval conversion costs can exceed the deficit
+
+Chaining closest repairs rules out a universal constant times the deficit even for clipped translates of genuine triple maxima. The absolute lower bound remains below the B1 scale. Focus on additive loss bounds or on joining near-maxima directly. The obstruction is for exact rank and does not exclude a cheap strict improvement.
+
+### Exact rank can require many changes in full intervals
+
+For triples, at infinitely many rank jumps a translated near-maximum needs at least g²/(100N) deletions to reach any maximum. This is below the B1 scale and does not compare the deletions with the actual deficit. Separate the cost of reaching exact rank from that of retaining all but o(g/log log N) sites. The latter, not exact conversion, suffices for joining.
+
+### Long internal paths are realizable at fixed k=3
+
+The component bound is attained with deficit one on a permutation construction, even allowing deletion of the fixed sites. Its scale is below r₃(N)/log log N. Any bound relevant to B1 must exploit proximity to the full interval rank or permit replacements outside the chosen pool. Test elements outside a long alternating path for simultaneous insertion before trying to bound its length from freeness alone.
+
+### Cost of committing to maximum rows
+
+Weighted bipartite covers compute the exact retained-site loss of converting a simultaneous join to subsets of row maxima. Four strict cases occur in 120 orientation tests. Check whether the active deficient internal components have small total matching size. No fixed-row restriction is justified by the empirical matching equality.
+
+### Separate deficits precede coloring
+
+The optimized matching relaxation agrees with the exact constrained join in the finite zero-deficit search through n=34. Yet zero separate deficits exclude every optimum at several small lengths even with freely chosen fixed parities. Track the budget needed to make both slices extendible inside free pools. The exact threshold uses global maxima and cannot serve as an independent asymptotic estimate.
+
+### Arithmetic coloring with retained fixed sites
+
+The affine coloring controls the excess over matching for low-dimensional edge labels. In its asymptotic range deleting those labels outright is already cheap for unrestricted joining. A useful extension must allow many labels, for example by centering independently on connected components and paying for only the edges between components. Check whether the matching surplus itself is small before pursuing this.
+
+### Four residue classes for triples
+
+Two internal bipartite matchings convert the simultaneous row change into a two-literal system with paid group deletions. Seek a bound on conflicting implication paths using the explicit additive edge rules. Neither full-row nor quarter-pool maximality is safe as an exact restriction. Account for both internal deficits when testing a proposed cover.
+
+### Neither parity row can be fixed in general
+
+The stride p construction forces both rows to change, with many insertions and just one unit of net deficit per row. It varies k. At k=3 even choosing the best of 97 maxima at n=18 fails. Seek simultaneous changes to two near-maximum rows, allowing their deleted and restored sites to nearly cancel. The finite obstruction does not exclude asymptotic control at fixed k.
+
+### Switching beyond maximum rows
+
+Unique maximum rows can need a deletions when the true loss is one, with at least a−1 insertions needed to attain rank. This family varies k. At fixed k=5 even the best tie among crossing-count minimizers can lose. Allow a near-maximum row to move many sites at small net deficit. A promising target is a bound on the simultaneous gain from restoring old holes while paying for the crossing cover, with constants depending on fixed k.
+
+### Calibration and fixed-pair obstruction
+
+An exact budget for the pooled mean uses the full score curve. Fixed free pairs on m^(1+o(1)) sites of ambient length can agree up to penalty 1/m while the losses differ by factor m. Even the worst asymptotic truncation factor occurs for such pairs. Stop refining the pooled normalization without new optimizer input. Investigate row switching or the constraints imposed by rank maximality on the low-penalty branch.
+
+### Check the cost of truncation before using it
+
+The pooled optimum is exactly a maximum of integrals of the original score deficit. A transition near a log(1/a) can inflate the required mean by order 1/(a log(1/a)) on abstract profiles. Check the size jumps of actual parity winners in this range or select a fixed cutoff to avoid that growing factor. The earlier low-penalty test remains sufficient only.
+
+### Truncated parity joining test
+
+The chord estimate reduces the upper test to the normalized residual count on [a p₁,a] with a=1/H and p₁=D^(1/84)/(g L²). It permits a deletion budget multiplier asymptotic to log H. Check whether the residual degree cutoff at this larger budget forces a small average for genuine two-row winners. The mean must be o(g/L), so a short interval alone is insufficient.
+
+### Arithmetic low-penalty cutoff
+
+Short odd translations of a maximum source make the parity joining integral negligible up to n/(g² L²), with an additional nD^(1/42)/(g² L⁶) for k at least four. Here D=n/g and L=log log(2n). The remaining interval still reaches inverse polylogarithmic penalties. Seek a bound there using how the two free rows change as the crossing penalty increases.
+
+### Upper test using two free rows
+
+Control the integral of the remaining crossing counts after high-degree deletion on restricted score winners. The interval below 1/(g (log log N)^2) is negligible. The range up to inverse polylogarithmic penalty still needs a bound. Try to compare winners there with the actual two row maxima, tracking all replacement losses. This targets B2 directly.
+
+### Parent or child at the BS price
+
+The fixed BS selection now gives strictly improved rank gains at every fixed subdivision after at most one halving, preserving the same score margin. This bypasses near equality at the parent for rank comparisons only. Do not assume the child maximizes the selection functional. The remaining target is an upper estimate for a joining loss or a direct score bound. Further lower bounds for adaptive cover costs alone cannot establish (259).
+
+### Separate priority loss from exchange concentration
+
+The priority step now costs only the closed degree of each paid site. Even with all paid sites isolated, the exchange factor K^r prevents the adaptive budget from reaching s. Focus on the preselection site distribution in DX. Improving the priority rule alone cannot close this estimate.
+
+### Adaptive payments after repeated exchange
+
+Global site mass is nonincreasing without renormalization. The nearly quadratic family now survives arbitrary extra payments up to H_* and all mg global pairs, for the empty prescribed mask. The loss relative to s comes from local concentration and the priority deletion. Separate these two losses before seeking a constant fraction at the original cap. DW still gives a larger adaptive budget for a smaller support exponent.
+
+### Triple counts are large on one common representative choice
+
+Iterated endpoint exchange under triple B1 gives nearly quadratic supports at every prescribed index simultaneously for almost all admissible moduli. Stop treating a small raw count as an automatic consequence of separation. The next issue is adaptive masks. Control the exchange mass lost to modulus-dependent paid sites at the original cap or identify a genuinely different choice of representatives. Fixed masks and exponents alone do not resolve (259).
+
+### Midpoint matching and long runs
+
+Lengths four through six have unique consecutive triples. At nine and ten, midpoint matching leaves an error only for runs longer than k+4. Before refining that coefficient further, test whether genuine optimizers can support the requisite number of extendible triples. The unrestricted triple count remains the central gap.
+
+### Repeated site incidences
+
+Decreasing stride order gives the exact universal coefficient for primes and powers of two. For composite lengths compare the penalty for repeated incidences with the cost of the missing digit classes. Keep the principal target on the optimizer-specific size of V after subtracting the repetition penalty.
+
+### Digit deletion reaches the universal leading constant
+
+The digit argument removes the logarithmic loss, and an isolated progression attains the leading constant for arbitrary free sources. Focus on the optimizer-specific upper bound for V_p or on a saving forced by the absence of isolated progressions. For fixed k retain the explicit prime and endpoint count. Increasing k does not resolve the fixed-length gap.
+
+### Count distinct extendible triples before rounding
+
+Direct midpoint sampling replaces the factor k by a logarithmic factor. Count distinct physical triples across all odd subdivisions, retaining the ratio of consecutive to total triples. Distinguish the regime with many repeated triples, where sampling helps, from the regime of almost disjoint triple lists, where the number of maximal runs controls the bill. Neither count is yet small enough on genuine optimizers.
+
+### Joint stride test
+
+For k at least seven, the odd subdivisions of disjoint physical words compete for the same source pairs at strides T and T/3. Restrict R_T to pairs whose recovered physical triple extends to a full word at some eligible divisor. Determine whether the weighted test improves on the one-stride bound on actual optimizers. The seven-free example attains the local capacity, so any further saving needs more than the local triple count.
+
+### Cross-stride reuse and changes of height
+
+Odd lengths at least five now force two separate maximal source runs per physical run, with no repeated source site at fixed stride. Count repeated sites across strides, where the remaining loss occurs. For even lengths a same-height chain has at most k−2 runs. Bound height-changing contacts before summing that improvement.
+
+### Restrict the odd strides to participating columns
+
+Two columns are required per lifted run, and only a source run of maximum possible length can be used twice. For odd k the longer column is always singly used. Seek a bound on the number of participating long columns via optimizer exchanges at their missing extensions. Check for repeated extension sites across strides before charging them separately.
+
+### Count only compatible terminal progressions
+
+For k at least four the ordinary lift now requires at least (2−o(1))Mδg maximal runs of length at least floor(k/2) across positive source strides. Restrict these terminals to those whose forced interleaved column is present with the correct height. Test whether optimizer exchanges can bound that restricted count. The unrestricted terminal estimate alone leaves the contradiction open.
+
+### Period-three words and shorter ordinary progressions
+
+The sharp nonalternating area for at least fourteen gaps comes from period three. Count those words jointly over all tested heights by ordinary progressions with step three in the index sequence. A useful improvement would bound the subset of shorter progressions admitting both remaining columns in the same optimizer. The current count includes many that may have no extension.
+
+### Long-word phase costs
+
+The CM average has an explicit alternating coefficient and an asymptotically halved upper coefficient for the remaining words. Seek an upper bound on the latter contribution after a cheap original cover, exploiting shared source triples. Phase counts alone give a necessary inequality only.
+
+### Parity reservations at the score-selected length
+
+The two-direction constraint now holds at the smooth B1 length with fixed score excess. Random parity reservations leave the odd cover saturated, by a bounded-branching cover argument. A cheap repair must account for this robustness. The elementary integral threshold applies through six terms, while capped saturation holds for all fixed k.
+
+### Both pure directions with prescribed odd heights
+
+At P=2r the new offsets realize every odd multiplier up to 2r−1. Even after reserving all their pair payments and physical sites, both parity rows must still support large matchings at most base heights (all but a vanishing fraction). For triples the odd rounds exceed the demand computed from the selected rank gap. Seek an incompatibility using both directions on the same source.
+
+### Joint physical disjointness
+
+The rank comparison at every divisor yields simultaneous quotas by prime direction on one physical matching at each height, with no source pair repeated anywhere. An assigned word may vary in several directions. Compare this flexible assignment with the single-direction per-residue theorem, especially the mixed words that supply deficits in the latter.
+
+### All-k composite expansion using published density bounds
+
+Use the composite expansion to constrain a single maximum across every prime direction and residue group. The physical words are disjoint in each group and no source pair repeats globally. This avoids AG.2 at the smaller scale. To progress, compare the direction requirements jointly or show that a coordinated filling violates one of them. The total pair count alone is insufficient.
+
+### Pair-disjoint packings over many encoded lifts
+
+The two-sided rank maximum and AY labels force simultaneous high-volume packings across distinct prime multiples of one modulus. Pair multiplicity is bounded even across heights, thanks to source interpolation and recovery of the prime factor. Investigate upper bounds exploiting the encoded second differences. For general k track the separate density hypothesis, and distinguish the growing physical site capacity from original disjoint rounds.
+
+### Fixed list of periodic assignments
+
+Thirty-wise independent labels and the local priority rule retain a 7/6 margin above demand on every triple BF.3 height. The list has size polynomial in the period bound and is fixed before the optimizer. An upper obstruction can use the linear form of the labels, but priorities are only existential witnesses. This does not make exhaustive optimizer enumeration feasible.
+
+### Integral periodic packings above the original demand
+
+For triples the compatible conflicts form paths or long cycles. Sliding windows and a balanced greedy choice give simultaneous integral rounds of size asymptotic to at least delta times g divided by 36, without the computer-assisted matching constant. Seek an arithmetic obstruction for periodic images, retaining the surplus above demand and all heights.
+
+### Original demand in a single periodic image for triples
+
+On BF.3 one assignment now preserves full combined cost at every height under B1 failure. Equal-bit pairs have one possible center, opposite-bit pairs have at most two completions. Seek an obstruction to 2s locally disjoint surviving words at every height for all periods up to the stated bound. This is a fractional certificate, not an integral packing across heights.
+
+### Periodic choices cover both step ranges
+
+After repeated-site payments, the expected cost of choosing one copy per residue controls the full combined cost up to a constant depending only on k. A single period at most log-squared n preserves a fixed fraction of a full packing at nearly all heights. Investigate whether arithmetic restrictions in these periodic images bound the average cost, accounting for the loss factor and omitted heights.
+
+### Reverse contraction cover
+
+A logarithmic family catches every mixed step above h. At h=1 the remaining step is covered by adjacent pairs and for triples the union-cost test is exact. Control the union of payments shared across the selected bands. At larger heights examine steps at most h separately.
+
+### Adjacent residue classes
+
+Contracting one boundary modulo q confines all surviving progressions to the merged column after deleting unit defects. The new bound controls the sum of improvements from mixing adjacent columns and their occupancy differences. It is necessary for a cheap deletion. A useful reverse direction would need to account for unit defects lost under contraction.
+
+### One optimizer at every expansion factor
+
+Under A1 failure the maximum of a tilted rank gives a single length n with the exact upper bound g(y/n)^p at every shorter length and up through a polylogarithmic multiple of n. Use the external plateau and the required constant relative loss at the largest expansion together. The optimizer need not retain the score excess or the smooth divisibility of the other selection.
+
+### A rank obstruction with controlled shorter densities
+
+Failure forces dyadic parents with a next gap at least c/L and preceding density growth at most (1+c/L) per doubling on average back to every scale. This controls all progression partitions of every parent maximum, and transfers the mixed-energy packings for triples to rank obstructions. Seek a single cheaper mixed cover for these parents. Keep the smooth score selection separate since the new parents need not retain score excess.
+
+### Full B1 tests on a smaller smooth grid
+
+The grid of order J log J restores the full shorter-length comparisons, using a slope margin to absorb rounding down. All smooth divisors up to the stated cutoff still partition N exactly, even for the newly allowed lengths that do not divide M. Apply the original B1 arguments on this grid while keeping track of which score has been transferred.
+
+### Smooth lengths replace the preliminary dyadic rank hypothesis
+
+The new A1 selection retains fixed excess and exact equal subdivisions for every modulus up to a constant times log N, and for smooth moduli up to a polynomial in log N. Test compatibility of the resulting exact residue partitions on one optimizer. No unconditional halving hypothesis is needed for this reduction. The rounded comparisons have an asymptotic loss for larger divisors.
+
+### Two dyadic tests for A1
+
+It suffices to show vanishing dyadic relative joining loss without a rate everywhere, and the logarithmic rate only on dyadic lengths retaining a fixed score excess. The score comparison uses a binary split and a price correction. The selected dyadic lengths preserve all dyadic subdivisions, with general rounded subdivisions still unproved.
+
+### Reduce B2 to powers of two for every fixed k
+
+Binary carries give an all-length scaled limsup at most six times its dyadic counterpart. It now suffices for the joining route to bound the loss at exact powers of two. Use the equal halves and equal parity classes of a dyadic optimizer. A dyadic rank gap alone does not carry the original B1 score hypothesis.
+
+### Common steps on typical dyadic lengths
+
+Using two windows of dyadic rank increments gives many disjoint groups of three-term lists with a common step in each group, for all but a vanishing fraction of exponents. One may prescribe a divisor of the steps. A direct extension to exceptional B1 lengths would need local rank control there. Three-term groups do not imply longer lists.
+
+### Progressions inside the packed heights
+
+For triples, the average mixed energy of pairs of blocks controls the demand. Since the resulting height set exceeds the local triple-free rank, all but a vanishing fraction group into disjoint three-term progressions. Congruent heights can be imposed within each group. The step can vary. To extend this to the prescribed lists, a rank bound for three terms alone is insufficient.
+
+### Block energy and the demand scale
+
+The cross-block argument improves the odd packing size by the inverse normalized block energy, capped at $H/m$. Energy at most $Lm^4/H$ already supports order $g/L$ on unstructured heights in the dyadic regime. Examine whether high-energy blocks force a different joining strategy. This is a lower bound on packing, so it cannot establish (259) directly.
+
+### Overlap deletion and odd packings
+
+The energy argument preserves high midpoint counts after the BC.1 overlap deletion and gives simultaneous odd rounds of order $g^2/n$ on many heights at the dyadic lengths. The open gap is the distribution of local degrees at the larger demand in (259), including on prescribed lists. Further arbitrary deletions at that demand are not covered.
+
+### Uniform midpoint estimate fails before height-dependent deletions
+
+On infinitely many dyadic lengths every optimizer retains large average square-root sums on a small odd shift interval after any common negligible deletion. Do not assume a linear mean on raw shifts. The next question is whether removal of overlaps and odd defects at each height specifically suppresses the high counts, or whether B1 lengths have a different distribution.
+
+### Midpoint multiplicity after deleting heavily used centers
+
+The insertion tail bound now reduces the directional question in BC.3 to a linear bound on the sum of square roots of midpoint multiplicities. Try to obtain this on a common family of shifts, or identify a genuine optimizer violating it. The bound is sufficient and remains unproved.
+
+### Directional insertion and midpoint multiplicity
+
+The new insertion inequality strengthens BC.3 when the even representation count is linear. A cheap odd cover would leave almost all centers witnessed in both directions or force superlinear multiplicity along a subsequence with a positive directional deficit. Check whether common-source rotations constrain those high multiplicities before using a linear estimate.
+
+### Combined payments and full selections
+
+At pair multiplicity three the combined bound now saves at least one payment per three selected triples, up to rounding. Full selections still certify equality. Focus on an obstruction to simultaneous full selections in an optimizer, since any further comparison solely to packing size leaves that case intact.
+
 ### Five-thirds pair-cover bound
 
 The proof summary now gives a factor of $5/3$ for rational triples via three-coloring and matching. Next bound the actual packing number after preliminary payments at the demand in (259). A better conversion factor alone cannot rule out exceptional sequences.

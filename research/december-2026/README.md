@@ -4,6 +4,14 @@ Mangesh Raut · Research conducted with OpenAI Codex
 
 **The problem remains open.** For a fixed integer $k\ge 3$, how large can a subset of the first $N$ integers be if it contains no nonconstant arithmetic progression of length $k$? Write $r_k(N)$ for this maximum. We seek an independent formula whose ratio to the maximum tends to one.
 
+## Latest update on three-term progressions
+
+The [new argument](erdos142-binary-join/common_carry.md) constructs one nearly maximum progression-free set for any prescribed short list of odd multiples of a suitable prime. At each chosen height, the set has enough disjoint witnesses to force the full capped covering cost. The list can grow with the interval length. The construction uses a common modulus and changes the displacement at each step.
+
+This limits what a proof based on near-maximality alone can establish. The constructed set may depend on the list, its allowed size loss exceeds the B1 tolerance, and the list is shorter than the full range. **Inequality (259) for exact optimizers remains unresolved.** These are working results awaiting independent review.
+
+The [finite check](erdos142-binary-join/common_carry.py) records [773,970 identities](erdos142-binary-join/common_carry.log). It checks the transformation identities only. See the [proof summary](erdos142-offline/FINAL_SOLUTIONS_AND_PROOFS.md), [notebook](erdos142-offline/ERDOS_142.md) and [research plan](erdos142-offline/RESEARCH_PLAN.md).
+
 ## Pair covers and the remaining gap
 
 When each triple is a three-term arithmetic progression on rational labels, the [proof summary](erdos142-offline/FINAL_SOLUTIONS_AND_PROOFS.md) bounds the minimum number of pairs covering the triples by **5/3 times** the largest number of triples that share no pair. The proof colors progressions by a ternary digit of their centers and uses matching theory. Under the notebook’s local realization assumptions the factor becomes $5/3+o(1)$.
