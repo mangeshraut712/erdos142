@@ -1,0 +1,63 @@
+-- Height 1 minimum times eight 24 retain 0 1 2 4 5 7 9 11 12 14 15 16
+-- Height 2 minimum times eight 28 retain 0 1 2 4 5 7 9 11 14 15 16
+-- Height 3 minimum times eight 24 retain 0 1 2 4 5 7 9 11 12 14 15 16
+-- Height 4 minimum times eight 28 retain 0 1 2 4 5 7 11 12 14 15 16
+-- Height 5 minimum times eight 34 retain 0 1 2 4 7 9 11 12 14 16
+-- Height 6 minimum times eight 32 retain 0 1 2 4 5 7 9 11 12 14 15 16
+-- Height 7 minimum times eight 22 retain 0 1 2 4 5 7 9 12 14 15 16
+-- Height 8 minimum times eight 28 retain 0 1 2 4 5 7 9 11 12 15 16
+-- Height 9 minimum times eight 32 retain 1 2 4 5 7 9 11 12 14 15
+-- Height 10 minimum times eight 16 retain 0 1 2 4 5 7 9 11 12 14 15 16
+-- Height 11 minimum times eight 16 retain 0 1 2 4 5 7 9 11 12 14 15 16
+-- Height 12 minimum times eight 22 retain 0 1 2 4 5 7 9 11 12 14 16
+-- Height 13 minimum times eight 32 retain 0 1 2 4 5 7 9 11 14 15 16
+-- Height 14 minimum times eight 16 retain 0 1 2 4 5 7 9 11 14 15 16
+-- Height 15 minimum times eight 8 retain 0 1 2 4 5 7 9 11 12 14 15 16
+-- Height 16 minimum times eight 30 retain 0 1 2 4 5 7 9 11 12 15 16
+src/Lib.antt: 0 declaration(s) admitted, 0 rejected, 0 with holes
+src/Rows.antt: 36 declaration(s) admitted, 0 rejected, 0 with holes
+antt-project.json: library `erdos`: 2 module(s), 36 declaration(s) admitted, 0 not, with 1 module(s) of its dependencies (1 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 72 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 2 module(s), 36 declaration(s) admitted, 0 not, in 0.16 s
+src/Rows.antt: note: this answer rests on 1 native extension(s) enabled (--allow-native-ext, or the project file) (`antt report` has more, under `trust`)
+src/Rows.antt: note: a native extension is enabled, and `antt check` uses none in a core file: this print may not check by itself
+kernel: new
+checked: 109 items
+native extensions enabled: nat; items that took an answer from native code: 72
+passed
+cc899a857b9eb5a308eabccce31ca65142360f6887b0577656a36e344ef9db70  src/Rows.antt
+ced58dbe05d565be2f09e520408c34948545562e62532fc566afdff4275333be  Unique.core.antt
+unique src/Rows.antt:50:4: TypeMismatch: in `unique`: as printed, the two types differ only where one has `(u3 +
+optimal src/Rows.antt:124:851: TacticRefused: in `optimal`: `omega`: the goal does not follow from what it read. 
+strictGap src/Rows.antt:130:47: TacticRefused: in `strictGap`: `omega`: the goal does not follow from what it read.
+minimum1 src/Rows.antt:149:4: TacticRefused: in `minimum1`: under `only` the hypotheses are just those that the go
+witness1 src/Rows.antt:164:212: TacticRefused: in `witness1`: `omega`: the goal does not follow from what it read.
+minimum2 src/Rows.antt:185:4: TacticRefused: in `minimum2`: under `only` the hypotheses are just those that the go
+witness2 src/Rows.antt:202:252: TacticRefused: in `witness2`: `omega`: the goal does not follow from what it read.
+minimum3 src/Rows.antt:221:4: TacticRefused: in `minimum3`: under `only` the hypotheses are just those that the go
+witness3 src/Rows.antt:236:212: TacticRefused: in `witness3`: `omega`: the goal does not follow from what it read.
+minimum4 src/Rows.antt:256:4: TacticRefused: in `minimum4`: under `only` the hypotheses are just those that the go
+witness4 src/Rows.antt:272:232: TacticRefused: in `witness4`: `omega`: the goal does not follow from what it read.
+minimum5 src/Rows.antt:292:4: TacticRefused: in `minimum5`: under `only` the hypotheses are just those that the go
+witness5 src/Rows.antt:308:232: TacticRefused: in `witness5`: `omega`: the goal does not follow from what it read.
+minimum6 src/Rows.antt:330:4: TacticRefused: in `minimum6`: under `only` the hypotheses are just those that the go
+witness6 src/Rows.antt:348:272: TacticRefused: in `witness6`: `omega`: the goal does not follow from what it read.
+minimum7 src/Rows.antt:365:4: TacticRefused: in `minimum7`: under `only` the hypotheses are just those that the go
+witness7 src/Rows.antt:378:173: TacticRefused: in `witness7`: `omega`: the goal does not follow from what it read.
+minimum8 src/Rows.antt:401:4: TacticRefused: in `minimum8`: under `only` the hypotheses are just those that the go
+witness8 src/Rows.antt:420:292: TacticRefused: in `witness8`: `omega`: the goal does not follow from what it read.
+minimum9 src/Rows.antt:443:4: TacticRefused: in `minimum9`: under `only` the hypotheses are just those that the go
+witness9 src/Rows.antt:462:292: TacticRefused: in `witness9`: `omega`: the goal does not follow from what it read.
+minimum10 src/Rows.antt:478:4: TacticRefused: in `minimum10`: under `only` the hypotheses are just those that the g
+witness10 src/Rows.antt:490:155: TacticRefused: in `witness10`: `omega`: the goal does not follow from what it read
+minimum11 src/Rows.antt:506:4: TacticRefused: in `minimum11`: under `only` the hypotheses are just those that the g
+witness11 src/Rows.antt:518:155: TacticRefused: in `witness11`: `omega`: the goal does not follow from what it read
+minimum12 src/Rows.antt:535:4: TacticRefused: in `minimum12`: under `only` the hypotheses are just those that the g
+witness12 src/Rows.antt:548:174: TacticRefused: in `witness12`: `omega`: the goal does not follow from what it read
+minimum13 src/Rows.antt:570:4: TacticRefused: in `minimum13`: under `only` the hypotheses are just those that the g
+witness13 src/Rows.antt:588:273: TacticRefused: in `witness13`: `omega`: the goal does not follow from what it read
+minimum14 src/Rows.antt:604:4: TacticRefused: in `minimum14`: under `only` the hypotheses are just those that the g
+witness14 src/Rows.antt:616:155: TacticRefused: in `witness14`: `omega`: the goal does not follow from what it read
+minimum15 src/Rows.antt:628:4: TacticRefused: in `minimum15`: under `only` the hypotheses are just those that the g
+witness15 src/Rows.antt:636:79: TacticRefused: in `witness15`: `omega`: the goal does not follow from what it read.
+minimum16 src/Rows.antt:659:4: TacticRefused: in `minimum16`: under `only` the hypotheses are just those that the g
+witness16 src/Rows.antt:678:293: TacticRefused: in `witness16`: `omega`: the goal does not follow from what it read

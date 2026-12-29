@@ -1,0 +1,3468 @@
+# Erdős #142 · Findings toward an asymptotic formula
+
+**Mangesh Raut · Research through 26 December 2026 · Open · Resumed**
+
+[Solution and proof status](FINAL_SOLUTIONS_AND_PROOFS.md) · [Research plan and public sources](RESEARCH_PLAN.md)
+
+**26 December review.** AG transfers a published quantitative upper bound to the score under an explicit hypothesis. A1 remains open. AH proves the two-piece rate outside a quantified exceptional set of dyadic blocks. AI sharpens the block count to $O_{k,\delta}(\sqrt J\log J)$ for genuine fixed score excess. The numerical model in AI.2 attains this order without actual site sets. AF can exclude candidate repairs but cannot supply the cheap grid needed by Y.6.
+
+This is the working record for the interval problem. Keep future findings here. The original proofs, programs and logs are recoverable from the local snapshot described in [Evidence and recovery](#evidence-and-recovery). The labels A1–D5 retain their meanings from the earlier proof map.
+
+**Target.** In $[N]=\{0,\ldots,N-1\}$ let $r_k(N)$ be the maximum size of a set containing no nonconstant arithmetic progression of length $k$. Such sets are called free. For each fixed $k\ge3$ seek an independently specified $f_k$ satisfying
+
+$$
+\frac{r_k(N)}{f_k(N)}\longrightarrow 1\qquad\text{as }N\to\infty\text{ through all integers}.
+$$
+
+Write $\rho_k(N)=r_k(N)/N$ and $E_k(N)=-\log\rho_k(N)$. Logs are natural unless marked. The equivalent precision requirement for predicting $E_k$ is additive $o(1)$. A constant additive error of one can change the predicted size by a factor of $e$.
+
+## What would finish the proof
+
+| Step | What we have | What is still needed |
+|---|---|---|
+| [A. An estimator](#a-the-estimator) | A finite comparison and an algorithm for approximating the optimum. | Prove A1, a uniform bound on the score of sets with progressions. A2 and A3 then give the desired formula. |
+| [B. Exceptional lengths](#b-exceptional-lengths) | Failure of A1 forces a quantitative gain in density on every fixed subdivision of selected intervals. | B2 would contradict that gain. The rate and the choice of interval both matter. |
+| [C. Rows for triples](#c-rows-for-triples) | At the original prime the desired rank comparison separates into two nonnegative errors. | Control both errors on the same primes. Then connect the comparison to a contradiction. This route treats $k=3$ only. |
+| [D. Signed defects](#d-signed-defects) | One coordinated construction bounds one of those errors. Low cost forces rigid local behavior. | A useful pair must work at the required length and dilation. The failed-witness test (24) always gives zero. |
+| [I. Arithmetic supersaturation](#i-arithmetic-supersaturation-without-smoothness) | At the original price, every optimizer supports large families of modular progressions for many shorter periods. | Use the excess above the free maximum to force ordinary progressions. The affine improvement test in I.3 fails below that maximum. |
+| [J. Counting ordinary progressions](#j-what-25-implies-about-ordinary-progressions) | (29) converts the fold cost to a lower bound. For triples, (31) blocks the exact low-cost test except on at most $126m$ periods. | Use the full ordinary edge set of the true optimizer. Above-rank examples limit both the cut and rank arguments. |
+| [K. Ordinary completions](#k-reconstructing-ordinary-completions-from-free-subsets) | Every original optimizer admits simultaneous tests on disjoint free samples in (34) and (37). A perturbed optimizer gives (35). | Prove (36) with the ordinary-count check. Linear tests alone can predict twice the true rank for triples. |
+| [L. From hits to rank](#l-from-simultaneous-hits-to-a-rank-bound) | Coordinated lists on a genuine optimizer recover all edges. A fractional cover and a graph give (39). The rank gain (42) excludes a common-spacing obstruction for triples. | Obtain the cover with small total rounding cost, or exploit the residual matching in (41). The fractional cost alone fails. |
+| [M. Joint deletion costs](#m-joint-deletion-costs-on-one-optimizer) | (46) and (51) combine a fractional price with weighted contradictions. M.8 forces disjoint progressions or repeated families of short odd cycles under a cheap cover. | Find the cheap cover and rule out both alternatives using global optimality. The isomorphic graphs in M.6 have different repair costs. |
+| [N. Testing all sizes](#n-a-change-of-price-and-a-test-at-every-cardinality) | A1 failure would force (57), a lower bound at every size on the same interval, at a selected real price. Cheap fractional deletion then requires large exterior surplus. | Control the average degree in N.12. A subpolynomial price alone fails for triples by (75). |
+| [O. Complementary exchanges](#o-complementary-exchanges-at-a-single-price) | Two optimizers yield a signed cut inequality. Most nearby translates give disjoint copies with a repair bound (79). | Find a cut that splits many old triples with few new triples after degree capping. The direct real quadratic bound fails. |
+| [P. Counting optimizers](#p-counting-entire-families-at-a-supporting-price) | Under (57) the log count of genuine optimizers is $O_k(d)$. Formula (80) includes score slack. | P.6 and P.8 rule out using pair counts and vanishing density alone. The added edges in P.8 are artificial. |
+| [Q. Residue rows](#q-ordinary-progressions-across-residue-rows) | Conditional residue counts at every position of an ordinary edge are nearly uniform for most coprime tests. | The marginals in (89) alone lose the total incidence count. |
+| [R. Signed defects](#r-signed-defects-with-a-prescribed-spacing) | Moving many copies forces a large packing (94) even after imposing the spacing congruence (93). | Rule out these simultaneous packings for an optimizer in the N.12 range. |
+| [S. Repair cost](#s-testing-the-slope-directly-by-quadratic-row-shifts) | The exact slack in a repaired image is (99). | Find one cheap repair at the original price. |
+| [T. A single magnitude](#t-a-single-error-magnitude-at-the-original-price) | The exact average (100) reduces a sufficient test for triples to both signs at one magnitude. | A cheap magnitude must also pass the row enlargement test (102b). |
+| [U. Simultaneous shifts](#u-compatibility-across-ordinary-progressions) | Breaking a fixed fraction of old triples changes quadratically many formerly empty residue equations for typical large primes. | Control how many of the changed equations actually produce triples. |
+| [V. Price one](#v-a-separate-necessary-test-at-price-one) | A positive proportion of disjoint triples in a price-one optimizer would refute A1. At most two occur through 128. | No asymptotic bound or counterexample family follows. |
+| [W. Arbitrary heights](#w-the-slope-test-at-almost-every-integer-height) | For almost every height, (108) credits every old progression removed and omits all signed words using an old pair. | Beat the cost threshold on a fixed positive fraction of heights. |
+| [X. Choosing lengths](#x-selecting-lengths-that-resist-concentration-in-residue-classes) | A1 failure permits the simultaneous score gaps (110). Affordable repairs must retain the exterior mass in (112). | Use this restriction in the cost test on the same optimizer. |
+| [Y. Short heights](#y-lowering-the-height-range-to-the-price-scale) | Every progression of heights satisfying (118) has a fixed fraction resisting cheap repairs. | Find just one progression on which every height admits a saving, or use the prime variant of Y.6. |
+| [Z. Composite moduli](#z-simultaneous-residue-restrictions-for-composite-moduli) | At almost every modulus, (120) bounds the sites in any collection of at most $s_p$ classes. The lower bound survives deleting many such collections. | Control the signed words that remain after (123). |
+| [AA. Constructing repairs](#aa-constructing-repairs-and-eliminating-grids-with-doubles) | For triples, (125) rules out a whole cheap grid with many doubles. (127)–(129) give constructive tests and genuine finite repairs. | Find a grid that avoids this obstruction. |
+| [AB. Shortening](#ab-what-a-cheap-height-would-force-after-shortening-the-interval) | A cheap height forces the arc test (132) and, for eligible moduli, mass in every class. | Control the sites inside classes, on the same selected interval. |
+| [AC. Matching ordinary data](#ac-equal-ordinary-progressions-with-opposite-repair-costs) | Actual integer sets with the same old edges and residue counts can have opposite bills throughout a grid. | Both fail outside insertion. Use full optimality. |
+| [AD. Removing a row](#ad-constructing-a-repair-by-deleting-a-row) | A one-site repair works in a seven-term example before screening. Cheap heights force approximate uniformity at exact divisors by (137). | Find a repair inside the occupied rows. |
+| [AE. Local degrees](#ae-local-degrees-at-twice-a-cheap-height) | For triples, (139) forces many screened incidences of each orientation at $2t$ near almost every site at a cheap height with small overlap. | Force a deficiency in one orientation on a positive fraction of sites. |
+| [AF. All divisors](#af-a-row-construction-for-every-divisor) | (137) holds at every divisor. For triples, (142) forces the same partner pairs to work simultaneously for divisors up to any $Q=o(D)$. | Bound the number of these pairs in the same residue class on the original optimizer. |
+| [AG. Absolute bounds](#ag-transferring-an-absolute-bound-to-the-score) | (146) transfers rank estimates to the score. The quantitative input in AG.2 yields (147). | Compare with the actual rank at the same length to relative error $o(1)$. |
+| [AH. Joining two pieces](#ah-the-exact-cost-of-joining-two-free-pieces) | The exact minimum is (148). The construction in (151) achieves the target rate uniformly on most dyadic blocks. | Exclude concentration of B1 selected lengths in the exceptional blocks of AH.4. |
+| [AI. Score excess by block](#ai-counting-blocks-with-genuine-score-excess) | (155) confines all fixed excesses to $O_{k,\delta}(\sqrt J\log J)$ blocks. This order is sharp for the stated numerical tests. | Find a constraint involving common site assignments that rules out the surviving clusters. |
+| [Other routes](#other-routes) | Counting, matching, separation, templates and analytic bounds offer different partial conclusions. | Each has a separate missing implication. None currently supplies the all-length estimate. |
+
+**Direct route to the goal.** Prove B2 on the selected sequences of B1. This would give A1 without any assumption about prime-row optimizers. A proof for triples would settle this route only for triples. An example with persistent excess would refute A1 while leaving the original problem open.
+
+**Reading the evidence.** A written result is a claim with a derivation in the notebook. A finite check covers its stated cases. A formal check covers the encoded statement under its stated assumptions. An obstruction rules out the specified inference only. No outside review or complete formal proof of #142 is claimed.
+
+**Where the latest argument stops.** N.12 asks whether the average degree of a genuine optimizer is $o(v/\log H)$ under the supporting power (57). A failure would force costly repairs on a fixed fraction of **every sufficiently long arithmetic progression of heights** in (118). For triples, a height $t$ measures the error $|x+z-2y|=t$. Deleting $Z$ costs $v|Z|$ minus the number of ordinary triples it destroys. Add half the count of surviving signed triples, skipping any that use a pair lying on an original ordinary triple. Endpoints are unordered. On a failure sequence, (108) forces this total to be at least $(\log 2-o(1))e$ at almost every height, where $e$ counts the ordinary triples.
+
+**Latest local test.** For triples at a cheap height with small overlap, AF.3 forces more than $v\exp(\sqrt D)$ incidences in each orientation at almost every retained site. For each site and orientation the same partner pairs work modulo all divisors of $t$ up to any $Q=o(D)$. The test also applies when $2t$ lies outside the proposed grid.
+
+**Latest construction test.** For triples, (125) rules out grids containing a positive fraction of pairs $t,2t$. Almost every such pair costs at least $(1/2-o(1))vm$ in total. For general $k$, shortening the interval gives a necessary distribution test in (132) after a separate selection. At each cheap height, (137) controls the full residue law at all its divisors by AF.1. All 462 initially expensive cubic cases in AD.4 resist every screened repair in their price intervals. The limiting problem remains open.
+
+**One sufficient next step.** On the same optimizer, find an arithmetic progression as in Y.6 where every height admits a repair saving a fixed fraction of $e$ below the threshold. The deletions may vary by height. The threshold for general $k$ is $e\log(k-1)$ with the weights in (108). Alternatively, save on a positive fraction of the prime multiples in Y.6. Z.4 allows deletion of many collections of residue classes at negligible cost. W.5 explains why a finite version can fail even for a unique optimizer. Neither saving has been proved.
+
+## A. The estimator
+
+### A1 · The missing score bound
+
+Let $e_k(B)$ count increasing $k$-term progressions in $B$ once. Put
+
+$$
+b=\lceil\log_2(2N)\rceil,\quad g=b^4,\quad G=g^{k-1},\quad H=2^kG,\qquad
+C_v(N)=\max_{B\subseteq[N]}\bigl(|B|-e_k(B)/v\bigr).
+$$
+
+Write $r=r_k(N)$ in this section. We always have $C_H\ge r$. The open target is to exclude $C_H\ge(1+\delta)r$ on any unbounded sequence for fixed $\delta>0$. Equivalently, the normalized minimum number of progressions must satisfy
+
+$$
+\liminf_{N\to\infty}
+\min_{|B|=\lceil(1+\eta)r\rceil}\frac{e_k(B)}{rG}
+\ \ge\ 2^k\eta \qquad (0<\eta\le1\text{ fixed}).
+$$
+
+The ceiling applies after multiplication. The forward implication follows from $e_k(B)\ge H(|B|-C_H)$. The reverse uses a fixed excess grid and sampling larger sets down to the required sizes. At $k=3$ the target coefficient is $8\eta$ at scale $r_3(N)b^8$. Divergence of the left side would be stronger than required. The equivalence of the criteria leaves their truth open.
+
+### A2 · A finite comparison we can reuse
+
+For $z_x\ge0$ put $s(z)=\sum_xz_x$, $Q(z)=\sum_x z_x(1-z_x)$ and $\mathcal P(z)=\sum_F\prod_{x\in F}z_x$, where $F$ runs over progressions. Define
+
+$$
+D_G=\max\{s(z):\mathcal P(z)\le GQ(z)\}.
+$$
+
+Coordinates may exceed one. A maximum free set gives a feasible indicator. Independently keep site $x$ with probability $\min(1,2z_x)$. Its probability is at least $2z_x-z_x^2$. Expected size is at least $s+Q$, while the expected progression penalty at price $H$ is at most $2^k\mathcal P/H\le Q$. Some outcome scores at least $s$. Hence
+
+$$
+r\le D_G\le C_H.
+$$
+
+This comparison also works on finite uniform hypergraphs. That generality applies to the comparison alone. The missing gain in A1 needs arithmetic information.
+
+### A3 · From the comparison to a computable answer
+
+The short-list algorithm enumerates sparse records, candidate supports and a rational derivative grid. For a trial $w$ set $R(w)=\sum w_x^2+\mathcal P(w)/G$. When $s(w)>0$ scale it by $\min(1,s(w)/R(w))$. The resulting vector is feasible by homogeneity. Retain the best feasible mass $Z_g$. The written approximation theorem gives, with $L=\lceil\log_2(2g)\rceil$,
+
+$$
+(1-L^{-1+o(1)})D_G\le Z_g\le D_G.
+$$
+
+The approximation uses no unknown rank as input. Its stated work bound, up to polynomial factors in input length, is $\exp(O_k(D_G L^{18}/g))$. The finite optimum $D_G$ already specifies a candidate independent of $r_k(N)$. Its computational version is $f_k(N)=Z_g([N])$. **If A1 holds**, A2 squeezes $D_G/r$ to one and A3 gives $Z_g/r\to1$. The construction and approximation theorem are written proofs. Finite Lean results cover parts of the comparison and reduction.
+
+A second short-list statistic in `product17` approximates $C_H$ itself to relative error $o(1)$ in the written argument. For that statistic A1 is the exact remaining comparison. A small error in replacing a dependent distribution by a product optimum still leaves the size of that optimum unresolved.
+
+**Proof sources.** `BRIDGE_LEDGER.md`, `CRITICAL_SCORE.tex`, `QUADRATIC_TEST.tex`, `SAMPLE_OPTIMIZER.tex`, `UNWEIGHTED_PROFILE.tex`, `lean/FlatBridge.lean`, `lean/FlatProfile.lean`, `product17/note.tex`. Source names without a project path are relative to `research/continuation/` in the snapshot.
+
+## B. Exceptional lengths
+
+### B1 · Consequences of persistent excess
+
+Assume $C_{H(M_0)}(M_0)\ge a r_k(M_0)$ for fixed $a>1$ along unbounded $M_0$. The following is a written reduction with a separate calculation of the mixed-prime estimate.
+
+1. **Mix prime strides.** With $c=21/13$, for $M_0/n\ge cH(M_0)\log M_0$ one has $C_{H(M_0)}(M_0)\le(1+o(1))(M_0/n)r_k(n)$. Partition the interval into slots with different prime strides. Charge an edge according to its first point. This avoids assuming that an average of shorter ranks is small.
+2. **Choose one length for many tests.** Put $T=cH(M_0)\log M_0$. For $n\le M_0/T$ the density is at least $B\rho_k(M_0)$ with $B=a-o(1)$. Let $\sigma=\log B/(2\log T)$ and $K\sim\log\log M_0$. Minimize $\rho_k(l)l^\sigma$ over $M_0/T<l\le M_0$ with either $l\le M_0/K$ or $l=\lceil M_0/i\rceil$ for an integer $i\ge1$. Call the minimizer $N$. The rounded family is closed under further rounded subdivisions.
+3. **Keep the excess.** The selection gives $C_{H(N)}(N)/r_k(N)\ge\sqrt a-o(1)$. Simultaneously $\rho_k(n)/\rho_k(N)\ge\min(N/n,T)^\sigma$ for $n\le N/K$ and every $n=\lceil N/j\rceil$. In particular for each fixed integer $j\ge2$,
+
+$$
+\liminf_{N\to\infty}(\log\log N)
+\log\frac{\rho_k(\lceil N/j\rceil)}{\rho_k(N)}
+\ \ge\ \frac{\log a\,\log j}{2(4k-3)}>0
+$$
+
+along these selected lengths. The factor for triples is $\log a\,\log j/18$. The selection can move the starting length.
+
+### B2 · A precise sufficient contradiction
+
+For example, show that every unbounded sequence retaining a fixed score excess contains a subsequence on which
+
+$$
+\log \frac{\rho_k(\lceil N/2\rceil)}{\rho_k(N)}
+\le o(1/\log\log N).
+$$
+
+This contradicts B1 at $j=2$. One other fixed integer $j\ge2$ would also suffice. The stronger simultaneous estimate in step 3 even permits choosing a subdivision separately at each selected length. A qualitative statement that the loss tends to zero allows the rate in B1.
+
+**Tests of the hypotheses.** Numerical rank profiles in `slope18/model.md` satisfy strong scalar comparisons while keeping exceptional losses. They do not realize actual progression-free sets. At $N=50$, actual triple-free ranks satisfy simultaneous gains at all shorter lengths with best exponent about $0.2435292$. They also have simultaneous gains infinitely often at a weaker order $(\log N)^{-8/9}$ in the recorded argument. Neither observation has both persistent score excess and the required asymptotic rate.
+
+### B3 · Another selection with different quantifiers
+
+Price transfer selects a length retaining excess with a simultaneous density gain bounded away from zero for every $n\le N/(\log N)^{1+\epsilon}$, for each fixed $\epsilon>0$. The shift in log length from $M_0$ is $O_k((\log\log M_0)^4)$. This can test an upper bound covering a range of shorter lengths. There is no proof that the first price contact and the minimizer in B1 occur at the same length.
+
+**Proof sources.** `pair18/README.md`, `pair18/REVIEW.md`, `pair18/transport.md`, `slope18/README.md`, `slope18/model.md`, `rows19/README.md`, `SCALE_CONTACT.tex`.
+
+## C. Rows for triples
+
+Here and in D take $k=3$, $m=r_3(N)$, $X=\log N$, $U=\lfloor X^{10}\rfloor$ and a prime $X^{11}\le p\le X^{12}$. Put $n=\lfloor N/p\rfloor$, $r=r_3(n)$, $V=p/U$. For the residue rows $I_i$ of $[N]$ define
+
+$$
+R=R(p)=\sum_{i=0}^{p-1}r_3(|I_i|),\qquad
+pr\le R\le pr+p,\qquad m\le R\le mX^{o(1)}.
+$$
+
+Use “typical primes” to mean all but a vanishing fraction of the primes in this range. When applying B1 at a selected length, choose a fixed excess factor strictly below the guaranteed limiting factor.
+
+### C1 · Exactly what the rank comparison requires
+
+Assume $C_H(N)\ge a m$ with fixed $a>1$. Let $t$ be the first integer price reaching $am$, $s$ the size of a chosen optimizer there, and $y$ the largest unrestricted optimizer size at $U$. Then $am\le s<3am$ and $s\le y$. Write $D_p(v)$ for the maximum score at price $v$ subject to every residue row being free. Cross-row triples are still charged.
+
+Take $v_j=2^j U$, stopping at the first $J$ with $v_J\ge Xm^2/N$. For any row-free maximizers $B_j$ set $F_j=D_p(v_j)$, $E_j=e_3(B_j)/v_j$ and $P=\sum_{j=0}^J E_j$. Comparing each pair of neighboring optimizers at both prices gives
+
+$$
+E_j/2\le F_{j+1}-F_j\le E_{j+1},\qquad
+F_J-F_0\le P\le2(R-F_0).
+$$
+
+Thinning and independently shifting actual row maxima bounds the late-price deficit. At this endpoint $R-F_J=o(m)$. On typical primes the original rank question is equivalent to
+
+$$
+R=s+o(m)\quad\Longleftrightarrow\quad (y-s)+P=o(m).
+$$
+
+For the shorter schedule ending at $v_J\ge f m^2/N$, $f\to\infty$, $f\le X$, the recorded comparison uses $\min(R,\lceil4a\rceil m)$. This suffices to detect a fixed gap since $s<3am$. The two terms are nonnegative. A stable optimizer size or a cheap single price alone is insufficient. Even the full comparison would still need a further implication to B2 or A1.
+
+**Switches without nesting.** At length 16, maximizing sets at arbitrarily close prices need not nest. For optimizers $A,B$ at $u\le v$, designate one opposing pair in each edge of $A\cup B$ meeting both differences. Switch any union of components of this pair graph to get $A',B'$. With $h=|A'|-|A|$,
+
+$$
+uh\le e_k(A')-e_k(A)\le e_k(B)-e_k(B')\le vh.
+$$
+
+The middle slack counts split edges. At a tie the hybrids are optimal. The ten-site example prevents discarding the split term at distinct prices.
+
+### C2 · A coordinated construction that would control the penalty
+
+Let $M$ be the square of the least power of five at least $X^3$. Take a positive integer $q\le X^C$ for fixed $C$, coprime to $p$. For a free row $A\subseteq[n-6qM]$ put $u_i=i^2\bmod M$ and form
+
+$$
+B=\{px+q(i+5pu_i):x\in A,\ 0\le i<p\}.
+$$
+
+The row labels are distinct modulo $p$. For $i<l$ let $j$ be their midpoint modulo $p$. Count the pairs at offset $h$ by $w_h$, where
+
+$$
+h=(i+l-2j)/p+5(u_i+u_l-2u_j).
+$$
+
+Use ordered triples, **including repeated sources**, in $T_A(d)=\#\{(x,y,z)\in A^3:x+z-2y=d\}$. For $d>0$ set $S_A(d)=T_A(d)+T_A(-d)$. The integer identity and the cost are
+
+$$
+e_3(B)=\sum_h w_h T_A(-qh),\qquad W_p(A,q)=\sum_{h\ne0}w_h T_A(-qh).
+$$
+
+The zero offset contributes $w_0|A|$ with $w_0\le p^2/\sqrt M$. Every row-free trial gives $P\le2(R-|B|)+2e_3(B)/U$. Thus when $R-p|A|=o(m)$,
+
+$$
+P\le 2W_p(A,q)/U+o(m).
+$$
+
+**Direction matters.** A pair with $W_p(A,q)=o(Um)$ on typical primes would settle the penalty term of C1. High cost for every such pair would exclude this particular construction. It cannot lower-bound the optimum penalty. A relative deficit $o(r)$ may also be too large when the required deficit is $o(m/p)$.
+
+### C3 · A different way to control the same penalty
+
+At the longer endpoint in C1, $P=o(m)$ is equivalent to the existence of jointly sampled free rows of common distribution on $[n]$ with expected total deficit $o(m)$ from $R$ and expected cross-row count $o(Um)$. A single random translation followed by clipping equalizes the full row distributions with score loss at most $R/Z+pZ=o(m)$ for $Z=\lceil X\rceil$.
+
+Independently resampling identically distributed rows gives expected score at most $o(m)$ at $U$. Common translation can retain at least $m-o(m)$. Even pairwise independence does not determine triple probabilities. For independent uniform $a,b\bmod p$, choosing the single coordinate $2((a+bi+i^2)\bmod p)$ in each row of length $2p-1$ gives pairwise independent rows and a free union. This toy example has no near-maximum guarantee.
+
+### C4 · What simultaneous replacements must overcome
+
+- For actual maxima, charging the size shortfall plus the minimum repair can reproduce the original deficiency exactly. At $N=50$ the row $5\bmod11$ shows that insisting on a maximum replacement can cost more.
+- At length 18, after two common deletions all three pairs of changes reach the maximum. Doing all three creates $(11,14,17)$. With $d$ common deletions and no pair conflict, the recorded upper bound on total individually feasible gain is $d\exp(O(\sqrt{\log(2d)}))$ for $d\ge1$. A constant multiple of $d$ fails when large deletions are allowed.
+- Under score excess, for every maximum and typical primes, proposals from the translated optimizer force at least $m/3-o(m)$ site-disjoint mixed triples before deletion. After $o(m)$ deletions on both sides, if single-proposal conflicts are $O(tm)$, at least $(1-o(1))tm$ two-proposal conflicts remain. The length-eight test blocks a stronger coefficient.
+- Refining parent rows gives size deficit at most $1/\log\log N$ relative to each row maximum while retaining the stated conflict control on almost all rows. The stride becomes a product of primes. Transferring this to the original $p$ is open. Near equality in size also gives no automatic extension to a maximum.
+
+**Proof sources.** `response19/README.md` (3), `couple19/README.md` (1)–(7), `signed19/README.md`, `nesting18/README.md`, `switch18/README.md`, `rows19/README.md`, `batch19/README.md`, `stress19/README.md`, `close19/README.md`.
+
+## D. Signed defects
+
+### D1 · Costs at the original dilation
+
+With the margin in C2, every integer $2\le D\le\sqrt M/25$ satisfies
+
+$$
+D|A|-r_3(Dn)\ll D^2 W_p(A,q)/p^2.
+$$
+
+For a row on all of $[n]$, add $6DqM$ to the upper bound by trimming. No coprimality between $D$ and $10q$ is needed in this range. The earlier coprime bound extends to $\sqrt M/5$. With only the terms of zero carry $(i+l-2j)/p=0$, the corresponding estimate holds for $D\le\sqrt M/125$ prime to five, including even $D$.
+
+- **Same length.** At $D=2,3$, a fixed positive value of $1-r_3(Dn)/(Dr)$ forces $W_p(A,q)\gg p^2r$ for every row of size $(1-o(1))r$. This rules out C2 there. The record also obtains a simultaneous cost bound $\gg X^{1/9}Um$ on a collection of row lengths of harmonic mass $\gg(\log T)^{1/9}$ through $T$ for deficit at most $cr/(\log n)^{8/9}$, using a cited density-decay input.
+- **Possibly later length.** If $\rho_3(n)\ge(1+\delta)\rho_3(N)$ for fixed $\delta>0$, the window theorem forces high cost at $n$ or throughout a later interval whose endpoint ratio is $(1+o(1))V^{1-\epsilon}$ for fixed $0<\epsilon<1$. The later interval can begin at or beyond $nV^{\epsilon/4}$. The original length is essential to C2.
+- **Different dilation.** Near maximum, $W_p(A,q)+W_p(A,2q)\gg p^2r$. A stronger result with ordinary midpoints says that low ordinary cost at $q$ forces ordinary cost $\gg p^2r\log\log N$ at $2q$ on every subset of fixed positive relative rank. Neither estimate forces the original cost to be large.
+
+### D2 · Residues, positions and enlargement
+
+Write $W=W_p(A,q)$. In the central range $0<|h|\le M$ the weight comparison gives $\sum_h\omega(h)T_A(qh)\ll MW/p^2$, with
+
+$$
+\omega(h)=
+\begin{cases}
+1 & h\equiv\pm1\pmod5,\\
+2\cdot5^u & h=5^{2u+1}v,\quad v\equiv\pm2\pmod5,\quad u\ge0,\\
+0 & \text{otherwise}.
+\end{cases}
+$$
+
+Call a size $h$ uncharged when $\omega(h)=0$. The following tests constrain a proposed row and isolate why simpler tests stalled.
+
+**Residues and local exchanges.** A favorable dilation must absorb certain small discrepant prime factors. The refined test works even for even moduli, powers of five and divisors of $q$. For each residue modulo $d$ partition into intervals of length at least $n/L$. In a cell $C=(i,I)$ put $w_C=|I|/(dn)$ and let $A_C$ be the old sites. For $K^3L\max(d^2,X^{1/4})\ll V$, the specified menus in `refine21` allow up to $K$ proposals per site at a prescribed spacing. If $R-p|A|=o(m)$ and $W=o(Um)$, the cell maxima $c_C$ satisfy
+
+$$
+\sum_C\bigl||A_C|-rw_C\bigr|=o(m/p),\qquad
+\sum_C(c_C-|A_C|)=o(m/p).
+$$
+
+The Fourier test leaves moving frequencies in permitted rational neighborhoods. Some near-maximum rows defeat every small dilation in the tested range. At length 39 two maxima with equal counts modulo 3 and 7 have costs 0 and 168 in a finite test without the asymptotic margin. Under the recorded low-cost premise, a balanced row with robustly high cost can also be built. Balance alone cannot certify low cost.
+
+**All three sites.** Put $a=|A|$ locally. For $A+t\subset[n]$, $t>0$, link $x\to y$ when $x+t<y$ and a distinct third site $w\in A$ equals $2(x+t)-y$ or $2(y-t)-x$. Let $\nu_t(Z)$ be the maximum number of links with each head and each tail used at most once and $w\notin Z$. The path-cover test gives
+
+$$
+G_t=\max_{Z\subseteq A}(a-\nu_t(Z)-2|Z|),\qquad
+(G_t-(r-a))_+\le S_A(t)+S_A(4t)/2.
+$$
+
+Lists can also limit third-site reuse and control counts on three intervals. Prime partitions force many distinct steps at almost every site for most prescribed shifts under the low-cost hypotheses. A digit construction has $W_p(A,1)=0$ together with almost complete lists and long paths, yet $|A|\le3r/(25M)$. Any exclusion needs information that distinguishes a near-maximum row.
+
+**Two translates.** If $S_A(t)=o(a)$ and $S_A(2t)\le(4-\epsilon)a$, exchanges inside the available two translates give linear gain. At $4+o(1)$, failure of linear gain forces long alternating strings $c\pm d(-3)^i$. There are zero-cost rows of size $n^{1-o(1)}$ with unbounded complementary multiplicity resisting every individual tested two-translate exchange. They sit inside much larger free sets. The scale $n^{1-o(1)}$ alone cannot replace near-maximality.
+
+**Three translates.** Suppose $A\subset[n-2d]$ and $S_A(2d)=S_A(3d)=0$. For $C\subseteq B\subseteq A$, the set $C\cup(C+2d)\cup((B\setminus C)+d)$ is free exactly when the endpoints of every defect $\pm d$ in $B$ agree in color and no defect $\pm4d$ is all red, with $C$ red. This gives $3a/2$ on the earlier high-multiplicity example. The general ten-color test gives
+
+$$
+11a\le10r+11\tau_d(A)+11\bigl(S_A(2d)+S_A(3d)\bigr),
+$$
+
+where $\tau_d$ is the least deletion cost for the specified color constraints at defects $\pm d,\pm4d$. Thus cheap cleanup gives a 10% gain on the survivors. The graph example caps the gain at $1/3+o(1)$ on its tested spacings and has size $o(r)$. It leaves positive gain for near-maxima undecided. A product example gives $6a/5$ with unrestricted label choices while its symmetric rule gives at most $a+o(a)$ after $o(a)$ deletions. For the finite rank test, let $\beta_d(n)$ be the largest free row with $S_A(2d)=S_A(3d)=0$. Two searches give $3\beta_d(n)\le2r_3(n)$ for 2,080 pairs with $6d\le n\le160$. Lowering the cutoff by one fails at $(5,29)$ and $(14,83)$.
+
+**Proof sources.** `carry21/README.md`, `carry21/ORDINARY.md`, `carry21/GENERAL.md`, `carry21/WINDOW.md`, `pairing19/README.md`, `refine21/README.md`, `refine21/FOURIER.md`, `balance19/README.md`, `locations19/README.md`, `spread21/CORE.md`, `spread21/README.md`, `coexist21/README.md`, `enlarge21/README.md`, `high21/README.md`, `three21/README.md`, `three21/FINITE.md`, `three21/PRODUCT.md`, `cyclic21/README.md`, `graph21/README.md`.
+
+### D3 · Distinct defect sizes remain a separate test
+
+Use $L=(M+1)/2$, $r_*=r_3(n+q(L-1))$ and $B\subseteq A$ with $b=|B|$. For each site $x\in B$ count different uncharged sizes $1\le h<M$ with absolute defect $qh$ inside $B$, separately for center and endpoint. Repeated sites are allowed. Let $k_x$ be the smaller count. The phase estimate (18) says
+
+$$
+\frac{r_3(L)b^2}{32r_*}\le b+\sum_{x\in B}k_x+O(MW/p^2).
+$$
+
+For fixed $0<\epsilon<1/2$ and $b\ge rV^{-1/2+\epsilon}$, a subset with $\sum k_x\le r_3(L)b^2/(100r)$ would rule out $W=O(Um)$ asymptotically. Existence of such a subset in every relevant row is open. Under the low-cost hypothesis, almost every site in a near-maximum row instead needs $M^{1-o(1)}$ distinct sizes in both roles. The count of sizes and the count of disjoint witnesses answer different questions.
+
+### D4 · Unconditional bound for disjoint witnesses
+
+Now require three distinct sites per triple. At $x$ ask for $t$ witnesses with $x$ the center and $t$ with $x$ an endpoint. All $2t$ absolute defects must be distinct and uncharged. No other site may repeat across these lists. Lists for different $x$ may overlap. The letter $t$ here denotes list length, unrelated to the price in C1.
+
+Let $f$ count the sites failing the test inside a free $B\subset[n]$. For every $q,t\ge1$ and $M=25^e$, $e\ge1$, the finite theorem gives
+
+$$
+\boxed{r_3(L)f\le15360\,t\,r_*\sqrt M.}
+$$
+
+**Reusable proof pieces.**
+
+1. **Blocking and averaging.** At a failing site, greedily alternate roles, recording the three distances and absolute defect of each chosen triple. Failure leaves fewer than $8t$ prohibited values. Keep a common failed role and average modular slopes and translations. At least $f/(512t)$ sites survive without the selected good triples.
+2. **Spacing.** Write $d=e-1$, $Q=25q$, $R_0=(25^d-1)/6$. A short interval of diameter $2QR_0$ has at most three survivors in any residue modulo $Q$. Select one of two residue halves and thin within each residue. At least a sixth remain. This controls coincidences even when only $Q\mid2(x-y)$ is known.
+3. **Free labels.** Let $\mathcal D$ consist of the $d$-digit base-25 numbers with digits $0,1,2,3,4$. For each free $J\subseteq\mathcal D$, using translates by $Qj$ gives $|J|f\le3072t r_*$. The first nonzero digit **defect**, starting at the least significant digit, governs the argument. Unequal digits can have zero defect.
+4. **Intersections with a true maximum.** For a maximum free $F\subset[L]$ take $J_z=\{j\in\mathcal D:z-j\in F\}$ for $z\in[M]$. Every pair in $\mathcal D\times F$ contributes once since $R_0+L-1<M$. Thus $\sum_z|J_z|=5^d r_3(L)$. Summing the previous bound and using $M/5^d=5\sqrt M$ gives the displayed inequality.
+
+A separate sphere estimate gives $f/r\ll\sqrt{\log X}/X$ at $t=\lceil V\rceil$ uniformly over subsets in the original regime. Consequently almost every site in any subset of fixed positive relative rank has the lists, with **no cost assumption**. The limit is a written deduction. At $n=32,q=1,M=625$, the recorded enumeration covered all 8,191 nonempty subsets of one 13-site maximum. At least one site succeeds for $t=1$ from size five and for $t=2$ from size nine.
+
+### D5 · Inequality (24) cannot give a positive lower bound
+
+The hypothesis of (24) is that all sites fail, so $f=b>0$. Its lower-bound expression is
+
+$$
+\frac{p^2}{M}\left[\frac{r_3(L)b^2}{262144\,t\,r_*}-\sqrt M\,b\right]_+.
+$$
+
+Positivity would require $r_3(L)b>262144\,t\,r_*\sqrt M$. D4 bounds the same left side by $15360\,t\,r_*\sqrt M$. Since $15360/262144=15/256<1$, the expression vanishes for every admissible input. **The actual cost remains unknown.** Do not restart a search for a subset making (24) positive. The earlier conditional lists in (22) are also insufficient as evidence of low cost.
+
+**Proof sources.** `carry21/ROLES.md` (18), `carry21/PARTNERS.md` (22)–(24), `carry21/DIGITS.md`, `inverse21/README.md` (25)–(27), `inverse21/VERIFY.md` and `inverse21/src/Theorem.antt`. The reusable components are in `inverse21/src/Barrier.antt`, `inverse21/src/Thin.antt` and `inverse21/src/Overlap.antt`.
+
+## Other routes
+
+### E. Counting small sets and controlling exceptional scales
+
+Let $a_j$ count free $j$-sets in $[N]$. With $g$ as in A1 take the first integer $t\ge1$ with $t!a_t\le(gt)^t$ and put $F_g=(g+1)t$.
+
+- **Every length.** $r_k(N)<F_g$. If a free set had $(g+1)t$ sites, its ordered $t$-tuples without replacement would exceed $(gt)^t$. The written analysis eventually needs only $t\le r_k(N)(\log N)^{-4+o(1)}$. Computation can still be expensive.
+- **Most lengths.** The recorded estimate $F_g/r_k(N)\to1$ holds on one set of logarithmic density one common to all fixed $k$. Infinitely many exceptions may remain. From counts alone one can select a length in $[T,T\exp(O_k((\log\log T)^3))]$ with relative error $O_k((\log\log T)^{-1/2})$.
+- **Limitation.** A fixed-cardinality entropy comparison governs the all-length version. Its upper argument imports a counting theorem. A1 suffices for $Z_g$, with no corresponding deduction for this first crossing. Changing $g$ to $N^a$ with $1/(k-1)<a<1$ makes the altered rule predict $(1+o(1))N$, already excluded by disjoint length-$k$ blocks.
+- **Critical sets.** A hitting set for crossing edges allows free pieces to be joined after deletion. Maximal disjoint crossing families cover the crossing edges. The local fractional certificate forces many disjoint crossings on a suitable critical subset if a large gap survives. Abstract bounded-degree examples and sparse arithmetic examples below rank cannot decide whether a gap comparable to $r_k(N)$ survives on a full interval.
+- **First contact.** In the separate real-price selection of `CRITICAL_SCORE.tex`, excess allows a contact $1<t\le H$ with internal degrees below $t$ and outside insertion degrees at least $t$. The penalty obeys $e_k(B)/(tr_k(N))\ge\delta/((1+\log t)(1+\log(1+\log t))^2)$ for the selected excess parameter. The partition argument pays for crossing edges on a common scale. This contact has its own selection hypotheses.
+
+For doubling let $\Delta_k(n)=1-r_k(2n)/(2r_k(n))$. The window paper reduces $\Delta_k(n)\to0$ to finding a vanishingly small loss in every sufficiently late interval $[s,(2/\lambda)s]$ with $\lambda>1$ solving $\lambda^2(\lambda-1)=1$. The ratio is about $1.36466$. The probability test uses weights $w_t(j)=t/((t+j)(t+j+1))$ on $j\ge0$. Let $V(t)$ and $U(t)$ be the best probability of landing in a free set with one draw and with the sum of two independent draws respectively. A loss $\Delta_k(N)\ge\delta$ implies $1-U(t)/V(t)\ge\delta t/(8N)$ throughout $0<t\le\delta N/4$. An average over many scales leaves individual exceptions possible.
+
+**Proof sources.** `output/erdos142_sparse_counts/README.md`, `output/erdos142_dec13/window.tex`, `output/erdos142_density_drops/README.md`, `MATCHING_COUNT.tex`, `SPARSE_COUNTING.tex`, `EXCEPTIONAL_DROPS.tex`, `ENTROPY_SCALES.tex`, `pressure17/README.md`, `lean/LocalCuts.lean`, `lean/Critical.lean` and `lean/WeightedCuts.lean`.
+
+### F. Induced matchings
+
+Let $M_k(n)$ be the most disjoint $k$-term progressions whose union contains no others. Deleting one point per progression and subdividing gives $(k-1)M_k(Qm)\le Qr_k(m)$. The open challenge is **one fixed** $Q\ge2$ and $\epsilon>0$, depending only on $k$, such that
+
+$$
+(k-1)M_k(Qm)\le(1-\epsilon)Q r_k(m)\qquad\text{for every integer }m\ge1.
+$$
+
+- The fixed-factor band test is equivalent to a uniform inequality at one multiplier. For the least prime factor $p$ of $k$, the stronger $kM_k(Qm)\le Qr_k(m)$ holds when $m\le(k-1)p$. For triples the computational extension reaches $m=22$ for all $Q\ge2$.
+- Exact tilings for triples with $Q=60$ bound $2M_3(60m)/(60r_3(m))$ by $20/23$ through $m=103{,}766{,}362{,}376$ and by $1807/1837$ through $m=19{,}381{,}424{,}329{,}554{,}463{,}401{,}825{,}600$. These are finite ranges proved by estimates. At larger lengths many steps may be divisible by every small modulus.
+- For $s$ induced triples at length $60m$, the implication-path argument would give ratio at most $16/17$ from a free exterior pool of size at least $s/2$ and a cover of all short contradictions costing at most $s/4$ old sites or targets. Both opposing paths have length at most $2\lceil\log(3s)/\log(25/24)\rceil$. A general cover is missing.
+- Repeated steps, parity, short spans, folding, dispersion and joint replacements give conditional savings. Examples defeat fixed-radius repairs for specified pools, pruning by odd shifts, and conclusions from high raw conflict counts alone. Near-saturation on the required rows still needs proof.
+
+**Missing link to A1.** For a score witness $B$ write $e_p$ for its progressions with step divisible by $p$. Row restriction gives $R(p)\ge |B|-e_p$ and $\sum_p e_p\log p\le e_k(B)\log N$. These give a lower bound on the mean row rank. The earlier saturation argument requires an upper bound and limiting prime weight simultaneously. General score excess has not been shown to give either joint hypothesis. Even a uniform matching gap needs this link or another reduction.
+
+**Proof sources.** `output/erdos142_matching/README.md` and its three papers, `affine17/README.md`, `bridge17/README.md`, `joint17/README.md`, `survive17/README.md`, `jointgain17/README.md`, `paths17/note.md` and `pair18/README.md`.
+
+### G. Separation and shared templates for triples
+
+For this section put $m=r_3(n)$ and suppose $r_3(2n)\le2(1-\delta)m$ with $0<\delta\le1/2$. A challenger is a free set of size at least $m-e$ with $e=\delta m/8$. These are tests for a doubling loss. They do not automatically bound the rate in B2.
+
+**Which sites must interact?** Under the auxiliary size conditions of `block18`, there is a single family of $J$ disjoint free sets $U_i$ of size at least $(1-\delta/2)m$. With $H(U)=\{(2n-1-x-z)/2:x,z\in U,\ x+z\text{ odd}\}$, every challenger $B$ satisfies $\sum_i|B\cap H(U_i)|\ge(\delta/8)J|B|$. Endpoint disjointness for one site need not persist across sites. Mere coverage already fails as a converse at length eight.
+
+**Where must the defects lie?** Choose $L$ with $r_3(L)\le e$. For positive odd $q$ with $2q-1\le L$, assign to $x+z-2y=q$ the interval $[y,z)$ and to $x+z-2y=-q$ the interval $[x,y)$, using $x<z$. Except for at most $4m/\delta$ shifts per challenger, two families each of $\lfloor\delta m/16\rfloor$ triples use distinct sites across both families. For some cut $t$, all first intervals end by $t$ and all second intervals start after $t+L$. The cut may depend on both the set and the shift.
+
+Separated whole triples can occur for a positive fraction of shifts in arbitrarily large near-maximum sets with negligible doubling loss. The unresolved issue is simultaneous behavior across every challenger and almost every allowed shift. For $K$ free references covering a family within $e$ one-sided edits, the union of failed shifts in any progression of $T$ allowed shifts has size at most $16Kr_3(T)/(3\delta)$. Literal coverage of all challengers requires at least $L+1$ references by translations alone.
+
+**How much sharing is feasible?** A challenger may delete another $e$ points and split the survivors into consecutive pieces. Each piece moves by translation or reflection. Images must be disjoint within a challenger. A finite library of free hosts can be combined at equal total size using widely spaced ternary labels. The important quantity is total host size.
+
+| Result | Scope and limit |
+|---|---|
+| Rigid embeddings | At length 39 the rigid optimum is 1,566 sites for rank 14. At length 50, 55 certified maxima force at least 55 host sites even with one deletion and two pieces. These examples do not determine growth. |
+| Fractional assignment | For group parameter $l\ge1$, a full neighborhood has $s=4l-3$ sites. If each retained site sends a unit to fitting free templates $D_i$ under capacities $c_i$ per challenger, Hall matching gives at most $\lfloor m/l\rfloor$ pieces and a host of size at most $\sum_i\lvert D_i\rvert\lceil c_i/l\rceil$. The separate cut budget must also hold. |
+| Narrow templates | Put $\alpha=\delta/8$. If each template has at most $(1+\alpha/6)s$ sites, total capacity is at least $(m-2e-s)_+s\alpha^2/36$, even for near-maximum subsets of a single maximum after extra deletions. With variable template sizes that same family needs only $O(m)$ capacity. |
+| Padded blocks | Let $w=5l-4$, edit budget $E=\lfloor e\rfloor$ and template cap $W$. The fractional cost is exponential in $w$ for the full family if $w\le W\le(2-\epsilon)w$, $E/w\to\infty$ and $w/\log m\to\infty$. For $W\ge(2+\epsilon)w$ the one-maximum family has integral cost $O_\epsilon((m/l)(1+\log m)^{O_\epsilon(1)})$. |
+| Rounding and voting | Capacity constraints are required for every subset of types. Singletons fail at length 26. Shared rounding costs a factor $O(\log(2d))$ for at most $d$ types per template. Local voting needs up to 15 slots per class under its loss hypothesis. At length 39 all 307 maxima fit 130 slots in this more flexible model. |
+| Original rank positions | For loss $d=\lfloor Ew/(2m)\rfloor$, $16E\le m$, $m-2E\ge w$, $w=o(n)$ and $\log(n/E)=o(\log(n/w))$, the minimum average class count has logarithm $(1+o(1))(3w-d-1)\log(n/w)$. In the witness family, editing the variable strip first reduces the average to at most four when $E\ge3w$. |
+
+**Reusable modular calculation.** For prime $P$, distinct residues $a_i$ ($1\le i\le s$), and $0\le q\le P$, put $Y(t,z)=\sum_i1_{(ta_i+z)\bmod P<q}$. On all $P^2$ pairs,
+
+$$
+\sum Y=Psq,\qquad \sum Y^2=Psq+s(s-1)q^2.
+$$
+
+Each single residue has $Pq$ hits. For two different residues, the difference is invertible and each ordered target pair gives one parameter pair. Composite moduli need the separate correction. The capacity proof combines the moments with deletion masks, both orientations, demand aggregation and real allocations via interval names. The narrow-template hypothesis survives every extension.
+
+**Open question.** Can unrelated near-maxima share larger templates after challenger-specific edits within the cut budget? The lower bound before edits cannot resolve this. For odd lengths, three affine orders of the same set detect all modular defects. Separate maximizing sets already fail at length seven. Two orders alone admit large examples that still need substantial repair.
+
+**Proof sources.** `charts18/README.md`, `block18/README.md`, `cut18/README.md`, `separate18/README.md`, `local18/README.md`, `cover18/README.md`, `host18/README.md`, `edit18/README.md`, `capacity18/README.md`, `antt19/MODULAR.md`, `antt19/GEOMETRY.md`, `antt19/REAL_LOADS.md`, `antt19/SLOTS.md`, `antt19/PREFIX.md`, `antt19/VOTING.md` and `antt19/CLASSES.md`.
+
+### H. Bounds, analytic tools and corrections
+
+The entries below preserve the conclusions that remain useful from the earlier papers and audits. Numerical coefficients are those of the archived arguments. No priority or current-record claim is intended.
+
+**Constructions.** The envelope, strip and lift calculations gave the intermediate torus rates 0.560650 and 0.560674. Later refinements and the precision audit give the written interval bound $r_3(N)\ge N2^{-2.578437\sqrt{\log_2 N}}$ for all sufficiently large $N$. The literal last decimal uses the adjusted internal rate $0.562123040$. Direct conversion of $0.562123$ would give a coefficient slightly above $2.578437$. The portfolio review dropped the record claim. A separate group draft gives a proposed $(0.562123m)^d$ construction for fixed modulus $m\ge2$ and sufficiently large dimension $d$. The group theorem has a different domain, and its last Lean statement retains five hypotheses.
+
+**Forcing progressions.** The restricted-grid manuscript, using order-eight convolution and a separate order-two interval estimate, proposes in particular
+
+$$
+E_3(N)\ge c\left(\frac{\log N}{\log\log N}\right)^{1/4}
+\left(\frac{\log\log N}{\log\log\log N}\right)^{1/16}.
+$$
+
+The construction side gives $E_3(N)=O(\sqrt{\log N})$. These claims remain separated even in their leading power. The common-shift, two-site, moment, erasure and overlap arguments quantify losses from simultaneous restrictions. The corrected grid increment after removing background is at least $S/64$ under the paper's $S\ge64T$ hypothesis. Keep the outer shell fixed when shrinking the inner width, and check the rounded ambient law.
+
+**Longer progressions.** For $h=\lceil\log_2 k\rceil$ the encoding and repeated-box work leads to a proposed $\limsup_{N\to\infty}E_k(N)/(\log N)^{1/h}\ll(\log k)^2$ after the jet, valuation and exact-torsion arguments. The earlier exponent on $\log k$ was three. Take the fixed-$k$ limit first. Counts with growing $k$ and comparisons of successive progression lengths have different quantifiers. A small ratio at some length in a bounded range does not settle convergence for a prescribed adjacent pair.
+
+**Tools to keep.** Reverse-order variance and entropy comparisons bound losses on common refinements. Gaussian transfers retain a second moment while paying for precision on old directions. The arithmetic shell prevents treating that cost as constant on every host. Repeated-sum extraction, paired frequencies and entropy growth bound mixing of long sums. The outstanding issue is control of short, signed, correlated sums at the actual progression sites. Shannon entropy alone cannot bound the largest atom. Digit and sphere constructions supply explicit lower ranks for the row and witness arguments.
+
+**Corrections that govern any reuse.**
+
+- The October and November four-term closure claims were withdrawn. The Boolean fourth-moment identity, tight-frame calculation, weighted pair estimates, completion projections, covariance identities and conditional twelve-slot ceiling $7/11$ survive within their stated hypotheses. Neither a terminal inequality nor the Lean recurrence supplies the missing phase selection and signed residual estimate.
+- The canonical bound $\Xi\le3a^2$ fails even on the audited cyclic four-term-free example. For a **given** phase $z$ with correlation $\delta=|\mathbb E(1_A-a)z|>0$, some arc of length $1/m$ has discrepancy at least $\delta/m$. This includes the quarter-arc increment. Selecting a phase remains separate.
+- The earlier $r_4(N)=o(N/\log N)$ milestone follows from a cited external input in the local audit. Its base-four deduction takes summable $b_j=r_k(4^j)/4^j$, uses subdivision to make $b_j$ nonincreasing, and obtains $jb_j\to0$. This weaker target cannot determine an equivalent.
+- The midpoint walk requires the potential $\max V-V$. A source projection may repeat sites within a triple even when different triples are disjoint. For $n=2$, the projected triples $(0,0,1)$ and $(0,1,1)$ exhibit the issue. The signed construction has a separate distinctness argument.
+- The 21-paper audit also corrects unequal window lengths, boundary discards, logarithm cutoffs and strict inequalities. Reuse the corrected versions. Earlier closure prompts, token reports, numerical logs and archived manuscript titles supply no new proof obligations.
+
+**Proof sources.** `docs/STUDY.md`, `docs/PROGRESS.md`, `docs/audits/OCT21_CLOSURE_CORRECTION_20261021.md`, `docs/audits/LOCAL_TARGET_20261211.md`, `docs/audits/CR26_CANONICAL_CEILING_20261211.md`, `docs/audits/GEOMETRY_20261211.md`, `docs/audits/REVIEW_21.md`, `output/erdos142_dec13/README.md`, `VERIFIED_RESULTS.md`, `EXACT_TORSION.tex`, `behrend_review/AUDIT.md`, `priority17/portfolio.md`, `paper17/README.md` and `lean_blocks/certificates/panels/lower/README.md`.
+
+### I. Arithmetic supersaturation without smoothness
+
+**What changed on 22 December.** At the original price $H$, a maximizing set must support many modular progressions that fail to be ordinary progressions. This holds simultaneously at a positive proportion of shorter periods, with a bound on how often each site is used. The argument compares scores inside the same $[N]$ throughout. It gives no lower bound of the required size for the **ordinary** count. I.3 explains why a change of affine order alone can fail.
+
+**Scope of the literature check.** The smoothness issue in [Morris, Ortega and Rué, §1.3](https://arxiv.org/pdf/2607.17746#page=5) and the logarithmic-density-one result in [Yang, Theorem 5.2](https://arxiv.org/pdf/2611.39808#page=21) leave the all-length step here to prove. Neither result is a premise of the arguments below.
+
+#### I.1 · Shorter periods force many progressions across the boundary
+
+Fix $k\ge3$. Write $h=k-1$, $t\ge1$, $C=C_t(N)$, and let $B$ be **any** maximizer, with $m=|B|$, $e=e_k(B)$. Removing one point shows every internal degree is at most $t$. Thus $ke\le tm$ and $r\le C\le m\le kC/h$.
+
+Use periods $3N/4\le P\le7N/8$ coprime to $h!$. Delete one site from every pair at distance $P$, at a cost of $c_P$ sites. These pairs are disjoint since $2P>N$. Choose either representative of each pair. In the resulting set, a modular word is an ordered progression of distinct sites modulo $P$, counted up to reversal. Different orders on the same sites can count separately. A **wrap** is a word whose ordered integer second differences do not all vanish. Call it active if its step $a\in\{1,\ldots,P-1\}$ satisfies $h\min(a,P-a)<N$.
+
+**Claim.** If $c_P\le C/16$, every inclusion-maximal collection of active wraps with each site used at most $d=\lceil t\rceil$ times has size
+
+$$
+ f_P\ \ge\ \frac{tC}{16k}. \tag{25}
+$$
+
+For fixed $k$ at $t=H$, all but $o_k(N)$ of the allowed periods satisfy the collision test. Consequently the same set supports $\gg_k NH C_H(N)$ distinct ordered wraps up to reversal across these periods. The degree cap applies separately at each period. In particular, a failure of A1 would force this conclusion at the failing lengths.
+
+**Proof.** After resolving collisions delete any further $s$ sites. Write $w$ for the remaining active wraps. For each of the $P$ translations of the surviving residue set take **all** its representatives in $[N]$. Each original residue contributes $N$ points in total over translations. Each increasing target progression has step less than $P$, and its residues are distinct since every nonzero step modulo $P$ has additive order greater than $h$. The target therefore comes from one source word. A word of step $a$ contributes exactly
+
+$$
+ (N-ha)_+ + (N-h(P-a))_+\le N
+$$
+
+target progressions in total. Each possible starting point determines one translation in the chosen orientation. If both terms are positive their sum is $2N-hP\le N$. At most $e$ surviving words are ordinary. Comparing the sum of the translated scores to $PC$ gives
+
+$$
+ N(m-c_P-s)-N(e+w)/t\le PC,\qquad
+ t(c_P+s)+w\ge t(1-P/N)C. \tag{26}
+$$
+
+Take the $s$ sites saturated by the chosen collection. Every surviving active wrap was selected, since it could otherwise be added. The $ds$ incidences at saturated sites and at least one incidence per surviving word are disjoint charges to the $kf_P$ incidences. Hence $kf_P\ge ds+w\ge tC/16$.
+
+There are $\gg_k N$ allowed periods by periodicity modulo $h!$. Each pair contributes to at most one $c_P$, so at most $16\binom m2/C=O_k(m)$ periods fail. For completeness, $m=o(N)$ at $H$ follows from the fixed-length Szemerédi theorem. At positive density choose a fixed length $J$ forcing a $k$-AP at one quarter of that density. For each stride up to a sufficiently small constant times $N/J$, a positive fraction of the length-$J$ progressions have that density, by counting interior sites in all $J$ positions. Each resulting $k$-AP occurs in $O_J(1)$ such progressions, since its step fixes the stride given the positions. This would force $e\gg N^2$, contradicting $ke\le HN$. Finally a nonzero absolute second difference of a wrap is less than $2N$, hence equals $P$ or $2P$. Those two ranges are disjoint and determine $P$ uniquely. This proves the simultaneous count.
+
+**Boundary check.** For $N=7$, $P=6$, $k=3$, the target $(0,3,6)$ reuses residue zero. This breaks the source-word argument if the order condition is simply removed. A high modular count is compatible with a small ordinary count. Summing (25) as though these were ordinary edges would invalidate the proof.
+
+#### I.2 · A complementary test at primes above the length
+
+For a prime $p\ge N$ with $p>k$, let $w_p(B)$ count **all** wraps, with the same word convention. This differs from the signed row cost in C2. Put $M=p(p-1)$, $Q=N(p-1)$, $K=2e_k([N])$ and assume $N\ge k$. Apply each invertible affine map modulo $p$ and keep representatives below $N$. The images have total size $Qm$. Their total ordinary edge count is $K(e+w_p(B))$, since the first two sites fix a unique map to each oriented target progression. Deleting one point per edge proves for **every** $B$
+
+$$
+ Qm\le Mr+K(e+w_p(B)).
+$$
+
+For a maximizer at $t$, first delete $S\subseteq B$, $|S|=s$. Comparing all the mapped scores to $C_t(N)$ gives
+
+$$
+ tQs+K w_p(B\setminus S)\ge (M-K)e-t(M-Q)m+K(e-e_k(B\setminus S)).
+$$
+
+If $e>0$ and $p\le N(1+e/(8tm))$, the right side is at least $3Me/8$. Indeed $2K\le M$ by counting the first three sites of each progression and $t(M-Q)m\le Me/8$. Saturate as in I.1 with cap $\lceil tQ/K\rceil$. Any maximal collection has $8Kkf\ge3Me$. Across these primes the words are distinct by the same second-difference test. At the first contact in E the allowed relative width is at least
+
+$$
+ \frac{(k-1)\delta}{8k(1+2\delta)(1+\log H)(1+\log(1+\log H))^2}
+$$
+
+by the stated lower bound on $e/(tr)$ and $m\le k(1+2\delta)r/(k-1)$. I.1 avoids that price selection entirely.
+
+#### I.3 · A counterexample to uniform improvement by an affine map
+
+For $k=3$, $N=1000L$ and all sufficiently large $L$, there are sets $B$ of size $.003r\le m\le .018r$, $r=r_3(N)$, whose only progressions are $s=m/3$ disjoint consecutive triples. For **every** odd $P$ from $N$ to $N+L$, apply any affine permutation modulo $P$ and take least nonnegative representatives. After **any** $D$ deletions, including all points clipped outside $[N]$, the remaining image $B'$ satisfies
+
+$$
+ e_3(B')+8D\ge s-O((N/r)^2). \tag{27}
+$$
+
+Thus at $t\ge8$ the score gain is at most $O((N/r)^2/t)=o(r/t)$. These examples also pass the packing lower bound in I.2 at $t=H$ for large $N$. They rule out a uniform gain comparable to $s/t$ for disjoint triples at this size. Their size is below $r$, so they do **not** refute A1 or settle how optimizers behave.
+
+**Construction.** Take a prime $2N<\ell<4N$ and put $\theta=r/\ell$. Even $r\gg N^{3/4}$ suffices here. To see this, take eight base-$2u$ digits less than $u=\lfloor N^{1/8}/2\rfloor$ and keep a most frequent squared norm. There are $O(u^2)$ norms and no carries in the midpoint equation. Strict convexity forces equal points in a progression on a sphere. In particular $L\theta^2\gg\sqrt N$ and $\theta^{-2}=o(r)$.
+
+For each $i\in\{0,1,3,4\}$ independently apply a uniform invertible affine map modulo $\ell$ to a maximum free set of $[N]$. Retain the labels $u\in[-L,L]$ whose residues are in the image, forming $A_i$. These are free because $\ell>2N$ prevents false modular triples in the seed. For each $u\in A_i$ put the three sites
+
+$$
+ X_i(u)=c_i+5u+\{0,1,2\},\qquad c_i=100L(2i+1)
+$$
+
+in $B$. Call this triple a slot. The four blocks lie in $[N]$. In an ordinary progression a nonzero block second difference would have magnitude at least $200L$, exceeding the error $20L+4$. The indices themselves are free, so all three sites lie in one block. The low digits have second difference at most four in absolute value, forcing the labels to form a progression or coincide. Only one slot is possible.
+
+**Two possible replacement triples.** Use the following assignments $(i,j,h,\sigma)$ of source, partner, center and sign, with $h$ now a block index.
+
+$$
+ (0,1,3,-1),\quad (1,4,0,+1),\quad (4,3,1,+1),\quad (3,0,4,-1).
+$$
+
+Each block occurs once in each role and $c_i+c_j-2c_h=\sigma N$. For $\Delta=P-N$, choose $0\le a\le2$, $0\le b\le1$ with $a-2b\equiv\sigma\Delta\bmod 5$ and put $d=(\sigma\Delta-a+2b)/5$. All five residues occur and $|d|\le(L+2)/5$. For $u\in A_i$, use witnesses $v\in A_j$, $z\in A_h$ with $|v|\le\lfloor3L/4\rfloor$ and $u+v-2z=d$. Put $x=c_i+5u$, $y=x+2$, $V=c_j+5v+a$, $Z=c_h+5z+b$. Then
+
+$$
+ x+V-2Z=y+V-2(Z+1)=\sigma P.
+$$
+
+After mapping, a modular midpoint of two endpoints in $[P]$ is their ordinary midpoint exactly when the endpoints have the same parity. The discrepancy can only be zero or $\pm P$, and $P$ is odd. If an intact source loses its original midpoint equality, its two endpoint images have opposite parity. One matches the parity of the image of $V$, giving an ordinary triple if the partner and center slots survive. Each such new triple identifies its witness. Its ordinary center is unique, the unordered endpoint block pair identifies the assignment, and the inverse images determine all three labels. It differs from every surviving original triple.
+
+**Choosing the four sets simultaneously.** Each label is present with probability $\theta$. Two distinct labels in one block have joint probability $r(r-1)/(\ell(\ell-1))\le\theta^2$ by uniformity on ordered pairs. Hence with probability tending to one all four sizes lie between $L\theta$ and $3L\theta$ by the variance bound for sums. This gives the claimed size range.
+
+For each assignment, fix one role and count possible pairs in the other two sets for each integer target $\tau$ in the box. The equations are $v-2z=\tau$, $u-2z=\tau$, $u+v=\tau$, respectively. Impose the same bounds on the two varying labels without testing membership of the fixed label. At fixed $\tau$ the candidate pairs form a matching. Distinct pair indicators have nonpositive covariance by independence across blocks and the preceding two-label estimate. The count $n_\tau$ has mean $\mu_\tau$ equal to the number of candidate pairs times $\theta^2$ and variance at most $\mu_\tau$. Sum over the four assignments, three roles and all attainable targets. Each box pair contributes once per role and there are $O(L)$ targets per role. Thus with $a_\tau=\lceil|n_\tau-\mu_\tau|\rceil$ the expected total $E=\sum a_\tau^2$ is $O(L^2\theta^2+L)$. Markov's inequality and the size bounds fix one choice with $E=O(L^2\theta^2)$. For each $P$ the targets $d-u,d-v,d+2z$ are injective separately in their fixed labels. The same $E$ works for every $P$ without summing over moduli.
+
+Put $b_0=\lfloor L\theta^2/2\rfloor$. For any source, each allowed $v$ of the required parity gives $|z|\le L$ since $L+3L/4+(L+2)/5<2L$ eventually. There are at least $3L/4-2$ such choices. For a fixed partner there are at most $L+1$ choices of $u$ by parity, and for a fixed center at most $3L/2+1$ choices of $v$. Consequently the source mean is at least $5b_0/4$ and the other means are at most $(K-1/4)b_0$ for $K=3,4$ respectively, for large $L$. Using $4b_0 a_\tau\le b_0^2+4a_\tau^2$ gives
+
+$$
+ b_0^2\le b_0 n_\tau+a_\tau^2\quad\text{at a source},\qquad
+ b_0 n_\tau\le Kb_0^2+a_\tau^2\quad\text{in the other roles}.
+$$
+
+**Charging deletions.** At most $D$ slots are touched. Among untouched slots let $I$ keep their midpoint and $J$ lose it. Sum the source bound over $J$. Witnesses meeting touched partners or centers cost at most $(3+4)b_0^2D$ plus their squared errors, since each block occurs once per role. All others yield distinct new triples, say $F$ of them. Thus
+
+$$
+ b_0^2 J\le b_0F+7b_0^2D+E,\qquad
+ s\le D+I+J,\qquad I+F\le e_3(B').
+$$
+
+Since $b_0\ge1$ and $E/b_0^2=O(\theta^{-2})$, this proves (27).
+
+Before mapping, use **all** untouched sources and keep the first wrap of each witness. The same injectivity and charges give $b_0^2s\le b_0 w_P+8b_0^2D+E$, where $w_P$ counts wraps avoiding the deleted sites. Delete the saturated sites of any maximal packing of cap $d'\le8b_0$. From $d'D+w_P\le3f$ we obtain $24f\ge d'(s-E/b_0^2)$. At $t=H$, the prime band in I.2 lies here since $e/(8Hm)=1/(24H)$. Its cap is of order $H=o(b_0)$, so this packing has size $\gg Hs$, more than the required $3Ms/(24K)=O(s)$. This comparison concerns I.2 only. The shorter periods in I.1 use a different operation that can duplicate sites.
+
+**Status before J.** Further changes of affine order that use only disjointness and scale would encounter (27). The next question is whether the simultaneous families in (25), together with $m-e/H\ge(1+\delta)r$ and the optimizer's insertion and deletion constraints, force more **ordinary** progressions than the score permits. A bound using only one period or only a total number of wraps leaves this implication open.
+
+### J. What (25) implies about ordinary progressions
+
+**22 December 2026, second investigation.** There is a lower bound (29) at the original length and price. It needs an upper estimate for a specific deletion cost to prove A1. For triples the exact version of that upper estimate fails on almost all periods, including at a free maximizer. A separate comparison with the free maximum can improve a finite bound. J.4–J.5 show why the size excess and the modular tests alone are insufficient. No assumption on the variation of $r_k$ with length is made.
+
+#### J.1 · Charge a pair only when it belongs to an ordinary progression
+
+Fix $N,k$ and the allowed periods of I.1. Put $U_P=N-P$, $r=r_k(N)$, $C=C_H(N)$ and $R=HC$. Take one optimizer $B$ of size $m$ with $e=e_k(B)$, so $R=Hm-e$. Say a wrap is **supported** if two of its sites belong to a common ordinary $k$-AP anywhere in the original $B$. Call the other wraps **clean**. Keep this test fixed when deleting sites. Define
+
+$$
+ D_P=\min_{T\subseteq B\text{ injective modulo }P}
+ \left[H(m-|T|)+\#\{\text{clean active wraps in }T\}\right].
+$$
+
+Choose a minimizing $T$ for each $P$ and write $b_P$ for the supported active wraps left in it. Applying the translated lifts of I.1 to $T$ gives
+
+$$
+ R U_P\le N(D_P+b_P),\qquad
+ \sum_P b_P\le L_k m e,\quad L_3=9,\quad
+ L_k=3k^4\binom{k}{2}\quad(k>3). \tag{28}
+$$
+
+For the second inequality, first fix any forbidden pair $x,y$. For triples choose the third site and the midpoint role. A nonzero second difference determines the period by I.1, giving at most $3m$ words over all periods. In general, assign $x,y$ to positions $i,j$. In a wrap some other position $l$ with value $z$ has
+
+$$
+ 0\ne (j-i)(z-x)-(l-i)(y-x)\equiv0\pmod P.
+$$
+
+Its absolute value is at most $2(k-1)N$, giving at most $3(k-1)$ possible positive quotients by $P$ and hence that many periods. The assigned pair determines the word modulo each period since $j-i$ is a unit. The chosen $T$ fixes the representatives. Counting the three positions and $z$ gives at most $3k^4m$ choices. Sum over at most $\binom k2 e$ pairs. This proof works for any one collision resolution per period and for all wraps, even inactive ones.
+
+For any nonempty selection of periods let $U=\sum U_P$ and take all sums in (29) over that selection. Rearranging (28) gives the ordinary count
+
+$$
+ \boxed{\displaystyle e\ge
+ \frac{HmU-N\sum D_P}{U+N L_k m}.} \tag{29}
+$$
+
+Always retain $e\ge m-r$ as well. If $B$ has score shortfall $g/H$ with $Hm+g=R+e$, add $gU-Ng\cdot\#\{P\}$ to the numerator. Indeed the comparison for each $P$ becomes $RU_P\le N(D_P+b_P+g)$. Half sampling gives $4Hm\le8R+e$, so $3Hm\le7R+g$ and $3e\le4R+4g$.
+
+**What would suffice.** At each alleged failure it would suffice to find one such $B$ with $g=o(R)$ and a collection of periods of size $\omega(m)$ such that
+
+$$
+ N\sum D_P\le(1+o(1))Hr U.
+$$
+
+Indeed $U\ge N\cdot\#\{P\}/8$ and the supported contribution divided by $U$ is $O_k(me/\#\{P\})=o(R)$. This would give $C\le(1+o(1))r$. J.2 explains the obstruction to this strategy.
+
+**What survives excluding pairs.** Given a graph of $G$ forbidden pairs on $B$, resolve collisions and take any maximal degree-$H$ packing using only active wraps avoiding those pairs. If it has $f$ members, the saturated sites and remaining allowed wraps cost at most $kf$ as in I.1. With $16c_P\le C$ this gives $R\le16(kf+b_P)$, now counting the forbidden wraps. Since their sum is $O_k(mG)$, at most $O_k(G/(\epsilon H))$ such periods have $16kf<(1-\epsilon)R$, using $Hm\le2R$. In particular the ordinary pairs cost only $O_k(m/\epsilon)$ exceptional periods. Since $m=o(N)$, almost the full strength of (25) survives excluding every one of them.
+
+For triples this also allows excluding pairs close to one another in the ordinary graph, even with a growing cutoff. Join sites on a common ordinary triple. The degree is at most $2H$. Greedy coloring gives $m\le(2H+1)r$. By the [Bloom–Sisask bound](https://arxiv.org/abs/2309.02353), $r/N\le\exp(-c(\log N)^{1/9})$ eventually. Even for distance $\lfloor(\log N)^{1/10}\rfloor$, the number of nearby pairs is at most $m(2H+1)^{1+\lfloor(\log N)^{1/10}\rfloor}=o(N)$. Thus a proof cannot assume the members of an arbitrary packing have short paths to one another within each word in the ordinary graph.
+
+#### J.2 · Unit multipliers rule out the exact low-cost test for triples
+
+Let $D_P^+$ count **all** clean wraps in its minimum. For $k=3$ every modular word is active, so $D_P^+=D_P$. For any exact optimizer, at most $14L_km$ allowed periods can have
+
+$$
+ ND_P^+\le HmU_P. \tag{30}
+$$
+
+For triples this is **at most $126m$ periods**. The bound applies even if the optimizer is free. In particular the exact upper test $ND_P\le Hr U_P$ cannot work at $\omega(m)$ periods for triples. The approximate test in J.1 would already require $m\le(1+o(1))r$ for exact optimizers of triples, by summing the stronger inequality below.
+
+**Proof.** Precede the translated lift by a uniform unit multiplier modulo $P$. A modular word of step of additive order $q>1$ has $q\mid P$, $q$ odd, $q\ge k$. Its transformed step divided by $P$ is uniform on $a/q$ for the units $a$ modulo $q$. Reduction of units modulo a divisor is onto by the prime-power decomposition, with equal fibers. Summing both orientations and averaging translations gives at most
+
+$$
+ \lambda(q)=\frac{2}{\varphi(q)}
+ \sum_{\substack{1\le a<q\\(a,q)=1}}\left(\frac43-\frac{2a}{q}\right)_+
+ \le\frac{14}{15}
+$$
+
+ordinary images per word, using $N/P\le4/3$ and $k-1\ge2$.
+
+Here is the constant calculation. Summing the linear terms through $\lfloor2u/3\rfloor$ without the unit restriction gives $4u/9-2/3+2{\bf1}_{3\nmid u}/(9u)$. Möbius inversion yields
+
+$$
+ \lambda(q)=\frac89+\frac4{9\varphi(q)}
+ \sum_{\substack{u\mid q\\3\nmid u}}\frac{\mu(q/u)}u.
+$$
+
+Write $q=3^a v$, $3\nmid v$. The sum divided by $\varphi(q)$ vanishes if $a\ge2$. Otherwise it is
+$(-1)^{a+\omega(v)}2^{-a}\prod_{\ell^j\parallel v}\ell^{1-2j}$, where $\omega$ counts distinct primes. A positive term when $a=1$ has magnitude at most $1/10$, and when $a=0$ at most $1/35$. Equality in the first bound occurs at $q=15$, attained for triples with $N/P=4/3$.
+
+For a minimizer of $D_P^+$ let $w$ be its clean word count and $b_P$ its supported word count. The expected lifted size is $N|T|/P$, and the expected ordinary count is at most $14(e+w+b_P)/15$. Comparing the score with $C$ gives
+
+$$
+ 15HmU_P+Pe+Nw\le15ND_P^+ +14P b_P. \tag{31}
+$$
+
+Here $15N-14P\ge N$ was used. If (30) holds and $e>0$, then $e\le14b_P$, proving the bound by (28). For $e=0$ one has $b_P=0$, so (30) forces $w=0$ and $N(m-|T|)=mU_P$. Thus $N\mid mP$, giving at most $\gcd(m,N)\le m$ choices in the band. Finally the sum of $14P b_P$ over any collection is $O_k(Nme)$, negligible against $HmU$ for $\omega(m)$ periods since $ke\le Hm$.
+
+**Boundary of the proof.** For $k=4,N=13,P=11$ the inactive word $(0,5,10,4)$ becomes $(0,1,2,3)$ under multiplication by 9. The active-only cost for $k>3$ cannot be substituted in (31) on this reasoning.
+
+**Finite optimizer check.** At $N=20,k=3$ replace $H$ by $t=3$. The free maximum is 9 and the optimal score is $28/3$. Each row has ten sites and two ordinary triples. The rank thresholds $tr U_P/N$ are $6.75$ and $4.05$.
+
+| Optimizer | $D_{15}$ | $D_{17}$ |
+|---|---:|---:|
+| $\{0,1,2,5,6,11,13,14,18,19\}$ | 12 | 10 |
+| $\{0,1,3,4,9,10,12,13,18,19\}$ | 6 | 9 |
+
+The first set has no collision at 15, while the second has two. These are exact minima over all injective retained subsets. Price 3 tests the argument at finite scale only.
+
+#### J.3 · Spend the excess once per original progression
+
+Here is a second conversion using the exact free maximum. Use any period from I.1, any resolution of collisions, any affine permutation modulo that period and any subset $Y$ of the lifted image. Each target point has a source label. Require that every ordinary target progression in $Y$ comes from an ordinary progression in $B$ in the given order up to reversal. Subsets of the original $B$ are also allowed. Write $a_{Y,F}$ for the number of target progressions charged to original progression $F$, counting multiplicities. The target residues are distinct within each edge by I.1. Removing a point per target edge gives $(|Y|-r)_+\le\sum_F a_{Y,F}$.
+
+For nonnegative weights $\alpha_Y$ with $\sum_Y\alpha_Y a_{Y,F}\le1$ for each $F$,
+
+$$
+ e\ \ge\ \sum_Y\alpha_Y(|Y|-r)_+. \tag{32}
+$$
+
+This follows by summation. A right side of $H(m-r)-o(Hr)$ would prove A1. Conversely, if a collection $\mathcal F$ of original edges already satisfies $\sum_{F\in\mathcal F}a_{Y,F}\ge(|Y|-r)_+$ for every allowed $Y$, no such weighted combination can exceed $|\mathcal F|$. This upper bound on the method says nothing by itself about how many other edges actually occur.
+
+**A genuine finite improvement.** At $N=8,k=3,t=4$, $B=\{0,1,2,3,5,6,7\}$ maximizes the score, with $r=4$ and six triples. Using only subsets of $B$, the optimum of (32) is five. Each of the five triples other than $(1,3,5)$ can be isolated as the only edge of a five-site subset, and those five edges suffice for every subset inequality by enumeration. Resolve $0,7$ in favor of 0 modulo 7 and translate by 2. In $Y=\{0,2,3,5,7\}$ the only triple $(3,5,7)$ has source $(1,3,5)$. This supplies the sixth unit. The repeated source label at target sites 0 and 7 is allowed.
+
+At $N=6,k=3,t=3$, $B=\{0,1,2,4,5\}$ also maximizes the score, $r=4$, and $e=2$. Even with every admissible affine lift, (32) gives exactly one. Enumeration of both choices at $0,5$ modulo 5 and all twenty affine maps leaves two qualifying lifted subsets of size above four, both charging $(0,1,2)$. That one edge pays every claim including the original subset. Both examples have a collision and illustrate (32) separately from the small-collision hypothesis of (25).
+
+#### J.4 · Actual sets above the free maximum that defeat both estimates
+
+For fixed $k\ge3$ and $0<\eta<1$, there are sets $B\subseteq[N]$ for all sufficiently large $N$ with
+
+$$
+ m=(1+\eta+o(1))r,\qquad
+ D_P\ge(4/3-o(1))HmU_P/N\quad\text{for every allowed }P,
+ \qquad \sup_{\alpha}\sum_Y\alpha_Y(|Y|-r)_+=O_k(m\log N). \tag{33}
+$$
+
+In particular (25) with $m$ in place of $C$ holds even for maximal packings restricted to clean active wraps when $c_P\le m/16$. Yet (29) has a nonpositive numerator here and (32) gives $o(Hr)$. **These sets have $e/(Hm)\to\infty$.** They show that a size surplus and the modular tests do not suffice for these two conversions. They are far from maximizing the true score.
+
+**Blocks.** Use consecutive blocks of length $l=\lceil\log N\rceil$, truncating at the boundary of each quarter and at the interval ends. Select each block independently with probability $p$ in the first and last quarters and $p/2$ elsewhere. Take all its sites. Set $p=4(1+\eta)r/(3N)$. More generally the construction works whenever $p=o(1)$ and $p=N^{-o(1)}$, with $m=(3/4+o(1))pN$. The required rank estimates follow from Szemerédi's theorem and the sphere argument of I.3 using $j=\lfloor\sqrt{\log N}\rfloor$ digits less than $u=\lfloor N^{1/j}/2\rfloor$. One norm class has at least $u^j/(ju^2+1)=N^{1-o(1)}$ points.
+
+For (32) use as $\mathcal F$ just the progressions within individual selected blocks. They number $O_k(lm)$. Remove a point per image edge charged to $\mathcal F$. Split the target interval into three consecutive parts of length at most $\lceil N/3\rceil$. In each part each label occurs at most once. Any original progression in one block represented there would have every target second difference divisible by $P$ and of magnitude below $P$, so would already have been removed. Thus each block contributes at most $3r_k(l)$ remaining sites. Together these give at most $3(m/l+O(1))r_k(l)=o(m)<r$ in the stated regime. The same argument covers the untransformed set. This proves the asserted upper bound on (32).
+
+**A fixed pattern with two colors.** Given small $\epsilon>0$, take an arbitrarily large $J$ with $r_k(\lceil(1+\epsilon)J\rceil)\le(1+2\epsilon)r_k(J)$. Otherwise iteration would grow faster than the length, since the rounded length increases by a factor at most $1+3\epsilon/2$ eventually. This selects a fixed auxiliary pattern, with no regularity assumption at $N$. Let $A$ be maximum free in $[J]$. Some shift from 1 through $\lfloor\epsilon J\rfloor$ has intersection at most $|A|^2/\lfloor\epsilon J\rfloor=o(|A|)$ by counting pairs. Take $A$ in color 0 and the new part of that translate in color 1. Write $I$ for the union of indices, $s=|I|$, $M=\lceil(1+\epsilon)J\rceil$ and $\beta_i$ for the colors. Every progression in $I$ is mixed. A subset avoiding all mixed progressions therefore has at most $r_k(M)\le(1/2+O(\epsilon))s$ indices. For triples the eight indices with colors $00110011$ work with the exact fraction $1/2$.
+
+**Realizations at a period.** Write $U=U_P$. Put the pattern at
+
+$$
+ x_i=a+id+\beta_iP,\qquad i\in I,
+ \quad 4l<d\le\epsilon N/M,\qquad 0\le a,\quad a+(M-1)d<U,
+$$
+
+also using the complementary coloring. All sites lie in the end quarters, in distinct blocks. Every index progression becomes an active wrap, since a nonconstant binary word of length $k\ge3$ cannot be arithmetic. For $\epsilon$ sufficiently small the displacement of the low coordinates is below $P/4$.
+
+Discard a realization if **any two** of its sites are together on an ordinary progression in $B$. Conditional on all its blocks being selected, this costs probability $O_{I,k}(p)$. Indeed a pair fixes only $O_k(1)$ possible completions. Each completion needs at least one block outside the pattern. Otherwise replace each site of the completed progression by its pattern representative in the same block. Each new second difference is bounded in magnitude by $4l$. Since $2Md+4l<P$, the color second difference must vanish, and since $d>4l$ so must the index second difference. This gives a monochromatic index progression, nonconstant because the given pair is distinct. This is impossible. The strict separation matters. At block length 4 and step 4 the eight-index example with $a=0,P=1001$ has sites 1025 and 1029 whose midpoint 1027 lies in an already occupied block.
+
+Let $D$ be the number of allowed steps. For fixed pattern, $D\gg_\epsilon N$ with the constant also depending on $M$. Uniformly in $P$, the number of surviving realizations is at least $2D(U-O(\epsilon N))p^s-o(NDp^s)$ and the number at any one site is at most $(1+o(1))sDp^{s-1}$. For the latter bound, an index and step determine the start and only one coloring matches the given site. Count the other $s-1$ blocks without imposing the discard test.
+
+**Justification of concentration.** These expectation bounds hold with the indicated slack simultaneously. For independent block variables, changing one block changes the total realization count by $O_{I,k}(Nl)$. This includes the discarded realizations, since for each step every possible completion coordinate has the start $a$ with coefficient one. At a fixed site, omit its own block from the test. Any other coordinate varies with a nonzero integer slope in the step, so one block affects $O_I(l)$ terms. There are $O(N/l)$ independent blocks. The bounded differences inequality with deviations $N^{2-1/10}$ and $N^{1-1/10}$ respectively gives exponentially small tails, enough for all polynomially many choices. These deviations are negligible since $p=N^{-o(1)}$ and the pattern is fixed. The same argument gives the size estimate and at least $c_k Np^{k-1}$ ordinary endpoint completions at **every** site using the other $k-1$ sites in $B$. For this last claim, use steps greater than $l$ toward the longer side of the interval. There are $\gg_k N$ choices, each using distinct blocks. This proves the large ordinary count in (33).
+
+For any retained set $T$ of J.1 let $w$ count its clean active wraps. Each of these occurs in at most $2s^2$ realizations, since two assigned indices and their sites recover the step and start, with at most two colorings. All but $2s^2w$ realizations therefore lose at least $(1/2-O(\epsilon))s$ sites. Divide by the maximum load of a deleted site. As $H=o(Dp^{s-1})$, this gives
+
+$$
+ m-|T|+w/H\ \ge\ (1-O(\epsilon))pU-o(pN).
+$$
+
+The constants in the relative $O(\epsilon)$ are absolute since $U\ge N/8$. First fix the pattern, then let $N$ grow. A diagonal choice as $\epsilon\downarrow0$ gives (33) simultaneously. Saturating a maximal clean packing gives $D_P\le Hc_P+kf_P$, proving the assertion about (25).
+
+**A further check on the example.** Precede the translation in I.1 by any unit multiplier. For any subset $Y$ of the lift let $w(Y)$ count target progressions with wrap sources. Then $|Y|-w(Y)/H\le m+o(m)$ uniformly for these examples. This compares with the size $m$. The actual initial score is much lower.
+
+To verify this, write $z(x)=(ax+c)\bmod P$ in $[P]$. For source residues $x<U$ the possible original sites are $x,x+P$. The target copies have the form $z(x)+jP$ for $j=0,1$ on the domains $I_0=[U]$ and $I_1=\{x<U:z(x)<U\}$. For each domain repeat the preceding pattern count using steps $d$ as before with least absolute residue of $ad$ at most $\epsilon N/M$. There are still $\gg_{\epsilon,M} N$ such steps. Divide $[P]$ into $O(M/\epsilon)$ intervals of that width and count pairs among the residues $ai\bmod P$ for $0\le i\le\lfloor\epsilon N/M\rfloor$ falling in a common interval. Cauchy–Schwarz gives quadratically many pairs, each difference occurs at most linearly often, and dropping $d\le4l$ costs $o(N)$ differences.
+
+For each step there are at least $|I_j|-O(\epsilon N)$ starts. Exclude starts near the ends of $[U]$ and those whose target residues are near the ends of the target range, using that $z$ is a permutation. The target pattern is then an ordinary affine copy of the indices. Each surviving mixed progression contributes to $w(Y)$ on that sheet. The same concentration estimates apply since the start restrictions are deterministic and there are polynomially many maps. Before deletions there are $2p|I_j|+o(pN)$ available labels, counting both original choices. The incidence bound, now with $U$ replaced by $|I_j|$ and additive error $O(\epsilon pN)+o(pN)$, leaves at most $p|I_j|+w_j/H+o(pN)$ selected target sites, with $w_0+w_1\le w(Y)$.
+
+Residues outside $[U]$ initially supply $m-2pU+o(pN)$ sites. At most $p(U-|I_1|)+o(pN)$ extra copies arise there by concentration and the upper bound $p$ on selection probability. Adding the two sheet bounds proves the claim. Here and in (33) the diagonal choice can enforce all these estimates together.
+
+#### J.5 · A comparison problem with an exact optimizer
+
+This example identifies an assumption that a continuation must use. It **changes the edge family** and is neither a counterexample to A1 nor an example of an exceptional length for the original rank.
+
+Fix $0<\eta<1/(k-1)$. Use the blocks in J.4 with $p=(C_H(N)/N)^{1/(2(k-1))}$, where $C_H$ still refers to the full interval problem. By I.1 and the sphere bound this tends to zero as $N^{-o(1)}$. Now $Np^{k-1}=\sqrt{NC_H}\gg C_H$ with ratio tending to infinity. Independently mark each selected block with probability $\beta=k\eta/(1+\eta)$. In each marked block take consecutive disjoint $k$-tuples. Together they form a matching of size $s=(\beta/k+o(1))m$. Keep **only** this matching among the internal progressions of $B$. Keep every progression meeting $[N]\setminus B$. Write $\widetilde r,\widetilde C_t$ for this edited problem.
+
+Let $K$ be all sites in selected unmarked blocks. As in J.4, every exterior site completes $\gg_{k,\eta} Np^{k-1}$ original progressions with all other sites in $K$, since each required block has probability at least $(1-\beta)p/2$. These progressions are retained. For any $1\le t\le H$ compare $B$ with an arbitrary set $Y$, writing $X=Y\setminus B$ and $d=|K\setminus Y|$. In passing to $Y\cap B$, each lost matching edge saves at most one score unit and uses a distinct deletion outside $K$. The score loss is at least $d$.
+
+- If $d\ge C_H(N)$, the exterior set $X$ alone scores at most $C_H(N)$ and crossing edges only lower the total.
+- If $d<C_H(N)$, at most $\binom k2 d$ of the displayed completions per exterior point are lost, by the bound on the number of progressions through a pair. More than $H$ remain per point. They have exactly one exterior point, so the insertions cannot raise the score.
+
+Thus $B$ is globally optimal at every such price. At price one, deleting a point per edge identifies the optimal score with the free maximum. Consequently
+
+$$
+ \widetilde r=m-s,\qquad \widetilde C_t=m-s/t,\qquad
+ \widetilde C_H/\widetilde r\longrightarrow 1+\eta .
+$$
+
+These same sets meet the strong cut bound in J.4 using **all original ordinary pairs** to define support. Restricting support to the matching can only increase the clean count. Thus the numeric packing and cut requirements survive, as do the score comparisons in the edited problem. A target edge in a new arrangement may have an ordinary preimage that the edited problem left out. That breaks precisely the use of the complete progression family when transferring counts. As a finite check, in $[8]$ take $B=[8]\setminus\{2\}$ and retain just $(5,6,7)$ internally. The edited rank is 6, the true rank is 4, and $B$ is optimal at prices 1 through 5 but fails at 6.
+
+**Where to stop.** Packings reaching nearly the bound in (25) can avoid all ordinary pairs. For triples, trying to upper-bound the cost in (30) repeats a comparison that forces the opposite inequality. Size excess alone does not guarantee enough independent rank claims in (32). The missing step must use the fact that *every* geometric progression within the actual low-degree optimizer counts. One concrete test for a new argument is whether it forces many ordinary progressions among the sites which the edited example leaves uncharged, with multiplicities controlled at the $H(m-r)$ scale. No such inference is proved here. Section K tests that requirement directly.
+
+### K. Reconstructing ordinary completions from free subsets
+
+**What survives the test.** Every genuine optimizer has small, disjoint free subsets whose yes/no answers recover the number of ordinary completions at every site, up to truncation and a small error. To handle ties, a small price perturbation gives a deterministic description of a *near* optimizer at the original price. This gives another equivalent form of A1, (36). For triples, even the correct sample sizes and agreement on every arithmetic progression and every Fourier frequency allow a false prediction of $(2+o(1))r$. The check against actual ordinary completions matters. **A1 remains open.**
+
+#### K.1 · A test at every site, including sites outside the set
+
+Write $C=C_H(N)$, $r=r_k(N)$, $h=k-1$. Let $\mathcal F$ contain **all** increasing ordinary $k$-APs in $[N]$. Define
+
+$$
+ E(p)=\sum_{F\in\mathcal F}\prod_{i\in F}p_i,\qquad
+ d_p(x)=\sum_{F\ni x}\prod_{i\in F\setminus\{x\}}p_i .
+$$
+
+For sets use their indicators as subscripts. Thus $d_B(x)$ ignores membership of $x$. A pair determines at most $J=\binom k2$ edges, by fixing its positions. For triples, a pair in a free sample votes at both reflected endpoints and at the integral midpoint whenever these sites lie in the interval. Count at most one vote per sample per site. Set
+
+$$
+ u=\lceil b^{1/24}\rceil,\quad \delta=u^{-1},\quad\beta=u^{-2},\quad
+ \epsilon=u^{-16},\quad
+ s=\frac1{\lceil(10^4 k^4 H/\epsilon)^{1/h}\rceil},\quad
+ \lambda=Hs^h,\quad L=\left\lceil\frac{10^6 b}{\lambda\epsilon^2}\right\rceil.
+$$
+
+Here $\lambda\asymp_k\epsilon$, $L=O_k(b^3)$ and $Ls=O_k(b^{-1-2/(3h)})$. For disjoint free samples $S_1,\ldots,S_L$ put $U=\bigcup_j S_j$ and
+
+$$
+ q_x=\min\left(2,\frac{\#\{j:d_{S_j}(x)>0\}}{L\lambda}\right).
+$$
+
+The raw data for a site consist of one bit from each sample, recording whether adding that site would create an ordinary progression. No shorter period is involved.
+
+**Sampling claim.** Suppose $B$ has $m\ge r/2$ sites and $d_B\le 2H$ on $B$. There are disjoint free $S_j\subset B$ such that simultaneously
+
+$$
+ \max_x |q_x-\min(2,d_B(x)/H)|\le\epsilon,\qquad
+ \left|\sum_{S_j} f-s\sum_B f\right|\le O_k(\epsilon sm). \tag{34}
+$$
+
+The second estimate holds for every $j$ and every $f$ in any preassigned family of polynomial size with $|f|\le1$, which may depend on $B$. Include $1$, every ordinary progression indicator of any length, and every phase $e^{2\pi i\theta x}$. For phases a grid of mesh $N^{-3}$ suffices by the derivative bound $2\pi N$.
+
+**Proof.** Independently at each point of $B$, give it color $j$ with probability $s$ each, otherwise leave it uncolored. In each color erase all sites of every monochromatic edge. For a fixed $x$ test any $d'=\min(2H,d_B(x))$ of its links $F\setminus\{x\}$. In one color the probability of a raw hit is between
+$d's^h(1-2Hs^h-hJs)$ and $d's^h$. Indeed, conditional on one present link, disjoint others cost at most $2Hs^h$ by a union bound. At most $hJ$ intersect it and each needs another site. The probability a present tested link touches a monochromatic edge is at most
+$d's^h(2hHs^h+h^2Js)$. An edge sharing one link site needs $h$ more sites. Those sharing two or more number at most $h^2J$ and still need at least one more site.
+
+Raw hits and damage are each increasing events in a single color. For disjoint color groups increasing functions have nonpositive covariance. For one site subtract the values at the zero vector, after which the two increments have zero product. Independent sites preserve the property by conditioning on one block and applying it again to the conditional means on the other block. Decreasing functions work too. Hence the exponential moment of each count across colors is bounded by the product of the marginal moments, for either sign. Apply the Bernoulli Chernoff bound with deviation $L\lambda\epsilon/5$ to each count. The means are at most $2L\lambda$, so the union over $N$ sites costs $o(1)$. Subtract damage for the lower bound. For the upper bound use raw hits when $d_B(x)\le2H$ and clipping otherwise. The two relative losses above are each less than $\epsilon/10$ eventually. This proves the first estimate without any independence claim about the surviving votes.
+
+Each selected site is erased conditionally with probability at most $2Hs^h$. Changing one color choice changes a fixed sample sum by at most $1+2kH$ because only incident edges can change status. Bounded differences at scale $\epsilon sm$ gives an exponent $\gg_k\epsilon^2s^2m/H^2=N^{1-o(1)}$ using J.4. This handles all the stated sums, taking real and imaginary parts separately.
+
+At an exact optimizer deletion gives $d_B\le H$ inside and insertion gives $d_B\ge H$ outside. Equality really can occur on both sides. At test price 1 in $[8]$, $k=3$, the maximizer $\{0,1,3,4,6\}$ scores 4, with completion counts $(1,0,5,1,0,3,1,1)$. A membership rule based only on that count cannot recover this optimizer.
+
+#### K.2 · A deterministic score and its error
+
+Use only the samples to compute the following quantities. Let $\Pr(G\ge j)=(1-\beta)^j$ for nonnegative integers $j$ and $v=1+\epsilon\min(G,u^{16})$. Put $p_x=1$ on $U$ and $p_x=\Pr(v>q_x+\epsilon)$ elsewhere. Write $M=\sum p_x$. In lexicographic order give edge $F$ the largest possible mass $a_F$ up to $\prod_{x\in F}p_x$ subject to cumulative load at $x$ at most $2kHp_x$. Let $W=\sum a_F$. Zero out saturated sites of $p$ to obtain $z$ and write $Z=\sum z_x$. Every surviving edge received full mass. On the support of $z$, $d_z(x)\le2kH$. Charging the removed sites gives
+$2kH(M-Z)\le k(W-E(z))$, hence
+
+$$
+ M-W/H+(M-Z)\le Z-E(z)/H\le C .
+$$
+
+The upper bound follows by independently including sites with probabilities $z_x$. Set
+
+$$
+ T=\sum_x p_x(1-q_x/k),\qquad
+ D=M-Z+\frac1k\sum_x z_x|q_x-d_z(x)/H|.
+$$
+
+The first term in $D$ charges discarded mass. The second charges disagreement between the votes and the true incidence counts on what remains.
+
+**Claim.** Always $T-D\le Z-E(z)/H$ by $\sum z_xd_z(x)=kE(z)$. Some disjoint free samples simultaneously give
+
+$$
+ M\asymp_k C,\quad D=O_k(\delta C),\quad
+ Z-E(z)/H\ge C-O_k(\delta C),\quad
+ \left|\sum_{S_j} f-s\sum_x p_x f(x)\right|=O_k(\delta sM). \tag{35}
+$$
+
+The functions here include all the tests in (34) specified independently of $B$. They include in particular the size test. Thus $\max(T-D)=C+o(r)$, even restricting to $sM/2\le |S_j|\le 2sM$. To see that $\delta C=o(r)$, take $Q=\lceil 2H\log N\rceil$, $n=\lfloor N/Q\rfloor$. B1 gives $C\le(1+o(1))(N/n)r_k(n)$. The product in base $2n$ gives $r\ge r_k(n)r_k(\lfloor Q/2\rfloor)$ by checking consecutive second differences. The sphere estimate in J.4 yields $C/r\le\exp(O_k(\sqrt{\log b}))=b^{o(1)}$.
+
+Consequently an equivalent remaining assertion for A1 is
+
+$$
+ T\le r+o(r)\quad\text{for all sequences of disjoint free samples satisfying the last estimate of (35) and }D=o(M),\ M>0. \tag{36}
+$$
+
+Here take just the size, progression and phase tests. If A1 holds, $T\ge(1-2/k)M$ and $T\le C+D$ first give $M=O_k(r)$ and then the bound. Conversely (35) gives $T=C+o(r)$ on a qualifying sequence. This reduction uses the complete edge family to evaluate $D$. It gives no improvement to the running time in A3.
+
+#### K.3 · Why one description works at the original price
+
+**Resolve ties first.** Give the sites independent copies $v_x$ of $v$. Maximize $\sum_B v_x-e_k(B)/H$, breaking ties by a fixed ordering of sets. This is an exact optimizer of the perturbed objective only. It has $m\ge C/2\ge r/2$, with $d_B(x)/H\le v_x$ inside and $\ge v_x$ outside. Also $ke_k(B)\le 2Hm$ gives $m\le kC_{2H}/(k-1)\le3C$ by thinning with probability $2^{-1/h}$.
+
+With probability tending to one, $\sum_B(v_x-1)=O(\delta C)$. Indeed the expected number of sites anywhere with $v_x>1+\delta$ is at most $N\exp(-u^{13})=o(\delta r)$ by J.4. Also with probability tending to one, only $O(\delta C)$ chosen sites have $v_x-d_B(x)/H\le2\epsilon$. Fix the other prices. The best value with $x$ is $A+v_x$ and the best without it is a constant $B_0$. When chosen, the winning gap is at most $v_x-d_B(x)/H$ by deleting $x$. A small gap therefore restricts the price to an interval of length $2\epsilon$ starting at $B_0-A$. Each of the at most three winning uncapped bins there has mass at most $\beta$ times the conditional probability of selection, since every higher price wins. The final bin adds at most $\exp(-u^{14})$. Sum over sites and use Markov's inequality and $\beta=o(\delta)$.
+
+Choose (34) for this optimizer. For these actual prices define
+$Y=U\cup\{x:v_x>q_x+\epsilon\}$. The clipped estimate gives $Y\subseteq B$ because prices never exceed 2. Every omitted interior site has the small gap just bounded. Thus
+$|B\setminus Y|=O(\delta C)$ and $|Y|-e_k(Y)/H\ge C-O(\delta C)$.
+
+**Avoid selection bias.** The samples depend on the prices. Instead prove the following estimates simultaneously for every possible ordered sample list with $|U|\le6LsC$, which includes the list above. Their number has logarithm at most
+$O(LsC\log(eN/(sC)))=o(\delta^2 C)$ by J.4 and the size of $Ls$. For a *fixed* list, $Y$ has independent indicators of means $p_x$, including the forced ones. Chernoff excludes $|Y|\le3C$ with $M>6C$ simultaneously. For $M\le6C$, all prescribed polynomially many sums with bounded coefficients, even coefficients determined by that fixed list, differ from their means by $O_k(\delta C)$ by Bernstein's inequality and the same union bound.
+
+We also need lower tails for $X=\sum_F w_F 1_{F\subseteq Y}$ with deterministic $0\le w_F\le k$, $\mu=\mathbb E X=O_k(HC)$ and $\sum_{F\ni x} w_F\prod_{i\in F}p_i=O_k(Hp_x)$. Write $X_F$ for its summands and $X_{\sim F}$ for the sum over edges meeting $F$, including $F$. Then
+
+$$
+ \Delta=\sum_F\mathbb E[X_F X_{\sim F}]=O_k(H\mu).
+$$
+
+Indeed, conditional on $F$ present, edges sharing just one point cost $O_k(H)$ by dividing its load by its positive probability. Edges sharing two or more cost $O_k(1)$ by the pair bound. Ignore zero summands. For completeness, split $X=X_{\sim F}+X_{\rm far}$. For $t\ge0$ use $e^{-tX_{\sim F}}\ge1-tX_{\sim F}$. The far part is independent of $X_F$. The increasing variable $X_F X_{\sim F}$ and decreasing $e^{-t X_{\rm far}}$ have nonpositive covariance by conditioning successively on independent bits. This gives
+
+$$
+ \mathbb E[X_F e^{-tX}]\ge
+ (\mathbb E X_F-t\mathbb E[X_F X_{\sim F}])\mathbb E e^{-tX}.
+$$
+
+When the coefficient is negative the inequality is trivial, otherwise use $X_{\rm far}\le X$. Sum, integrate the logarithmic derivative and apply Markov to get $\Pr(X<\mu-a)\le\exp(-a^2/(2\Delta))$ for $a>0$, with the zero case immediate. At $a=\delta HC$ this permits the same simultaneous choice for polynomially many systems per list.
+
+**Transfer the score, then the local counts.** First take weights $a_F/\prod_{i\in F}p_i$ with zero for a zero denominator. Then $e_k(Y)\ge W-O_k(\delta HC)$, so $M-W/H\ge C-O_k(\delta C)$. The trimming inequality gives both $M-Z=O_k(\delta C)$ and the near-optimal score in (35). Size concentration gives $M=m+O_k(\delta C)$, and (34), the small omission count and concentration give the last assertion of (35).
+
+Now take the deterministic set $I=\{x:z_x>0,\ d_z(x)>Hq_x\}$. Give edges supported by $z$ weight $|F\cap I|$ and the others zero. The load condition follows from the degree cap after trimming. The mean is $\sum_I z_xd_z(x)$. The realized count is at most $\sum_{Y\cap I}d_B(x)$ since $Y\subseteq B$. By (34) this is at most $H\sum_{Y\cap I}(q_x+\epsilon)$. Concentration of the latter bounded coefficients shows
+$\sum_I z_x(d_z(x)/H-q_x)=O_k(\delta C)$.
+Finally $\sum z_xq_x=\sum_B q_x+O_k(\delta C)=k e_k(B)/H+O_k(\delta C)$. Both $B$ and $z$ score within $O_k(\delta C)$ of $C$ with masses that close, so $e_k(B)/H=E(z)/H+O_k(\delta C)$. Subtracting the signed sum bounds the negative part too. This proves (35).
+
+#### K.4 · A false prediction that passes all the linear tests
+
+**Counterexample to dropping $D$ from (36), for $k=3$.** There exist disjoint free samples satisfying the size, progression and phase estimates there, with $p$ an indicator, $M=(2+o(1))r$ and $T=(2+o(1))r$. Nevertheless $M-Z=(1-o(1))M$. This is a statement about what observations suffice. The predicted set is very far from an optimizer. The construction does not assume an exceptional length.
+
+The construction protects a union of residue classes from every vote. Independent affine maps in different columns make the samples look uniform on the linear tests while leaving those protected classes untouched.
+
+For the proof $s\asymp u^{-104}$, $L\asymp u^{72}$, $\lambda\asymp u^{-16}$. Use the [Kelley–Meka bound for triples](https://arxiv.org/abs/2302.05537) only to ensure $N/r$ grows faster than every fixed power of $u$. J.4 gives $\log(N/r)=O(u^{12})$.
+
+**Where the prediction will be one.** Choose a prime $Q$ between $u^{15}N/r$ and twice that, put $R=\lfloor 2Qr/N\rfloor\asymp u^{15}$ and take $R$ residues $D_0$ modulo $Q$ with normalized nonzero Fourier coefficients $O(\sqrt{\log Q/R})=o(\delta)$. Here and below normalize by set size. A uniform sample works by the bounded sum tail and a union bound, or take independent draws and exclude repetitions, which have probability $O(R^2/Q)$. Let $P_0=\{x\in[N]:x\bmod Q\in D_0\}$ and $m_0=|P_0|\sim2r$. Each sample will have size $\lfloor sm_0\rfloor$, will miss $P_0$ and will never vote on $P_0$. Outside $P_0$ every site will obtain at least $2L\lambda$ votes. Thus $p=1_{P_0\cup U}$ with $|U|=o(\delta m_0)$.
+
+Here are two elementary uniformity facts used in the construction. For any nonempty set of residues of period $d=N^{o(1)}$ repeated on $[N]$, the difference between its normalized phase averages and those on $[N]$ is at most the largest normalized nonzero Fourier coefficient on the period plus $O(\sqrt{d/N})$. Indeed, discard the last incomplete block at cost $O(d/N)$. If $\|d\theta\|>\sqrt{d/N}$ the average over complete blocks is $O(\sqrt{d/N})$. Otherwise round $\theta$ to the nearest $j/d$ in the within-block factor only. For a progression whose step is coprime to $d$, complete cycles give discrepancy $O(d/N)$ in the two normalized proportions. For prime $d$ and a step divisible by it, the discrepancy is at most the reciprocal of the number of selected residues plus $O(d/N+1/d)$. Thus $P_0$ passes all the linear tests against uniform measure to $o(\delta)$.
+
+**A free set with many distinct representations.** Fix a prime $\ell$ between $u^{11}$ and $2u^{11}$, let $t=u^3$, $n=\lfloor N/\ell\rfloor$. We will use $t$ different columns of length $n$ and omit the short remainder. For a large fixed constant $B_*=10^7$, set $v_*=B_* R s r/t$. We need a free $V\subset[n]$ with $v_*\le|V|\le2v_*$ and at least $c n$ distinct integers $z$ admitting $u^{26}$ pairwise vertex-disjoint representations $z=2v-w$ from $V$ with $v\ne w$. Constants $c>0$ below can decrease.
+
+First, a maximum free $A\subset[m]$ has $|2A-A|\ge c m$. Write $d=|2A-A|$. Send $a$ to $\lfloor 20d\{\alpha a\}\rfloor$ with uniform $\alpha$ on the circle. Discard $a$ if $\|\alpha(a-y)\|\le 2/(20d)$ for some $y\in(2A-A)\setminus\{a\}$. Expected loss is at most $|A|/5$. The remaining bins are distinct since $A\subseteq 2A-A$. A progression of distinct bins would put its first original site $a$ within that tolerance of $y=2b-c$ after multiplication, with $a\ne y$ by freeness. Thus $r_3(20d)\ge4|A|/5$. If $m\ge80d$, two copies in base $40d$ with high digits 0 and 1 would beat $|A|$.
+
+Take the largest $j$ with $2^j r_3(\lfloor n/(2\cdot3^j)\rfloor)\ge v_*$. Put $B=3^j$, $m=\lfloor n/(2B)\rfloor$, and take $V=2B A+V_j$ where $V_j$ has $j$ ternary digits in $\{0,1\}$. This is free by reducing the equation modulo $2B$ and then digit by digit. For the size estimates, subdivision gives $r_3(m)\ge c r/(\ell 3^j)$ as long as $n/(2\cdot 3^j)\ge2$. Hence $j\ge(81\log u-O(1))/\log(3/2)$ since $\ell v_*/r\asymp u^{-81}$. The chosen $m$ tends to infinity since $v_*=N^{1-o(1)}$ while $2^j\le N^{\log_3 2}$. Subdivision into at most four intervals of length $\lfloor m/3\rfloor$ now gives the upper bound $2v_*$ by failure at $j+1$.
+
+Balanced ternary words of length $j$ give $B$ consecutive low values. Almost all have at least $j/5$ adjacent pairs $(-1,e)$ with $e=0,1$ in low-to-high order. Their number has mean $2(j-1)/9$ and variance $O(j)$ by independence at distance two. Such pairs never overlap. Independently replace any of them by $(2,e-1)$, preserving the value. Each digit in $\{-1,0,1,2\}$ has a unique expression $2i-h$ with $i,h\in\{0,1\}$. This gives at least $2^{j/5}$ different representations for each good low value. Combine with one representation of each high value in $2A-A$. The low intervals for distinct high values are disjoint. Each vertex occurs at most once per role for a fixed result, so after discarding at most one diagonal pair a greedy matching keeps at least a third. This exceeds $u^{26}$ eventually since $81\log 2/(5\log(3/2))>27$.
+
+**How to draw a sample.** Proceed successively, excluding previously used sites. Their number is at most $Ls m_0$, which is $o(N/u^a)$ for each fixed $a$. The estimates below are uniform over the history.
+
+1. Choose $t$ independent uniform column labels modulo $\ell$. Require distinct labels forming a set $J_0$ free modulo $\ell$, with nonzero normalized Fourier coefficients at most $u^{-5/4}$. Failure has probability $O(t^3/\ell)+O(\ell e^{-c t u^{-5/2}})=o(1)$. Condition on success. Translation invariance gives every label inclusion probability $t/\ell$.
+2. On residues outside $D_0$ join distinct $a,b$ if any of $2a-b,2b-a,(a+b)/2$ lies in $D_0$ modulo $Q$. Maximum degree is $3R$ or less. Activate each vertex independently with probability $1/(100R)$, retaining only active vertices without active neighbors. Denote this set by $A_0$. No two sites in its classes can complete a site in $P_0$, even if the two residues coincide.
+3. In each chosen column $a+\ell[n]$ independently send $V$ by a uniform invertible affine map modulo a prime $P\in(4n,8n)$, keeping images in $[n]$. Reinsert the column label, retain only residues in $A_0$ modulo $Q$ and exclude used sites. The union is free. A progression must be in one column by the labels, and pulling it back there gives a modular progression in $V$, hence an ordinary one since $P>4n$.
+4. Subsample uniformly to $\lfloor sm_0\rfloor$. Restart the round if short or if the normalized size proportions on any progression or the normalized phase averages differ from uniform on $[N]$ by more than $10\delta$.
+
+**Why restarts are rare.** Conditional on good labels, failure in steps 2–4 has probability $o(u^{-a})$ for every fixed $a$, as the following estimates show.
+
+- For a vertex outside $D_0$ the expected retention is $(100R)^{-1}(1-1/(100R))^{\deg}$. All but $O(R^2+R)$ vertices have degree $3R$. Indeed the three neighbor lists indexed by $d\in D_0$ are $2a-d,(a+d)/2,2d-a$ with distinct slopes. A collision between lists or a hit on $D_0$ determines $a$. Changing one activation changes any bounded sum by at most $1+3R$. Bounded differences at scale $Q/(Ru^2)$ and a union over the $Q$ frequencies give $|A_0|\ge Q/(200R)$ and normalized nonzero coefficients $O(u^{-2})$ with the claimed probability.
+- The allowed sites before the column maps are periodic with period $Q\ell$ apart from the remainder and used sites. The Fourier coefficients factor by the Chinese remainder theorem. For progression tests with step divisible by one prime, the mass in that single residue is at most $1/t$ or $1/|A_0|$, up to the incomplete block. The other steps use complete cycles. The omitted remainder and used sites are negligible even relative to the allowed mass $\gg Nt/(\ell R)$. Thus the allowed sites agree with uniform measure within $o(\delta)$ on all tests.
+- Conditional on those sites, each column sum against a test of modulus at most one has expectation $|V|/P$ times the eligible sum there and variance $O(|V|)$ by uniform sampling of ordered distinct pairs. For the constant test require every column within $|V|/(Ru^2)$ of its mean. This fails with probability $N^{-1+o(1)}$. The resulting total is $\gg t|V|/R$, in particular at least $t|V|/(2000R)$ for large $N$ and hence enough for step 4. Each column contributes at most $2|V|/R$ using $|A_0|\le Q/(90R)$ from the same concentration. For a fixed other test the same deviation probability per column and independence imply probability at most $N^{-8+o(1)}$ of eight bad columns. Union over the progression tests and the phase grid. Seven exceptional columns contribute $O(1/t)=o(\delta)$ after normalization. Finally sampling without replacement preserves all these tests to $O(u^{-2})$ by the bounded sum tail, since $sm_0=N^{1-o(1)}$.
+
+**Why every other site gets enough votes.** Fix $x\notin P_0$. Its column is selected with probability $t/\ell$. Write $x=a+\ell x'$ where even $x'=n$ is allowed. With probability at least $c$ its inverse image under the column map is a good result $z$ above. The good results stay distinct modulo $P$. Condition on that inverse image. The multiplier is uniform nonzero, so each of the $u^{26}$ chosen pairs maps to $x'+d,x'+2d$ for uniform nonzero $d$ modulo $P$. A constant fraction of signed steps toward the longer side place both in $[n]$. Used sites forbid $o(n)$ choices. For each $b_0\in D_0$ exclude the equations
+$x+\ell d=b_0,\ x+2\ell d=b_0,\ 2x+3\ell d=2b_0,\ x+3\ell d=b_0$ modulo $Q$. These cost $O(R(n/Q+1))=o(n)$ choices and the remaining reflected endpoint is $x$ itself. Exclude equal residues as well.
+
+We can insist the resulting pairs use **distinct** residues across all their endpoints. For two distinct original vertices the difference of their images is uniform nonzero modulo $P$. When both are kept in $[n]$, equality modulo $Q$ costs $O(1/Q+1/n)$. A union bound over the polynomially many pairs of vertices costs $o(1)$. By expectation and the trivial upper bound, with probability at least $c$ there are at least $cu^{26}$ usable pairs with disjoint residues. This argument needs no independence of the different mapped pairs.
+
+Expose the residue activations last. Each usable pair survives isolation with probability $\gg R^{-2}$ and two distinct pairs simultaneously with probability at most $(100R)^{-4}$. The first two inclusion-exclusion terms give probability $\gg u^{26}/R^2\gg u^{-4}$ for at least one, since $u^{26}/R^2\to0$. The exceptional events above cost $o(u^{-4})$ conditional on the column labels. On good size outcomes the last subsampling keeps both members of a designated surviving pair with probability bounded below by a fixed positive constant since the pool has size $O(t|V|/R)=O(sm_0)$. Subtract any remaining bad test events before conditioning on acceptance.
+
+Thus the conditional probability of a vote is $\gg(t/\ell)u^{-4}\gg u^{-12}\gg\lambda$ in each round. Iterating the conditional exponential moment for the negative of the count gives lower-tail failure at most $\exp(-cLu^{-12})$ per site. This beats $N$ since $\log N=O(u^{24})$. Hence some list has the asserted simultaneous votes. The linear tests follow by comparison with uniform measure, including the negligible forced mass. Since $q=0$ on $P_0$ and $q=2$ elsewhere, $T=m_0+|U|/3$.
+
+**Why the full ordinary count rejects it.** If a fixed positive fraction of $P_0$ survived trimming, some residue in $D_0$ would retain that density up to a constant in an ordinary progression of length $m\sim N/Q$. Such a subset has $\gg m^2$ triples. Indeed choose a fixed length $j$ with free density below a quarter of that constant by Szemerédi. For each positive step up to a sufficiently small constant times $m/j$, averaging over all admissible starts loses only a small boundary fraction, giving $\gg m$ words of length $j$ containing a triple. Each triple occurs in $O_j(1)$ such words. But the surviving sites have degree at most $6H=o(m)$, a contradiction. This proves $Z=o(M)$.
+
+**Limit of the example.** The votes on the samples themselves are all 2. Genuine samples satisfy an additional test. Include $f(x)=\min(2,d_B(x)/H)/2$ in (34), then use (34) to replace it by $q_x/2$ and K.3 to compare the total to $\sum p_x q_x/2$. This forces the average vote on each sample to agree with the predicted average to $O(\delta)$. The example fails that test by $2-o(1)$. In particular it says nothing against (36) with its stated hypotheses.
+
+#### K.5 · A direct test on every ordered pair at an exact optimizer
+
+Return to **any original, unperturbed optimizer** $B$ and write $m=|B|$. There is a further quantitative test of whether free samples could come from that same set. Define
+$h_{ij}=|\{x\in S_i:d_{S_j}(x)>0\}|$ for $i\ne j$. In (34) one can ensure, simultaneously for every ordered pair,
+
+$$
+ h_{ij}=k s\lambda(m-C)+O_k(\epsilon s\lambda m),\qquad
+ \frac{|S_i|}{s}-\frac{h_{ij}}{ks\lambda}=C+O_k(\epsilon m). \tag{37}
+$$
+
+In other words, count how many points in one free sample would create a progression in a second one. The same score can be estimated from every ordered pair, provided the samples were chosen together as in the proof.
+
+Indeed condition at a fixed $x\in B$ on its initial color being $i$. For color $j$ all its $d_B(x)$ links have unchanged selection probabilities. The raw-hit and damage argument still works since forcing color $i$ at $x$ can only prevent monochromatic edges of color $j$. To lose $x$ itself to erasure after one specified link is present, a monochromatic edge of color $i$ must use $h$ additional sites outside that link. Its conditional union bound is $Hs^h=\lambda$. Thus the expected contribution of $x$ lies between $(1-O_k(\epsilon))s^{h+1}d_B(x)$ and $s^{h+1}d_B(x)$. Sum and use $\sum_B d_B=kH(m-C)$. Changing one initial color changes $O_k(H)$ sample sites. For this count only edges entirely in $B$ matter, so each changed site affects $O_k(H)$ tests. Bounded differences gives exponent $\gg_k(\epsilon s\lambda)^2m/H^4=N^{1-o(1)}$, enough for every pair together with (34). This estimate also holds with $m-C$ replaced by $e_k(B)/H$ for the perturbed set of K.3, adjusting constants for the degree bound $2H$.
+
+Thus persistent excess would give, on the **same** exact optimizer, an entire list with
+$h_{ij}\le k\lambda(|S_i|-sr)-\Omega_k(s\lambda r)$ for every distinct pair, with the constant depending also on the excess. This is a necessary condition. Freeness and disjointness alone cannot contradict it. For example partition part of a maximum free set into $L$ disjoint pieces of size $\lfloor2sr\rfloor$, possible since $Ls=o(1)$. Every $h_{ij}$ is zero. The estimate of $C$ in (37) requires the sampling hypotheses.
+
+**Stopping point.** The outstanding step is a rank bound using simultaneous realization by the same optimizer. The example in K.4 excludes the indicated linear tests alone. The partition example excludes the pair inequality alone. Neither satisfies all the required conditions. Checking the candidate by simply counting its own ordinary edges again reduces to A1. L.1 now recovers all the internal edges using additional information about where the hits occur. L.2 separates this from the task of converting their cost into a free set.
+
+### L. From simultaneous hits to a rank bound
+
+**Result.** Keep a single exact optimizer at the original price. Several coordinated lists of the kind in (37) suffice to expose **every ordinary progression**, including its individual sites. Equation (39) gives a sufficient rank bound from these data. The unresolved costs are the excess of a fractional cover over the price budget and the cost of removing odd cycles before rounding. The nine-site example shows why an exterior replacement may be necessary. The ten-site example and the large construction show why a fractional cover alone does not suffice. **A1 remains open.**
+
+#### L.1 · Recovering all incidences on one optimizer
+
+Write $B$ for any optimizer of $C=C_H(N)$, $m=|B|$, $\mathcal E$ for its internal ordinary edges and $e=|\mathcal E|$. Thus $C=m-e/H$, $d_B\le H$ on $B$ and $m\le kC/(k-1)$. Use exactly $s,L,\lambda,\epsilon,h$ of K.1. A report for $(F,x)$, $F\in\mathcal E$, $x\in F$, means that in one list $x\in S_i$, $F\setminus\{x\}\subseteq S_j$, $i\ne j$, and $d_{S_j}(x)=1$. The sample coordinates identify the unique edge. Merely knowing the numerical matrix $(h_{ij})$ does not give these reports.
+
+**Simultaneous claim.** For all sufficiently large $N$, there are
+
+$$
+ O_k(s^{-k}/L^2) \tag{38}
+$$
+
+lists of $L$ samples each, all drawn from this $B$, satisfying (34) and (37) in each list, such that **every** $(F,x)$ has a report. Disjointness is within each list. Different lists can reuse points. When $e\ge m/b$, one can additionally require $h_{ij}=(1+O_k(\epsilon))k s^k e$. This includes every fixed-excess sequence since $e\ge m-r$ by deleting one point per edge. Under this relative requirement the order in (38) is necessary. There are $ke$ required reports, and a list can supply at most $\sum_{i\ne j}h_{ij}=O_k(L^2s^k e)$. This is an incidence count, not a computational speed claim.
+
+**Construction.** Put $D=1/s$. Choose a prime $D/2<q\le D$. In one round assign to each site of $B$ an independent uniform vector in $\mathbb F_q^h$ and an independent uniform label in $[D]$. For each nonzero linear functional up to scalar, use its $q$ values as colors. There are $(q^h-1)/(q-1)$ choices. Apply one of a bounded number of masks to the labels, leaving other labels uncolored. Each mask contains exactly $q$ labels and every set of at most $k$ labels lies in some mask. To construct them, partition $[D]$ into $4k$ nearly equal groups, take every union of $k$ groups and pad each to $q$. For a fixed direction and mask the probability of each color is exactly $s$. Erase all sites of monochromatic edges as in K.1.
+
+Cover all pairs of colors by $O((q/L)^2)$ lists of length $L$. Partition the colors into groups of size at most $\lfloor L/2\rfloor$, take pairs of groups and pad with distinct colors. Here $q/L\to\infty$. Use a sufficiently large **constant** number of independent rounds depending only on $k$. This gives (38).
+
+Fix $(F,x)$. Its $k$ vectors are affinely independent except with probability $O_k(1/q)$, by exposing a basis of differences. On success the other $h$ vectors span a hyperplane missing the vector of $x$. Choose its normal and a mask retaining all of $F$ using only the data on $F$. In that direction the other $h$ sites have one color and $x$ has a different color. Conditional on the data on $F$, an edge meeting $F$ in one site can erase that site with probability at most $q^{-h}$. There are at most $kH$ such edges. Only $O_k(1)$ other edges different from $F$ meet it twice or more, by pair codegree, and each needs at least one more site with a specified color. The same estimates exclude a second completion at $x$ in the chosen link color. Thus the chance of failure in one round is $O_k(1/q+Hq^{-h})=O_k(\epsilon)$. Erasure can destroy a completion but cannot create one.
+
+**Why no exceptional edge need be left.** Here are details of the simultaneous probability argument. A union bound over the edges with only a constant number of rounds would be insufficient.
+
+- Repeated failure of a given incidence is decided by the sites of $F$ and edges meeting $F$. This uses $O_k(H)$ sites, and a fixed site enters $O_k(H^2)$ such events. With enough rounds each probability is at most $b^{-A}$ for any prescribed fixed $A$.
+- Use the raw-hit and damage deviations of (34) for each list and test site, with a predetermined choice of at most $2H$ links. These events depend on $O_k(H^2)$ sites even for an exterior test, and have probabilities at most $\exp(-100b)$ from the constants in K.1. Their total probabilities over $N$ sites and polynomially many lists in $b$ are $o(1)$.
+- The sum and ordered-pair deviations in (34) and (37) are global events. Their individual probabilities are at most $\exp(-m b^{-a})$ for some fixed $a=a(k)$ by the bounded differences bounds there. For the relative claim use deviation $\epsilon s^k e$ when $e\ge m/b$. The expected hit count in K.5 already has the stated relative error. All these scales are inverse powers of $b$ times $m$ or larger. Include the same prescribed tests as in (34).
+
+Join events using a common site variable. Give the three types respective weights $2b^{-A}$, $2\exp(-100b)$ and $\exp(-m b^{-a}/2)$. For either local type the neighboring weights sum to $o(1)$ by the support bounds, taking $A$ large. For a global event the total is $O_k(mH b^{-A})+o(1)=o(m b^{-a})$. Thus each probability is at most its weight times the product of one minus the neighboring weights. Indeed the local products exceed $1/2$ and the global product is at least the exponential of minus twice the total weight. These conditions give positive probability of avoiding all events. To see this, induct on the number of avoided events in a conditioning. First condition on avoiding non-neighbors, which does not affect the event. Adding avoidance of neighbors divides the upper bound by at most the reciprocal of the product just used, by the induction hypothesis applied successively. Each conditional probability is therefore at most its weight, strictly below one. This proves the claim.
+
+**Consequence.** Merge identical reports by the original site coordinates. The resulting edges are exactly $\mathcal E$. Any proposed deletion can now be tested against the same data, even if chosen after seeing all lists. The following step uses that extra information beyond (37).
+
+#### L.2 · A sufficient bound and a necessary obstruction
+
+Allow a free set $X\subseteq[N]\setminus B$, possibly empty. For each ordinary edge $F\subseteq B\cup X$ require the nonempty set $F\cap B$ to be hit by a deletion. This includes every edge from L.1. When $X\ne\varnothing$ one must additionally check **all** mixed edges, even those using several exterior sites. Let $0\le y_x\le1$ on $B$ be a fractional deletion, meaning $\sum_{x\in F\cap B}y_x\ge1$ for every requirement. Write
+
+$$
+ a_X=\sum_B y_x-e/H-|X|.
+$$
+
+Choose $0<\gamma<1/(2k)$. Take all sites with $y_x\ge1-k\gamma$ for certain deletion and ignore requirements already hit. On the sites with $\gamma\le y_x<1-k\gamma$, join two whenever they occur in a common remaining requirement. Let $T$ be **any** set of vertices whose removal makes this graph bipartite. Then
+
+$$
+ \boxed{\displaystyle 0\le C-r\le a_X+k\gamma m+|T|.} \tag{39}
+$$
+
+In particular $a_X\le o(m)$, $\gamma=o(1)$ and $|T|=o(m)$ for the same choices suffice for A1 since $m\le kC/(k-1)$. No rank appears in these sufficient tests. They do not provide the choices.
+
+**Proof.** Delete $T$ too. Each still unhit requirement contains at most two graph vertices, since three would make a triangle. The small coordinates contribute less than $k\gamma$, so at least one graph vertex is present. Increase the remaining graph coordinates by $k\gamma$, capped at one. Their sum in each unhit requirement is at least one. With a common uniform $\theta$ in $[0,1]$, delete a vertex on the first side if its increased coordinate is at least $\theta$, and on the other side if it is at least $1-\theta$. A singleton with weight one is always deleted. In a pair the two thresholds sum to one, so at least one member is always deleted. The expected cost including certain deletions is at most $\sum y_x+k\gamma m+|T|$. Keeping the other sites together with $X$ proves (39).
+
+For $X=\varnothing$, the exact identity
+
+$$
+ H a_\varnothing=\sum_{x\in B}(H-d_B(x))y_x+
+     \sum_{F\in\mathcal E}\left(\sum_{x\in F}y_x-1\right) \tag{40}
+$$
+
+has two nonnegative terms. It follows by counting incidences in the reports once. In particular the fractional cost can never be less than $e/H$. For an integral deletion leaving a free set together with $X$, the same right side divided by $H$, less $|X|$, is exactly the gap between $C$ and the resulting size. If $X$ contains even one point, at least $H/\binom k2$ original sites must be deleted. Insertion at the optimum gives at least $H$ completions there, and any one deletion destroys at most $\binom k2$ of them.
+
+**What persistent excess would force.** Suppose $C-r\ge\alpha m$ for a fixed $\alpha>0$. For the original optimizer take a minimum fractional cover of its internal edges. Either $a_\varnothing\ge\alpha m/4$, or at $\gamma=\alpha/(4k)$ every odd-cycle transversal has at least $\alpha m/2$ sites by (39). If $a_\varnothing=o(m)$ along such a sequence, this second obstruction survives on sites of degree $(1-o(1))H$. Indeed (40) bounds the number of graph vertices below degree $(1-\eta)H$ by $a_\varnothing/(\gamma\eta)$. Choose $\eta\downarrow0$ sufficiently slowly.
+
+In this last case the graph on the remaining sites contains $\Omega_\alpha(m/\log m)$ vertex-disjoint odd cycles of length $O_\alpha(\log m)$. For detail, greedily remove disjoint odd cycles of length at most $2R+1$, with $R=\lceil\log m/\log(1+\alpha/8)\rceil+1$. Every radius-$R$ ball in what remains is bipartite by distance parity. From any center some radius below $R$ has next layer of size at most $\alpha/8$ times the ball, or growth would exceed $m$. Keep that ball, discard its next layer and continue on the remainder. The kept balls have no edges between them. They cost at most $\alpha m/8$ discarded sites in total. Since the initial transversal bound was linear, the greedily removed cycles used a linear number of sites. The graph edges in these cycles are pairs from actual reported progressions.
+
+**A second test available on the same data.** For $0<\theta<1$ repeatedly remove a site with residual degree at least $(1-\theta)H$ until there is none. Write $R_0$ for the remainder and let $v$ be the size of any maximal disjoint family of remaining edges. Each prior deletion lost at most $\theta$ in score. The endpoints of the family cover all residual edges, giving
+
+$$
+ C-r\le \theta(m-|R_0|)+kv-e_k(R_0)/H. \tag{41}
+$$
+
+Thus excess $\alpha m$ forces $v\ge\alpha m/(2k)$ at $\theta=\alpha/2$ in every such run. Even the fractional cover of $R_0$ now costs at least $e_k(R_0)/H+\theta v$, by applying (40) to $R_0$ and using the disjoint edges. The residual family is not necessarily induced, and $R_0$ need not be an optimizer. The point is that a highly saturated obstruction cannot indefinitely survive this removal process without leaving a different obstruction.
+
+#### L.3 · Two counterexamples with genuine interval optimizers
+
+These use small test prices $t$ in place of $H$. They test the inference from a single optimizer. They are not exceptional sequences at the asymptotic price.
+
+- **An outside site can be necessary even at zero score gap.** In $[9]$ for $k=4$ take $B=[9]\setminus\{4\}$. The nine edges have site degrees $(2,3,5,5,6,5,5,3,2)$. Every eight-site set has at least three edges, with equality only for $B$. For $3<t<6$ its score $8-3/t$ beats both $7$ and $9-9/t$, so it is the unique optimizer. It is also optimal at $t=3$. The interval rank is 7, realized by $\{0,1,2,4,5,7,8\}$. Inside $B$ the two disjoint four-site end blocks force rank at most 6, attained by deleting 3 and 6. Inserting 4 then attains 7. Even as $t\downarrow3$ the cost of insisting on an internal solution stays one above the true minimum number of net deletions.
+- **Fractional equality can miss an odd cycle.** For triples in $[10]$ at price 2, $B=\{0,1,2,5,6,8,9\}$ has precisely $(0,1,2),(1,5,9),(2,5,8)$. The minimum edge counts for sizes $5,\ldots,10$ are $0,1,3,6,12,20$. Hence $C_2=11/2$ and $r=5$. Weight $1/2$ at each of $1,2,5$ and zero elsewhere pays exactly $3/2=e/2$. The three chosen sites form a triangle in L.2. No single site hits all three edges. Two deletions are necessary and sufficient. This is the obstruction to discarding the graph term in (39).
+
+#### L.4 · A large fractional obstruction at the actual price for triples
+
+Here the degree bound, the complete ordinary edge set, (37), (38) and equality in the fractional budget hold simultaneously. **Global optimality is absent.** Write $t$ for the largest even integer with $2^t\le H$, $d=2t$. Work first in $[5^d]$ with $d$ digits in base 5. Let $U$ have all digits 0 or 2, so $u_0=|U|=2^d$. Identify it with binary strings.
+
+Choose $H$ distinct masks of Hamming weight $t$, with $\lfloor H/3\rfloor$ disjoint groups of three of the form $a,b,a\mathbin{\oplus}b$, where $\oplus$ means coordinatewise addition modulo 2. Such triples exist by taking two $t$-sets meeting in $t/2$ sites. A uniform coordinate permutation makes each member uniform among the $\binom{2t}{t}>3H$ masks for large $t$. At every greedy step the union bound therefore allows a fresh triple. Fill the at most two remaining slots arbitrarily.
+
+For each chosen mask add the points with digit 1 exactly on that mask and digits 0 or 2 elsewhere. Call their union $V$ and put $P=U\cup V$. Every ordinary triple has endpoints in $U$ and midpoint in $V$. Indeed the digit equations have no carry since discrepancies are at most four. Endpoints have the same 1-mask by parity. If this mask is nonempty and the endpoints differ, their midpoint would have more than $t$ ones. With both endpoints in $U$, their differing positions must be a chosen mask. Thus each $U$-site has degree $H$ and each $V$-site degree $2^{t-1}\le H/2$. In particular
+
+$$
+ |P|=(1+H/2^t)u_0\le5u_0,\qquad
+ e_3(P)=Hu_0/2,\qquad y=\tfrac12 1_U .
+$$
+
+This $y$ covers each edge exactly and pays $e_3(P)/H$. Nevertheless **every** free subset of $P$ is smaller than its score by at least $u_0/8\ge |P|/40$.
+
+To prove this let $a_0,b_0$ count deleted sites of $U,V$. Each three-mask group partitions the binary strings into four-site cliques on cosets of the span of its two generators. In each clique all six pairs have a chosen mask. In a clique with $j$ deleted sites, at least $5-2j$ endpoint pairs remain, by evaluating $\binom{4-j}{2}$. Different groups use different pairs. Each remaining pair requires its midpoint deleted. Consequently
+
+$$
+ \lfloor H/3\rfloor(5u_0/4-2a_0)\le 2^{t-1} b_0\le Hb_0/2.
+$$
+
+Since $\lfloor H/3\rfloor\ge H/4$ here, $a_0+b_0\ge5u_0/8$, treating a negative parenthesis separately. This proves the gap.
+
+To realize sets of size $N^{1-o(1)}$, take $A$ maximum triple-free in $[\lfloor N/(2\cdot5^d)\rfloor]$ and use $2\cdot5^d A+P$. The guard in this base forces any triple to have identical high digits. The example therefore repeats with no edited edges and the same relative gap. Its size follows from J.4 since $5^d$ is polynomial in $b$. The sampling arguments apply here because they need only degree at most $H$ and size $N^{1-o(1)}$, with $m-C$ in (37) replaced by $e/H$. This verifies the simultaneous sampling property on the model, without asserting the insertion test outside it. The next argument shows why the scale $N^{1-o(1)}$ alone is misleading.
+
+#### L.5 · A rank gain that excludes the common-spacing example
+
+Let $W_d=\{0,2,\ldots,2\lfloor(5^d-1)/4\rfloor\}$, with $U$ as in L.4. Suppose $p_i+aU$ are disjoint copies in $[N]$ for one positive integer $a$ and their union is free. The following bound uses the whole interval, with no nesting or unknown rank at a comparable length. If there are $J_0$ copies then
+
+$$
+ r_3(N)\ge J_0\,r_3(|W_d|). \tag{42}
+$$
+
+**Proof.** The two patterns have the same endpoints. Moreover
+$U+U-2U$ contains every even integer between $-(5^d-1)$ and $5^d-1$. After dividing by two each digit can be any of $-2,-1,0,1,2$, from the expressions $i+j-2l$ with binary digits. Balanced base 5 gives the whole range. This contains all discrepancies needed for $W_d+W_d-2W_d$.
+
+Replace every copy by $p_i+aW_d$. A progression using different copies would supply a discrepancy of three offsets. Represent that same discrepancy by three offsets in $U$. The common spacing gives an original progression, necessarily nonconstant by disjointness. The same argument rules out a collision of expanded copies by taking a constant triple with sites assigned to different copies. Thus the expanded copies are disjoint with no mixed progression. Take a maximum free subset in each to obtain (42).
+
+In particular, inside a genuine optimizer at the original price, if the endpoint sets of these copies have free union, their total size is at most
+$2^d r_3(N)/r_3(|W_d|)\le(2/5)^d\exp(O(\sqrt d))m$
+by the sphere bound. In L.4 their fraction is at least $1/5$. In fact the entire guarded model has size $o(r_3(N))$ by (42). This rules out explaining a fixed score excess by that example. In the same situation if $J_0 r_3(|W_d|)\ge C-o(C)$ then (42) directly gives A1 along the lengths in question.
+
+**Spacing matters.** Already at $d=2$ take $U=\{0,2,10,12\}$ and $9+2U=\{9,13,29,33\}$. The union is free. Expanding the first pattern introduces 6 and the mixed triple $(6,9,12)$. The argument does not extend unchanged to separate spacings.
+
+**Where to stop.** All the original incidences can be recovered, so adding more lists to improve (37) repeats a completed step. The remaining question is whether one can obtain the small combined cost in (39) for actual optimizers. One concrete test is to start with the residual disjoint edges in (41) and find an exterior gain when the internal cover costs too much. This must allow many edges among their endpoints and check every mixed edge with the proposed exterior sites. The common-spacing proof handles a particular family of obstructions. It gives no classification of arbitrary odd cycles or residual edges.
+
+### M. Joint deletion costs on one optimizer
+
+**Result and limit.** Keep $B,C,m,e,H,r$ from L, with $B$ a genuine score optimizer, and keep the same free exterior set $X$ throughout each test. There are two improvements to (39). One can repair a cycle at **any site of a progression witnessing it**. Alternatively, a cut and a weighted path problem give simultaneous bounds for a chosen pair from every requirement. Persistent excess would force many short witnesses for **every** such choice. Neither argument yet excludes these witnesses for all large intervals.
+
+#### M.1 · Charge whole progressions in (39)
+
+For the original $y,\gamma$ of L.2, label each graph edge by a witnessing progression, retaining parallel labels. A labelled cycle uses the union of the full progressions on its edges, including sites in $X$ and sites with zero weight. Let $L\subseteq B\cup X$ meet every such union for odd cycles of length at most $2R+1$, $R\ge1$. Then
+
+$$
+ C-r\le a_X+k\gamma m+|L\cap X|+\sum_{x\in L\cap B}(1-y_x)
+        +m(m^{1/R}-1). \tag{43}
+$$
+
+Delete $L\cap B$, forgo $L\cap X$, and discard all requirements meeting $L$. On the remaining graph every radius-$R$ ball is bipartite. Otherwise two adjacent sites at the same distance give an odd cycle of length at most $2R+1$ using a breadth-first tree. From any center some radius below $R$ has next layer of size at most $(m^{1/R}-1)$ times the ball, by multiplying the growth ratios. Keep that ball, discard the next layer and repeat. No two retained balls are joined. The total discarded is bounded by the final term of (43). Apply the threshold rounding of (39) to the survivors. If $L$ meets all odd cycles the last term is unnecessary.
+
+For example, with $\nu_R$ the largest number of these short cycles disjoint in **all their sites**, one can take $|L|\le k(2R+1)\nu_R$ by taking the unions from a maximal disjoint collection. Consequently if $C-r\ge\alpha m$ and $a_X+k\gamma m\le\alpha m/2$, taking $R=\lceil\log m/\log(1+\alpha/4)\rceil+1$ forces $\nu_R\ge\alpha m/[4k(2R+1)]$. The graph-vertex version in L.2 alone would allow every cycle to use a common midpoint outside the graph.
+
+#### M.2 · A cut measures the fractional cost of a pair selection
+
+For every progression $F\subseteq B\cup X$ select two sites of $F\cap B$, or its only site if forced. Call this selection $\pi$. A deletion must hit each selected pair or singleton. Write $\tau_\pi$ for the fewest such deletions. Fixing $\pi$ can strengthen the original requirements. Minimizing $\tau_\pi$ over selections gives exactly the minimum deletions with $X$ retained, since any feasible deletion can be included in the selection on each edge.
+
+An internal progression has weight $w_F=1/H$, a mixed one weight zero. Give site $i\in B$ the unused capacity $c_i=1-\sum_{F:i\in\pi(F)} w_F\ge0$ by $d_B(i)\le H$. For a fractional cover $p$ of the selected requirements define
+
+$$
+ E(p)=\sum_i c_i p_i+\sum_{F\subseteq B}w_F(p_i+p_j-1)
+     =\sum_i p_i-e/H,\qquad \{i,j\}=\pi(F).
+ \tag{44}
+$$
+
+The second sum runs over internal progressions only. Both terms are nonnegative. At integral $p$ the second term charges exactly the pairs with **both** sites deleted. Denote the minimum by $\delta_\pi$. In (39) this choice pays $a_X=\delta_\pi-|X|$. The unrestricted fractional optimum of L.2 can be smaller.
+
+Use literals $K_i,D_i$ meaning keep and delete, opposite to each other, and terminals $s,t$. A hard arc cannot leave the source side of a cut. A soft arc pays its capacity if it does. Use the following network.
+
+| Requirement | Hard arcs | Soft arcs and capacities |
+|---|---|---|
+| Pair $i,j$ | $K_i\to D_j,\ K_j\to D_i$ | $D_i\to K_j,\ D_j\to K_i$, each $w_F$ |
+| Singleton $i$ | $s\to D_i,\ K_i\to t$ | None |
+| Site $i$ | None | $s\to K_i,\ D_i\to t$, each $c_i$ |
+
+Omit zero-price soft arcs. Each pair of soft arcs shares a label. The minimum cut is exactly $2\delta_\pi$, and a minimizing $p$ can be chosen in $\{0,1/2,1\}^B$. Indeed, let $a_i,b_i$ indicate source-side membership of $K_i,D_i$. Put $2p_i=1-a_i+b_i$. The hard arcs give $a_i\le b_j$ and $a_j\le b_i$, or $p_i=1$ at a singleton. The two soft pair arcs contribute $w_F(b_i-a_j+b_j-a_i)$ and the site arcs contribute $2c_i p_i$. Conversely assign potentials $1-p_i,p_i$ to $K_i,D_i$ and $1,0$ to $s,t$. Thresholding at one common uniform level gives no hard crossings and expected cut price $2E(p)$. The same cut calculation holds if some costs in (44) are set to zero with the corresponding hard constraints retained.
+
+As $\pi$ varies, the least $\delta_\pi$ is precisely the minimum over **half-integral** covers of the full requirements, less $e/H$. A half-integral cover either pays a whole site or pays two halves on every edge, which supplies the selection. This is a structural restriction on the test, with no claim of half-integrality for general progression hypergraphs.
+
+#### M.3 · What an odd cycle actually costs
+
+On a set of $u$ sites use just the pair rows of the table, with arbitrary nonnegative weights. Keep hard arcs at length zero. Give both soft arcs of a positive-weight pair the same length $z_F\ge0$. Write $\bar l$ for the opposite of a literal, $d$ for directed shortest-path distance, infinite if unreachable. Define the linear program
+
+$$
+ Z=\min\left\{\sum_F w_F z_F:
+ d(l,\bar l)+d(\bar l,l)\ge1\ \text{for every literal }l\right\}. \tag{45}
+$$
+
+Equivalently impose the inequality on each pair of opposing paths, counting lengths with multiplicity. Simple paths suffice for this finite program. Let $Q$ be the minimum total weight of pairs deleted at both ends over covers of all the pairs. Then
+
+$$
+ Z\le Q\le 12\log(1+2u)Z.
+$$
+
+**Proof.** Give length one to each doubly deleted pair and zero to the rest. One opposing path goes from a true literal to a false one and must traverse a violated soft clause. This proves the lower bound.
+
+For the upper bound the empty case is immediate. In the remaining graph choose a literal $a$ with $d(a,\bar a)\ge1/2$. At least one orientation works and removing variables can only increase distances. For $0<t<1/4$ take the forward ball $d(a,l)<t$. It contains no complementary pair, since reversing and negating one path would give $d(a,\bar a)<2t$. No hard arc leaves. Pay once per soft label with an arc leaving, set all ball literals true and their opposites false, then remove these variables. Every incident unpaid clause is satisfied regardless of later choices. A fixed false member of a clause forces its partner into the ball by the corresponding implication. When $Z=0$ no payment occurs.
+
+For $Z>0$ use the volume
+$$
+ V(t)=Z/u+\sum_{\text{remaining soft arcs }i\to j}
+              w_F\min\{z_F,(t-d(a,i))_+\}.
+$$
+Here $u$ stays at its initial value and unreachable tails contribute zero. Away from breakpoints the derivative dominates the crossing price, by $d(a,j)\le d(a,i)+z_F$. Since $V(1/4)\le Z/u+2Z$, integrating $(\log V)'$ gives a radius with price at most $4\log(1+2u)V(t)$. Across all rounds the base terms sum to at most $Z$, and positive contributions from an arc occur only in the round removing its tail. The two arcs per label contribute at most $2Z$ in total. This proves the bound.
+
+**Use on the same optimizer.** Take a minimizing half-integral cut in M.2. Let $U=\{i:p_i=1/2\}$, $u=|U|$. Fix all the zero and one sites, leaving only pairs on $U$ to enforce. Use (45) on these pairs with their original prices, writing $Z_U$ for the result and $Z_B$ for (45) on all pairs, omitting terminals. Then
+
+$$
+ \boxed{\displaystyle
+ C-r+|X|\le\tau_\pi-e/H
+ \le 2\delta_\pi+12\log(1+2u)Z_U,\qquad
+ \max(\delta_\pi,Z_B)\le\tau_\pi-e/H.} \tag{46}
+$$
+
+Indeed a site charge or a pair charge outside $U\times U$ costs at most twice its fractional charge. For a positive-weight pair with zero fractional charge and a fixed endpoint the other endpoint is fixed at the opposite value. The only additional charges are the doubly deleted pairs on $U$. The lower bounds follow from (44) and (45), and $Z_U\le Z_B$. This argument produces an integral deletion, so (39) can also be used with that deletion and empty graph. In particular at $X=\varnothing$ it suffices to find one selection with $\delta_\pi=o(m)$ and $Z_U=o(m/\log m)$ together. A poor selection can fail even when the original rank is large.
+
+**A sharper version when the exterior credit matters.** Fix any $A\subseteq B$ with $S=A\cup X$ free. In $B\setminus A$ let $P$ consist of sites completing an edge with $S$ and $U=B\setminus(A\cup P)$. Put $u=|U|$. Giving $A,P,U$ values $0,1,1/2$ is feasible since each edge avoiding $P$ uses at least two sites of $U$. For fixed zero set $A$ this is cheapest among half-integral choices. Call $A$ the anchor. Maximize $2|A|+u$, equivalently minimize
+$\sigma=C-|S|-u/2$. Choose any pair in $U$ on each remaining edge, forming a graph $G$.
+
+Every independent $I$ in $G$ can join $A$. New blocked sites belong to $N_G(I)$, since the selected pair on a newly blocking edge must use its sole site outside $S\cup I$. The objective gain is at least $|I|-|N_G(I)|$. Thus $|N_G(I)|\ge |I|$. For arbitrary $Y$ apply this to $I=Y\setminus N_G(Y)$ with $N_G(I)\subseteq N_G(Y)\setminus Y$. This gives $|N_G(Y)|\ge|Y|$, so the bipartite double of $G$ has a perfect matching. Indeed an unmatched left vertex in a maximum matching would reach a deficient left set by alternating paths. Put weight $1/2$ on an original pair label for each directed match. The total incident weight at every vertex is one.
+
+For these new weights a cover $D$ of $G$ has double-deletion price exactly $|D|-u/2$ by counting incidences. Hence with $Z_*$ from (45) for these weights,
+
+$$
+ C-r\le \sigma+12\log(1+2u)Z_* . \tag{47}
+$$
+
+This preserves the whole signed credit in $\sigma$. A nonbipartite graph can have $Z_*=0$. More generally (47) applies to any such choice admitting unit incident weights. The best extension containing $S$ has size $|S|+u-\min_\pi\tau(G)$, minimizing over remaining pair selections, since an actual extension supplies a deleted site on each remaining edge. The restriction to extensions of $S$ can lose rank.
+
+#### M.4 · A necessary packing for every selection
+
+Fix $0<\alpha\le1$, $C-r\ge\alpha m$. Work at the integer price $H$. Split each site label into $Hc_i$ parallel copies of price $1/H$ each, keeping its two arcs together. Internal pair labels already have that price. The total soft price is $m-e/H\le m$. Count **soft traversals**, with repetitions. Use two kinds of witnesses.
+
+1. A path from $s$ to $t$ with at most $\ell_1=\lceil8/\alpha\rceil$ soft traversals.
+2. A pair of opposing literal paths in (45) on $B$ with at most $\ell_2=\lceil24\log(1+2m)/\alpha\rceil$ soft traversals altogether.
+
+Each progression arc uses all $k$ original sites of its label, even for a mixed singleton. A site arc uses its single site. Hard and soft arcs alternate, so a witness of type $i$ uses at most $3k\ell_i$ sites. It needs at least one soft arc.
+
+**Hitting inequality.** Suppose $L\subseteq B\cup X$ and a set $Y$ of soft labels meet all witnesses, either at a site or at a **soft** traversal of a label in $Y$. Then
+
+$$
+ 2|L|+|Y|/H\ge\alpha m/2. \tag{48}
+$$
+
+Discard requirements and site terms meeting $L$, and set the prices of $Y$ to zero, removing just those soft arcs. Keep all other coefficients unchanged. In this reduced problem the first cost expression of (44) still has its cut interpretation. Give every remaining soft arc length $1/\ell_1$ and hard arcs length zero. The distance from $s$ to $t$ is at least one. A uniform threshold in $(0,1)$ on distance from $s$ has expected cut price at most $2m/\ell_1$ because each soft label has two arcs. Thus the reduced minimum fractional charge is at most $m/\ell_1$. For (45) on the remaining half sites constant lengths $1/\ell_2$ are feasible, with cost at most $e/(H\ell_2)\le m/(2\ell_2)$ by the degree bound. The rounding proof of (46) gives a reduced integral charge at most
+$2m/\ell_1+6m\log(1+2m)/\ell_2\le\alpha m/2$.
+
+For precision, extend this deletion $D$ by zero on $L\cap B$ before restoring costs. The algebraic identity (44) holds even for an unhit erased pair, whose contribution is negative. Restoring soft labels adds at most $|Y|/H$. At most $H|L|$ internal progressions met $L$, adding at most $|L|$. Finally delete $L\cap B$ and forgo $L\cap X$ for at most $|L|$ more. The resulting set is free, giving (48) even after dropping the favorable $-|X|$.
+
+**Consequence.** For every $X,\pi$, for all sufficiently large $m$ one of the two types $i$ admits at least $H/2$ families of at least
+$$
+ \left\lceil \alpha m/(48k\ell_i)\right\rceil \tag{49}
+$$
+witnesses each. Within each family the full site supports are disjoint. Across all the families a soft label is used softly by at most one witness. Hard labels can recur across families.
+
+To prove it, build $H$ families successively. Retain as $Y$ all previously spent soft labels. Within a new family greedily choose witnesses avoiding both $Y$ on soft steps and the sites already used in that family. Stop as soon as either type reaches (49), keeping only that type. Before this happens the used sites number less than $\alpha m/8$. Previous families used at most $H(\alpha m/(48k)+\max_i\ell_i)\le H\alpha m/4$ soft labels for large $m$. By (48) another witness exists. A majority type now works. This gives a constant length bound for the first alternative and a logarithmic one for the second. It requires neither an induced matching as in F nor a hypothesis that the initial fractional cover is cheap.
+
+**Where arithmetic must enter.** The threshold and packing arguments to this point used the genuine optimizer only through its score and degree bound. They do not exploit the insertion tests at all outside sites. A contradiction would follow by choosing **one** $X,\pi$ that precludes both packings at the stated scales for each putative fixed gap. A large packing for a single bad selection has no converse implication.
+
+#### M.5 · Genuine interval checks and counterexamples
+
+- In L.3 on $[10]$ at price 2 take $A=\{0,6,8,9\}$ and $X=\varnothing$. The remaining sites $1,2,5$ form a triangle, $\sigma=0$. Put weight $1/2$ on each pair. Opposing paths around the triangle together use each of the three soft labels once, forcing $Z_*\ge1/2$. Two deletions attain equality.
+- A triangle can also cost **nothing** above the half price. In $[17]$ for triples at price 2 take $B=\{0,1,3,4,5,12,13,15,16\}$. Its only progressions are $(1,3,5),(3,4,5)$. The verified inequality $2|Y|\le16+e_3(Y)$ for all $Y\subseteq[17]$ proves optimality. Take $X=\{10,11,14\}$, $A=\{0,1,3\}$. Then $P=\{5,12\}$, $U=\{4,13,15,16\}$ and $\sigma=0$. This is one of four maximizing anchors for that $X$. The distinct residual pairs are $(4,16),(13,15),(13,16),(15,16)$. The graph in (39) needs a vertex removed. Give unit weight to $(4,16),(13,15)$ only. Deleting $15,16$ on $U$ pays no double charge. Thus $Z_*=0$ and $\{0,1,3,4,10,11,13,14\}$ attains $r=C_2=8$.
+- **Minimizing the half cost first can lose rank even at the prescribed price.** For triples on $[21]$, $H=8\cdot6^8=13{,}436{,}928$ exceeds the full degree bound 20, so every insertion strictly improves score and $B=[21]$ is the unique optimizer. Among the 30,848 free sets, the unique maximizing $A$ for $2|A|+u$ is $\{0,5,15,20\}$, with $P=\{10\}$ and $u=16$. For a free $A'$, write $x_i$ for membership and $y_i$ for being blocked. Then $x_i+y_i\le1$ and $x_i+x_j\le1+y_l$ for each orientation of a progression with third site $l$. For $A'\ne A$ we also have $1+\sum_A x_i\le4+\sum_{i\notin A}x_i$. AnTT proves from these inequalities that $\sum x_i\le2+\sum y_i$, while $A$ has difference three. Since $2|A'|+u'=21+|A'|-|P'|$, this proves uniqueness. The best free extension of $A$ has eight sites, witnessed by adding $1,4,11,14$. The interval rank is nine, witnessed by $0,1,3,4,11,13,14,16,20$. The upper bounds use the residual and full indicator constraints, respectively. This is a finite obstruction to freezing the zero sites, with no claim that $\sigma$ is small here.
+- **Limits of (45).** On $K_4$ the least double charge is one for any unit incident weights. The path minimum is $2/3$ with weight $1/2$ along a four-cycle and zero elsewhere, but $1/2$ with unit weights along a perfect matching only. On $K_6$ missing edge $\{3,5\}$, with vertices numbered from zero, the tested matching and ball choices delete five vertices where four suffice. These are graph tests. Neither the relaxation nor a particular rounding order should be treated as an exact rank calculation.
+
+#### M.6 · Identical graphs can conceal different repair costs for triples
+
+**Scope.** These are complete ordinary progression systems at the prescribed $H$, with the internal degree cap. They are **not asserted to be global optimizers**. The examples have the same size, edge count, unique optimal fractional weights up to relabelling, and isomorphic graphs in (39). Even the fraction of graph edges needed to make each graph bipartite is at most $1/H$. Yet the internal loss above the fractional price ranges from a positive fraction of the size to a vanishing fraction.
+
+Take $t,d,U$ from L.4, $u=2^d$. Reserve coordinate zero. In the next $t$ coordinates group the positions into consecutive pairs. For even $2\le s\le t$, let $c_s$ flip the first $s$ positions of these $t$ coordinates. A good mask has weight $t$, includes coordinate zero and takes one position from each grouped pair. There are $2^{t/2}\binom{t-1}{t/2-1}>H$ choices for large $t$, since $2^t\le H<4\cdot2^t$. They come in pairs differing by $c_2$. Choose $J=(H-2)/2$ such pairs and one additional good mask.
+
+Apply the binary linear involution $T_s x=x\oplus x_1(c_s\oplus c_2)$, where $x_1$ is the first grouped bit. It preserves the class of good masks and takes $c_2$ to $c_s$. Use the resulting $H-1$ good masks and the single exceptional mask $c_s$. Add all midpoint sites as in L.4. The masks form an antichain, since no good mask contains $c_s$. The same digit argument therefore excludes every other triple. To compare equal sizes, pad the system with $u/4-u/2^s$ isolated points from $2\cdot5^d+U$. The added sites are free, the two block indices are free and the base prevents carries between blocks. The common padded size is $u+u/4+(H-1)u/2^t$.
+
+The endpoint graph on $U$ joins binary strings differing by one of the masks. The maps $T_s$ give graph isomorphisms, and deleting the $c_s$ matching leaves a bipartition by coordinate zero. Each endpoint has degree $H$, each good midpoint has degree $g_0=2^{t-1}$, and each exceptional midpoint has degree $M=2^{s-1}$. The fractional optimum is $u/2=e/H$. Equality in (40) forces zero at every nonendpoint and sum one on every endpoint pair. Each of the $J$ mask pairs together with $c_s$ partitions $U$ into four-site cliques, so the endpoint values are all $1/2$. Every odd-cycle transversal in (39) has size at least $u/2$.
+
+**Exact cost.** For the full ordinary system just constructed, the minimum number of deletions is
+
+$$
+ \boxed{\displaystyle u/2+u/2^{s+1}.} \tag{50}
+$$
+
+Delete the endpoints with coordinate zero equal to one. The surviving exceptional pairs all have this coordinate zero, and their midpoints number $u/2^{s+1}$. Deleting these suffices. Equivalently the exceptional midpoints with that coordinate zero repair this particular rounding, while all $u/2^s$ exceptional midpoints meet every odd cycle for (43).
+
+For the reverse inequality let $a,b,h$ count deletions of endpoints, good midpoints and exceptional midpoints. The $2J$ paired good matchings leave at least $2J(u/2-a)$ pairs, so $g_0 b\ge 2J(u/2-a)$ and $a+b\ge u/2$ since $g_0\le2J$. In a four-site clique with $j$ deletions at least $5-2j$ pairs survive. Sum over the $J$ partitions. Each good pair occurs at most once and each exceptional pair occurs $J$ times. Thus
+
+$$
+ J(5u/4-2a)\le g_0 b+JMh,\qquad
+ 2(a+b)+Mh\ge5u/4.
+$$
+
+Add $(M-2)(a+b)\ge(M-2)u/2$ to obtain $a+b+h\ge u/2+u/(4M)$. This proves (50). For $s=2$ the extra price is $u/8$. For $s=t$ it is $O(u/H)$. This also explains why M.4 permits hard labels to recur. In the endpoint graph all odd cycles use the single exceptional matching. Counting its edges alone loses the multiplicity at the **other** site of each progression. The guarded replication in L.4 is possible here as well, and L.5 still excludes the common-spacing construction as evidence for a global gap.
+
+
+#### M.7 · The global score and mixed progressions
+
+The following strengthening uses the score of other subsets of the same interval. It applies even when $X$ has linear size. First suppose $S,U$ are as in the half-integral construction of M.3. Maximality of $2|A|+u$ is unnecessary. Keep **all** residual progressions in $S\cup U$, choose two sites in $U$ from each, and now charge $1/H$ to **every** soft label, mixed ones included. For a set $L\subseteq S\cup U$ erase the progressions meeting $L$. Let $d_i^\pi$ count surviving selected pairs at $i$ with multiplicities, and set
+$$
+ D_\pi(L)=H^{-1}\sum_{i\in U\setminus L}(d_i^\pi-H)_+ .
+$$
+One may also discard a list $Y$ of soft labels, retaining their hard arcs. Let $Z'$ be (45) on the surviving sites with these conventions. Then
+
+$$
+ \boxed{\displaystyle C-r\le 2\sigma+2|L|+D_\pi(L)+|Y|/H+
+        12\log(1+2u)Z'.} \tag{51}
+$$
+
+**Proof.** Write $f$ for the number of surviving progressions. Global optimality tested on $(S\cup U)\setminus L$ gives $f/H\ge |S|+u-|L|-C$. Round (45) on $U\setminus L$ and let $I$ consist of the kept sites. Each of the $f$ selected pairs meets $I$ at most once. Thus
+$$
+ f/H\le |I|+D_\pi(L)+|Y|/H+12\log(1+2u)Z'.
+$$
+The set $(S\setminus L)\cup I$ is free. Combining its size with both estimates gives (51). In particular overload is measured only at the selected surviving endpoints. Even a very high degree on $S$ does not enter this charge.
+
+**An optimizer test for the overload.** For $V=B\cup X$ put $e_V=e_k(V)$, $s_V=C-|V|+e_V/H\ge0$ and $\Delta_V=H^{-1}\sum_{i\in V}(d_V(i)-H)_+$. Then
+$$
+ D_\pi(L)\le\Delta_V\le 2\sqrt{\binom{k}{2}(e_V/H)s_V}. \tag{52}
+$$
+Delete each overfull site of $V$ independently with probability $p$. For an edge with $j$ such sites its hit probability is at least $jp-\binom j2p^2$. The expected score gain is at least $p\Delta_V-p^2\binom{k}{2}e_V/H$, and at most $s_V$ by global optimality. Maximize the quadratic. Its maximizing probability is at most $1/(k-1)$ since $H\Delta_V\le k e_V$, with zero edges immediate.
+
+Here $Hs_V=e_V-e-H|X|$ is precisely the surplus of mixed progressions above the insertion price. If $s_V=o(m)$ then $e_V/H=O(m)$ since $|X|\le r\le m$. Thus $\Delta_V=o(m)$. In fact $\Delta_V=0$ at $X=\varnothing$. A cheap cover alone does not imply the surplus condition.
+
+For any fractional cover $y$ in (39), extend it by zero on $X$. Counting incidences on $V$ as in (40) gives
+$$
+ \sum_{i\in B}(1-d_V(i)/H)_+ y_i+
+ H^{-1}\sum_{F\subseteq V}\left(\sum_{i\in F}y_i-1\right)
+ \le a_X-s_V+\Delta_V. \tag{53}
+$$
+The sum is over progressions. In particular for $a_X\le o(m)$ and $s_V=o(m)$ the two nonnegative terms are simultaneously $o(m)$. This includes mixed edges. At half weights the number of residual edges with three or more half sites is then $o(Hm)$. As M.6 illustrates, small relative edge count by itself need not make the site repair cheap.
+
+#### M.8 · A stronger alternative for every cheap fractional cover
+
+Suppose $C-r\ge\alpha m$ with fixed $0<\alpha\le1$, $s_V=o(m)$, and $a_X+k\gamma m\le o(m)$ for the cover in (39). In particular the following statement applies to **any** cheap fractional cover on the optimizer itself. Call the sites used as graph vertices in (39) intermediate. For all sufficiently large $m$, one of the following must occur.
+
+1. At least $\alpha m/(32k)$ pairwise site-disjoint unhit progressions each contain at least three intermediate sites.
+2. There are $H$ families of labelled simple odd cycles in the graph of (39). Each cycle has length at most $2\ell+1$, where $\ell=\lceil48\log(1+2m)/\alpha\rceil$. In each family the full progression supports of distinct cycles are disjoint and the sum of cycle lengths is at least $\alpha m/(8k)$. In each cycle one can mark at least $\lfloor\text{length}/2\rfloor$ alternating edges so **all marked progression labels across all families are distinct**. Thus at least $\alpha Hm/(24k)$ different labels are marked. Unmarked labels may recur between families.
+
+**Reduction from arbitrary weights.** If the first alternative fails, let $L_0$ be the union of a maximal disjoint collection of those progressions. It has size below $\alpha m/32$. Forgo $L_0\cap X$, delete $L_0\cap B$ and the certain deletions in (39). Each surviving edge must have two intermediate sites. Zero or one would give total weight below one since the small sites contribute less than $k\gamma$. Three or more would contradict maximality. Increase each intermediate weight by $k\gamma$ capped at one and reset small weights to zero. This covers the pairs. The cut proof of M.2 with unit site costs and zero pair costs yields a half-integral pair cover of no greater cost. Including all previous charges gives a half cover with
+$\sigma\le a_X+k\gamma m+|L_0|$.
+Here $S$ consists of the retained exterior and the new zero sites, $U$ of the half sites. Any extra sites paid in full may stay deleted. Every remaining progression uses precisely two sites of $U$, and its label is present in the original graph. By (52) we have $2\sigma+\Delta_V\le\alpha m/4$ for large $m$.
+
+**Packing proof.** Apply (51) to this system. For any further $L,Y$ with $2|L|+|Y|/H<\alpha m/2$, there must be opposing paths using at most $\ell$ soft steps in total. Otherwise the constant length $1/\ell$ is feasible, and the last term of (51) is at most $\alpha m/4$ because the residual pair count divided by $H$ is at most $(u+\Delta_V)/2\le m$ for large $m$. This contradicts the gap.
+
+A path between complementary literals projects to an odd closed walk, with alternating hard and soft steps and length at most $2\ell+1$. Cut out even closed portions, or retain a shorter odd closed portion, until a simple odd cycle remains. Alternation along the resulting linear list persists, with at most one seam when closed. Mark a nonadjacent subset of $\lfloor\text{length}/2\rfloor$ soft steps. The progression labels within a simple cycle are different because each label selected only one pair.
+
+Build the families in order. Use as $Y$ all earlier marked labels and as $L$ the full supports already used in the current family. Before the target total length is reached, $|L|<\alpha m/8$. Allowing overshoot by one cycle per finished family, $|Y|/H\le\alpha m/(8k)+2\ell+1<\alpha m/4$ for large $m$. Thus another cycle is available. Each cycle marks at least one third of its edges. This proves the claim. The same proof works if $2\sigma+D_\pi(L)\le\alpha m/4$ is established directly for the required erasures and the surviving pair count is at most $Hm$.
+
+**Why the internal degree cap cannot exclude the second alternative.** In M.6 every site-disjoint family of labelled odd cycles has at most $u/2^s$ cycles since each uses an exceptional midpoint. Conversely one can build $H$ families, each with $\lceil u/(128M)\rceil$ disjoint four-site cliques including their full progression supports, using distinct good edges throughout. There are $Ju/4$ candidate cliques across the partitions. Each uses at most ten sites. An endpoint occurs in $J$ cliques, a good midpoint in at most $g_0$, an exceptional midpoint in at most $MJ$. A new clique therefore excludes at most $10MJ$ candidates within its family. Permanently exclude just the chosen clique between families, since each paired good edge occurs in only one candidate. Greedy choice works for large $t$ because
+$$
+ (H+10MJ)\lceil u/(128M)\rceil < Ju/4
+$$
+using $H\le3J$, $M\ge2$ and $M=o(u)$. With vertices $x,y=x\oplus a,z=x\oplus b,h=x\oplus c_s$ for a paired $a,b$, the two paths
+$K_x\to D_h\to K_y\to D_x$ and $D_x\to K_y\to D_z\to K_x$ use only good soft steps. Their triangles permit the required markings. For $s=2$ these families have linear total cycle length per family despite the exceptional matching having only $u/2$ edges. For $s=t$ even the upper bound multiplied by $O(\log N)$ is $o(u)$ since $2^t>H/4$. This is an obstruction to deducing the desired exclusion from the degree bound and fractional equality alone.
+
+**Remaining step.** Neither the required cheap cover nor the exclusion of the two alternatives has been proved for genuine optimizers at exceptional lengths. The full-site multiplicities matter even for the unique minimizing weights. Repeating an unlabelled odd-cycle count or improving the fractional price in isolation misses that issue. A useful new test would bound how many *different* ordinary progressions can serve as the marked edges while the complete supports stay disjoint within each family. It must also handle the first alternative and the possibility that every fractional cover is expensive.
+
+### N. A change of price and a test at every cardinality
+
+**Result.** A1 failure at the original price forces a different kind of witness on the **same interval**. There is a genuine optimizer at a real price $v\le H^{1+o(1)}$ for which the progression count has a supporting power of growing exponent. In particular, cheap internal fractional deletion is impossible there. At that price no exterior set simultaneously gives a cheap fractional deletion and small insertion surplus as in M.8. This identifies a missing case in the proposed route through (39). It does not establish failure or prove A1. The new price may be above $H$.
+
+#### N.1 · Comparing two prices at the same length
+
+For real $t>0$ write $F(t)=C_t(N)$. Then $F(t)=r$ for $t\le1$, since deleting one site per edge suffices. Uniformly for $t>0$ and $u\ge1$,
+
+$$
+ F(ut)\le F(t)\exp\!\big(O(\sqrt{\log(2u)})\big). \tag{54}
+$$
+
+Here is a direct proof. Let $M=\lceil u\rceil$ and choose a triple-free $A\subseteq[M]$ of size $M\exp(-O(\sqrt{\log(2M)}))$. For completeness, take $j=\lceil\sqrt{\log M}\rceil$ for large $M$ and $a=\lfloor M^{1/j}/2\rfloor$. In base $2a$ take $j$ digits from $[a]$ and keep a largest level of the sum of their squares. There are at most $ja^2+1$ levels. Equal squared norms forbid a nonconstant midpoint by strict convexity, and addition has no carries. Bounded $M$ is absorbed by the constant.
+
+On the unit circle use intervals $[i/(4M),i/(4M)+1/(16M))$ for $i\in A$. Choose independent uniform phases $\alpha,\beta$ and retain a site $x$ of an optimizer for $F(ut)$ when $\alpha x+\beta$ belongs to their union modulo one. Its retention probability is $p=|A|/(16M)$. In any surviving progression the first three interval indices must satisfy the exact midpoint equation. After scaling by $4M$ the error is less than $1/2$, and the index discrepancy is smaller than $4M$, excluding wraparound. Thus the first two indices agree. The two phases at distinct sites are independent uniform, since their difference is uniform and the first is uniform conditional on $\alpha$. The survival probability of an edge is at most $p/(16M)\le p/u$. The expected score at $t$ is at least $pF(ut)$. This proves (54).
+
+#### N.2 · Selection and the supporting power
+
+Assume $F(H)\ge(1+\delta)r$ on an unbounded sequence, with fixed $\delta>0$. Write $L=\log H$. Take an integer $J\to\infty$ with $J^2=o(L)$, for instance $\lfloor\sqrt L/\log L\rfloor$ eventually. Write $D=J+1$, $s=1/J$, $\lambda=\min(\delta/8,1/8)$ and
+$$
+ W(t)=1+\lambda\left(\frac{\log(1+t^s)}{\log(1+H^s)}+(t/H)^s\right).
+$$
+Choose $v>0$ maximizing $F(t)/W(t)$. A maximum exists by comparison with $H$, the limit $r$ at zero, and the limit zero at infinity. Thus $v>1$, and $F(v)\ge F(H)/(1+2\lambda)\ge(1+\delta')r$ for some fixed $\delta'>0$. If $v>H$, (54) gives
+$\lambda(v/H)^s\le(1+2\lambda)\exp(O(\sqrt{\log(2v/H)}))$.
+Hence $\log^+(v/H)=O_\delta(J^2)$.
+
+Take **any** optimizer $B$ at $v$ and write $m=|B|$, $e=e_k(B)$, $d=e/v$, $C=F(v)$, $\beta=d/C$. Its own smooth ratio $(m-e/t)/W(t)$ attains its maximum at $v$. Differentiating this one branch, without differentiating the envelope, gives
+
+$$
+ \beta=\frac{vW'(v)}{W(v)},\qquad
+ \frac{c_\delta}{L}\le\beta\le\frac1J. \tag{55}
+$$
+
+The upper bound follows from $x/(1+x)\le\log(1+x)$. For $1<v\le H$ the derivative of the log term in log price is at least $s/(2\log(1+H^s))\gg1/L$ before multiplication by $\lambda$, and $W(v)\le1+2\lambda$. For $v\ge H$ the log ratio in $W$ is at most $(v/H)^s$ by concavity. The power term alone then gives $\beta\gg_\delta 1/J$. All optimizers have the same $e,m$.
+
+Since $W$ is concave as a function of $t^s$, its tangent gives for **every** $t>0$
+$$
+ F(t)\le C+Jd\big((t/v)^{1/J}-1\big). \tag{56}
+$$
+For any $Y\subseteq[N]$ write $j=|Y|$. In (56) put $t=vz^J$ and use its lower bound $j-e_k(Y)/t$. Maximizing $z^J(j-m+Dd-Jdz)$ over positive $z$ gives
+
+$$
+ \boxed{\displaystyle e_k(Y)\ \ge\ e\left(1+\frac{j-m}{Dd}\right)_+^D.} \tag{57}
+$$
+
+For a positive bracket the maximizing $z$ is the bracket itself. Otherwise the lower bound is zero. Conversely (57) for all $Y$ implies (56) by optimizing the resulting score over real cardinalities. Thus the finite test is a supporting line to the minima of $e_k(Y)^{1/D}$ at size $m$. Unlike a test on the two adjacent sizes it compares all cardinalities at once. Taking a maximum free set and using $e\ge m-r$ gives
+$$
+ m-r\ge Dd,\qquad D\le v\le H\exp(O_\delta(J^2)).
+$$
+In particular $d=o(m)$ and $m-r\gg_\delta m$. By (54) and the sphere lower bound for $r$, $d=N^{1-o(1)}$. The bound $m=o(N)$ follows as in I.1 at polylogarithmic prices.
+
+#### N.3 · Consequences for (39) and M.8
+
+Apply L and M at the selected real price $v$ wherever integrality of the price is unnecessary. The ordinary fractional cover of the internal edges has cost at least $(m-r)/k$ by taking every site with weight at least $1/k$. Thus any fractional deletion for a free exterior $X$ obeys
+$$
+ a_X\ \ge\ (m-r)/k-d-|X|.
+$$
+Define $V=B\cup X$ and $s_V=C-|V|+e_k(V)/v$. By (57), with $x=|X|$,
+$$
+ s_V\ \ge\ d\left[\left(1+\frac{x}{Dd}\right)^D-1\right]-x
+ \ \ge\ \frac{D-1}{2D}\frac{x^2}{d}. \tag{58}
+$$
+Consequently $s_V=o(m)$ forces $x=o(m)$ and $a_X\gg_{\delta,k}m$. Conversely $a_X\le o(m)$ requires $x\gg_{\delta,k}m$ and $s_V/m\to\infty$. This holds simultaneously for every optimizer at this price. It rules out using the two small-cost assumptions of M.8 together on these witnesses. The original-price implication in M.8 is intact.
+
+The obstruction concerns many progressions even if prices are capped. Put $b_k=(1-1/k)^k$, $q=1/b_k$, $\kappa=q-1$. For arbitrary $0\le y_i\le1$ on $B$, put $R=\sum_{F\subseteq B}(1-\sum_{i\in F}y_i)_+$ over the internal edges. Then
+
+$$
+ \sum_i y_i+\frac{\kappa R}{v}
+ \ \ge\ J(1-q^{-1/J})d
+ \ =\ \big(k\log(k/(k-1))-o(1)\big)d. \tag{59}
+$$
+
+Indeed delete independently with probabilities $y_i$. For a sum of probabilities $z$ on an edge its survival probability is at most $(1-z/k)^k$ by arithmetic-geometric mean. The chord on $[0,1]$ and monotonicity thereafter bound this by $b_k+(1-b_k)(1-z)_+$. Compare the expected score at $v/q$ to (56), using $q b_k=1$. Rearranging gives (59). By finite linear programming duality the minimum on the left equals the maximum total edge weight subject to incident weight at most one per site and individual weights in $[0,\kappa/v]$. Indeed introduce one nonnegative slack per edge with coefficient $\kappa/v$ to complete the cover. Site variables can be truncated at one. The uniform assignment $1/v$ has mass $d$ by the degree bound. The factor in (59) exceeds one by a fixed amount. This is stronger than just finding a large matching of sparse, isolated edges.
+
+#### N.4 · Growth of mixed progressions and wrap counts
+
+There is an all-subsets consequence of (57) beyond the linear fold test (25). Fix $0<c<1$ and let $Y$ be any random subset of the same interval, with no independence assumed, such that $\mathbb E|Y|\ge (1+c)m$. By convexity,
+
+$$
+ \mathbb E e_k(Y)\ \ge\ e\left(1+\frac{cm}{Dd}\right)^D
+ \ \ge\ \frac{vm}{D}(1+c)^D \qquad(c(D-1)\ge1). \tag{60}
+$$
+
+Indeed $z=Dd/m\le1$ and $z(1+c/z)^D$ is decreasing on $(0,1]$ under this condition. Thus the lower bound exceeds $vm$ by a factor tending to infinity, despite the possibility that $e/(vm)$ tends to zero.
+
+Use the periods and active words from I.1. Delete the $c_P$ collisions and at most $m/32$ further sites arbitrarily, assuming $c_P\le m/32$. Translate the remaining residues uniformly and take **all** representatives as in I.1. The expected size is at least $(8/7)(15/16)m=(15/14)m$. Every remaining ordinary progression or active wrap contributes at most $N$ target progressions over the $P$ translations. Thus with $w$ the number of remaining active wraps,
+$$
+ w\ \ge\ \frac{vm}{D}\left[\frac34(15/14)^D-1\right]. \tag{61}
+$$
+The $e$ ordinary progressions contribute at most $vm/D$ after division by $N$. This estimate holds simultaneously after **any** such further deletions. In particular put $A_D=[(3/4)(15/14)^D-1]/D$. For large $D$ a maximal wrap packing with degree cap $\lceil v A_D\rceil$ has at least $vm A_D/(32k)$ words. Otherwise fewer than $m/32$ sites are saturated, and removing them leaves at most the number of selected words, contrary to (61). Only $O(m)$ periods can have too many collisions, by counting pairs. This improves the forced wrap multiplicity at the selected price. The boundary word counts can be much larger still, so this supplies no contradiction by itself.
+
+#### N.5 · A simultaneous comparison across lengths
+
+One can instead select a nearby interval and get (57) and a strengthened partition comparison on **one** optimizer. This second choice changes the length. Start from a failing $N_0$, use $H_0=H(N_0)$ in $W$, $L=\log H_0$, and maximize
+$$
+ \frac{C_t(n)}{r_k(n)W(t)}\exp(-\zeta|\log(n/N_0)|),
+ \qquad n\ge1,\quad t>0,\quad \zeta=(\log N_0)^{-1/2}.
+$$
+By (54) with base price one, the ratio without the length penalty is uniformly bounded for fixed $H_0$, and tends to zero as $t\to\infty$. Prices at most one cannot win. A maximum is attained. At the winning length $N$, comparison with price $H_0$ gives the same upper bound on $v$ as in N.2. Using (54) once more, $|\log(N/N_0)|=O_\delta(\sqrt{L\log N_0})$, so $H(N)/H_0=1+o(1)$. The proof of (55)–(59) on this interval is unchanged. Here it is $C_v(N)/r_k(N)$ that retains a fixed excess. We do not assume excess at $H(N)$ on this new length.
+
+Partition $[N]$ into arithmetic progressions of lengths $n_i$. Write $m_i,e_i$ for the optimizer's size and internal edge count within part $i$, $p_i=e_i/e$, and
+$$
+ w_i=\frac{r_k(n_i)}{r_k(N)}\exp(\zeta|\log(n_i/N)|),\qquad
+ W_0=\sum_i w_i,\qquad \xi=Dd/m.
+$$
+Every part can be tested at its own price $t_i>0$. From maximality and the same tangent as (56),
+$m_i-e_i/t_i\le w_i[C+Jd((t_i/v)^{1/J}-1)]$.
+Optimizing with $t_i/v=(p_i/w_i)^{J/D}$, or taking the limit at zero, yields
+
+$$
+ \frac{m_i}{m}\le(1-\xi)w_i+\xi w_i^{1-1/D}p_i^{1/D},
+ \qquad
+ 1\le(1-\xi)W_0+\xi\sum_i w_i^{1-1/D}p_i^{1/D}. \tag{62}
+$$
+
+Hölder bounds the sum by $W_0^{1-1/D}(\sum p_i)^{1/D}$. In particular with $\pi=\sum_i p_i$ the fraction of edges that stay within parts, $W_0-1\ge \xi(1-\pi^{1/D})$ since $W_0\ge1$. This uses the whole distribution of the internal edges before the Hölder step. For block lengths with $|\log(n_i/N)|\le(\log N_0)^{1/3}$ the inflation in $w_i$ is $1+o(\beta)$ uniformly. As $\pi$ decreases, the improvement in (62) over pricing every part at $v$ can be large. The inequality does not say that the sum of the smaller ranks is close to the original rank.
+
+
+#### N.6 · Minima anchored at or above the free maximum
+
+There is a finite formulation that avoids choosing a differentiable weight. For $r\le a<N$, real $D>1$, choose $B$ minimizing
+$$
+ \frac{e_k(Y)}{(|Y|-a)^D}\quad (|Y|>a),\qquad
+ x=m-a,\quad v=\frac{De}{x},\quad J=D-1. \tag{63}
+$$
+Every minimizer is a genuine optimizer at its own price $v$. Indeed (57) holds by definition with $Dd=x$. The tangent to the convex power gives the score bound at $v$, with strict loss at every other cardinality. More precisely
+$$
+ \max_{t>0}\frac{F(t)-a}{t^{1/J}}=
+ \frac{J}{D}\left(\frac{x^D}{De}\right)^{1/J},\qquad
+ F(t)-a\le\frac{Jx}{D}(t/v)^{1/J}. \tag{64}
+$$
+For each positive excess $j-a$ maximize $(j-a-g/t)t^{-1/J}$ at $Dg/(j-a)$, where $g=e_k(Y)$. The finite maximum over sets commutes with the maximum over prices. Sizes at most $a$ cannot win. Ties in (63) between different sizes thus give different prices.
+
+**Anchoring exactly at $r$.** Under A1 failure take $a=r$. For every $J\ge L$ with $J^2=o(\log N)$, (64) gives
+$F(v)-r\ge(F(H)-r)(v/H)^{1/J}\ge\delta r/\exp(1)$
+since $v\ge D$. For $v\ge H$ the same comparison and (54) give $\log(v/H)=O_\delta(J^2)$. Hence $v=N^{o(1)}$, $m-r\gg_\delta m$, and $d=(m-r)/D$. The inequality (57) now passes through the exact free maximum. This permits much larger exponents at the cost of a weaker upper bound for $v$. The optimizer is interior eventually, since the full interval has order $N^2$ edges and $v=N^{o(1)}$.
+
+**A positive measure of choices at smaller exponents.** Put $h=\delta r/2$ and take $a\in[r,r+h]$. For all these choices $F(H)-a\gg_\delta F(H)$. Thus $D\le v\le H\exp(O_\delta(J^2))$ for every minimizer. Define $P(a)=\max_{|Y|>a} (|Y|-a)/e_k(Y)^{1/D}$. This is a positive maximum of finitely many affine functions, also allowing nonpositive branches from sets with positive edge count. Its logarithmic derivative off the finitely many corners is $-1/(m-a)$. Winning sizes are nondecreasing with $a$, since the slopes $-e^{-1/D}$ increase and the minimum count is nondecreasing in size. At a switch the two excesses and counts satisfy $e_2/e_1=(x_2/x_1)^D$, so the price jumps by $(x_2/x_1)^{D-1}$. Between switches it increases as $1/(m-a)$.
+$$
+ \int_r^{r+h}\frac{da}{m(a)-a}
+ =\log\frac{P(r)}{P(r+h)}
+ \le \log 2+\frac{L}{J}. \tag{65}
+$$
+To see the bound, if a minimizer at $r$ has $m-r\ge2h$, using it at $r+h$ gives ratio at most two. Otherwise $e\ge m-r$ gives $P(r)\le (2h)^{J/D}$. At $r+h$, (64) tested at $H$ gives $P(r+h)^D\ge D(Dh/J)^J/H$. This proves $\log 2+L/J$ in (65).
+
+For $1\le J\le L$, on at least half this interval of anchors in Lebesgue measure one has $m-a\ge h/[2(\log 2+L/J)]$. Since $m=(m-a)+a$, this yields $d/m\gg_\delta 1/L$ there. Thus for $J\to\infty$, $J^2=o(L)$ one recovers the size and price estimates of N.2 on a whole range of choices. Multiple choices may describe the very same set. Neither this argument nor N.2 guarantees a contact at $H$.
+
+One may start with the already selected lengths in B1 before applying either fixed-length construction. The shorter-length density inequalities of B1 persist at those lengths. The additional comparisons of N.5, which choose a new length, do not follow from this observation.
+
+#### N.7 · A necessary endpoint inequality and two failed shortcuts
+
+Write $E= e_k([N])$. At any interior contact in (57), $r<m<N$, the inequality at $j=N$ and $Dd\le m-r$ imply
+$$
+ e(N-r)^D\le E(m-r)^D. \tag{66}
+$$
+Thus a strict reverse inequality at every interior size excludes the contact. By (63) at $a=r$, the strict reverse inequality at every interior size is **equivalent** to the full set being the sole minimizing size in (63). A single interior set meeting (66) guarantees an interior minimizing size, even if that particular set is not a minimizer. This statement has no bound on the resulting price.
+
+**Checking nearby sizes is insufficient.** For triples on $[8]$ the minima at sizes four through eight are $0,1,2,6,12$. Take $B=\{0,1,3,4,6,7\}$, $m=6$, $e=2$. It wins throughout $1\le v\le4$. At $v=2$, $D=4$, both neighboring sizes pass (57), but the free maximum fails it. At $v=4$ every smaller size passes, yet size seven fails since $6<2(3/2)^4$. These are tests on genuine optimizers.
+
+**A uniform packing is insufficient.** Without (56), the same deletion proof as for (59) still gives a lower bound $v(F(v)-F(v/q))$ on packing mass in units with site budget $v$ and edge cap $q-1$. At $N=8$ and $v=4$, $q=27/8$, the two disjoint edges attain this bound $19/4$ by using the full cap on both. Here $F(4)=22/4$ and $F(32/27)=138/32$.
+
+At $N=19$ take $B=[19]\setminus\{8,9\}$, with 49 triples and largest degree 13. Then $F(14)=189/14$ is attained by $B$ and $F(112/27)=1078/112$ by $[19]\setminus\{6,7,8,9,10,14\}$. The necessary mass is $217/4$, exceeding the best uniform mass $49\cdot14/13=686/13$. The nonuniform feasible weights are in the certificate file for triples. This refutes uniform allocation as a general proof of the comparison.
+
+#### N.8 · Dense triples and a counterexample to extending the cubic test
+
+Here $k=3$, $E=\lfloor(N-1)^2/4\rfloor$. At $N=81$ the independently computed rank is 22. Delete just site 40 from the full interval. The result has size 80 and $1520$ triples. It is the unique optimizer at price 79. Site 40 has degree 80 and every other site has degree at most 78, so any further deletion costs more than it saves, even before accounting for repeated hits. Yet
+$$
+ 1520\cdot59^3 < 1600\cdot58^3.
+$$
+This disproves the strict reverse of (66) for $D=3$. It also forces some interior minimizer in (63) at $D=3$, without identifying that minimizer with the price-79 example.
+
+**An exact dense range.** For $h\ge1$ and $N\ge7h+3$, deleting $h$ consecutive sites as centrally as possible minimizes the remaining triple count among **all** deletions of size $h$. Let $M_h$ be the sum of the $h$ highest full-interval degrees. The minimum is
+$$
+ E-M_h+h(h-1). \tag{67}
+$$
+
+Here are the details. For a deletion set $Z$ let $O$ count ordered pairs of distinct sites $i,j\in Z$ with $2i-j\notin[N]$, and let $P$ count unordered same-parity pairs in $Z$. Pair inclusion-exclusion gives the remaining count
+$$
+ E-\sum_{i\in Z}\deg(i)+h(h-1)-O+P-e_3(Z).
+$$
+Each same-parity pair can serve as endpoints only once, so $P\ge e_3(Z)$. For a central interval of deletions equality holds and $O=0$. The degree at $i$ is $\lfloor i/2\rfloor+\lfloor(N-1-i)/2\rfloor+\min(i,N-1-i)$. It is nonincreasing in distance $d_i=|i-(N-1)/2|$ from the center. Apart from a common constant it equals $-d_i$ plus an error in $[-1,0]$. Match missing central sites to displaced ones. Each missing central site has distance at most $h/2$. Consequently
+$$
+ M_h-\sum_{i\in Z}\deg(i)\ \ge\ \sum_{i\in Z}(d_i-R)_+,\qquad R=h/2+1.
+$$
+
+It remains to bound $O$ by the right side. Put $b=h-1/2$, $u_i=(d_i-R)_+/b$, $t_i=\min(1,3u_i/2)$ and take signs $\epsilon_i$ by side of the center, assigning a central site either sign. For each unordered pair let $o_{ij}$ count its failed extrapolations in both directions. We claim
+$$
+ o_{ij}\le u_i+u_j-\tfrac23\epsilon_i\epsilon_j t_i t_j.
+$$
+Indeed a failure at $i$ implies $2d_i+d_j\ge(N+1)/2\ge3R+2b$, whence $2u_i+u_j\ge2$. On the same side there can be at most one failure and it requires $2d_i\ge(N+1)/2$, giving $u_i\ge1$. The subtracted term is at most $u_j$, which also handles no failures. On opposite sides a single failure is covered by $u_i+u_j\ge1$. For two failures order $u_i\le u_j$. Then $u_j\ge2/3$ and $2-u_i-u_j\le\min(u_i,2/3)=(2/3)t_i t_j$.
+
+Sum over unordered pairs and use $(\sum_i\epsilon_i t_i)^2\ge0$. This gives $O\le(h-1)\sum u_i+\sum t_i^2/3\le b\sum u_i$, as required. The formula need not persist far outside the stated range. At $N=44$, $h=12$ the central deletion leaves 120 triples, while deleting $\{16,\ldots,26,35\}$ leaves 119.
+
+**Even the fourth power eventually fails on genuine optimizers.** Take $v=39N/40$ and $N\to\infty$. If an optimizer omits $h$ sites, its score gain over the full set, multiplied by $v$, is at most $Nh/40-(h^2-1)/4$. This follows from $\deg(i)\le N-d_i$ and the sum of the $h$ smallest distances. Hence $h\le N/10+O(1)$, where (67) applies eventually. Uniformly there $M_h=Nh-h^2/4+O(N)$ and the optimal gain divided by $N^2$ in the same units is the maximum of $y/40-5y^2/4+O(1/N)$, $y=h/N$. Thus every optimizer has $y\to1/100$. Since $r/N\to0$, the two normalized sides in (66) tend respectively to $1-4y+5y^2$ and $(1-y)^4$ at $y=1/100$. The former is strictly smaller. These prices are of order $N$, well outside N.2.
+
+**Every fixed exponent has a limitation.** For any fixed $D>1$, take a large fixed $M$ and a triple-free $A\subset[M]$ of size $s=M\exp(-O(\sqrt{\log M}))$ as in N.1. In $N=2MT$ use $Y=2T A+[T]$. A triple must have all three high digits equal because the error in the low digits is at most $2(T-1)$. Thus $e_3(Y)=s\lfloor(T-1)^2/4\rfloor$. As $T\to\infty$ its fraction of all triples tends to $s/(4M^2)$, strictly below $(s/(2M))^D$ for sufficiently large $M$. The last quantity is the limit of $((|Y|-r)/(N-r))^D$. Hence (63) has an interior genuine optimizer for arbitrarily large $N$ at every fixed $D$. Taking a diagonal sequence even permits $D\to\infty$. No bound of the required scale on $v$ follows. One must use the price restriction or other information in addition to the mere existence of a supporting power.
+
+#### N.9 · Two ways to certify finite ranges for triples
+
+**Retaining parity counts.** To lower-bound $e_3(Y)$, keep a table indexed by the number of even and odd occupied sites. The progressions of even step contribute the internal counts in the two parity rows. For odd step and even endpoints, write the endpoints as $4i,4j+2$. Their midpoint is $2(i+j)+1$. Thus a pair of occupied endpoint classes of sizes $a,b$ gives at least
+$$
+ \max_{0\le t\le\min(a,b),\ t\text{ integer}} t(a+b-h-t) \tag{68}
+$$
+such triples, where $h$ is the number of unoccupied odd sites. Order both lists increasingly. In their rectangular array of sums take the top row followed by the rest of the right column, then repeat in the remaining rectangle. In each disjoint path the sums strictly increase, so at most $h$ are forbidden. The first $t$ paths have $t(a+b-t)$ entries. For odd endpoints the argument is identical with a shift of one in the midpoint index.
+
+For each parity row minimize its internal bound plus (68) over all splits into the two endpoint classes, using the known hole count in the opposite row. Add the two minima. Also split the full interval into two consecutive parts in every possible way. For each cut minimize the sum of the shorter scalar bounds over the size split, then maximize over cuts. Take the strongest of these bounds, $m-r$, (67) when applicable and exact minima when available. This proves by induction the recursion in `propagate.py`. A failed lower bound merely leaves a cell undecided.
+
+**A much longer range at higher powers.** The following proof uses only two short rank tables and elementary arithmetic. Write $\alpha=m/N$, $z=(m-r)/(N-r)$ and $g=e_3(Y)$ for $r<m<N$. In particular $0<z\le\alpha<1$.
+
+Take a block length $\ell$ and put $\rho=r_3(\ell)/\ell$, $p=\lfloor(\ell-1)/2\rfloor$ and $b\ge\max_{0\le i<\ell}(r_3(i)-\rho i)$, $b>0$, with $r_3(0)=0$. Partition each residue class of stride $j$ into full consecutive blocks of length $\ell$ and a remainder. At least $f-bj$ triples are internal to these blocks, where $f=m-\rho N$, by deleting one site per triple in each block. For different $j$ the same triple of step $d$ is counted at most $p$ times since $d=ji$ with $1\le i\le p$. For $f>0$ sum over $1\le j\le Q=\lfloor f/b\rfloor$ to get
+$$
+ pg\ge Qf-bQ(Q+1)/2\ge f(f-b)/(2b).
+$$
+The last inequality uses $0\le f-bQ<b$. If $f\ge2b$ use $E<N^2/4$. If $0<f<2b$ use $g\ge1$. Together they yield
+$$
+ g/E\ge (\alpha-\rho)^2/\max(pb,b^2). \tag{69}
+$$
+
+For smaller densities fix $a<1$ with $\alpha\le a$ and put $t=z/\alpha$, $y=r/m$. A random subset of $Y$ obtained with retention probability $u$ gives $r\ge um-u^3g$. Testing $u=3r/(2m)$ when $y\le2/3$, and using $g\ge m-r$ otherwise, gives
+$$
+ g\ge \frac4{27}\frac{m-r}{y^2}
+ =\frac4{27}Nz\,\frac{(1-\alpha)(1-\alpha t)}{(1-t)^2}
+ \ge\frac4{27}Nz\,\frac{(1-a)^2}{(1-t)^2}.
+$$
+Here $y=(1-t)/(1-\alpha t)$. Since $t^{D-1}(1-t)^2$ is maximized at $(D-1)/(D+1)$, this proves $g>E z^D$ whenever
+$$
+ N\le \frac4{27}(1-a)^2(D+1)^2
+       \left(\frac{D+1}{D-1}\right)^{D-1} a^{1-D}. \tag{70}
+$$
+Strictness uses $E<N^2/4$.
+
+For the remaining densities set $D\ge24$. Use the first row below on $[a,3/5]$ and the second on $[3/5,4/5]$. At both endpoints of each range (69) strictly exceeds $\alpha^{24}$ by rational comparison. The ratio of the right side of (69) to $\alpha^{24}$ has no interior minimum, by logarithmic differentiation. For $\alpha\ge4/5$ and $N\ge10$, the maximum degree is at most $N-1$ and $N(N-1)/E\le9/2$. Thus $g/E\ge1-(9/2)(1-\alpha)>\alpha^{24}$ by concavity of the difference and equality at one. For smaller $N$ use $16(8/9)^{24}<1$.
+
+<!-- RANGE -->
+| $\ell$ | $r_3(\ell)$ | $b$ | $p$ |
+|---|---|---|---|
+| 142 | 33 | 7 | 70 |
+| 21 | 9 | 2 | 10 |
+
+Use $a=33/142+1/4000=66071/284000$. Substitution into (70) at $D=24$ excludes every interior contact through **$N=136,622,166,673,067,056$** for triples. Larger exponents only weaken the right side of (66), so the exclusion persists on that range. This is a deduction from finite rank computations, without enumeration at the final length. It gives no asymptotic bound at the exponents selected by N.2. The failure mechanism at the end of N.8 prevents fixing the exponent permanently.
+
+#### N.10 · Many ordinary progressions with controlled degrees at once
+
+**A finite comparison.** Fix any $B$ of size $m$ and any $w>0$, and write $\Delta_w=(m-F(w))_+$. In the internal hypergraph give each site capacity one and each edge capacity $1/(kw)$. Then
+$$
+ \min_{0\le y_i\le1}\left(\sum_i y_i+\frac{1}{kw}
+       \sum_F(1-\sum_{i\in F} y_i)_+\right)\ge\frac{\Delta_w}{k}. \tag{71}
+$$
+Indeed take one uniform random threshold on $[0,1/k]$ and delete sites with $y_i$ above it. The expected deletion count is at most $k\sum_i y_i$. An edge survives with probability $(1-k\max_{i\in F}y_i)_+\le(1-\sum_{i\in F}y_i)_+$. Compare the expected remaining score at $w$ with $F(w)$. This proof uses all the edges and a **shared** threshold. The coefficient $1/k$ cannot increase uniformly over intervals, even for genuine optimizers. For $w=1$ and $B=[N]$ the constant choice $y_i=1/k$ costs $N/k$, whereas $\Delta_1=N-r$. The full interval is optimal at prices above its maximum degree.
+
+There is also an integral statement. For every positive integer $T$ and **every** inclusion-maximal collection $G_T$ of distinct ordinary edges of $B$ with degrees at most $T$,
+$$
+ |G_T|\ge (T/k)\Delta_{T/k}. \tag{72}
+$$
+If $s$ vertices have saturated degree, at least $Ts/k$ selected edges touch them. Every edge avoiding them is selected, and there are at least $(T/k)(m-s-F(T/k))$ such edges. These two counts are disjoint. One may choose all $G_T$ nested simply by extending a previous collection as the cap increases, with no nesting assumption on optimizers.
+
+**Making this substantial over many caps.** Return to failure of A1 and $J=\lfloor\sqrt{L}/\log L\rfloor$ for large $L$. In the fixed-length selection of N.2 use
+$$
+ A(t)=\log(1+\log(1+t)),\quad U=A(H),\qquad
+ \widetilde W(t)=W(t)+\lambda A(t)/U.
+$$
+Since $\widetilde W(H)=1+3\lambda<1+\delta$, a fixed excess persists at the winning $v$. The earlier price upper bound still holds by (54). Differentiation at $v$ gives $d/C=O(1/J+1/U)=o(1)$ since $tA'(t)\le1$. Therefore $v\to\infty$ by $e\ge m-r\gg_\delta m$.
+
+In fact (56) and (57) hold here with $J$ replaced by $K=\min(J,\lfloor\log v\rfloor)$ and $D=K+1$. For the old terms the tangent bound follows by concavity in $t^{1/K}$. For the new term $A(\exp u)$ has decreasing derivative for $u\ge1$ since $\exp u\ge1+\log(1+\exp u)$ there. Thus for $t\ge\exp(1)$ use its tangent in log price and $\log(t/v)\le K((t/v)^{1/K}-1)$. For smaller $t$, $A(v)-A(\exp(1))\to\infty$ while $K vA'(v)\le1$, so the same upper tangent holds. This gives the supporting power on the very same witness.
+
+For every $0<\epsilon\le1$ simultaneously we have
+$$
+ \Delta_{v^{1-\epsilon}}\ \gg_\delta\
+       \frac{\epsilon m}{U},\qquad U\sim\log\log H. \tag{73}
+$$
+For $v\le H$, $A(v)-A(v^{1-\epsilon})\gg\epsilon$ by the derivative at $\log v$ integrated over at least the last $\epsilon\log v/2$ units of log price. Use the maximum ratio comparison with $\widetilde W(v)\le1+3\lambda$. For $v>H$ the power term is a fixed fraction of $\widetilde W(v)$ by concavity of the two log expressions in $t^{1/J}$ above $H$ and their tangent bounds there. Its proportional drop is $1-\exp(-\epsilon\log v/J)\gg\epsilon$. In both cases $C\sim m$.
+
+Consequently the **same** optimizer admits nested collections with $|G_T|\gg_{\delta,k} T m/U$ for every integer $1\le T\le\sqrt v$. More generally replace $\sqrt v$ by $v^{1-\epsilon}$ and include the factor $\epsilon$. For fixed $\epsilon$ one can also obtain $\lfloor v^{1-\epsilon}\rfloor$ matchings with no repeated edge between them, each of size $\gg_{\delta,k,\epsilon}m/U$. Indeed put $w=v^{1-\epsilon}$ and ask for $\lfloor\Delta_w/(k+1)\rfloor$ edges per matching. Remove previously used edges. If a maximal new matching is too small, its sites meet all unused edges. Removing those sites leaves fewer than $w\lfloor\Delta_w/(k+1)\rfloor$ edges, whereas the score bound forces at least that many. The same sites can recur in different matchings.
+
+**Testing the coefficient in (72).** Replacing $T/k$ outside the gap by $T/(k-1)$ fails even on a genuine optimizer. Take $B=[7]$, $k=T=3$ and the four triples $(1,2,3),(2,3,4),(2,4,6),(3,4,5)$. Sites $2,3,4$ are saturated, and every unselected triple meets them. Here $F(1)=4$, so the proposed strengthened bound is $9/2>4$. The full set wins for instance at price 7.
+
+This gives a sufficient way to finish A1. Rule out (73) or its matching consequence for every such optimizer. The loss $U$ is unbounded, and none of these bounds forces a free set of size $m-o(m)$. The degree cap and the supporting power alone give no such rounding step.
+
+#### N.11 · Why a subpolynomial price alone is insufficient
+
+**A counterexample to a stronger target, for triples.** Replacing the specific price in A1 by an arbitrary $N^{o(1)}$ is false. There are genuine optimizers with a growing supporting exponent as in (57), the simultaneous packing conclusion of N.10 and $m=o(N)$, for which $C_v(N)/r_3(N)$ tends to infinity. The prices obtained below grow faster than every fixed power of $\log N$. This construction does **not** test the original polylogarithmic price.
+
+First, there is an exact finite transfer. Take positive integers $T,M$, a set $A\subseteq[M]$ and $Y=2T A+[T]\subseteq[2TM]$. Write $E_T=e_3([T])$. Then
+$$
+ |Y|=T|A|,\qquad e_3(Y)=E_T|A|+(T+2E_T)e_3(A). \tag{74}
+$$
+Indeed projection onto the large digits preserves the midpoint equation because the discrepancy from the low digits has absolute value less than $2T$. Equal high digits give the internal term. For each increasing high-digit triple the low digits may be constant or progress in either direction. In particular for $v>E_T/T$,
+$$
+ C_v(2TM)\ \ge\ (T-E_T/v)\, C_{(Tv-E_T)/(T+2E_T)}(M).
+$$
+At $v=T$ just using a free maximum in $[M]$ gives $C_T(2TM)/(2TM)\ge(3/8)\rho_3(M)$.
+
+For the infinite sequence use the [Bloom–Sisask bound for triples](https://arxiv.org/abs/2309.02353), $\rho_3(n)\le\exp(-c(\log n)^{1/9})$ eventually. Here is the weaker simultaneous density drop already noted in B1, now combined with the score transfer. Choose successive record highs of
+$-\log\rho_3(n)-(c/2)(\log n)^{1/9}$.
+It tends to infinity, so these lengths $N$ are unbounded. Write $X=\log N$. For **every** $1\le M<N$, the record property and concavity give
+$$
+ \log\frac{\rho_3(M)}{\rho_3(N)}
+ \ge\frac c2(X^{1/9}-(\log M)^{1/9})
+ \ge\frac{c}{18 X^{8/9}}\log(N/M).
+$$
+On these same lengths, for every integer $1\le T\le N/2$, take $M=\lfloor N/(2T)\rfloor$. Embedding the product into $[N]$ gives
+$$
+ \frac{C_T(N)}{r_3(N)}
+ \ge \frac38\frac{2TM}{N}\frac{\rho_3(M)}{\rho_3(N)}
+ \ge \frac38(1-2T/N)(2T)^{c/(18X^{8/9})}.
+$$
+Already $T=\lceil\exp(C X^{8/9})\rceil$ for a sufficiently large fixed constant $C$ yields fixed excess. For a diverging ratio take $T=\lceil\exp(X^{8/9}\log X)\rceil$, giving $C_T(N)/r_3(N)\gg X^{c/18}$.
+
+Now run the fixed-length selection in N.10 with reference price $T$ in place of $H$, and with fixed $\lambda=1/8$. It uses only comparison with that reference, (54) and the displayed weights. It retains at least a fixed fraction of $C_T(N)$ and gives $v\le T^{1+o(1)}$. Conversely (54) from price one implies $\log v\gg(\log X)^2$. Consequently
+$$
+ (\log\log N)^2\ \ll\ \log v\ \ll\ (\log N)^{8/9}\log\log N,\qquad
+ \frac{C_v(N)}{r_3(N)}\longrightarrow\infty. \tag{75}
+$$
+Here $K\to\infty$, $e_k(B)=o(vm)$ and $m=N^{1-o(1)}$ by the sphere construction. Also $m=o(N)$, since a fixed positive density would give order $N^2$ triples by (69) using one sufficiently large fixed $\ell$, whereas $v=N^{o(1)}$. In (73) the denominator is now $A(T)$, larger than $A(H(N))$. For a fixed subdivision the density gain proved here is of order at least $X^{-8/9}$ in the logarithm. The B1 lower bound on an A1 failure sequence is of order $1/\log X$. This difference in the guaranteed rates and the larger price leave A1 and #142 open.
+
+**The slope distinguishes these examples.** Put $L_0=\log H(N)$ with the original price from A1. For (75), both $\log v$ and the parameter $J$ formed from $T$ are $\gg(\log\log N)^2$, so $K\gg L_0^2$. Testing the supporting power at a free maximum gives $d/m\le1/(K+1)=O(L_0^{-2})$. In contrast (55) for a failure at the original price gives $d/m\gg_\delta L_0^{-1}$.
+
+#### N.12 · A precise next test
+
+Use the B1 lengths and then N.2, keeping the original $H(N)$. To establish A1 it would suffice to prove the following uniform statement for each fixed $\eta>0$. At $1<v\le H(N)^2$, consider genuine optimizers with $C_v(N)\ge(1+\eta)r$ satisfying (57) for $D=1+\lfloor\sqrt{L_0}/\log L_0\rfloor$. Show that
+$$
+ \frac{L_0}{v m}\sum_{i\in B}\deg_B(i)\longrightarrow0.
+$$
+Indeed the sum is $k e$ and (55) contradicts this assertion on the selected sequence. The price range may be narrowed to $H(N)^{1+o(1)}$ with the allowance in N.2. If one uses B1 in this test, take its density-gain constants from the initial failure and retain the resulting smaller fixed excess when choosing $\eta$. This is a sufficient test, still unproved. Counting edges only up to the optimizer's degree cap gives an upper bound of order $L_0$ on this expression. The high-price examples above show why it matters which logarithm appears.
+
+### O. Complementary exchanges at a single price
+
+**Scope.** The audit below concerns the implication from N.12 back to A1. The exchange argument is new to this record. It gives constraints at one length and one price, with a quantified cost for using approximate copies. The reduction to a graph and the shifts in O.4 concern triples. The required small average degree is still open.
+
+#### O.1 · Audit of the selection
+
+Let $L=L_0=\log H(N)$ and take the exponent in N.12. Suppose A1 fails by a fixed amount. On the B1 subsequence use the retained excess in N.2. The following checks matter.
+
+1. The maximum of $F/W$ is strictly above the limiting value at zero since $W(H)=1+2\lambda<1+\delta$. Every active branch touches the same upper function $C W(t)/W(v)$ from below. Differentiating at this interior point fixes $e/v$ separately on **every** active branch. Hence $e$ and $m$ are common, even at a tie of sets. This step needs no derivative of the envelope.
+2. The growth estimate gives $x/J\le O_\delta(1+\sqrt{x})$ for $x=\log^+(v/H)$, hence $x=O_\delta(J^2)=o(L)$. The tangent in (56) is taken in $t^{1/J}$. The zero bracket in (57) must be clipped. At a free maximum it gives $m-r\ge Dd$. Since $e\ge m-r$ and $e>0$, this implies $v\ge D$.
+3. The exact obstruction is $L\sum_{i\in B}\deg_B(i)/(vm)=kL\beta/(1+\beta)$, bounded away from zero by (55). A uniform little-oh in N.12 would contradict this on precisely the selected sequence. N.5 and N.10 involve further choices. They are not used simultaneously here. The examples in (75) have the wrong slope scale.
+
+The uniform version over all lengths actually needs no B1 selection. One may apply N.2 directly to any unbounded A1 failure. B1 becomes relevant if N.12 is proved only with its extra density inequalities. In N.1 the two retained phases are independent at distinct sites, and the first three retained interval indices agree, giving the needed edge probability at most $p/(16M)$. No independence of three phases is being assumed. This checks sufficiency and supplies no estimate in the missing direction.
+
+For completeness, the large-size step in A1's reverse implication can be made uniform. At $m\ge2r$ sample a uniform $2r$-subset. Its probability of keeping a prescribed edge is at most $(2r/m)^k$. The test at $\eta=1$ therefore forces $e_k(B)/(Hr)\ge(1-o(1))(m/(2r))^k$. For $x\ge2$ the function $x-(1-\varepsilon)(x/2)^k$ is decreasing once $\varepsilon<1-2/k$, giving an upper bound $1+\varepsilon$. On $[1,2]$ sample down to the preceding point of a fixed grid in $m/r$ and then let the mesh go to zero. This audit does not reprove the separate approximation algorithm in A3.
+
+#### O.2 · A signed cut on two actual optimizers
+
+Fix $k=3$. For two optimizers $A,B$ at the same $N,v$ put $I=A\cap B$, $V=A\triangle B$, $s_i=1$ on $A\setminus B$ and $s_i=-1$ on $B\setminus A$. Exchange membership at every site of $S\subseteq V$, obtaining $A',B'$. Keep $I$ in both layers. For $i,j\in V$, give an ordinary triple in $A\cup B$ containing them weight 2 if its third site is in $I$, and 1 if in $V$. Sum those weights to obtain $W_{ij}$. Define
+$$
+ Q(f)=-\sum_{i<j\in V}s_i s_j W_{ij}(f_i-f_j)^2 .
+$$
+Then
+$$
+ Q(1_S)=2\big(e_3(A')+e_3(B')-e_3(A)-e_3(B)\big)\ge0. \tag{76}
+$$
+Indeed a triangle of variable sites contributes twice its monochromatic indicator plus the number of opposite pairs, always 2. Two variable sites with a common third site give the same invariant with the pair counted twice. All other contributions are constant. Subtract the invariants and use the preservation of total size. Thus the original signs give a maximum cut, even among unbalanced recolorings.
+
+Assume now the common $m,e>0$ of N.2 and (57). Write $t=|\sum_{i\in S}s_i|$. The new sizes are $m\pm t$. For integer $D\ge3$,
+$$
+ Q(1_S)\ge 2e\left[(1+z)^D+(1-z)_+^D-2\right]
+ \ge \frac{2(D-1)v^2}{De}\,t^2,\qquad z=\frac{vt}{De}. \tag{77}
+$$
+Expand the symmetric sum. For $z>1$ clipping helps at odd exponents. At even $D\ge4$ the term $2z^D$ already covers the loss $(z-1)^D$. For $D=2$ the last bound holds when $z\le1$. The comparison before the quadratic bound works for every $k$ with the actual change in edge counts on the left.
+
+**Real weights.** Put $\gamma=2(D-1)v^2/(De)$. At thresholds $a$ use $S_a=\{i:f_i>a\}$ and $t_a=|\sum_{i\in S_a}s_i|$. For nonconstant $f$ and when (77) holds at those thresholds,
+$$
+ -\sum_{i<j}s_i s_j W_{ij}|f_i-f_j|
+ \ \ge\ \gamma\int t_a^2\,da
+ \ =-\gamma\sum_{i<j}s_i s_j|f_i-f_j|
+ \ \ge\ \gamma\frac{(\sum_i s_i f_i)^2}{\max f-\min f}. \tag{78}
+$$
+The first step integrates the binary inequalities. The identity follows by multiplying the signed sums on opposite sides of a cut, since the total sign is zero. The last step uses Cauchy–Schwarz on the signed sums. The integrals are finite sums over gaps of the ordered values.
+
+**Failed strengthening.** Squared distances in place of absolute distances in the first two expressions of (78) would imply $Q(f)\ge\gamma(\sum_i s_i f_i)^2$. At $N=12$, take $A=\{0,1,2,3,7,8,10,11\}$ and its reflection $B$. Here $m=8,e=3,v=3,D=2$. Every set of size $j$ with $g$ triples satisfies $j\le6+g,\ 4j\le29+g,\ 8j\le68+g$. These imply $4g\ge3(j-6)_+^2$ for $0\le j\le12$, precisely (57). The score 7 is maximal by the tangent at 8. On $V=(2,4,7,9)$ the signs alternate and the only edges form a path of weight 4 per edge. All binary imbalances are at most $2=2e/v$. Yet $f=(3,0,1,0)$ gives $44<48$. This disproves a real quadratic inference from the finite hypotheses. It says nothing against N.12 with growing $D$.
+
+
+Even $Q(f)\ge0$ can fail for genuine optimizers without (57). Take $N=10$, $A=\{0,1,3,4,7,9\}$ and its reflection. Both have size 6 and one triple. The bound $3j\le16+2g$ certifies optimality at $v=3/2$. On $V=(1,\ldots,8)$ the vector $(0,0,2,0,1,2,1,0)$ gives $Q=-2$. This is a different obstruction, since $v<D$ here for every $D\ge2$.
+
+**The same pair can change verdict with the price.** At $N=23$ take $A=[8]\cup\{14,15,16,17,19,20,21,22\}$ and its reflection. They have $m=16,e=23$. Exhaustion over all $2^{23}$ subsets checks (57) for $D=2$ at both $v=27/4$ and $v=7$. For an independent arithmetic check the requirement is $184^2g\ge23(184+4v(j-16))_+^2$. All exchanges fall within $t\le2e/v$. The four variable sites $(4,8,14,18)$ again form the alternating path of weight 4. For successive differences $a,b,c$ the real comparison is
+$$
+ 4(a^2+b^2+c^2)\ \ge\ (v^2/23)(a+c)^2.
+$$
+It holds for every displacement exactly when $v^2\le46$, by Cauchy–Schwarz with equality at $a=c$, $b=0$. Thus it holds at the first price and fails at the second. The binary inequality holds at both.
+
+
+#### O.3 · Exchanges that survive repairs
+
+Let $A,B$ now be **disjoint**, each of size $m-b$, each containing at most $e$ triples. The reference optimizer with $m,e,v$ satisfies (57). For an arbitrary exchange let $R$ count old triples split by the exchange and $\mathcal U$ consist of newly monochromatic triples. Let $t$ be the absolute imbalance as above. These are counts on the disjoint pair before any repairs.
+
+Let $G\subseteq\mathcal U$ be any inclusion-maximal family of degree at most $T=\lceil 2v\rceil$. With $\alpha=(D-1)/(2D)$ define
+$$
+ \Phi(x)=
+ \begin{cases}
+ \alpha x^2/d & 0\le x\le d/(2\alpha),\\
+ x-d/(4\alpha) & x\ge d/(2\alpha).
+ \end{cases}
+$$
+Then for **every** exchange, including those selected after seeing the copies,
+$$
+ \boxed{R+v\Phi((t-b)_+)\le 3|G|+2vb.} \tag{79}
+$$
+
+To prove this, remove any $u$ sites from the two outputs in total. By optimality their remaining triple count is at least $2e-v(2b+u)$. The larger output before removal has remaining size at least $m+t-b-u$. For nonnegative excess above $m$, (57) and the first three binomial terms improve its linear lower bound by at least $v\alpha(t-b-u)_+^2/d$. The upper bound is $2e-R$ plus the number of new triples avoiding the deletions. Now delete the saturated sites of $G$. Every avoiding new triple lies in $G$, while $2vu\le Tu\le3$ times the number of members of $G$ meeting a deletion. After paying the deletion cost $vu$, one retains $vu$ on the left. Minimize $u+\alpha(x-u)_+^2/d$ over real $u\ge0$ with $x=(t-b)_+$ to get $\Phi(x)$. If only $R$ is needed one may drop $\Phi$ and lower the cap to $\lceil v\rceil$. Using that lower cap in the proof of the full estimate would spend the same capacity twice.
+
+The exact birth rule is useful. For $f$ on the union and a threshold cut, an old triple is lost over a total threshold length $\max_F f-\min_F f$. A mixed triple is born over a length equal to the distance of its minority value from the closed interval between its two majority values. For $f_i=i/N$ this excludes every minority midpoint. An eligible minority endpoint contributes just the step divided by $N$. These are lengths for individual triples. Replacing $\int |G_a|\,da$ by the number of distinct triples ever packed would in general lose the dependence on the threshold.
+
+#### O.4 · Copies at the original price
+
+In the N.12 range one can apply (79) with $b=o(m/L^A)$ for **any fixed** $A>0$ on almost all shifts in a growing window. Here are the details for triples. Start with a reference optimizer $B_0$ and let $B_1$ be either itself or its reflection. Set $h_0=\lfloor N\exp(-L^{2/3})\rfloor$. The degree bound gives $e_3(P)\le v|P|/3$ for the part $P$ of either optimizer in an interval of length $h_0$. By (54),
+$$
+ |P|\le \tfrac32 C_v(h_0)\le r_3(h_0)\exp(O(\sqrt L)).
+$$
+Use free sets on the low and high digits in base $2h_0$. The low digit lies in $[h_0]$, so a zero progression equation modulo $2h_0$ vanishes over the integers there. This gives $r_3(N)\ge r_3(h_0)r_3(\lfloor N/(2h_0)\rfloor)$. The sphere bound from N.1 and $m\ge r_3(N)$ make the boundary loss at most $m\exp(-L^{2/3}+O(\sqrt L))$.
+
+For $1\le h\le h_0$ translate $B_1$ by $h$ and discard out-of-range sites. The sum of the overlaps with $B_0$ over these shifts is at most $m^2$. By (54), $m\le 3C_v(N)/2$ and the [Bloom–Sisask bound](https://arxiv.org/abs/2309.02353), $m/h_0=o(L^{-A})$ for every fixed $A$. Discard shifts with overlap exceeding $m/L^{A+1}$, a vanishing fraction. Remove the common sites from both copies and trim the larger to match. Each copy has lost $b=o(m/L^A)$ sites and has at most $e$ triples. These choices precede the exchange and work simultaneously for every cut.
+
+For $f\in[0,1]$ integrate (79) over the threshold $a$. The old triples removed in forming the copies number at most $2vb$. In particular a test that splits a fixed fraction of old triples in expectation gives a route to N.12 **if** the mean packed count is $o(vm/L)$ at the same time. Independent fair bits on sites split each old triple with probability $3/4$. This last observation by itself gives no upper bound on the mixed packing.
+
+
+#### O.5 · Why independent bits cannot give the small packing
+
+Take the copies in O.4 and a maximal family $K$ of **all mixed triples** subject to cap $T=\lceil2v\rceil$. Remove its saturated vertices. If $|K|\le Tm/16$, this removes at most $3m/16$ sites. More than $3m/2$ remain, with at most $2e+|K|$ triples, since every untouched mixed triple was selected. This contradicts (60) for large $D$. Thus $|K|>Tm/16$.
+
+Now choose independent fair exchange bits. Each member of $K$ becomes monochromatic with probability $1/4$. Every one so born either meets a saturated vertex of the post-exchange packing $G$ or already belongs to $G$. The cap on $K$ bounds the former count by three times the number of members of $G$ meeting those vertices. Thus $\mathbb E|G|\ge|K|/12>Tm/192$. This applies even when the maximal packing is chosen after the exchange. The same argument only needs the three bits on each member of $K$ to be independent and fair.
+
+### P. Counting entire families at a supporting price
+
+**Result.** At a putative N.2 witness the number of genuine optimizers on the whole interval is at most $\exp(O_k(d))$. The bound uses ordinary progressions of every step. It also controls near-optimal sets with an explicit loss for score slack. This limits the entropy of possible exchanges. Its direction is important. A large family would force a **lower** bound on $d$. A small family alone does not imply the upper bound in N.12.
+
+#### P.1 · Statement
+
+Let $e>0,\ d=e/v\ge1,\ v\ge1$, $m\le N$ and $D\ge 2k+2$ an integer. Assume (57) for every subset, with equality at some set of size $m$. Write
+$$
+ \mathcal F_s=\{Y:\ |Y|-e_k(Y)/v\ge m-d-s\},\qquad 0\le s\le d.
+$$
+Then
+$$
+ \log|\mathcal F_s|\ \le\ O_k\!\left(d+s\log(2m/s)\right). \tag{80}
+$$
+Use zero for the second term at $s=0$. Only the bound $P=\binom{k}{2}$ on the number of edges through a pair uses arithmetic. Two prescribed positions of the pair in an increasing progression determine the whole progression. The proof also works for any $k$-uniform system with bounded pair multiplicity, with the constant allowed to depend on that bound.
+
+By the tangent to (57), the reference score is maximal and $m\ge Dd$ by testing the empty set. For $Y\in\mathcal F_s$ of size $j$, nonnegativity gives $j\ge m-2d$. For $j\ge m$, the quadratic term as in (58) gives $(j-m)^2\le4ds$. Thus $j\le m+2d$ and $e_k(Y)\le4e$. For $s=0$ strict convexity at positive bracket and the strict tangent gap at zero force $j=m$.
+
+#### P.2 · Decisions at large excess
+
+Start with $W=[N]$. Keep some sites permanently, discard others from $W$, and leave the rest undecided. Follow the membership of an arbitrary $Y\in\mathcal F_s$. At all times the kept sites lie in $Y\subseteq W$. For $\Delta=|W|-m$ divide the process into stages
+$$
+ Xd\le \Delta<2Xd,\qquad X=2^a\ge X_0(k),
+$$
+where $X_0$ is a sufficiently large fixed power of two. For $1\le i\le k$ set $a_i=vX^{2i}$. A site is eligible at index $i$ when it is undecided and occurs in at least $a_i$ edges of $W$ having exactly $i$ undecided sites. Choose the **least** available index and then the least eligible site. Record one bit for keep or discard. Only discarding decreases $\Delta$.
+
+There is always a choice on a valid path. Indeed $|W\setminus Y|\le(2X+2)d$. With no eligible site, every edge outside $Y$ is counted at least once at these undecided missing sites, giving
+$$
+ e_k(W)\le 4e+(2X+2)d\sum_{i=1}^k a_i\le e(4+4kX^{2k+1}).
+$$
+But (57) gives at least $e(1+X/D)^D\ge e(1+X/(2k+2))^{2k+2}$ by monotonicity in the exponent, which is larger for $X\ge X_0$.
+
+**The charge for keeping a site.** For each keep at index $i$ charge all its incident edges then having $i$ undecided sites. Within an index, each edge is charged at most once, since the number of undecided sites strictly decreases. Charge edges inside $Y$ to the budget $4e$. Assign each other charged edge to its first eventually discarded site, using a fixed completion of the decisions according to $Y$ after stopping. Consider the **last** charge assigned to a particular missing site $y$ at this index in this stage. Immediately before it, every earlier edge assigned to $y$ at this index is still present, contains undecided $y$, and has strictly fewer than $i$ undecided sites. By the choice of least index there are at most $\sum_{\ell<i}a_\ell$ such edges. The last decision itself can add at most $P$, since its site and $y$ are distinct. This counts even charges whose edges survive the entire stage.
+
+Consequently the number $h_i$ of keeps at index $i$ obeys
+$$
+ h_i a_i\le 4e+(2X+2)d\left(P+\sum_{\ell<i}a_\ell\right),
+ \qquad \sum_i h_i=O_k(d/X). \tag{81}
+$$
+Here $\sum_{\ell<i}a_\ell\le k a_i/X^2$ and $P\le P a_i/X^2$. The number of discards in the stage is at most $2Xd+2d$. The number of discards required to leave a stage is fixed by its starting size, so the bit record can be decoded without identifying any sites separately. The elementary binomial bound for at most $O_k(d/X)$ ones among $O_k(Xd)$ positions gives log count $O_k((d/X)\log(2X))$, with just one path when no keep is possible. Summing over dyadic stages costs $O_k(d)$ even if $N/m$ is very large. At the end there are at most $\exp(O_k(d))$ possible sets $W$, each of size below $m+X_0d$.
+
+**Order matters in (81).** Consider the local charging rule alone with $k=3$, thresholds $(4,16,64)$, all ordinary triples in $[175]$, and a target omitting just site 0. If the greatest index is processed first, breaking ties by greatest site, the sites $174,173,\ldots,128$ are all kept at index 3. At decision $i$ the remaining undecided interval is $[i+1]$, so its last site has $\lfloor i/2\rfloor\ge64$ triples in that interval. Every even $i$ charges $(0,i/2,i)$ to 0, for 24 charges against an allowance of $3+4+16=23$. This tests the local rule independently of any optimizer hypothesis.
+
+#### P.3 · The last deletions
+
+Fix a terminal $W$ and size $j$. For a candidate $Y\subseteq W$ put $l=|W|-j$. As long as $l>2s$ choose a uniformly random edge of $W$, then a uniformly random site on that edge and discard it. Conditional on $Y$ still being present, optimality and the slack of $Y$ give
+$$
+ e_k(W)-e_k(Y)\ge v(l-s)\ge vl/2 .
+$$
+Since $e_k(Y)\le4vd$, the probability that the deleted site lies outside $Y$ is at least $l/[k(8d+l)]$. There is an edge whenever the lower bound is needed. Stop with $l\le2s$. The probability of retaining this particular $Y$ is at least $\exp(-O_k(d))$. Indeed with $n\le(X_0+2)d$ initial excess over $j$, even the product down to $l=1$ is at least $k^{-n}/\binom{n+\lceil8d\rceil}{n}$. A path losing all candidates can be stopped and counted as a failure.
+
+At termination at most $\binom{j+l}{l}$ candidates of size $j$ remain. Taking expectations bounds the initial number by $\exp(O_k(d))$ times the maximum of this binomial coefficient for integer $0\le l\le2s$. Its log is $O(s\log(2m/s))$ for $s>0$. There are at most $4d+1$ possible sizes, proving (80). In particular the log count is $O_k(d)$ for exact optimizers. Bounding the last stage by arbitrary deletions of $O_k(d)$ sites would have lost a factor of order $\log(m/d)$.
+
+**Exchange consequence.** For two disjoint copies from O.4, suppose $|G|\le g$. Removing the saturated sites deletes at most $3g/T$ sites and leaves at most $2e+g$ edges in total. The sum of the two score slacks is therefore at most $s=2b+3g/T+g/v$. Each slack is nonnegative. If $s\le d$, (80) bounds the number of ordered repaired pairs by $\exp(O(d+s\log(2m/s)))$. Given a repaired pair the missing sites are determined by the fixed union. Their original output labels take at most $2^{3g/T}$ choices. Thus the same log bound holds for the number of such cuts. This applies to cheap **repaired** exchanges without imposing a raw bound on the number of new edges.
+
+
+#### P.4 · A countermodel for a proof using only bounded pair counts
+
+There are abstract triple systems satisfying (54), (57), the original price range, a fixed score excess, and even pair multiplicity at most **two**, for which the conclusion of N.12 fails. The construction uses the same $H(N),L,D$ as for triples. Its edges are not the ordinary progressions of an interval.
+
+Take large even $M$, $N=5M$. On a core of $3M$ vertices place $M$ disjoint triples. On the remaining two parts $A,B$ of size $M$ use the following mixed triples, with no interactions with the core. Partition the pairs of $A$ into $M-1$ perfect matchings, repeat one matching once and label these $M$ matchings bijectively by $B$. Append the label to each pair in the matching. Repeat with $A,B$ exchanged. To form the matchings use $\{\infty\}\cup\mathbb Z/(M-1)$, matching $\infty$ to $a$ and $a+i$ to $a-i$ for $1\le i\le(M-2)/2$. The unique midpoint of a finite pair determines its matching. Each cross pair lies in one triple from each direction. A same-part pair occurs at most twice, including the repeated matching.
+
+If $x\ge y$ sites are chosen from the larger and smaller part respectively and $x+y=M+u$ with $u>0$, every label from the smaller side supplies at least $x-M/2$ internal pairs.
+
+Thus the mixed count is at least $Mu/4$, since
+$$
+ 4y(x-M/2)-Mu=(2y-u)(x-y)+u^2\ge0.
+$$
+In particular the free rank is exactly $3M$, realized by two vertices per core triple and all of $A$. All of the core together with $A$ has $m=4M$ and $e=M$.
+
+Here is a direct check of (57). If the set size is $m-t$ for $t\ge0$, its edge count is at least $(M-t)_+$. Indeed if $z$ core vertices are missing, at least $M-z$ core edges remain, and any $z>t$ forces at least $M(z-t)/4$ mixed edges. For size $m+t$, $0<t\le M$, one similarly gets at least $M+Mt/4$. For $v=L$ we have $v\ge D$ eventually, so the negative side dominates $M(1-vt/(DM))_+^D$. On the positive side convexity on $[0,M]$ bounds the required power by its endpoint chord. Its slope $(1+L/D)^D-1$ is $M^{o(1)}<M/4$. Thus (57) holds, and its tangent certifies optimality. The score ratio tends to $4/3$, while $L\sum\deg/(vm)=3/4$.
+
+Even selecting the price again by N.2 cannot rescue a purely abstract argument. The free rank and total size give (54) with an absolute constant, and $C_H/r\ge(4-1/H)/3$. The same selection therefore yields the lower slope in (55). This example lacks the interval geometry, including the small density and the B1 comparisons. It rules out an inference from bounded pair counts and the one-length score data alone.
+
+**Direction of the implication.** To use the family bound for N.12 one would need an interval-specific reason for more than $\exp(O_k(d))$ genuinely optimal alternatives or a corresponding excess over (80) at a specified slack. Counting the translates of one set cannot attain that scale on the selected sequence. Repeating the independent-bit experiment in O.5 or replacing binary cuts by a real quadratic form cannot provide that reason.
+
+
+#### P.5 · A small covering family and independent deletions
+
+There is a version at larger slack. Under P.1 let $d\le b\le m$. There is a family of subsets of $[N]$ covering every set of score at least $m-d-b$ by containment, with
+$$
+ \log\#\{\text{hosts}\}=O_k(d\log(2b/d)),\qquad
+ \max_W |W|\le m+O_k(\sqrt{bd}). \tag{82}
+$$
+In particular $b=m$ covers **all free sets** and all nonnegative-score sets. These hosts need not be free. The size is measured against the selected $m$, which exceeds $r$ by a fixed proportion on a failure sequence. Thus this does not supply the free templates required in G.
+
+**Proof.** Write $R=b/d\ge1$. For such a target $Y$, the linear bound and (58) give $m-2b\le|Y|\le m+2\sqrt{bd}$ and $e_k(Y)\le4vb$. Run P.2 only for $X\ge C_k\sqrt R$, rounding the threshold up to the next power of two. There are at most $2d(X+R)$ missing sites per stage. In the absence of an eligible site,
+$$
+ e_k(W)/e \le 4R+2k(X+R)X^{2k}.
+$$
+Dividing by $X^{2k+2}$ gives a bound tending uniformly to zero as the fixed $C_k$ increases, since $R/X^2\le C_k^{-2}$. This contradicts the same lower bound as in P.2 for sufficiently large $C_k$. The last-charge argument with the new budgets gives
+$$
+ \sum_i h_i=O_k(d(X+R)/X^2).
+$$
+Indeed $4vb/a_i\le4b/X^2$ and each missing site costs at most $(P+k)/X^2$ after dividing by $a_i$. With at most $O(d(X+R))$ positions, the log count at this stage is $O_k(d(X+R)\log(2X)/X^2)$. Summing the two geometric series from the first allowed dyadic scale proves (82). Take the terminal sets themselves. No random deletion is needed to construct the family.
+
+**A consequence at the original length.** Suppose $b/d\to\infty$. Form $U$ by deleting each site independently with probability $p=b/m$. With probability tending to one,
+$$
+ \max_{Y\subseteq U}\big(|Y|-e_k(Y)/v\big)
+       =m-b+O_k\!\left(\sqrt{bd\log(2b/d)}\right)=m-b+o(b). \tag{83}
+$$
+For the lower bound intersect a fixed optimizer with $U$. Its edge cost can only decrease, and the number of deleted sites in it has mean $b$. For the upper bound a score below $m-d-b$ already suffices. Otherwise use (82). The intersection of each fixed host with $U$ has mean at most $m-b+O_k(\sqrt{bd})$ and variance at most $O_k(b)$. To see the needed tail directly, for a sum of independent centered Bernoulli variables of total variance $V$ the log moment generating function at $|\lambda|\le1$ is at most $\lambda^2 V$, by $e^x\le1+x+x^2$ on $[-1,1]$. Taking $\lambda$ of order the desired deviation divided by $b$ gives an exponentially small tail in $d\log(2b/d)$ with arbitrarily large constant in the exponent. A union bound over the hosts gives (83). This uses $d\ge1$ and $\log(2b/d)=o(b/d)$.
+
+**Limit.** At the scale $b=O(d)$ the error in (83) can be of the same order as the quantity under study. Independent deletions also give no uniform assertion for an interval, a prescribed residue class or a progression selected in B1.
+
+
+#### P.6 · A linear triple system and a failure of pairwise independence
+
+One can strengthen P.4 to **at most one** triple through each pair. This also gives a counterexample to extending (83) to pairwise-independent deletion bits under the same abstract assumptions.
+
+Take $M=2^{2h}$, $h\to\infty$, $N=5M-1$. Keep the core of $M$ disjoint triples. Replace the two mixed parts by the $2M-1$ nonzero vectors of $V=\mathbb F_2^{2h+1}$, with triples $\{x,y,x+y\}$ for $x\ne y$. There are no edges between the core and this block. A pair in the block determines its third site. The level set of a nonzero linear functional at 1 is free of size $M$. If $S$ in the block has size $M+u$, $u>0$, then for each $x\in S$,
+$$
+ |S\cap(x+S)|\ge 2|S|-|V|=2u.
+$$
+The terms count ordered representations of a triple. There are exactly six per unordered triple since zero is absent. Hence $e_3(S)\ge(M+u)u/3\ge Mu/4$. All the score and power estimates in P.4 follow with this lower bound, including $m=4M$, $e=M$, $r=3M$ and the slope $3/4$ at $v=L$ for the new $N$.
+
+Here is an explicit mask. Give the nonzero block vectors labels $(x,0,0)$ in $V\oplus\mathbb F_2^2$. Let $E$ be the subspace of $V$ with last coordinate zero and $T$ act on each successive coordinate pair of $E$ by $(a,b)\mapsto(b,a+b)$. Both $T$ and $I+T$ are invertible. Label the three sites of the core triple indexed by $w\in E$ by
+$$
+ (w,1,0),\quad (Tw,0,1),\quad (w+Tw,1,1).
+$$
+All labels are distinct and nonzero. Every included edge has zero label sum. We impose only the specified edges, with no claim that all zero sums are edges.
+
+Retain the sites where a uniform random linear functional on the label space takes the value 1. The bits are fair and pairwise independent because two different nonzero binary vectors are linearly independent. The retained set is always free, since three ones sum to 1 in $\mathbb F_2$. Its size has mean $N/2$ and variance $N/4$. With probability tending to one its best score is therefore $(5/2+o(1))M$. Full independence in (83) at $b=m/2$ gives $(2+o(1))M$. Thus even perfectly uniform pair probabilities can miss the score by a fixed proportion. This explains the need to track higher correlations before using (83) on structured arithmetic samples. It gives no counterexample for ordinary progressions on $[N]$.
+
+
+#### P.7 · Higher exponents reduce the necessary independence
+
+There is a sharper version of (82) when the exponent is large. For any fixed integer $a\ge1$, put $q=2a+4$. Suppose $D\ge qk+2$ and retain the notation $R=b/d\ge1$ of P.5. Then the same targets have hosts with
+$$
+ \max_W |W|\le m+O_{k,a}(\sqrt{bd}),\qquad
+ \log\#\{\text{hosts}\}\le O_{k,a}\!\left(d R^{-a-1}\log(2R)\right). \tag{84}
+$$
+Indeed keep the same stages $X\ge C_{k,a}\sqrt R$ but set $a_i=vX^{qi}$. In the absence of a choice the upper bound divided by $e$ is $4R+2k(X+R)X^{qk}$, smaller than $(1+X/(qk+2))^{qk+2}$ for a sufficiently large fixed cutoff constant. In the charge estimate each lower threshold and the pair allowance now cost at most a constant times $X^{-q}$ after division by $a_i$. Thus the number of keeps is $O_{k,a}(d(X+R)X^{-q})$ per stage. The binomial count costs another factor $\log(2X)$ in the logarithm. The dyadic sum is bounded by a constant times $d R^{1-q/2}\log(2R)$, as claimed.
+
+**Application.** Suppose $d\to\infty$ and $R\to\infty$. With the same deletion probability as (83), independence of every group of at most $2l$ bits for $l=\lceil d R^{-a}\rceil$ suffices to give, with probability tending to one,
+$$
+ \max_{Y\subseteq U} (|Y|-e_k(Y)/v) = m-b+O_{k,a}(\sqrt{bd}). \tag{85}
+$$
+In particular this improves the error for fully independent bits. To check the weaker hypothesis, take a fixed host or the reference optimizer and let $Z$ be its centered retained count. The $2l$-th moment agrees with the independent one by expansion. For the latter use the moment generating function estimate in P.5 with $\lambda=\sqrt{l/b}\le1$ eventually. The nonnegative terms of the hyperbolic cosine series give
+$$
+ \mathbb E Z^{2l}\le (2l)!\,(b/l)^l \exp(O_{k,a}(l))
+       \le (C_{k,a} b l)^l .
+$$
+By Markov's inequality the probability of a deviation greater than $K\sqrt{bd}$ is at most $(C_{k,a}l/(K^2d))^l$. Here $l/d\to0$, and (84) has log count $o(l)$. The union bound therefore works even if $l$ stays bounded. Intersect the optimizer and apply the same score comparison as in P.5. The constants depend on **fixed** $a$. No uniform assertion for $a$ growing with $N$ follows.
+
+At a selected failure one may take $b=m$ in (84). Since $m/d\ge D$ and $D=1+\lfloor\sqrt{L}/\log L\rfloor$, for every fixed $A>0$ the log count is $o(m/L^A)$ by choosing a sufficiently large fixed $a$. This statement concerns the number of hosts. Their allowed excess in size is still $O_{k,a}(\sqrt{md})$, larger than $d$ when $d=o(m)$. Thus it does not bound the slope in N.12. P.6 also explains why one cannot simply substitute the two phases from N.1 in (85).
+
+
+#### P.8 · Vanishing density does not remove the abstract obstruction
+
+One can also require $m/N$ to decay faster than every negative power of $\log N$, retain (54) at all prices and keep pair multiplicity at most three. This construction has a genuine interval of ordinary progressions on $N-o(N)$ sites. The exceptional part and the triples joining it to that interval are artificial. Consequently this is **not** a counterexample for the interval problem.
+
+Take the system of P.6, now called the base, with $5M-1$ sites. Let
+$$
+ N=\left\lceil M\exp((\log M)^{1/12})\right\rceil,\qquad
+ K=2\left\lfloor M^2/(20N)\right\rfloor.
+$$
+Put all ordinary triples on a separate interval of $N-(5M-1)$ new sites. For each new site choose a matching of $K$ pairs between the first and second positions of the $M$ disjoint core triples, avoiding pairs in the same triple. Require that no pair is used for two new sites. This is possible by taking the $M-1$ nonzero cyclic shifts of the $M$ indices and splitting each matching into groups of $K$ pairs, discarding remainders. There are $(M-1)\lfloor M/K\rfloor>N$ groups eventually. Append each new site to its assigned pairs. An old-new pair occurs at most once, a base pair at most once and a pair inside the new interval at most three times.
+
+Again let $m=4M,e=M$, taking the core and a free half of the vector block. Use the **new** $H(N),L,D$ and $v=L$. To prove (57) write $|Y|=m+t$, let $s$ be its number of new sites, $z$ its number of missing core sites and $g$ its edge count.
+
+1. If $s\le K/4$, then the inserted matchings and P.6 give
+$$
+ g\ge M-z+s(K-z)_+ + (M/4)(t+z-s)_+ .
+$$
+For $z\le K/2$ the last two terms total at least $(K/2)(t+z)_+$. For $z>K/2$ the last term alone is at least $K(t+z/2)_+$. Thus in both cases
+$$
+ g\ge M-2(-t)_+ +(K/2)t_+. \tag{86}
+$$
+On the negative side use $v\ge2D$ eventually and $g\ge0$. On the positive side $t\le2M$. The chord as in P.4 has slope $((1+2v/D)^D-1)/2<K/2$ eventually. This proves the required power.
+
+2. If $s>K/4$, put $P_*=\exp((\log N)^{1/10})$. By (54) for the ordinary interval and the [Bloom–Sisask estimate](https://arxiv.org/abs/2309.02353), its optimum at $P_*$ is at most $N\exp(-c(\log N)^{1/9}+O((\log N)^{1/20}))=o(K)$. Hence $g\ge P_*(s-o(K))\ge P_* K/8$. This exceeds the required power even at $|Y|=N$, since
+$$
+ \log\!\left[(1+vN/(DM))^D\right]=O(D((\log N)^{1/12}+\log L))=o((\log N)^{1/10})
+$$
+and $\log(M/K)=O((\log N)^{1/12})$.
+
+The free rank lies between $3M$ and $3M+o(M)$ by restriction to the two parts. The complete score is at least either separate score and at most their sum, because joining edges only cost points. Thus (54) for both parts implies (54) for the union, absorbing a factor of two. The tangent to (57) again gives a genuine optimizer at $L$, score excess tending to a factor $4/3$ over the rank, and normalized degree sum $3/4$. Even $C_H$ exceeds the free rank by a fixed proportion. The same price selection as N.2 applies. The example has vanishing density but does not attain the full quantitative density bound for ordinary intervals. The mechanism concentrates the witness on the exceptional sites. Any argument discarding an arbitrary $o(N)$ set of sites without controlling its intersection with the optimizer would miss this distinction.
+
+### Q. Ordinary progressions across residue rows
+
+**Purpose.** Sections Q through U test N.12 at its own length and price. There is no reoptimization in the choice of the interval or of the price. Two restrictions are useful. The sites carrying the degree cannot systematically favor many coprime moduli, even after conditioning on a common label. For all fixed $k$, many simultaneous copies force new progressions whose signed errors are tied to their original spacings. Neither statement yet bounds the total degree as required.
+
+#### Q.1 · Replicating one actual row
+
+Let $B$ be a genuine optimizer at $v>1$, $m=|B|$, $e=e_k(B)$, $d=e/v$ and $C=m-d$. Write $B_i$ for the portion in class $i$ modulo an integer $Q\ge2$, with size $m_i$ and internal count $g_i$. Let $s_Q$ be the largest size of a residue set in which $a+c=2b\bmod Q$ implies $a=b=c$, allowing repeated entries in the test. For $Q\le N$,
+$$
+ s_Q(m_i-g_i/v-1)\le C,\qquad
+ m_i\le\frac{k}{k-1}(C/s_Q+1). \tag{87}
+$$
+Indeed, divide the row indices by $Q$ after subtracting $i$ and trim to $[\lfloor N/Q\rfloor]$, losing at most one site. Place an identical copy in every chosen class. The first three residues of an ordinary progression agree, so its step is divisible by $Q$. Thus all its sites are in one copy. Each copy has score at least $m_i-g_i/v-1$. The degree bound inside $B$ gives $k g_i\le v m_i$. This use of the entire interval does not follow from bounded pair multiplicity. If $Q\mid N$ the trim can be omitted.
+
+The no-carry construction of N.1 inside $[\lfloor Q/2\rfloor]$ gives $s_Q\ge Q\exp(-O(\sqrt{\log(2Q)}))$. Likewise $m\ge r_k(N)\ge N\exp(-O(\sqrt{\log(2N)}))$. For $Q\le m$ use (87) and for $m<Q\le N$ use $m_i\le\lceil N/Q\rceil$. In particular
+$$
+ Q\max_i m_i/m \le \exp(O_k(\sqrt{\log(2Q)}))\qquad(Q\le N).
+$$
+
+#### Q.2 · Simultaneous control at individual sites of an edge
+
+Let $X$ be a random site of $B$, with each point probability at most $P/m$. Let $Z$ be any finite label on the same experiment. For pairwise coprime moduli $q_j\ge2$, let $Q=\prod_jq_j\le N$, $U_j$ uniform modulo $q_j$, and
+$$
+ \varepsilon_j=\operatorname{TV}\big(\mathcal L(X\bmod q_j,Z),\, U_j\otimes\mathcal L(Z)\big).
+$$
+Total variation is half the sum of absolute differences. With natural-log entropy,
+$$
+ 2\sum_j\varepsilon_j^2\le \log P+\mathsf H(Z)
+             +O_k\big(\sqrt{\log(2Q)}\big). \tag{88}
+$$
+Indeed the divergence for each comparison is $\log q_j-\mathsf H(X\bmod q_j\mid Z)$. It dominates $2\varepsilon_j^2$ by merging the entries with positive excess into one event and the others into its complement. The merge decreases divergence by convexity of $t\log t$. For two events the divergence as a function of the first probability $u$ has minimum zero at the reference probability and second derivative $1/(u(1-u))\ge4$, with boundary cases by limits. Conditional subadditivity and the Chinese remainder theorem bound the sum of the divergences by $\log Q-\mathsf H(X\bmod Q)+\mathsf H(Z)$. Use $\mathsf H(X\bmod Q)\ge-\log\max_x\Pr(X\bmod Q=x)$ and the largest atom bound above.
+
+For a direct test of N.12 suppose $d\ge c m/L$ on a subsequence with $c>0$ fixed and $L=\log H(N)$. Choose an ordinary edge of $B$ uniformly and let $X$ be its site in any one fixed position. Each site belongs to at most $v$ edges, so one may take $P=m/d\le L/c$. This works also for any fixed positive fraction of the edges, increasing $P$ by the reciprocal fraction. The label can be a function of **all** the sites, such as the coarse location of each, a class of the step, or a chosen degree range.
+
+For each fixed $A>0$ consider any pairwise coprime list $q\le\exp(A L)$. If $\mathsf H(Z)=O(L)$, then except at $O_{k,A,c}(L\epsilon^{-4})$ moduli one has $\varepsilon_j\le\epsilon$, for $\epsilon$ a fixed inverse power of $L$ or a fixed constant in $(0,1]$. Constants also depend on the entropy bound. Otherwise choose $t=\lceil C_1 L\epsilon^{-4}\rceil$ bad moduli. Their product has log at most $A L t=o(\log N)$. Then $2t\epsilon^2\le O(L+\sqrt{ALt})$ is impossible for sufficiently large $C_1$. The large list itself need not have product below $N$.
+
+For example let $E_{q,i}$ be the incidence count at sites of residue $i$. For any fixed $B_*>0$, outside $O(L^{4B_*+1})$ moduli as above one has
+$$
+ \sum_i\left|\frac{E_{q,i}}{ke}-\frac{m_i}{m}\right|\le 4 L^{-B_*}. \tag{89}
+$$
+Apply (88) to the uniform site and each of the $k$ positions and average. The label version also bounds the total error summed over bins of one fixed partition. The exceptional moduli may depend on the optimizer and the partition. This is a necessary test on a hypothetical failure. In particular it is a statement about the **normalized** incidence count. It cannot recover its total from these marginals.
+
+#### Q.3 · Local information retained by one such partition
+
+For each prime $p>k$ in a list with $p\ge P_0$, delete all vertices on internal edges of a single residue and all vertices $x$ for which two distinct neighbors of $x$ have equal residues. Here neighbors share an ordinary edge with $x$. Summed over the list the number deleted is at most
+$$
+ \left(ke + m\binom{\lfloor(k-1)v\rfloor}{2}\right)\frac{\log N}{\log P_0}. \tag{90}
+$$
+Each internal edge charges a prime dividing its step. Each neighbor pair charges a prime dividing its nonzero difference. All integers charged have magnitude below $N$. The remaining edges have distinct residues within each edge. At any retained vertex, another residue now specifies at most one neighboring site. It may still take more than one edge to account for this pair. In particular the triples with one fixed **ordered** progression of three residues form a matching, since at a shared vertex the other two residues determine their sites.
+
+For $v\le H^2$ and $d\ge c m/L$, choosing a sufficiently large fixed power of $\log N$ as a lower bound on the **number** of primes makes the deletions $o(m/L)$ and the lost edges $o(e)$ for almost all of them. This follows by averaging (90) and charging at most $v$ edges per lost vertex. These prime tests and (89) hold simultaneously on the intersection of the good lists. They do not give a matching across different residue progressions.
+
+### R. Signed defects with a prescribed spacing
+
+#### R.1 · Moving many copies on the same interval
+
+Here $k=3$. Let $u\ge1$, $R=9^u$, $J=2^u$, and use the labels
+$$
+ \mathcal T=\left\{\sum_{j=0}^{u-1}3\,\epsilon_j9^j:\epsilon_j\in\{0,1\}\right\}.
+$$
+Fix a unit $\lambda\bmod R$, and write $F_t(x)$ for the least nonnegative residue of $\lambda x^2+t\bmod R$. For integers $a,q\ge1$ use the positions
+$$
+             X_t(x)=x+aqR F_t(x),\qquad t\in\mathcal T. \tag{91}
+$$
+The multiplication by $a$ is over the integers. Reducing the product again modulo $R$ would change the carry calculation. One copy is injective because its positions retain their source residues modulo $R$.
+
+For an increasing target triple with ordered sources $(x,y,z)$ and labels $(t_1,t_2,t_3)$ put $h=y-x$, $\Delta=x+z-2y$, and $w=F_{t_1}(x)+F_{t_3}(z)-2F_{t_2}(y)$. Necessarily
+$$
+ \Delta=-aqR w,\qquad |w|<2R,\qquad
+ w\equiv2\lambda h^2+t_1+t_3-2t_2\pmod R. \tag{92}
+$$
+Indeed $z\equiv2y-x\bmod R$ and $x^2+(2y-x)^2-2y^2=2h^2$.
+
+For nonconstant labels the first digit where the three bits differ contributes a coefficient in $\{\pm1,\pm2\}$. The label discrepancy has **odd** 3-adic valuation strictly below $2u$. A nonzero square term modulo $R$ has **even** valuation, so cancellation to zero is impossible. Thus $\Delta=0$ forces the same label three times and $3^u\mid h$. This is necessary only. An ordinary source triple need not survive the integer carry. Altogether at most $Je$ target triples can come from zero defect. For constant sources and constant labels the target is constant, and for any nonconstant source with $\Delta=0$ one can count the original unordered triple and its common label. Its image has only one increasing order.
+
+Let $\mathcal W_{q,a,\lambda}(B)$ consist of ordered triples of **distinct** sites of $B$ passing the following test. The quotient $w=-\Delta/(aqR)$ must be integral, $0<|w|<2R$, and
+$$
+              w-2\lambda h^2\bmod R\ \in\
+              \mathcal T+\mathcal T-2\mathcal T\bmod R. \tag{93}
+$$
+The last set has at most $5^u$ elements since a digit has five possible coefficients. Thus a fixed ordered source triple can pass at most $4\cdot5^u$ multipliers $a$ for fixed $q,\lambda$. Each admissible signed representative fixes $a$. This test uses the actual positions of the three sites. It is weaker than equality with the three prescribed integer representatives in (92).
+
+#### R.2 · A necessary packing at many multipliers
+
+At the N.12 hypotheses for triples put $X=\log N$, $u=\lfloor X^{1/12}\rfloor$. Fix $0<\epsilon<1/2$ and let $A,q$ be any positive integers with $A\ge N^\epsilon$ and $2AqR^2\le N^{1-\epsilon}$. Then for all but $o(A)$ of the integers $A\le a<2A$, **simultaneously for every unit** $\lambda\bmod R$, set
+$$
+ T=\left\lfloor \frac{v}{4DJ^3}(J/2)^D\right\rfloor .
+$$
+Every inclusion-maximal packing of words from (93) subject to maximum site degree $T$ has size at least
+$$
+                           mT/12 . \tag{94}
+$$
+Here a word has three sites and uses one unit of capacity at each. In particular $T/v$ exceeds every fixed power of $\log N$ eventually. This concerns the small original price range even though the packing uses a larger cap.
+
+**Boundary and collisions.** Discard the last $\lceil 2AqR^2\rceil$ sites of the interval before moving copies. This costs $o(m)$ by the sphere bound $m\ge r_3(N)=N^{1-o(1)}$. Any collision between different labels requires $x\equiv y\bmod R$. For fixed $x,t,s$ with $t\ne s$, the possible $y$ therefore have the form $x+aqR b$ where $b$ is one of at most two nonzero representatives of $t-s$ of magnitude below $R$, independent of the unit. For either representative these candidates lie in an ordinary progression with $A$ sites. Restricting $B$ to that progression gives at most $(3/2)C_v(A)$ points, by the degree bound and affine pullback, even if some sites lie outside $[N]$. From (54) and the [Bloom–Sisask bound](https://arxiv.org/abs/2309.02353),
+$$
+ C_v(A)/A\le\exp(-c_\epsilon X^{1/9}+O(\sqrt L))=o(J^{-2}).
+$$
+Summed over $a$, the number of potential collisions is at most $3m J^2 C_v(A)=o(m A)$, including the union over all units. Except at $o(A)$ multipliers discard both source sites of each potential collision. Only $o(m)$ sites are lost. This selection works separately for each $q,A$. It does not claim a common exceptional set for all $q$.
+
+**Surviving an arbitrary repair.** After any further deletion of at most $m/4$ source sites, (91) gives a set $Y\subset[N]$ of size at least $Jm/2$. By (57),
+$$
+ e_3(Y)\ge \frac{vm}{D}(J/2)^D .
+$$
+Indeed $z=Dd/m\le1$ and $z(1+(J/2-1)/z)^D$ is decreasing on $(0,1]$ for large $J,D$. At most $Je$ of these triples have zero defect. At most $3mJ^2$ use some source twice, since choosing the two target positions, the repeated source and the two labels determines the third position. Together these two bounds are below half the displayed lower bound eventually. The remaining triples project to words (93) avoiding the repair, with at most $J^3$ preimages per word. At least $2mT$ words thus remain. If a maximal packing had fewer than $mT/12$ words, fewer than $m/4$ sites would be saturated. Delete those sites. Every avoiding word would already have been packed, a contradiction. This proves (94).
+
+**Aggregate consequence and limit.** For each fixed unit the union over the tested multipliers contains at least $(1-o(1))AmT/(48\cdot5^u)$ distinct ordered words. No single common packing at cap $T$ is asserted for this union. The test is more restrictive than simply asking for many signed errors. The upper bound on how many such words a genuine optimizer can support is still missing. The trivial bound $m^3$ is much too large. Growth under (57) is a necessary condition, not an upper bound on $d$.
+
+
+#### R.3 · Near-perfect matchings for every fixed progression length
+
+The next version works for every fixed $k\ge3$ at the original N.12 price and length. It uses the sparsity $m=o(N)$ from I.1 and no particular rate. Use integers $u\to\infty$, $q\ge1$ with $qR^4m/N=o(1)$, where $R=9^u$, $J=2^u$. These exist with $q=1$. Let
+$$
+ A=\lfloor N/(8qR^2)\rfloor,\qquad A\le a<2A,\qquad M=aqR .
+$$
+Choose any unit $\lambda\bmod R$. For an ordered tuple of **distinct** sites $(x_0,\ldots,x_{k-1})$ put $\Delta_i=x_i+x_{i+2}-2x_{i+1}$, $h_i=x_{i+1}-x_i$ for $0\le i<k-2$. Require at least one $\Delta_i\ne0$, and require **one common label sequence** in $\mathcal T^k$ such that
+$$
+ \begin{split}
+ w_i&=-\Delta_i/M\in\mathbb Z,\qquad |w_i|<2R,\\
+ w_i&\equiv 2\lambda h_i^2+t_i+t_{i+2}-2t_{i+1}\pmod R
+ \quad (0\le i<k-2).
+ \end{split} \tag{95}
+$$
+Here the sources are ordered by target positions. In particular the source order need not be increasing. The hypothesis that some $\Delta_i$ is nonzero excludes ordinary progressions in that order.
+
+Define
+$$
+ B_0=\frac{v}{D}(\sqrt J/4)^D,\qquad
+ P_0=\left\lfloor B_0/(10 k^2 J^k)\right\rfloor.
+$$
+Since $D,J\to\infty$, $P_0/v\to\infty$. For all but $o(A)$ multipliers, simultaneously for all units, the following holds.
+
+**Every subset $S$ of at least $m/\sqrt J$ source sites still contains a word (95) after forbidding any $mP_0$ site pairs.** Consequently one may take $P_0$ successive matchings, each covering more than $m-m/\sqrt J$ sites up to integer rounding, without repeating a word. One may even require no two chosen words to share a pair across the matchings by reducing the number of rounds to $\lfloor P_0/k^2\rfloor$. All these matchings may additionally avoid every pair lying on an ordinary edge of $B$.
+
+**Proof.** For fixed distinct $x,y$, the relation $M\mid x-y$ determines $a$ once the nonzero integer $(x-y)/M$ is specified. It has $O(R)$ choices. Thus the mean over $a$ of the number of sites sharing a residue modulo $M$ with another site of $B$ is $O(m^2R/A)=O(m^2 qR^3/N)=o(m/\sqrt J)$. Remove all such sites. Apart from $o(A)$ multipliers this costs $o(m/\sqrt J)$, independently of the subset, labels, unit or forbidden pairs.
+
+At least $m/(4\sqrt J)$ remaining sites of $S$ lie in one half of $[N]$. From the left half use (91). From the right half use $x-MF_t(x)$ with coefficient $-\lambda$ inside $F_t$. All sites stay in the interval since $MR\le N/4$. Distinct sources have distinct residues modulo $M$ and each source gives $J$ distinct sites. In the right-half case complement all label digits after pulling back the progressions. The complement $t\mapsto\max\mathcal T-t$ negates every label second difference, giving the same sign in (95).
+
+Now the target size is at least $m\sqrt J/4$, giving at least $m B_0$ ordinary target progressions by (57) as in R.2. At most $Je$ can have all $\Delta_i=0$ by applying the digit argument on overlapping triples. At most $\binom{k}{2}mJ^2$ use a repeated source, because two target positions with their values determine the whole progression. For each forbidden site pair, at most $k(k-1)J^2$ target progressions use it by the same reasoning. Even $mP_0$ such pairs cost at most $mB_0/10$, and the other two errors together are $o(mB_0)$. This leaves at least $mB_0/(2J^k)$ distinct ordered source words. Forbidding ordinary pairs uses at most $\binom{k}{2}e=o(mP_0)$ pairs. Greedily take a matching until fewer than $m/\sqrt J$ sites remain. For the next round, forbid one pair from each previous word to prevent repetition, or all its pairs for the stronger conclusion. Even the latter uses at most $\binom{k}{2}(m/k)\lfloor P_0/k^2\rfloor$ pairs. This proves the assertions.
+
+The two limits on the test matter. For $u=1,\lambda=3$, sources $(0,1,2)$ and labels $(0,0,3)$ have representatives $(0,3,6)$, so a nonconstant label pattern survives at zero defect if the unit assumption is dropped. Even for the unit 1, sources $(0,3,6)$ with constant zero label survive. Therefore the ordinary contribution cannot simply be omitted.
+
+**Link to Q.** A site in one fixed position of a uniformly selected word of one of the matchings has point mass at most $(k+o(1))/m$. Thus (88) applies, including conditional labels, with bounded $P$. This does not give independence between the positions. A way to exclude (95) would be to find, on a positive fraction of the tested multipliers, even one unit and one qualifying subset where all such words can be hit by at most $mP_0$ pairs. This remains open. The use of high powers gives this result also at some prices with much smaller slope. One still needs a restriction distinguishing the N.12 slope.
+
+
+### S. Testing the slope directly by quadratic row shifts
+
+The many-copy argument can apply even when the slope is small. For a direct upper bound on the quantity in N.12 use **one copy** and disjoint classes of new progressions. This test uses ordinary progression counts at the original price, including all steps and boundary sites.
+
+#### S.1 · The exact loss and repair inequality
+
+Fix an odd prime $p>k$, any integer $a\ge1$, and a nonzero residue $\lambda\bmod p$. On each residue $i$ choose an arbitrary integer $f(i)$ with
+$$
+ f(i)\equiv\lambda i^2+b i+c\pmod p .
+$$
+The linear and constant coefficients and the integer representatives may all be chosen after seeing $B$. Map $x$ to $\psi(x)=x+ap f(x\bmod p)$. This is injective on the integers. Let $b_0$ count the sites of $B$ mapped outside $[N]$. Write $e_p$ for the old count with step divisible by $p$.
+
+List the ordered source words of the increasing target progressions in $[N]$ whose step is nonzero modulo $p$. Denote this list by $\mathcal C_f$. Their residues form an arithmetic progression with step $h=x_1-x_0\bmod p\ne0$. Every consecutive second difference has
+$$
+ ap\mid\Delta_i,\qquad -\Delta_i/(ap)\equiv 2\lambda h^2\bmod p.
+ \tag{96}
+$$
+This follows by substituting into the target equations. Thus every one of these second differences is nonzero. Each ordered word identifies **at most one** $\lambda$ for the given $p,a$, even if the representatives differ between tests. If the step is zero modulo $p$, the shift is constant along the word so the target comes from one of the $e_p$ old edges. It may be lost at the boundary.
+
+For $Z\subseteq B$ let $c_f(Z)$ count words of $\mathcal C_f$ avoiding $Z$. Let $G_f$ be any inclusion-maximal subfamily of these words with each site used at most $\lceil v\rceil$ times. Then
+$$
+ \boxed{\quad e-e_p\ \le\ v b_0+\min_{Z\subseteq B}\{v|Z|+c_f(Z)\}
+          \ \le\ v b_0+k|G_f| .\quad} \tag{97}
+$$
+Indeed the trimmed, repaired image has at least $m-b_0-|Z|$ sites and at most $e_p+c_f(Z)$ edges. Compare it at price $v$ with the original optimum. For the second inequality take $Z$ to be the saturated sites. Their incidences pay $v|Z|$ at a cost of at most $k$ per touching selected word. Every avoiding word is selected. The equalities defining the actual integer image are important. Merely passing (96) does not guarantee an increasing target progression.
+
+#### S.2 · What would suffice
+
+Take the exact N.12 hypotheses. For any finite prime list $\mathcal P$ with all $p\ge P_*>k$,
+$$
+ \sum_{p\in\mathcal P} e_p\le e\,\log N/\log P_* .
+$$
+Each step is a positive integer below $N$. When $\#\mathcal P\gg(\log N)^2$, all but $o(\#\mathcal P)$ primes have $e_p=o(e)$. If $e=0$ the desired estimate already holds. With least nonnegative representatives $b_0\le ap(p-1)$, so for instance $ap^2\le N^{1-\epsilon}$ costs $o(m/L)$ uniformly. One may also use larger or signed representatives with the actual boundary count.
+
+It would suffice, on any putative failure sequence, to find **one** choice of $p,a,\lambda,f$ with $e_p=o(e)$, $b_0=o(m/L)$ and
+$$
+ \min_Z\{v|Z|+c_f(Z)\}=o(vm/L). \tag{98}
+$$
+This implication follows immediately from (97) and the incidence identity. Conversely failure forces $\Omega(vm/L)$ packed words for each choice with those first two errors. In particular for one such $p,a$ and bounded boundary losses it forces $p-1$ disjoint classes of ordered words, one for every unit. Reversal, if counted separately, leaves the residue of the quotient in (96) unchanged relative to $h^2$. No common degree cap across classes is asserted.
+
+**Limit of this test.** Test (98) retains the original scale of the slope. The lower bounds from R concern a larger collection of words or simultaneous copies. They cannot be used as upper bounds in (98). There is no proof here that any one of the required repairs is cheap.
+
+
+#### S.3 · Exact accounting at a supporting power
+
+Take $Z$ to consist only of retained sites, put $u=b_0+|Z|$ and let $Y$ be the image after both losses. Write $\ell$ for the number of old step-divisible edges lost, and $\sigma=C-(|Y|-e_k(Y)/v)$. Then
+$$
+ vu+c_f(Z)-(e-e_p)=v\sigma+\ell
+ \ \ge\ \ell+v\left[u-d+d\left(1-\frac{u}{Dd}\right)_+^D\right].
+ \tag{99}
+$$
+The equality follows by counting the $e_p-\ell$ surviving internal progressions exactly. The inequality uses (57), assuming $d>0$. For $D\ge2$ the bracket is at least $\min(u^2/d,u)/6$. Indeed, up to $Dd$ its derivative at $t$ is $1-(1-t/(Dd))^{D-1}$. By Bernoulli's inequality this is at least $t/(2d+t)$, and above $Dd$ the derivative is 1. Integrate the weaker bounds $t/(3d)$ up to $d$ and $1/3$ afterwards. Consequently equality in the first comparison in (97) at a supporting power requires no losses at all and an optimal entire image. For an arbitrary optimizer without (57), only the equality in (99) and nonnegativity of the slack are automatic.
+
+
+### T. A single error magnitude at the original price
+
+#### T.1 · An exact average over linear shifts
+
+Take **any** prime $p$ (including 2), $a\ge1$, and set $P=ap^2$. Write $[z]_p$ for the least nonnegative residue. Independently choose $\ell$ uniformly nonzero modulo $p$ and $c$ uniformly modulo $p$, and put
+$$
+ \phi(x)=x+ap[\ell x+c]_p .
+$$
+This permutes the integers by translating each residue class. First count progressions on the full integer image, before any clipping. The test below uses **one** magnitude $P$ for all errors, even when $k>3$.
+
+For independent uniform $s\in[p]$, $r\in\{1,\ldots,p-1\}$ form the $k-1$ carry bits
+$$
+ \epsilon_j=\lfloor(s+(j+1)r)/p\rfloor-\lfloor(s+jr)/p\rfloor
+ \qquad(0\le j\le k-2).
+$$
+Let $\pi_\epsilon$ be their joint law and $\alpha$ the probability the bits are nonconstant. The first two differ for $2\min(r,p-r)$ initial residues. Hence $\alpha\ge1/2$ and for triples $\alpha=(p+1)/(2p)$ for odd $p$, with $\alpha=1$ for $p=2$.
+
+For a finite set $U$ count ordered distinct source tuples in $U$ with gaps
+$$
+ x_{j+1}-x_j=g+P\epsilon_j,\qquad g\in\mathbb Z,\quad p\nmid g.
+$$
+Call this count $D_\epsilon(U)$ for a nonconstant pattern. Put $W(U)=\sum_{\epsilon\ {\rm nonconstant}}\pi_\epsilon D_\epsilon(U)/\alpha$. Write $e_p(U)$ for the ordinary count with step divisible by $p$. Then
+$$
+ \boxed{\displaystyle
+ \mathbb E e_k(\phi(U))= e_k(U)-\alpha(e_k(U)-e_p(U))+
+                       \tfrac{\alpha}{2}W(U).} \tag{100}
+$$
+
+**Proof.** For an ordered target progression of either direction the source gaps have common residue $h$ modulo $p$. If $h=0$, all shifts are equal and these are precisely the internal edges in both directions. Otherwise set $s=[\ell x_0+c]_p$ and $r=[\ell h]_p$. Consecutive shift differences are $ap(r-p\epsilon_j)$. A prescribed source tuple with common nonzero gap residue has uniform independent $s,r$ as $\ell,c$ vary. A constant source gap survives precisely on the constant patterns. A nonconstant one can survive only if the two possible gaps differ by $P$, and the positions of the larger gap then determine the required pattern uniquely. When the pattern agrees, the target step is $g+ap r\ne0$ since it is nonzero modulo $p$. Divide the directed count by two. This proves (100), including negative source gaps. Arbitrary binary gap sequences need not arise from the same $s,r$.
+
+#### T.2 · The consequence for N.12
+
+For an optimizer $B$ and any $Z\subseteq B$, set $U=B\setminus Z$. Translate the whole image by an integer chosen after the shift and then clip to $[N]$. Let $b(Z)$ be the expected minimum number of sites lost. We have $b(Z)\le ap(p-1)$ even with zero translation. Write $e_{\rm in}=e_p(B)$, $e_{\rm out}=e-e_{\rm in}$. Optimality and (100) give
+$$
+ \alpha e_{\rm out}+(e_{\rm in}-e_p(U))+
+ (1-\alpha)\big(e_{\rm out}-e_k(U)+e_p(U)\big)
+ \ \le\ v(|Z|+b(Z))+\tfrac{\alpha}{2}W(U). \tag{101}
+$$
+Indeed the full image count bounds the clipped count above, and the latter has expectation at least $e-v(|Z|+b(Z))$. Both extra terms on the left are nonnegative. The cost is for one common deletion, without sorting the new edges by their varied target steps.
+
+For **triples** the two patterns have equal probabilities. Thus $W(U)$ is half the number of ordered solutions
+$$
+ |x+z-2y|=P,\qquad p\nmid y-x,\qquad x,y,z\in U\ \text{distinct}. \tag{102}
+$$
+In particular this counts each unordered endpoint pair once for its specified midpoint site. Both signs are essential in the identity. Reversal preserves the second difference. For $U=\{0,1,3\}$ and $p=2,a=1$, the distinguished site 0 with endpoints 1 and 3 has difference $+4$, and there is no difference $-4$. Reflection exchanges the two signs. At a putative N.12 failure with $e_p(B)=o(e)$, $P=o(m/L)$ and $|Z|=o(m/L)$ one must have $W(U)\ge(2-o(1))e$. More generally this same bound holds for the stated average at every fixed $k$. It follows that a single such $p,a$ and a deletion of this size with $W(U)\le(2-\delta)e$ for fixed $\delta>0$ would contradict failure. This is a relative bound, weaker than asking for a vanishing count. It gives no reason yet that one of these magnitudes is cheap.
+
+
+
+#### T.3 · If one magnitude is cheap, every row must resist enlargement
+
+Return to triples with $P=ap^2$ and $p$ odd. The next test uses (57) even if the slope is small. Let $U\subseteq B\cap[N-P]$, $P<N$, and write $U_i$ for its sites in residue $i$. Fix one residue $i$ and take **any**
+$$
+             A\subseteq U_i\cup(U_i+P).
+$$
+In the linear shift of T.1 use $c=-\ell i\bmod p$, with any nonzero $\ell$. Keep the other rows and use $A$ on row $i$. This is an actual set $Y$ in the interval, with
+$$
+ |Y|=|U|-|U_i|+|A|,\qquad
+ e_3(Y)\le e_3(A)+3e_3(U)+2W(U). \tag{102a}
+$$
+Here $W(U)$ counts both signs as in (102). The estimate has no cost term from the other rows at magnitude $2P$.
+
+**Proof.** Give each point of $A$ one of its possible sources, making an arbitrary choice at overlaps. All representatives on the special row are 0 or $p$ in units of $ap$, and every other row has its fixed representative between 1 and $p-1$. A cross progression has three distinct source residues. Its representative second difference is divisible by $p$ and belongs to $(-2p,2p)$ since the two extreme values would require all three sites in the special row. Thus its source second difference is $0$ or $\pm P$. An unordered endpoint pair with its distinguished middle site has at most two realizations, because at most one site is in row $i$. For zero difference the underlying triple is ordinary. The other internal rows together cost at most $e_3(U)$. This proves the estimate.
+
+Suppose $p\le\sqrt D$, $|B\setminus U|\le m/(24p)$ and $W(U)=O(vm)$. For **every** $i$, if $|A|\ge |U_i|+m/(3p)$ then
+$$
+ \frac{e_3(A)}{vm}\ \ge\
+ \frac{(1+1/(4p))^D}{D}-O(1)\ \longrightarrow\ \infty .
+ \tag{102b}
+$$
+Indeed $|Y|\ge m+m/(4p)$. In (57), $z=Dd/m\le1$ and $z(1+1/(4pz))^D$ decreases on $(0,1]$ once $D-1\ge4p$. Subtract (102a) using $e\le vm/D$. The same proof works with $m/(3p)$ replaced by any fixed $\gamma m/p$ for $\gamma>0$ and loss $o(m/p)$, replacing $1/(4p)$ by $\gamma/(2p)$. In particular for loss $o(m/p)$ the maximum free size inside each of these unions is at most $|U_i|+o(m/p)$, uniformly in $i$. It suffices to exhibit **one** row violating this prediction to exclude that cheap magnitude. This condition is in addition to the slope test. It cannot supply the needed cheap magnitude.
+
+**When the union has room.** For example let $a$ range from $A_0=\lfloor N^{1/2}\rfloor$ to $2A_0-1$. The boundary cost $P$ is $o(m/p)$. For any fixed source the possible partners at distance $ap^2$ on its right lie in a progression of length $A_0$. The argument of R.2 gives $O(C_v(A_0))$ partners. The mean number of pairs is $O(mC_v(A_0)/A_0)=o(m/p)$ for $p\le\sqrt D$. Thus for each such $p$, apart from $o(A_0)$ choices of $a$, even a largest retained row has room for the indicated enlargement in its union. This concerns the available number of sites. How many ordinary progressions an enlargement must carry is the issue.
+
+**Limit of this construction.** Consider giving each residue zero, one or two representatives, with the two options separated by $P$ in actual displacement. Require every cross residue progression, for every choice of options, to have displacement second difference in $[-P,P]$. If $i$ and $j$ are distinct doubled residues, $2i-j$ must be absent. Otherwise the center $i$ and endpoint $j$ alone allow a range of width $3P$. Fixing one doubled $i$ thus forces at least as many missing residues as the number of other doubled residues. There are at most $p+1$ options in total. The construction above attains this at the level of representatives. This bound assumes the condition on every residue progression, including those with no actual sites realizing it.
+
+
+### U. Compatibility across ordinary progressions
+
+#### U.1 · All shifts are determined by one integer vector
+
+For triples fix an odd prime $p$. Translate each residue $i$ by $pu_i$, with arbitrary integers $u_i$. For $1\le h\le(p-1)/2$ let $F_{i,h}(t;U)$ count the choices of $x,y,z\in U$ in residues $i-h,i,i+h$, respectively, with $x+z-2y=pt$. This fixes the endpoint order by residue, including when the endpoint in residue $i-h$ is the larger integer. A single shift tests the whole array at
+$$
+ t_{i,h}=2u_i-u_{i-h}-u_{i+h}
+       =\sum_{|j|<h}(h-|j|)\,s_{i+j},\qquad s_i=2u_i-u_{i-1}-u_{i+1}.
+ \tag{103}
+$$
+All indices are cyclic. The formula telescopes by taking successive differences. The exact range of $s$ is
+$$
+                 \sum_i s_i=0,\qquad \sum_{i=0}^{p-1} i s_i\equiv0\pmod p .
+$$
+Indeed $d_i=u_i-u_{i-1}$ satisfies $d_{i+1}=d_i-s_i$. The first condition closes this recurrence. Summing the resulting $d_i$ gives $p d_0-\sum_{j=0}^{p-2}(p-1-j)s_j$. The second condition is exactly what allows an integer $d_0$ making this zero. Integrate the differences, leaving one free translation.
+
+Consequently for every $U=B\setminus Z$ and any such $s$, the full image has exactly
+$$
+ e_p(U)+\sum_{i,h}F_{i,h}(t_{i,h};U)
+$$
+triples. This includes every ordinary step. If $b$ sites must be clipped after a common translation, the sum is at least $e-e_p(U)-v(|Z|+b)$. The individual arguments of $F$ cannot be chosen separately, even where the old count vanishes.
+
+**Finite failure of separate minimization.** At $N=17$, $p=7$ take $B=\{0,\ldots,6\}\cup\{11,\ldots,16\}$. It has 13 sites, 18 triples, none internal, and satisfies (57) for $D=2,v=36/5$. Indeed the exact minima by size from 9 to 17 are $2,4,8,12,18,26,36,48,64$, each at least $18(j-8)^2/25$. Smaller sizes have minimum zero. The tangent certifies optimality. Here $H=8\cdot6^8$ and the exponent prescribed in N.12 really is 2, with $C_v/r=(13-5/2)/8=21/16$. This tests the finite price, power and excess hypotheses only. The limit in N.12 and the B1 selection of lengths are separate. With each row staying inside $[17]$ and no further translation, only residue 3 can move, replacing 3 by 10. This loses one triple in class $(2,1)$ and introduces two in each of $(5,2),(6,3)$. Separate minima sum to 17, while the two feasible totals are 18 and 21. A common translation cannot lower the count to 17 while retaining all sites, by optimality.
+
+#### U.2 · How many residue equations must change?
+
+For any integer vector $u$ on the residues let
+$$
+ \delta=p^{-2}\#\{(i,h)\in(\mathbb Z/p)^2:2u_i\ne u_{i-h}+u_{i+h}\}.
+$$
+The test includes all $h$, even zero. Either $\delta\ge2/9$ or one value of $u$ occurs on at least $(1-3\delta/2)p$ residues.
+
+**Proof.** For each fixed $t$ draw $x,y$ independently uniformly. The pairs $(x+t,y)$ and $(x,y+t)$ have the same midpoint, and each fails the equality for its midpoint with probability $\delta$, since 2 is invertible. Thus two independent samples of $u(x+t)-u(x)$ agree with probability at least $1-2\delta$. When $\delta<2/9$, this exceeds $5/9$. The largest atom $M$ is at least the agreement probability. For $1/2\le M\le2/3$ agreement is at most $M^2+(1-M)^2\le5/9$. So the modal increment $a_t$ occurs on more than two thirds of all inputs. For some $x$ both consecutive increments at step $t$ and the total increment at step $2t$ are modal, by the union bound. Hence $a_{2t}=2a_t$. Iteration in a finite set of integers forces every $a_t=0$.
+
+Writing $M$ for the mass at zero for this $t$, disagreement is at least $2M(1-M)$, so $1-M\le3\delta/2$. Average over $t$. The probability that two independent sites have the same value of $u$ is at least $1-3\delta/2$. This bounds the largest atom of $u$ from below.
+
+#### U.3 · A constraint from previously empty classes
+
+At a putative N.12 failure one can test primes **larger than $\sqrt N$**. Put $R=\lfloor N^{3/4}\rfloor$. For all but a vanishing fraction of primes in $[R^{3/4},R]$, each of the $k$ positions of a uniform old edge has residue distribution within $o(1)$ of uniform in total variation, and $e_p=o(e)$. The errors are independent of any subsequent row shifts.
+
+Here is a proof for this larger range, beyond the product restriction of Q.2. For a site law $\mu$ with maximum atom $O(L/m)$ let $f(t)=\sum_x\mu(x)\exp(2\pi ixt)$. Nonzero fractions $a/p$ in lowest terms for these primes are separated on the circle by $R^{-2}$. On each disjoint interval of length $R^{-2}$ about such a point, its $|f|^2$ is bounded by the interval mean plus the integral of $2|ff'|$. Summing, using Cauchy–Schwarz and integrating the exponentials, gives
+$$
+ \sum_{p}\sum_{a=1}^{p-1}|f(a/p)|^2
+ \le (R^2+4\pi N)\sum_x\mu(x)^2=O((R^2+N)L/m).
+$$
+For each $p$ the inner sum is $p$ times the sum of squared deviations of the residue probabilities from $1/p$, at least four times squared total variation. There are $\gg R/\log R$ primes in this range. Indeed for $n=\lfloor R/2\rfloor$, the central binomial coefficient is at least $4^n/(2n+1)$, and each prime contributes a factor at most $2n$ by the factorial valuation formula (each prime power contributes at most one to the exponent). Remove at most $R^{3/4}$ small primes. The mean square error tends to zero since $m=N^{1-o(1)}$. Apply the estimate at each position as in Q.2 and use step divisibility for $e_p$.
+
+Now let $\theta$ be the fraction of old edges whose **ordered** images under $x\mapsto x+p u_{x\bmod p}$ fail to be arithmetic progressions before clipping. For any such good prime, uniformly in $u$,
+$$
+                         \delta\ \ge\ \frac{2\theta}{3k}-o(1). \tag{104}
+$$
+For $\delta\ge2/9$ this is automatic. Otherwise an edge all of whose positions use the modal shift survives in order. Apply U.2 and the union bound on its $k$ positions. Allowing reversal or counting actual disappearing edges can only weaken this lower bound.
+
+For triples there are at most $2e$ ordered residue tests occupied by old cross triples, and $e\le vm=N^{1+o(1)}=o(p^2)$. Thus an attempt to break a fixed fraction $\theta>0$ of the old triples necessarily changes the tested offset in at least $(\theta/9-o(1))p^2$ **formerly empty** classes $(i,h)$ of (103). If a repaired image has $O(e)$ triples, only $o(p^2)$ of these changed classes can actually contain a surviving new triple. This distinguishes changing an equation from creating a progression. The proof gives the first count alone. A successful shift has to keep almost all of those newly tested classes empty simultaneously.
+
+
+### V. A separate necessary test at price one
+
+This test looks for a counterexample to A1 at the opposite end of the price range. It requires no large supporting exponent. Write $r=r_k(N)$. Since $C_1(N)=r$, an optimizer with $s$ progressions has $r+s$ sites. Its progressions are vertex-disjoint. Otherwise one can hit two with a single site and all the rest with at most $s-2$ other sites, leaving more than $r$ free sites. There are therefore exactly $k^s$ free sets of size $r$ inside it, obtained by deleting one site from each progression.
+
+For an exact converse construction start from any maximum free set. Add sites having just one completing progression each with the original set, requiring the original parts of those progressions to be disjoint. Also exclude **every** progression using two or more added sites. The result has exactly one edge per added site, so it is optimal at price one. Conversely all the preceding $k^s$ deletions lead back by this construction. Each outside site has at least one completion by maximality.
+
+At the original price this gives
+$$
+                        C_H(N)\ge r+(1-1/H)s. \tag{105}
+$$
+A family with $s/r$ bounded away from zero would refute A1. An upper bound at price one would leave all higher-price optimizers to consider. No optimizer with $s>0$ here satisfies (57) with $D>1$, since $m-r=d=s$.
+
+**Interval data for triples.** Using the free ranks in the earlier N checks, the enumeration through $N=128$ gives 42,558 pairs $(N,B)$ optimal at price one. Of these 38,281 have zero triples, 4,107 have one and 170 have two. The lengths with two are $8,23,70,78,79,80,81,83,90,91$. There are none with three or more in this range. This gives no asymptotic estimate.
+
+* At length eight, $\{0,1,3,4,6,7\}$ has only $(0,3,6)$ and $(1,4,7)$. The free rank is four. This refutes a universal bound of one.
+* Equal step is unnecessary. At length 70 the set $\{0,2,3,6,7,13,15,16,18,22,39,43,45,46,48,54,58,59,61,66,67,69\}$ has only $(0,3,6)$ and $(39,54,69)$. The rank is 20.
+* Equality in the shift comparison can occur with a different image. For $N=8$, $B=\{0,1,2,5,7\}$, $p=5$, $a=1$ and centered representatives of $4i^2+2i$ in $[-2,2]$, the image is $\{0,2,5,6,7\}$. Both sets attain score four with one triple and no internal triple.
+
+**Status before the price comparison in W.** The bound required in N.12 remains open. For triples, a direct sufficient test is a single height magnitude in (102) with its cost strictly below the threshold in T.2 after negligible deletions. T.3 shows why this requires attention to the progression structure inside *each* row. U.3 explains why experiments confined to classes occupied by old triples cannot certify the cost of the shifts. Neither the finite price-one enumeration nor consistency of the new necessary conditions establishes the missing asymptotic bound.
+
+
+### W. The slope test at almost every integer height
+
+#### W.1 · A version without a prime condition
+
+This strengthens the sufficient test in T.2. Work with any fixed $k\ge3$ and a genuine optimizer at $1<v\le H^2$. Throughout this section set $L=\log H$, $A=\lfloor N/L^4\rfloor$. A height is an ordinary positive integer $t\le A$.
+
+For a nonconstant binary word $\epsilon$ of length $k-1$, put $S_0=0$ and $S_j=\sum_{a<j}\epsilon_a$. Count the ordered tuples of distinct sites in $U$ of the form
+$$
+           x_j=x_0+jg+t S_j\qquad (0\le j<k),\qquad g\in\mathbb Z .
+$$
+Write $D_{\epsilon,t}(U)$ for the count. There is no residue restriction on $g$. Let $\pi_\epsilon$ be the probability of the carry pattern for two independent uniform **real** numbers $s,r$ in $[0,1)$, namely $\lfloor s+jr\rfloor=S_j$ at every $j$. The two constant patterns each have mass $1/(2(k-1))$, by integrating the triangle $s+(k-1)r<1$ and reflecting. Define
+$$
+ \alpha=1-\frac1{k-1},\qquad
+ W_t(U)=\frac1\alpha\sum_{\epsilon\ {\rm nonconstant}}\pi_\epsilon D_{\epsilon,t}(U).
+$$
+For triples $W_t$ counts the unordered endpoint pairs with a distinguished third site $y$ and $|x+z-2y|=t$, all three sites distinct. The letter $W_t$ here has no connection to the price-selection weight in N.2.
+
+Except for $o(A)$ heights, **simultaneously for all** $Z\subset B$,
+$$
+ \boxed{\displaystyle (\alpha-o(1))e
+ \le v|Z|+\frac{\alpha+o(1)}2\, W_t(B\setminus Z)+o(vm/L).} \tag{106}
+$$
+In particular any failure sequence in N.12 must have $W_t(B\setminus Z)\ge(2-o(1))e$ at almost every height after any $o(m/L)$ deletions. It would suffice to beat this by a fixed relative margin on a positive fraction of heights, or on one height satisfying the explicit good-pair test in W.2. A single unspecified exceptional height does not suffice.
+
+#### W.2 · Proof
+
+**Scale and boundary.** For every fixed $b>0$ one has $m/N=o(L^{-b})$ at these prices. Here is the external input for general $k$. The [Leng–Sah–Sawhney bound](https://arxiv.org/abs/2402.17995) gives $r_j(n)/n\ll_j\exp(-(\log\log n)^{c_j})$ for fixed $j\ge5$ with $c_j>0$. Take $j=\max(5,k)$, since every $k$-free set is $j$-free. To pass from free sets to $B$, put $X=\lfloor H^4\rfloor$ and use primes in $[\sqrt X,X]$. By the prime count in U.3 and step divisibility, some prime has at most $O(e\log N/X)=o(m)$ internal progressions. Delete one site per such progression and apply the free bound in every residue. Their lengths are $\lfloor N/p\rfloor$ or $\lceil N/p\rceil$, with $\log\log(N/p)\sim\log\log N$. This proves the asserted rate since $L\asymp_k\log\log N$.
+
+Discard the last $A$ sites. This loses $o(m/L^2)$ sites of $B$. Indeed if their count is $b_0$, their score is at least $(1-1/k)b_0$ by the degree bound. Copy that interval, preserving all ordinary progressions by affine maps, into $s_Q$ residue classes with $Q=\lfloor N/A\rfloor$ as in Q.1. The copies fit because $QA\le N$. Thus $s_Q(1-1/k)b_0\le C$ and $s_Q\ge L^{4-o(1)}$.
+
+**Good heights.** Mark each source site in a distinct pair at difference $h$ with $t/\gcd(t,h)\le L^2$. A height is good here if at most $m/L^2$ sites are marked. All but $o(A)$ heights are good. For $t\ge A/L$, each such pair gives $t\mid bh$ for some $1\le b\le L^2$. For each $b$ the positive quotient $b|h|/t$ has at most $bNL/A$ choices and determines $t$. The total number of incidences between marked sites and these heights is $O(m^2 NL^5/A)$. Dividing by $A$ gives $O(m(m/N)L^{13})=o(m/L^2)$. The omitted initial heights also number $o(A)$. This test involves only the original $B$ and precedes all choices of $Z$.
+
+**Carry law.** At a good height, remove the marked sites, the boundary and $Z$ to obtain $U$. Choose $c$ uniform modulo $t$ and $u$ independently uniform among its units. Use
+$$
+             \psi(x)=x+[(u-1)x+c]_t .
+$$
+The target residues are $ux+c$ modulo $t$, so the map is injective and every target progression has source gaps constant modulo $t$. It stays in the interval on $U$. In a prescribed tuple the initial shift divided by $t$ is uniform on the grid of mesh $1/t$ and independent of $u$. The normalized increment is $r=[(u-1)h]_t/t$ for first gap $h$. Put $b=t/\gcd(t,h)>L^2$. Then $r$ is a translate, modulo one, of the uniform law on reduced fractions with denominator $b$. Indeed reduction of units onto any divisor is surjective with equal fibers by prime-power lifting and the Chinese remainder theorem. Multiplication by $h/\gcd(t,h)$ permutes the units of $b$.
+
+For a fixed pattern the conditional probability at $r$ is exactly
+$$
+ F_\epsilon(r)=\left(1-\max_j(jr-S_j)+\min_j(jr-S_j)\right)_+ .
+$$
+The allowed interval of initial phases is half open with both endpoints on the grid if nonempty. This continuous piecewise linear function has bounded variation $O_k(1)$. Its mean on any translated grid of size $d$ differs from its integral by $O_k(1/d)$, by integrating the variation on each grid cell, allowing one jump at the origin. Inclusion-exclusion on the prime divisors of $b$ gives error $O_k(2^{\omega(b)}/\varphi(b))=O_k(b^{-1/2})$, where $\omega$ counts distinct prime divisors and $\varphi$ counts units. Indeed each divisor term in the unnormalized sum contributes $O_k(1)$ error. For a prime power $p^a$ with $p\ge7$ one has $2\sqrt{p^a}\le\varphi(p^a)$, and the factors at 2, 3 and 5 are bounded. This proves uniform convergence to $\pi_\epsilon$. A pattern of zero limiting mass has $F_\epsilon$ identically zero. For the finitely many other patterns the errors can therefore be taken relative.
+
+Now apply the two-gap argument of (100). Old tuples survive with probability $1-\alpha+O_k(1/L)$. A nonconstant pattern gives a target progression precisely when its gaps are as prescribed and the carries agree. A zero target step is excluded by injectivity. Divide by two for orientation. Thus
+$$
+ e-v(|Z|+o(m/L))\ \le\ \mathbb E e_k(\psi(U))
+ \ \le\ (1-\alpha+O_k(1/L))e+
+                (\alpha+O_k(1/L))W_t(B\setminus Z)/2 .
+$$
+This proves (106). For $t=6$ the unrestricted choice $u=2,c=4$ sends $(0,1,2)$ to $(4,6,2)$. These are three distinct sites, but in increasing target order the source has second difference 3. Restricting to units is necessary for this argument even if accidental collisions are separately deleted.
+
+#### W.3 · Discarding old pairs and packing new words
+
+Fix before choosing the height any list of at most $C_1 e$ forbidden unordered site pairs, for constant $C_1$. At almost every height, (106) remains valid when all tuples touching a forbidden pair are omitted from $W_t$, with an extra $o(e)$ absorbed on the left. In particular take all pairs on ordinary progressions of $B$.
+
+Indeed fix two positions and their sites, and a nonconstant pattern. The points $(j,S_j)$ are not collinear. Some third position lies off the line through those two points. Its site determines $x_0,g,t$ uniquely by a nonsingular three-by-three linear system. Thus a fixed pair is used in at most $O_k(m)$ words **summed over all heights**. The average number removed is $O_k(C_1em/A)=o(e)$ by W.2. The exceptional heights may depend on this list. The bound holds for all subsequent deletions since their words form a subset.
+
+For example on a failure sequence take a maximal family of the surviving positive-weight ordered words with degree cap $\lceil v\rceil$, of size $s$. Use its saturated sites as $Z$. Then $v|Z|\le ks$, and all avoiding words are selected, so their weighted count is at most $s$. Consequently
+$$
+                  s\ge\left(\frac{\alpha}{k+\alpha/2}-o(1)\right)e .
+                  \tag{107}
+$$
+Words for distinct heights are distinct because their gap range determines the height. This gives a necessary condition using the original degree scale, one positive magnitude at a time, excluding every ordinary pair. It does not show that the packed words can be made scarce. A proof using W.3 must find cheap heights outside the additional exceptional set, for instance on a fixed positive fraction of the range.
+
+
+#### W.4 · Credit the ordinary progressions destroyed by the repair
+
+For repairs that destroy old progressions there is a useful alternative at the actual supporting price. It improves the packing estimate. For zero deletions (106) retains the better coefficient on the signed count. Put $q=k-1$, $J=D-1$ and
+$$
+ \Lambda_D=J(1-q^{-1/J})\longrightarrow\log q,\qquad
+ \Delta_v(Z)=v|Z|-\big(e-e_k(B\setminus Z)\big)\ge0 .
+$$
+The second expression is the exact loss of score multiplied by $v$. Let $W_t^*$ omit all words using any pair from an ordinary progression of $B$, as in W.3. At the hypotheses of N.12, for all but $o(A)$ heights and for **every** deletion $Z$,
+$$
+ \boxed{\displaystyle
+  (\log(k-1)-o(1))e\le
+       \Delta_v(Z)+\frac{k-2}{2} W_t^*(B\setminus Z)+o(vm/L).} \tag{108}
+$$
+For the version with no forbidden pairs one may take every good height of W.2. The error terms are uniform over the deletions.
+
+**Proof.** Compare the new image at $v/q$, the price that cancels its expected surviving ordinary contribution. Formula (56), which follows from (57) alone by N.2, gives $C_{v/q}(N)\le C_v(N)-\Lambda_D d$. The parameters $q$ and $J$ here refer to this price comparison, independently of the shift parameters in R. Applying it to the image of W.2 gives
+$$
+ (1+\Lambda_D)e\le v|Z|+q\,\mathbb E e_k(\psi(U))+o(vm/L).
+$$
+Keep the old count **after** deleting $Z$ in the upper estimate of W.2. Since $q(1-\alpha)=1$, the right side is bounded by
+$$
+ v|Z|+e_k(B\setminus Z)+\left(\frac{k-2}{2}+O_k(1/L)\right)
+ W_t^*(B\setminus Z)+o(e)+o(vm/L).
+$$
+The words excluded by W.3 account for $o(e)$. Subtract $e$ and divide by $1+O_k(1/L)$ chosen at least one to absorb the coefficient error. The deletion loss is nonnegative, so its coefficient may be enlarged to one. This proves (108).
+
+For triples, a putative failure thus requires
+$$
+ v|Z|-\#\{\text{ordinary triples hit by }Z\}
+      +\tfrac12 W_t^*(B\setminus Z)\ \ge\ (\log 2-o(1))e .
+$$
+This only counts signed triples using **no** old pair. For example a deletion hitting all such signed triples must lose at least $(\log2-o(1))e$ in multiplied score, even if it also hits many old triples. This goes beyond a lower bound on the number of deleted sites.
+
+For the packing in W.3, split the $s$ chosen words into $s_1$ meeting a saturated site and $s_0$ avoiding all of them. With the saturated sites as $Z$, $v|Z|\le k s_1$ and $W_t^*(B\setminus Z)\le s_0$. So on a failure sequence (107) improves to
+$$
+             s\ge\left(\frac{\log(k-1)}{k}-o(1)\right)e .
+             \tag{109}
+$$
+The pair exclusion and the quantifier over all heights outside the exceptional set are unchanged.
+
+**What remains.** To exclude the N.12 failure it suffices, on a fixed positive fraction of heights, to find one deletion per height with the two costs on the right of (108) summing to at most $(\log(k-1)-\eta)e$ for fixed $\eta>0$. The deletion can depend on the height. There is no proof of this upper bound here. Further lower bounds on unrestricted signed counts do not resolve it.
+
+
+#### W.5 · One optimizer can mislead a search for cheap repairs
+
+At $N=23$, $k=3$, $v=8/3$, the exact rank is nine. The seven optimizers each have $m=12$, $e=4$, score $21/2$, and four disjoint ordinary triples. All satisfy the prescribed $D=2$ inequality $9e_3(Y)\ge4(|Y|-9)_+^2$. The minimum counts by size 10 through 23 are
+$$
+                  1,2,4,8,12,17,23,31,40,51,64,81,100,121 .
+$$
+Consider the finite objective $M_t(B)=\min_{Z\subseteq B}\{\Delta_v(Z)+W_t^*(B\setminus Z)/2\}$ without asserting any asymptotic error estimate at this length.
+
+* For $B=\{0,1,3,4,6,7,15,16,17,20,21,22\}$, every $5\le t\le22$ has $M_t(B)\ge3>4\log 2$. There are at least six counted signed triples, and at least three remain on deleting any one site. Two or more deletions cost at least $2(8/3-1)>3$ in $\Delta_v$ alone. These counts follow by running through endpoint pairs $x<z$ and testing $(x+z\pm t)/2$ for membership and the old-pair exclusion.
+* For $B'=\{0,1,3,4,9,10,12,13,18,19,21,22\}$, every positive multiple of three has $M_t(B')=0$. The set occupies only residues 0 and 1 modulo 3, so a triple at such a height stays in one residue. In either residue its three sites must include two from one of the two ordinary triples in that residue. They give a forbidden pair. The same reasoning applies to three other optimizers at this price.
+* Even choosing the optimizer after the height does not always work. Exactly $t=5,7,8,10,11,19,20,22$ in the tested range $1\le t\le22$ have $M_t\ge3$ on all seven. This was checked over all $2^{12}$ deletions on every optimizer and height. The first counterexample concerns a finite extension of the proposed upper bound. The zero-cost case illustrates why (108) needs its scale and exceptional set.
+
+A four-term example rules out a universal finite cheap-height bound even with a **unique** optimizer and $e=1$. At $k=4,N=17,v=2$ the unique optimizer is
+$$
+                  B=\{0,1,2,4,5,7,9,11,12,14,15,16\}.
+$$
+Its sole ordinary edge is $(5,7,9,11)$, the score is $23/2$ and $e_4(Y)\ge(|Y|-11)_+^2$ for every $Y$, giving (57) for $D=2$. For $t=1,\ldots,16$ the respective minima of $\Delta_v+W_t^*$ are
+$$
+ 3,\ 7/2,\ 3,\ 7/2,\ 17/4,\ 4,\ 11/4,\ 7/2,\ 4,\ 2,\ 2,\ 11/4,\ 4,\ 2,\ 1,\ 15/4.
+$$
+Only $t=15$ beats $\log 3$. To check this, enumerate ordered quadruples avoiding old pairs with gaps taking two values differing by $t$. The weight per order is $1/4$ when the first and third gaps agree and $1/8$ otherwise, by integrating the six nonconstant patterns. Outside $t=15$, the undeleted weight is at least two, and it is at least $3/2$ after removing a single site of the old edge, which costs one. All other nonempty deletions cost at least two in $\Delta_v$ alone. At $t=5$ there are eleven distinct supports of total weight five before deletion. The displayed minima use all $2^{12}$ deletions at every height. These computations do not control the asymptotic exceptional set.
+
+### X. Selecting lengths that resist concentration in residue classes
+
+#### X.1 · A reduction for the N.12 strategy
+
+The second example in W.5 uses the few residues sufficient to isolate independent rows. In the asymptotic problem a further selection can exclude this explanation, even after deletions of small score cost. This selection starts from a fixed A1 failure and can change the interval. It need not keep the B1 density inequalities. As in O.1, the uniform N.12 route to A1 does not require those inequalities.
+
+Fix $0<\sigma\le1$ and $K>0$. From any unbounded A1 failure by a fixed margin one can select an unbounded sequence of lengths $n$, prices and genuine optimizers satisfying the fixed excess, power and price requirements of N.12 with
+$$
+       \frac{d}{m}\gg\frac{1}{L},\qquad L=\log H(n).
+$$
+Moreover set $a=8\sigma/9$. Simultaneously for every $2\le p\le \exp(K L^\sigma)$, write $n'=\lfloor n/p\rfloor$ and
+$$
+     R_p=\min\left(\frac{r_k(n)}{r_k(n')},\sqrt{p\,s_p}\right)
+$$
+with the cyclic triple-free size $s_p$ of Q.1. Then $R_p\ge s_p$ and for a fixed $c>0$,
+$$
+                  R_p C_v(n')\le(1-cL^{-a})C_v(n). \tag{110}
+$$
+The first assertion about $R_p$ follows by copying a free set of length $n'$ into $s_p$ residue classes. Primality is unnecessary.
+
+#### X.2 · Proof by repeated selection at one reference price scale
+
+Let the original failure be at $N_0$, $H_0=H(N_0)$, $L_0=\log H_0$. Freeze the weight $W$ of N.2 with these reference parameters, its fixed margin $\delta$ and $J=\lfloor\sqrt{L_0}/\log L_0\rfloor$. For all candidate lengths define
+$$
+       G(n)=\sup_{t>0} C_t(n)/W(t).
+$$
+There is a fixed $\gamma>0$ with $G(N_0)\ge(1+\gamma)r_k(N_0)$ by using $t=H_0$. For $P\le n$ the same residue copying gives $G(n)\ge s_P G(\lfloor n/P\rfloor)$.
+
+Set $\epsilon=c_0 L_0^{-a}$ with $c_0>0$ sufficiently small. At a current $n$, if there is a modulus $p\le\min(n,\exp(K L_0^\sigma))$, $p\ge2$, with
+$$
+              R_p G(\lfloor n/p\rfloor)\ge (1-\epsilon)G(n),
+$$
+pass to that shorter length. The ratio $G/r_k$ loses at most a factor $1-\epsilon$ per step since $R_p\le r_k(n)/r_k(n')$. More precisely the new ratio is at least $1-\epsilon$ times the previous one.
+
+Here is a bound on the number of steps that does **not** assume any regularity of the ranks. After $T$ steps write $P=\prod_j p_j$, with the corresponding $R_{p_j}$ evaluated at each preceding length. The final length is exactly $\lfloor N_0/P\rfloor$. Comparing with copying at the product modulus gives
+$$
+     s_P\le(1-\epsilon)^{-T}\prod_j R_{p_j}
+            \le(1-\epsilon)^{-T}\prod_j\sqrt{p_j s_{p_j}}. \tag{111}
+$$
+By Q.1, $s_P\ge P\exp(-C\sqrt{\log P})$ for $P\ge2$. By the [Bloom–Sisask bound](https://arxiv.org/abs/2309.02353), $s_p\le p\exp(-b(\log p)^{1/9})$ for a fixed $b>0$. A cyclic triple-free set is free on its integer representatives, and $s_p<p$ handles bounded $p$. Taking logs in (111) gives
+$$
+ \tfrac b2 \sum_j(\log p_j)^{1/9}\le C\sqrt{\log P}+2\epsilon T .
+$$
+Absorb the last term for large $N_0$ using $\log p_j\ge\log 2$. Each summand is at least $\log p_j/(K L_0^\sigma)^{8/9}$. It follows successively that $\sqrt{\log P}=O_K(L_0^a)$ and $T=O_K(L_0^a)$. The constants here are independent of $0<c_0\le1$.
+
+Thus $H(n)/H_0\to1$ and $L/L_0\to1$. Taking $c_0$ small enough in terms of $\gamma$ and the step bound leaves a fixed excess in $G(n)/r_k(n)$. At the terminal length choose any price $v$ attaining the supremum. Existence and $v>1$ follow as in N.2 since the limit at zero is $r_k(n)$ and the limit at infinity is zero. Comparing with $H_0$ and applying (54) gives $v\le H_0\exp(O_\delta(J^2))\le H(n)^{1+o(1)}$. The derivative argument (55) and the tangent (56) use this same frozen weight and give the claimed slope and (57) with exponent $J+1$. The exponent prescribed at $n$ can only be smaller for large $n$. For fixed real $x$, $(1+x/D)_+^D$ increases weakly with $D$ by concavity of the logarithm, so the smaller exponent is valid. Finally $C_v(n')\le W(v)G(n')$, with equality for the corresponding comparison at $n$. Termination proves (110), decreasing $c$ if necessary.
+
+**Why selection is needed.** At $n=24,k=3,v=20/3$, take
+$B=\{0,1,2,3,5,6,7,8,15,16,17,18,20,21,22,23\}$.
+It has $m=16,e=20$ and $d=3$. Direct enumeration gives $9e_3(Y)\ge5(|Y|-10)_+^2$ for every $Y$, precisely (57) at the prescribed $D=2$. It gives $C_v(24)=13$, $C_v(8)=31/5$ and ranks 10 and 4. At $p=3$, $s_p=2$ and $R_p=\sqrt6$, so $R_p C_v(8)>13$, even though 3 divides 24. Thus the finite power and excess hypotheses alone do not imply the proposed gap at an arbitrary length. This is not an asymptotic counterexample.
+
+#### X.3 · Consequence for the actual repairs
+
+Let $U=B\setminus Z$. The score of $U$ is $C_v(n)-\Delta_v(Z)/v$. For any choice of at most $\lfloor R_p\rfloor$ residue classes, sum their individual scores and bound the remaining contribution by the number of sites outside them. Each chosen class has score at most $C_v(n')+1$ by dropping its possible last site. Hence
+$$
+ \#\{\text{sites of }U\text{ outside the chosen classes}\}
+ \ \ge\ c L^{-a} C_v(n)-\Delta_v(Z)/v-p . \tag{112}
+$$
+The same proof works with any competitor whose score is within $\Delta_v(Z)/v$ of optimum. This is a bound on actual sites, even when deletions have removed many old edges.
+
+For example take $\sigma=1/2$, so $a=4/9$. Every candidate repair in W.4 with $\Delta_v(Z)=O(e)$ satisfies $\Delta_v(Z)/v=O(m/D)=o(m/L^{4/9})$ and $p=o(m/L^{4/9})$. Thus **every** such repair retains $\gg m/L^{4/9}$ sites outside any $s_p$ residue classes simultaneously for every $p\le\exp(K\sqrt L)$. In particular it cannot use the two-residue mechanism of W.5 at $p=3$. The case $\sigma=1$ covers every fixed power of $\log n$ if $K$ is chosen accordingly, with the smaller guarantee $L^{-8/9}$ and the explicit loss in (112). These are separate choices of sequence.
+
+**Stopping point.** The selected optimizers resist this form of concentration. That alone gives no upper bound on the simultaneous ordinary and signed counts in (108). To use this reduction one may work solely on the X.1 sequences, with the same $B$ in (108) and (112). The missing implication is still to obtain the strict cost saving in W.4 or to rule out these sequences by another argument.
+
+
+### Y. Lowering the height range to the price scale
+
+**Guide.** Y.1 and Y.2 give the first reduction. Y.3 and Y.4 treat primes. Y.5 removes the logarithmic loss in the first reduction. The test on any arithmetic progression of heights in Y.6 uses Y.1, Y.2 and Y.5. Only its prime variant uses Y.4.
+
+#### Y.1 · A local test for a positive fraction of integers
+
+For (108) at the selected failure it suffices to look at heights as small as $H(N)^{1+o(1)}$. Here is a version for every fixed $k\ge3$. Use the hypotheses of N.12 and let $T$ be an integer satisfying
+$$
+ (\log N)^2\le T\le(\log N)^{C_0},\qquad v\log T=o(T)
+$$
+for some fixed $C_0$. Let $\mathcal H_T$ consist of $1\le t\le T$ having a prime divisor $p\in[T^{2/3},T^{3/4}]$. Then $\#\mathcal H_T\gg T$ and **(108) holds outside $o(T)$ members of $\mathcal H_T$**, uniformly over the deletions. Thus (109) holds there on a putative failure. One can take $T=\lceil H(N)^{1+o(1)}\rceil$ on the sequences of X, for example $T=\lceil(H(N)+v)L^3\rceil$. At the broader prices $v\le H(N)^2$ the same choice is still polylogarithmic.
+
+**Why there are enough heights.** A height in this range cannot have two such prime divisors. Write $Y=T^{2/3}$ and $X=T^{3/4}$. The sum of $1/p$ over $Y<p\le X$ is bounded below by the integral of $(\pi(z)-\pi(Y))/z^2$ from $Y$ to $X$, where $\pi$ counts primes. On $T^{7/10}\le z\le X$, U.3 gives $\pi(z)-\pi(Y)\gg z/\log z$ using the trivial $\pi(Y)\le Y$. The integral over this interval is bounded below by a positive constant. Counting multiples loses at most $X$ to rounding. Also $\sum_p e_p\le e\log N/\log Y$, so the primes with $e_p>e/L$ account for at most $T L\log N/(Y\log Y)=o(T)$ heights.
+
+**An exact map for each remaining height.** Write $t=ap$. On $B\setminus Z$ use
+$$
+          x\longmapsto x+a[\ell x+c]_p,
+          \qquad 1+a\ell\not\equiv0\pmod p.                    \tag{113}
+$$
+Here $c$ is uniform, and $\ell$ is independently uniform subject to the displayed restriction. The map on residues has nonzero slope. Sites in the last $T$ places can be dropped in advance at cost $T=o(m/L)$, since $m=N^{1-o(1)}$. A source step divisible by $p$ is unchanged. All other target progressions pull back to gaps constant modulo $p$. Their normalized initial phase is uniform on the grid of mesh $1/p$, and the normalized increment is uniform on that grid with just one value missing. For nonzero gap residue, integrating the same $F_\epsilon$ as in W.2 therefore gives probabilities $\pi_\epsilon+O_k(1/p)$, with impossible patterns still absent. The gap range of a new word is exactly $ap=t$. The unaffected internal count is at most $e/L$, so the calculation of W.4 applies with an extra $o(e)$ error.
+
+#### Y.2 · Why discarding the ordinary pairs still works here
+
+The bound $O_k(m)$ per pair in W.3 is too expensive at these heights. Instead the stronger bound over $1\le t\le T$ is
+$$
+ \#\{\text{nonconstant words using one prescribed pair}\}
+             \ \le\ O_k(C_v(T))=o(T).                         \tag{114}
+$$
+Here the sites come from the original optimizer $B$, and the count includes all the patterns of W.1.
+
+Fix positions $i<j$ of a pair with values $x_i,x_j$ and a pattern. Choose a third position $l$ off their line in the diagram $(j,S_j)$ as in W.3. Then
+$$
+ (j-i)x_l=(j-i)x_i+(l-i)(x_j-x_i)
+       +t\big[(j-i)(S_l-S_i)-(l-i)(S_j-S_i)\big].
+$$
+The coefficient of $t$ is nonzero. Integral possibilities for $x_l$ thus lie in an arithmetic progression with at most $T$ terms, since the possible $t$ satisfy one linear congruence. Each such value fixes the word. Intersect this progression with $B$ and pull back to $[T]$. The degree bound inside $B$ shows its size is at most $k C_v(T)/(k-1)$. This proves the first inequality, including both possible assignments of the fixed pair.
+
+For the second, put $R=\lfloor\sqrt{Tv\log T}\rfloor$ and consider a fresh optimizer at length $T$ and the **same** price. It has at most $vT/k$ ordinary progressions. Averaging their step divisors over primes $\sqrt R\le q\le R$ as in W.2 leaves a prime with $O(vT\log T/R)=o(T)$ internal progressions. Delete one site per internal edge. The remaining rows are free of lengths at least $\lfloor T/R\rfloor\to\infty$, hence total size $o(T)$ by the vanishing of the free density. This comparison takes place only in the proof of the uniform upper bound on $C_v(T)$.
+
+Summing (114) over the $O_k(e)$ old pairs gives $o(Te)$ words in total. Outside $o(T)$ heights their omission therefore costs $o(e)$, uniformly in the subsequent repairs. This completes the proof of Y.1. The full height family in W.1 and the shorter family here have **different** exceptional sets.
+
+#### Y.3 · For triples even the prime heights suffice
+
+Take $T=\lceil(H(N)+v)\exp(\sqrt L)\rceil$. For triples (108) holds for all but $o(T/\log T)$ primes in $[\sqrt T,T]$. There are $\gg T/\log T$ such primes by U.3. In (113) use $a=1$, $p=t$. Step divisibility excludes at most $L\log N/\log(\sqrt T)=o(T/\log T)$ primes with $e_p>e/L$. To control the old pairs over this thinner list, (114) can be improved to $o(T/\log T)$ per pair. Indeed in its last argument use $R=\lceil v(\log T)^4\rceil$. The internal deletion costs $O(T/(\log T)^3)$, and $\log(T/R)\gg\sqrt L$ since $\log T\asymp L$. The [Bloom–Sisask bound](https://arxiv.org/abs/2309.02353) on the free rows gives total size at most $T\exp(-c L^{1/18})=o(T/\log T)$ for a suitable $c>0$.
+
+**Remaining test.** On the triple sequences from X.1, one can now focus on primes of this smaller scale. To contradict the slope lower bound, it suffices to beat the threshold in (108) by a fixed relative margin on $\gg T/\log T$ of those primes. Count both signs, credit old triples hit just once, and omit any signed triple using an old pair. Section X still constrains the very same repaired sets at small moduli. No bound here ensures the existence of even one qualifying repair among the good primes.
+
+
+#### Y.4 · Prime heights for every fixed length
+
+A relative counting argument gives a shorter prime test for all fixed $k$. Suppose $(\log N)^3\le T\le(\log N)^{C_0}$ and
+$$
+                 v(\log T)^{k-1}=o(T).
+$$
+Then (108) holds for all but $o(T/\log T)$ of the primes in $[T/2,T]$. In particular take
+$$
+                 T=\left\lceil\max(H(N),v L^k)\right\rceil .        \tag{115}
+$$
+This is $H(N)^{1+o(1)}$ on the X.1 sequences. It equals $H(N)$ when $vL^k\le H(N)$. The required upper bound on the price does not guarantee this last inequality.
+
+**Counting input and its scope.** For fixed $\eta>0$, a subset of the primes in $[T/2,T]$ of size at least $\eta T/\log T$ contains
+$\gg_{\eta,k} T^2/(M^2(\log T)^k)$ increasing $k$-term progressions for a sufficiently slowly growing primorial $M$. We include the deduction since qualitative existence of a progression is insufficient. Use the relative Szemerédi theorem and prime majorant in [Conlon–Fox–Zhao, Theorem 4.3, Proposition 8.1 and footnote 9](https://arxiv.org/pdf/1403.2957#page=17), with the reduced-residue modification also described in [Green–Tao, final remarks](https://arxiv.org/pdf/math/0404188#page=49).
+
+Choose $M$ as a product of the primes up to a cutoff tending to infinity sufficiently slowly that $M^2v(\log T)^{k-1}=o(T)$ and $M\le\log T$. Choose $n=T/M+O_k(1)$ coprime to $(k-1)!$. After discarding $O_k(M)$ boundary sites there is a reduced class $b$ with $\gg\eta T/(\varphi(M)\log T)$ of the chosen primes of the form $Mz+b$, $n/2\le z<n$. On these $z$ alone put weight $c_k(\varphi(M)/M)\log(Mz+b)$, zero elsewhere. Its mean on the cyclic group of order $n$ is bounded below by a positive constant depending only on $\eta,k$.
+
+The majorant in Proposition 8.1 is stated for class 1. The use for class $b$ relies on the modification in footnote 9. In the linear forms estimate for the sieve weights, primes dividing $M$ divide none of $M\psi_i+b$. For primes above the cutoff, each linear constraint has probability $1/p$ and each pair has probability $1/p^2$ because the fixed forms are pairwise linearly independent modulo all sufficiently large primes. Higher intersections are bounded by the same pair probability. These estimates and the box boundary error are uniform in the reduced class, so the same majorization applies with $c_k$ sufficiently small.
+
+The relative theorem bounds the normalized mean of the $k$-fold product along progressions below by a positive constant. Zero steps contribute $O_k((\log T)^k/n)=o(1)$. Every remaining product is $O_k((\log T)^k)$, and the half-interval support makes the cyclic progression ordinary by taking the common signed representative of its gaps. Accounting for reversal gives the asserted count, since $n\asymp T/M$. This argument invokes the published relative theorem and sieve majorant. It is independent of the finite AnTT checks.
+
+**Application.** For fixed positions, pattern and two source sites in (114), the third coordinate is a nonconstant affine rational function of the height. If at least $\eta T/\log T$ distinct prime heights worked, they would contain $\gg_{\eta,k}T^2/(M^2(\log T)^k)$ progressions. The affine map injects the progressions of prime heights into the ordinary progressions of the corresponding third sites of $B$, reversing the order for a negative slope. Yet these sites number $O(T/\log T)$ by the prime number theorem, and together support $O(vT/\log T)$ progressions by the degree cap. This contradicts $M^2v(\log T)^{k-1}=o(T)$. Applying the argument on a subsequence if necessary gives the **uniform** per-pair bound $o(T/\log T)$. Summing over the original pairs and repeating (113) for $a=1$ proves the claim, since at most $O(L\log N/\log T)=o(T/\log T)$ primes have $e_p>e/L$.
+
+**Current target.** On the lengths of X.1, an upper bound below $(\log(k-1)-\eta)e$ for the combined repair cost on $\gg T/\log T$ primes of (115) would rule out the selected failure. The two terms must use one deletion on the same optimizer at the original price. No argument yet gives such repairs. The reductions and finite examples leave N.12, A1 and the requested asymptotic formula open.
+
+
+#### Y.5 · A finite bound using progressions throughout a short interval
+
+There is a way to remove the logarithm in the condition $v\log T=o(T)$ of Y.1. It will also let us put the heights on a sparse arithmetic progression. For $h\ge k$, define
+$$
+ S_k(h)=\sum_{b=1}^{\lfloor(h-1)/(k-1)\rfloor}(h-(k-1)b).
+$$
+For any two positive prices $v,w$ and any positive integer $R$ with $v S_k(h)\le w hR$,
+$$
+ \boxed{\displaystyle C_v(T)\le
+   \frac{C_w(h)}h\left(T+\frac{(h-1)(R+1)}2\right).}             \tag{116}
+$$
+For each $1\le f\le R$ take all $h$-term windows $a+f[0,h-1]$ with $-(h-1)f\le a<T$. Use integer points and allow the window to extend beyond the interval, counting those places as absent. Sum the score at $w$ of the occupied indices of each window, for one optimizer of size $m_T$ with $e_T$ edges at price $v$ on $[0,T-1]$.
+
+Each occupied site is counted $hR$ times. An ordinary edge of step $d$ can occur with index increment $b$ only at $f=d/b$, and at most $h-(k-1)b$ starting indices work. Thus the summed number of edges is at most $S_k(h)e_T$, even for very divisible steps. The summed score is at least $hR(m_T-e_T/v)$. The number of windows is $RT+(h-1)R(R+1)/2$. Bounding each score by $C_w(h)$ proves (116).
+
+The correction in (116) cannot simply be dropped. At $k=h=v=3$, $R=w=1$, $T=4$, the condition holds with equality. Yet $C_3(4)=10/3>8/3=4 C_1(3)/3$. Taking the whole interval gives the first score and a proper subset has size at most three.
+
+Set $w=1$ so $C_w(h)=r_k(h)$, and $R=\lceil vS_k(h)/h\rceil$. Whenever $v=o(T)$, take $h\to\infty$ slowly enough that $vh^2=o(T)$, using $v>1$. Then $C_v(T)=o(T)$ by the vanishing free density used in W.2. All of Y.1 and (114) therefore hold under the weaker condition $v=o(T)$. The estimate is uniform over translated or dilated copies of a $T$-term progression, since restriction to its indices preserves ordinary edges.
+
+#### Y.6 · Every sufficiently long progression of heights
+
+Write $A=\lfloor N/L^4\rfloor$ as in W. Take **any**
+$$
+ {\cal G}=\{c+sj:0\le j<T\}\subset[1,A],\qquad
+ s\ge1,\quad (\log N)^3\le T\le A,\quad v=o(T).                   \tag{117}
+$$
+Here $c,s$ are integers. At least $\rho_0 T$ members of **each** such grid satisfy (108) for **all** deletions, with $\rho_0>0$ fixed and the error uniform over $c,s$. In particular the grid can be chosen after seeing the optimizer. The bound on the number of heights in W.4 by itself gives no such conclusion on a very sparse grid.
+
+**Finding a useful prime divisor.** Let $Y=T^{2/5}$ and $X=T^{9/20}$. From the primes in $[Y,X]$ remove those dividing $s$ and those with $e_p>e/L$. Here $e_p$ counts old progressions with step divisible by $p$. At most $(1+L)\log N/\log Y$ primes are removed by summing log divisors. Their reciprocal sum is $o(1)$, uniformly by the lower bound on $T$. As in Y.1, integrating from $T^{17/40}$ to $X$ gives a positive constant lower bound on the initial reciprocal sum. Select from the remaining primes a sublist of size $P$ with reciprocal sum in $[\rho,2\rho]$ for a small fixed $0<\rho\le1/4$. The individual terms are $o(1)$.
+
+Let $z_j$ count the selected primes dividing $c+sj$. Each divisibility condition selects a single index class modulo its prime. Each pair selects one class modulo the product. Thus
+$$
+ \sum_j z_j\ge \rho T-P,\qquad
+ \sum_j z_j(z_j-1)\le 4\rho^2 T+P^2.
+$$
+Using $2{\bf1}_{z>0}\ge2z-z(z-1)$, at least $(\rho-2\rho^2)T-P-P^2/2$ indices qualify. This is $\gg T$ since $P\le X$. The exclusion of divisors of $s$ matters. For example $1+11\cdot13\cdot17j$ is never divisible by any of those three primes.
+
+**Using the divisor.** For each qualifying height $t$ choose one such $p$ and take $a=t/p$ in (113). The proof allows $p\mid a$, in which case no multiplier is excluded. The shift is at most $t\le A$, so the boundary costs $o(m/L)$ by W.2. The old count at step divisible by $p$ is at most $e/L$. The carry estimates are uniform as $p\ge Y$. This gives the comparison before discarding pairs.
+
+**Discarding old pairs.** Substitute $t=c+sj$ in the third-site identity in Y.2, using $j$ here for the grid index. The resulting affine map has nonzero slope. Its integral values again form a progression of at most $T$ terms. The degree bound inside $B$ and (116) give $O_k(C_v(T))=o(T)$ possible completions per forbidden pair over this grid. Hence $o(T)$ indices suffice to discard the exceptional contributions, uniformly over subsequent deletions. This proves the assertion, for instance with $\rho_0=\rho/4$. More generally one may prescribe any list of $O_k(e)$ forbidden pairs for the grid before choosing the height. There is no assertion of a common exceptional set for all such lists.
+
+**A shorter grid for a fixed saving.** On a failure sequence, fix $0<\eta<\log(k-1)$. There is a constant $K_\eta$ depending also on $k$ such that if
+$$
+                T\ge \max\{(\log N)^3,K_\eta v\},                 \tag{118}
+$$
+a fixed fraction of every grid in $[1,A]$ still has combined cost at least $(\log(k-1)-\eta/2)e$ for all deletions. Indeed take a small $\xi>0$, choose $h$ with $r_k(h)/h<\xi/2$, then take $K_\eta$ large enough that (116) gives $C_v(T)/T<\xi$ using the choices of Y.5. The sum of the discarded weights over the grid is $O_k(\xi eT)$. At most $O_k(\xi T/\eta)$ indices lose more than $\eta e/4$ in the weighted term of (108). Choose $\xi$ to make that number smaller than $\rho T/8$. The other errors in W.4 are $o(e)$ on the failure sequence. This proves the fixed-saving version without a growing multiplier on $v$.
+
+**A prime variant.** In Y.4 one may take $t=ap$ for **any common integer** $a\ge1$ with $aT\le A$, and all but $o(T/\log T)$ primes $p\in[T/2,T]$ satisfy (108). The third site is still a nonconstant affine function of the prime index. The count in Y.4 applies to those indices with no dependence on the slope. Boundary losses are again covered by W.2, and the number of excluded primes from step divisibility is unchanged. Here $a$ is fixed across the tested primes and may vary with the original interval. This gives a test even for sets of heights made entirely of multiples of one prescribed large number.
+
+**What would end this route.** Finding one grid as in (118) on which every height admits cost at most $(\log(k-1)-\eta)e$ would suffice for a contradiction. So would a saving on a fixed positive fraction of the primes in the last variant. The grid test rules out a direct extension of the zero-cost multiples from W.5 to a failure sequence. It does not supply a cheap grid. The problem is still to use the same optimizer's ordinary progressions to force a saving.
+
+### Z. Simultaneous residue restrictions for composite moduli
+
+There are two different quantifiers here. The selection in Z.1 keeps every modulus in range, with a saving that depends on the modulus. Z.2–3 keep the original interval and give a stronger bound outside a sparse exceptional set. They allow moduli sharing factors. In Z.4 the sites and the old progressions counted in the repair test are controlled together.
+
+#### Z.1 · Weight the selection by the actual cyclic rank
+
+Use $a_p=\log(p/s_p)$, $L_0=\log H(N_0)$, $P_*=\exp(K L_0^\sigma)$, and
+$$
+                  M_*=\max_{2\le p\le P_*}\frac{\log p}{a_p}.
+$$
+One can replace $cL^{-8\sigma/9}$ in both (110) and (112) by $c a_p/M_*$ on the **same selected sequence for all these moduli**. Here the range in the conclusion is still $p\le\exp(KL^\sigma)$ with the terminal $L$. Indeed $M_*\ll_K L_0^{8\sigma/9}$ by the bounds in X.2 and $M_*\to\infty$ by the sphere construction. Since $a_p$ is bounded below by a positive constant, this version includes X.1.
+
+Repeat the descent with $\epsilon_p=c_0a_p/M_*$. Since $a_p\ll\sqrt{\log p}$ by Q.1, one has $a_p^2\ll\log p\le M_* a_p$. Thus $\epsilon_p\le1/2$ for small $c_0$. Write $U=\sum_j a_{p_j}$ and $P=\prod_j p_j$. Comparing at the product as in (111) gives
+$$
+ U/2 \le C\sqrt{\log P}+2c_0 U/M_*,\qquad \log P\le M_* U.
+$$
+Consequently $U=O(M_*)$, $\log P=O(M_*^2)$, and $\sum_j\epsilon_{p_j}=O(c_0)$. The ratio loss is at most a factor $\exp(O(c_0))$, which keeps a fixed excess for small $c_0$. The rest of X.2–3 applies unchanged.
+
+For example take $\sigma=1$. On this selection a repair with $\Delta_v(Z)=O(e)$ leaving only $O(d)$ sites outside $s_p$ classes requires
+$$
+ a_p\ll M_*d/m\ll_K L^{7/18}\log L,\qquad
+ r_k(n)/r_k(\lfloor n/p\rfloor)=(1+O(d/m))s_p.                  \tag{119}
+$$
+For the first bound apply the strengthened (112) and $d/m\le1/D$. For the second use $C_v(n)\le s_p C_v(\lfloor n/p\rfloor)+O(d+p)$ from the classes actually used, and $R_p C_v(\lfloor n/p\rfloor)\le C_v(n)$ from (110). Here $p=o(d)$ and $C_v(n)\asymp m$, so $1\le R_p/s_p\le 1+O(d/m)$. The alternative $\sqrt{p/s_p}$ stays bounded away from one. This proves (119). For $p$ a fixed power of $\log n$ the known lower bound for $a_p$ in X.2 alone does not contradict (119).
+
+#### Z.2 · Separate the common divisors of all the moduli
+
+Let $X\to\infty$ with $X\le\exp(KL)$, let $u=(\log X)^{1/9}$, and take **any** genuine optimizer in the N.12 price range. There is $b>0$ such that for all but $O(X\exp(-bu))$ integers $p\in[X/2,X]$ one has
+$$
+ \boxed{\displaystyle
+ \max_{|I|\le s_p}\#\{x\in B:x\bmod p\in I\}\ \le\ m\exp(-bu).}       \tag{120}
+$$
+This estimates the mass **inside** the chosen classes. They need not be cyclically free. The excluded moduli may depend on $B$. The conclusion about all choices of $I$ is simultaneous. No length selection is needed.
+
+Here is a proof. For a uniform site $V$ of $B$, put
+$$
+            D(q)=\log q-\mathsf H(V\bmod q).
+$$
+Here $D(q)$ denotes the entropy loss at modulus $q$. In (57) the unadorned $D$ denotes the supporting exponent. By Q.1, $D(q)\le C\sqrt{\log(2q)}$ for $q\le N$. For $g=\gcd(M,p)$, $M'=\operatorname{lcm}(M,p)$,
+$$
+             D(M')-D(M)\ge D(p)-D(g).
+$$
+The joint residues determine the residue modulo $M'$ and conversely. The residue modulo $M$ already determines that modulo $g$, so conditioning on the former gives at most the conditional entropy given the latter. This proves the inequality using $M'/M=p/g$.
+
+Starting at $M=1$, whenever a $p$ in the range has $D(p)-D(\gcd(M,p))>2\epsilon^2$, replace $M$ by $M'$. Use $\epsilon=\exp(-u)$. After $j$ steps $2j\epsilon^2\le C\sqrt{\log 2+j\log X}$. This bounds $j$ by $O(\epsilon^{-4}\log X)$ and proves termination with
+$$
+                    \log M=O(\epsilon^{-4}(\log X)^2).
+$$
+There is no circular use of the bound for $q\le N$. The first integer past this step bound would still give $\log M\le O(\exp(4u)(\log X)^2)=o(\log N)$, since $L\asymp\log\log N$.
+
+Fix this one $M$. For **every** $p$ in range, model $V\bmod p$ by first choosing its actual residue modulo $g$ and then choosing uniformly among the refinements modulo $p$. The divergence from that model is exactly $D(p)-D(g)\le 2\epsilon^2$ by the chain rule. Hence the total variation is at most $\epsilon$ by Q.2. Each model atom is at most $\exp(C\sqrt{\log(2g)})/p$ by Q.1. Thus for any choice of $s$ classes the true fraction is at most
+$$
+              \epsilon+\frac{s}{p}\exp(C\sqrt{\log(2g)}).          \tag{121}
+$$
+For $s=s_p$ the ratio $s/p$ is at most $\exp(-b_0u)$ by X.2, with fixed $b_0>0$ for large $X$. Choose $\delta>0$ so small that $\log g\le\delta u^2$ gives $C\sqrt{\log(2g)}\le b_0 u/2$ eventually. It remains to count the larger common divisors.
+
+#### Z.3 · An elementary tail bound and a failed simplification
+
+Take $y=\exp(10u)$ and $\theta=1/\log y$. For $p$ uniform among integers from 1 to $\lfloor X\rfloor$,
+$$
+ \mathbb E\,\gcd(p,M)^\theta
+ \ \le\ \prod_{\ell\mid M,\ \ell\ {\rm prime}}
+       \left(1+\frac{\ell^\theta-1}{\ell-\ell^\theta}\right)
+ \ =\ O(1).                                                     \tag{122}
+$$
+Indeed expand each prime power contribution by successive differences $\ell^{j\theta}-\ell^{(j-1)\theta}$. A product of the resulting divisibility indicators has expectation at most the reciprocal of the product of the indicated prime powers. Extending each positive sum to infinity gives the displayed factors. For $\theta\le1/2$ the log of the product is at most
+$$
+ C\theta\left(\sum_{\ell\le y,\ \ell\ {\rm prime}}\frac{\log\ell}{\ell}
+                      +y^{\theta-1}\log M\right).
+$$
+Here $\ell^\theta\le\exp(1)$ for $\ell\le y$. The first sum is $O(\log y)$ since $\sum_{\ell\le y}\lfloor y/\ell\rfloor\log\ell\le\log(\lfloor y\rfloor!)$ over primes and $\lfloor y/\ell\rfloor\ge y/(2\ell)$. The second term tends to zero by the bound on $\log M$. Markov's inequality now excludes at most $O(X\exp(-\delta u/10))$ moduli with $\log g>\delta u^2$. Combining this with (121) proves (120), reducing $b$ if necessary.
+
+It would be incorrect to sum the individual divergences as if all the moduli were coprime. For instance the second optimizer in W.5 misses one residue modulo three, hence its distance from uniform is at least $1/3$ at every multiple of three. Even for the family $p=3,6,12,24,\ldots$, the same missing class would be charged at every step. The new entropy paid at a refinement is the difference in Z.2.
+
+#### Z.4 · Apply the restriction before or after a repair
+
+Suppose $X$ is between two fixed positive powers of $\log N$. Then $\exp(-bu)$ is smaller than every negative power of $L$. For any list of at most $\exp(bu/2)$ nonexceptional moduli in (120), choose up to $s_p$ classes separately at each modulus and let $F$ be the union of the selected sites of $B$. Uniformly,
+$$
+ |F|\le m\exp(-bu/2)=o(m/L),\qquad
+ \#\{\text{old edges meeting }F\}\le v|F|=o(e)                     \tag{123}
+$$
+on a failure sequence. In particular the same restriction holds at each position of a uniform old progression. There is no need to assume that the step is uniform.
+
+For every $Z$ the increase $\Delta_v(Z\cup F)-\Delta_v(Z)$ is at most $v|F|$. Apply (108) to $Z\cup F$. One still needs the full lower bound, up to $o(e)$, with the **original** deletion charge $\Delta_v(Z)$ and only signed words avoiding $F$. The list and all the classes can depend on the height and the deletion. This holds on the same good heights as (108), including those in each grid of Y.6. For example with $T$ as in (115), the exception count of (120) at $X=T$ is $o(T/\log T)$. Thus almost every prime height in Y.4 allows this restriction even at its own modulus, together with any additional nonexceptional moduli within the list budget.
+
+**Limit.** These estimates rule out explaining the required counts by a small list of sparse residue supports. They give no upper bound on the remaining signed words. To finish via Y.6 one must exhibit a cheap grid or a sufficient family of cheap prime multiples using the same optimizer throughout. N.12 and A1 are open.
+
+#### Z.5 · How stronger triple bounds affect the range
+
+This is an optional improvement using [Raghavan, *Improved Bounds for 3-Progressions*, Theorem 1.4, v3](https://arxiv.org/pdf/2603.27045v3#page=2). We use just the weaker rate stated in the abstract. The argument in Q–Z.4 is independent of this preprint. The cyclic sets defining $s_p$ are triple-free on their ordinary representatives even when the target problem has $k>3$. Thus, for $p\ge2$ and $u_p=\log p$,
+$$
+             a_p\gg\frac{u_p^{1/6}}{\log(2+u_p)} .
+$$
+Bounded $p$ are included by decreasing the constant. Here and below the estimates using this input are written deductions. The cited theorem itself was not independently proved here.
+
+* In Z.1, $M_*\ll_K L^{5\sigma/6}\log L$. The gain in (112) is at least a constant times $L^{-5\sigma/6}/\log L$ throughout the range. If $\sigma<3/5$, this dominates the $O(d/m)=O(L^{-1/2}\log L)$ cost fraction of every repair with $\Delta_v(Z)=O(e)$.
+* On the band $\exp(c_1L^\sigma)\le p\le\exp(KL^\sigma)$ with fixed $0<c_1<K$, the numerator $a_p$ gives another factor $\gg L^{\sigma/6}/\log L$. For **any fixed $\sigma<3/4$** the result after the repair is
+$$
+ \#\{\text{retained sites outside any }s_p\text{ classes}\}
+      \gg_{k,K,c_1} m L^{-2\sigma/3}(\log L)^{-2}.                \tag{124}
+$$
+Indeed $p=o(d)$ and $L^{2\sigma/3-1/2}(\log L)^3\to0$. The implicit constant also depends on the original excess and the fixed $\sigma$. This is for all moduli in the band simultaneously at the selected length. Changing $\sigma$ can change the sequence. The calculation does not reach $\sigma=1$.
+* In (120) one may instead take $u=(\log X)^{1/6}/\log(2+\log X)$, adjusting $b$. The proof only needs $a_p\gg u$ in the dyadic range, $u/\log\log X\to\infty$, and $\exp(4u)(\log X)^2=o(\log N)$. All three hold.
+
+Even (124) leaves the actual count of the surviving signed words undetermined. Improving the cyclic-rank input alone does not yield the repair required in (118).
+
+### AA. Constructing repairs and eliminating grids with doubles
+
+#### AA.1 · A restriction from the whole interval for triples
+
+Write $M_t(Z)$ for the right-hand cost of (108) before the error term, and $M_t$ for its minimum on the **same original** $B$. At $k=3$, the signed part is half the number of triples of distinct sites with unordered endpoints and $|x+z-2y|=t$, excluding old pairs. Keep the definition even for $t>A$. Endpoints need not straddle $y$.
+
+**Result.** Assume (57) at $k=3$, $D\ge2$, $v>1$, $e>0$, $d=e/v$, with $d/m\to0$. Assume also that the last $A$ places contain $o(m)$ sites of $B$, as in W.2. On every progression of $T$ heights in $[1,A]$ with $T\to\infty$ and $e=o(mT)$, all but $o(T)$ of its members satisfy
+$$
+ \boxed{\displaystyle M_t+M_{2t}\ \ge\ (1/2-o(1))vm.}              \tag{125}
+$$
+In particular these hypotheses hold for (118) on the proposed failure, since $d/m\le1/D$ and $D\to\infty$. The scale here is much larger than $e$. This rules out a cheap repair at every height of $\{s,2s,\ldots,Ts\}$ for *any* admissible $s$. More generally it rules out any grid with a fixed positive proportion of elements whose doubles belong to the grid. It leaves, for example, the odd heights and grids contained in an interval $[a,2a)$.
+
+**Finite inequality.** Set $r(t)=|B\cap(B+t)|$, $b=|B\cap[N-t,N)|$ in zero-based coordinates. For $e\le vm$ one has
+$$
+ vm\ \le\ 2(M_t+M_{2t})+4e+v(b+r(t))+\sqrt{560e\,vm}.             \tag{126}
+$$
+Take minimizing deletions $Z_1,Z_2$ at $t,2t$, $U=B\setminus(Z_1\cup Z_2)$ and $Y=U\cup((U+t)\cap[0,N))$. Each $M_i$ hereafter indexed by height is at most $vm$ by deleting everything. Since each score loss is nonnegative, the two screened counts on $U$ are at most $2M_t,2M_{2t}$. To restore omitted triples at either height, allow at most $3e$ old pairs, six assignments of a pair to two of the three ordered roles, and two signs. Each determines the last site. Thus the full distinct-site counts $F_1,F_2$ on $U$ are at most $2M_t+36e,2M_{2t}+36e$.
+
+Choose one preimage for each site of $Y$. A pure triple lies in one of the two copies. For a mixed triple the coefficient of $t$ is $i+k-2j$ for copy bits $i,j,k$. At absolute value one, one endpoint is distinguished and either endpoint can play that part. The sign fixes the bit of that endpoint. At absolute value two, the middle is distinguished and the sign fixes its bit. Thus the contribution with distinct sources is at most $2F_1+F_2$. Repeated sources cost at most $24m$ by specifying the eight bit patterns, a pair of coincident roles and their common source. Consequently
+$$
+ e_3(Y)\le 2e+2F_1+F_2+24m\le140vm.
+$$
+If $j=|Y|>m$, the quadratic term of (57) gives $v^2(j-m)^2\le4e\,e_3(Y)$. On the other hand $j\ge2m-2(|Z_1|+|Z_2|)-b-r(t)$ and $v(|Z_1|+|Z_2|)\le M_t+M_{2t}+2e$. These inequalities give (126), also when $j\le m$.
+
+**Uniform overlap estimate.** For $t=c+si$, $0\le i<T$, and each $x\in B$, take the set of indices $i$ with $x+c+si\in B$. The total of their sizes is $\sum_t r(t)$. Each ordinary triple of $B$ contributes to the sum of their ordinary counts at most $T$ times, by specifying the index of its least site. Hence, at an auxiliary price $u>1$,
+$$
+ \frac{1}{mT}\sum_{t} r(t) \le \frac{C_u(T)}T+\frac{e}{mu}.
+$$
+Take $u=\sqrt{T(1+e/m)}$. The second term tends to zero and $u=o(T)$, so (116) handles the first. Markov's inequality and (126) prove (125). Using the original price here could lose uniformity for $T$ comparable with $v$.
+
+**Why the qualifications matter.** The old-pair omission is affordable at the scale $vm$ even pointwise. The same argument gives no pointwise $o(e)$ estimate for it. Repeated sources, boundary loss and overlap really occur. The proof uses the two possible nonzero absolute second differences of three bits. Longer mixed words can have three distinct gaps and need not occur in W.1.
+
+#### AA.2 · Constructive deletion and exchange tests at any length
+
+At fixed $t$ put weight one on each old edge. Give each ordered signed word allowed by the original pair screen weight $(k-1)\pi_\epsilon/2$. Sum weights on the same support. This includes both orientations when appropriate. Write $w(\cdot)$ for total weight, $H(Z)$ for the weight hit by a deletion and $F=M_t(\varnothing)$. For any benchmark $b$,
+$$
+ M_t(Z)=F+v|Z|-H(Z),\qquad
+ v_*=\max_{\varnothing\ne Z\subseteq B}
+       \frac{b-F+H(Z)}{|Z|}.                                    \tag{127}
+$$
+If $F\ge b$, a strict repair exists exactly when $v<v_*$. Equality fails the strict test. The comparison is made at a fixed $B$ even when several optimizers are tied.
+
+Use the current weight $D_Z(x)$ of surviving supports through $x$. It only decreases as $Z$ grows. A minimum-cardinality minimizer admits strictly profitable deletions in *any* order of its sites. Indeed even when a site comes last its saving is positive by minimality and optimality. At a node with available sites $P$, any extension has cost at least
+$$
+               M_t(Z)-\sum_{x\in P}(D_Z(x)-v)_+ .
+$$
+This permits exact branching, or trying the largest $D_Z$ first and testing every prefix in (127). A simple correction reinserts $R\subseteq Z$ and deletes $Q\subseteq B\setminus Z$. Let $a$ be the weight currently live hit by $Q$, and $h$ the weight currently hit whose deleted sites are all in $R$ and which avoids $Q$. The exchange improves the bill exactly when $a+v|R|>h+v|Q|$. The original old-pair list stays fixed.
+
+**A genuine greedy failure.** For $k=5,N=58$, take all sites $0\le i<58$ except $i\equiv4\bmod 5$. Here $m=47,e=46,v=85/6$, and (57) holds on the full interval for $D=2$. At $t=47$ the screened signed supports consist of 159 of weight $1/3$ and 78 of weight $1/6$. The initial cost is 66. The unique first two maximum-weight choices are 51 and 25 with incident weights $93/6,90/6$. The remaining maximum is 13. Greedy stops at $383/6$. Reinserting 51 and deleting 12 and 46 gives
+$$
+        M_{47}(\{12,25,46\})=382/6<46\log4<383/6.
+$$
+The lower bound $382/6$ holds over all deletions. This one-unit difference in sixths survives exact arithmetic. The example also defeats any rule confined to changing how ties are decided.
+
+**How many templates can one use?** At $k=3,N=49,v=90/11$ take the union of the closed intervals $[0,6],[11,17],[33,39],[43,48]$. Here $m=27,e=45$. A single deletion working simultaneously for $1\le t\le48$ has optimal worst cost $694/22>45\log2$, attained by $\{4,15,35\}$. Just $15,17,47,48$ enforce the lower bound. Yet $\{15,37\}$ costs at most $668/22$ through height 46, and $\{6,17,43\}$ costs at most $683/22$ for the last two heights. Both are strictly below $45\log2$.
+
+At $N=50,v=17/2$ use the same first two intervals followed by $[33,40],[44,49]$. Now $m=28,e=51$. A single deletion $\{6,33,38,44\}$ attains worst cost $67/2$, forced already by height 49. The smaller $\{17,35,44\}$ still gives at most $69/2<51\log2$ everywhere. Both examples satisfy the full $D=2$ test. Thus the order of the minimum and maximum can matter even on actual optimizers. These are finite comparisons with the **limiting** benchmark. The coefficient $\Lambda_2$ is smaller, and neither the asymptotic errors nor the required height ranges are certified here.
+
+#### AA.3 · A construction using affine maps of the residues
+
+Fix any preliminary deletion $Z_0$ and an active set $P\subseteq B\setminus Z_0$, for instance the sites with $D_{Z_0}>v$. For a prime $p\ge k$ dividing $t$, take $1\le a\le p$ with $(k-1)(a-1)<p$. Try the $p(p-1)$ maps
+$$
+        Z=Z_0\cup\{x\in P:[ux+c]_p<a\},\qquad u\ne0\bmod p.
+$$
+Here brackets give the least nonnegative representative. Work per surviving **ordered word**, including a single order for each old progression. For a word $E$ let $S$ be the positions belonging to $P$. Let $H_E$ count the maps hitting at least one of them. Then some map gives cost at most
+$$
+ M_t(Z_0)+\frac{va|P|}{p}
+              -\frac{\sum_E w_E H_E}{p(p-1)}.                    \tag{128}
+$$
+This follows by summing the bills, and a minimizing map realizes the guarantee. There is no independence assumption.
+
+An empty $S$ gives zero. The word reduces to an ordinary progression modulo $p$. If constant and $S$ nonempty, $H_E=a(p-1)$. Otherwise the slope after applying the map is uniform nonzero and the intercept is independently uniform. For $j\in S$ and each positive divisor $d$ of some $j-i$ with $i<j$ in $S$, let $m_{j,d}$ be the shortest such distance divisible by $d$. Then
+$$
+ H_E=|S|a(p-1)-
+ 2\sum_{j,d}\ \sum_{\substack{b\ge1\\(b,d)=1}}
+          (a-bm_{j,d}/d)_+.                                     \tag{129}
+$$
+Count hits in increasing order of position, subtracting those already seen. Fix the hit at $j$. With any earlier hit the lifted slope between the two values in $[0,a)$ is $\pm b/d$ in lowest terms. Any three hits are collinear over the integers. Indeed the weighted sum of the two endpoint values and the span times the middle value agree modulo $p$ and both lie in $[0,(k-1)(a-1)]$. Thus the lifted slope is unique. The nearest eligible earlier position also hits since it interpolates at an integer value. Conversely either sign and each admissible last value produce a unique map, determined by two distinct positions. There are $(a-bm_{j,d}/d)_+$ last values. This proves (129). Without the width bound even $p=k=a=3$ gives a prediction of two maps for all three positions, versus six in fact.
+
+For fixed $k$ and $r=a/p$ the transversal probability is
+$|S|r-r^2\sum_{j,d}\varphi(d)/m_{j,d}+O_k(1/p)$, by counting complete periods of integers coprime to $d$ in each triangular sum. In particular three active positions on a triple give
+$$
+ H_E=3a(p-1)-3a(a-1)+2\lfloor(a-1)^2/4\rfloor .
+$$
+At fixed $0<r<1/2$ the limiting gain in hit probability over independent deletion at rate $r$ is $r^2(1/2-r)$. Using the exact sum matters when the total weight is large compared with $e$.
+
+**A complete finite grid even with all signed triples charged.** At $N=50$ take $[0,18]\cup[31,49]$, $m=38,e=186,v=19$. This is a full-interval $D=2$ optimizer. At $t=3,6,\ldots,48$ the raw counts without screening range from 332 to 460. Thus the undeleted bills all exceed $186\log 2$. Delete the 12 sites congruent to 2 modulo 3. The old count drops to 36. The surviving signed counts in order are
+$$
+ 54,44,78,74,98,88,96,78,78,64,68,66,74,72,80,72.
+$$
+Hence the largest bill is $19\cdot12-150+98/2=127<186\log2$. This illustrates the construction. The deletion fraction is large, $\Lambda_2 e=93$, and (125) excludes precisely this type of grid in the asymptotic problem for triples.
+
+**Small rates.** If (128) is $O(e)$, its two nonnegative contributions, expected score loss and remaining signed weight, are $O(e)$. In particular $r|P|=O(d)$. If $r=o(1)$ then the pre-step signed mass is $O(e)$ since each word survives with probability at least $1-kr$. Each transversal hit probability differs from that of independent deletion by $O_k(r^2)$ by the pair bound. For a constant word the absolute difference is at most $kr$. Consequently this mean cannot improve on independent deletion by a fixed multiple of $e$ at a vanishing rate. For a fixed-order improvement by the mean one must concentrate on $O(d)$ active sites. A specially chosen map can still beat the mean.
+
+### AB. What a cheap height would force after shortening the interval
+
+#### AB.1 · A map that works for any offset and any fixed k
+
+There is a second obstruction even when the grid avoids doubles. Let $0<c<1$, $t$ a positive integer, $u$ any integer coprime to $t$ and $s$ a real phase. Define
+$$
+ f(x)=\{(u-c)x/t+s\},\quad
+ V=\{x\in B\setminus Z:f(x)<c\},\quad
+ \psi(x)=u x-t\lfloor (u-c)x/t+s\rfloor .
+$$
+Curly brackets denote fractional part. Then $\psi(x)=cx-ts+t f(x)$. Its span on $V$ is strictly less than $c(N+t)$, so translation puts the image in an interval of length $n'=\lceil c(N+t)\rceil$. It is injective there. Equal images imply equal source residues modulo $t$, and the strict error bound forces the distance to be less than $t$.
+
+For any ordinary target progression, the ordered source gaps agree modulo $t$. By the same formula they lie in an open interval of length $2t$. They are either constant or take values $g,g+t$. In the latter case let $S_j$ be the cumulative number of larger gaps. Writing the target step as $h$ gives
+$$
+            f(x_j)/c=f(x_0)/c+j(h-cg)/(ct)-S_j .
+$$
+The increment lies strictly between zero and one since both types of gap occur. Every fractional value on the left lies in $[0,1)$, so a small positive change of intercept makes all constraints strict. The carry word therefore has **positive** area in W.1. This matters for $k>3$.
+
+The least positive signed weight is a constant depending only on $k$. At most $O_k(e)$ signed words use an old pair, since the two assigned positions, their values, the pattern and $t$ determine the word. Thus the number of ordinary image edges is $O_k(e+M_t(Z))$. Also $v|Z|\le e+M_t(Z)$. In particular
+$$
+ \boxed{\displaystyle
+ |\{x\in B:f(x)<c\}|
+   \le C_v(\lceil c(N+t)\rceil)+O_k((e+M_t)/v).}                 \tag{130}
+$$
+To see this take a minimizing deletion and bound the image score by the shorter optimum. This is pointwise in the height. No divisor search or averaging over $t$ is used. The argument permits equality at zero and requires strict inequality at $c$. If $t=1,u=0,c=1/2,s=0$ the closed cut collides at 1 and 2. Dropping coprimality, $t=2,u=0,c=1/2,s=0$ collides at 3 and 4 even with the open upper endpoint.
+
+#### AB.2 · Selecting an interval with a proportional score gap
+
+Here is a separate length selection from an A1 failure. It retains the excess, slope and supporting power of X.1. We do not assume simultaneous selection with (110). One can ensure for a constant $\beta>0$ that
+$$
+ C_v(\lfloor(1-\delta/2)N\rfloor)
+       \le (1-\beta\delta)C_v(N)
+       \qquad (0<\delta\le 1/2).                                 \tag{131}
+$$
+For clarity take the frozen $G,W,N_0,\gamma$ of X.2. Whenever the corresponding inequality for $G$ fails, pass from $n$ to $n'=\lfloor(1-\delta/2)n\rfloor$. Put $S=\log(N_0/n)$ at the current length. Over any prefix the sum of the chosen $\delta$ is at most $2S$. For $\beta\le1/8$ the product of the factors $1-\beta\delta$ is at least $\exp(-4\beta S)$. But with $Q=\lfloor N_0/n\rfloor$, copying into $s_Q$ classes gives $G(N_0)\ge s_Q G(n)$ when $Q\ge2$. Hence
+$$
+       S-O(1+\sqrt S)\le\log s_Q\le4\beta S
+$$
+for $Q\ge2$ by Q.1. Thus $S$ is bounded by an absolute constant independent of $\beta$. Take $\beta$ small enough that $(1+\gamma)\exp(-4\beta S)$ stays above one by a fixed margin. Since $r_k(n)\le r_k(N_0)$, the excess persists. Each step strictly decreases an integer and no step can leave the derived length range. At termination use the maximizing price there and the comparison with $W$ exactly as in X.2. This proves (131) without assuming short-scale smoothness of the free ranks. Only an upper bound with a small constant $\beta$ is obtained.
+
+#### AB.3 · A gap test against residue-based repairs
+
+Take $t\le A$, $c=1-\delta$, $4(t+1)/N\le\delta\le1/2$. Then the length in (130) is at most the length in (131). Every phase $s$ and every $u$ coprime to $t$ satisfy
+$$
+ \#\{x\in B:\{(u-1+\delta)x/t+s\}\ge 1-\delta\}
+       \ge \beta\delta C_v(N)-O_k((e+M_t)/v).                     \tag{132}
+$$
+Thus an arc with too few sites forces an **expensive** height. At $M_t=O(e)$ and $\delta\gg d/m$ with $\delta/(d/m)\to\infty$ this lower bound is $\gg\delta m$. It persists after an additional $O(d)$ deletions.
+
+For $2\le p\le L^{1/4}$ and $\gcd(t,p(p-1))=1$, choose an inverse $a$ of $t$ modulo $p$, $u=(at+p-1)/p$ and $\delta=1/p$. Now $u$ is coprime to $t$, and the rotation is $a/p$. The discarded arc can be made **any single residue** by choosing $s$. Since $d/m\le1/D=o(L^{-1/4})$, a cheap height forces $\gg m/p$ sites in each of the $p$ classes, uniformly. In particular no deletion of $O(d)$ sites can remove an entire class. For a grid $c_0+sj$ of length (118), if $\gcd(c_0,s,p(p-1))=1$, some member is coprime to $p(p-1)$ by avoiding one forbidden index class per relevant prime and using the Chinese remainder theorem. The product of those primes is at most $p(p-1)<T$. Therefore a successful *whole* grid must pass the full-residue test for **every** such $p$. This goes beyond bounding the mass on cyclically free classes. It does not rule out a cheap deletion cutting only a few sites in each class.
+
+#### AB.4 · Using both length tests on one optimizer
+
+There is also a joint version, with a smaller coefficient in (131). For fixed $0<\sigma\le1$ and $K>0$ let $a=8\sigma/9$ as in X.1. One may demand **both** (110) and (131) with $\beta=c_1 L^{-a}$ for a sufficiently small fixed $c_1>0$. Consequently (132) holds on the X.1 selection with this coefficient if the selection is made by the following rule. For $a<1/2$ and $0<b<1/2-a$ the resulting lower bound is $\gg m L^{-a}/p$ in every eligible class for $p\le L^b$, even after an $O(d)$ deletion.
+
+At each current length allow either type of descent. Use the same frozen $\epsilon=c_0 L_0^{-a}$ for the loss in X.2 and for $\beta$ in AB.2. Over a prefix let $U$ be the sum of the actual log contractions of the AB steps, $V$ the sum of $\log p$ on the X steps and $R$ the sum of $(\log p)^{1/9}$ on those steps. Set $S=\log(N_0/n)$ so $S\ge U+V$. The loss in log score from the factors $1-\epsilon\delta$ and $1-\epsilon$ is at most $C\epsilon(U+R)$, since $\sum\delta\le2U$ and the count of X steps is $O(R)$. Also $\sum\log R_p\le V-b_0 R$ by the bound used in (111) with a fixed $b_0>0$. Copy at the **single** modulus $\lfloor N_0/n\rfloor$ as in AB.2. It follows that
+$$
+    S-V+b_0R\le C(1+\sqrt S)+C\epsilon(U+R).
+$$
+Absorb the last term since $U\le S-V$. Now $S-V+R=O(1+\sqrt S)$, while $V\le (K L_0^\sigma)^{8/9}R$. Hence $\sqrt S=O_K(L_0^a)$ and **$U+R=O_K(L_0^a)$**. This stronger bound on the accumulated losses permits the original exponent in (110). The ratio to the free rank loses at most $O_K(c_0)$ in logarithms by the two separate step comparisons. As in X.2, $\log(N_0/n)=o(\log N_0)$ permits transfer of the parameters. This argument accounts for the floor errors through the actual log contraction. It does not require that the products of the two types of floor operations commute.
+
+
+### AC. Equal ordinary progressions with opposite repair costs
+
+#### AC.1 · Certifying a deletion by assigning weights to its witnesses
+
+For a proposed deletion $Z$, assign numbers $0\le a_E\le w_E$ to all supports in AA.2, with $\sum_{E\ni x}a_E\le v$ at each site. Then
+$$
+ \sum_E a_E-e\ \le M_t\ \le M_t(Z).                              \tag{133}
+$$
+Indeed, charge each hit support to one of its deleted sites, and each surviving support to its own weight. For equality on the right and left, fully charge the live supports, give zero to those meeting $Z$ more than once and saturate every site of $Z$ with singly hit supports. These conditions are also necessary for equality of these two certificates, by summing the nonnegative slacks. This is a sufficient certificate for an integral optimum. It need not exist for every optimum.
+
+In particular suppose the ordinary edges can all be given unit weight and a set $F$ of sites off those edges meets all signed triples. To certify deletion of $F$, it suffices to assign $2v$ signed witnesses to each $f\in F$ (for integral $2v$), each containing just that one site of $F$, with the other two sites off old edges and disjoint across the witnesses. Assign half weight to each such witness. More generally shared leaves are allowed up to their remaining capacity. The bill is exactly $v|F|$.
+
+**A finite test.** Set $P=257$, $b=59051$, $N=5Pb$, $v=3$. There are two sets of size 2,272 with exactly the same 96 ordinary triples in their original positions. They have the same residue counts at every modulus 2 through 12 and at 257. At $t=30+257h$, $h=226,482,738,994,1250,1506$, their exact minimum bills are respectively 48 and 96 at **each** height. Their initial signed counts are respectively
+$$
+ (153,155,152,158,174,134),\qquad(304,327,331,314,326,297).
+$$
+Even the smallest initial bill exceeds $96\log2$. A common deletion of 16 sites beats the benchmark in the first example. In the second, even height-dependent repairs fail. Six witnesses per deleted site certify both results by (133).
+
+To reproduce, take $A$ with five base-nine digits in $\{0,1,3,4\}$, in lexicographic order from the units digit. Form $X,Y$ by affine maps modulo $b$ with multiplier and intercept $(34429,35507)$ and $(23448,52173)$. Put a site at $257x$ and $257y+10$ for each respective index, with the next two sites also occupied for the first 48 indices of each list. Use the 32 indices $z$ recorded by `twins.py` in the evidence directory, at $257z+50$. In the cheaper example move the last 16 of these by $257\cdot194040$. The program reconstructs the list, selects the witnesses, and counts all triples independently of the selection rule. Both sets admit the profitable addition 3995115. Neither is a genuine optimizer.
+
+#### AC.2 · An unbounded version at the scale of (118)
+
+**Statement.** Fix any two constants $0<\lambda_1<\log2<\lambda_2$. There are pairs of sets on the same unbounded intervals with the same size, identical ordinary progressions at their actual locations, identical residue histograms at every $p\le\sqrt{\log N}$, size $\gg r_3(N)$, and $d/m\asymp1/L$. They obey (57) on **all subsets of the respective set**. On one common grid satisfying the numerical size and range conditions of (118), uniformly over the heights,
+$$
+ \frac{M_t(B_i)}{e}=\lambda_i+o(1),\qquad i=1,2.                  \tag{134}
+$$
+This holds with or without the original pair screen. The cheap repair is one common deletion of order $d$. The initial bill at each height is $\gg e$ with ratio tending to infinity. These sets lack full-interval optimality, as made explicit below.
+
+**Construction.** Now take $P=343=7^3$, let $b$ tend to infinity through odd primes, and take $N=5Pb$, $v=\lceil L\rceil$. Let $A$ be a maximum triple-free subset of $[0,\lfloor b/3\rfloor)$ of size $s$. Thus $s=b^{1-o(1)}$ by N.1, and partition into such intervals gives $r_3(N)=O_P(s)$. The set is also cyclically free modulo $b$ since integer second differences have magnitude less than $b$. Use independent uniform invertible affine images $X,Y,Z$ of $A$ modulo $b$, written in $[0,b)$. Put in the two collections of blocks
+$$
+           PX+[0,6],\qquad PY+21+[0,6].
+$$
+Here the small intervals are closed. Set $e=18s$, $d=e/v$, $z_i=\lfloor\lambda_i d\rfloor$. For large $b$, $z_2<s$. In a fixed preimage order, take the first $z_2$ points of $Z$. In set $B_i$ put the first $z_i$ at $Pz+105$ and move the remainder to $P(z+J)+105$. Choose $J\in[3b,4b)$ divisible by all integers up to $\lfloor\sqrt{\log N}\rfloor$. Such a multiple exists since even the product of those integers is $b^{o(1)}$.
+
+An ordinary triple reduces modulo $P$ to a second difference of labels $0,21,105$ with error at most twelve. The only zero possibilities have all three labels equal. Within the first two labels the low digits must satisfy the exact midpoint equation. Cyclic freeness forces the three high indices to coincide, so each block supplies exactly nine ordinary edges. At label 105 the near and far bands cannot mix, and neither contains a triple. Thus $m=14s+z_2$, $e=18s$ as claimed, and the maximum old degree is six. For $r$ removed sites the remaining count is at least $e-6r$. For $0\le r\le Dd$, the right side of (57) is at most $e-vr/D$, and $v/D\to\infty$. For larger $r$ it vanishes. This verifies the restricted power at the prescribed exponent.
+
+Take $T=\lceil(\log N)^3\rceil$, $h=2j$ for $0\le j<T$, and $t=63+Ph$. These heights lie in $[1,A_{\rm ht}]$ where $A_{\rm ht}=\lfloor N/L^4\rfloor$, and $T/v\to\infty$. Only endpoints with labels 0 and 105 and middle label 21 can give signed difference $\pm63$ modulo $P$ with the allowed error. The sign is positive. A far site cannot occur since its high index exceeds $2b+h$. Every signed triple therefore meets a near singleton and has no old pair. Removing the near singletons costs $vz_i$. In particular this bound is attained by an explicit rule that does not inspect the random choices.
+
+**Lower certificate.** Use only the low digit zero inside each block. This leaves
+$$
+                  x+z-2y=h,\qquad x\in X,\ y\in Y,\ z\in Z_i,     \tag{135}
+$$
+where $Z_i$ is the near part of size $z_i$. Put $R=s^2/b=b^{1-o(1)}$. For a fixed potential $z$, the number of candidate pairs before intersection with $X,Y$ is at least $b/3$ for all large $b$. Indeed choose $x$ of the required parity with $0\le x+z-h\le2b-2$. Candidate pairs have both coordinates distinct across the list. Hence conditional on membership of $z$, its random degree has mean between $R/3$ and $R$ and variance at most the mean. To see the variance bound, two different indices in an affine image of a fixed $l$-set have joint inclusion probability $l(l-1)/(b(b-1))\le(l/b)^2$ by the unique map between ordered distinct pairs. The two other images are independent.
+
+For a fixed member of $X$ or $Y$ the analogous candidate list is also a matching. Its degree has mean at most $Rz_i/s=o(R)$ and variance at most that mean. Call a leaf bad if its degree exceeds $R/20$. Once the mean $\mu$ is at most $R/40$, the expected degree on this event is at most $80\mu/R$ since $D_x\le80(D_x-\mu)^2/R$ there. Thus the expected total number of incidences lost on bad leaves is $O(z_i)$ per height. The expected number of centers of degree below $R/4$ is $O(z_i/R)$ by the variance bound. After deleting the bad leaves, at most another $O(z_i/R)$ centers in expectation fall from at least $R/4$ to below $R/5$. Summing these exceptional counts over both choices and all $T$ heights still gives $o(z_1)$, since $T=o(R)$. Choose one realization with this bound.
+
+At each remaining center divide weight $v$ equally among its remaining witnesses. Each weight is at most $5v/R<1/2$ for large $b$. Each leaf receives at most $v/4$, leaving room for up to six old incidences. Giving every old edge unit weight in (133) proves the lower bound $v(z_i-o(z_i))$. It also gives at least $(z_i-o(z_i))R/5$ raw signed triples. This proves (134). The choices of good centers need not coincide across heights.
+
+**Additional residue checks.** These heights are odd and divisible by seven exactly once. Every modulus eligible for AB.3 is coprime to $P$. Every divisor of any grid member has at most one factor of seven. The following checks can be required in the same realization. For $X$ and $Y$, simultaneously for every modulus $q\le b^{1/5}$, each class count is $s/q+O(s/(qL))$. Indeed the mean is $s/q+O(s/b)$ and the variance is at most the mean by the same two-point formula. Summing Chebyshev bounds over the classes and moduli gives $O(L^2 b^{3/5}/s)=o(1)$. The exceptional-center bound also holds with probability tending to one after increasing its vanishing relative tolerance by Markov's inequality.
+
+For $q$ coprime to seven, each low digit separately preserves the estimate after multiplying by $P$ and translating. For $q=7q'$ with $(7,q')=1$, each of the seven digits contributes to a distinct class modulo seven and is uniform to the same precision modulo $q'$. Thus, on every divisor of a tested height, the total variation distance from uniformity for the full set is $O(1/L)=O(d/m)$, allowing the singleton mass arbitrarily. This passes the order of magnitude in (137) below. In each eligible class of AB.3 a lower bound of order $m/p$ persists even after $O(d)$ deletions. No claim is made for all real phases of (132).
+
+**Limit.** Adding an unused near point from the third image creates no ordinary edge. Thus even the first outside insertion test fails, and (57) for the whole interval fails. These examples cannot refute N.12. They show that internal ordinary incidences, restricted power and matching low-modulus histograms cannot by themselves decide the repair problem.
+
+
+### AD. Constructing a repair by deleting a row
+
+#### AD.1 · A single-site example with the cubic supporting power
+
+Let $p\le k$ be prime and $p\mid t$. The residues of every signed word follow an ordinary progression modulo $p$. A nonzero step visits every residue in the first $p$ positions. Thus deleting an entire class $B_i$ leaves only words internal to other classes. If $F_{j,t}$ is the signed weight internal to class $j$, and $o_i$ the number of old edges meeting class $i$, this gives
+$$
+       M_t(B_i)=v|B_i|-o_i+\sum_{j\ne i} F_{j,t}.                \tag{136}
+$$
+It also works without screening as long as the same convention is used in the sum. One may repair the remaining rows separately, remembering to recompute the lost old-edge credit. Every surviving old edge is also internal.
+
+Here is a full-interval example for $k=7$, $N=49$, $v=89/10$. Delete $8,15,22,29,36,43$ from $[0,48]$ to form $B$. Then $m=43$, $e=13$, $r=38$. The minima by size from 38 through 49 are
+$$
+      0,1,3,5,6,13,28,52,77,109,140,176 .
+$$
+These give (57) for $D=3$ by checking $9\cdot3\cdot13^2g_j\ge(39+v(j-43))_+^3$ at every size. Class 1 modulo 7 consists solely of site 1, incident to seven old edges. At $t=7,14,21,28,35,42$ the signed weights **before old-pair screening**, multiplied by 20, are
+$$
+      873,781,781,672,678,498.
+$$
+After deleting site 1 they are $0,0,30,0,30,6$ on the same scale. Thus even the largest new bill $17/5$ beats $13\Lambda_3=26(1-1/\sqrt6)$, while all initial bills exceed it. With the actual pair screen, the six initial weights are $0,0,2/5,1/2,13/20,1/20$. They were already below the benchmark. The example demonstrates a low-cost construction for the more expensive convention only.
+
+#### AD.2 · Why a vanishingly small row cannot generally pay for (136)
+
+**Extension.** AF.1 proves (137) for all divisors. The exact-divisor restriction and the grid cutoff below apply to the original construction only.
+
+An **exact divisor** below means $q\ge2$ with $t=aq$ and $\gcd(a,q)=1$ (also called a unitary divisor). Let $B_i$ denote the $q$ rows, $b$ the number of sites in the last $t$ places, $J=D-1$, and let $\mu_q$ be the residue law of a uniform site of $B$. Under (57), $e>0$, one has
+$$
+ \boxed{\displaystyle
+ m\|\mu_q-\mathrm{Unif}_q\|_{\rm TV}
+ \le b+dJ(q^{1/J}-1)+O_k\!\left(\frac{e+M_t+m}{v}\right).}       \tag{137}
+$$
+In particular at any $t\le A$ with $M_t=O(e)$ on the N.12 failure sequence, this is $O_k(d\log(2q))$ for $\log q\le J$, with the constant also depending on the excess and cost bounds. Indeed $e\ge m-r\gg m$, $b=o(d)$ and $\exp(x)-1\le2x$ on $[0,1]$. For fixed $q$ the discrepancy is $O(d)$ sites simultaneously in every class. If $q\log(2q)=o(m/d)$ then every class has size $(1+o(1))m/q$.
+
+**Proof.** Make one minimizing deletion and remove the last $t$ places, leaving $U_i$ in each row. For each $i$ form a **separate** competitor
+$$
+             Y_i=\{x+aj:x\in U_i,\ 0\le j<q\}.
+$$
+It fits in the full interval and has $q|U_i|$ sites by coprimality. In a target progression the labels $j$ follow an arithmetic progression modulo $q$. Their integer gaps are constant or take two consecutive representatives differing by $q$. Consequently the source gaps are constant or differ by $t$. In the nonconstant case the label sequence gives the carry representation by dividing the initial label and the least nonnegative residue of the label step by $q$. A small increase of intercept preserves all floors, so the pattern has positive area. For each ordered source word at most $q^2$ first label pairs are possible and they force the whole progression. Repeated source values cost $O_k(q^2m)$ across all rows by specifying two positions, their common site and their two labels. As in AB.1, restoring screened pairs costs $O_k(e)$ source words. Hence
+$$
+       \sum_i e_k(Y_i)\le C_k q^2(e+M_t+m).
+$$
+For each row with $q|U_i|>m$, apply (56) at the higher price $qv$ to obtain
+$$
+      q|U_i|-m\le dJ(q^{1/J}-1)+e_k(Y_i)/(qv).
+$$
+Sum over only the positive rows and divide by $q$. Restoring the original sites increases the sum of positive deviations by at most $b+(M_t+e)/v$. This proves (137). Coprimality is used for the label reconstruction and injectivity. At $q=a=2$ the pairs $(x,j)=(0,1),(2,0)$ collide.
+
+**Implication for an entire grid.** For each $q$ coprime to its step with $q^2\le T$, some member of the grid equals $q$ modulo $q^2$. Thus a successful grid gives (137) for every such $q$ simultaneously on the original optimizer. For example, when $p\le k$ is a fixed prime and the grid has a member divisible by $p$ exactly once, a whole-row deletion costs at least $(1/p-o(1))vm$ at a cheap height, by (137) and $o_i\le e$. This excludes the asymptotic use of the singleton construction in that case. If all tested heights are divisible by $p^2$, one must check the exact divisors that actually occur. The example in AC.2 obeys the order of this residue bound yet permits both costs. A proof of a cheap repair must still use information beyond these row sizes.
+
+
+#### AD.3 · When the old-pair screen alone pays the bill
+
+For any $B\subset[0,N)$ let $h=N-m$. Even without optimality, uniformly over all heights,
+$$
+ M_t(\varnothing)\le
+ \frac{(k-2)^2}{2}\,h\left(1+\frac{2(N-1)}{k-1}\right).           \tag{138}
+$$
+Indeed, for fixed pattern and first parameter $g$, write $b_i=ig+tS_i$. If the offsets are distinct, two of them agree modulo $k-1$ by pigeonhole. Fix one such pair before choosing the starting site. The ordinary $k$-term progression between the two corresponding values lies in the interval. For a screened word at least one of its $k-2$ interior sites must be absent from **the original $B$**. Each hole and interior index fix at most one starting site. There are at most $1+2(N-1)/(k-1)$ possible integer $g$ by the endpoint distance. Finally sum the ordered weights, using $\sum_{\epsilon\text{ nonconstant}}(k-1)\pi_\epsilon/2=(k-2)/2$. In particular the excluded full-interval sets have screened bill zero at all heights. For $h=o(N)$ and fixed $k$, $e\asymp_k N^2$ by counting the full interval and subtracting $O_k(Nh)$. The **empty** deletion then gives $o(e)$ simultaneously. This density range is disjoint from W.2.
+
+#### AD.4 · The cubic check on all tied optimizers in the tested range
+
+This is a finite result. Test $k=3,4,5,6,7$ up to lengths $52,48,58,58,62$ respectively. Among all $e>0$, $m<N$ satisfying (57) for $D=3$ at some $v>1$, there are 18 length-size choices and 57 tied sets. The count by $k$ of these sets is $0,0,3,1,53$. Take every $1\le t<N$. In these **2,703** cases, with the original screen:
+
+| Benchmark | Empty deletion already strictly below | At or above for every deletion |
+|---|---:|---:|
+| $e\Lambda_3$ | 2,241 | 462 |
+| $e\log(k-1)$ | 2,272 | 431 |
+
+Thus a deletion never converts an initially expensive case to a strict success in this sample, throughout the entire supporting price interval. For every one of the 462 cases the certificate in (133) works already at $v=3e/(m-r)$, the necessary lower bound from size $r$. The 431 cases above the logarithmic benchmark are a subset. The same coefficients certify a normalized bill of at least $13/9$ for $k=5$ and $9/5$ for $k=7$ in that subset. There are no other $k$ there. These statements use strict crossing, so equality counts as failure. The enumeration also found no nonfull interior case satisfying (57) at $D=4$ in these ranges. The counts place no restriction on longer intervals.
+
+Restoring all the screened words changes the answer. At the lower inward cubic prices in the evidence, there are 24 crossings of the finite benchmark, all at $k=7,N=49,m=43$, four masks and six heights. AD.1 gives one of the masks at a nearby simple rational price. The cubic sample neither proves a general dichotomy nor rules out a repair at the growing exponents in N.12.
+
+### AE. Local degrees at twice a cheap height
+
+For triples, (125) controls a total bill. The following test identifies **which sites must participate**, with a specified sign and a restriction on both partners. It uses the same supporting power (57). There is no primality or exact-divisor condition.
+
+#### AE.1 · A finite bound for one orientation
+
+Take $k=3$, (57), $D\ge2$, $J=D-1$, $e>0$, $v>1$. Write $t=ap$ with positive integers $a,p$, allowing $p=1$. Fix integers $\ell,w$ with
+$$
+ \gcd(1+a\ell,p)=1,\qquad 1\le w\le\lceil p/2\rceil .
+$$
+Write $\|b\|_p$ for distance to the nearest multiple of $p$. Take a minimizing deletion $Z$ at $t$, and allow **any further deletion** $W\subseteq B$. Set
+$$
+ U=(B\setminus(Z\cup W))\cap[0,N-2t),\qquad h=m-|U|.
+$$
+Use the empty set if the interval is empty. For $x\in U$ count screened distinct triples in $U$ with unordered endpoints and distinguished middle role, using the original old pairs of $B$ for the screen. Define $n_+(x)$ by counting only
+
+* triples with endpoint sum minus twice the middle equal to $-2t$ if $x$ is an endpoint, or $+2t$ if $x$ is the middle,
+* with $\|\ell(y-x)\|_p\le 2w-2$ for **each** other site $y$.
+
+**Correction.** Moving $x$ to the right by $t$ cancels the indicated middle defect. For an endpoint the cancelling displacement is $2t$. The earlier description gave $t$ for both roles. The signs and the proof below are unchanged. For $R\ge1$ put $S=\{x\in U:x+t\notin U,\ n_+(x)\le Rv\}$. Then
+$$
+ \boxed{\displaystyle
+ \frac{w}{2p}|S|
+ \le h+dJ((16R)^{1/J}-1)
+       +\frac{8(73e+2M_t)+24m}{16Rv}.}                         \tag{139}
+$$
+Reflection gives the opposite signs with $x-t\notin U$ and the first $2t$ places clipped instead. The same $Z,W$ work after reflection.
+
+**Proof.** For a phase $c$ let $i(x)=[\ell x+c]_p$. Use all images $x+ai(x)$ of $U$ and, only for $x\in E=\{x\in S:i(x)<w\}$, add $x+a(i(x)+p)$. All fit. An equality of images forces equal source residues modulo $p$ by the gcd condition, hence equal base labels. A collision between sheets would require $x+t\in U$ for an extra source. Thus the set $Y$ has $m-h+|E|$ sites.
+
+For a target triple in increasing order write its source roles as $x,y,z$ and its actual labels as $i,j,b$. The source roles form a progression modulo $p$ by the same gcd condition. Hence $i+b-2j$ is divisible by $p$. Its absolute value is at most $2(p+w-1)<3p$. The source defect is $-a(i+b-2j)$.
+
+When $i+b-2j=2p$, both endpoints have labels at least $p-w+1$, the middle has label at most $w-1$, and at least one endpoint is extra. When the value is $-2p$, the middle is extra and $i+b\le2w-2$. In either case every other label is within cyclic distance $2w-2$ of an extra label, by subtracting $p$ from the high labels. Thus each screened distinct extreme triple charges an incidence counted at an extra source in $E$.
+
+For distinct sources a fixed unordered endpoint pair and middle have at most eight images by choosing one sheet per site. Defect zero uses at most $e$ source triples. At magnitude $t$ the screened count is at most $2M_t$ by nonnegative score loss. At either positive magnitude at most $36e$ triples use old pairs by (126). Repeated sources cost at most $24m$ by fixing the coincident roles, their source and the three sheet bits, since the remaining target value is forced. Therefore
+$$
+ e_3(Y)\le 8(73e+2M_t+Rv|E|)+24m.
+$$
+Apply (56) at $16Rv$, bounding $C_v(N)$ by $m$. Absorb $|E|/2$ and average over the $p$ phases. Membership of $S$ was independent of the phase, so the mean of $|E|$ is $w|S|/p$. This proves (139).
+
+**Width matters.** At $p=2,w=2,a=2,\ell=1,c=0$ the sources $1,10,7$ with labels $3,0,3$ produce $7,10,13$ from defect $-3t$. Neither extra source has its translate by $t=4$ among the three. Thus allowing all widths breaks the two-magnitude count.
+
+#### AE.2 · Consequences on the selected sequence
+
+Suppose $M_t=O(e)$ and $t\le A$ on the N.2 failure sequence. By W.2 the two end strips of length $2t$ cost $o(d)$ sites (or use the interval bound there at twice the length). Also $|Z|\le(e+M_t)/v$, $m=O(e)$ and $d/m\le1/D$. For $\log(16R)\le J$, (139) gives
+$$
+ |S|=O\!\left(\frac p w (|W|+d\log(16R))\right).                \tag{140}
+$$
+To count in $B\setminus(Z\cup W)$ without clipping, add back the boundary exceptions. Sites with a translate present cost at most $r(t)$ more exceptions in each direction. The retained triples only increase when the boundary is restored.
+
+On every grid of (118), $r(t)=o(m)$ outside $o(T)$ heights by AA.1. At **each cheap height outside that exception**, whenever
+$$
+ |W|+d\log(16R)=o(mw/p),\qquad \log(16R)\le J,
+$$
+all but $o(m)$ retained sites have more than $Rv$ incidences **in each orientation**. This holds for each allowed multiplier separately, with a uniform bound on the number of exceptions. The exceptional sites can depend on the multiplier and on $W$. For instance take $w=1$, $p\le D^{1/3}$, $\ell=1$ when admissible and $R=\exp(D^{1/3})$, $W=\varnothing$. Both partners must then lie in the very same residue class as the site. More generally for any divisor $p$ one can take $w=\lceil p D^{-1/3}\rceil$ for sufficiently large $D$ and the same $R$. This gives a shrinking window even at large prime heights.
+
+**Simultaneous small divisors.** With $W$ empty and $R=\exp(D^{1/3})$, the same $m-o(m)$ sites pass both orientations for **all** $p\mid t$ up to $D^{1/4}$ with $\gcd(1+t/p,p)=1$, taking $w=1,\ell=1$. Indeed remove overlap and boundary exceptions just once. Summing (140) over these divisors costs $O(dD^{1/3}D^{1/2})=O(mD^{-1/6})$. The partner pairs need not be common across divisors.
+
+In particular a proposed cheap grid can be ruled out by finding, outside the overlap exceptions, a positive proportion of sites deficient in just one of these two local counts, even after an allowed further deletion. For this test the counts may be taken directly in $B$ if $W$ is empty, by monotonicity and $|Z|=O(d)$. The argument gives no upper bound forcing such a deficiency. Abundant triples at $2t$ remain compatible with a cheap grid avoiding doubles. A1 and N.12 remain open.
+
+### AF. A row construction for every divisor
+
+The coprimality hypothesis in AD.2 can be dropped. For triples the same construction strengthens (140) inside a single residue class. The exceptional count now depends logarithmically on the divisor in the range below. The argument uses (57) on the original interval throughout.
+
+#### AF.1 · Inverting the residue map
+
+Fix $t=qa$ with $a,q$ positive integers. Write $[z]_a$ for the least nonnegative residue. For each row $i\in[0,q)$ and each of its sites $x=i+qu$, give $x$ the following $q$ targets
+$$
+ y=x+r_x+aj,\qquad r_x=[u-x]_a,\quad 0\le j<q.                    \tag{141}
+$$
+Equivalently these are exactly the integers in $[x,x+t)$ satisfying
+$$
+                        qy+i\equiv x\pmod t .
+$$
+Indeed this congruence is $y\equiv u\pmod a$. Within the competitor for one row a target determines the source uniquely, since two candidate sources would be congruent modulo $t$ in $(y-t,y]$. Different rows give separate competitors. For instance at $t=4,q=2,i=0$ the sources 0 and 2 give respectively $\{0,2\}$ and $\{3,5\}$. This resolves the collision in AD.2.
+
+**Theorem.** For every fixed $k\ge3$, under (57) with $e>0$, $D\ge2$ and $v>1$, inequality (137) holds for **every** divisor $q$ of $t$.
+
+**Proof.** Use a minimizing deletion $Z$ for $M_t$, clip the last $t$ places and let $U_i$ be the retained sites in row $i$. Their targets $Y_i$ fit in $[N]$ and $|Y_i|=q|U_i|$. Given an increasing target progression $y_n=y_0+nH$, let $x_n$ be its sources and $\lambda_n=y_n-x_n$. Then $\lambda_n=[(1-q)y_n-i]_t$. With $r=[(1-q)H]_t$,
+$$
+ x_n=x_0+n(H-r)+t\left\lfloor\frac{\lambda_0+nr}{t}\right\rfloor .
+$$
+If all sources are distinct, this is an ordinary progression in either direction or a W.1 word. The nonconstant pattern has positive area because the intercept can be shifted slightly up to make all finitely many floor inequalities strict, and a nonconstant pattern requires $0<r<t$.
+
+There are at most $2e$ ordered ordinary words. The number of screened nonconstant words is $O_k(M_t)$ since the least positive weight depends only on $k$ and the deletion loss is nonnegative. Words using an old pair number $O_k(e)$ by fixing the pair, its positions and the pattern, which determines the starting value and gap. Each word belongs to one row and has at most $q^2$ images by specifying its first two targets. For repeated sources specify two coincident positions, the common source and its two targets. These determine the target progression and cost at most $\binom k2 m q^2$ across the rows. Thus
+$$
+ \sum_i e_k(Y_i)\ll_k q^2(e+M_t+m).
+$$
+Put $J=D-1$ and $d=e/v$. By (56) at $qv$, the positive part of $q|U_i|-m$ is at most $dJ(q^{1/J}-1)+e_k(Y_i)/(qv)$. Sum over rows and divide by $q$. Restoring at most $b+(e+M_t)/v$ sites, with $b$ as in AD.2, gives (137) since total variation times $m$ is the sum of positive deviations from $m/q$. This proves the theorem.
+
+In a grid $c+sj$, $0\le j<T$, write $g=\gcd(q,s)$. It suffices that $g\mid c$ and $q/g\le T$ to apply the conclusion at some member of the grid. Indeed the indices giving multiples of $q$ form one class modulo $q/g$. In particular all moduli $q\le T$ coprime to the step qualify on a wholly cheap grid. There is no square cutoff.
+
+#### AF.2 · A bound in each direction within the rows
+
+Take $k=3$ under the same hypotheses. Use $U,h,Z,W$ from AE.1. For $q\mid t$ define $n_{+,q}(x)$ as in AE.1 with the partner condition replaced by **both partners congruent to $x$ modulo $q$**. More explicitly, use distinct screened triples of $U$ with unordered endpoints. Count defect $-2t$ at an endpoint and $+2t$ at the middle. For $R\ge1$ let
+$$
+ S=\{x\in U:x+t\notin U,\ n_{+,q}(x)\le Rv\},\qquad
+ K=73e+2M_t+3m .
+$$
+Then
+$$
+ \boxed{\displaystyle
+ |S|\le 6h+6dJ\big((24qR)^{1/J}-1\big)+\frac{K}{Rv}.}             \tag{142}
+$$
+The reflected statement uses the opposite signs, $x-t\notin U$ and clipping at the other end. The same deleted sites may be used in the original coordinates.
+
+**Proof.** For each row take its base targets (141). For each $x\in S$ additionally include $y+t$ for every base target $y$ of $x$ satisfying $2(y-x)<t$. Denote the expanded set by $Y_i$. For $q\ge2$ at least $\lfloor q/2\rfloor\ge q/3$ targets qualify, since $r_x<a$. For $q=1$ the only row has $r_x=0$, and the target qualifies. All targets fit after the $2t$ clipping. Extra targets are distinct by base injectivity. An extra target $y+t$ coinciding with a base target would have base source $x+t$, by the congruence and the unique representative in $(y,y+t]$. This was excluded. Thus
+$$
+                  \sum_i |Y_i|\ge q(m-h)+q|S|/3.                 \tag{143}
+$$
+Every displacement is in $[0,3t/2)$ and still satisfies the target congruence. For a target triple write its displacements as $I,J',K'$ in increasing **target** order. Their second difference $I+K'-2J'$ is a multiple of $t$ strictly between $-3t$ and $3t$, equal to the negative of the source defect. At $2t$ at least one endpoint is extra and the middle is base. At $-2t$ the middle is extra and both endpoints are base. Therefore every distinct screened source triple of magnitude $2t$ that occurs is counted at a site of $S$ with the required sign and row. There are at most $Rv|S|$ such source triples.
+
+For defect zero there are at most $e$ unordered endpoint triples. For magnitude $t$ the screened count is at most $2M_t$. Each positive magnitude contributes at most $36e$ further triples involving old pairs, as in (126). For each distinct source triple choose the target of the numerically smaller source endpoint and the target of the middle. The other endpoint is forced, even if the source order was reversed. This costs at most $(2q)^2$ choices. Repeated sources give at most $3m(2q)^2$ choices by specifying two positions and their common source and targets. Consequently
+$$
+              \sum_i e_3(Y_i)\le4q^2(K+Rv|S|).                   \tag{144}
+$$
+Set $P=Rv$ and $L'=dJ((24qR)^{1/J}-1)$. Apply (56) at $24qP$ to each row and use $C_v(N)\le m$. Summing and using (143) and (144) gives
+$$
+ q(m-h)+q|S|/3\le q(m+L')+\frac{4q^2(K+P|S|)}{24qP}.
+$$
+Divide by $q$ and move $|S|/6$ to the left. This gives (142).
+
+#### AF.3 · Simultaneous divisors with the same witnesses
+
+On the N.2 failure sequence take $t\le A$ with $M_t=O(e)$ and $r(t)=o(m)$. As in AE.2, $h\le |W|+O(d)$, $m=O(e)$ and $d/m\le1/D$. If $\log(24qR)\le J$, the number of retained sites deficient in either orientation, measured after restoring the clipped ends, is at most
+$$
+             2r(t)+O\big(|W|+d\log(24qR)\big).                   \tag{145}
+$$
+This follows by adding the two exceptional sets, including the two end strips, and using $\exp(z)-1\le2z$ on $[0,1]$. The screen always refers to $B$.
+
+In particular take $|W|=o(m)$, $R=\exp(\sqrt D)$ and **any** divisor $q$ of $t$ with $\log q=o(D)$. All but $o(m)$ retained sites have more than $Rv$ counted incidences in each orientation within their row. The same witnesses work for every divisor of this $q$.
+
+For example, choose $Q=\lfloor D^{3/4}\rfloor$ and let $q$ be the least common multiple of all divisors of $t$ up to $Q$. It divides $t$ and $\log q\le Q\log Q=o(D)$. Thus all divisors up to $Q$ work simultaneously, with common partner pairs per site and orientation. This improves the range, the coprimality restriction and the separate witnesses of AE.2. In fact **every $Q=o(D)$ suffices**. Write $F(n)=\operatorname{lcm}(1,\ldots,n)$. Then $F(2n)/F(n)$ divides $\binom{2n}{n}$. Indeed its prime factors correspond to powers $p^j\in(n,2n]$, at most one per prime. Such a power contributes one to the valuation of the binomial coefficient by counting multiples of $p^j$ in the factorials, and all other powers contribute nonnegatively. Iterating at powers of two and using $\binom{2n}{n}\le4^n$ gives $\log F(Q)\le 2Q\log 4$ by rounding up. Now $q\mid F(Q)$. On a grid of (118) only $o(T)$ heights need be excluded for overlap by AA.1.
+
+**Remaining implication.** This is a necessary condition for cheap heights. It would obstruct a proposed wholly cheap grid if it forced too many local triples at $2t$ for the available partners. Even the crude capacity per site in a row of size $n$ is of order $n$ (one partner and the role determine the other). In the range above the average row size $m/q$ is $N^{1-o(1)}$, much larger than $Rv=N^{o(1)}$. The capacity comparison alone gives no contradiction. There is still no proof of N.12 or A1.
+
+### AG. Transferring an absolute bound to the score
+
+**Purpose.** The [OpenAI manuscript on arithmetic progressions](https://github.com/openai/math/tree/main/preprints/Quasipolynomial-Bounds-for-Arithmetic-Progressions-September-23-2026) states an upper bound for the free rank. The [associated formalization notes](https://github.com/openai/math/blob/main/lean/docs/159.md) specify the reciprocal-sum consequence as the selected theorem. We isolate the quantitative estimate as an external input. The transfer below is a local deduction.
+
+#### AG.1 · Exact finite inequality
+
+Fix $N\ge2$, $k\ge3$, $v>0$. Let $\mathcal P$ be a nonempty set of $s$ distinct primes at most $N$. Write $b$ for the largest number of these primes dividing any one integer in $[1,N-1]$. For every $B\subseteq[N]$,
+$$
+ |B|-e_k(B)/v
+ \le \frac1s\sum_{p\in\mathcal P} p\,r_k(\lceil N/p\rceil)
+ -\left(\frac1v-\frac bs\right)e_k(B).                          \tag{146}
+$$
+For each prime $p$, the edges internal to its rows are precisely those with step divisible by $p$. Delete one point per such edge, taking a union of the chosen points. Each remaining row scales to a free subset of an interval of length at most $\lceil N/p\rceil$. Thus $|B|\le p r_k(\lceil N/p\rceil)+e_p(B)$. Sum this inequality. Each step contributes to at most $b$ counts, so $\sum_p e_p(B)\le b e_k(B)$. Division and subtraction give (146). The deleted points may differ for each prime.
+
+#### AG.2 · Consequence under the manuscript bound
+
+Assume for the fixed $k$ and constants $C,c,\epsilon>0$ that
+$$
+ r_k(n)\le Cn\exp(-c(\log n)^\epsilon)\qquad(n\ge2).
+$$
+This is the [quantitative input stated in the manuscript](https://github.com/openai/math/blob/main/preprints/Quasipolynomial-Bounds-for-Arithmetic-Progressions-September-23-2026/build/sections/09-consequences.tex). For any fixed $0<\delta<1$, all large $N$ and every $0<v\le N^{1-\delta}$,
+$$
+ C_v(N)\le 2CN\exp\!\big[-c(\delta/2)^\epsilon(\log N)^\epsilon\big]. \tag{147}
+$$
+
+Take all primes in $(\sqrt N,X]$ with $X=N^{1-\delta/2}$. Two distinct such primes have product exceeding $N$, so $b\le1$. There are at least $2v$ primes here eventually. Indeed with $n=\lfloor X/2\rfloor$, the central binomial coefficient is at least $4^n/(2n+1)$ and at most $(2n)^{\pi(2n)}$. For the upper bound each prime power at most $2n$ contributes at most one to the factorial valuation difference, so the entire factor for one prime is at most $2n$. Hence $\pi(X)\gg X/\log X$, and both $\sqrt N$ and $N^{1-\delta}$ are $o(X/\log X)$. Now $\lceil N/p\rceil\ge N^{\delta/2}$ and $p\lceil N/p\rceil\le N+p\le2N$. Insert the external bound into (146), discard the nonpositive edge term and maximize. This proves (147).
+
+For any optimizer $B$ the degree argument in I.1 gives $|B|\le k C_v(N)/(k-1)$. For fixed $k$, eventually $H\le N^{1/2}$, so (147) with $\delta=1/2$ also bounds $D_G$ by A2. This gives absolute decay at the original price.
+
+**Where the transfer stops.** A1 needs $C_H-r_k=o(r_k)$. Dividing two upper bounds does not control that quotient. In (146) a sufficient new input would be a family with $s\ge bH$ and average $p r_k(\lceil N/p\rceil)\le(1+o(1))r_k(N)$ at the relevant lengths. Each summand is itself at least $r_k(N)$ by row partition. The manuscript estimate alone gives no such relative comparison. This is a second expression of the smoothness issue in B.
+
+### AH. The exact cost of joining two free pieces
+
+**Status.** The requested rate holds uniformly over every length in most dyadic blocks, with a bound on the exceptional blocks in each window. The selected lengths of B1 could all lie in those exceptions. This section gives the precise distinction.
+
+#### AH.1 · Exact finite minimum
+
+Fix $k\ge3$, $N\ge2$, $n=\lceil N/2\rceil$, $u=r_k(n)$, $r=r_k(N)$. Let $A\subset[0,n)$ and $B\subset[n,N)$ each be free. Let $\tau(A,B)$ be the minimum number of sites of $A\cup B$ meeting all increasing $k$-term progressions in the union that use both halves. Define
+$$
+ J_k(N)=\min_{A,B}\{(u-|A|)+(u-|B|)+\tau(A,B)\}.
+$$
+Both deficits are nonnegative, including when the right half has length $n-1$. Then
+$$
+ \boxed{J_k(N)=2u-r.}                                             \tag{148}
+$$
+
+**Proof.** Any progression surviving a crossing cover would be internal to a free half. Thus $|A|+|B|-\tau(A,B)\le r$. Conversely, split a maximum free set of $[N]$ at $n$. Its two pieces incur total deficit $2u-r$ and no crossing cost. This attains the lower bound. If the right deficit is measured against $r_k(N-n)$ instead, the answer decreases by $u-r_k(N-n)\in\{0,1\}$, since adding a site changes rank by at most one.
+
+Write $\rho_k(s)=r_k(s)/s$. The exact density relation is
+$$
+ \log(1+J_k(N)/r)
+ =\log\frac{\rho_k(n)}{\rho_k(N)}+\log(2n/N).                     \tag{149}
+$$
+The last term belongs to $[0,1/N]$. For $0\le x=J_k(N)/r\le1$, $x/2\le\log(1+x)\le x$. Thus along any unbounded sequence the proposed $J_k(N)=o(r/\log\log N)$ is **equivalent** to the rounded halving estimate with logarithm $o(1/\log\log N)$. Here a signed upper bound suffices because the logarithm is at least $-1/N$. At B1 selected lengths arising from fixed $a>1$,
+$$
+ \liminf (\log\log N)J_k(N)/r
+ \ \ge\ \frac{\log a\,\log 2}{2(4k-3)}.                         \tag{150}
+$$
+This is conditional on the B1 failure sequence. It does not establish that such a sequence exists. Invoking a maximum free set in the reverse half of (148) cannot by itself prove the needed estimate.
+
+#### AH.2 · Maximum pieces can cost strictly more
+
+At $k=5,N=15$, the two half ranks are 7 and 6. Each interval of length 8 or 7 has a run of five, and deleting a common site of its length-five runs suffices since a step-two progression needs span eight. The full rank is 12. The three disjoint consecutive blocks of five give the upper bound. Deleting $4,9,14$ attains it, since every possible step is 1, 2 or 3 and every five-term progression visits all residues modulo 5.
+
+Consequently (148) gives cost 2. If both pieces are maximum in their own halves the omitted sites are $x\in\{3,4\}$ and $y\in\{10,11,12\}$ by intersecting the length-five runs. Suppose one further deletion $z$ sufficed. The three consecutive blocks force $5\le z\le9$, and the step-one runs force $z-x\le5$ and $y-z\le5$. The three step-three progressions require three different residues modulo 3. The remaining cases each miss a step-two progression, as shown below.
+
+| $(x,z,y)$ | Start of an unhit step-two progression |
+|---|---:|
+| $(3,5,10)$ | 0 |
+| $(3,8,10)$ | 5 |
+| $(3,7,11)$ | 0 |
+| $(4,6,11)$ | 1 |
+| $(4,9,11)$ | 6 |
+| $(4,8,12)$ | 1 |
+
+Thus the restricted cost is at least $1+2=3$. Omitting $4,10$ and then deleting $9,14$ leaves a subset of the free set above, giving equality. This counterexample concerns the finite restriction to maximum halves. Its one-site gap says nothing about an asymptotic gap.
+
+#### AH.3 · A construction uniform over whole blocks of lengths
+
+For integers $j>h\ge2$, let $d_i=\rho_k(2^i)$, $a=2^{j-h}$ and $b=2^{j+h}$. Choose **one** maximum free set $F$ in $[b]$. For each $2^j\le N<2^{j+1}$ partition $[b]$ into consecutive intervals of length $N$ and possibly a final shorter interval. Take the interval containing the most points of $F$, translate its left endpoint to zero and pad the right end by empty sites. Split the resulting set at $n$. These pieces have no crossings. If their total deficit is $D_N$, then
+$$
+ 0\le J_k(N)/r\le D_N/r\le
+ (1+1/N+2^{1-h})(1+2^{1-h})\,d_{j-h}/d_{j+h}-1.                 \tag{151}
+$$
+
+**Proof.** The translated set has size $s\ge b d_{j+h}/\lceil b/N\rceil\ge N d_{j+h}/(1+N/b)$. Partitioning $[n]$ into lengths at most $a$ gives $u\le\lceil n/a\rceil r_k(a)\le(n+a)d_{j-h}$. Now $D_N=2u-s$, $r\ge s$, $2n\le N+1$, $2a/N\le2^{1-h}$ and $N/b\le2^{1-h}$. Substitution proves (151). The construction requires the large free set at $b$ and is an existence proof, with no efficient search claim.
+
+**Controlling the scale change.** The sequence $d_i$ is nonincreasing by halving. For integers $l\ge0$ and $m\ge1$,
+$$
+                   \log(d_l/d_{l+m})\le C\sqrt m .                \tag{152}
+$$
+Here is a self-contained verification. Set $Q=2^m$. For $m\ge4$ let $s=\lfloor\sqrt m\rfloor$, $b_0=\lfloor 2^{(m-1)/s}/2\rfloor$. Use $s$ digits from $[0,b_0)$ in base $2b_0$. The resulting numbers lie below $Q/2$. Take one most frequent value of the sum of squared digits. Its class has at least $b_0^s/(1+s b_0^2)$ elements. A modular midpoint equation in the class is an integer equation by the range, and is digitwise by absence of carries. Equal squared norms force the three digit vectors equal by strict convexity. The class size is at least $Q\exp(-C\sqrt m)$ since $b_0\ge2^{(m-1)/s}/4$, $s=O(\sqrt m)$ and $\log b_0=O(\sqrt m)$. Enlarge $C$ for $m<4$ using a singleton. For each chosen residue $c$ place $Qx+c$ for every $x$ in a maximum free set of length $2^l$. The first three residues of an ordinary progression must agree, so its step is divisible by $Q$ and it would be internal to a free copy. Counting the copies proves (152).
+
+**Local count of exceptions.** For $J>h\ge2$, $M\ge1$, $\epsilon>0$, at most
+$$
+ \frac{2Ch\sqrt{M+2h}}{\epsilon}                                  \tag{153}
+$$
+indices $J\le j<J+M$ have $\log(d_{j-h}/d_{j+h})>\epsilon$. Indeed write each logarithm as the sum of the nonnegative consecutive drops $\log(d_i/d_{i+1})$. Each drop occurs at most $2h$ times. Their sum over the union telescopes and is bounded by (152). This also proves (153) when the bound exceeds the window length.
+
+**Rate.** For $J\to\infty$ take $h=\lceil3\log_2\log J\rceil$ and $\epsilon=(\log J)^{-2}$. In $J\le j<2J$, all but
+$$
+             O(\sqrt J\,(\log J)^2\log\log J)=o(J)
+$$
+indices satisfy, simultaneously for every integer $2^j\le N<2^{j+1}$,
+$$
+  D_N=O\!\left(\frac{r_k(N)}{(\log\log N)^2}\right)
+        =o\!\left(\frac{r_k(N)}{\log\log N}\right).                \tag{154}
+$$
+Indeed $2^{-h}\le(\log J)^{-3}$, $\exp(\epsilon)=1+O(\epsilon)$ and $\log\log N=\log J+O(1)$ throughout. The two individual deficits are bounded by their sum. No crossing deletions are needed.
+
+#### AH.4 · What remains at selected lengths
+
+For the **weaker task of locating B1 exceptions**, use (150) with $c_a=\log a\,\log 2/(2(4k-3))$. In (153) keep the same $h$ but take $\epsilon=c_a/(4\log J)$. At a good index (151) then gives $(\log\log N)J_k(N)/r\le c_a/4+o(1)$ uniformly. Every sufficiently late B1 selected length therefore lies in one of at most $O_a(\sqrt J\,\log J\log\log J)$ blocks among $J\le j<2J$.
+
+This is a bound on the number of blocks, not on the existence of an exceptional sequence. One selected length per widely separated window can evade it. To finish by this route one must rule out the concentration of fixed score excess at those exceptional blocks or give a direct joining construction there. Moving to a nearby good block without retaining the B1 hypothesis loses the contradiction.
+
+### AI. Counting blocks with genuine score excess
+
+**Logical status.** B1 and AH.4 already imply that every sufficiently late B1 selected length, if any such sequence exists, belongs to an exceptional block. Proving that an unbounded B1 sequence cannot stay there therefore requires ruling out the sequence itself. Here we strengthen the count using the score and show exactly why the resulting numerical information is insufficient.
+
+#### AI.1 · An aggregate bound at the original price
+
+Fix $k\ge3$. Define
+$$
+ X_j=\max_{2^j\le N<2^{j+1}}\log\frac{C_{H(N)}(N)}{r_k(N)}\ge0,
+ \qquad d_i=\rho_k(2^i).
+$$
+For all large $J$ and $1\le M\le J$,
+$$
+ \boxed{\displaystyle
+ \sum_{j=J}^{J+M-1} X_j
+ \ll_k (\log J)\sqrt{M+\log J}+M/J^2.}                          \tag{155}
+$$
+In particular, among $J\le j<2J$ the number of blocks containing even one length of score ratio at least $1+\delta$ is $O_{k,\delta}(\sqrt J\log J)$ for every fixed $\delta>0$. This removes the $\log\log J$ in AH.4 and covers all fixed score excesses, including lengths before selection.
+
+**Proof.** Put $P=J^{4k-2}$, $h=\lceil 2\log_2 J\rceil$ and $w=h+\lceil\log_2 P\rceil$. In (146) take all primes at most $P$. Their number is $\gg P/\log P$ by the elementary argument in AG.2, while a step below $N$ has at most $2J$ distinct prime divisors. Also $H(N)\ll_k J^{4k-4}$ throughout. Thus $s\ge bH(N)$ in the notation of AG.1, so the edge term is nonpositive. For each $p\le P$, partition the shorter interval of length $\lceil N/p\rceil$ into pieces of length at most $A=2^{j-w}$. This gives
+$$
+ p\,r_k(\lceil N/p\rceil)
+ \le (N+p+pA)d_{j-w}\le N(1+2^{1-h})d_{j-w}.
+$$
+Here $pA\le N2^{-h}$ and $A\ge1$. Conversely partition $[2^{j+h}]$ into lengths at most $N$ to get $d_{j+h}\le(1+2^{1-h})\rho_k(N)$. Combining the two comparisons yields
+$$
+ 0\le X_j\le \log(d_{j-w}/d_{j+h})+2^{2-h}.                     \tag{156}
+$$
+Each consecutive nonnegative log drop occurs at most $h+w$ times. Their total over the union is at most $C\sqrt{M+h+w}$ by (152). This proves (155). For B1 use any $1+\delta<\sqrt a$.
+
+**A stronger restriction on separated blocks.** Among indices with $X_j\ge\log(1+\delta)$ in that same window, a subfamily with mutual distances at least $w+h$ has size $O_{k,\delta}(\sqrt{M+\log J})$. Indeed the sums of consecutive drops in (156) then have disjoint interiors and each costs at least $\tfrac12\log(1+\delta)$ for large $J$. A maximal separated family therefore covers all the bad indices by intervals of radius $w+h$. Neither restriction prevents isolated clusters.
+
+#### AI.2 · Sharpness for numerical rank and row tests
+
+This is an artificial model for $k=3$, extending the isolated ramps described in B2. It has integer ranks and integer counts indexed by step. **No vertex set realizing those numbers is asserted.** It tests the deductions from subadditivity, the product and scale bounds, aggregate residue-row capacities, (146), and the selection in B1. It does not test full optimizer exchanges or common site assignments.
+
+Use base-two logarithms in the construction. For $i\ge4$ set $w_i=\lceil\log_2(i^2)\rceil$ and define
+$$
+ g(x)=\frac1{32}\sum_{i\ge4}
+       \min\{1,\max\{0,(x-i^2)/w_i\}\},\quad
+ D(y)=2^{-g(\log_2(1+y))},\quad R(n)=\lceil nD(n)\rceil .
+$$
+The ramps are disjoint since $w_i<2i+1$. Their slopes are at most $1/128$ and tend to zero. Consequently $D$ decreases weakly, $yD(y)$ increases (differentiate on each smooth piece), and $R$ is nondecreasing and subadditive, with increments zero or one. Also $g(x)=\sqrt x/32+O(1)$. In particular $R(n)=n^{1-o(1)}$, fixed-ratio density changes tend to zero, and the analogue of (152) holds because $\sqrt{x+m}-\sqrt x\le\sqrt m$ and rounding costs at most a bounded factor.
+
+Even $R(2mn)\ge R(m)R(n)$ holds. Write $x=\log_2(1+n)$ and $y=\log_2(1+m)$. At most one ramp has started but not finished at $x$, and at most $\sqrt{y+1}+1$ new squares occur up to $x+y+1$. Since $32g(y)\ge\sqrt y-5$, this gives $g(x+y+1)\le g(x)+g(y)+1/4$. Use $\log_2(1+2mn)\le x+y+1$. Each input rounding costs at most $2^{1/4}$ since $R(n)=n$ through 16 and $nD(n)\ge16$ thereafter. The factor two absorbs the exponent $1/4+2/4$.
+
+**A single step profile for all moduli.** At large $N$ put
+$$
+ P=\lceil\log_2(2N)\rceil^4,\quad 
+ m=\lfloor ND(\lceil N/P\rceil)\rfloor,\quad
+ L=\min\{m,\lfloor N/4\rfloor\},\quad c=\lceil 2Pm/L\rceil,\quad e=cL .
+$$
+Take $c$ formal triples for each step $1,\dots,L$. Define the score $S_v(N)=\max\{R(N),m-e/v\}$, using just $R(N)$ for the finitely many small lengths with $P>L$. This is a maximum of two lines in reciprocal price, with $S_1=R$ and $H=8P^2$. For each $1\le q\le N$ let $B_q$ be the sum of $R$ applied to the actual lengths of the $q$ residue classes of $[N]$. Then
+$$
+ m\le B_q+c\lfloor L/q\rfloor .                                  \tag{157}
+$$
+For $q\le P$, the last term alone is at least $cL/(2q)\ge m$. For $q>P$ every row has length at most $\lceil N/P\rceil$, so its rank is at least its length times $D(\lceil N/P\rceil)$. Summing proves (157). The free branch satisfies $R(N)\le B_q$ by subadditivity. Summing over primes gives exactly the analogue of (146) with the same edge counts, since each step is counted once per prime divisor in the list. Furthermore, if $N/n\ge(21/13)H\log N$ then $S_H(N)\le(1+o(1))(N/n)R(n)$ by monotonicity of $D$ and the negligible rounding of $R(N)$. This supplies B1's first comparison for the model.
+
+#### AI.3 · The minimizer can stay inside every exceptional cluster
+
+Choose any large $i$, $w=w_i$, and every integer
+$$
+             i^2+\lceil w/2\rceil\le j\le i^2+\lfloor3w/4\rfloor .
+$$
+Take $M_0=2^j$ and $a=2^{1/128}$. Since $\log_2 P=4\log_2(j+1)=4w+O(1)$, the argument $\log_2(1+\lceil M_0/P\rceil)$ lies before the ramp. The gain in $g$ up to $\log_2(1+M_0)$ is at least $1/64$. Also $e/(Hm)\le 1/(4P)+L/(Hm)=o(1)$ since $L\le m$. Thus $S_H(M_0)/R(M_0)\ge 2^{1/64}-o(1)>a$.
+
+Set $T=(21/13)H(M_0)\log M_0$ and choose $B=a$ for large $i$. This is permitted directly by the density gain just proved for all $n\le M_0/T$, since $T>P$ and $R(n)/n\ge D(n)$. The proof also works for $B=a-o(1)$ from below. Put $\sigma=\log B/(2\log T)$. Every eligible competitor $\ell\ne M_0$ in B1 has $M_0/T<\ell\le M_0/2$, since $M_0$ is even and $K>2$. Write $z=\log_2(M_0/\ell)$, so $1\le z<\log_2 T=9w+O(1)$. Across the current ramp alone,
+$$
+ \log_2\frac{R(\ell)/\ell}{R(M_0)/M_0}
+ \ge \frac1{32}\min\{z/w,1/2\}-o(1/w).
+$$
+Indeed replacing either log length by $\log_2(1+\text{length})$ costs $O(T/M_0)$, and rounding at $M_0$ costs $O(1/(M_0 D(M_0)))$. These errors are uniform. If $z\le w/2$, the main term $z/(32w)$ dominates $\sigma z\le z/(256\log_2 T)$. Otherwise $1/64$ dominates $\sigma z\le1/256$. Therefore $\ell^\sigma R(\ell)/\ell$ is strictly larger than the objective at $M_0$. The B1 rule selects $N=M_0$ itself, and the final halving lies inside the ramp with log-density gain $(1+o(1))/(32w)$ in base two. This is an exceptional block at the AH.3 cutoff, including the rounding of the rank.
+
+There are $\gg\sqrt J$ whole such ramps with $J\le i^2$ and $i^2+w_i<2J$, each contributing $\gg\log J$ distinct selected blocks. Thus the order $\sqrt J\log J$ in AI.1 is attained by the model. This shows why a sharper conclusion needs information beyond these numerical tests. In particular the model supplies no common subset of the interval whose actual progressions realize (157), no mixed-row structure and no proof of optimality against arbitrary subset exchanges. It is not a counterexample to A1.
+
+
+## Evidence and recovery
+
+### Checks for AI on 26 December 2026
+
+The private sibling folder `../erdos142-blocks-2026-12-26/` contains the before and after documents, AI, the summary, source, logs and hashes. Use `LEAN=/path/to/lean ./run.sh` with Lean 4.34.1 and Python 3. The toolchain used here was extracted from the archive path recorded under AF.
+
+* Lean checked six integer lemmas including the sliding sum identity, its bound for a monotone integer potential and the small-modulus step charge. Real logarithms, prime estimates, rank comparisons, asymptotics, and the construction and selection arguments remain written mathematics.
+* Python tested 100,000 increments, 125,250 product and split pairs and 15,532,032 modulus cases including 185 positive shortfalls. It used powers of two from 16 through 21 in the exponent, both reduced cutoffs and the stated cutoff when admissible. The 3,572,362 selection probes at 490 powers of two sample logarithmic offsets on a mesh of 1/64. They use floating point and omit exponentially small rounding terms. A separate 20 integer tests exercise the step charge at large sizes using test masses. The probes are diagnostics only. No model score is claimed to be the score of an arithmetic set.
+
+### Checks for AH on 26 December 2026
+
+The private sibling folder `../erdos142-join-2026-12-26/` contains the before and after documents, AH, Lean source, finite checks, outputs and hashes. Use `LEAN=/path/to/lean ./run.sh` with Lean 4.34.1 and Python 3. The Lean toolchain used for the check was extracted from the archive path described under AF.
+
+* Lean checked the split cardinality, survival after hitting the crossings, the exact minimum for Boolean subsets under the maximum and cap hypotheses, the numerical impossibility in AH.2 and the cleared partition inequality for (151). The latter takes the two partition counts as hypotheses. The specialization to arithmetic progressions, construction of the copies in (152), logarithms, summation and asymptotic arguments are written proofs.
+* Python used a maximum-free-subset recursion on the entire interval and enumerated 662,862 free pairs, 149,307 with crossings, for $3\le k\le6$ and $k\le N\le17$. A separate crossing-cover recursion agreed on 25,720 pairs through length 12. In three of the 54 length and progression-size combinations the restriction to two maximum pieces strictly increased cost. The first example is AH.2. No extrapolation from the finite test is used.
+
+### Checks for AG on 26 December 2026
+
+The sibling folder `../erdos142-review-2026-12-26/` contains the notebook before and after this review, the two companion files, AG, checksums and `check.py`. Run `python3 check.py` there. After cancelling the price term and clearing denominators, (146) passed 660,036 cases over every subset and nonempty prime list for lengths 2 through 12 and $k=3,4,5$. Dropping the multiplicity term fails for the full six-site interval at $k=3$ with prime 2. The proof and asymptotic deduction are written mathematics. The external quantitative estimate is an assumption of (147). Earlier Lean logs were checked against their saved hashes, without rerunning Lean for this review.
+
+### Checks for AF on 26 December 2026
+
+The private sibling folder `../erdos142-fibers-2026-12-26/` contains the notebook versions, the section, Lean source, tests, logs and checksums. Run `LEAN=/path/to/lean ./run.sh` with Lean 4.34.1 and Python 3. The Lean binary used here came from the 21 December archive under `.verification-runs/dec13-prize/external/lean-4.34.1-darwin_aarch64/bin/lean`. No Mathlib dependency is needed.
+
+* Lean checked 12 arithmetic lemmas. The printed dependencies contain only standard axioms and no holes. The lemmas cover the congruence, uniqueness, collisions, displacement bounds, sign cases, carry identity given the quotient and remainder conditions, finite summation and aggregate integer inequalities under their stated hypotheses. The real price comparison, construction of the finite sets, combinatorial charging, screen, limits and simultaneous divisor argument remain written proofs. The tests rejected changes in each of 12 separate copies of the lemmas. An earlier attempted negative test allowing equality in just one endpoint bound still passed because the opposite endpoint retained strict inequality. The final test weakens the bound further.
+* Independent enumeration used heights 1 through 24, all divisors and rows, and source sites from 0 through five times the height. It checked 6,064 source fibers including 1,382 with noncoprime factors, 2,690,081 base progressions of lengths 3 through 7, and 3,338,705 expanded triple assignments including 503,676 extreme cases. Overlapping target assignments were both tested. These finite checks exercise the lift and signs only.
+
+### Checks for AE on 26 December 2026
+
+The private sibling folder `../erdos142-local-2026-12-26/` contains both notebook versions, the section, `verify.py`, its output and checksums. Run `python3 verify.py` there. The label check through modulus 9 covered 310 extreme patterns and 395 extra roles. A first unrestricted width check failed. AE.1 gives the counterexample and corrected range. For all subsets of intervals of lengths 3 through 9, heights below the length, divisors, admissible multipliers modulo the divisor, phases and corrected widths, the image check added every eligible extra copy without clipping. It examined 356,528 configurations and 1,365,817 image triples including 205,434 with repeated sources and 21,218 distinct-source extreme triples. This checks the map, multiplicity, signs and partner distances. The screen accounting, price comparison and limits are written proofs. No formal verification of AE is claimed.
+
+### Checks for AA–AD on 23 December 2026
+
+The private sibling folder `../erdos142-repair-2026-12-23/` contains the inputs, programs, proof generators, logs, and both versions of this document. Use `REPRODUCE.md` and `SHA256SUMS` there. All indices in the finite examples are zero-based.
+
+* **Maps and counterexamples.** `contract.py` checked 45,045 two-copy unions on nonempty subsets of 12 sites at all positive shifts below 12. It assigned one source per image site, separated pure and mixed triples and checked both pair-screen corrections. In 3,702 contractions of 36 input sites it reconstructed 1,649,718 target progressions for $3\le k\le7$, checked positive areas by clipping the unit square and recovered both failed hypotheses in AB.1. It also tested 26,027 single-class cuts. The general length selection and the limits are written proofs.
+* **Fixed-price examples.** AnTT checked the common-deletion lower bounds at 49 and 50 and the five-term lower bound at 58 by explicit case splits and linear inequalities. A bit $z_x$ indicates deletion. A survival variable obeys $1\le l_E+\sum_{x\in E}z_x$ for the lower bound and $l_E\le1-z_x$ for each member for upper certificates. `lower.sh` checked 204 declarations with zero holes, replayed the standalone proof, and rejected nine strengthened claims. `recount.py` independently reconstructed 8,843 support entries across 98 heights with endpoints, integer divisibility and rational polygon areas. It recovered the price checks, the greedy failure, and all 16 full counts in AA.3.
+* **Price intervals.** For an actual count $e$ at size $m$ write $g_j$ for the minimum at size $j$. At $D=2$, (57) is equivalent to $2e+v(j-m)\le2\sqrt{e g_j}$ for every $j$. This gives a closed interval of prices by using smaller sizes for the lower endpoint and larger sizes for the upper. `cases.py` rounded each square root both ways at mesh $10^{-8}$ using integers. For each saved mask it sent the inner and outer bounds to `repairs.cpp`. That search assigns weight up to each remaining site's unused price to obtain a lower bound on a branch and retests the winning deletion. The test covers interior, nonfree sizes in the earlier tables, excluding $m=N$. For triples it uses the earlier 633 tied masks through 52. For $k=4,5,6,7$ it takes one saved minimizer per qualifying size through lengths 48, 58, 58, 62 respectively, giving 142, 87, 90, 32 masks.
+* **Strict crossings.** `critical.py` tests the whole price intervals using (127). The logarithm bounds sum 75 terms of $2\sum_{j\ge0}z^{2j+1}/(2j+1)$ with $z=(k-2)/k$, bounding the remaining terms by a geometric series. Intersections of two different deletion slopes are checked against the rational enclosure with denominators up to $m$ after scaling the weights to integers. The counts below are mask-height pairs. “Already” means no deletion is needed. “All” and “part” count previously expensive cases crossing the benchmark throughout or on a proper part of the allowed interval. “Never” means no crossing anywhere in it.
+
+| $k$ | Already below $e\log(k-1)$ | All | Part | Never |
+|---|---:|---:|---:|---:|
+| 3 | 23,467 | 30 | 3 | 124 |
+| 4 | 4,757 | 0 | 1 | 25 |
+| 5 | 3,583 | 4 | 4 | 33 |
+| 6 | 3,806 | 0 | 1 | 54 |
+| 7 | 1,416 | 0 | 5 | 135 |
+
+Of 37,448 cases, 48 require a deletion and permit a strict crossing at some price. Trying every prefix of maximum-weight-first with ties resolved in each of the two index directions attains the same crossing region in 47 of these. AA.2 is the exception. Repeating the comparison with $\Lambda_2 e$ gives three greedy discrepancies at $k=5,N=53,t=7,11,13$, all on the set omitting $4\bmod5$. Suppressing the otherwise unique first greedy choice and rerunning recovers a best crossing prefix in those three cases. A single such ban did not recover the particular three-site optimizer at 58.
+
+* **Affine deletion.** `phase.py` matched 23,330 exact counts including nonconsecutive position subsets through $k=9$ and 3,100 sampled arithmetic words. At the lower inward price for the triples, `stripe.py` certified six crossings by (128), two strictly beyond every independent rate on the same active sites. Retaining all signed triples instead gave 2,626 and 2,128 respectively. These are counts of successful certificates. The independent-rate comparison used rational subdivision of the cubic in Bernstein form. `twins.py` verified the complete finite example in AC.1, including the old-pair test and the profitable outside insertion.
+
+
+* **Independent interval search.** `interval.cpp` verified the minima by size through lengths 52, 48, 58, 58 and 62 for $k=3,4,5,6,7$, respectively. It checked each witness by shifted bit intersections. For the lower bounds it worked inwards from the two ends. For the remaining interval it combined the earlier minimum at each cardinality with already forced edges, one-site costs and the inequality $xy\ge x+y-1$ for two undetermined bits. It took the stronger of the one-site bound alone and the bound including pairs. Across 258 nontrivial lengths this visited 19,371,969,379 nodes. `negative.py` ran with the undefined-behavior sanitizer through 24 and rejected both a wrong count and a correctly counted but nonoptimal witness.
+* **Independent size audit.** `split.py` tested all 2,314 positive-count nonfull size choices for each exponent without computing a convex hull or taking a root. For each rejected size it found a single rational price at which both a smaller and a larger size violate (57). By monotonicity this rejects all prices. It verified the admitted sizes by clearing denominators. The counts were 681, 18 and zero for $D=2,3,4$, respectively.
+* **Cubic search.** `cube.py` used integer cube roots bracketed at mesh $10^{-10}$ on the scaled supporting line, and fourth roots to test $D=4$. It suffices to inspect the $D=2$ interior hull vertices. A supporting power with $D\ge2$ implies the quadratic one by N.2, and at a positive count the tangent is strictly below the supporting power at every different size. `allcube.cpp` then enumerated **all** tied masks of the cubic sizes in 57,848 search nodes, choosing the complement and bounding the next $r$ deletions by the sum of the $r$ largest remaining degrees. `dual.py` reconstructed the 462 expensive instances by rational polygon clipping. `pay.py` checked their weight assignments against the other word generator. `strong.py` verified the stronger logarithmic comparisons, including the minimum normalized certificates in AD.4. In the unscreened comparison, old and signed contributions on identical supports are added even when the enumeration produces both. The resulting 24 examples are listed in `entire.report`.
+* **Whole-interval arithmetic.** `lifts.py` reconstructed 151,481 old, 129,482 signed and 150,971 repeated-source progressions on 108 lifts and checked the coprimality counterexample. It checked both label tables for AC and independently reconstructed the six seven-term examples of AD.1. `holes.py` checked (138) in 102,400 mask-height-length combinations on eleven sites, including 18,750 with positive charge. `offset.py` recalculated all 51,757 successful witness costs among the 86,134 distinct (mask, height, endpoint price) tests for fully charged triples. Values censored at the logarithmic cutoff are not claimed to be exact minima. At the lower inward price the 23,624 heights split into 724 initially below, 15,246 crossings and 7,654 failures. For example a common deletion $\{8,9,11,12\}$ works at every odd height below 21 on $[0,20]\setminus\{10\}$ at the price $844582473/50000000$. This is again a finite logarithmic comparison.
+* **Formal scope.** With Rattle revision `3237c1496bb7566637d2bacf51c67d8c984d4e56`, the four uncached AnTT checks `lower.sh`, `proof.sh`, `pay.sh` and `lift.sh` admitted respectively 204, 278, 463 and 70 declarations with no holes. Standalone replays checked 613, 1,884, 1,389 and 1,257 items, respectively, of which 408, 611, 926 and 199 used native naturals. The scripts rejected 9, 16, 3 and 7 modified statements. The general checks include the two-copy accounting, carry inequalities, induction on the sums in (128), interchange of sums for (133) and the row aggregation for (137). Specific checks include the supporting inequalities by size given the tabulated minima, all 16 unscreened upper bounds in AA.3, all 462 cubic lower certificates and the six single-site repairs. The two kernel runs share the same new kernel. The independent evidence comes from the other counting and optimization methods. AnTT does not prove the search tables, program-to-theorem correspondence, real logarithms, selections, probabilistic existence or asymptotic results.
+
+### Checks for Q–Z on 23 December 2026
+
+The private sibling directory `../erdos142-connect-2026-12-23/` contains the before and after documents, programs, input tables, complete search results, standalone proof and logs. Verify `SHA256SUMS` there. With `ANTT` set to the local `rattle/antt` directory, `./run.sh` checks the proof, regenerates the price-one catalog from the saved free sets, checks the tables and runs smaller search instances under undefined-behavior checks. Run `./verify-all.sh` for the seven checks including `./run.sh` and the additional programs below. The separate, slower `./rebuild.sh` recomputes the four price-one searches, going beyond the examples rerun in the combined script.
+
+* **Proof scope.** With Rattle revision `3237c1496bb7566637d2bacf51c67d8c984d4e56`, AnTT checked 97 declarations with no rejected declarations and no holes. A fresh export replayed 1,357 items, 257 with native natural-number support. The export and the checker use the same kernel. All 61 deliberately changed statements were rejected at the relevant proof. The checks include the radix-9 induction, cleared carry identities, finite counting and packing implications, (99)'s accounting, the arithmetic implication from (100)–(101) to a slope estimate, and the modal increment bounds. They include the linear inequalities on every subset of $[8]$ and $[17]$ for triples, including the power bound at 17, as well as the four-term power calculation and repair implication at 17. The interval constraints are generated by enumerating equally spaced tuples. The interpretation of those constraints, the constructions, the probability laws, the Fourier and entropy arguments and the asymptotic deductions remain written proofs. There is no formal proof of N.12.
+* **Rows and lifts.** Separate calculations checked 14,460 row replications and 6,432 conditional residue tests, the latter in floating point. All 3,888 and 22,674,816 combinations of units, starting residues, middle residues and label triples at $R=9,81$ satisfied the carry and separation tests. For 320 integer images on both sides of the interval, a separate target enumeration checked 39,543 progressions of lengths three through six against the source conditions.
+* **Counterexamples and shifts.** Starting from the earlier 633 masks through 52 with verified rational $D=2$ witnesses, the tests covered all 249,402 centered quadratic maps at $a=1$, $p=5,7$, and 267,312 repair checks including saturated sites. Omitting the clipping term fails already at $N=7$, $B=\{0,1,3,4,6\}$, $v=2$, $p=5$, $f(i)$ the centered square. Only 0 and 6 remain, and the original triple $(0,3,6)$ was cross-row. For the 4,277 nonfree price-one optimizers, 427,700 maps at $p=5$ gave six distinct-image ties without clipping and with at least one old cross triple. These finite families do not sample asymptotic N.12 failures.
+* **One magnitude and compatibility.** The full-image identity (100) passed 6,144 tests on all subsets of $[9]$ for $k=3,4,5,6$ and $p=2,3,5$, plus 1,200 seeded tests. The sign check failed on $\{0,1,3\}$ when it included only the positive sign. Both signs passed, including 1,899 optimizer tests with clipping. The enlarged-row inequality passed 680 trials, 555 increasing the row size. The support check examined all missing, single and doubled patterns for $p=3,5,7,11$. The cyclic checks covered 22,140 vectors over three shift values at moduli 3, 5, 7 and 9. Direct enumeration of all 131,072 subsets at length 17 independently verified the displayed triple minima. The common-shift minima test on the 633 masks found strict gaps for three masks at $p=5$ and 22 at $p=7$.
+* **Exhaustive search.** The free ranks are inputs from the earlier N checks. Their witnesses were retested. The primary search lists 15,191 maximum sets of exact span at lengths through 128. A second implementation with explicit pair conflicts agrees through 100. An enumeration splitting by the first and last gaps agrees from 99 through 128. These checks use the same supplied free ranks. A separate direct scan through 35 uses no rank inputs or extension rule and agrees on all 699 exact-span price-one masks. At every length the reconstruction includes translations of shorter spans at equal rank and verifies exactly $3^s$ preimages for every resulting mask. Only completed lengths are used.
+* **Price and projection arithmetic.** AnTT also checked the cleared comparisons in (106)–(109), the finite price-loss implication for the 23-site example, induction multiplying an arbitrary number of descent inequalities, the rank-ratio and terminal score calculations for X, and the nonzero-determinant projection in Y. The analytic input, selection and limiting estimates in W–Y are written arguments. In particular the proof of the carry probabilities and the application to all but a vanishing fraction of heights have not been formalized.
+* **Height tests.** The unit-multiplier calculation for triples was tested in 2,560 subset and height combinations and 1,266 optimizer trials. A separate program integrated the continuous pattern weights exactly, compared 1,386 finite carry laws and recovered 780,178 target progressions from 146,107 image maps in 5,420 tests across $3\le k\le8$. For (113) there were 750 further trials, 1,158,486 target progressions and 2,979,960 checks of the projected third coordinate. These tests include negative sites and negative gaps. They do not estimate the sizes of asymptotic exceptional sets.
+* **Repair minima.** On the 633 triple masks the search minimized the finite objective for each $1\le t<N$. Of 23,624 trials, 3,540 strictly improved on no deletions, and 124 had minimum at least $7e/10$. Enumerating all $2^{23}$ subsets certified the seven masks in W.5. For those masks all 630,784 deletion and height choices were checked also by a separate count. At length 24 a direct scan over $2^{24}$ subsets checked the counterexample to omitting selection in X.2. The finite selection tests included 1,518 copying inequalities, 5,574 prefixes using a finite menu of prices, and 202,721 tests of the residue bound with no deletion or one deletion.
+* **Longer progressions.** At the earlier minimum-count tables for $k=4,5,6,7$, one saved minimizer per qualifying interior size with a rational $D=2$ witness gave respectively 142, 87, 90 and 32 masks. An exact integer branch-and-bound solver checked all 13,824 mask and height combinations. It pays a site price for deletion or a weight for each surviving support, subtracting the original progression count at the end. A separate Python checker on the same weighted instances verified a minimizing deletion and a lower bound by branching with residual edge weights limited by each available site's price. No cheaper deletion can exist in a branch if this allocated weight already meets its target. A slower search without the edge allocation bound finished $k=4,5,6$ and was stopped during $k=7$ once the independent lower bounds were available. The four-term example also passed direct enumeration of the original interval, all ordered quadruples of the mask and all its deletions at all 16 heights. The uniqueness check at length 17 uses exhaustive enumeration.
+
+
+* **Two further AnTT runs.** Run `./wide.sh` to generate the 23- and 24-site proofs. It checks 20 declarations including the implications $9g\ge4(j-9)_+^2$ and $9g\ge5(j-10)_+^2$ respectively from the full triple constraints on the $j$ selected sites, with $g$ the sum of edge variables. There are 121 and 132 such variables. Giving each triple the indicator that all its sites are present supplies the intended interpretation. The standalone replay passed 62 items, 40 using native naturals. Both attempts to add one to the required lower bounds were rejected. Run `./grid.sh` for six declarations covering the cleared window comparison, start count, affine grid identity, separation and two-term inclusion-exclusion arithmetic. Its standalone replay passed 1,065 items, 70 using native naturals. All six deliberate changes were rejected. These are separate generated libraries using the same kernel, with overlapping dependencies. Neither run formalizes the counting interpretation, existence of the prime sets or the asymptotic argument.
+* **Finite checks of Y.5–6.** Run `python3 grids.py`. This checked 33,792 window cases, 11,088 rational price comparisons and the failure without boundary terms. In 51 of the 66 window systems some edge attained the multiplicity bound. A separate check covered 791 grids with 1,989,120 indices, including 657 grids where at least one listed prime divided the spacing. For the third coordinate there were 408 trials with 401 completed words and 208 negative slopes. The scripts use deterministic inputs or fixed seeds.
+
+* **Optimality, uniqueness and repair minima at four terms.** In `./unique.sh`, 36 declarations passed. The standalone replay checked 109 items, 72 with native naturals. For the 17-site interval the proof bounds 18 times the doubled score plus the number of sites differing from $B$ by $18\cdot23$. A separate check attains the score. For each height the proof bounds every deletion from below using the support inequalities and attains the same value with a displayed deletion, in units of one eighth. The 35 strengthened statements tested were all rejected. The construction of the constraints from the ordinary edges and signed quadruples is in Python. The two enumerations of supports are described in the longer-progressions check.
+* **Composite moduli.** In `./refine.sh` AnTT checked eight declarations on the descent budget, the two sides of the variation distance, selected mass, union size and score loss. Replay checked 1,069 items, 73 with native naturals. All seven changed statements tested were rejected. The entropy argument, analytic estimates and limiting conclusion remain written proofs. The independent finite check `python3 refinement.py` ran 1,266 selections over the 633 masks and verified 56,970 selected mass bounds, 18,990 trimming tests, 56,970 extra modulus pairs including 18,990 with a nontrivial proper common divisor, and 1,000 moment estimates. The mass comparisons are exact. Entropies and moments use floating point. Twenty multiples of three exhibited the repeated bias of Z.3.
+* **Reading the certificates back.** Run `python3 readback.py` to inspect the actual constraint lists in the main proof and the two regenerated sources for the larger triples and four-term example. The check compared 2,885 occurrences of ordinary edge constraints with direct step loops. It also compared 178 weighted support entries, including the ordinary edges, with the separate integration of the carry law. It checked the displayed witnesses site by site. Both a changed right side and a replaced progression were detected. This guards the translation to the proof inputs with an additional program outside AnTT.
+
+### Checks for O and P on 22 December 2026
+
+**Archive.** The private sibling `../erdos142-exchange-2026-12-22/` has the before and after files, proof source, standalone proof, search inputs, completed rows, programs and logs. Run `ANTT=/absolute/path/to/rattle/antt ./run.sh` there with the same revision and prerequisites as for N. Use `./rebuild.sh` for the expensive enumerations. The 43 previously listed checksums for N passed and the previous verification script regenerated the same standalone proof. These are checks of the saved inputs and reductions. They cannot certify an all-length conclusion.
+
+- **Formal scope.** AnTT admitted 65 declarations with no holes. The standalone replay checked 1,264 items, 206 using native natural numbers. All 38 changed statements failed in the intended declarations. The checks cover the local cut arithmetic, power comparison including clipping, threshold identities, repair bookkeeping, finite inequalities for the 10- and 12-site examples, charge sums and stage bounds, deletion probability arithmetic, the power chord and mixed counts in P.4, the incidence and parity arithmetic in P.6, the higher threshold and geometric step in P.7, and the sparse slope accounting in (86) given the inputs. The real analysis, enumeration algorithms, selection and charging rules on actual sets, probability arguments, asymptotic counting and matching construction are written proofs or separate computations. The replay uses the same kernel.
+- **Coverage of the optimizer search.** For triples, take every nonfree, nonfull size that strictly beats the other sizes on some open price interval. Retain every minimizing set at that size. At sizes with positive minimum, a minimizer using only a consecutive run of its own size $m<N$ cannot win. Removing a middle site from $[m+1]$ destroys more than $\lfloor m/2\rfloor$, the increase in count over $[m]$. Every other minimum still wins strictly at its own span. The search fixes the endpoints and recovers all translations for longer lengths with unchanged minimum. It prunes using the N minimum table for the remaining interval and the cheapest costs from two already selected sites. Those two types of edges are disjoint. Direct subset enumeration with both endpoints present agreed on all 1,645 span records through 39. Both searches use the same saved table to identify target sizes. Neither includes all ties at isolated linear prices.
+- **Real comparisons.** Through length 52 there are 605 such length and size choices, 4,212 sets and 247,949 distinct unordered pairs within choices. Exact elimination gave a negative real direction for 80,130 pairs. Among 483 pairs with a quadratic support there was no negative direction for the uncorrected $Q$. Of these, 16 have no supporting price satisfying $v|V|\le4e$. Within the remaining price intervals the strengthened real comparison fails everywhere for 34 pairs, fails on part of the interval for 4, and holds throughout for 429. For this test solve $Mz=s$ for the matrix of $Q$. When $M$ is positive semidefinite and a solution exists, Cauchy–Schwarz gives the exact threshold $v^2\le e/(s^Tz)$, attained by testing $z$. A null direction nonorthogonal to $s$ would preclude any positive price. The calculation uses rational elimination, a second matrix check at the threshold, and enclosing rational intervals for the roots in (57). No paired choice tested here admits $D=3$. This also excludes higher powers on those pairs since $(1+x/D)_+^D$ is nondecreasing in $D$ for fixed real $x$ by differentiating on the positive branch. It gives no exclusion for single optimizers or lengths beyond the table.
+- **Exchange tests.** Through 48, direct recounts of both outputs agreed with the incremental signed cut for 13,883,668,258 binary choices on 39,767 pairs, counting complements once. The quadratic comparison was checked at a certified price in the applicable range on 34,727 cuts. There were 16,000 separate threshold tests. The two prices in the 23-site example were independently checked on 8,388,608 subsets.
+- **Charge and model tests.** On all nonempty subfamilies of the ordinary edges and every target set at $(N,k)=(9,3),(11,4),(12,5),(14,6)$, 251,635,200 paths passed the charge checks with small varying thresholds and uncharged fallback decisions. This tests the local counting rule independently of existence of a power contact. Exact deletion probabilities at $N=12,v=3$ were checked for 362 targets with slack at most one, over 5,262 nonterminal states. For P.4 the matching construction was checked over all subsets of the two mixed parts at $M=4,6,8$. The size bounds were minimized over core sizes and checked at every cardinality for $(M,D,v)=(12,2,2),(1024,8,8)$. These last examples are abstract systems only.
+
+- **Linear mask check.** In P.6 all linear functionals on the chosen label spaces were checked at $N=19,79,319,1279$, including the zero functional. At the largest size all 817,281 pair frequencies and 43,691 edges were checked across 2,048 masks. The block inequality also passed over all subsets at $M=2,4,8$.
+- **Moment check.** Uniform even-parity bit vectors gave 399 matching centered moments and seven failures at the first unsupported full-degree moment. The exact dyadic inequalities passed 4,125 terms. These finite checks are separate from the written moment estimate.
+- **Sparse example.** The cyclic assignment and (86) were tested on 11,505 matching groups and 1,603,952 size choices. The large-subset estimate for the ordinary interval uses the cited theorem and is not formalized. The span search reached its time limit during length 53. Only rows through 52 were retained.
+
+### Checks for N on 22 December 2026
+
+**Local evidence.** The sibling folder `../erdos142-price-2026-12-22/` contains the sources, complete rows used, witnesses, rational certificates, formal proof and logs. Run `ANTT=/absolute/path/to/rattle/antt ./run.sh` there with Rattle revision `3237c1496bb7566637d2bacf51c67d8c984d4e56`, Python 3.11 or newer and Apple Clang. This checks the saved tables and regenerates the formal proof. The optional `./rebuild.sh` recomputes the expensive exhaustive searches. The table checks by themselves certify the exhibited sets and the comparisons, while the minimum and rank upper bounds rely on the search algorithms.
+
+- **Formal scope.** AnTT accepted 56 declarations without holes. The standalone proof replayed 1,240 items with the same new kernel and native naturals. The uncached report with advice disabled recorded zero assumptions and 582 items with native answers. The separate proved kernel requires Linux and did not run in this macOS build. All 51 targeted changes failed inside the intended proofs. A rerun from the saved folder reproduced the standalone proof byte for byte. The statements cover arithmetic with cleared denominators, supporting powers in both directions at rational test points, the endpoint and insertion estimates, the triple survival inequality, threshold and packing comparisons, the central pair calculation, the stride and path sums, sampling arithmetic, digit separation and the four small score bounds in N.7. The real maximization, asymptotic arguments, geometric and combinatorial counting steps and search programs remain outside the formal proof.
+- **Progression minima.** For $k=3,4,5,6,7$ respectively the completed ranges end at $N=54,48,58,58,62$. These are 8,316 size cells. Any strict improvement over the previous length needs both endpoints. The recursion charges completed edges, the minimum internal count on the undecided suffix and the cheapest forced costs for its chosen sites. Those edge classes are disjoint. Independent bit shifts over all masks through length 35 agreed on all 3,325 common cells. Every one of 2,384 interior nonfree cells strictly reversed (66) at $D=k$. This limited pattern at $k=3$ fails by length 81.
+- **Ranks and propagation.** Two searches using different representations of past sites and future conflicts agreed through length 142. Two further implementations agreed through 128. All reported witnesses passed a direct progression check. For an increase both endpoints are necessary, and a remaining interval cannot contribute more sites than its shorter rank. The searches use small-mask tables for additional pruning. One implementation finished 143, where the other timed out. Only their common range is used. A sample rebuild with undefined-behavior checks (`sample.sh`) reproduced all five minimum-count tables through 35, all four ranks through 118 and the direct scan through 28. For (68) every set through length 18 was tested against the parity bounds. The propagated lower bounds strictly reverse (66) at $D=4$ through 130 and $D=5$ through 142. At $D=4,N=131,m=73$ the lower bound 123 is inconclusive. The much larger $D=24$ range in N.9 uses (69)–(70) and exact rational endpoint checks.
+- **Anchors and examples.** Testing (63) at $a=r,r+1/3,r+2/3$ and $D=2,3,4,5,8,13,24$ gave 5,478 minimizing size cases including ties, of which 550 were interior. Each beat all other sizes strictly at its own derived price. The verifier also checked 4,662,516 central pair inequalities and 73,710 instances of the product identity (74).
+- **Fractional and integral checks.** For each nonfree interior size winning on an open price interval, take one minimizing set and test the two endpoints and midpoint. Among 5,568 such cases the two-price bound in N.7 exceeded the best uniform packing in 277. SciPy proposed scaled primal and dual solutions. Integer checks verified both sides, the required lower bound and width at most $10^{-5}$ in all cases. A second checker (`audit.py`) recomputed the price intervals against every size, reconstructed the edges by endpoint pairs and verified every integer certificate independently of the hull and LP routines. The objectives agreed exactly in 2,412. The separate exhaustive check of (72) covered 47,963 maximal collections for $3\le N\le10$, $3\le k\le\min(7,N)$, nonempty induced edge sets and caps from one through the induced maximum degree. The stronger coefficient failed 1,233 times.
+- **Limits.** Only completed lengths enter these claims. The computations do not verify A1. The long-range result is conditional on the stated finite rank checks. The lower-price obstruction in N.12 still needs a new argument.
+
+### Checks for M on 22 December 2026
+
+Private sibling `../erdos142-joint-2026-12-22/` contains the before and after versions, AnTT source, standalone core proof, Python checks, negative tests, verification log and checksums. Set `ANTT` to Rattle's `antt` directory at revision `3237c1496bb7566637d2bacf51c67d8c984d4e56` with the executables built, then run `./run.sh`. Python uses the standard library.
+
+- **Formal scope.** AnTT accepted 73 declarations with zero holes. The standalone replay checked 1,266 items with the same new kernel and native naturals. A fresh run from the saved folder reproduced the standalone proof byte for byte and all the finite totals. All 65 deliberately altered tests failed in the targeted proofs. The checks include the finite indicator inequalities in M.5, the uniqueness and rank bounds on 21 sites, incidence sums, cut and path arithmetic, scaled volume and packing implications, the lower bound in (50) given its two counts, and the arithmetic underlying (51)–(53). The network construction, integration over radii, matching argument, combinatorial packing, digit construction and asymptotic conclusions remain written proofs. The replay shares the kernel and is separate from the Python enumeration.
+- **Exact examples.** Python checked the score inequalities on 132,608 subsets across 9, 10 and 17 sites. The 17-site AnTT upper bound needs just 44 of the 64 progressions. On 21 sites Python enumerated all 2,097,152 subsets and compared the AnTT conditions with 100 full triples, 80 residual constraints and all 300 oriented blocking implications. It verified both lower witnesses.
+- **Graph and interval checks.** Exact rational path programs with primal and dual checks were tested on 2,124 graphs including forced singletons. Among these, 109 had an odd cycle on the half sites with zero path cost and eight had a strict gap between the path relaxation and the minimum double charge. An independent walk test on 59,808 systems of at most five sites found 23,809 with contradictory implications, checked them against all assignments and extracted 217,496 simple odd cycles. The ball implementation uses rational radii and prices, with floating point only for the logarithmic comparison.
+- **Optimizer scope.** For $5\le N\le11$, $k=3,4,5$ and test prices $2,3,4,6$, the search covered 257 maximizing sets including ties, 1,279 choices including the exterior, and 6,479 maximizing anchors. It exhausted pair selections on 6,439 of those anchors, testing 11,092 graphs with repetitions. Forty anchors exceeded the seven-site or 160-choice limits. A separate check of the cut and repair inequalities used 2,752 selections and 7,401 repairs. Both costs in (46) were positive on 244 selections. The mixed calculation included an extra $[12]$ example with negative $\sigma$, checked 13,206 instances of the endpoint estimate, 2,186 deletion expectations and 11,410 covers on a thirds grid at $N=5$.
+- **Arithmetic models.** Direct interval arithmetic recovered all triples in the eight tests of (50). For $t=6,H=64$ the three cases $s=2,4,6$ had identical endpoint graphs and 131,072 triples each, with extra deletion prices $512,128,32$. The program built 64 families with $16,4,1$ disjoint cliques per family respectively. These are construction tests, with parameters chosen for finite verification. They do not establish optimizer status.
+- **Corrections during verification.** An exploratory subset loop dropped submasks. The corrected loop agreed with a Cartesian-product enumeration on all 2,047 masks through ten sites. Forced singletons must cost one. A half-cost treatment was corrected before the final graph tests. AnTT rejected a rounding inequality missing binary bounds. The corrected version and both weight choices on $K_4$ are covered in the saved checks.
+
+### Checks for L on 22 December 2026
+
+The private sibling folder `../erdos142-incidence-2026-12-22/` contains the two document versions, `src/Incidence.antt`, the standalone core proof, the finite Python and C++ checks, mutation tests, `verification.txt` and SHA-256 checksums. Use the `ANTT` path and Rattle revision specified under I and run `./run.sh` with Python 3 and a C++17 compiler.
+
+- **AnTT.** The module checked 45 declarations with zero holes, including the indicator inequalities $3|Y|\le21+e_4(Y)$ in $[9]$ and $2|Y|\le11+e_3(Y)$ in $[10]$. Python independently compared the encoded edge lists to all increasing tuples. The standalone core replay checked 1,182 items using the same new kernel and native naturals. A fresh run from the saved folder reproduced the standalone proof byte for byte, the finite totals and the first-price table. All 40 final negative tests failed in their intended proofs. A preliminary signed-digit formula counted the top case twice. AnTT rejected it at digit 4. The corrected expression was independently checked on all five digits.
+- **Scope.** Formal checks include finite sums and incidence charging, product and conditional probability arithmetic under its inputs, the cover budget identity, opposite threshold arithmetic, the rank bound given the per-site deletion counts and freeness bounds, the residual inequalities, four-site counts and base-5 lifting identities. The sample existence proof, graph construction and odd-cycle argument, geometric realization, mask packing and asymptotics are written mathematics. The kernel replay is not an independent second kernel. No formal proof of A1 is claimed.
+- **Finite rank checks.** Python verified the two examples on 1,536 subsets. A C++ search through $N=23$ and $3\le k\le\min(7,N)$ found eight cases where all optimizers immediately above the first price giving excess have internal free rank below the interval rank. The table is `contact.txt`. At $5\le N\le12$, $k=3,4,5$ and test prices $1,2,3,4,5,8$, Python examined 598 optimizer cases, 4,186 covers including 2,541 with outside points, and 334,880 discrete thresholds. It also checked 3,588 runs of (41), including 721 positive residual matchings. Simple graph tests up to six vertices covered 33,864 graphs on three through six vertices.
+- **Sampling and construction checks.** Tests covered 4,889 finite-field tuples with 6,744 oriented separation checks on the independent ones. In five small optimizer systems 20,560 lists recovered all 70 required oriented incidences after repeated rounds. There were 118 ambiguous reports, excluded from the recovery. These tests use small field and list sizes, not the asymptotic parameters. Five digit examples gave exactly 7,648 ordinary edges on 1,872 sites in total. A smaller example at test price 3 gave rank 18 against fractional prediction 20 by enumerating all 65,536 choices on its endpoint side. Signed-sum checks covered 335,922 combinations. Of 6,000 triples of translated patterns, 2,196 passed the free and disjoint hypotheses. The checks verified expansion on those cases and found the mixed-spacing failure in L.5.
+
+### Checks for K on 22 December 2026
+
+The private sibling folder `../erdos142-stars-2026-12-22/` contains the two document versions, `src/Stars.antt`, the standalone replay, independent finite tests, negative tests, `verification.txt` and SHA-256 checksums. Set `ANTT` as for I and run `./run.sh` there.
+
+- **AnTT scope.** The module checked 47 declarations with zero holes. The standalone proof replayed 1,198 items using the same new kernel with native naturals. A second run from the saved folder produced a byte-identical standalone proof and matching finite test totals. All 38 final proof mutations failed at their intended declarations. In a preliminary test the signed digit range also accepted the fourth value, as it should since $2(1)-0=2$. The final statement includes that value and the next enlargement failed.
+- **What was verified.** The formal work covers integer arithmetic with denominators cleared, finite sums, insertion and deletion inequalities, the tally of sampling losses given the bounds, capped incidence accounting, transfer of the score and signed errors, digit and congruence identities, and the pair estimate given its input errors. The identification of the edges, probabilistic estimates, existence of samples and large constructions, and asymptotic implications remain written proofs. The replay is not a second implementation of AnTT.
+- **Independent enumeration.** Python checked 591 original maximizers including ties at $5\le N\le13$, $k=3,4,5$ and test prices $1,2,3,5,9$. In 170 cases the score exceeded the free rank. In 26 the price cutoff was attained both inside and outside. Further checks covered 56,250 conditional price tables, 180,792 two-color cases, 400 capped allocations with 214 positive removals, and 13,282 outcomes of 782 weighted systems. Increasing the guaranteed trimming gain from one to two times the removed mass failed. One example in units of $1/64$ has $k=3,H=1,M=816,Z=448,W=1352,E(z)=256$, giving gain $728<736$ in those units.
+- **Pair and construction checks.** Exact integer probability sums for (37) covered 148,554 color assignments on 60 chosen optimizers, $5\le N\le9$, $k=3,4,5$, test prices $1,2,4,7$ and color probability $1/500$. The raw incidence expectation strictly exceeded the surviving hit expectation in 32 cases. At $N=5,k=3$, price 4, the two numerators were $3{,}000{,}000$ and $2{,}992{,}001$ over $500^5$. The digit checks covered 349,524 pairs and 110,739 representations over 29,523 signed words. There were 642,660 residue tests. In 300 small two-column trials the direct ordinary-edge count agreed with the pair construction on 954 votes, missing all 75 protected sites. Only 511 of the 700 other sites received a vote across those trials. These trials test the maps and exclusions, not the large-scale coverage claim or the asymptotic price.
+
+### Checks for J on 22 December 2026
+
+The separate evidence folder is `../erdos142-excess-2026-12-22/`. It contains the two document versions, `src/Excess.antt`, a standalone replay, independent test programs, negative tests, `verification.txt` and SHA-256 checksums. To rerun, use the same Rattle revision and `ANTT` setting as for I, then run `./run.sh` inside this folder.
+
+- **AnTT.** The new module checked 40 declarations with zero holes. The standalone replay checked 1,173 items with the same new kernel and native naturals. All 35 final targeted mutations failed in their intended declarations. In a preliminary check the exchange argument still passed after restricting an assumption to strict inequality. Equality is covered by the exterior score bound, so the final statement uses the weaker hypothesis and tests a further one-unit change.
+- **Scope.** The formal statements cover finite sums and charge budgets, the ordinary-count and shortfall algebra, the quotient bound, averaging constants after arithmetic inputs, exceptional-period estimates, block and pattern charges, and the edited score comparison with cleared denominators. The identification and counting of progressions, Möbius inversion, probabilistic choices, simultaneous concentration, and asymptotic conclusions are written arguments. Neither A1 nor the entire construction is formalized.
+- **Independent checks.** Python enumerated 1,844,388 collision-free cuts across 936 optimizer and price cases, including 469 strict score excesses. It checked the stronger multiplier inequality on 1,228,452 triple cuts. The ranges were $5\le N\le16$, $k=3,4,5$ with eligible periods and prices $1,2,3,4,7,11,100$, plus $N=20,k=3$ at $1,2,3,4,5,7,9$. These are test prices. With all eligible periods in each case, (29) never improved on $m-r$ at a strict excess. Direct comparison of the unit sum and its product expression covered the 2,047 odd orders from 3 to 4,095. There were 13,362 step tests and 420 direct enumerations over all lifts. The three small optimizer examples in J.2–J.3 were checked against exact ranks.
+- **Construction checks.** The programs also tested the two-color pattern on 24,552 mixed wraps and 65,022 candidate completions, checked 5,032 affine maps, 460,800 block inequalities and 118,543 finite exchange cases, and tested patterns from small maximum sets at $k=3,4,5$. The finite examples test the geometry and arithmetic only. No second kernel or independent outside review is claimed.
+
+### Checks for I on 22 December 2026
+
+The private sibling folder `../erdos142-evidence-2026-12-22/` contains the before and after documents, `src/Orbit.antt`, the standalone proof, independent finite tests, mutation tests, `run.sh`, `verification.txt` and SHA-256 checksums. It is separate from the 21 December archive. To reproduce the checks, set `ANTT` to the absolute path of a built `rattle/antt` checkout at revision `3237c1496bb7566637d2bacf51c67d8c984d4e56` and run `./run.sh` in the evidence folder.
+
+- **Formal scope.** AnTT checked 24 declarations with zero holes. The standalone replay accepted 1,127 items using the same new kernel and native naturals. All 14 targeted edits failed at the intended proof. The macOS run did not use the separate Linux kernel. The statements cover arithmetic consequences of the count and score hypotheses, period uniqueness in the two possible ranges, the parity replacement, digit arithmetic, squared-error summation and the deletion and packing inequalities. Rational prices are encoded after clearing denominators. The affine counting bijections, choice of maximal families, contact at a real price, probabilistic construction, distinctness of charged triples and limit arguments are written proofs.
+- **Separate enumeration.** For $5\le N\le13$, $k=3,4,5$ and primes $N\le p<N+8$ with $p>k$, Python compared preimages under all affine maps with modular counts in 144,832 cases. It tested 694,128 optimizer cuts across six prices and 212 packing orders, 72 with saturated sites. For shorter periods through $N=16$ it checked 63,328 residue sets, 1,888 direct translation comparisons and 39 packing cases, four at composite periods. The independent parity check covered 209,627 endpoint and partner assignments at odd moduli through 35. A seeded test of the four blocks used a maximum free seed in $[13]$, 3,360 maps with clipping and deletions, and checked 19,639 distinct-within-map replacements. These tests cover finite instances of the mechanism. They cannot certify the asymptotic example or A1.
+
+### What was checked
+
+| Record | Coverage | Limits |
+|---|---|---|
+| Lean | Finite cut and crossing lemmas, score-to-quadratic comparison, fixed-excess reduction and selected arithmetic statements. | The missing liminf in A1, the complete estimator algorithm and analytic iteration are outside those results. |
+| AnTT up to the original-dilation work | The whole-library log reports 722 declarations with no holes, 36 standalone replays and 283 rejected mutations. | The replays use the same kernel and native naturals. The real interpretation of interval names and several matching, selection and limit arguments are written separately. |
+| AnTT for D4–D5 | The later 16-module project reports 263 declarations, including 76 reused ones, with zero holes. Both kernels accepted the 1,619-item proof with native naturals. All 29 targeted mutations were rejected. | The finite failed-list theorem and cancellation are covered. The asymptotic deductions and the value of $W$ remain separate. The project totals overlap. |
+| Exhaustive examples | Small ranks, signs, rounding, endpoint failures, host examples and subset tests check precise finite claims. | A finite search cannot supply the missing quantifier over all sufficiently large lengths. |
+
+The table above reports earlier runs. The original consolidation checked the source references and the archived tree. It did not rerun the mathematical proof suites. The detailed logs are `antt19/verification-722.txt`, `carry21/direct/verification.txt`, `inverse21/verification.txt` and `inverse21/VERIFY.md`. Use `docs/audits/REVIEW_21.md` for the 21 papers and `research/continuation/PROOF_DEPENDENCIES.md` for their later extensions.
+
+### How to continue
+
+For each new result, update the appropriate section of this file with its exact hypotheses, conclusion, proof or evidence, limits and the next step it permits. Keep a counterexample beside the inference it blocks. Mark superseded statements with the correction. Preserve any original proof and verification artifacts in a dated snapshot.
+
+Before combining results, check the same $k$, interval, prime or stride, dilation, optimizer, permitted deletions, and error scale. Distinguish one chosen near-maximum set from every such set. Check whether two assertions hold simultaneously or only after different selections. Stop a repeated approach unless it changes an assumption, improves the necessary rate, or resolves a missing implication.
+
+| If the next result establishes… | Then use it here |
+|---|---|
+| A cheap cover in (39) on an exceptional sequence | Use (43) or (51). For M.8 check the mixed surplus in (52), keep full progression supports and distinguish marked from unmarked labels. |
+| An exchange on the copies of O.4 | Compare the **same** exchange with (79). Track the degree cap, the removed boundary and common sites, and the actual imbalance. |
+| A proposal for (118) | For triples first apply (125) to pairs $t,2t$ and (142) to each orientation even when the double is outside the grid. Check (132) at the AB.2 selection and (137) at the actual divisors of each height. Compare with (134) before inferring a cheap repair from the old edges or small-modulus histograms alone. |
+| A repair at many heights | Check (118) and (123) for the eligible heights and removable residue classes. Check (108) including its old-pair exclusion. Use the same price, length and optimizer in (112). Count the score lost after the repair, including the credit for removed ordinary edges. |
+| A new height test for triples | For (102) count both signs. Check the same deleted set against (102b) and verify the scale in T.2. |
+| A proposed set of row shifts | Recover the single vector in (103). Include the formerly empty classes required by (104) and the actual clipping cost. |
+| A proposed bound on signed defects | Use (92)–(94) with the actual spacing and signed quotient on the same set. Keep the multiplier and unit quantifiers. |
+| A proposed sampling argument at N.12 | For near optimizers use (80). For random restrictions check the independence order and host error in (84)–(85). P.6 rules out pairwise independence alone. |
+| A competing set with too few progressions at a different size | Use (57) with the same selected optimizer, price and length. A first-contact optimizer from E need not satisfy (57). |
+| A cover and exterior set for (39) | Check all mixed edges. Verify that the price excess, threshold cost and graph repair together are at most $o(m)$ for the same choices. |
+| A structural restriction on residual matchings in (41) | Retain the original length and price. A maximal disjoint family need not be induced. |
+| An improvement of (29) or (32) at a genuine optimizer | Verify the coefficient $2^k\eta$ in A1. Check (31) and identify exactly which ordinary edges excluded by J.5 the proof has to use. |
+| A sufficiently small density gain on a subsequence with persistent excess | Apply B1–B2, then A1–A3. |
+| Joint row samples with the C3 errors on typical primes | Deduce small $P$. Still bound $y-s$ and find the contradiction beyond C1. |
+| A universal lower bound for the original $W_p(A,q)$ | Check whether it excludes C2. An independent argument is required for all joint samples. |
+| An enlargement of a near-maximum row | Verify that the enlarged free set stays in the allowed interval and the gain exceeds the deficit plus boundary and cleanup losses. |
+| A matching gap or small template library | Supply the missing link from the actual exceptional sequence with the required rank, edit and cut hypotheses. |
+
+### Local snapshot
+
+The source inventory covered 102,192 regular files, 8,144 directories below the root and 22 symbolic links, including Git metadata, local work, dependencies, earlier runs, render outputs, histories and duplicate snapshots. This document consolidates findings relevant to #142. The archive preserves the complete earlier material, including the superseded claims, separate group paper, raw evidence and the original handoff.
+
+The project uses a local one-file sparse checkout. The starting revision was `a7b1ae9a85961b61388ea6e60ca9bef9df2559fd`. Original local edits and untracked research are also in the Git stash labeled `Erdos 142 before the one-file view, 21 December 2026`. The archive retains ignored files and original permissions. Keep it private.
+
+**Read a proof without restoring the tree.** In this repository the command below reads D4 from the local stash snapshot. For the other sources, use the same prefix ending in `^3` for originally untracked notes, the hash without that suffix for the three edited root documents, or the starting revision for unchanged tracked files.
+
+    git show 'a28175b20cdf4db27e2c4a8a1bbed08b29ba16a9^3:research/continuation/inverse21/README.md'
+
+The one-file view is local. The compressed snapshot preserves all sources independently of the stash.
+
+**Exact recovery.** From the project root, the following commands verify the archive and extract it into a new, private sibling directory. They leave this working document in place. The archive has its own original Git history and working state.
+
+```sh
+(
+  set -euo pipefail
+  umask 077
+  cd ../erdos142-archive-2026-12-21
+  shasum -a 256 -c SHA256SUMS
+  destination=$(mktemp -d ../erdos142-restored-XXXXXX)
+  zstd -dc original.tar.zst | tar -xpf - -C "$destination"
+  printf '%s\n' "$destination"
+)
+```
+
+The original root handoff is `NEXT_AUTONOMOUS_ACTION.md`. The predecessor map is `research/continuation/PROOF_MAP.md`. The snapshot was test-extracted and compared by path, type, permission bits, file size, SHA-256 digest and symbolic-link target. For mathematical use, start with this document and consult the original derivations only where needed.

@@ -1,0 +1,664 @@
+from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌*◌, ◌<◌, ◌≤◌, ◌-◌, ◌^◌
+from std.Path use ap, ◌≡◌
+from native.Nat use mul-le-mul_right, mul-pos, pow-le-pow_left, one-le-pow, le_of_mul-le-mul_left, pow-suc, pow-zero
+
+abbrev pub gap : ℕ → ℕ → ℕ
+gap x y = (x - y) + (y - x)
+abbrev pub mono : ℕ → ℕ → ℕ → ℕ
+mono x y z = 1 - (gap x y + gap y z)
+
+pub bit : (x : ℕ) → x ≤ 1 → gap 1 x + x ≡ 1
+bit x h = omega
+
+pub triangle : (x y z : ℕ) →
+   x ≤ 1 → y ≤ 1 → z ≤ 1 →
+   2 * mono x y z + gap x y + gap x z + gap y z ≡ 2
+triangle x y z a b c = omega
+
+pub flipBit : (x y : ℕ) → x ≤ 1 → y ≤ 1 → gap x y ≤ 1
+flipBit x y a b = omega
+
+-- Each selected pair is either a same-layer pair or a crossing pair.
+-- Flip flags u and v control whether its cut status changes.
+pub flipSame : (x y u v : ℕ) →
+    x ≤ 1 → y ≤ 1 → u ≤ 1 → v ≤ 1 → x ≡ y →
+    gap (gap x u) (gap y v) ≡ gap u v
+flipSame x y u v a b c d h = omega
+
+pub flipCross : (x y u v : ℕ) →
+    x ≤ 1 → y ≤ 1 → u ≤ 1 → v ≤ 1 → x + y ≡ 1 →
+    gap (gap x u) (gap y v) + gap u v ≡ 1
+flipCross x y u v a b c d h = omega
+
+pub pair : (x y : ℕ) → x ≤ 1 → y ≤ 1 →
+   2 * (1 - gap x y) + 2 * gap x y ≡ 2
+pair x y a b = omega (flipBit x y a b)
+
+-- The total number of triples after recombination is bound to
+-- an integer constant by the unsigned cut weight.
+pub exchange : (I old current oldCut newCut plus minus : ℕ) →
+   2 * old + oldCut ≡ I → 2 * current + newCut ≡ I →
+   oldCut + minus ≡ newCut + plus →
+   2 * current + minus ≡ 2 * old + plus
+exchange I old current oldCut newCut plus minus before after change = omega
+
+pub sameSizeTotal : (x y m a b : ℕ) →
+   x + a ≡ m + b → y + b ≡ m + a → x + y ≡ 2 * m
+sameSizeTotal x y m a b first second = omega
+
+pub twoCosts : (m x y e f g p q : ℕ) →
+   x + y ≡ 2 * m → p * x + q * e ≤ p * m + q * f →
+   p * y + q * e ≤ p * m + q * g → 0 < q → 2 * e ≤ f + g
+twoCosts m x y e f g p q sizes lo hi pos =
+    let h : q * (2 * e) ≤ q * (f + g) =
+        omega (ap (λ t. p * t) sizes)
+    in le_of_mul-le-mul_left h pos
+
+pub cut : (e f g plus minus : ℕ) →
+    2 * e ≤ f + g →
+    2 * (f + g) + minus ≡ 4 * e + plus → minus ≤ plus
+cut e f g plus minus scores count = omega
+
+
+-- A clipped second difference. X is the anchor distance and u the
+-- size imbalance, both times a common denominator. Y=(X-u)_+.
+pub clipping : (n X u : ℕ) →
+   ((X - u) ^ suc n) * X ≡ ((X - u) ^ suc n) * ((X - u) + u)
+clipping n X u =
+   let a : u ≤ X → ((X - u) ^ suc n) * X ≡ ((X - u) ^ suc n) * ((X - u) + u) =
+     λ h. let eq : X ≡ X - u + u = omega
+          in ap (λ z. ((X - u) ^ suc n) * z) eq
+   in let b : X ≤ u → ((X - u) ^ suc n) * X ≡ ((X - u) ^ suc n) * ((X - u) + u) =
+     λ h. let zeroY : X - u ≡ 0 = omega
+          in let prod : ((X - u) ^ suc n) ≡ 0 =
+                omega (pow-suc (X - u) n,ap (λ z. z * ((X - u) ^ n)) zeroY)
+          in omega (ap (λ z. z * X) prod,ap (λ z. z * (X - u + u)) prod)
+   in grind (a,b)
+
+pub second : (x : ℕ) → x ^ 2 ≡ x * x
+second x = omega (pow-suc x 1,ap (λ v. x * v) (pow-suc x zero),ap (λ v. x * x * v) (pow-zero x))
+
+pub squareClip : (X u : ℕ) →
+    4 * X * u + ((X - u) ^ 2) ≤ ((X + u) ^ 2)
+squareClip X u =
+    let eq : X + (u - X) ≡ u + (X - u) = omega
+    in let z : (X - u) * (u - X) ≡ 0 =
+         let a : X ≤ u → (X - u) * (u - X) ≡ 0 =
+            λ h. let b : X - u ≡ 0 = omega
+                 in omega (ap (λ t. t * (u - X)) b)
+         in let b : u ≤ X → (X - u) * (u - X) ≡ 0 =
+            λ h. let c : u - X ≡ 0 = omega
+                 in omega (ap (λ t. (X - u) * t) c)
+         in grind (a,b)
+    in omega (second (X - u),second (X + u),
+       ap (λ t. X * t) eq,ap (λ t. u * t) eq,
+       ap (λ t. (X - u) * t) eq,ap (λ t. (u - X) * t) eq)
+
+
+-- Elementary convexity for a symmetric pair, using clipping.
+pub symmetric : (n X u : ℕ) →
+    2 * (X ^ suc n) ≤ ((X + u) ^ suc n) + ((X - u) ^ suc n)
+symmetric zero X u =
+   omega (pow-suc X zero,pow-suc (X + u) zero,pow-suc (X - u) zero,
+        ap (λ t. X * t) (pow-zero X),ap (λ t. (X + u) * t) (pow-zero (X + u)),
+        ap (λ t. (X - u) * t) (pow-zero (X - u)))
+symmetric (suc n) X u =
+   let a : X - u ≤ X + u = omega
+   in omega (mul-le-mul_right X (symmetric n X u),
+       mul-le-mul_right u (pow-le-pow_left a (suc n)),
+       pow-suc X (suc n),pow-suc (X + u) (suc n),pow-suc (X - u) (suc n),
+       clipping n X u)
+
+pub difference : (n X u : ℕ) →
+    2 * (n + 2) * u * (X ^ suc n) + ((X - u) ^ suc (suc n)) ≤ ((X + u) ^ suc (suc n))
+difference zero X u =
+    omega (squareClip X u,ap (λ t. 4 * u * t) (pow-suc X zero),
+           ap (λ t. 4 * u * X * t) (pow-zero X))
+difference (suc n) X u =
+    omega (mul-le-mul_right X (difference n X u),
+      mul-le-mul_right u (symmetric (suc n) X u),
+      pow-suc (X + u) (suc (suc n)),pow-suc (X - u) (suc (suc n)),
+      clipping (suc n) X u,
+      ap (λ t. 2 * (n + 2) * u * t) (pow-suc X (suc n)))
+
+
+pub third : (x : ℕ) → x ^ 3 ≡ x * x * x
+third x = omega (pow-suc x 2,ap (λ t. x * t) (second x))
+
+pub cubeClip : (X u : ℕ) →
+    2 * (X ^ 3) + 6 * u * u * X ≤ ((X + u) ^ 3) + ((X - u) ^ 3)
+cubeClip X u =
+    let a : u ≤ X → 2 * (X ^ 3) + 6 * u * u * X ≤ ((X + u) ^ 3) + ((X - u) ^ 3) =
+      λ p. let eq : X ≡ (X - u) + u = omega
+           in omega (third X, third (X + u),third (X - u),
+             ap (λ t. (X * X + X * (X - u + u) + (X - u + u) * (X - u + u)) * t) eq,
+             ap (λ t. u * u * t) eq,ap (λ t. X * u * t) eq,ap (λ t. (X - u) * u * t) eq)
+    in let b : X ≤ u → 2 * (X ^ 3) + 6 * u * u * X ≤ ((X + u) ^ 3) + ((X - u) ^ 3) =
+      λ p. let eq : u ≡ (u - X) + X = omega
+           in omega (third X,third (X + u),
+             ap (λ t. (u * u + u * (u - X + X) + (u - X + X) * (u - X + X)) * t) eq,
+             ap (λ t. X * X * t) eq,ap (λ t. X * u * t) eq,ap (λ t. (u - X) * X * t) eq)
+    in grind (a,b)
+
+pub curvature : (n X u : ℕ) →
+    2 * (X ^ suc (suc (suc n))) + (n + 3) * (n + 2) * u * u * (X ^ suc n) ≤
+    ((X + u) ^ suc (suc (suc n))) + ((X - u) ^ suc (suc (suc n)))
+curvature zero X u =
+    omega (cubeClip X u,ap (λ t. 6 * u * u * t) (pow-suc X zero),
+          ap (λ t. 6 * u * u * X * t) (pow-zero X))
+curvature (suc n) X u =
+    omega (mul-le-mul_right X (curvature n X u),
+      mul-le-mul_right u (difference (suc n) X u),
+      pow-suc X (suc (suc (suc n))),
+      pow-suc (X + u) (suc (suc (suc n))),pow-suc (X - u) (suc (suc (suc n))),
+      clipping (suc (suc n)) X u,
+      ap (λ t. (n + 3) * (n + 2) * u * u * t) (pow-suc X (suc n)))
+
+
+-- Clear rational prices: v=p/q, X=D e q, u=p times the imbalance.
+pub numerator : (n X u e f g : ℕ) →
+    e * ((X + u) ^ suc (suc (suc n))) ≤ f * (X ^ suc (suc (suc n))) →
+    e * ((X - u) ^ suc (suc (suc n))) ≤ g * (X ^ suc (suc (suc n))) →
+    0 < X →
+    2 * e * X * X + e * (n + 3) * (n + 2) * u * u ≤ (f + g) * X * X
+numerator n X u e f g hi lo pos =
+   let lift : X ^ suc (suc (suc n)) ≡ X * X * (X ^ suc n) =
+       omega (pow-suc X (suc (suc n)),ap (λ z. X * z) (pow-suc X (suc n)))
+   in let t : (X ^ suc n) * (2 * e * X * X + e * (n + 3) * (n + 2) * u * u) ≤
+        (X ^ suc n) * ((f + g) * X * X) =
+      omega (mul-le-mul_right e (curvature n X u),
+        ap (λ z. e * z) lift,ap (λ z. (f + g) * z) lift)
+   in le_of_mul-le-mul_left t (one-le-pow (suc n) X pos)
+
+pub sharp : (n e f g p q t plus minus : ℕ) →
+    0 < e →
+    2 * (f + g) + minus ≡ 4 * e + plus →
+    2 * e * ((n + 3) * e * q) * ((n + 3) * e * q) + e * (n + 3) * (n + 2) * (p * t) * (p * t) ≤
+       (f + g) * ((n + 3) * e * q) * ((n + 3) * e * q) →
+    (n + 3) * e * q * q * minus + 2 * (n + 2) * p * p * t * t ≤ (n + 3) * e * q * q * plus
+sharp n e f g p q t plus minus pos balance second =
+    let h : ((n + 3) * e) * ((n + 3) * e * q * q * minus + 2 * (n + 2) * p * p * t * t) ≤
+        ((n + 3) * e) * ((n + 3) * e * q * q * plus) =
+        omega (ap (λ z. ((n + 3) * e * q) * ((n + 3) * e * q) * z) balance)
+    in le_of_mul-le-mul_left h (mul-pos omega pos)
+
+pub quadraticCase : (e p q t f g plus minus : ℕ) →
+   0 < e → p * t ≤ 2 * e * q →
+   e * (2 * e * q + p * t) * (2 * e * q + p * t) ≤ f * 4 * e * e * q * q →
+   e * (2 * e * q - p * t) * (2 * e * q - p * t) ≤ g * 4 * e * e * q * q →
+   2 * (f + g) + minus ≡ 4 * e + plus →
+   e * q * q * minus + p * p * t * t ≤ e * q * q * plus
+quadraticCase e p q t f g plus minus pos small hi lo balance =
+   let eq : 2 * e * q ≡ (2 * e * q - p * t) + p * t = omega
+   in let h : (2 * e) * (e * q * q * minus + p * p * t * t) ≤
+        (2 * e) * (e * q * q * plus) =
+       omega (ap (λ z. e * (2 * e * q - p * t) * z) eq,ap (λ z. e * (2 * e * q) * z) eq,
+              ap (λ z. e * (p * t) * z) eq,ap (λ z. 2 * e * e * q * q * z) balance)
+   in le_of_mul-le-mul_left h omega
+
+
+-- The three linear bounds are instantiated using the full list
+-- of ordinary triples below. They imply the quadratic support.
+pub twelve : (m g : ℕ) →
+    m ≤ 12 → m ≤ 6 + g → 4 * m ≤ 29 + g → 8 * m ≤ 68 + g →
+    3 * (m - 6) * (m - 6) ≤ 4 * g
+twelve m g width rank middle top =
+    let z : m ≤ 6 → 3 * (m - 6) * (m - 6) ≤ 4 * g =
+       λ h. let eq : m - 6 ≡ 0 = omega
+            in omega (ap (λ t. t * (m - 6)) eq)
+    in let a : m ≡ 7 → 3 * (m - 6) * (m - 6) ≤ 4 * g =
+       λ h. let eq : m - 6 ≡ 1 = omega
+            in omega (ap (λ t. t * (m - 6)) eq)
+    in let b : m ≡ 8 → 3 * (m - 6) * (m - 6) ≤ 4 * g =
+       λ h. let eq : m - 6 ≡ 2 = omega
+            in omega (ap (λ t. t * (m - 6)) eq)
+    in let c : m ≡ 9 → 3 * (m - 6) * (m - 6) ≤ 4 * g =
+       λ h. let eq : m - 6 ≡ 3 = omega
+            in omega (ap (λ t. t * (m - 6)) eq)
+    in let d : m ≡ 10 → 3 * (m - 6) * (m - 6) ≤ 4 * g =
+       λ h. let eq : m - 6 ≡ 4 = omega
+            in omega (ap (λ t. t * (m - 6)) eq)
+    in let e : m ≡ 11 → 3 * (m - 6) * (m - 6) ≤ 4 * g =
+       λ h. let eq : m - 6 ≡ 5 = omega
+            in omega (ap (λ t. t * (m - 6)) eq)
+    in let f : m ≡ 12 → 3 * (m - 6) * (m - 6) ≤ 4 * g =
+       λ h. let eq : m - 6 ≡ 6 = omega
+            in omega (ap (λ t. t * (m - 6)) eq)
+    in grind (z,a,b,c,d,e,f)
+
+-- Graph on {2,4,7,9}. The three steps form a path with weight 4.
+-- The two signed layers alternate. A real displacement fails.
+pub badSquare : 4 * (gap 3 0 * gap 3 0 + gap 0 1 * gap 0 1 + gap 1 0 * gap 1 0) <
+    3 * gap (3 + 1) (0 + 0) * gap (3 + 1) (0 + 0)
+badSquare = omega
+
+
+-- Discrete level-set identity at one threshold. If r and t are
+-- counts on opposite sides, the signed crossing excess is a square.
+pub signedCut : (a b c d : ℕ) → a + c ≡ b + d →
+    a * d + b * c ≡ a * c + b * d + gap a b * gap a b
+signedCut a b c d balanced =
+    let h : a * d + b * c + 2 * a * b ≡ a * c + b * d + a * a + b * b =
+          omega (ap (λ x. a * x) balanced,ap (λ x. b * x) balanced)
+    in let x : a ≤ b → a * d + b * c ≡ a * c + b * d + gap a b * gap a b =
+       λ p. let z : gap a b + a ≡ b = omega
+            in omega (ap (λ x. x * gap a b) z,ap (λ x. a * x) z,ap (λ x. b * x) z)
+    in let y : b ≤ a → a * d + b * c ≡ a * c + b * d + gap a b * gap a b =
+       λ p. let z : gap a b + b ≡ a = omega
+            in omega (ap (λ x. x * gap a b) z,ap (λ x. a * x) z,ap (λ x. b * x) z)
+    in grind (x,y)
+
+-- Variation is the sum of successive level gaps. Values x <= y
+-- are the two majority positions; z is the minority.
+pub birth : (x y z : ℕ) → x ≤ y →
+    gap x z + gap y z ≡ gap x y + 2 * ((x - z) + (z - y))
+birth x y z h = omega
+
+pub endpoint : (x h : ℕ) →
+    gap (x + h) x + gap (x + 2 * h) x ≡ gap (x + h) (x + 2 * h) + 2 * h
+endpoint x h = omega
+pub midpoint : (x h : ℕ) →
+    gap x (x + h) + gap (x + 2 * h) (x + h) ≡ gap x (x + 2 * h)
+midpoint x h = omega
+
+-- Work in edge units scaled by any common denominator. cost=v*u,
+-- trim=v*b, curve=v*alpha*(t-b-u)_+^2/d (all scaled alike).
+pub repair : (e after lost live trim cost curve met away phi : ℕ) →
+    2 * e + curve ≤ after + 2 * trim + cost →
+    after + lost ≤ 2 * e + live →
+    live ≤ away → 2 * cost ≤ 3 * met →
+    phi ≤ cost + curve →
+    lost + phi ≤ 3 * (met + away) + 2 * trim
+repair e after lost live trim cost curve met away phi lower upper maximal cap bound = omega
+
+-- Phi(x) = min_{u>=0} u+alpha*(x-u)_+^2/d.
+-- Write alpha/d=a/b. Both pieces are proved after clearing factors.
+pub squareOrder : (x y : ℕ) → 2 * x * y ≤ x * x + y * y
+squareOrder x y =
+    let a : x ≤ y → 2 * x * y ≤ x * x + y * y =
+       λ p. let h : y ≡ y - x + x = omega in omega (mul-le-mul_right x p,mul-le-mul_right y p,
+           mul-le-mul_right (y - x) p,ap (λ z. x * z) h,
+           ap (λ z. y * z) h)
+    in let b : y ≤ x → 2 * x * y ≤ x * x + y * y =
+       λ p. let h : x ≡ x - y + y = omega
+            in omega (mul-le-mul_right (x - y) p,ap (λ z. x * z) h,ap (λ z. y * z) h)
+    in grind (a,b)
+
+
+pub shortPhi : (a b x u : ℕ) →
+     2 * a * x ≤ b → a * x * x ≤ b * u + a * (x - u) * (x - u)
+shortPhi a b x u h =
+    let h₀ : x ≤ u + (x - u) = omega
+    in omega (mul-le-mul_right u h,
+        mul-le-mul_right (2 * a * x) h₀,
+        mul-le-mul_right a (squareOrder x (x - u)))
+pub longPhi : (a b x u : ℕ) →
+     4 * a * b * x ≤ b * b + 4 * a * b * u + 4 * a * a * (x - u) * (x - u)
+longPhi a b x u =
+    let h₀ : x ≤ u + (x - u) = omega
+    in omega (mul-le-mul_right (4 * a * b) h₀,
+        squareOrder b (2 * a * (x - u)))
+
+-- If H is a packing in all mixed triples, every member born
+-- in a particular exchange must meet the saturated set of G
+-- or occur in G itself. For equal caps this costs at most 3.
+pub compare : (born meet free cap touched untouched : ℕ) →
+    born ≤ meet + free → meet ≤ cap → cap ≤ 3 * touched → free ≤ untouched →
+    born ≤ 3 * (touched + untouched)
+compare born meet free cap touched untouched cover upper lower avoid = omega
+
+pub robust : (e remaining hit old T m : ℕ) →
+    50 * T * m ≤ 100 * remaining →
+    100 * old ≤ 10 * T * m →
+    remaining ≤ old + e → 16 * hit ≤ T * m → e ≤ hit →
+    1 ≤ T * m → 1 ≤ 0
+robust e remaining hit old T m force sparse avoid small selected pos = omega
+
+
+-- Counting argument. Input budgets and thresholds are scaled to
+-- integers by one common denominator whenever necessary.
+pub sumN : ℕ → (ℕ → ℕ) → ℕ
+sumN zero f = 0
+sumN (suc n) f = sumN n f + f n
+
+pub boundedSum : (n : ℕ) (f : ℕ → ℕ) (cap : ℕ) →
+    ((i : ℕ) → i < n → f i ≤ cap) → sumN n f ≤ n * cap
+unfolding sumN
+boundedSum zero f cap h = omega
+boundedSum (suc n) f cap h =
+    omega (boundedSum n f cap (λ i p. h i omega), h n omega)
+
+pub lastCharge : (prior new P lower : ℕ) →
+    prior ≤ lower → new ≤ P → prior + new ≤ P + lower
+lastCharge prior new P lower bound codegree = omega
+
+pub ledger : (sites : ℕ) (f : ℕ → ℕ) (P lower inside h a e : ℕ) →
+    ((i : ℕ) → i < sites → f i ≤ P + lower) →
+    inside ≤ 4 * e → h * a ≤ inside + sumN sites f →
+    h * a ≤ 4 * e + sites * (P + lower)
+ledger sites f P lower inside h a e upper budget charges =
+    omega (boundedSum sites f (P + lower) upper)
+
+-- a>=vX^2 and (P+lower)X^2 <= (P+k)a.
+-- Multiply the ledger by X^2 and cancel aX.
+pub stage : (h a X d v b K : ℕ) →
+    1 ≤ X → 1 ≤ a → v * X * X ≤ a → b * X * X ≤ K * a →
+    h * a ≤ 4 * v * d + 4 * X * d * b →
+    h * X ≤ 4 * (1 + K) * d
+stage h a X d v b K big pos growth lower budget =
+    let ca : a ≤ X * a = omega (mul-le-mul_right a big)
+    in let z : (a * X) * (h * X) ≤ (a * X) * (4 * (1 + K) * d) =
+        omega (mul-le-mul_right (X * X) budget,
+               mul-le-mul_right (4 * d) growth,
+               mul-le-mul_right (4 * X * d) lower,
+               mul-le-mul_right (4 * d) ca)
+    in le_of_mul-le-mul_left z (mul-pos pos big)
+
+pub deletion : (e v d l s total lost : ℕ) →
+    2 * s ≤ l → e ≤ 4 * v * d → total ≡ e + lost →
+    e + v * l ≤ total + v * s →
+    total * l ≤ lost * (8 * d + l)
+deletion e v d l s total lost small few split excess =
+    let h : v * l ≤ 2 * lost = omega (mul-le-mul_right v small)
+    in omega (mul-le-mul_right (4 * d) h, mul-le-mul_right l few,
+              ap (λ u. l * u) split)
+
+pub slackPair : (cost excess count cap met g u t left right : ℕ) →
+    cost ≤ excess + count + cap * u →
+    2 * cap * u ≤ 3 * met → met ≤ g → count ≤ g →
+    left + right ≤ cost → 2 * excess ≤ t →
+    2 * (left + right) ≤ t + 5 * g
+slackPair cost excess count cap met g u t left right a b c d e f = omega
+
+pub mixed : (x y M u g : ℕ) →
+    y ≤ x → u ≤ y → x + y ≡ M + u →
+    2 * x * y ≤ 2 * g + M * y →
+    M * u ≤ 4 * g
+mixed x y M u g major enough total match =
+    let z : 2 * y ≡ (2 * y - u) + u = omega
+    in omega (ap (λ t. t * u) total,ap (λ t. 2 * y * t) total,
+              ap (λ t. x * t) z,ap (λ t. y * t) z,
+              mul-le-mul_right (2 * y - u) major)
+
+pub positiveSide : (M z t core mixedEdges : ℕ) →
+    4 ≤ M → M ≤ core + z → M * (z + t) ≤ 4 * mixedEdges →
+    4 * M + M * t ≤ 4 * (core + mixedEdges)
+positiveSide M z t core mixedEdges large remain pairs =
+    omega (mul-le-mul_right z large)
+
+pub negativeSide : (M z t core mixedEdges : ℕ) →
+    4 ≤ M → M ≤ core + z → M * (z - t) ≤ 4 * mixedEdges →
+    M - t ≤ core + mixedEdges
+negativeSide M z t core mixedEdges large remain pairs =
+    omega (mul-le-mul_right (z - t) large)
+
+
+-- Chord in the abstract example, including every exponent.
+pub powerChord : (n M t B R : ℕ) → t ≤ M →
+   M * ((B + t * R) ^ n) + t * (B ^ n) ≤
+   M * (B ^ n) + t * ((B + M * R) ^ n)
+powerChord zero M t B R small =
+    omega (ap (λ a. M * a) (pow-zero (B + t * R)),
+        ap (λ a. t * a) (pow-zero (B + M * R)),
+        ap (λ a. M * a) (pow-zero B),ap (λ a. t * a) (pow-zero B))
+powerChord (suc n) M t B R small =
+    let h : B + t * R ≤ B + M * R = omega (mul-le-mul_right R small)
+    in omega (mul-le-mul_right B (powerChord n M t B R small),
+        mul-le-mul_right (M * t * R) (pow-le-pow_left h n),
+        ap (λ a. M * a) (pow-suc (B + t * R) n),
+        ap (λ a. t * a) (pow-suc (B + M * R) n),
+        ap (λ a. M * a) (pow-suc B n),ap (λ a. t * a) (pow-suc B n))
+
+pub powerPositive : (n M t B R g : ℕ) → t ≤ M →
+   4 * ((B + M * R) ^ n) ≤ (4 + M) * (B ^ n) →
+   4 * M + M * t ≤ 4 * g →
+   M * ((B + t * R) ^ n) ≤ g * (B ^ n)
+powerPositive n M t B R g small endpointBound mixedCount =
+    omega (powerChord n M t B R small,
+        mul-le-mul_right t endpointBound,mul-le-mul_right (B ^ n) mixedCount)
+
+pub powerNegative : (n M A B g : ℕ) →
+   A ≤ B → M * A ≤ g * B → M * (A ^ suc n) ≤ g * (B ^ suc n)
+powerNegative n M A B g small linear =
+    omega (mul-le-mul_right (A ^ n) linear,
+        mul-le-mul_right (g * B) (pow-le-pow_left small n),
+        ap (λ a. M * a) (pow-suc A n),ap (λ a. g * a) (pow-suc B n))
+
+pub clipNegative : (M t D v g : ℕ) → D ≤ v → M - t ≤ g →
+    M * (D * M - t * v) ≤ g * (D * M)
+clipNegative M t D v g large linear =
+    let h : D * M - t * v ≤ D * (M - t) =
+       let a : t ≤ M → D * M - t * v ≤ D * (M - t) =
+          λ p. let h : M ≡ M - t + t = omega
+               in omega (mul-le-mul_right t large,ap (λ u. D * u) h)
+       in let b : M ≤ t → D * M - t * v ≤ D * (M - t) =
+          λ p. omega (mul-le-mul_right t large,mul-le-mul_right D p)
+       in grind (a,b)
+    in omega (mul-le-mul_right M h,mul-le-mul_right (D * M) linear)
+
+
+-- Enlarged slack regime b >= d, before summing over arities.
+pub largeStage : (h a X d b v c K : ℕ) →
+    1 ≤ a → v * X * X ≤ a → c * X * X ≤ K * a →
+    h * a ≤ 4 * v * b + 2 * (d * X + b) * c →
+    h * X * X ≤ 4 * b + 2 * (d * X + b) * K
+largeStage h a X d b v c K pos growth lower budget =
+    let z : a * (h * X * X) ≤ a * (4 * b + 2 * (d * X + b) * K) =
+        omega (mul-le-mul_right (X * X) budget,
+            mul-le-mul_right (4 * b) growth,
+            mul-le-mul_right (2 * (d * X + b)) lower)
+    in le_of_mul-le-mul_left z pos
+
+pub largeBudget : (v b d t g : ℕ) → d ≤ b → t ≤ 2 * b →
+    g ≤ v * (d + b + t) → g ≤ 4 * v * b
+largeBudget v b d t g small size slack =
+    omega (mul-le-mul_right v small,mul-le-mul_right v size)
+
+-- Finite endpoint instance for the abstract construction.
+pub endpointEight :
+    4 * ((8 + 8) ^ 8) ≤ (4 + 1024) * (8 ^ 8)
+endpointEight = omega
+
+-- Signed witness at N=10. Separate opposite from same sign.
+pub plainFailure :
+    3 * gap 0 0 * gap 0 0 + 3 * gap 0 1 * gap 0 1 + 2 * gap 0 2 * gap 0 2 + 4 * gap 0 0 * gap 0 0 + 3 * gap 2 1 * gap 2 1 + 4 * gap 2 2 * gap 2 2 + 2 * gap 0 1 * gap 0 1 + 3 * gap 0 2 * gap 0 2 + 3 * gap 0 0 * gap 0 0 + 4 * gap 1 1 * gap 1 1 + 2 * gap 2 1 * gap 2 1 + 3 * gap 1 0 * gap 1 0 <
+    2 * gap 0 2 * gap 0 2 + 1 * gap 0 0 * gap 0 0 + 1 * gap 0 1 * gap 0 1 + 1 * gap 0 1 * gap 0 1 + 1 * gap 0 2 * gap 0 2 + 1 * gap 0 0 * gap 0 0 + 2 * gap 2 0 * gap 2 0 + 1 * gap 2 1 * gap 2 1 + 1 * gap 0 1 * gap 0 1 + 2 * gap 1 2 * gap 1 2 + 1 * gap 1 0 * gap 1 0 + 2 * gap 2 0 * gap 2 0
+plainFailure = omega
+
+
+-- Inclusion-exclusion and unordered edge counts in the binary block.
+pub translateOverlap : (M u both union : ℕ) →
+    union ≤ 2 * M → 2 * (M + u) ≡ union + both → 2 * u ≤ both
+translateOverlap M u both union bounded add = omega
+
+pub blockCount : (M u g : ℕ) →
+    (M + u) * (2 * u) ≤ 6 * g → M * u ≤ 4 * g
+blockCount M u g incidences = omega
+
+pub maskEdge : (x y z t : ℕ) →
+    x ≤ 1 → y ≤ 1 → z ≤ 1 → x + y + z ≡ 2 * t → x + y + z ≤ 2
+maskEdge x y z t a b c parity = omega
+
+pub maskVariance : (N n sum sumSq : ℕ) →
+    2 * sum ≡ n * N →
+    4 * sumSq ≡ n * N * (N + 1) →
+    4 * sumSq + n * N * N ≡ 4 * N * sum + n * N
+maskVariance N n sum sumSq linear quadratic =
+    omega (ap (λ z. N * z) linear)
+
+
+-- Higher thresholds. Here T can be X^q. A and B stand for dX
+-- and b in the count of sites still to be discarded.
+pub highStage : (h a T A B v c K : ℕ) →
+    1 ≤ a → v * T ≤ a → c * T ≤ K * a →
+    h * a ≤ 4 * v * B + 2 * (A + B) * c →
+    h * T ≤ 4 * B + 2 * (A + B) * K
+highStage h a T A B v c K pos growth lower budget =
+    let z : a * (h * T) ≤ a * (4 * B + 2 * (A + B) * K) =
+        omega (mul-le-mul_right T budget,
+            mul-le-mul_right (4 * B) growth,
+            mul-le-mul_right (2 * (A + B)) lower)
+    in le_of_mul-le-mul_left z pos
+
+-- The two terms of the stage sum contract at least geometrically.
+pub geometricStep : (A B weight : ℕ) →
+    1 ≤ weight → 2 * (2 * A + B) * (weight + 1) ≤ 8 * (A + B) * weight
+geometricStep A B weight pos =
+    omega (mul-le-mul_right A pos,mul-le-mul_right B pos)
+
+
+
+-- Sparse augmentation. Work with a-b = signed size excess.
+-- Any integer slope q from 2 through K/2 is supported.
+pub sparseSlope : (M K z s a b w g q : ℕ) →
+    4 * s ≤ K → 2 ≤ q → 2 * q ≤ K → 4 * q ≤ M →
+    a + z ≤ b + s + w →
+    4 * M + 4 * s * (K - z) + M * w ≤ 4 * g + 4 * z →
+    M + q * a ≤ g + q * b
+sparseSlope M K z s a b w g q few slope fit large account count =
+    let left : 2 * z ≤ K → q * s + z ≤ s * (K - z) + q * z =
+       λ h. let h1 : q ≤ K - z = omega
+            in omega (mul-le-mul_right s h1,mul-le-mul_right z slope)
+    in let right : K ≤ 2 * z → q * s + z ≤ s * (K - z) + q * z =
+       λ h. let h1 : 2 * s ≤ z = omega
+            in omega (mul-le-mul_right q h1,mul-le-mul_right z slope)
+    in let cost : q * s + z ≤ s * (K - z) + q * z = grind (left,right)
+    in omega (mul-le-mul_right w large,mul-le-mul_right q account)
+
+
+pub branch : (i a b : ℕ) → i ≤ 1 → (i ≡ 0 → a ≤ b) → (i ≡ 1 → a ≤ b) → a ≤ b
+branch i a b bit low high = grind (low,high)
+
+pub ten : (u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 l0 l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 l12 l13 l14 l15 l16 l17 l18 l19 : ℕ) →
+   u0 ≤ 1 → u1 ≤ 1 → u2 ≤ 1 → u3 ≤ 1 → u4 ≤ 1 → u5 ≤ 1 → u6 ≤ 1 → u7 ≤ 1 → u8 ≤ 1 → u9 ≤ 1 →
+   u0 + u1 + u2 ≤ 2 + l0 →
+   u0 + u2 + u4 ≤ 2 + l1 →
+   u0 + u3 + u6 ≤ 2 + l2 →
+   u0 + u4 + u8 ≤ 2 + l3 →
+   u1 + u2 + u3 ≤ 2 + l4 →
+   u1 + u3 + u5 ≤ 2 + l5 →
+   u1 + u4 + u7 ≤ 2 + l6 →
+   u1 + u5 + u9 ≤ 2 + l7 →
+   u2 + u3 + u4 ≤ 2 + l8 →
+   u2 + u4 + u6 ≤ 2 + l9 →
+   u2 + u5 + u8 ≤ 2 + l10 →
+   u3 + u4 + u5 ≤ 2 + l11 →
+   u3 + u5 + u7 ≤ 2 + l12 →
+   u3 + u6 + u9 ≤ 2 + l13 →
+   u4 + u5 + u6 ≤ 2 + l14 →
+   u4 + u6 + u8 ≤ 2 + l15 →
+   u5 + u6 + u7 ≤ 2 + l16 →
+   u5 + u7 + u9 ≤ 2 + l17 →
+   u6 + u7 + u8 ≤ 2 + l18 →
+   u7 + u8 + u9 ≤ 2 + l19 →
+   3 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9) ≤ 16 + 2 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19)
+ten u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 l0 l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 l12 l13 l14 l15 l16 l17 l18 l19 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 =
+   omega only (b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19)
+
+pub rankTwelve : (u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 l0 l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 l12 l13 l14 l15 l16 l17 l18 l19 l20 l21 l22 l23 l24 l25 l26 l27 l28 l29 : ℕ) →
+   u0 ≤ 1 → u1 ≤ 1 → u2 ≤ 1 → u3 ≤ 1 → u4 ≤ 1 → u5 ≤ 1 → u6 ≤ 1 → u7 ≤ 1 → u8 ≤ 1 → u9 ≤ 1 → u10 ≤ 1 → u11 ≤ 1 →
+   u0 + u1 + u2 ≤ 2 + l0 →
+   u0 + u2 + u4 ≤ 2 + l1 →
+   u0 + u3 + u6 ≤ 2 + l2 →
+   u0 + u4 + u8 ≤ 2 + l3 →
+   u0 + u5 + u10 ≤ 2 + l4 →
+   u1 + u2 + u3 ≤ 2 + l5 →
+   u1 + u3 + u5 ≤ 2 + l6 →
+   u1 + u4 + u7 ≤ 2 + l7 →
+   u1 + u5 + u9 ≤ 2 + l8 →
+   u1 + u6 + u11 ≤ 2 + l9 →
+   u2 + u3 + u4 ≤ 2 + l10 →
+   u2 + u4 + u6 ≤ 2 + l11 →
+   u2 + u5 + u8 ≤ 2 + l12 →
+   u2 + u6 + u10 ≤ 2 + l13 →
+   u3 + u4 + u5 ≤ 2 + l14 →
+   u3 + u5 + u7 ≤ 2 + l15 →
+   u3 + u6 + u9 ≤ 2 + l16 →
+   u3 + u7 + u11 ≤ 2 + l17 →
+   u4 + u5 + u6 ≤ 2 + l18 →
+   u4 + u6 + u8 ≤ 2 + l19 →
+   u4 + u7 + u10 ≤ 2 + l20 →
+   u5 + u6 + u7 ≤ 2 + l21 →
+   u5 + u7 + u9 ≤ 2 + l22 →
+   u5 + u8 + u11 ≤ 2 + l23 →
+   u6 + u7 + u8 ≤ 2 + l24 →
+   u6 + u8 + u10 ≤ 2 + l25 →
+   u7 + u8 + u9 ≤ 2 + l26 →
+   u7 + u9 + u11 ≤ 2 + l27 →
+   u8 + u9 + u10 ≤ 2 + l28 →
+   u9 + u10 + u11 ≤ 2 + l29 →
+   1 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11) ≤ 6 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29)
+rankTwelve u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 l0 l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 l12 l13 l14 l15 l16 l17 l18 l19 l20 l21 l22 l23 l24 l25 l26 l27 l28 l29 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 =
+   omega only (b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, h20, h21, h22, h23, h24, h25, h26, h27, h28, h29)
+
+pub middle : (u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 l0 l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 l12 l13 l14 l15 l16 l17 l18 l19 l20 l21 l22 l23 l24 l25 l26 l27 l28 l29 : ℕ) →
+   u0 ≤ 1 → u1 ≤ 1 → u2 ≤ 1 → u3 ≤ 1 → u4 ≤ 1 → u5 ≤ 1 → u6 ≤ 1 → u7 ≤ 1 → u8 ≤ 1 → u9 ≤ 1 → u10 ≤ 1 → u11 ≤ 1 →
+   u0 + u1 + u2 ≤ 2 + l0 →
+   u0 + u2 + u4 ≤ 2 + l1 →
+   u0 + u3 + u6 ≤ 2 + l2 →
+   u0 + u4 + u8 ≤ 2 + l3 →
+   u0 + u5 + u10 ≤ 2 + l4 →
+   u1 + u2 + u3 ≤ 2 + l5 →
+   u1 + u3 + u5 ≤ 2 + l6 →
+   u1 + u4 + u7 ≤ 2 + l7 →
+   u1 + u5 + u9 ≤ 2 + l8 →
+   u1 + u6 + u11 ≤ 2 + l9 →
+   u2 + u3 + u4 ≤ 2 + l10 →
+   u2 + u4 + u6 ≤ 2 + l11 →
+   u2 + u5 + u8 ≤ 2 + l12 →
+   u2 + u6 + u10 ≤ 2 + l13 →
+   u3 + u4 + u5 ≤ 2 + l14 →
+   u3 + u5 + u7 ≤ 2 + l15 →
+   u3 + u6 + u9 ≤ 2 + l16 →
+   u3 + u7 + u11 ≤ 2 + l17 →
+   u4 + u5 + u6 ≤ 2 + l18 →
+   u4 + u6 + u8 ≤ 2 + l19 →
+   u4 + u7 + u10 ≤ 2 + l20 →
+   u5 + u6 + u7 ≤ 2 + l21 →
+   u5 + u7 + u9 ≤ 2 + l22 →
+   u5 + u8 + u11 ≤ 2 + l23 →
+   u6 + u7 + u8 ≤ 2 + l24 →
+   u6 + u8 + u10 ≤ 2 + l25 →
+   u7 + u8 + u9 ≤ 2 + l26 →
+   u7 + u9 + u11 ≤ 2 + l27 →
+   u8 + u9 + u10 ≤ 2 + l28 →
+   u9 + u10 + u11 ≤ 2 + l29 →
+   4 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11) ≤ 29 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29)
+middle u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 l0 l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 l12 l13 l14 l15 l16 l17 l18 l19 l20 l21 l22 l23 l24 l25 l26 l27 l28 l29 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 =
+   omega only (b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, h20, h21, h22, h23, h24, h25, h26, h27, h28, h29)
+
+pub top : (u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 l0 l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 l12 l13 l14 l15 l16 l17 l18 l19 l20 l21 l22 l23 l24 l25 l26 l27 l28 l29 : ℕ) →
+   u0 ≤ 1 → u1 ≤ 1 → u2 ≤ 1 → u3 ≤ 1 → u4 ≤ 1 → u5 ≤ 1 → u6 ≤ 1 → u7 ≤ 1 → u8 ≤ 1 → u9 ≤ 1 → u10 ≤ 1 → u11 ≤ 1 →
+   u0 + u1 + u2 ≤ 2 + l0 →
+   u0 + u2 + u4 ≤ 2 + l1 →
+   u0 + u3 + u6 ≤ 2 + l2 →
+   u0 + u4 + u8 ≤ 2 + l3 →
+   u0 + u5 + u10 ≤ 2 + l4 →
+   u1 + u2 + u3 ≤ 2 + l5 →
+   u1 + u3 + u5 ≤ 2 + l6 →
+   u1 + u4 + u7 ≤ 2 + l7 →
+   u1 + u5 + u9 ≤ 2 + l8 →
+   u1 + u6 + u11 ≤ 2 + l9 →
+   u2 + u3 + u4 ≤ 2 + l10 →
+   u2 + u4 + u6 ≤ 2 + l11 →
+   u2 + u5 + u8 ≤ 2 + l12 →
+   u2 + u6 + u10 ≤ 2 + l13 →
+   u3 + u4 + u5 ≤ 2 + l14 →
+   u3 + u5 + u7 ≤ 2 + l15 →
+   u3 + u6 + u9 ≤ 2 + l16 →
+   u3 + u7 + u11 ≤ 2 + l17 →
+   u4 + u5 + u6 ≤ 2 + l18 →
+   u4 + u6 + u8 ≤ 2 + l19 →
+   u4 + u7 + u10 ≤ 2 + l20 →
+   u5 + u6 + u7 ≤ 2 + l21 →
+   u5 + u7 + u9 ≤ 2 + l22 →
+   u5 + u8 + u11 ≤ 2 + l23 →
+   u6 + u7 + u8 ≤ 2 + l24 →
+   u6 + u8 + u10 ≤ 2 + l25 →
+   u7 + u8 + u9 ≤ 2 + l26 →
+   u7 + u9 + u11 ≤ 2 + l27 →
+   u8 + u9 + u10 ≤ 2 + l28 →
+   u9 + u10 + u11 ≤ 2 + l29 →
+   8 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11) ≤ 68 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29)
+top u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 l0 l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 l12 l13 l14 l15 l16 l17 l18 l19 l20 l21 l22 l23 l24 l25 l26 l27 l28 l29 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 =
+   omega only (b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, h20, h21, h22, h23, h24, h25, h26, h27, h28, h29)

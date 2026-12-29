@@ -6,9 +6,11 @@
 [![Verification](https://github.com/mangeshraut712/erdos142/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/mangeshraut712/erdos142/actions/workflows/verify.yml)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 
-**An open research notebook by Mangesh Raut · Research paused December 18, 2026**
+**An open research notebook by Mangesh Raut · Research update · December 29, 2026**
 
-[Where the proof stopped](NEXT_AUTONOMOUS_ACTION.md) · [Visit the project website](https://mangeshraut712.github.io/erdos142/) · [Try the nine-number experiment](https://mangeshraut712.github.io/erdos142/#example-title) · [Read the research journal](https://mangeshraut712.github.io/erdos142/#journal)
+**Erdős #142 remains open.** The [December research update](research/december-2026/README.md) explains how to test the doubling gap at predetermined lengths and why covering whole residue classes can be expensive. The main estimate for individual sites remains unproved.
+
+[Proof summary](research/december-2026/erdos142-offline/FINAL_SOLUTIONS_AND_PROOFS.md) · [Research plan](research/december-2026/erdos142-offline/RESEARCH_PLAN.md) · [December 18 handoff](NEXT_AUTONOMOUS_ACTION.md) · [Visit the project website](https://mangeshraut712.github.io/erdos142/) · [Try the nine-number experiment](https://mangeshraut712.github.io/erdos142/#example-title) · [Read the research journal](https://mangeshraut712.github.io/erdos142/#journal)
 
 [Study guide](docs/STUDY.md) · [Peer review guide](docs/PEER_REVIEW_GUIDE.md) · [Open research archive](research/README.md) · [All-moduli draft](research/continuation/paper17/AllModuli.pdf) · [Data and dated snapshots](https://github.com/mangeshraut712/erdos142/releases/tag/open-notebook-2026-12-18)
 

@@ -1,0 +1,1583 @@
+from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌*◌, ◌<◌, ◌≤◌, ◌-◌, ◌^◌, ◌/◌, ◌%◌
+from std.Path use ap, ◌≡◌
+from native.Nat use mul-le-mul_right, mul-pos, le_of_mul-le-mul_left, pow-suc, pow-zero, mod-lt, mod-add-div
+
+-- All signed identities are cleared by putting positive and negative
+-- parts on different sides of equality.
+pub thirds : (h : ℕ) → 3 * (h / 3) + h % 3 ≡ h
+thirds h = omega (mod-add-div h 3)
+pub small : (h : ℕ) → h % 3 < 3
+small h = omega (mod-lt h {m = 3} omega)
+pub thirdsRev : (h : ℕ) → h ≡ 3 * (h / 3) + h % 3
+thirdsRev h = omega (thirds h)
+pub squareStep : (h q r l A B : ℕ) →
+   h ≡ 3 * q + r → 2 * l * h * h + 3 * A ≡ 3 * B →
+   2 * l * r * r + 3 * (A + 2 * l * q * (h + r)) ≡ 3 * B
+squareStep h q r l A B repr eq =
+    omega (ap (λ t. 2 * l * (h + r) * t) repr)
+
+pub firstDigit : (h l A B : ℕ) →
+    1 ≤ l % 3 → 2 * l * h * h + 3 * A ≡ 3 * B →
+    h ≡ 3 * (h / 3)
+firstDigit h l A B unit eq =
+    let t : 2 * l * (h % 3) * (h % 3) + 3 * (A + 2 * l * (h / 3) * (h + h % 3)) ≡ 3 * B =
+       squareStep h (h / 3) (h % 3) l A B (thirdsRev h) eq
+    in let a : h % 3 ≡ 1 → h ≡ 3 * (h / 3) =
+         λ p. omega (thirds l,small l,ap (λ u. 2 * l * (h % 3) * u) p,ap (λ u. 2 * l * u) p)
+    in let b : h % 3 ≡ 2 → h ≡ 3 * (h / 3) =
+         λ p. omega (thirds l,small l,ap (λ u. 2 * l * (h % 3) * u) p,ap (λ u. 2 * l * u) p)
+    in grind (a,b,thirds h,small h)
+
+
+abbrev pub gap : ℕ → ℕ → ℕ
+gap a b = a - b + (b - a)
+
+pub label : ℕ → (ℕ → ℕ) → ℕ
+label zero f = 0
+label (suc n) f = 3 * (f zero) + 9 * label n (λ j. f (suc j))
+pub cutoff : ℕ → ℕ → ℕ
+cutoff zero h = h
+cutoff (suc n) h = 3 * cutoff n (h / 3)
+
+pub strip : (h l a b c A B C U V : ℕ) →
+   1 ≤ l % 3 → a ≤ 1 → b ≤ 1 → c ≤ 1 →
+   2 * l * h * h + 3 * a + 9 * A + 3 * c + 9 * C + 9 * U ≡ 6 * b + 18 * B + 9 * V →
+   2 * l * (h / 3) * (h / 3) + A + C + U ≡ 2 * B + V
+strip h l a b c A B C U V unit ha hb hc eq =
+    let d : h ≡ 3 * (h / 3) =
+       firstDigit h l (a + 3 * A + c + 3 * C + 3 * U) (2 * b + 6 * B + 3 * V) unit omega
+    in omega (ap (λ t. 2 * l * h * t) d,ap (λ t. 6 * l * (h / 3) * t) d)
+
+-- The full odd/even valuation argument. Labels are radix 9
+-- with coefficients 0 or 3. No induction hypothesis about valuations.
+pub separation : (n h l U V : ℕ) (a b c : ℕ → ℕ) →
+   1 ≤ l % 3 →
+   ((i : ℕ) → a i ≤ 1) → ((i : ℕ) → b i ≤ 1) → ((i : ℕ) → c i ≤ 1) →
+   2 * l * h * h + label n a + label n c + (9 ^ n) * U ≡ 2 * label n b + (9 ^ n) * V →
+   gap (label n a) (label n b) + gap (label n b) (label n c) + gap h (cutoff n h) ≡ 0
+unfolding label cutoff
+separation zero h l U V a b c unit ha hb hc eq = omega
+separation (suc n) h l U V a b c unit ha hb hc eq =
+    let A = label n (λ i. a (suc i))
+    in let B = label n (λ i. b (suc i))
+    in let C = label n (λ i. c (suc i))
+    in let H : 2 * l * h * h + 3 * a zero + 9 * A + 3 * c zero + 9 * C + 9 * ((9 ^ n) * U) ≡
+                  6 * b zero + 18 * B + 9 * ((9 ^ n) * V) =
+        omega (ap (λ t. t * U) (pow-suc 9 n),ap (λ t. t * V) (pow-suc 9 n))
+    in let L = strip h l (a zero) (b zero) (c zero) A B C ((9 ^ n) * U) ((9 ^ n) * V)
+                      unit (ha zero) (hb zero) (hc zero) H
+    in let d = firstDigit h l (a zero + 3 * A + c zero + 3 * C + 3 * ((9 ^ n) * U))
+                        (2 * b zero + 6 * B + 3 * ((9 ^ n) * V)) unit omega
+    in omega (ha zero,hb zero,hc zero,
+        ap (λ t. 2 * l * h * t) d,ap (λ t. 6 * l * (h / 3) * t) d,
+        separation n (h / 3) l U V (λ i. a (suc i)) (λ i. b (suc i)) (λ i. c (suc i))
+          unit (λ i. ha (suc i)) (λ i. hb (suc i)) (λ i. hc (suc i)) L)
+
+
+pub squareGap : (x y : ℕ) →
+   gap x y * gap x y + 2 * x * y ≡ x * x + y * y
+squareGap x y =
+   let up : x ≤ y → gap x y * gap x y + 2 * x * y ≡ x * x + y * y =
+       λ h. let d : y ≡ gap x y + x = omega
+            in omega (ap (λ t. (gap x y + y) * t) d,ap (λ t. x * t) d)
+   in let down : y ≤ x → gap x y * gap x y + 2 * x * y ≡ x * x + y * y =
+       λ h. let d : x ≡ gap x y + y = omega
+            in omega (ap (λ t. (gap x y + x) * t) d,ap (λ t. y * t) d)
+   in grind (up,down)
+
+-- Correcting x+z=2y by a multiple of R changes the square identity
+-- by that multiple times z+2y-x (cleared without integer subtraction).
+pub carry : (x y z R u v : ℕ) →
+    x + z + R * u ≡ 2 * y + R * v →
+    x * x + z * z + R * (u * (z + 2 * y) + v * x) ≡
+      2 * y * y + 2 * gap x y * gap x y + R * (v * (z + 2 * y) + u * x)
+carry x y z R u v eq =
+    omega (squareGap x y,ap (λ t. (z + 2 * y) * t) eq,ap (λ t. x * t) eq)
+
+pub residual : (x y z R u v l a b c A B C f g h : ℕ) →
+    x + z + R * u ≡ 2 * y + R * v →
+    l * x * x + a ≡ f + R * A →
+    l * y * y + b ≡ g + R * B →
+    l * z * z + c ≡ h + R * C →
+    2 * l * gap x y * gap x y + a + c + 2 * g +
+      R * (l * (v * (z + 2 * y) + u * x) + 2 * B) ≡
+    2 * b + f + h + R * (l * (u * (z + 2 * y) + v * x) + A + C)
+residual x y z R u v l a b c A B C f g h eq one two three =
+    omega (ap (λ t. l * t) (carry x y z R u v eq))
+
+pub zeroSource : (n x y z M l A B C f g h : ℕ) (a b c : ℕ → ℕ) →
+   1 ≤ M → 1 ≤ l % 3 →
+   ((i : ℕ) → a i ≤ 1) → ((i : ℕ) → b i ≤ 1) → ((i : ℕ) → c i ≤ 1) →
+   l * x * x + label n a ≡ f + (9 ^ n) * A →
+   l * y * y + label n b ≡ g + (9 ^ n) * B →
+   l * z * z + label n c ≡ h + (9 ^ n) * C →
+   x + z ≡ 2 * y →
+   x + M * f + z + M * h ≡ 2 * (y + M * g) →
+   gap (label n a) (label n b) + gap (label n b) (label n c) +
+     gap (gap x y) (cutoff n (gap x y)) ≡ 0
+zeroSource n x y z M l A B C f g h a b c positive unit ha hb hc fa fb fc old new =
+   let le : f + h ≤ 2 * g = le_of_mul-le-mul_left omega positive
+   in let ge : 2 * g ≤ f + h = le_of_mul-le-mul_left omega positive
+   in separation n (gap x y) l (2 * B) (A + C) a b c unit ha hb hc
+        (omega (residual x y z (9 ^ n) 0 0 l (label n a) (label n b) (label n c)
+                       A B C f g h omega fa fb fc))
+
+
+-- Residue rows. Scores multiplied by an arbitrary common denominator.
+pub replica : (gain cost price copies best : ℕ) →
+   copies * gain ≤ best + copies * (cost + price) →
+   3 * cost ≤ gain →
+   2 * copies * gain ≤ 3 * (best + copies * price)
+replica gain cost price copies best compare degree =
+    omega (mul-le-mul_right copies degree)
+
+pub affineRow : (k total loss outside F : ℕ) →
+   k * loss ≤ total → total ≤ F + loss + outside →
+   k * total ≤ k * F + total + k * outside
+affineRow k total loss outside F localBound compare =
+   omega (mul-le-mul_right k compare)
+
+-- A collision between distinct sources for two labels requires the
+-- same residue on the source side. With quotient representatives U,V
+-- for the common quadratic term, its displacement is fixed up to R.
+pub collision : (a b i j U V common R : ℕ) →
+   a + R * U ≡ common + i → b + R * V ≡ common + j →
+   a + j + R * U ≡ b + i + R * V
+collision a b i j U V common R first second = omega
+
+pub distinctLabels : (i j R U V : ℕ) → i < R → j < R →
+   i + R * U ≡ j + R * V → i ≡ j
+distinctLabels i j R U V first second eq =
+   let a : U < V → i ≡ j = λ p. omega (mul-le-mul_right R p)
+   in let b : V < U → i ≡ j = λ p. omega (mul-le-mul_right R p)
+   in let c : U ≡ V → i ≡ j = λ p. omega (ap (λ x. R * x) p)
+   in grind (a,b,c)
+
+pub multiplier : (M a b f g : ℕ) →
+   0 < M → 0 < f → M * a * f ≡ g → M * b * f ≡ g → a ≡ b
+multiplier M a b f g pos nz first second =
+    let p : (M * f) * a ≤ (M * f) * b = omega
+    in let q : (M * f) * b ≤ (M * f) * a = omega
+    in omega (le_of_mul-le-mul_left p (mul-pos pos nz),le_of_mul-le-mul_left q (mul-pos pos nz))
+
+pub fourReps : (R a b c d e : ℕ) →
+    a + R ≤ b → b + R ≤ c → c + R ≤ d → d + R ≤ e → e < 4 * R → 1 ≤ 0
+fourReps R a b c d e one two three four small = omega
+
+pub liftMass : (m trimmed lost keep J : ℕ) →
+    4 * trimmed ≤ m → 4 * lost ≤ m → m ≤ trimmed + lost + keep →
+    J * m ≤ 2 * J * keep
+liftMass m trimmed lost keep J first second account =
+    let h : m ≤ 2 * keep = omega
+    in omega (mul-le-mul_right J h)
+
+pub projectCount : (m T J total old repeats words : ℕ) →
+   0 < J →
+   4 * m * T * J * J * J ≤ total →
+   2 * (old + repeats) ≤ total →
+   total ≤ old + repeats + words * J * J * J →
+   2 * m * T ≤ words
+projectCount m T J total old repeats words pos support errors count =
+    let z : (J * J * J) * (2 * m * T) ≤ (J * J * J) * words = omega
+    in le_of_mul-le-mul_left z (mul-pos (mul-pos pos pos) pos)
+
+pub maximalPacking : (m T selected saturated residual : ℕ) →
+    0 < T →
+    saturated * T ≤ 3 * selected →
+    (4 * saturated ≤ m → 2 * m * T ≤ residual) →
+    residual ≤ selected →
+    m * T ≤ 12 * selected
+maximalPacking m T selected saturated residual pos cap robust maximal =
+    let high : m ≤ 4 * saturated → m * T ≤ 12 * selected =
+       λ h. omega (mul-le-mul_right T h)
+    in grind (high,robust)
+
+
+-- After fixing all but two labels, two target positions determine
+-- the entire tuple. Positions may lie in a different source order.
+pub progressionUnique : (d e i j x y : ℕ) →
+    i < j → x + d * i ≡ y + e * i → x + d * j ≡ y + e * j → d ≡ e
+progressionUnique d e i j x y order one two =
+    let eq : j ≡ j - i + i = omega
+    in let a : (j - i) * d ≤ (j - i) * e =
+          omega (ap (λ t. d * t) eq,ap (λ t. e * t) eq)
+    in let b : (j - i) * e ≤ (j - i) * d =
+          omega (ap (λ t. d * t) eq,ap (λ t. e * t) eq)
+    in let nz : 0 < j - i = omega
+    in omega (le_of_mul-le-mul_left a nz,le_of_mul-le-mul_left b nz)
+
+pub halfSources : (m m0 L R h : ℕ) →
+    m ≤ m0 + L + R → 2 * m0 ≤ m → L ≤ h → R ≤ h → m ≤ 4 * h
+halfSources m m0 L R h total loss left right = omega
+
+pub avoidPairs : (whole old repeated per bad pairs avoid : ℕ) →
+    0 < whole → 2 * (old + repeated) ≤ whole →
+    10 * per * pairs ≤ whole → bad ≤ per * pairs →
+    whole ≤ old + repeated + bad + avoid → 0 < avoid
+avoidPairs whole old repeated per bad pairs avoid pos small budget collisions split = omega
+
+pub rounds : (k n m P f : ℕ) →
+   2 ≤ k → n * k * k ≤ P → 2 * f ≤ m * P →
+   2 * (k * n * m) + 2 * f ≤ 2 * m * P
+rounds k n m P f pos number budget =
+    omega (mul-le-mul_right (n * k * m) pos,mul-le-mul_right m number)
+
+-- For signed representatives write f = pos - neg and keep carries
+-- on opposite sides. w,v account for the two signs of the lift.
+pub shift : (x y z M f g h A B C : ℕ) →
+   x + M * f + z + M * h + 2 * M * B ≡ 2 * (y + M * g) + M * (A + C) →
+   x + z + M * (f + h + 2 * B) ≡ 2 * y + M * (A + C + 2 * g)
+shift x y z M f g h A B C eq = omega
+
+pub linearTerm : (x y z l b c p u v : ℕ) →
+   x + z + p * u ≡ 2 * y + p * v →
+   l * x * x + b * x + c + (l * z * z + b * z + c) +
+     p * (l * (u * (z + 2 * y) + v * x) + b * u) ≡
+   2 * (l * y * y + b * y + c) + 2 * l * gap x y * gap x y +
+     p * (l * (v * (z + 2 * y) + u * x) + b * v)
+linearTerm x y z l b c p u v eq =
+    omega (ap (λ t. b * t) eq,ap (λ t. l * t) (carry x y z p u v eq))
+
+-- In score units multiplied by a common denominator, v=P/Q.
+pub repair : (m n P Q e inner b z live g : ℕ) →
+   m ≤ n + b + z → g ≤ inner + live →
+   P * n + Q * e ≤ P * m + Q * g →
+   Q * e ≤ Q * inner + P * b + P * z + Q * live
+repair m n P Q e inner b z live g size cost optimum =
+   omega (mul-le-mul_right P size,mul-le-mul_right Q cost)
+
+pub cap : (P Q k sat met away live : ℕ) →
+   1 ≤ k → P * sat ≤ k * Q * met → live ≤ away →
+   P * sat + Q * live ≤ k * Q * (met + away)
+cap P Q k sat met away live size budget maximal =
+   omega (mul-le-mul_right Q maximal,mul-le-mul_right (Q * away) size)
+
+pub transfer : (e inner trim cost : ℕ) →
+   e ≤ inner + trim + cost → 2 * inner ≤ e → e ≤ 2 * (trim + cost)
+transfer e inner trim cost inequality half = omega
+
+-- Price one and disjoint progressions.
+pub matchTest : (r m e after lost : ℕ) →
+   m ≡ r + e → after ≤ r → m ≤ after + lost → lost < e → 1 ≤ 0
+matchTest r m e after lost exact free size save = omega
+pub gain : (r m e H : ℕ) →
+   m ≡ r + e → m * H ≡ r * H + H * e
+gain r m e H full = omega (ap (λ x. x * H) full)
+
+
+-- Supporting-power comparison at enlarged size. y=m, x=Dd,
+-- 1+T is an integer lower factor for the enlarged size.
+pub growth : (n x y T : ℕ) →
+    x ≤ y → 1 ≤ T →
+    y * (x ^ suc n) * ((1 + T) ^ suc (suc n)) ≤
+       (x + T * y) ^ suc (suc n)
+growth zero x y T ordered large =
+    let d : x ≤ T * T * y = omega (mul-le-mul_right y large,mul-le-mul_right (T * y) large)
+    in let eq : y ≡ y - x + x = omega
+    in omega (mul-le-mul_right (y - x) d,
+        ap (λ z. (T * T * y) * z) eq,
+        ap (λ z. x * z) eq,
+        pow-suc (x + T * y) 1,
+        ap (λ z. (x + T * y) * z) (pow-suc (x + T * y) 0),
+        ap (λ z. (x + T * y) * (x + T * y) * z) (pow-zero (x + T * y)),
+        ap (λ z. y * z * ((1 + T) ^ 2)) (pow-suc x 0),
+        ap (λ z. y * x * z * ((1 + T) ^ 2)) (pow-zero x),
+        ap (λ z. y * x * z) (pow-suc (1 + T) 1),
+        ap (λ z. y * x * (1 + T) * z) (pow-suc (1 + T) 0),
+        ap (λ z. y * x * (1 + T) * (1 + T) * z) (pow-zero (1 + T)))
+growth (suc n) x y T order large =
+    let h : x * (1 + T) ≤ x + T * y = omega (mul-le-mul_right T order)
+    in omega (mul-le-mul_right (x * (1 + T)) (growth n x y T order large),
+        mul-le-mul_right ((x + T * y) ^ suc (suc n)) h,
+        pow-suc (x + T * y) (suc (suc n)),
+        ap (λ z. y * z * ((1 + T) ^ suc (suc (suc n)))) (pow-suc x (suc n)),
+        ap (λ z. y * x * (x ^ suc n) * z) (pow-suc (1 + T) (suc (suc n))))
+
+
+-- v=P/Q, slack is P times the score difference, loss counts internal edges.
+pub exactCost : (m n P Q e inner u live g slack loss : ℕ) →
+   m ≡ n + u → g + loss ≡ inner + live →
+   P * n + Q * e + slack ≡ P * m + Q * g →
+   Q * e + slack + Q * loss ≡ Q * inner + P * u + Q * live
+exactCost m n P Q e inner u live g slack loss size cost opt =
+   omega (ap (λ t. P * t) size,ap (λ t. Q * t) cost)
+
+pub noLoss : (e inner expense live slack loss : ℕ) →
+   e + slack + loss ≡ inner + expense + live →
+   e ≡ inner + expense + live → slack + loss ≡ 0
+noLoss e inner expense live slack loss exact tie = omega
+
+
+-- T: the integer carries in an arithmetic progression of residues.
+-- signs are represented by adding the same compensating term.
+pub twoGaps : (x y s t r p bit M d c : ℕ) →
+  t + p * bit ≡ s + r → y + M * t + c ≡ x + M * s + d →
+  y + M * r + c ≡ x + d + M * p * bit
+twoGaps x y s t r p bit M d c step target =
+  omega (ap (λ z. M * z) step)
+
+pub combine : (scale win e g old new fee total : ℕ) →
+  total + win * old ≡ scale * g + new →
+  scale * e ≤ fee + total →
+  scale * e + win * old ≤ fee + scale * g + new
+combine scale win e g old new fee total average compare = omega
+
+pub relative : (e inner W price : ℕ) →
+  2 * e ≤ 2 * inner + 4 * price + W →
+  W ≤ e → e ≤ 2 * inner + 4 * price
+relative e inner W price compare cheap = omega
+
+-- U: translation constraints, Jensen failures, and modal increments.
+pub signedBlock : (x y z i j h p : ℕ) →
+  x + p * i + z + p * h ≡ 2 * (y + p * j) →
+  x + z + p * (i + h) ≡ 2 * y + p * (2 * j)
+signedBlock x y z i j h p eq = omega
+
+-- A and B represent signed curvature sums at radii j and j-1.
+pub largerRadius : (a b c d e A K B L : ℕ) →
+  A + b + d ≡ 2 * c + K → B + a + e ≡ 2 * c + L →
+  2 * A + L + 2 * b + 2 * d ≡ 2 * c + 2 * K + B + a + e
+largerRadius a b c d e A K B L first second = omega
+
+pub parallel : (a b c d mid : ℕ) →
+  a + d ≡ 2 * mid → b + c ≡ 2 * mid → a + d ≡ b + c
+parallel a b c d mid first second = omega
+
+-- If 1/2 < M/n <= 2/3 then 9*(M^2+(n-M)^2) <= 5*n^2.
+pub notLarge : (M n R : ℕ) →
+  M + R ≡ n → n ≤ 2 * M → 3 * M ≤ 2 * n →
+  9 * (M * M + R * R) ≤ 5 * n * n
+notLarge M n R total half small =
+  let h : n ≤ 3 * M = omega
+  in let eq : 2 * n - 3 * M + 3 * M ≡ 2 * n = omega
+  in omega (mul-le-mul_right (2 * n - 3 * M) h,ap (λ i. i * n) total,
+            ap (λ i. i * M) total,ap (λ i. i * R) total,
+            ap (λ i. i * n) eq,
+            ap (λ i. i * M) eq)
+
+pub modeDouble : (n missedA missedB : ℕ) →
+  3 * missedA < n → 3 * missedB < n → 2 * missedA + missedB < n
+modeDouble n missedA missedB first second = omega
+
+pub majority : (n M R bad : ℕ) →
+  M + R ≡ n → 2 * n ≤ 3 * M → M * R ≤ bad →
+  2 * n * R ≤ 3 * bad
+majority n M R bad total large energy = omega (mul-le-mul_right R large)
+
+pub changed : (n k theta bad err : ℕ) →
+  3 ≤ k → theta ≤ n → 2 * n ≤ 9 * bad → 2 * theta ≤ 3 * k * bad + err
+changed n k theta bad err large bounded many = omega (mul-le-mul_right bad large)
+
+-- One duplicated residue. All cross carries have magnitude at most p.
+pub singleHeight : (a b c p u v : ℕ) →
+  a ≤ p → b ≤ p → c ≤ p →
+  0 < a + c → a + c < 2 * p →
+  a + c + p * u ≡ 2 * b + p * v →
+  u ≤ v + 1
+singleHeight a b c p u v left mid right low high eq =
+  let h : v + 2 ≤ u → u ≤ v + 1 =
+       λ f. omega (mul-le-mul_right p f)
+  in grind h
+
+pub singleLower : (a b c p u v : ℕ) →
+  a ≤ p → b ≤ p → c ≤ p →
+  0 < a + c → a + c < 2 * p →
+  a + c + p * u ≡ 2 * b + p * v →
+  v ≤ u + 1
+singleLower a b c p u v left mid right low high eq =
+  let h : u + 2 ≤ v → v ≤ u + 1 =
+       λ f. omega (mul-le-mul_right p f)
+  in grind h
+
+pub rowSize : (p old added trim m : ℕ) →
+  24 * p * trim ≤ m → 3 * p * old + m ≤ 3 * p * added →
+  4 * p * (trim + old) + m ≤ 4 * p * added
+rowSize p old added trim m small large = omega
+
+pub rowCount : (old internal cross same fresh base reserve target : ℕ) →
+  internal ≤ old → cross ≤ 2 * old + 2 * fresh →
+  base ≤ internal + cross + same → reserve + 3 * old + 2 * fresh ≤ base →
+  same ≤ target → reserve ≤ target
+rowCount old internal cross same fresh base reserve target inner outer count full cap = omega
+
+pub options : (n absent single double : ℕ) →
+  absent + single + double ≡ n → double ≤ absent + 1 →
+  single + 2 * double ≤ n + 1
+options n absent single double split forced = omega
+
+
+-- Integer-scaled (100)-(101). win/total is alpha. mass is twice
+-- the sum of full-image counts, win * W is the weighted directed count.
+-- Counts and fees may be scaled by a common denominator.
+pub linearBound : (win total inner outer keepIn keepOut W fee mass : ℕ) →
+    0 < win → win ≤ total → total ≤ 2 * win →
+    keepIn ≤ inner → keepOut ≤ outer →
+    mass + 2 * win * keepOut ≡ 2 * total * (keepIn + keepOut) + win * W →
+    2 * total * (inner + outer) ≤ 2 * total * fee + mass →
+    2 * outer ≤ 4 * fee + W
+linearBound win total inner outer keepIn keepOut W fee mass pos unit half adj cross average score =
+   let split : total - win + win ≡ total = omega
+   in let result : win * (2 * outer) ≤ win * (4 * fee + W) =
+        omega (mul-le-mul_right total adj, mul-le-mul_right (total - win) cross,
+          ap (λ t. t * keepOut) split, ap (λ t. t * outer) split, mul-le-mul_right fee half)
+   in le_of_mul-le-mul_left result pos
+
+pub slope : (e inner outer W fee r : ℕ) →
+    e ≡ inner + outer → 2 * outer ≤ 4 * fee + W →
+    2 * r * inner ≤ e → r * W + 2 * e ≤ 2 * r * e →
+    e ≤ 4 * r * fee
+slope e inner outer W fee r sum result rare cheap =
+    omega (mul-le-mul_right r result,ap (λ t. r * t) sum)
+
+-- U.2: agreements among increments for a fixed translation.
+pub largeMode : (n M R agree fail : ℕ) →
+    M + R ≡ n → n * n ≤ agree + 2 * fail →
+    agree ≤ M * n → agree ≤ M * M + R * R →
+    9 * fail < 2 * n * n → 2 * n < 3 * M
+largeMode n M R agree fail sizes pairs top squares rare =
+    let half : n ≤ 2 * M =
+      let small : 2 * M < n → n ≤ 2 * M = λ h. omega (mul-le-mul_right n h)
+      in grind small
+    in let low : 3 * M ≤ 2 * n → 2 * n < 3 * M =
+       λ h. omega (notLarge M n R sizes half h)
+    in grind low
+
+-- If all modal absolute increments double under t -> 2t and
+-- are bounded, each vanishes. No bound on the group order is used.
+pub boundedDouble : (cap : ℕ) (a dbl : ℕ → ℕ) →
+    ((t : ℕ) → a (dbl t) ≡ 2 * a t) →
+    ((t : ℕ) → a t ≤ cap) → (t : ℕ) → a t ≡ 0
+boundedDouble zero a dbl step limit t = omega (limit t)
+boundedDouble (suc cap) a dbl step limit t =
+    boundedDouble cap a dbl step (λ j. omega (step j, limit (dbl j))) t
+
+pub modeWeight : (n M R agree fail : ℕ) →
+    M + R ≡ n → n * n ≤ agree + 2 * fail →
+    agree ≤ M * n → agree ≤ M * M + R * R →
+    9 * fail < 2 * n * n → 2 * n * R ≤ 3 * fail
+modeWeight n M R agree fail sizes pairs top squares rare =
+   let both : M * R ≤ fail =
+      omega (ap (λ z. z * n) sizes,ap (λ z. z * M) sizes,ap (λ z. z * R) sizes)
+   in majority n M R fail sizes
+      (omega (largeMode n M R agree fail sizes pairs top squares rare)) both
+
+
+-- W. Clear denominators: alpha = A/B, error H/B. F denotes
+-- all fees. The adjusted estimate can absorb discarded words.
+pub integerHeight : (A B H e F W observed : ℕ) →
+  2 * B * e ≤ 2 * B * F + observed →
+  observed + 2 * A * e ≤ 2 * (B + H) * e + (A + H) * W →
+  2 * A * e ≤ 2 * B * F + 2 * H * e + (A + H) * W
+integerHeight A B H e F W observed opt carry = omega
+
+pub heightSlope : (A B H e F W R : ℕ) →
+  0 < A → B ≤ 2 * A → 4 * R * H ≤ A →
+  2 * A * e ≤ 2 * B * F + 2 * H * e + (A + H) * W →
+  R * W + 2 * e ≤ 2 * R * e → e ≤ 4 * R * F
+heightSlope A B H e F W R pos half error compare cheap =
+    let upper : A * e ≤ A * (4 * R * F) =
+       omega (mul-le-mul_right R compare,mul-le-mul_right (A + H) cheap,
+               mul-le-mul_right (R * F) half,mul-le-mul_right e error)
+    in le_of_mul-le-mul_left upper pos
+
+pub packHeight : (A B H e k S W F loss : ℕ) →
+  2 * A * e ≤ 2 * B * F + 2 * H * e + (A + H) * W →
+  F ≤ k * S + loss → W ≤ S →
+  2 * A * e ≤ (2 * B * k + A + H) * S + 2 * B * loss + 2 * H * e
+packHeight A B H e k S W F loss compare sat away =
+   omega (mul-le-mul_right B sat, mul-le-mul_right (A + H) away)
+
+-- Two coordinate differences determine the height. Reverse
+-- the two equations to ensure the determinant is positive.
+pub uniqueHeight : (a b c d t u g h : ℕ) →
+    c * b < a * d →
+    a * g + b * t ≡ a * h + b * u →
+    c * g + d * t ≡ c * h + d * u → t ≡ u
+uniqueHeight a b c d t u g h nz first second =
+   let z : a * d - c * b + c * b ≡ a * d = omega
+   in let p : 0 < a * d - c * b = omega
+   in let eq : (a * d - c * b) * t ≡ (a * d - c * b) * u =
+        omega (ap (λ x. c * x) first,ap (λ x. a * x) second,
+               ap (λ x. x * t) z,ap (λ x. x * u) z)
+   in let L : (a * d - c * b) * t ≤ (a * d - c * b) * u = omega
+   in let R : (a * d - c * b) * u ≤ (a * d - c * b) * t = omega
+   in omega (le_of_mul-le-mul_left L p, le_of_mul-le-mul_left R p)
+
+pub mark : (M N T hits bad : ℕ) →
+   0 < M → bad * M ≤ T * hits → T * hits ≤ N * M → bad ≤ N
+mark M N T hits bad pos lower upper =
+   let h : M * bad ≤ M * N = omega
+   in le_of_mul-le-mul_left h pos
+
+
+-- W.4. v and Lambda have been cleared to the same units.
+-- gain = Lambda*e, cost = v*|Z|, margin = cost-(e-kept).
+pub priceDrop : (e gain cost trim q observed kept charged errors margin : ℕ) →
+   e + gain ≤ cost + trim + q * observed →
+   q * observed ≤ kept + charged + errors →
+   margin + e ≡ cost + kept →
+   gain ≤ margin + charged + trim + errors
+priceDrop e gain cost trim q observed kept charged errors margin price mean account = omega
+
+pub packDrop : (k gain margin charge err touch away used S : ℕ) →
+   3 ≤ k →
+   gain ≤ margin + charge + err →
+   margin ≤ used → used ≤ k * touch →
+   2 * charge + 2 * away ≤ k * away →
+   S ≡ touch + away →
+   gain ≤ k * S + err
+packDrop k gain margin charge err touch away used S size drop nonneg cap avg total =
+   omega (ap (λ i. k * i) total)
+
+-- In a finite weighted repair instance, deleting an additional site
+-- cannot help if its total incident weight is at most the price.
+pub localRepair : (prior untouched incident fee : ℕ) →
+   incident ≤ fee →
+   prior + untouched + incident ≤ prior + fee + untouched
+localRepair prior untouched incident fee limit = omega
+
+pub relativeDrop : (e coefficient err score gap : ℕ) →
+   coefficient * e ≤ score + err →
+   score + gap * e ≤ coefficient * e → gap * e ≤ err
+relativeDrop e coefficient err score gap lower upper = omega
+
+
+-- At v=8/3 on the 23-site example, a surviving signed triple
+-- costs three and a lost old triple saves six in sixths.
+pub twentyThreeRepair : (sites lost live : ℕ) →
+    lost ≤ sites →
+    (sites ≡ 0 → 6 ≤ live) → (sites ≡ 1 → 3 ≤ live) →
+    18 + 6 * lost ≤ 16 * sites + 3 * live
+twentyThreeRepair sites lost live disjoint none one = grind (none,one)
+
+pub twentyThreePower : (j g : ℕ) →
+   4 * (j - 9) * (j - 9) ≤ 9 * g → 8 * j ≤ 84 + 3 * g
+twentyThreePower j g h =
+   let low : j ≤ 9 → 8 * j ≤ 84 + 3 * g = λ u. omega
+   in let hi : 9 ≤ j → 8 * j ≤ 84 + 3 * g = λ u.
+      let a : j - 9 ≤ 3 → 8 * j ≤ 84 + 3 * g = λ l.
+         let s : 0 ≤ (3 - (j - 9)) * (3 - (j - 9)) = omega
+         in let eq : 3 - (j - 9) + (j - 9) ≡ 3 = omega
+         in omega (ap (λ x. x * (3 - (j - 9))) eq,ap (λ x. x * (j - 9)) eq)
+      in let b : 3 ≤ j - 9 → 8 * j ≤ 84 + 3 * g = λ l.
+         let s : 0 ≤ (j - 9 - 3) * (j - 9 - 3) = omega
+         in let eq : j - 9 - 3 + 3 ≡ j - 9 = omega
+         in omega (ap (λ x. x * (j - 9 - 3)) eq,ap (λ x. x * (j - 9)) eq)
+      in grind (a,b)
+   in grind (low,hi)
+
+
+-- X. Successive comparisons after clearing positive denominators.
+pub productN : ℕ → (ℕ → ℕ) → ℕ
+productN zero f = 1
+productN (suc n) f = productN n f * f n
+
+pub accumulate : (n : ℕ) (left right G : ℕ → ℕ) →
+    ((j : ℕ) → j < n → left j * G j ≤ right j * G (suc j)) →
+    productN n left * G zero ≤ productN n right * G n
+unfolding productN
+accumulate zero left right G step = omega
+accumulate (suc n) left right G step =
+   let past = accumulate n left right G (λ j low. step j omega)
+   in omega (mul-le-mul_right (left n) past,
+             mul-le-mul_right (productN n right) (step n omega))
+
+pub compareProduct : (n s : ℕ) (left right G : ℕ → ℕ) →
+    ((j : ℕ) → j < n → left j * G j ≤ right j * G (suc j)) →
+    s * G n ≤ G zero → 0 < G n →
+    productN n left * s ≤ productN n right
+compareProduct n s left right G step copy positive =
+   let q : G n * (productN n left * s) ≤ G n * productN n right =
+      omega (mul-le-mul_right (productN n left) copy,accumulate n left right G step)
+   in le_of_mul-le-mul_left q positive
+
+pub keepRatio : (A B a b G H r s : ℕ) →
+   0 < b → A * b * G ≤ B * a * H → a * s ≤ b * r →
+   A * G * s ≤ B * H * r
+keepRatio A B a b G H r s pos next cap =
+   let u : b * (A * G * s) ≤ b * (B * H * r) =
+      omega (mul-le-mul_right s next,mul-le-mul_right (B * H) cap)
+   in le_of_mul-le-mul_left u pos
+
+pub halveLog : (mass root loss constant : ℕ) →
+    2 * loss ≤ mass → mass ≤ constant * root + loss →
+    mass ≤ 2 * constant * root
+halveLog mass root loss constant small gap = omega
+
+pub rootBound : (mass root scale C : ℕ) →
+   root * root ≤ scale * mass → mass ≤ C * root → 0 < root →
+   root ≤ C * scale
+rootBound mass root scale C low high pos =
+   let bound : root * root ≤ root * (C * scale) =
+      omega (mul-le-mul_right scale high)
+   in le_of_mul-le-mul_left bound pos
+
+pub terminal : (total smaller voutside loss number price surplus : ℕ) →
+    total ≤ number * (smaller + price) + voutside + loss →
+    number * smaller + surplus ≤ total →
+    surplus ≤ voutside + loss + number * price
+terminal total smaller voutside loss number price surplus rows gap = omega
+
+
+-- Y.2. Clear denominators and signs in the projected third coordinate.
+-- The three positions are 0,i,j after translating the first index.
+pub thirdSite : (x y z i j a b g h t : ℕ) →
+   y + i * h ≡ x + i * g + a * t →
+   z + j * h ≡ x + j * g + b * t →
+   i * z + j * x + j * a * t ≡ i * x + j * y + i * b * t
+thirdSite x y z i j a b g h t second third =
+   omega (ap (λ u. j * u) second,ap (λ u. i * u) third)
+
+pub thirdDistinct : (i x y b c t u : ℕ) →
+   c < b → t < u →
+   i * x + b * u + c * t ≡ i * y + b * t + c * u →
+   i * x < i * y
+thirdDistinct i x y b c t u nonzero order eq =
+   let pos : 0 < (b - c) * (u - t) = mul-pos (omega) (omega)
+   in let a : b - c + c ≡ b = omega
+   in let d : u - t + t ≡ u = omega
+   in omega (ap (λ r. r * (u - t)) a,ap (λ r. b * r) d,ap (λ r. c * r) d)
+
+pub pairLoss : (k e cap pairs removed : ℕ) →
+   pairs ≤ k * k * e → removed ≤ pairs * cap →
+   removed ≤ k * k * e * cap
+pairLoss k e cap pairs removed count charge = omega (mul-le-mul_right cap count)
+
+
+pub branch : (i a b : ℕ) → i ≤ 1 → (i ≡ 0 → a ≤ b) → (i ≡ 1 → a ≤ b) → a ≤ b
+branch i a b bit low high = grind (low,high)
+
+pub eight : (u0 u1 u2 u3 u4 u5 u6 u7 l0 l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 : ℕ) →
+   u0 ≤ 1 → u1 ≤ 1 → u2 ≤ 1 → u3 ≤ 1 → u4 ≤ 1 → u5 ≤ 1 → u6 ≤ 1 → u7 ≤ 1 →
+   u0 + u1 + u2 ≤ 2 + l0 →
+   u0 + u2 + u4 ≤ 2 + l1 →
+   u0 + u3 + u6 ≤ 2 + l2 →
+   u1 + u2 + u3 ≤ 2 + l3 →
+   u1 + u3 + u5 ≤ 2 + l4 →
+   u1 + u4 + u7 ≤ 2 + l5 →
+   u2 + u3 + u4 ≤ 2 + l6 →
+   u2 + u4 + u6 ≤ 2 + l7 →
+   u3 + u4 + u5 ≤ 2 + l8 →
+   u3 + u5 + u7 ≤ 2 + l9 →
+   u4 + u5 + u6 ≤ 2 + l10 →
+   u5 + u6 + u7 ≤ 2 + l11 →
+   1 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7) ≤ 4 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11)
+eight u0 u1 u2 u3 u4 u5 u6 u7 l0 l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 b0 b1 b2 b3 b4 b5 b6 b7 h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 =
+   omega only (b0, b1, b2, b3, b4, b5, b6, b7, h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11)
+
+pub score2 : (u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13 u14 u15 u16 l0 l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 l12 l13 l14 l15 l16 l17 l18 l19 l20 l21 l22 l23 l24 l25 l26 l27 l28 l29 l30 l31 l32 l33 l34 l35 l36 l37 l38 l39 l40 l41 l42 l43 l44 l45 l46 l47 l48 l49 l50 l51 l52 l53 l54 l55 l56 l57 l58 l59 l60 l61 l62 l63 : ℕ) →
+   u0 ≤ 1 → u1 ≤ 1 → u2 ≤ 1 → u3 ≤ 1 → u4 ≤ 1 → u5 ≤ 1 → u6 ≤ 1 → u7 ≤ 1 → u8 ≤ 1 → u9 ≤ 1 → u10 ≤ 1 → u11 ≤ 1 → u12 ≤ 1 → u13 ≤ 1 → u14 ≤ 1 → u15 ≤ 1 → u16 ≤ 1 →
+   u0 + u1 + u2 ≤ 2 + l0 →
+   u0 + u2 + u4 ≤ 2 + l1 →
+   u0 + u3 + u6 ≤ 2 + l2 →
+   u0 + u4 + u8 ≤ 2 + l3 →
+   u0 + u5 + u10 ≤ 2 + l4 →
+   u0 + u6 + u12 ≤ 2 + l5 →
+   u0 + u7 + u14 ≤ 2 + l6 →
+   u0 + u8 + u16 ≤ 2 + l7 →
+   u1 + u2 + u3 ≤ 2 + l8 →
+   u1 + u3 + u5 ≤ 2 + l9 →
+   u1 + u4 + u7 ≤ 2 + l10 →
+   u1 + u5 + u9 ≤ 2 + l11 →
+   u1 + u6 + u11 ≤ 2 + l12 →
+   u1 + u7 + u13 ≤ 2 + l13 →
+   u1 + u8 + u15 ≤ 2 + l14 →
+   u2 + u3 + u4 ≤ 2 + l15 →
+   u2 + u4 + u6 ≤ 2 + l16 →
+   u2 + u5 + u8 ≤ 2 + l17 →
+   u2 + u6 + u10 ≤ 2 + l18 →
+   u2 + u7 + u12 ≤ 2 + l19 →
+   u2 + u8 + u14 ≤ 2 + l20 →
+   u2 + u9 + u16 ≤ 2 + l21 →
+   u3 + u4 + u5 ≤ 2 + l22 →
+   u3 + u5 + u7 ≤ 2 + l23 →
+   u3 + u6 + u9 ≤ 2 + l24 →
+   u3 + u7 + u11 ≤ 2 + l25 →
+   u3 + u8 + u13 ≤ 2 + l26 →
+   u3 + u9 + u15 ≤ 2 + l27 →
+   u4 + u5 + u6 ≤ 2 + l28 →
+   u4 + u6 + u8 ≤ 2 + l29 →
+   u4 + u7 + u10 ≤ 2 + l30 →
+   u4 + u8 + u12 ≤ 2 + l31 →
+   u4 + u9 + u14 ≤ 2 + l32 →
+   u4 + u10 + u16 ≤ 2 + l33 →
+   u5 + u6 + u7 ≤ 2 + l34 →
+   u5 + u7 + u9 ≤ 2 + l35 →
+   u5 + u8 + u11 ≤ 2 + l36 →
+   u5 + u9 + u13 ≤ 2 + l37 →
+   u5 + u10 + u15 ≤ 2 + l38 →
+   u6 + u7 + u8 ≤ 2 + l39 →
+   u6 + u8 + u10 ≤ 2 + l40 →
+   u6 + u9 + u12 ≤ 2 + l41 →
+   u6 + u10 + u14 ≤ 2 + l42 →
+   u6 + u11 + u16 ≤ 2 + l43 →
+   u7 + u8 + u9 ≤ 2 + l44 →
+   u7 + u9 + u11 ≤ 2 + l45 →
+   u7 + u10 + u13 ≤ 2 + l46 →
+   u7 + u11 + u15 ≤ 2 + l47 →
+   u8 + u9 + u10 ≤ 2 + l48 →
+   u8 + u10 + u12 ≤ 2 + l49 →
+   u8 + u11 + u14 ≤ 2 + l50 →
+   u8 + u12 + u16 ≤ 2 + l51 →
+   u9 + u10 + u11 ≤ 2 + l52 →
+   u9 + u11 + u13 ≤ 2 + l53 →
+   u9 + u12 + u15 ≤ 2 + l54 →
+   u10 + u11 + u12 ≤ 2 + l55 →
+   u10 + u12 + u14 ≤ 2 + l56 →
+   u10 + u13 + u16 ≤ 2 + l57 →
+   u11 + u12 + u13 ≤ 2 + l58 →
+   u11 + u13 + u15 ≤ 2 + l59 →
+   u12 + u13 + u14 ≤ 2 + l60 →
+   u12 + u14 + u16 ≤ 2 + l61 →
+   u13 + u14 + u15 ≤ 2 + l62 →
+   u14 + u15 + u16 ≤ 2 + l63 →
+   2 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16) ≤ 16 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39 + l40 + l41 + l42 + l43 + l44 + l45 + l46 + l47 + l48 + l49 + l50 + l51 + l52 + l53 + l54 + l55 + l56 + l57 + l58 + l59 + l60 + l61 + l62 + l63)
+score2 u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13 u14 u15 u16 l0 l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 l12 l13 l14 l15 l16 l17 l18 l19 l20 l21 l22 l23 l24 l25 l26 l27 l28 l29 l30 l31 l32 l33 l34 l35 l36 l37 l38 l39 l40 l41 l42 l43 l44 l45 l46 l47 l48 l49 l50 l51 l52 l53 l54 l55 l56 l57 l58 l59 l60 l61 l62 l63 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15 b16 h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 =
+   branch u9 (2 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (16 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39 + l40 + l41 + l42 + l43 + l44 + l45 + l46 + l47 + l48 + l49 + l50 + l51 + l52 + l53 + l54 + l55 + l56 + l57 + l58 + l59 + l60 + l61 + l62 + l63)) b9
+ (λ c9. branch u8 (2 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (16 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39 + l40 + l41 + l42 + l43 + l44 + l45 + l46 + l47 + l48 + l49 + l50 + l51 + l52 + l53 + l54 + l55 + l56 + l57 + l58 + l59 + l60 + l61 + l62 + l63)) b8
+ (λ c8. branch u10 (2 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (16 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39 + l40 + l41 + l42 + l43 + l44 + l45 + l46 + l47 + l48 + l49 + l50 + l51 + l52 + l53 + l54 + l55 + l56 + l57 + l58 + l59 + l60 + l61 + l62 + l63)) b10
+ (λ c10. branch u6 (2 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (16 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39 + l40 + l41 + l42 + l43 + l44 + l45 + l46 + l47 + l48 + l49 + l50 + l51 + l52 + l53 + l54 + l55 + l56 + l57 + l58 + l59 + l60 + l61 + l62 + l63)) b6
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h1, h6, h8, h9, h10, h13, h15, h19, h22, h23, h25, h47, h58, h59, h60, h61, h62, h63))
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h1, h2, h5, h6, h8, h9, h10, h12, h13, h15, h16, h19, h22, h23, h25, h28, h34, h43, h47, h58, h59, h60, h61, h62, h63)))
+ (λ c10. branch u6 (2 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (16 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39 + l40 + l41 + l42 + l43 + l44 + l45 + l46 + l47 + l48 + l49 + l50 + l51 + l52 + l53 + l54 + l55 + l56 + l57 + l58 + l59 + l60 + l61 + l62 + l63)) b6
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h1, h4, h6, h8, h9, h10, h13, h15, h19, h22, h23, h25, h30, h33, h38, h46, h47, h55, h56, h57, h58, h59, h60, h61, h62, h63))
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h1, h2, h4, h5, h6, h8, h9, h10, h12, h13, h15, h16, h18, h19, h22, h23, h25, h28, h30, h33, h34, h38, h42, h43, h46, h47, h55, h56, h57, h58, h59, h60, h61, h62, h63))))
+ (λ c8. branch u10 (2 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (16 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39 + l40 + l41 + l42 + l43 + l44 + l45 + l46 + l47 + l48 + l49 + l50 + l51 + l52 + l53 + l54 + l55 + l56 + l57 + l58 + l59 + l60 + l61 + l62 + l63)) b10
+ (λ c10. branch u6 (2 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (16 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39 + l40 + l41 + l42 + l43 + l44 + l45 + l46 + l47 + l48 + l49 + l50 + l51 + l52 + l53 + l54 + l55 + l56 + l57 + l58 + l59 + l60 + l61 + l62 + l63)) b6
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h1, h3, h6, h7, h8, h9, h10, h13, h14, h15, h17, h19, h20, h22, h23, h25, h26, h31, h36, h47, h50, h51, h58, h59, h60, h61, h62, h63))
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h1, h2, h3, h5, h6, h7, h8, h9, h10, h12, h13, h14, h15, h16, h17, h19, h20, h22, h23, h25, h26, h28, h29, h31, h34, h36, h39, h43, h47, h50, h51, h58, h59, h60, h61, h62, h63)))
+ (λ c10. branch u6 (2 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (16 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39 + l40 + l41 + l42 + l43 + l44 + l45 + l46 + l47 + l48 + l49 + l50 + l51 + l52 + l53 + l54 + l55 + l56 + l57 + l58 + l59 + l60 + l61 + l62 + l63)) b6
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h1, h3, h4, h6, h7, h8, h9, h10, h13, h14, h15, h17, h19, h20, h22, h23, h25, h26, h30, h31, h33, h36, h38, h46, h47, h49, h50, h51, h55, h56, h57, h58, h59, h60, h61, h62, h63))
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h12, h13, h14, h15, h16, h17, h18, h19, h20, h22, h23, h25, h26, h28, h29, h30, h31, h33, h34, h36, h38, h39, h40, h42, h43, h46, h47, h49, h50, h51, h55, h56, h57, h58, h59, h60, h61, h62, h63)))))
+ (λ c9. branch u8 (2 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (16 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39 + l40 + l41 + l42 + l43 + l44 + l45 + l46 + l47 + l48 + l49 + l50 + l51 + l52 + l53 + l54 + l55 + l56 + l57 + l58 + l59 + l60 + l61 + l62 + l63)) b8
+ (λ c8. branch u10 (2 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (16 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39 + l40 + l41 + l42 + l43 + l44 + l45 + l46 + l47 + l48 + l49 + l50 + l51 + l52 + l53 + l54 + l55 + l56 + l57 + l58 + l59 + l60 + l61 + l62 + l63)) b10
+ (λ c10. branch u6 (2 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (16 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39 + l40 + l41 + l42 + l43 + l44 + l45 + l46 + l47 + l48 + l49 + l50 + l51 + l52 + l53 + l54 + l55 + l56 + l57 + l58 + l59 + l60 + l61 + l62 + l63)) b6
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h1, h6, h8, h9, h10, h11, h13, h15, h19, h21, h22, h23, h25, h27, h32, h35, h37, h45, h47, h53, h54, h58, h59, h60, h61, h62, h63))
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h1, h2, h5, h6, h8, h9, h10, h11, h12, h13, h15, h16, h19, h21, h22, h23, h24, h25, h27, h28, h32, h34, h35, h37, h41, h43, h45, h47, h53, h54, h58, h59, h60, h61, h62, h63)))
+ (λ c10. branch u6 (2 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (16 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39 + l40 + l41 + l42 + l43 + l44 + l45 + l46 + l47 + l48 + l49 + l50 + l51 + l52 + l53 + l54 + l55 + l56 + l57 + l58 + l59 + l60 + l61 + l62 + l63)) b6
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h1, h4, h6, h8, h9, h10, h11, h13, h15, h19, h21, h22, h23, h25, h27, h30, h32, h33, h35, h37, h38, h45, h46, h47, h52, h53, h54, h55, h56, h57, h58, h59, h60, h61, h62, h63))
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h1, h2, h4, h5, h6, h8, h9, h10, h11, h12, h13, h15, h16, h18, h19, h21, h22, h23, h24, h25, h27, h28, h30, h32, h33, h34, h35, h37, h38, h41, h42, h43, h45, h46, h47, h52, h53, h54, h55, h56, h57, h58, h59, h60, h61, h62, h63))))
+ (λ c8. branch u10 (2 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (16 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39 + l40 + l41 + l42 + l43 + l44 + l45 + l46 + l47 + l48 + l49 + l50 + l51 + l52 + l53 + l54 + l55 + l56 + l57 + l58 + l59 + l60 + l61 + l62 + l63)) b10
+ (λ c10. branch u6 (2 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (16 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39 + l40 + l41 + l42 + l43 + l44 + l45 + l46 + l47 + l48 + l49 + l50 + l51 + l52 + l53 + l54 + l55 + l56 + l57 + l58 + l59 + l60 + l61 + l62 + l63)) b6
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h1, h3, h6, h7, h8, h9, h10, h11, h13, h14, h15, h17, h19, h20, h21, h22, h23, h25, h26, h27, h31, h32, h35, h36, h37, h44, h45, h47, h50, h51, h53, h54, h58, h59, h60, h61, h62, h63))
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h1, h2, h3, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h19, h20, h21, h22, h23, h24, h25, h26, h27, h28, h29, h31, h32, h34, h35, h36, h37, h39, h41, h43, h44, h45, h47, h50, h51, h53, h54, h58, h59, h60, h61, h62, h63)))
+ (λ c10. branch u6 (2 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (16 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39 + l40 + l41 + l42 + l43 + l44 + l45 + l46 + l47 + l48 + l49 + l50 + l51 + l52 + l53 + l54 + l55 + l56 + l57 + l58 + l59 + l60 + l61 + l62 + l63)) b6
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h1, h3, h4, h6, h7, h8, h9, h10, h11, h13, h14, h15, h17, h19, h20, h21, h22, h23, h25, h26, h27, h30, h31, h32, h33, h35, h36, h37, h38, h44, h45, h46, h47, h48, h49, h50, h51, h52, h53, h54, h55, h56, h57, h58, h59, h60, h61, h62, h63))
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, h20, h21, h22, h23, h24, h25, h26, h27, h28, h29, h30, h31, h32, h33, h34, h35, h36, h37, h38, h39, h40, h41, h42, h43, h44, h45, h46, h47, h48, h49, h50, h51, h52, h53, h54, h55, h56, h57, h58, h59, h60, h61, h62, h63)))))
+
+pub score4 : (u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13 u14 u15 u16 l0 l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 l12 l13 l14 l15 l16 l17 l18 l19 l20 l21 l22 l23 l24 l25 l26 l27 l28 l29 l30 l31 l32 l33 l34 l35 l36 l37 l38 l39 l40 l41 l42 l43 l44 l45 l46 l47 l48 l49 l50 l51 l52 l53 l54 l55 l56 l57 l58 l59 l60 l61 l62 l63 : ℕ) →
+   u0 ≤ 1 → u1 ≤ 1 → u2 ≤ 1 → u3 ≤ 1 → u4 ≤ 1 → u5 ≤ 1 → u6 ≤ 1 → u7 ≤ 1 → u8 ≤ 1 → u9 ≤ 1 → u10 ≤ 1 → u11 ≤ 1 → u12 ≤ 1 → u13 ≤ 1 → u14 ≤ 1 → u15 ≤ 1 → u16 ≤ 1 →
+   u0 + u1 + u2 ≤ 2 + l0 →
+   u0 + u2 + u4 ≤ 2 + l1 →
+   u0 + u3 + u6 ≤ 2 + l2 →
+   u0 + u4 + u8 ≤ 2 + l3 →
+   u0 + u5 + u10 ≤ 2 + l4 →
+   u0 + u6 + u12 ≤ 2 + l5 →
+   u0 + u7 + u14 ≤ 2 + l6 →
+   u0 + u8 + u16 ≤ 2 + l7 →
+   u1 + u2 + u3 ≤ 2 + l8 →
+   u1 + u3 + u5 ≤ 2 + l9 →
+   u1 + u4 + u7 ≤ 2 + l10 →
+   u1 + u5 + u9 ≤ 2 + l11 →
+   u1 + u6 + u11 ≤ 2 + l12 →
+   u1 + u7 + u13 ≤ 2 + l13 →
+   u1 + u8 + u15 ≤ 2 + l14 →
+   u2 + u3 + u4 ≤ 2 + l15 →
+   u2 + u4 + u6 ≤ 2 + l16 →
+   u2 + u5 + u8 ≤ 2 + l17 →
+   u2 + u6 + u10 ≤ 2 + l18 →
+   u2 + u7 + u12 ≤ 2 + l19 →
+   u2 + u8 + u14 ≤ 2 + l20 →
+   u2 + u9 + u16 ≤ 2 + l21 →
+   u3 + u4 + u5 ≤ 2 + l22 →
+   u3 + u5 + u7 ≤ 2 + l23 →
+   u3 + u6 + u9 ≤ 2 + l24 →
+   u3 + u7 + u11 ≤ 2 + l25 →
+   u3 + u8 + u13 ≤ 2 + l26 →
+   u3 + u9 + u15 ≤ 2 + l27 →
+   u4 + u5 + u6 ≤ 2 + l28 →
+   u4 + u6 + u8 ≤ 2 + l29 →
+   u4 + u7 + u10 ≤ 2 + l30 →
+   u4 + u8 + u12 ≤ 2 + l31 →
+   u4 + u9 + u14 ≤ 2 + l32 →
+   u4 + u10 + u16 ≤ 2 + l33 →
+   u5 + u6 + u7 ≤ 2 + l34 →
+   u5 + u7 + u9 ≤ 2 + l35 →
+   u5 + u8 + u11 ≤ 2 + l36 →
+   u5 + u9 + u13 ≤ 2 + l37 →
+   u5 + u10 + u15 ≤ 2 + l38 →
+   u6 + u7 + u8 ≤ 2 + l39 →
+   u6 + u8 + u10 ≤ 2 + l40 →
+   u6 + u9 + u12 ≤ 2 + l41 →
+   u6 + u10 + u14 ≤ 2 + l42 →
+   u6 + u11 + u16 ≤ 2 + l43 →
+   u7 + u8 + u9 ≤ 2 + l44 →
+   u7 + u9 + u11 ≤ 2 + l45 →
+   u7 + u10 + u13 ≤ 2 + l46 →
+   u7 + u11 + u15 ≤ 2 + l47 →
+   u8 + u9 + u10 ≤ 2 + l48 →
+   u8 + u10 + u12 ≤ 2 + l49 →
+   u8 + u11 + u14 ≤ 2 + l50 →
+   u8 + u12 + u16 ≤ 2 + l51 →
+   u9 + u10 + u11 ≤ 2 + l52 →
+   u9 + u11 + u13 ≤ 2 + l53 →
+   u9 + u12 + u15 ≤ 2 + l54 →
+   u10 + u11 + u12 ≤ 2 + l55 →
+   u10 + u12 + u14 ≤ 2 + l56 →
+   u10 + u13 + u16 ≤ 2 + l57 →
+   u11 + u12 + u13 ≤ 2 + l58 →
+   u11 + u13 + u15 ≤ 2 + l59 →
+   u12 + u13 + u14 ≤ 2 + l60 →
+   u12 + u14 + u16 ≤ 2 + l61 →
+   u13 + u14 + u15 ≤ 2 + l62 →
+   u14 + u15 + u16 ≤ 2 + l63 →
+   4 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16) ≤ 36 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39 + l40 + l41 + l42 + l43 + l44 + l45 + l46 + l47 + l48 + l49 + l50 + l51 + l52 + l53 + l54 + l55 + l56 + l57 + l58 + l59 + l60 + l61 + l62 + l63)
+score4 u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13 u14 u15 u16 l0 l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 l12 l13 l14 l15 l16 l17 l18 l19 l20 l21 l22 l23 l24 l25 l26 l27 l28 l29 l30 l31 l32 l33 l34 l35 l36 l37 l38 l39 l40 l41 l42 l43 l44 l45 l46 l47 l48 l49 l50 l51 l52 l53 l54 l55 l56 l57 l58 l59 l60 l61 l62 l63 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15 b16 h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 =
+   branch u9 (4 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (36 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39 + l40 + l41 + l42 + l43 + l44 + l45 + l46 + l47 + l48 + l49 + l50 + l51 + l52 + l53 + l54 + l55 + l56 + l57 + l58 + l59 + l60 + l61 + l62 + l63)) b9
+ (λ c9. branch u8 (4 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (36 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39 + l40 + l41 + l42 + l43 + l44 + l45 + l46 + l47 + l48 + l49 + l50 + l51 + l52 + l53 + l54 + l55 + l56 + l57 + l58 + l59 + l60 + l61 + l62 + l63)) b8
+ (λ c8. branch u10 (4 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (36 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39 + l40 + l41 + l42 + l43 + l44 + l45 + l46 + l47 + l48 + l49 + l50 + l51 + l52 + l53 + l54 + l55 + l56 + l57 + l58 + l59 + l60 + l61 + l62 + l63)) b10
+ (λ c10. branch u6 (4 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (36 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39 + l40 + l41 + l42 + l43 + l44 + l45 + l46 + l47 + l48 + l49 + l50 + l51 + l52 + l53 + l54 + l55 + l56 + l57 + l58 + l59 + l60 + l61 + l62 + l63)) b6
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h1, h6, h8, h9, h10, h13, h15, h19, h22, h23, h25, h47, h58, h59, h60, h61, h62, h63))
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h1, h2, h5, h6, h8, h9, h10, h12, h13, h15, h16, h19, h22, h23, h25, h28, h34, h43, h47, h58, h59, h60, h61, h62, h63)))
+ (λ c10. branch u6 (4 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (36 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39 + l40 + l41 + l42 + l43 + l44 + l45 + l46 + l47 + l48 + l49 + l50 + l51 + l52 + l53 + l54 + l55 + l56 + l57 + l58 + l59 + l60 + l61 + l62 + l63)) b6
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h1, h4, h6, h8, h9, h10, h13, h15, h19, h22, h23, h25, h30, h33, h38, h46, h47, h55, h56, h57, h58, h59, h60, h61, h62, h63))
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h1, h2, h4, h5, h6, h8, h9, h10, h12, h13, h15, h16, h18, h19, h22, h23, h25, h28, h30, h33, h34, h38, h42, h43, h46, h47, h55, h56, h57, h58, h59, h60, h61, h62, h63))))
+ (λ c8. branch u10 (4 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (36 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39 + l40 + l41 + l42 + l43 + l44 + l45 + l46 + l47 + l48 + l49 + l50 + l51 + l52 + l53 + l54 + l55 + l56 + l57 + l58 + l59 + l60 + l61 + l62 + l63)) b10
+ (λ c10. branch u6 (4 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (36 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39 + l40 + l41 + l42 + l43 + l44 + l45 + l46 + l47 + l48 + l49 + l50 + l51 + l52 + l53 + l54 + l55 + l56 + l57 + l58 + l59 + l60 + l61 + l62 + l63)) b6
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h1, h3, h6, h7, h8, h9, h10, h13, h14, h15, h17, h19, h20, h22, h23, h25, h26, h31, h36, h47, h50, h51, h58, h59, h60, h61, h62, h63))
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h1, h2, h3, h5, h6, h7, h8, h9, h10, h12, h13, h14, h15, h16, h17, h19, h20, h22, h23, h25, h26, h28, h29, h31, h34, h36, h39, h43, h47, h50, h51, h58, h59, h60, h61, h62, h63)))
+ (λ c10. branch u6 (4 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (36 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39 + l40 + l41 + l42 + l43 + l44 + l45 + l46 + l47 + l48 + l49 + l50 + l51 + l52 + l53 + l54 + l55 + l56 + l57 + l58 + l59 + l60 + l61 + l62 + l63)) b6
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h1, h3, h4, h6, h7, h8, h9, h10, h13, h14, h15, h17, h19, h20, h22, h23, h25, h26, h30, h31, h33, h36, h38, h46, h47, h49, h50, h51, h55, h56, h57, h58, h59, h60, h61, h62, h63))
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h12, h13, h14, h15, h16, h17, h18, h19, h20, h22, h23, h25, h26, h28, h29, h30, h31, h33, h34, h36, h38, h39, h40, h42, h43, h46, h47, h49, h50, h51, h55, h56, h57, h58, h59, h60, h61, h62, h63)))))
+ (λ c9. branch u8 (4 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (36 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39 + l40 + l41 + l42 + l43 + l44 + l45 + l46 + l47 + l48 + l49 + l50 + l51 + l52 + l53 + l54 + l55 + l56 + l57 + l58 + l59 + l60 + l61 + l62 + l63)) b8
+ (λ c8. branch u10 (4 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (36 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39 + l40 + l41 + l42 + l43 + l44 + l45 + l46 + l47 + l48 + l49 + l50 + l51 + l52 + l53 + l54 + l55 + l56 + l57 + l58 + l59 + l60 + l61 + l62 + l63)) b10
+ (λ c10. branch u6 (4 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (36 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39 + l40 + l41 + l42 + l43 + l44 + l45 + l46 + l47 + l48 + l49 + l50 + l51 + l52 + l53 + l54 + l55 + l56 + l57 + l58 + l59 + l60 + l61 + l62 + l63)) b6
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h1, h6, h8, h9, h10, h11, h13, h15, h19, h21, h22, h23, h25, h27, h32, h35, h37, h45, h47, h53, h54, h58, h59, h60, h61, h62, h63))
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h1, h2, h5, h6, h8, h9, h10, h11, h12, h13, h15, h16, h19, h21, h22, h23, h24, h25, h27, h28, h32, h34, h35, h37, h41, h43, h45, h47, h53, h54, h58, h59, h60, h61, h62, h63)))
+ (λ c10. branch u6 (4 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (36 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39 + l40 + l41 + l42 + l43 + l44 + l45 + l46 + l47 + l48 + l49 + l50 + l51 + l52 + l53 + l54 + l55 + l56 + l57 + l58 + l59 + l60 + l61 + l62 + l63)) b6
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h1, h4, h6, h8, h9, h10, h11, h13, h15, h19, h21, h22, h23, h25, h27, h30, h32, h33, h35, h37, h38, h45, h46, h47, h52, h53, h54, h55, h56, h57, h58, h59, h60, h61, h62, h63))
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h1, h2, h4, h5, h6, h8, h9, h10, h11, h12, h13, h15, h16, h18, h19, h21, h22, h23, h24, h25, h27, h28, h30, h32, h33, h34, h35, h37, h38, h41, h42, h43, h45, h46, h47, h52, h53, h54, h55, h56, h57, h58, h59, h60, h61, h62, h63))))
+ (λ c8. branch u10 (4 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (36 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39 + l40 + l41 + l42 + l43 + l44 + l45 + l46 + l47 + l48 + l49 + l50 + l51 + l52 + l53 + l54 + l55 + l56 + l57 + l58 + l59 + l60 + l61 + l62 + l63)) b10
+ (λ c10. branch u6 (4 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (36 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39 + l40 + l41 + l42 + l43 + l44 + l45 + l46 + l47 + l48 + l49 + l50 + l51 + l52 + l53 + l54 + l55 + l56 + l57 + l58 + l59 + l60 + l61 + l62 + l63)) b6
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h1, h3, h6, h7, h8, h9, h10, h11, h13, h14, h15, h17, h19, h20, h21, h22, h23, h25, h26, h27, h31, h32, h35, h36, h37, h44, h45, h47, h50, h51, h53, h54, h58, h59, h60, h61, h62, h63))
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h1, h2, h3, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h19, h20, h21, h22, h23, h24, h25, h26, h27, h28, h29, h31, h32, h34, h35, h36, h37, h39, h41, h43, h44, h45, h47, h50, h51, h53, h54, h58, h59, h60, h61, h62, h63)))
+ (λ c10. branch u6 (4 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (36 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39 + l40 + l41 + l42 + l43 + l44 + l45 + l46 + l47 + l48 + l49 + l50 + l51 + l52 + l53 + l54 + l55 + l56 + l57 + l58 + l59 + l60 + l61 + l62 + l63)) b6
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h1, h3, h4, h6, h7, h8, h9, h10, h11, h13, h14, h15, h17, h19, h20, h21, h22, h23, h25, h26, h27, h30, h31, h32, h33, h35, h36, h37, h38, h44, h45, h46, h47, h48, h49, h50, h51, h52, h53, h54, h55, h56, h57, h58, h59, h60, h61, h62, h63))
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, h20, h21, h22, h23, h24, h25, h26, h27, h28, h29, h30, h31, h32, h33, h34, h35, h36, h37, h38, h39, h40, h41, h42, h43, h44, h45, h46, h47, h48, h49, h50, h51, h52, h53, h54, h55, h56, h57, h58, h59, h60, h61, h62, h63)))))
+
+pub score6 : (u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13 u14 u15 u16 l0 l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 l12 l13 l14 l15 l16 l17 l18 l19 l20 l21 l22 l23 l24 l25 l26 l27 l28 l29 l30 l31 l32 l33 l34 l35 l36 l37 l38 l39 l40 l41 l42 l43 l44 l45 l46 l47 l48 l49 l50 l51 l52 l53 l54 l55 l56 l57 l58 l59 l60 l61 l62 l63 : ℕ) →
+   u0 ≤ 1 → u1 ≤ 1 → u2 ≤ 1 → u3 ≤ 1 → u4 ≤ 1 → u5 ≤ 1 → u6 ≤ 1 → u7 ≤ 1 → u8 ≤ 1 → u9 ≤ 1 → u10 ≤ 1 → u11 ≤ 1 → u12 ≤ 1 → u13 ≤ 1 → u14 ≤ 1 → u15 ≤ 1 → u16 ≤ 1 →
+   u0 + u1 + u2 ≤ 2 + l0 →
+   u0 + u2 + u4 ≤ 2 + l1 →
+   u0 + u3 + u6 ≤ 2 + l2 →
+   u0 + u4 + u8 ≤ 2 + l3 →
+   u0 + u5 + u10 ≤ 2 + l4 →
+   u0 + u6 + u12 ≤ 2 + l5 →
+   u0 + u7 + u14 ≤ 2 + l6 →
+   u0 + u8 + u16 ≤ 2 + l7 →
+   u1 + u2 + u3 ≤ 2 + l8 →
+   u1 + u3 + u5 ≤ 2 + l9 →
+   u1 + u4 + u7 ≤ 2 + l10 →
+   u1 + u5 + u9 ≤ 2 + l11 →
+   u1 + u6 + u11 ≤ 2 + l12 →
+   u1 + u7 + u13 ≤ 2 + l13 →
+   u1 + u8 + u15 ≤ 2 + l14 →
+   u2 + u3 + u4 ≤ 2 + l15 →
+   u2 + u4 + u6 ≤ 2 + l16 →
+   u2 + u5 + u8 ≤ 2 + l17 →
+   u2 + u6 + u10 ≤ 2 + l18 →
+   u2 + u7 + u12 ≤ 2 + l19 →
+   u2 + u8 + u14 ≤ 2 + l20 →
+   u2 + u9 + u16 ≤ 2 + l21 →
+   u3 + u4 + u5 ≤ 2 + l22 →
+   u3 + u5 + u7 ≤ 2 + l23 →
+   u3 + u6 + u9 ≤ 2 + l24 →
+   u3 + u7 + u11 ≤ 2 + l25 →
+   u3 + u8 + u13 ≤ 2 + l26 →
+   u3 + u9 + u15 ≤ 2 + l27 →
+   u4 + u5 + u6 ≤ 2 + l28 →
+   u4 + u6 + u8 ≤ 2 + l29 →
+   u4 + u7 + u10 ≤ 2 + l30 →
+   u4 + u8 + u12 ≤ 2 + l31 →
+   u4 + u9 + u14 ≤ 2 + l32 →
+   u4 + u10 + u16 ≤ 2 + l33 →
+   u5 + u6 + u7 ≤ 2 + l34 →
+   u5 + u7 + u9 ≤ 2 + l35 →
+   u5 + u8 + u11 ≤ 2 + l36 →
+   u5 + u9 + u13 ≤ 2 + l37 →
+   u5 + u10 + u15 ≤ 2 + l38 →
+   u6 + u7 + u8 ≤ 2 + l39 →
+   u6 + u8 + u10 ≤ 2 + l40 →
+   u6 + u9 + u12 ≤ 2 + l41 →
+   u6 + u10 + u14 ≤ 2 + l42 →
+   u6 + u11 + u16 ≤ 2 + l43 →
+   u7 + u8 + u9 ≤ 2 + l44 →
+   u7 + u9 + u11 ≤ 2 + l45 →
+   u7 + u10 + u13 ≤ 2 + l46 →
+   u7 + u11 + u15 ≤ 2 + l47 →
+   u8 + u9 + u10 ≤ 2 + l48 →
+   u8 + u10 + u12 ≤ 2 + l49 →
+   u8 + u11 + u14 ≤ 2 + l50 →
+   u8 + u12 + u16 ≤ 2 + l51 →
+   u9 + u10 + u11 ≤ 2 + l52 →
+   u9 + u11 + u13 ≤ 2 + l53 →
+   u9 + u12 + u15 ≤ 2 + l54 →
+   u10 + u11 + u12 ≤ 2 + l55 →
+   u10 + u12 + u14 ≤ 2 + l56 →
+   u10 + u13 + u16 ≤ 2 + l57 →
+   u11 + u12 + u13 ≤ 2 + l58 →
+   u11 + u13 + u15 ≤ 2 + l59 →
+   u12 + u13 + u14 ≤ 2 + l60 →
+   u12 + u14 + u16 ≤ 2 + l61 →
+   u13 + u14 + u15 ≤ 2 + l62 →
+   u14 + u15 + u16 ≤ 2 + l63 →
+   6 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16) ≤ 60 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39 + l40 + l41 + l42 + l43 + l44 + l45 + l46 + l47 + l48 + l49 + l50 + l51 + l52 + l53 + l54 + l55 + l56 + l57 + l58 + l59 + l60 + l61 + l62 + l63)
+score6 u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13 u14 u15 u16 l0 l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 l12 l13 l14 l15 l16 l17 l18 l19 l20 l21 l22 l23 l24 l25 l26 l27 l28 l29 l30 l31 l32 l33 l34 l35 l36 l37 l38 l39 l40 l41 l42 l43 l44 l45 l46 l47 l48 l49 l50 l51 l52 l53 l54 l55 l56 l57 l58 l59 l60 l61 l62 l63 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15 b16 h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 =
+   omega only (b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15, b16, h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, h20, h21, h22, h23, h24, h25, h26, h27, h28, h29, h30, h31, h32, h33, h34, h35, h36, h37, h38, h39, h40, h41, h42, h43, h44, h45, h46, h47, h48, h49, h50, h51, h52, h53, h54, h55, h56, h57, h58, h59, h60, h61, h62, h63)
+
+pub score8 : (u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13 u14 u15 u16 l0 l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 l12 l13 l14 l15 l16 l17 l18 l19 l20 l21 l22 l23 l24 l25 l26 l27 l28 l29 l30 l31 l32 l33 l34 l35 l36 l37 l38 l39 l40 l41 l42 l43 l44 l45 l46 l47 l48 l49 l50 l51 l52 l53 l54 l55 l56 l57 l58 l59 l60 l61 l62 l63 : ℕ) →
+   u0 ≤ 1 → u1 ≤ 1 → u2 ≤ 1 → u3 ≤ 1 → u4 ≤ 1 → u5 ≤ 1 → u6 ≤ 1 → u7 ≤ 1 → u8 ≤ 1 → u9 ≤ 1 → u10 ≤ 1 → u11 ≤ 1 → u12 ≤ 1 → u13 ≤ 1 → u14 ≤ 1 → u15 ≤ 1 → u16 ≤ 1 →
+   u0 + u1 + u2 ≤ 2 + l0 →
+   u0 + u2 + u4 ≤ 2 + l1 →
+   u0 + u3 + u6 ≤ 2 + l2 →
+   u0 + u4 + u8 ≤ 2 + l3 →
+   u0 + u5 + u10 ≤ 2 + l4 →
+   u0 + u6 + u12 ≤ 2 + l5 →
+   u0 + u7 + u14 ≤ 2 + l6 →
+   u0 + u8 + u16 ≤ 2 + l7 →
+   u1 + u2 + u3 ≤ 2 + l8 →
+   u1 + u3 + u5 ≤ 2 + l9 →
+   u1 + u4 + u7 ≤ 2 + l10 →
+   u1 + u5 + u9 ≤ 2 + l11 →
+   u1 + u6 + u11 ≤ 2 + l12 →
+   u1 + u7 + u13 ≤ 2 + l13 →
+   u1 + u8 + u15 ≤ 2 + l14 →
+   u2 + u3 + u4 ≤ 2 + l15 →
+   u2 + u4 + u6 ≤ 2 + l16 →
+   u2 + u5 + u8 ≤ 2 + l17 →
+   u2 + u6 + u10 ≤ 2 + l18 →
+   u2 + u7 + u12 ≤ 2 + l19 →
+   u2 + u8 + u14 ≤ 2 + l20 →
+   u2 + u9 + u16 ≤ 2 + l21 →
+   u3 + u4 + u5 ≤ 2 + l22 →
+   u3 + u5 + u7 ≤ 2 + l23 →
+   u3 + u6 + u9 ≤ 2 + l24 →
+   u3 + u7 + u11 ≤ 2 + l25 →
+   u3 + u8 + u13 ≤ 2 + l26 →
+   u3 + u9 + u15 ≤ 2 + l27 →
+   u4 + u5 + u6 ≤ 2 + l28 →
+   u4 + u6 + u8 ≤ 2 + l29 →
+   u4 + u7 + u10 ≤ 2 + l30 →
+   u4 + u8 + u12 ≤ 2 + l31 →
+   u4 + u9 + u14 ≤ 2 + l32 →
+   u4 + u10 + u16 ≤ 2 + l33 →
+   u5 + u6 + u7 ≤ 2 + l34 →
+   u5 + u7 + u9 ≤ 2 + l35 →
+   u5 + u8 + u11 ≤ 2 + l36 →
+   u5 + u9 + u13 ≤ 2 + l37 →
+   u5 + u10 + u15 ≤ 2 + l38 →
+   u6 + u7 + u8 ≤ 2 + l39 →
+   u6 + u8 + u10 ≤ 2 + l40 →
+   u6 + u9 + u12 ≤ 2 + l41 →
+   u6 + u10 + u14 ≤ 2 + l42 →
+   u6 + u11 + u16 ≤ 2 + l43 →
+   u7 + u8 + u9 ≤ 2 + l44 →
+   u7 + u9 + u11 ≤ 2 + l45 →
+   u7 + u10 + u13 ≤ 2 + l46 →
+   u7 + u11 + u15 ≤ 2 + l47 →
+   u8 + u9 + u10 ≤ 2 + l48 →
+   u8 + u10 + u12 ≤ 2 + l49 →
+   u8 + u11 + u14 ≤ 2 + l50 →
+   u8 + u12 + u16 ≤ 2 + l51 →
+   u9 + u10 + u11 ≤ 2 + l52 →
+   u9 + u11 + u13 ≤ 2 + l53 →
+   u9 + u12 + u15 ≤ 2 + l54 →
+   u10 + u11 + u12 ≤ 2 + l55 →
+   u10 + u12 + u14 ≤ 2 + l56 →
+   u10 + u13 + u16 ≤ 2 + l57 →
+   u11 + u12 + u13 ≤ 2 + l58 →
+   u11 + u13 + u15 ≤ 2 + l59 →
+   u12 + u13 + u14 ≤ 2 + l60 →
+   u12 + u14 + u16 ≤ 2 + l61 →
+   u13 + u14 + u15 ≤ 2 + l62 →
+   u14 + u15 + u16 ≤ 2 + l63 →
+   8 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16) ≤ 86 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39 + l40 + l41 + l42 + l43 + l44 + l45 + l46 + l47 + l48 + l49 + l50 + l51 + l52 + l53 + l54 + l55 + l56 + l57 + l58 + l59 + l60 + l61 + l62 + l63)
+score8 u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13 u14 u15 u16 l0 l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 l12 l13 l14 l15 l16 l17 l18 l19 l20 l21 l22 l23 l24 l25 l26 l27 l28 l29 l30 l31 l32 l33 l34 l35 l36 l37 l38 l39 l40 l41 l42 l43 l44 l45 l46 l47 l48 l49 l50 l51 l52 l53 l54 l55 l56 l57 l58 l59 l60 l61 l62 l63 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15 b16 h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 =
+   omega only (b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15, b16, h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, h20, h21, h22, h23, h24, h25, h26, h27, h28, h29, h30, h31, h32, h33, h34, h35, h36, h37, h38, h39, h40, h41, h42, h43, h44, h45, h46, h47, h48, h49, h50, h51, h52, h53, h54, h55, h56, h57, h58, h59, h60, h61, h62, h63)
+
+pub score10 : (u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13 u14 u15 u16 l0 l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 l12 l13 l14 l15 l16 l17 l18 l19 l20 l21 l22 l23 l24 l25 l26 l27 l28 l29 l30 l31 l32 l33 l34 l35 l36 l37 l38 l39 l40 l41 l42 l43 l44 l45 l46 l47 l48 l49 l50 l51 l52 l53 l54 l55 l56 l57 l58 l59 l60 l61 l62 l63 : ℕ) →
+   u0 ≤ 1 → u1 ≤ 1 → u2 ≤ 1 → u3 ≤ 1 → u4 ≤ 1 → u5 ≤ 1 → u6 ≤ 1 → u7 ≤ 1 → u8 ≤ 1 → u9 ≤ 1 → u10 ≤ 1 → u11 ≤ 1 → u12 ≤ 1 → u13 ≤ 1 → u14 ≤ 1 → u15 ≤ 1 → u16 ≤ 1 →
+   u0 + u1 + u2 ≤ 2 + l0 →
+   u0 + u2 + u4 ≤ 2 + l1 →
+   u0 + u3 + u6 ≤ 2 + l2 →
+   u0 + u4 + u8 ≤ 2 + l3 →
+   u0 + u5 + u10 ≤ 2 + l4 →
+   u0 + u6 + u12 ≤ 2 + l5 →
+   u0 + u7 + u14 ≤ 2 + l6 →
+   u0 + u8 + u16 ≤ 2 + l7 →
+   u1 + u2 + u3 ≤ 2 + l8 →
+   u1 + u3 + u5 ≤ 2 + l9 →
+   u1 + u4 + u7 ≤ 2 + l10 →
+   u1 + u5 + u9 ≤ 2 + l11 →
+   u1 + u6 + u11 ≤ 2 + l12 →
+   u1 + u7 + u13 ≤ 2 + l13 →
+   u1 + u8 + u15 ≤ 2 + l14 →
+   u2 + u3 + u4 ≤ 2 + l15 →
+   u2 + u4 + u6 ≤ 2 + l16 →
+   u2 + u5 + u8 ≤ 2 + l17 →
+   u2 + u6 + u10 ≤ 2 + l18 →
+   u2 + u7 + u12 ≤ 2 + l19 →
+   u2 + u8 + u14 ≤ 2 + l20 →
+   u2 + u9 + u16 ≤ 2 + l21 →
+   u3 + u4 + u5 ≤ 2 + l22 →
+   u3 + u5 + u7 ≤ 2 + l23 →
+   u3 + u6 + u9 ≤ 2 + l24 →
+   u3 + u7 + u11 ≤ 2 + l25 →
+   u3 + u8 + u13 ≤ 2 + l26 →
+   u3 + u9 + u15 ≤ 2 + l27 →
+   u4 + u5 + u6 ≤ 2 + l28 →
+   u4 + u6 + u8 ≤ 2 + l29 →
+   u4 + u7 + u10 ≤ 2 + l30 →
+   u4 + u8 + u12 ≤ 2 + l31 →
+   u4 + u9 + u14 ≤ 2 + l32 →
+   u4 + u10 + u16 ≤ 2 + l33 →
+   u5 + u6 + u7 ≤ 2 + l34 →
+   u5 + u7 + u9 ≤ 2 + l35 →
+   u5 + u8 + u11 ≤ 2 + l36 →
+   u5 + u9 + u13 ≤ 2 + l37 →
+   u5 + u10 + u15 ≤ 2 + l38 →
+   u6 + u7 + u8 ≤ 2 + l39 →
+   u6 + u8 + u10 ≤ 2 + l40 →
+   u6 + u9 + u12 ≤ 2 + l41 →
+   u6 + u10 + u14 ≤ 2 + l42 →
+   u6 + u11 + u16 ≤ 2 + l43 →
+   u7 + u8 + u9 ≤ 2 + l44 →
+   u7 + u9 + u11 ≤ 2 + l45 →
+   u7 + u10 + u13 ≤ 2 + l46 →
+   u7 + u11 + u15 ≤ 2 + l47 →
+   u8 + u9 + u10 ≤ 2 + l48 →
+   u8 + u10 + u12 ≤ 2 + l49 →
+   u8 + u11 + u14 ≤ 2 + l50 →
+   u8 + u12 + u16 ≤ 2 + l51 →
+   u9 + u10 + u11 ≤ 2 + l52 →
+   u9 + u11 + u13 ≤ 2 + l53 →
+   u9 + u12 + u15 ≤ 2 + l54 →
+   u10 + u11 + u12 ≤ 2 + l55 →
+   u10 + u12 + u14 ≤ 2 + l56 →
+   u10 + u13 + u16 ≤ 2 + l57 →
+   u11 + u12 + u13 ≤ 2 + l58 →
+   u11 + u13 + u15 ≤ 2 + l59 →
+   u12 + u13 + u14 ≤ 2 + l60 →
+   u12 + u14 + u16 ≤ 2 + l61 →
+   u13 + u14 + u15 ≤ 2 + l62 →
+   u14 + u15 + u16 ≤ 2 + l63 →
+   10 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16) ≤ 114 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39 + l40 + l41 + l42 + l43 + l44 + l45 + l46 + l47 + l48 + l49 + l50 + l51 + l52 + l53 + l54 + l55 + l56 + l57 + l58 + l59 + l60 + l61 + l62 + l63)
+score10 u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13 u14 u15 u16 l0 l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 l12 l13 l14 l15 l16 l17 l18 l19 l20 l21 l22 l23 l24 l25 l26 l27 l28 l29 l30 l31 l32 l33 l34 l35 l36 l37 l38 l39 l40 l41 l42 l43 l44 l45 l46 l47 l48 l49 l50 l51 l52 l53 l54 l55 l56 l57 l58 l59 l60 l61 l62 l63 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15 b16 h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 =
+   omega only (b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15, b16, h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, h20, h21, h22, h23, h24, h25, h26, h27, h28, h29, h30, h31, h32, h33, h34, h35, h36, h37, h38, h39, h40, h41, h42, h43, h44, h45, h46, h47, h48, h49, h50, h51, h52, h53, h54, h55, h56, h57, h58, h59, h60, h61, h62, h63)
+
+pub score12 : (u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13 u14 u15 u16 l0 l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 l12 l13 l14 l15 l16 l17 l18 l19 l20 l21 l22 l23 l24 l25 l26 l27 l28 l29 l30 l31 l32 l33 l34 l35 l36 l37 l38 l39 l40 l41 l42 l43 l44 l45 l46 l47 l48 l49 l50 l51 l52 l53 l54 l55 l56 l57 l58 l59 l60 l61 l62 l63 : ℕ) →
+   u0 ≤ 1 → u1 ≤ 1 → u2 ≤ 1 → u3 ≤ 1 → u4 ≤ 1 → u5 ≤ 1 → u6 ≤ 1 → u7 ≤ 1 → u8 ≤ 1 → u9 ≤ 1 → u10 ≤ 1 → u11 ≤ 1 → u12 ≤ 1 → u13 ≤ 1 → u14 ≤ 1 → u15 ≤ 1 → u16 ≤ 1 →
+   u0 + u1 + u2 ≤ 2 + l0 →
+   u0 + u2 + u4 ≤ 2 + l1 →
+   u0 + u3 + u6 ≤ 2 + l2 →
+   u0 + u4 + u8 ≤ 2 + l3 →
+   u0 + u5 + u10 ≤ 2 + l4 →
+   u0 + u6 + u12 ≤ 2 + l5 →
+   u0 + u7 + u14 ≤ 2 + l6 →
+   u0 + u8 + u16 ≤ 2 + l7 →
+   u1 + u2 + u3 ≤ 2 + l8 →
+   u1 + u3 + u5 ≤ 2 + l9 →
+   u1 + u4 + u7 ≤ 2 + l10 →
+   u1 + u5 + u9 ≤ 2 + l11 →
+   u1 + u6 + u11 ≤ 2 + l12 →
+   u1 + u7 + u13 ≤ 2 + l13 →
+   u1 + u8 + u15 ≤ 2 + l14 →
+   u2 + u3 + u4 ≤ 2 + l15 →
+   u2 + u4 + u6 ≤ 2 + l16 →
+   u2 + u5 + u8 ≤ 2 + l17 →
+   u2 + u6 + u10 ≤ 2 + l18 →
+   u2 + u7 + u12 ≤ 2 + l19 →
+   u2 + u8 + u14 ≤ 2 + l20 →
+   u2 + u9 + u16 ≤ 2 + l21 →
+   u3 + u4 + u5 ≤ 2 + l22 →
+   u3 + u5 + u7 ≤ 2 + l23 →
+   u3 + u6 + u9 ≤ 2 + l24 →
+   u3 + u7 + u11 ≤ 2 + l25 →
+   u3 + u8 + u13 ≤ 2 + l26 →
+   u3 + u9 + u15 ≤ 2 + l27 →
+   u4 + u5 + u6 ≤ 2 + l28 →
+   u4 + u6 + u8 ≤ 2 + l29 →
+   u4 + u7 + u10 ≤ 2 + l30 →
+   u4 + u8 + u12 ≤ 2 + l31 →
+   u4 + u9 + u14 ≤ 2 + l32 →
+   u4 + u10 + u16 ≤ 2 + l33 →
+   u5 + u6 + u7 ≤ 2 + l34 →
+   u5 + u7 + u9 ≤ 2 + l35 →
+   u5 + u8 + u11 ≤ 2 + l36 →
+   u5 + u9 + u13 ≤ 2 + l37 →
+   u5 + u10 + u15 ≤ 2 + l38 →
+   u6 + u7 + u8 ≤ 2 + l39 →
+   u6 + u8 + u10 ≤ 2 + l40 →
+   u6 + u9 + u12 ≤ 2 + l41 →
+   u6 + u10 + u14 ≤ 2 + l42 →
+   u6 + u11 + u16 ≤ 2 + l43 →
+   u7 + u8 + u9 ≤ 2 + l44 →
+   u7 + u9 + u11 ≤ 2 + l45 →
+   u7 + u10 + u13 ≤ 2 + l46 →
+   u7 + u11 + u15 ≤ 2 + l47 →
+   u8 + u9 + u10 ≤ 2 + l48 →
+   u8 + u10 + u12 ≤ 2 + l49 →
+   u8 + u11 + u14 ≤ 2 + l50 →
+   u8 + u12 + u16 ≤ 2 + l51 →
+   u9 + u10 + u11 ≤ 2 + l52 →
+   u9 + u11 + u13 ≤ 2 + l53 →
+   u9 + u12 + u15 ≤ 2 + l54 →
+   u10 + u11 + u12 ≤ 2 + l55 →
+   u10 + u12 + u14 ≤ 2 + l56 →
+   u10 + u13 + u16 ≤ 2 + l57 →
+   u11 + u12 + u13 ≤ 2 + l58 →
+   u11 + u13 + u15 ≤ 2 + l59 →
+   u12 + u13 + u14 ≤ 2 + l60 →
+   u12 + u14 + u16 ≤ 2 + l61 →
+   u13 + u14 + u15 ≤ 2 + l62 →
+   u14 + u15 + u16 ≤ 2 + l63 →
+   12 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16) ≤ 144 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39 + l40 + l41 + l42 + l43 + l44 + l45 + l46 + l47 + l48 + l49 + l50 + l51 + l52 + l53 + l54 + l55 + l56 + l57 + l58 + l59 + l60 + l61 + l62 + l63)
+score12 u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13 u14 u15 u16 l0 l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 l12 l13 l14 l15 l16 l17 l18 l19 l20 l21 l22 l23 l24 l25 l26 l27 l28 l29 l30 l31 l32 l33 l34 l35 l36 l37 l38 l39 l40 l41 l42 l43 l44 l45 l46 l47 l48 l49 l50 l51 l52 l53 l54 l55 l56 l57 l58 l59 l60 l61 l62 l63 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15 b16 h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 =
+   omega only (b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15, b16, h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, h20, h21, h22, h23, h24, h25, h26, h27, h28, h29, h30, h31, h32, h33, h34, h35, h36, h37, h38, h39, h40, h41, h42, h43, h44, h45, h46, h47, h48, h49, h50, h51, h52, h53, h54, h55, h56, h57, h58, h59, h60, h61, h62, h63)
+
+pub score16 : (u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13 u14 u15 u16 l0 l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 l12 l13 l14 l15 l16 l17 l18 l19 l20 l21 l22 l23 l24 l25 l26 l27 l28 l29 l30 l31 l32 l33 l34 l35 l36 l37 l38 l39 l40 l41 l42 l43 l44 l45 l46 l47 l48 l49 l50 l51 l52 l53 l54 l55 l56 l57 l58 l59 l60 l61 l62 l63 : ℕ) →
+   u0 ≤ 1 → u1 ≤ 1 → u2 ≤ 1 → u3 ≤ 1 → u4 ≤ 1 → u5 ≤ 1 → u6 ≤ 1 → u7 ≤ 1 → u8 ≤ 1 → u9 ≤ 1 → u10 ≤ 1 → u11 ≤ 1 → u12 ≤ 1 → u13 ≤ 1 → u14 ≤ 1 → u15 ≤ 1 → u16 ≤ 1 →
+   u0 + u1 + u2 ≤ 2 + l0 →
+   u0 + u2 + u4 ≤ 2 + l1 →
+   u0 + u3 + u6 ≤ 2 + l2 →
+   u0 + u4 + u8 ≤ 2 + l3 →
+   u0 + u5 + u10 ≤ 2 + l4 →
+   u0 + u6 + u12 ≤ 2 + l5 →
+   u0 + u7 + u14 ≤ 2 + l6 →
+   u0 + u8 + u16 ≤ 2 + l7 →
+   u1 + u2 + u3 ≤ 2 + l8 →
+   u1 + u3 + u5 ≤ 2 + l9 →
+   u1 + u4 + u7 ≤ 2 + l10 →
+   u1 + u5 + u9 ≤ 2 + l11 →
+   u1 + u6 + u11 ≤ 2 + l12 →
+   u1 + u7 + u13 ≤ 2 + l13 →
+   u1 + u8 + u15 ≤ 2 + l14 →
+   u2 + u3 + u4 ≤ 2 + l15 →
+   u2 + u4 + u6 ≤ 2 + l16 →
+   u2 + u5 + u8 ≤ 2 + l17 →
+   u2 + u6 + u10 ≤ 2 + l18 →
+   u2 + u7 + u12 ≤ 2 + l19 →
+   u2 + u8 + u14 ≤ 2 + l20 →
+   u2 + u9 + u16 ≤ 2 + l21 →
+   u3 + u4 + u5 ≤ 2 + l22 →
+   u3 + u5 + u7 ≤ 2 + l23 →
+   u3 + u6 + u9 ≤ 2 + l24 →
+   u3 + u7 + u11 ≤ 2 + l25 →
+   u3 + u8 + u13 ≤ 2 + l26 →
+   u3 + u9 + u15 ≤ 2 + l27 →
+   u4 + u5 + u6 ≤ 2 + l28 →
+   u4 + u6 + u8 ≤ 2 + l29 →
+   u4 + u7 + u10 ≤ 2 + l30 →
+   u4 + u8 + u12 ≤ 2 + l31 →
+   u4 + u9 + u14 ≤ 2 + l32 →
+   u4 + u10 + u16 ≤ 2 + l33 →
+   u5 + u6 + u7 ≤ 2 + l34 →
+   u5 + u7 + u9 ≤ 2 + l35 →
+   u5 + u8 + u11 ≤ 2 + l36 →
+   u5 + u9 + u13 ≤ 2 + l37 →
+   u5 + u10 + u15 ≤ 2 + l38 →
+   u6 + u7 + u8 ≤ 2 + l39 →
+   u6 + u8 + u10 ≤ 2 + l40 →
+   u6 + u9 + u12 ≤ 2 + l41 →
+   u6 + u10 + u14 ≤ 2 + l42 →
+   u6 + u11 + u16 ≤ 2 + l43 →
+   u7 + u8 + u9 ≤ 2 + l44 →
+   u7 + u9 + u11 ≤ 2 + l45 →
+   u7 + u10 + u13 ≤ 2 + l46 →
+   u7 + u11 + u15 ≤ 2 + l47 →
+   u8 + u9 + u10 ≤ 2 + l48 →
+   u8 + u10 + u12 ≤ 2 + l49 →
+   u8 + u11 + u14 ≤ 2 + l50 →
+   u8 + u12 + u16 ≤ 2 + l51 →
+   u9 + u10 + u11 ≤ 2 + l52 →
+   u9 + u11 + u13 ≤ 2 + l53 →
+   u9 + u12 + u15 ≤ 2 + l54 →
+   u10 + u11 + u12 ≤ 2 + l55 →
+   u10 + u12 + u14 ≤ 2 + l56 →
+   u10 + u13 + u16 ≤ 2 + l57 →
+   u11 + u12 + u13 ≤ 2 + l58 →
+   u11 + u13 + u15 ≤ 2 + l59 →
+   u12 + u13 + u14 ≤ 2 + l60 →
+   u12 + u14 + u16 ≤ 2 + l61 →
+   u13 + u14 + u15 ≤ 2 + l62 →
+   u14 + u15 + u16 ≤ 2 + l63 →
+   16 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16) ≤ 208 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39 + l40 + l41 + l42 + l43 + l44 + l45 + l46 + l47 + l48 + l49 + l50 + l51 + l52 + l53 + l54 + l55 + l56 + l57 + l58 + l59 + l60 + l61 + l62 + l63)
+score16 u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13 u14 u15 u16 l0 l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 l12 l13 l14 l15 l16 l17 l18 l19 l20 l21 l22 l23 l24 l25 l26 l27 l28 l29 l30 l31 l32 l33 l34 l35 l36 l37 l38 l39 l40 l41 l42 l43 l44 l45 l46 l47 l48 l49 l50 l51 l52 l53 l54 l55 l56 l57 l58 l59 l60 l61 l62 l63 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15 b16 h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 =
+   omega only (b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15, b16, h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, h20, h21, h22, h23, h24, h25, h26, h27, h28, h29, h30, h31, h32, h33, h34, h35, h36, h37, h38, h39, h40, h41, h42, h43, h44, h45, h46, h47, h48, h49, h50, h51, h52, h53, h54, h55, h56, h57, h58, h59, h60, h61, h62, h63)
+
+pub contact : (j g : ℕ) → j ≤ 17 →
+  2 * j ≤ 16 + g → 4 * j ≤ 36 + g → 6 * j ≤ 60 + g →
+  8 * j ≤ 86 + g → 10 * j ≤ 114 + g → 12 * j ≤ 144 + g →
+  16 * j ≤ 208 + g → 18 * (j - 8) * (j - 8) ≤ 25 * g
+contact j g atMost a b c d e f h =
+  let a0 : j - 8 ≡ 0 → 18 * (j - 8) * (j - 8) ≤ 25 * g =
+    λ z. omega (ap (λ x. 18 * x * x) z)
+  in let a1 : j - 8 ≡ 1 → 18 * (j - 8) * (j - 8) ≤ 25 * g =
+    λ z. omega (ap (λ x. 18 * x * x) z)
+  in let a2 : j - 8 ≡ 2 → 18 * (j - 8) * (j - 8) ≤ 25 * g =
+    λ z. omega (ap (λ x. 18 * x * x) z)
+  in let a3 : j - 8 ≡ 3 → 18 * (j - 8) * (j - 8) ≤ 25 * g =
+    λ z. omega (ap (λ x. 18 * x * x) z)
+  in let a4 : j - 8 ≡ 4 → 18 * (j - 8) * (j - 8) ≤ 25 * g =
+    λ z. omega (ap (λ x. 18 * x * x) z)
+  in let a5 : j - 8 ≡ 5 → 18 * (j - 8) * (j - 8) ≤ 25 * g =
+    λ z. omega (ap (λ x. 18 * x * x) z)
+  in let a6 : j - 8 ≡ 6 → 18 * (j - 8) * (j - 8) ≤ 25 * g =
+    λ z. omega (ap (λ x. 18 * x * x) z)
+  in let a7 : j - 8 ≡ 7 → 18 * (j - 8) * (j - 8) ≤ 25 * g =
+    λ z. omega (ap (λ x. 18 * x * x) z)
+  in let a8 : j - 8 ≡ 8 → 18 * (j - 8) * (j - 8) ≤ 25 * g =
+    λ z. omega (ap (λ x. 18 * x * x) z)
+  in let a9 : j - 8 ≡ 9 → 18 * (j - 8) * (j - 8) ≤ 25 * g =
+    λ z. omega (ap (λ x. 18 * x * x) z)
+  in grind (a0, a1, a2, a3, a4, a5, a6, a7, a8, a9)
+
+pub optimum : (j g : ℕ) →
+  6 * j ≤ 60 + g → 8 * j ≤ 86 + g → 36 * j ≤ 378 + 5 * g
+optimum j g a b = omega
+
+
+pub fourAt1 : (u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13 u14 u15 u16 l0 l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 l12 l13 l14 l15 l16 l17 l18 l19 l20 l21 l22 l23 l24 l25 l26 l27 l28 l29 l30 l31 l32 l33 l34 l35 l36 l37 l38 l39 : ℕ) →
+   u0 ≤ 1 → u1 ≤ 1 → u2 ≤ 1 → u3 ≤ 1 → u4 ≤ 1 → u5 ≤ 1 → u6 ≤ 1 → u7 ≤ 1 → u8 ≤ 1 → u9 ≤ 1 → u10 ≤ 1 → u11 ≤ 1 → u12 ≤ 1 → u13 ≤ 1 → u14 ≤ 1 → u15 ≤ 1 → u16 ≤ 1 →
+   u0 + u1 + u2 + u3 ≤ 3 + l0 →
+   u0 + u2 + u4 + u6 ≤ 3 + l1 →
+   u0 + u3 + u6 + u9 ≤ 3 + l2 →
+   u0 + u4 + u8 + u12 ≤ 3 + l3 →
+   u0 + u5 + u10 + u15 ≤ 3 + l4 →
+   u1 + u2 + u3 + u4 ≤ 3 + l5 →
+   u1 + u3 + u5 + u7 ≤ 3 + l6 →
+   u1 + u4 + u7 + u10 ≤ 3 + l7 →
+   u1 + u5 + u9 + u13 ≤ 3 + l8 →
+   u1 + u6 + u11 + u16 ≤ 3 + l9 →
+   u2 + u3 + u4 + u5 ≤ 3 + l10 →
+   u2 + u4 + u6 + u8 ≤ 3 + l11 →
+   u2 + u5 + u8 + u11 ≤ 3 + l12 →
+   u2 + u6 + u10 + u14 ≤ 3 + l13 →
+   u3 + u4 + u5 + u6 ≤ 3 + l14 →
+   u3 + u5 + u7 + u9 ≤ 3 + l15 →
+   u3 + u6 + u9 + u12 ≤ 3 + l16 →
+   u3 + u7 + u11 + u15 ≤ 3 + l17 →
+   u4 + u5 + u6 + u7 ≤ 3 + l18 →
+   u4 + u6 + u8 + u10 ≤ 3 + l19 →
+   u4 + u7 + u10 + u13 ≤ 3 + l20 →
+   u4 + u8 + u12 + u16 ≤ 3 + l21 →
+   u5 + u6 + u7 + u8 ≤ 3 + l22 →
+   u5 + u7 + u9 + u11 ≤ 3 + l23 →
+   u5 + u8 + u11 + u14 ≤ 3 + l24 →
+   u6 + u7 + u8 + u9 ≤ 3 + l25 →
+   u6 + u8 + u10 + u12 ≤ 3 + l26 →
+   u6 + u9 + u12 + u15 ≤ 3 + l27 →
+   u7 + u8 + u9 + u10 ≤ 3 + l28 →
+   u7 + u9 + u11 + u13 ≤ 3 + l29 →
+   u7 + u10 + u13 + u16 ≤ 3 + l30 →
+   u8 + u9 + u10 + u11 ≤ 3 + l31 →
+   u8 + u10 + u12 + u14 ≤ 3 + l32 →
+   u9 + u10 + u11 + u12 ≤ 3 + l33 →
+   u9 + u11 + u13 + u15 ≤ 3 + l34 →
+   u10 + u11 + u12 + u13 ≤ 3 + l35 →
+   u10 + u12 + u14 + u16 ≤ 3 + l36 →
+   u11 + u12 + u13 + u14 ≤ 3 + l37 →
+   u12 + u13 + u14 + u15 ≤ 3 + l38 →
+   u13 + u14 + u15 + u16 ≤ 3 + l39 →
+   1 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16) ≤ 11 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39)
+fourAt1 u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13 u14 u15 u16 l0 l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 l12 l13 l14 l15 l16 l17 l18 l19 l20 l21 l22 l23 l24 l25 l26 l27 l28 l29 l30 l31 l32 l33 l34 l35 l36 l37 l38 l39 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15 b16 h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 =
+   omega only (b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15, b16, h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, h20, h21, h22, h23, h24, h25, h26, h27, h28, h29, h30, h31, h32, h33, h34, h35, h36, h37, h38, h39)
+
+pub fourAt4 : (u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13 u14 u15 u16 l0 l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 l12 l13 l14 l15 l16 l17 l18 l19 l20 l21 l22 l23 l24 l25 l26 l27 l28 l29 l30 l31 l32 l33 l34 l35 l36 l37 l38 l39 : ℕ) →
+   u0 ≤ 1 → u1 ≤ 1 → u2 ≤ 1 → u3 ≤ 1 → u4 ≤ 1 → u5 ≤ 1 → u6 ≤ 1 → u7 ≤ 1 → u8 ≤ 1 → u9 ≤ 1 → u10 ≤ 1 → u11 ≤ 1 → u12 ≤ 1 → u13 ≤ 1 → u14 ≤ 1 → u15 ≤ 1 → u16 ≤ 1 →
+   u0 + u1 + u2 + u3 ≤ 3 + l0 →
+   u0 + u2 + u4 + u6 ≤ 3 + l1 →
+   u0 + u3 + u6 + u9 ≤ 3 + l2 →
+   u0 + u4 + u8 + u12 ≤ 3 + l3 →
+   u0 + u5 + u10 + u15 ≤ 3 + l4 →
+   u1 + u2 + u3 + u4 ≤ 3 + l5 →
+   u1 + u3 + u5 + u7 ≤ 3 + l6 →
+   u1 + u4 + u7 + u10 ≤ 3 + l7 →
+   u1 + u5 + u9 + u13 ≤ 3 + l8 →
+   u1 + u6 + u11 + u16 ≤ 3 + l9 →
+   u2 + u3 + u4 + u5 ≤ 3 + l10 →
+   u2 + u4 + u6 + u8 ≤ 3 + l11 →
+   u2 + u5 + u8 + u11 ≤ 3 + l12 →
+   u2 + u6 + u10 + u14 ≤ 3 + l13 →
+   u3 + u4 + u5 + u6 ≤ 3 + l14 →
+   u3 + u5 + u7 + u9 ≤ 3 + l15 →
+   u3 + u6 + u9 + u12 ≤ 3 + l16 →
+   u3 + u7 + u11 + u15 ≤ 3 + l17 →
+   u4 + u5 + u6 + u7 ≤ 3 + l18 →
+   u4 + u6 + u8 + u10 ≤ 3 + l19 →
+   u4 + u7 + u10 + u13 ≤ 3 + l20 →
+   u4 + u8 + u12 + u16 ≤ 3 + l21 →
+   u5 + u6 + u7 + u8 ≤ 3 + l22 →
+   u5 + u7 + u9 + u11 ≤ 3 + l23 →
+   u5 + u8 + u11 + u14 ≤ 3 + l24 →
+   u6 + u7 + u8 + u9 ≤ 3 + l25 →
+   u6 + u8 + u10 + u12 ≤ 3 + l26 →
+   u6 + u9 + u12 + u15 ≤ 3 + l27 →
+   u7 + u8 + u9 + u10 ≤ 3 + l28 →
+   u7 + u9 + u11 + u13 ≤ 3 + l29 →
+   u7 + u10 + u13 + u16 ≤ 3 + l30 →
+   u8 + u9 + u10 + u11 ≤ 3 + l31 →
+   u8 + u10 + u12 + u14 ≤ 3 + l32 →
+   u9 + u10 + u11 + u12 ≤ 3 + l33 →
+   u9 + u11 + u13 + u15 ≤ 3 + l34 →
+   u10 + u11 + u12 + u13 ≤ 3 + l35 →
+   u10 + u12 + u14 + u16 ≤ 3 + l36 →
+   u11 + u12 + u13 + u14 ≤ 3 + l37 →
+   u12 + u13 + u14 + u15 ≤ 3 + l38 →
+   u13 + u14 + u15 + u16 ≤ 3 + l39 →
+   4 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16) ≤ 47 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39)
+fourAt4 u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13 u14 u15 u16 l0 l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 l12 l13 l14 l15 l16 l17 l18 l19 l20 l21 l22 l23 l24 l25 l26 l27 l28 l29 l30 l31 l32 l33 l34 l35 l36 l37 l38 l39 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15 b16 h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 =
+   omega only (b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15, b16, h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, h20, h21, h22, h23, h24, h25, h26, h27, h28, h29, h30, h31, h32, h33, h34, h35, h36, h37, h38, h39)
+
+pub fourAt5 : (u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13 u14 u15 u16 l0 l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 l12 l13 l14 l15 l16 l17 l18 l19 l20 l21 l22 l23 l24 l25 l26 l27 l28 l29 l30 l31 l32 l33 l34 l35 l36 l37 l38 l39 : ℕ) →
+   u0 ≤ 1 → u1 ≤ 1 → u2 ≤ 1 → u3 ≤ 1 → u4 ≤ 1 → u5 ≤ 1 → u6 ≤ 1 → u7 ≤ 1 → u8 ≤ 1 → u9 ≤ 1 → u10 ≤ 1 → u11 ≤ 1 → u12 ≤ 1 → u13 ≤ 1 → u14 ≤ 1 → u15 ≤ 1 → u16 ≤ 1 →
+   u0 + u1 + u2 + u3 ≤ 3 + l0 →
+   u0 + u2 + u4 + u6 ≤ 3 + l1 →
+   u0 + u3 + u6 + u9 ≤ 3 + l2 →
+   u0 + u4 + u8 + u12 ≤ 3 + l3 →
+   u0 + u5 + u10 + u15 ≤ 3 + l4 →
+   u1 + u2 + u3 + u4 ≤ 3 + l5 →
+   u1 + u3 + u5 + u7 ≤ 3 + l6 →
+   u1 + u4 + u7 + u10 ≤ 3 + l7 →
+   u1 + u5 + u9 + u13 ≤ 3 + l8 →
+   u1 + u6 + u11 + u16 ≤ 3 + l9 →
+   u2 + u3 + u4 + u5 ≤ 3 + l10 →
+   u2 + u4 + u6 + u8 ≤ 3 + l11 →
+   u2 + u5 + u8 + u11 ≤ 3 + l12 →
+   u2 + u6 + u10 + u14 ≤ 3 + l13 →
+   u3 + u4 + u5 + u6 ≤ 3 + l14 →
+   u3 + u5 + u7 + u9 ≤ 3 + l15 →
+   u3 + u6 + u9 + u12 ≤ 3 + l16 →
+   u3 + u7 + u11 + u15 ≤ 3 + l17 →
+   u4 + u5 + u6 + u7 ≤ 3 + l18 →
+   u4 + u6 + u8 + u10 ≤ 3 + l19 →
+   u4 + u7 + u10 + u13 ≤ 3 + l20 →
+   u4 + u8 + u12 + u16 ≤ 3 + l21 →
+   u5 + u6 + u7 + u8 ≤ 3 + l22 →
+   u5 + u7 + u9 + u11 ≤ 3 + l23 →
+   u5 + u8 + u11 + u14 ≤ 3 + l24 →
+   u6 + u7 + u8 + u9 ≤ 3 + l25 →
+   u6 + u8 + u10 + u12 ≤ 3 + l26 →
+   u6 + u9 + u12 + u15 ≤ 3 + l27 →
+   u7 + u8 + u9 + u10 ≤ 3 + l28 →
+   u7 + u9 + u11 + u13 ≤ 3 + l29 →
+   u7 + u10 + u13 + u16 ≤ 3 + l30 →
+   u8 + u9 + u10 + u11 ≤ 3 + l31 →
+   u8 + u10 + u12 + u14 ≤ 3 + l32 →
+   u9 + u10 + u11 + u12 ≤ 3 + l33 →
+   u9 + u11 + u13 + u15 ≤ 3 + l34 →
+   u10 + u11 + u12 + u13 ≤ 3 + l35 →
+   u10 + u12 + u14 + u16 ≤ 3 + l36 →
+   u11 + u12 + u13 + u14 ≤ 3 + l37 →
+   u12 + u13 + u14 + u15 ≤ 3 + l38 →
+   u13 + u14 + u15 + u16 ≤ 3 + l39 →
+   5 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16) ≤ 60 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39)
+fourAt5 u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13 u14 u15 u16 l0 l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 l12 l13 l14 l15 l16 l17 l18 l19 l20 l21 l22 l23 l24 l25 l26 l27 l28 l29 l30 l31 l32 l33 l34 l35 l36 l37 l38 l39 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15 b16 h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 =
+   branch u9 (5 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (60 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39)) b9
+ (λ c9. branch u8 (5 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (60 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39)) b8
+ (λ c8. branch u10 (5 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (60 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39)) b10
+ (λ c10. branch u6 (5 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (60 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39)) b6
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h5, h6, h10, h17, h37, h38, h39))
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h1, h5, h6, h9, h10, h14, h17, h18, h37, h38, h39)))
+ (λ c10. branch u6 (5 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (60 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39)) b6
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h4, h5, h6, h7, h10, h17, h20, h30, h35, h36, h37, h38, h39))
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h1, h4, h5, h6, h7, h9, h10, h13, h14, h17, h18, h20, h30, h35, h36, h37, h38, h39))))
+ (λ c8. branch u10 (5 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (60 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39)) b10
+ (λ c10. branch u6 (5 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (60 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39)) b6
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h3, h5, h6, h10, h12, h17, h21, h24, h37, h38, h39))
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h1, h3, h5, h6, h9, h10, h11, h12, h14, h17, h18, h21, h22, h24, h37, h38, h39)))
+ (λ c10. branch u6 (5 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (60 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39)) b6
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h3, h4, h5, h6, h7, h10, h12, h17, h20, h21, h24, h30, h32, h35, h36, h37, h38, h39))
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h1, h3, h4, h5, h6, h7, h9, h10, h11, h12, h13, h14, h17, h18, h19, h20, h21, h22, h24, h26, h30, h32, h35, h36, h37, h38, h39)))))
+ (λ c9. branch u8 (5 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (60 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39)) b8
+ (λ c8. branch u10 (5 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (60 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39)) b10
+ (λ c10. branch u6 (5 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (60 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39)) b6
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h5, h6, h8, h10, h15, h17, h23, h29, h34, h37, h38, h39))
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h1, h2, h5, h6, h8, h9, h10, h14, h15, h16, h17, h18, h23, h27, h29, h34, h37, h38, h39)))
+ (λ c10. branch u6 (5 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (60 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39)) b6
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h4, h5, h6, h7, h8, h10, h15, h17, h20, h23, h29, h30, h33, h34, h35, h36, h37, h38, h39))
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h1, h2, h4, h5, h6, h7, h8, h9, h10, h13, h14, h15, h16, h17, h18, h20, h23, h27, h29, h30, h33, h34, h35, h36, h37, h38, h39))))
+ (λ c8. branch u10 (5 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (60 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39)) b10
+ (λ c10. branch u6 (5 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (60 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39)) b6
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h3, h5, h6, h8, h10, h12, h15, h17, h21, h23, h24, h29, h34, h37, h38, h39))
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h1, h2, h3, h5, h6, h8, h9, h10, h11, h12, h14, h15, h16, h17, h18, h21, h22, h23, h24, h25, h27, h29, h34, h37, h38, h39)))
+ (λ c10. branch u6 (5 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16)) (60 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39)) b6
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h3, h4, h5, h6, h7, h8, h10, h12, h15, h17, h20, h21, h23, h24, h28, h29, h30, h31, h32, h33, h34, h35, h36, h37, h38, h39))
+ (λ c6. omega only (b0, b1, b2, b3, b4, b5, b7, b11, b12, b13, b14, b15, b16, c9, c8, c10, c6, h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, h20, h21, h22, h23, h24, h25, h26, h27, h28, h29, h30, h31, h32, h33, h34, h35, h36, h37, h38, h39)))))
+
+pub fourAt7 : (u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13 u14 u15 u16 l0 l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 l12 l13 l14 l15 l16 l17 l18 l19 l20 l21 l22 l23 l24 l25 l26 l27 l28 l29 l30 l31 l32 l33 l34 l35 l36 l37 l38 l39 : ℕ) →
+   u0 ≤ 1 → u1 ≤ 1 → u2 ≤ 1 → u3 ≤ 1 → u4 ≤ 1 → u5 ≤ 1 → u6 ≤ 1 → u7 ≤ 1 → u8 ≤ 1 → u9 ≤ 1 → u10 ≤ 1 → u11 ≤ 1 → u12 ≤ 1 → u13 ≤ 1 → u14 ≤ 1 → u15 ≤ 1 → u16 ≤ 1 →
+   u0 + u1 + u2 + u3 ≤ 3 + l0 →
+   u0 + u2 + u4 + u6 ≤ 3 + l1 →
+   u0 + u3 + u6 + u9 ≤ 3 + l2 →
+   u0 + u4 + u8 + u12 ≤ 3 + l3 →
+   u0 + u5 + u10 + u15 ≤ 3 + l4 →
+   u1 + u2 + u3 + u4 ≤ 3 + l5 →
+   u1 + u3 + u5 + u7 ≤ 3 + l6 →
+   u1 + u4 + u7 + u10 ≤ 3 + l7 →
+   u1 + u5 + u9 + u13 ≤ 3 + l8 →
+   u1 + u6 + u11 + u16 ≤ 3 + l9 →
+   u2 + u3 + u4 + u5 ≤ 3 + l10 →
+   u2 + u4 + u6 + u8 ≤ 3 + l11 →
+   u2 + u5 + u8 + u11 ≤ 3 + l12 →
+   u2 + u6 + u10 + u14 ≤ 3 + l13 →
+   u3 + u4 + u5 + u6 ≤ 3 + l14 →
+   u3 + u5 + u7 + u9 ≤ 3 + l15 →
+   u3 + u6 + u9 + u12 ≤ 3 + l16 →
+   u3 + u7 + u11 + u15 ≤ 3 + l17 →
+   u4 + u5 + u6 + u7 ≤ 3 + l18 →
+   u4 + u6 + u8 + u10 ≤ 3 + l19 →
+   u4 + u7 + u10 + u13 ≤ 3 + l20 →
+   u4 + u8 + u12 + u16 ≤ 3 + l21 →
+   u5 + u6 + u7 + u8 ≤ 3 + l22 →
+   u5 + u7 + u9 + u11 ≤ 3 + l23 →
+   u5 + u8 + u11 + u14 ≤ 3 + l24 →
+   u6 + u7 + u8 + u9 ≤ 3 + l25 →
+   u6 + u8 + u10 + u12 ≤ 3 + l26 →
+   u6 + u9 + u12 + u15 ≤ 3 + l27 →
+   u7 + u8 + u9 + u10 ≤ 3 + l28 →
+   u7 + u9 + u11 + u13 ≤ 3 + l29 →
+   u7 + u10 + u13 + u16 ≤ 3 + l30 →
+   u8 + u9 + u10 + u11 ≤ 3 + l31 →
+   u8 + u10 + u12 + u14 ≤ 3 + l32 →
+   u9 + u10 + u11 + u12 ≤ 3 + l33 →
+   u9 + u11 + u13 + u15 ≤ 3 + l34 →
+   u10 + u11 + u12 + u13 ≤ 3 + l35 →
+   u10 + u12 + u14 + u16 ≤ 3 + l36 →
+   u11 + u12 + u13 + u14 ≤ 3 + l37 →
+   u12 + u13 + u14 + u15 ≤ 3 + l38 →
+   u13 + u14 + u15 + u16 ≤ 3 + l39 →
+   7 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16) ≤ 88 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39)
+fourAt7 u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13 u14 u15 u16 l0 l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 l12 l13 l14 l15 l16 l17 l18 l19 l20 l21 l22 l23 l24 l25 l26 l27 l28 l29 l30 l31 l32 l33 l34 l35 l36 l37 l38 l39 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15 b16 h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 =
+   omega only (b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15, b16, h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, h20, h21, h22, h23, h24, h25, h26, h27, h28, h29, h30, h31, h32, h33, h34, h35, h36, h37, h38, h39)
+
+pub fourAt10 : (u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13 u14 u15 u16 l0 l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 l12 l13 l14 l15 l16 l17 l18 l19 l20 l21 l22 l23 l24 l25 l26 l27 l28 l29 l30 l31 l32 l33 l34 l35 l36 l37 l38 l39 : ℕ) →
+   u0 ≤ 1 → u1 ≤ 1 → u2 ≤ 1 → u3 ≤ 1 → u4 ≤ 1 → u5 ≤ 1 → u6 ≤ 1 → u7 ≤ 1 → u8 ≤ 1 → u9 ≤ 1 → u10 ≤ 1 → u11 ≤ 1 → u12 ≤ 1 → u13 ≤ 1 → u14 ≤ 1 → u15 ≤ 1 → u16 ≤ 1 →
+   u0 + u1 + u2 + u3 ≤ 3 + l0 →
+   u0 + u2 + u4 + u6 ≤ 3 + l1 →
+   u0 + u3 + u6 + u9 ≤ 3 + l2 →
+   u0 + u4 + u8 + u12 ≤ 3 + l3 →
+   u0 + u5 + u10 + u15 ≤ 3 + l4 →
+   u1 + u2 + u3 + u4 ≤ 3 + l5 →
+   u1 + u3 + u5 + u7 ≤ 3 + l6 →
+   u1 + u4 + u7 + u10 ≤ 3 + l7 →
+   u1 + u5 + u9 + u13 ≤ 3 + l8 →
+   u1 + u6 + u11 + u16 ≤ 3 + l9 →
+   u2 + u3 + u4 + u5 ≤ 3 + l10 →
+   u2 + u4 + u6 + u8 ≤ 3 + l11 →
+   u2 + u5 + u8 + u11 ≤ 3 + l12 →
+   u2 + u6 + u10 + u14 ≤ 3 + l13 →
+   u3 + u4 + u5 + u6 ≤ 3 + l14 →
+   u3 + u5 + u7 + u9 ≤ 3 + l15 →
+   u3 + u6 + u9 + u12 ≤ 3 + l16 →
+   u3 + u7 + u11 + u15 ≤ 3 + l17 →
+   u4 + u5 + u6 + u7 ≤ 3 + l18 →
+   u4 + u6 + u8 + u10 ≤ 3 + l19 →
+   u4 + u7 + u10 + u13 ≤ 3 + l20 →
+   u4 + u8 + u12 + u16 ≤ 3 + l21 →
+   u5 + u6 + u7 + u8 ≤ 3 + l22 →
+   u5 + u7 + u9 + u11 ≤ 3 + l23 →
+   u5 + u8 + u11 + u14 ≤ 3 + l24 →
+   u6 + u7 + u8 + u9 ≤ 3 + l25 →
+   u6 + u8 + u10 + u12 ≤ 3 + l26 →
+   u6 + u9 + u12 + u15 ≤ 3 + l27 →
+   u7 + u8 + u9 + u10 ≤ 3 + l28 →
+   u7 + u9 + u11 + u13 ≤ 3 + l29 →
+   u7 + u10 + u13 + u16 ≤ 3 + l30 →
+   u8 + u9 + u10 + u11 ≤ 3 + l31 →
+   u8 + u10 + u12 + u14 ≤ 3 + l32 →
+   u9 + u10 + u11 + u12 ≤ 3 + l33 →
+   u9 + u11 + u13 + u15 ≤ 3 + l34 →
+   u10 + u11 + u12 + u13 ≤ 3 + l35 →
+   u10 + u12 + u14 + u16 ≤ 3 + l36 →
+   u11 + u12 + u13 + u14 ≤ 3 + l37 →
+   u12 + u13 + u14 + u15 ≤ 3 + l38 →
+   u13 + u14 + u15 + u16 ≤ 3 + l39 →
+   10 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16) ≤ 133 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39)
+fourAt10 u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13 u14 u15 u16 l0 l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 l12 l13 l14 l15 l16 l17 l18 l19 l20 l21 l22 l23 l24 l25 l26 l27 l28 l29 l30 l31 l32 l33 l34 l35 l36 l37 l38 l39 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15 b16 h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 =
+   omega only (b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15, b16, h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, h20, h21, h22, h23, h24, h25, h26, h27, h28, h29, h30, h31, h32, h33, h34, h35, h36, h37, h38, h39)
+
+pub fourAt13 : (u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13 u14 u15 u16 l0 l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 l12 l13 l14 l15 l16 l17 l18 l19 l20 l21 l22 l23 l24 l25 l26 l27 l28 l29 l30 l31 l32 l33 l34 l35 l36 l37 l38 l39 : ℕ) →
+   u0 ≤ 1 → u1 ≤ 1 → u2 ≤ 1 → u3 ≤ 1 → u4 ≤ 1 → u5 ≤ 1 → u6 ≤ 1 → u7 ≤ 1 → u8 ≤ 1 → u9 ≤ 1 → u10 ≤ 1 → u11 ≤ 1 → u12 ≤ 1 → u13 ≤ 1 → u14 ≤ 1 → u15 ≤ 1 → u16 ≤ 1 →
+   u0 + u1 + u2 + u3 ≤ 3 + l0 →
+   u0 + u2 + u4 + u6 ≤ 3 + l1 →
+   u0 + u3 + u6 + u9 ≤ 3 + l2 →
+   u0 + u4 + u8 + u12 ≤ 3 + l3 →
+   u0 + u5 + u10 + u15 ≤ 3 + l4 →
+   u1 + u2 + u3 + u4 ≤ 3 + l5 →
+   u1 + u3 + u5 + u7 ≤ 3 + l6 →
+   u1 + u4 + u7 + u10 ≤ 3 + l7 →
+   u1 + u5 + u9 + u13 ≤ 3 + l8 →
+   u1 + u6 + u11 + u16 ≤ 3 + l9 →
+   u2 + u3 + u4 + u5 ≤ 3 + l10 →
+   u2 + u4 + u6 + u8 ≤ 3 + l11 →
+   u2 + u5 + u8 + u11 ≤ 3 + l12 →
+   u2 + u6 + u10 + u14 ≤ 3 + l13 →
+   u3 + u4 + u5 + u6 ≤ 3 + l14 →
+   u3 + u5 + u7 + u9 ≤ 3 + l15 →
+   u3 + u6 + u9 + u12 ≤ 3 + l16 →
+   u3 + u7 + u11 + u15 ≤ 3 + l17 →
+   u4 + u5 + u6 + u7 ≤ 3 + l18 →
+   u4 + u6 + u8 + u10 ≤ 3 + l19 →
+   u4 + u7 + u10 + u13 ≤ 3 + l20 →
+   u4 + u8 + u12 + u16 ≤ 3 + l21 →
+   u5 + u6 + u7 + u8 ≤ 3 + l22 →
+   u5 + u7 + u9 + u11 ≤ 3 + l23 →
+   u5 + u8 + u11 + u14 ≤ 3 + l24 →
+   u6 + u7 + u8 + u9 ≤ 3 + l25 →
+   u6 + u8 + u10 + u12 ≤ 3 + l26 →
+   u6 + u9 + u12 + u15 ≤ 3 + l27 →
+   u7 + u8 + u9 + u10 ≤ 3 + l28 →
+   u7 + u9 + u11 + u13 ≤ 3 + l29 →
+   u7 + u10 + u13 + u16 ≤ 3 + l30 →
+   u8 + u9 + u10 + u11 ≤ 3 + l31 →
+   u8 + u10 + u12 + u14 ≤ 3 + l32 →
+   u9 + u10 + u11 + u12 ≤ 3 + l33 →
+   u9 + u11 + u13 + u15 ≤ 3 + l34 →
+   u10 + u11 + u12 + u13 ≤ 3 + l35 →
+   u10 + u12 + u14 + u16 ≤ 3 + l36 →
+   u11 + u12 + u13 + u14 ≤ 3 + l37 →
+   u12 + u13 + u14 + u15 ≤ 3 + l38 →
+   u13 + u14 + u15 + u16 ≤ 3 + l39 →
+   13 * (u0 + u1 + u2 + u3 + u4 + u5 + u6 + u7 + u8 + u9 + u10 + u11 + u12 + u13 + u14 + u15 + u16) ≤ 181 + 1 * (l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9 + l10 + l11 + l12 + l13 + l14 + l15 + l16 + l17 + l18 + l19 + l20 + l21 + l22 + l23 + l24 + l25 + l26 + l27 + l28 + l29 + l30 + l31 + l32 + l33 + l34 + l35 + l36 + l37 + l38 + l39)
+fourAt13 u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13 u14 u15 u16 l0 l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 l12 l13 l14 l15 l16 l17 l18 l19 l20 l21 l22 l23 l24 l25 l26 l27 l28 l29 l30 l31 l32 l33 l34 l35 l36 l37 l38 l39 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15 b16 h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 =
+   omega only (b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15, b16, h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, h20, h21, h22, h23, h24, h25, h26, h27, h28, h29, h30, h31, h32, h33, h34, h35, h36, h37, h38, h39)
+
+pub fourPower : (j g : ℕ) → j ≤ 17 →
+    j ≤ 11 + g → 4 * j ≤ 47 + g → 5 * j ≤ 60 + g →
+    7 * j ≤ 88 + g → 10 * j ≤ 133 + g → 13 * j ≤ 181 + g →
+    (j - 11) * (j - 11) ≤ g
+fourPower j g top a b c d e f =
+  let a0 : j - 11 ≡ 0 → (j - 11) * (j - 11) ≤ g =
+    λ z. omega (ap (λ x. x * x) z)
+  in let a1 : j - 11 ≡ 1 → (j - 11) * (j - 11) ≤ g =
+    λ z. omega (ap (λ x. x * x) z)
+  in let a2 : j - 11 ≡ 2 → (j - 11) * (j - 11) ≤ g =
+    λ z. omega (ap (λ x. x * x) z)
+  in let a3 : j - 11 ≡ 3 → (j - 11) * (j - 11) ≤ g =
+    λ z. omega (ap (λ x. x * x) z)
+  in let a4 : j - 11 ≡ 4 → (j - 11) * (j - 11) ≤ g =
+    λ z. omega (ap (λ x. x * x) z)
+  in let a5 : j - 11 ≡ 5 → (j - 11) * (j - 11) ≤ g =
+    λ z. omega (ap (λ x. x * x) z)
+  in let a6 : j - 11 ≡ 6 → (j - 11) * (j - 11) ≤ g =
+    λ z. omega (ap (λ x. x * x) z)
+  in grind (a0, a1, a2, a3, a4, a5, a6)
+
+pub fourRepair : (sites lost units : ℕ) →
+  lost ≤ 1 → lost ≤ sites →
+  (sites ≡ 0 → 8 ≤ units) →
+  (sites ≡ 1 → lost ≡ 1 → 6 ≤ units) →
+  8 + 4 * lost ≤ 8 * sites + units
+fourRepair sites lost units single hit none one = grind (none,one)
+

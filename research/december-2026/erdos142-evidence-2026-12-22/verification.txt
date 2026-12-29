@@ -1,0 +1,30 @@
+src/Lib.antt: 0 declaration(s) admitted, 0 rejected, 0 with holes
+src/Orbit.antt: 24 declaration(s) admitted, 0 rejected, 0 with holes
+antt-project.json: library `erdos`: 2 module(s), 24 declaration(s) admitted, 0 not, with 17 module(s) of its dependencies (17 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 511 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 2 module(s), 24 declaration(s) admitted, 0 not, in 0.46 s
+src/Orbit.antt: note: this answer rests on 1 native extension(s) enabled (--allow-native-ext, or the project file) (`antt report` has more, under `trust`)
+src/Orbit.antt: note: a native extension is enabled, and `antt check` uses none in a core file: this print may not check by itself
+kernel: new
+checked: 1127 items
+native extensions enabled: nat; items that took an answer from native code: 113
+passed
+multiplicity 2 ≤ h => 1 ≤ h exit 1 src/Orbit.antt:168:3: TacticRefused: in `multiplicity`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `N` = 2, `h` = 1, `N - h * d` = 2, `P` = 1, `P - d` = 1, `h * (P - d)
+fold count ≤ N * (e + w) => count ≤ N * (e + w) + 1 exit 1 src/Orbit.antt:176:3: TacticRefused: in `fold`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `N * R` = 1, `den` = 1, `N * (R + den * e)` = 1, `N * (num * m)` = 1, `num *
+foldPack 16 * N * den * k * f => 15 * N * den * k * f exit 1 src/Orbit.antt:184:4: TacticRefused: in `foldPack`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `N * R` = 16, `15 * N * den * k * f` = 15, `8 * P * R` = 112, `7 * N * R`
+uniquePeriod 3 * N ≤ 4 * P => N ≤ 4 * P exit 1 src/Orbit.antt:193:48: TacticRefused: in `uniquePeriod`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `P` = 11, `Q` = 22, `x` = 22, `N` = 27, `7 * N / 2` = 94, `7 * N % 2
+parity p ≡ 2 * h + 1 => p ≡ 2 * h exit 1 src/Orbit.antt:26:12: NoProofFound: in `parity`: change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow.
+  The hypotheses hold, and the goal fails, where it ask
+replacement (x + v ≡ c + c → 1 ≤ 0) => (x + v ≡ c + c → 0 ≤ 1) exit 1 src/Orbit.antt:40:46: NoProofFound: in `replacement`: change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow.
+  The hypotheses hold, and the goal fails, where i
+inner a ≤ 2 → b ≤ 2 => a ≤ 3 → b ≤ 2 exit 1 src/Orbit.antt:58:30: TacticRefused: in `inner`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `u` = 1, `v` = 0, `w` = 1, `a` = 3, `b` = 2, `c` = 0. It read 4 hypotheses a
+supply 5 * b ≤ 4 * (d + a) => 4 * b ≤ 4 * (d + a) exit 1 src/Orbit.antt:69:18: TacticRefused: in `supply`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `b * b` = 4, `b * d` = 3, `4 * b * b` = 16, `4 * (d + a) * b` = 16, `2 * b
+robust e + 8 * D => e + 7 * D exit 1 src/Orbit.antt:105:7: TacticRefused: in `robust`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `b` = 1, `b * b * s` = 8, `b * b * (e + 7 * D)` = 7, `killed * (b * b)` = 1
+contact old ≤ e → => old ≤ e + 1 → exit 1 src/Orbit.antt:129:5: TacticRefused: in `contact`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `M * den * e` = 1, `den * K` = 1, `den * count` = 1, `den * (K * (old + w)
+packing 3 * den * M * e ≤ => 4 * den * M * e ≤ exit 1 src/Orbit.antt:140:5: TacticRefused: in `packing`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `4 * den * M * e` = 32, `8 * den * K * k * f` = 24, `2 * K * (den * e)` =
+packing d * cut + w ≤ => d * cut ≤ exit 1 src/Orbit.antt:140:5: TacticRefused: in `packing`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `3 * den * M * e` = 3, `M * (den * e)` = 1, `den * M * e` = 1, `M * den *
+crowded 8 * b * b * D + eU => 7 * b * b * D + eU exit 1 src/Orbit.antt:153:7: TacticRefused: in `crowded`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `b * b * s` = 8, `7 * b * b * D` = 7, `killed * (b * b)` = 1, `D * (b * b)
+largePacking 24 * b * b * f => 23 * b * b * f exit 1 src/Orbit.antt:161:4: TacticRefused: in `largePacking`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `b * b * d * s` = 24, `23 * b * b * f` = 23, `b * b * s * d` = 24, `(
+{'mask_tests': 144832, 'cuts': 694128, 'packing': 212, 'saturated': 72}
+finite seed [0, 1, 3, 4, 9, 10, 12]
+{'mask_tests': 144832, 'cuts': 694128, 'packing': 212, 'saturated': 72, 'parity': 209627, 'fresh': 19639, 'maps': 3360}
+fold {'periods': 23, 'direct_lifts': 1888, 'residue_sets': 63328, 'packing': 39, 'saturated': 39, 'composite': 2, 'composite_pack': 4}

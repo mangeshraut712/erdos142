@@ -1,0 +1,187 @@
+# Erdős #142 · Solution and proof status
+
+**26 December 2026 · Open.** No complete asymptotic formula has been established here. This file collects the claims that can currently be defended and the precise steps still missing.
+
+[Research plan](RESEARCH_PLAN.md) · [Full proofs and evidence](ERDOS_142.md) · [Latest finite checks](../erdos142-prices-2026-12-26/tests.log)
+
+**Nonflat profiles.** [The all-price comparison](#a-comparison-for-nonflat-density-profiles) rules out the earlier two-line score family. A different numerical curve passes this comparison, leaving the general exclusion open.
+
+**Squared deviations.** [The squared window bound](#a-bound-that-survives-the-two-site-perturbation) rules out every bounded additive perturbation of the model's flat intervals. A proof for general B1 sequences remains open.
+
+**Shared-site update.** [The window theorem](#what-shared-residue-incidences-rule-out) excludes the exact numerical rank profile in AI.2. Its conclusion is sensitive to additive errors of only two sites. The general B1 exclusion remains unproved.
+
+**Exception count.** [The score bound](#how-tightly-b1-lengths-must-cluster) confines all fixed-excess lengths to $O(\sqrt J\log J)$ blocks among $J\le j<2J$. An explicit numerical model attains that order. Exclusion for genuine interval optimizers remains open.
+
+**Joining update.** [The two-piece theorem](#two-piece-joining-theorem) achieves the required rate simultaneously for every length in most dyadic blocks. The proof does not control a sequence confined to the exceptional blocks.
+
+## The target and the proposed answer
+
+For fixed $k\ge3$, let $r_k(N)$ be the largest size of a subset of $[N]=\{0,\ldots,N-1\}$ containing no nonconstant $k$-term arithmetic progression. We seek an independently specified $f_k$ such that $r_k(N)/f_k(N)\to1$ along **all** integers.
+
+Write $e_k(B)$ for the number of increasing progressions in $B$. Let $G=\lceil\log_2(2N)\rceil^{4(k-1)}$, $H=2^kG$, and $C_v(N)=\max_{B\subseteq[N]}(|B|-e_k(B)/v)$. The candidate in [A2](ERDOS_142.md#a-the-estimator) is
+$$
+ D_G=\max_{z\ge0}\left\{\sum_x z_x:
+ \sum_{F}\prod_{x\in F}z_x\le G\sum_x z_x(1-z_x)\right\},
+$$
+where $F$ runs over the increasing progressions in the full interval.
+
+### Finite theorem
+
+For every $N$ and $k\ge3$, $r_k(N)\le D_G\le C_H(N)$.
+
+**Proof.** A maximum free set supplies its indicator. Every feasible vector satisfies $\sum z_x^2\le\sum z_x$, hence $\sum z_x\le N$ by Cauchy–Schwarz. The feasible set is closed and bounded. For a feasible vector retain sites independently with probabilities $\min(1,2z_x)$. Each probability is at least $2z_x-z_x^2$. The expected size is therefore at least $\sum z_x+\sum z_x(1-z_x)$. The expected progression penalty divided by $H$ is at most $\sum_F\prod_{x\in F}z_x/G$, which by feasibility is at most $\sum z_x(1-z_x)$. Some realization scores at least $\sum z_x$. Maximizing proves the inequality.
+
+**Missing step A1.** Prove $C_H(N)-r_k(N)=o(r_k(N))$. This would give the claimed ratio by squeezing. It is sufficient for this route. Refuting it would leave the original problem open.
+
+## What the OpenAI result changes
+
+[OpenAI’s arithmetic-progression manuscript](https://github.com/openai/math/tree/main/preprints/Quasipolynomial-Bounds-for-Arithmetic-Progressions-September-23-2026) states $r_k(N)\le C_k N\exp(-c_k(\log N)^{\epsilon_k})$. Its [Lean scope](https://github.com/openai/math/blob/main/lean/docs/159.md) covers the reciprocal-sum consequence. We keep the quantitative input explicit.
+
+[AG, equations (146)–(147)](ERDOS_142.md#ag-transferring-an-absolute-bound-to-the-score) proves a finite prime-row inequality unconditionally. Assuming the displayed external estimate, it yields
+$$
+ r_k(N)\le D_G\le C_H(N)\le
+ 2C_k N\exp\!\left[-c_k4^{-\epsilon_k}(\log N)^{\epsilon_k}\right]
+$$
+for all sufficiently large $N$. The proof charges each ordinary progression to primes dividing its step. Primes greater than $\sqrt N$ charge a given step at most once. This upper bound leaves the ratio $C_H/r_k$ undetermined.
+
+## Two-piece joining theorem
+
+Write $n=\lceil N/2\rceil$, $u=r_k(n)$, $r=r_k(N)$. For free $A\subset[0,n)$ and $B\subset[n,N)$ let $\tau$ be the fewest sites of their union meeting every progression that crosses the split.
+
+### Exact cost at every length
+
+$$
+ J_k(N):=\min_{A,B}\big((u-|A|)+(u-|B|)+\tau\big)=2u-r.
+$$
+
+**Proof.** Deleting a crossing cover leaves a free set, so $|A|+|B|-\tau\le r$. Splitting a maximum free set of $[N]$ attains equality with $\tau=0$. The right half is shorter by one for odd $N$, and its deficit already includes that loss. In particular
+$$
+ \log(1+J_k(N)/r)=
+ \log\frac{\rho_k(n)}{\rho_k(N)}+\log(2n/N),\qquad
+ 0\le\log(2n/N)\le1/N .
+$$
+Since $0\le J_k(N)/r\le1$, the requested small joining cost is equivalent to the B2 halving estimate. The identity alone gives no upper bound of the required order.
+
+**Why both halves must be allowed to change.** At $k=5,N=15$ the ranks of the two halves are 7 and 6, and the full rank is 12. The minimum cost is 2. Requiring each piece to be maximum raises the cost to 3. [AH.2 gives the complete case check](ERDOS_142.md#ah-the-exact-cost-of-joining-two-free-pieces).
+
+### Uniform construction on most scales
+
+**Theorem.** For large integer $J$, among $J\le j<2J$ at most $O(\sqrt J\,(\log J)^2\log\log J)$ indices need to be excluded. For every other $j$ and **every** integer $2^j\le N<2^{j+1}$ there are free pieces with no crossing progressions and
+$$
+ (u-|A|)+(u-|B|)=O\!\left(\frac{r}{(\log\log N)^2}\right).
+$$
+
+**Proof.** Put $d_i=r_k(2^i)/2^i$ and $h=\lceil3\log_2\log J\rceil$. Take one maximum free set of length $b=2^{j+h}$. Divide its interval into blocks of length $N$ with a possible shorter last block. Translate the fullest block to zero, pad with empty sites, and split at $n$. Its size satisfies $s\ge Nd_{j+h}/(1+N/b)$. Both pieces together remain free. Partitioning the half interval into blocks of length at most $a=2^{j-h}$ gives $u\le(n+a)d_{j-h}$. Therefore
+$$
+ \frac{2u-s}{r}
+ \le (1+1/N+2^{1-h})(1+2^{1-h})\frac{d_{j-h}}{d_{j+h}}-1 .
+$$
+
+The $d_i$ decrease weakly by halving. The digit construction in [AH.3](ERDOS_142.md#ah-the-exact-cost-of-joining-two-free-pieces) proves $\log(d_l/d_{l+m})\le C\sqrt m$ by copying a maximum free set into residue classes containing no nonconstant modular midpoint. Summing $\log(d_{j-h}/d_{j+h})$ counts each nonnegative consecutive log drop at most $2h$ times. The sum is at most $2Ch\sqrt{J+2h}$. Hence at most $2Ch\sqrt{J+2h}(\log J)^2$ indices exceed $(\log J)^{-2}$. Elsewhere the displayed bound gives the result since $2^{-h}\le(\log J)^{-3}$ and $\log\log N=\log J+O(1)$.
+
+### How tightly B1 lengths must cluster
+
+**Result.** The earlier AH.4 bound can be sharpened. Fix $k\ge3$ and $\delta>0$. Among $J\le j<2J$, at most
+$$
+                   O_{k,\delta}(\sqrt J\log J)
+$$
+blocks $[2^j,2^{j+1})$ contain even one $N$ with $C_{H(N)}(N)\ge(1+\delta)r_k(N)$. They can be covered by $O_{k,\delta}(\sqrt J)$ intervals of $O_k(\log J)$ consecutive block indices. This applies both to original excesses and to B1 selected lengths by taking $1+\delta<\sqrt{a_0}$.
+
+**Proof.** Let $X_j$ be the largest log score ratio in block $j$. Take $P=J^{4k-2}$, $h=\lceil2\log_2 J\rceil$, $w=h+\lceil\log_2 P\rceil$. Apply (146) using all primes up to $P$. There are $\gg P/\log P$ primes by AG.2, each step has at most $2J$ distinct prime divisors, and $H(N)=O_k(J^{4k-4})$. The progression term is therefore nonpositive for large $J$. Partition each shorter interval into pieces of length at most $2^{j-w}$ and the interval of length $2^{j+h}$ into pieces of length at most $N$. The two rounding factors are each at most $1+2^{1-h}$, giving
+$$
+ X_j\le\log(d_{j-w}/d_{j+h})+2^{2-h}.
+$$
+Each consecutive drop appears at most $h+w$ times. Equation (152) bounds their total over the union by $O(\sqrt J)$. Thus $\sum X_j=O_k(\sqrt J\log J)$, and each counted block contributes at least $\log(1+\delta)$. If indices are separated by at least $h+w$, their drops are disjoint and each contributes at least $\tfrac12\log(1+\delta)$ for large $J$. Taking a maximal such subfamily proves the covering assertion.
+
+**Why this still allows every selected length to be exceptional.** B1 itself forces, along its selected sequence,
+$$
+ \liminf(\log\log N)\frac{J_k(N)}{r_k(N)}
+ \ge\frac{\log a_0\,\log2}{2(4k-3)}>0 .
+$$
+By (154), every sufficiently late selected length must therefore lie in a discarded block. Proving that this cannot happen would exclude the assumed unbounded fixed-excess sequence and establish A1. A vanishing proportion of exceptional blocks is compatible with this concentration.
+
+**Test of the method.** [AI.2–AI.3](ERDOS_142.md#ai-counting-blocks-with-genuine-score-excess) construct an artificial integer rank and score model attaining $\Omega(\sqrt J\log J)$ selected blocks. It obeys the stated subadditivity and product tests, uses one integer step profile for every aggregate row test, and makes the displayed B1 minimization select the starting length itself on those blocks. This shows that those numerical conditions alone cannot prove the desired exclusion. The following result shows why the exact rank profile cannot come from actual subsets.
+
+## What shared residue incidences rule out
+
+**Finite theorem.** Let $F$ be a maximum free subset of $[N]$, $m=|F|$, $\delta=m/N$. For integers $Q,\ell\ge1$ with $4Q\ell<N$ put
+$$
+ D=(r_k(\ell)-\delta\ell)_+,\qquad
+ E=\max_{\ell\le t<2\ell}(r_k(t)-\delta t)_+ .
+$$
+Then
+$$
+ \boxed{(m-4Q\ell)_+\big(1-r_k(Q)/Q\big)\le ND+\ell(Q+1)E.}
+$$
+
+**Proof.** Fix an occupied site $x$ at least $2Q\ell$ places from the ends. The indices $1\le q\le Q$ for which $x+q\ell\in F$ are free, since an index progression would give an actual progression in $F$. Thus at least $Q-r_k(Q)$ translates are missing for each such $x$.
+
+Fix $q$ and consider consecutive windows of length $\ell$ in each row modulo $q$. If $x+q\ell$ is missing, moving the window starting at $x$ forward one position loses one point. The new window is at least one below rank. Distinct starting sites charge distinct windows at this stride.
+
+To count the deficits, partition each row with a prefix of length $\ell+a$, full middle windows, and a suffix of length between $\ell$ and $2\ell-1$. As $a$ runs from $0$ through $\ell-1$, every charged window occurs exactly once. In one partition with $z$ middle windows the two ends in each row exceed their combined density allowance by at most $2E$. The total middle deficit is at most $zD+2qE$ since the whole set has density $\delta$. Sum over all phases using $z\le N/\ell$, then over $q$, and divide by $Q$. This proves the inequality. [AJ.1](ERDOS_142.md#aj-shared-sites-in-sliding-residue-windows) also gives the correction terms for a set containing progressions, retaining the same original sites across strides.
+
+**Consequence for the AI model.** Before ramp $i$, take $N=2^{i^2-1}$, $A=2^{i^2-i}$ and $\alpha=2^{-(i-4)/32}$. The model prescribes $r_3(t)=\lceil\alpha t\rceil$ at $N$ and throughout $[A,4A]$. The rounding argument in AJ.2 finds $\ell\in[A,2A]$ with $D\le\alpha/4$, while $E\le1$. Use $Q=9$ and $r_3(9)\le6$ from three disjoint triples. The theorem forces $\alpha N\le264\ell$, contradicting $\alpha N/\ell\to\infty$. Thus these exact large-length rank prescriptions cannot occur for actual progression-free sets.
+
+**Why the exceptional blocks remain possible under this test.** B1 requires no exact rounded plateau. In AJ.3, raising the artificial ranks by at most two sites preserves the model's fixed excess and selected blocks while making $ND\ge m$ in the free-set inequality. This modified numerical profile has no claimed realization by actual sets. The argument eliminates the original profile but does not exclude an unbounded B1 sequence.
+
+## A bound that survives the two-site perturbation
+
+**Theorem.** Let $K,L\ge1$ be integers, $Q=4K$ and $N\ge4Q^2(L+K)$. Take $F(t)=r_k(t)$ and $a=1$, or $F(t)=C_v(t)$ and $a=1-1/k$ at one fixed price $v>0$. If $\delta=F(N)/N\le a/2$, then
+$$
+ \boxed{\displaystyle
+ \left(\max_{L\le t\le N}\big[F(t)-\delta t\big]\right)^2
+       \ge Q\delta(a-\delta)/192 .}
+$$
+
+**Proof.** Call the maximum $E$. For the rank use the indicator $u$ of a maximum free set. For the score give each occupied site of an optimizer weight $1-\deg(x)/(kv)$ and all other sites zero. One-site deletion gives $\deg(x)\le v$. In either case the weights sum to $F(N)$, their nonzero values are at least $a$, and their sum on any progression of length $t$ is at most $F(t)$. In the score case all internal progressions are fully charged. Thus $f=u-\delta$ has zero total and every progression of length at least $L$ has sum at most $E$.
+
+Restrict $f$ to $[QL,N-QL)$, extending by zero to obtain $g$. For the sums of $g$ on all length-$K$ windows at strides $1\le q\le Q$, denote the sum of squares by $\mathcal W$. [AK.1 gives the full counting argument](ERDOS_142.md#ak-squared-window-deviations-overcome-bounded-additive-errors) for
+$$
+ \frac{K^2}{2}\sum_x g(x)^2\le\mathcal W\le3NQE^2 .
+$$
+For the lower bound each Fourier frequency has a stride with all $K$ phases in a quarter circle. For the upper bound group starts in each residue row modulo $L+K$ in row coordinates. The gaps between selected windows have at least $L$ positions. Complementary gaps bound the negative excesses, while overlapping intervals bound the positive ones. Both totals are at most $E$ minus the full row sum. Squaring before combining rows preserves the gain missing in AJ.
+
+Put $V=\delta(a-\delta)$. The inequality $u^2\ge au$ and the upper bounds on the two trimmed ends give $\sum g^2\ge3NV/4-2E$. If $E\le NV/8$, inserting $\sum g^2\ge NV/2$ proves the theorem. Otherwise $E^2>N^2V^2/64\ge QV/192$ since $NV\ge1/3$ and $N\ge Q$.
+
+**What this excludes.** For $N=2^{i^2-1}$, $L=2^{i^2-i}$ and $\alpha=2^{-(i-4)/32}$, suppose $|r_3(t)-\alpha t|\le B_i$ throughout $[L,N]$. Then $E\le2B_i$. Taking $K=\lfloor2^{i/2}/32\rfloor$ forces $B_i\gg2^{15i/64}$ by AK.3. The perturbed ranks of AJ.3 have $B_i\le3$, so they cannot be genuine ranks. The same proof rules out every fixed additive tolerance on these intervals.
+
+**Why this does not exclude every B1 sequence.** B1 itself gives $E\gg r_k(N)/\log\log N$ at a selected length by testing $t=\lceil N/2\rceil$. That already exceeds the scale required here, which is at most $O(N^{1/6})$. The contradiction above uses a long flat interval *before* the selected length. B1 does not force one. AK.4 also gives a numerical rank profile with a growing additive correction that passes the displayed rank inequality and retains the B1 selection gaps. No actual sets realizing that profile are known from this work.
+
+## A comparison for nonflat density profiles
+
+**Theorem.** Fix $N\ge k\ge3$, $H>1$ and a price reduction factor $t\ge1$. Let $n_{qi}$ be the lengths of the residue rows modulo $q$ in $[N]$. Set
+$$
+ D_q=\max_{1\le v\le H}
+ \left(C_v(N)-\sum_{i=0}^{q-1}C_{v/t}(n_{qi})\right)_+,\qquad
+ \Delta=C_H(N)-r_k(N).
+$$
+For every choice of nonnegative weights $\lambda_q$ on $2\le q\le N$,
+$$
+ \boxed{\sum_q\lambda_q D_q\le t\Delta
+ \max_{1\le d\le\lfloor(N-1)/(k-1)\rfloor}\sum_{q\mid d,\ q\ge2}\lambda_q .}
+$$
+No density regularity is assumed. The maximizing price may differ for every modulus.
+
+**Proof.** Take a common price subdivision including the maxima and all breakpoints of the score curves, which are piecewise affine in reciprocal price. On each segment $[v_-,v_+]$ use one full-interval optimizer for every modulus. Let $m,e$ be its size and progression count, and $e_q$ the count with step divisible by $q$. The sum of row scores at price $v_+/t$ is at least $m-t e_q/v_+$. A positive gap at $v_+$ therefore requires $e<t e_q$. The row sum is nondecreasing with price, so the increase of the positive gap is at most $t e_q(1/v_- - 1/v_+)$. If the gap ends at zero the same bound is immediate.
+
+All gaps start at zero by restriction of a free maximum. Sum up to each maximizing price and extend the nonnegative bounds to the full subdivision. On each segment a progression with step $d$ incurs weight at most the displayed maximum. The increments $e(1/v_- - 1/v_+)$ telescope to $\Delta$. This proves the theorem.
+
+**What it forces at B1 lengths.** Choose prime weights $\log p$. The maximum divisor weight is at most $\log N$. For $\Delta>0$, at most $2t\log N/(\eta\log P)$ primes in $[\sqrt P,P]$ can have $D_p>\eta\Delta$. On every other prime the shorter scores must recover the full score up to $\eta\Delta$ at **all** prices simultaneously. If the shorter free ranks account for at most $(1-2\eta)\Delta$ of the gain above $r_k(N)$, the row scores must still exceed their free ranks by at least $\eta\Delta$ in total at price $H/t$.
+
+**What this rules out.** [AL.3](ERDOS_142.md#al-one-set-of-residue-tests-for-the-entire-price-interval) excludes the AI step assignment at its selected ramp lengths by the parity test $e<2e_2$. A separate test at later lengths rules out the entire two-line score family attached to the nonflat AK.4 ranks independently of step assignments. The later lengths are not assumed to be B1 minimizers.
+
+**What remains open.** AL.4 retains the same numerical ranks and B1 selection gaps but changes the score curve. It passes the boxed comparison for every choice of weights and reduction factor at large lengths. No common set realizing that curve has been constructed. The missing step is to show that genuine optimizers on every hypothetical B1 sequence violate a necessary condition, for example by forcing the weighted shortfalls in (166). The present theorem bounds those shortfalls from above.
+
+## Evidence and limits
+
+| Item | Current scope |
+|---|---|
+| [AF](ERDOS_142.md#af-a-row-construction-for-every-divisor) | Under (57), the residue comparison holds at every divisor. For triples, cheapness plus small overlap forces many local incidences. The converse has not been established. |
+| [Lean checks](../erdos142-fibers-2026-12-26/lean.log) | Twelve arithmetic lemmas from AF. The construction, combinatorial counts and limits have separate written proofs. |
+| [AG check](../erdos142-review-2026-12-26/check.py) | 660,036 finite cases for (146) after cancellation of the price term. The range is $2\le N\le12$, $3\le k\le5$, all subsets and all nonempty prime lists. |
+| [Joining checks](../erdos142-join-2026-12-26/Join.lean) | Five Lean lemmas cover the finite identity under rank hypotheses, supporting steps, the counterexample arithmetic and the cleared partition bound. [Enumeration](../erdos142-join-2026-12-26/verification.txt) covered 662,862 pairs. The scale argument is a written proof. |
+| [Block checks](../erdos142-blocks-2026-12-26/Block.lean) | Six Lean lemmas cover integer telescoping and step charging. [Numerical probes](../erdos142-blocks-2026-12-26/tests.log) test the model. The asymptotic comparison and minimizer arguments are written proofs. |
+| [Window checks](../erdos142-windows-2026-12-26/Windows.lean) | Nine Lean lemmas verify parts of the finite argument. [Tests](../erdos142-windows-2026-12-26/tests.log) covered 197,440 cases. The full theorem and asymptotics are written proofs. |
+| [Squared deviations](../erdos142-energy-2026-12-26/Energy.lean) | Seven Lean lemmas check arithmetic components. [Window tests](../erdos142-energy-2026-12-26/tests.log) and [plateau checks](../erdos142-energy-2026-12-26/exact.log) supplement the written proof. |
+| [All-price checks](../erdos142-prices-2026-12-26/Price.lean) | Six Lean lemmas verify arithmetic steps. [Exact tests](../erdos142-prices-2026-12-26/tests.log) cover 18,948 endpoint comparisons. The full argument and stress tests are written proofs. |
+| Remaining work | Prove A1 or find another route to relative error. A result for triples would answer only that case. No external review of the local deductions is claimed. |

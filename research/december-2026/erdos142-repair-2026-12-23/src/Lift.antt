@@ -1,0 +1,60 @@
+from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌*◌, ◌≤◌, ◌<◌
+from std.Path use ◌≡◌, ap
+from native.Nat use mul-le-mul_right, le_of_mul-le-mul_left
+
+pub sum : ℕ → (ℕ → ℕ) → ℕ
+sum zero f = 0
+sum (suc n) f = sum n f + f n
+
+-- Each row obeys q*v*max(q|U_i|-m,0) ≤ q*v*slack + edges_i.
+pub rows : (n q v slack : ℕ) (dev edges : ℕ → ℕ) →
+    ((i : ℕ) → i < n → q * v * dev i ≤ q * v * slack + edges i) →
+    q * v * sum n dev ≤ n * q * v * slack + sum n edges
+unfolding sum
+rows zero q v slack dev edges hyp = omega
+rows (suc n) q v slack dev edges hyp =
+   omega (rows n q v slack dev edges (λ j h. hyp j omega),hyp n omega)
+
+-- Inputs after denominator clearing. Excess denotes sum positive deviations
+-- for original rows multiplied by q. 'lost' includes trim and optimum deletions.
+pub variation : (q v slack lost excess cap : ℕ) (dev edges : ℕ → ℕ) →
+   0 < q →
+   ((i : ℕ) → i < q → q * v * dev i ≤ q * v * slack + edges i) →
+   sum q edges ≤ q * q * cap →
+   excess ≤ sum q dev + q * lost →
+   v * excess ≤ q * (v * (slack + lost) + cap)
+variation q v slack lost excess cap dev edges pos hyp budget restore =
+   let bound : q * (v * excess) ≤ q * (q * (v * (slack + lost) + cap)) =
+       omega (rows q q v slack dev edges hyp,mul-le-mul_right (q * v) restore)
+   in le_of_mul-le-mul_left bound pos
+
+pub restoreOne : (q m before after deleted old fresh : ℕ) →
+   before ≤ after + deleted →
+   old + m ≡ q * before → q * after ≤ fresh + m →
+   old ≤ fresh + q * deleted
+restoreOne q m before after deleted old fresh change eq cap =
+   omega (mul-le-mul_right q change)
+
+pub liftLabels : (q x y step wrap : ℕ) →
+   x < q → y < q → step < q →
+   y + q * wrap ≡ x + step →
+   wrap ≤ 1
+liftLabels q x y step wrap h1 h2 h3 eq =
+   let big : 2 ≤ wrap → wrap ≤ 1 = λ h. omega (mul-le-mul_right q h)
+   in grind (big)
+
+pub oneRow : (price z gone live cost : ℕ) →
+   cost + gone ≡ price * z + live →
+   5 * price * z + 5 * live < 5 * gone + 5 * 13 →
+   cost < 13
+oneRow price z gone live cost eq saving = omega
+
+pub exampleGap : (v cost weight : ℕ) →
+   v ≡ 178 → weight ≤ 30 →
+   cost + 140 ≡ v + weight →
+   cost ≤ 68
+exampleGap v cost weight price cap eq = omega
+
+pub overlapCounter : 0 + 2 * 1 ≡ 2 + 2 * 0
+overlapCounter = omega
+

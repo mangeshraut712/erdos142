@@ -1,0 +1,19 @@
+src/Lib.antt: 0 declaration(s) admitted, 0 rejected, 0 with holes
+src/Rows.antt: 8 declaration(s) admitted, 0 rejected, 0 with holes
+antt-project.json: library `erdos`: 2 module(s), 8 declaration(s) admitted, 0 not, with 17 module(s) of its dependencies (17 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 475 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 2 module(s), 8 declaration(s) admitted, 0 not, in 0.35 s
+src/Rows.antt: note: this answer rests on 1 native extension(s) enabled (--allow-native-ext, or the project file) (`antt report` has more, under `trust`)
+src/Rows.antt: note: a native extension is enabled, and `antt check` uses none in a core file: this print may not check by itself
+kernel: new
+checked: 1069 items
+native extensions enabled: nat; items that took an answer from native code: 73
+passed
+fb726fd42d64a6abcfe501289f109c8eb804db78d722fbd0fe2bda900bb7b18b  src/Rows.antt
+67e3f1fa4a9cf95b30c78f1d29bc53b0c9e2d1f14bdc0f774817d2bfa34386d0  Refine.core.antt
+positivePart src/Rows.antt:13:25: TacticRefused: in `positivePart`: `omega`: the goal does not follow from what it read. Al
+hit src/Rows.antt:23:7: NoProofFound: in `hit`: change the statement, or bring in a hypothesis that rules out the 
+restrictSum src/Rows.antt:33:42: TypeMismatch: expected type `z n ≤ 1`, but this has type `z n ≤ 2` — `omega` may prove wh
+refinement src/Rows.antt:43:4: TacticRefused: in `refinement`: `omega`: the goal does not follow from what it read. All o
+unionCost src/Rows.antt:54:8: TacticRefused: in `unionCost`: `omega`: the goal does not follow from what it read. All of
+addForbidden src/Rows.antt:62:4: TacticRefused: in `addForbidden`: `omega`: the goal does not follow from what it read. All
+descentBudget src/Rows.antt:70:7: NoProofFound: in `descentBudget`: change the statement, or bring in a hypothesis that rule

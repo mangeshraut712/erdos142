@@ -1,0 +1,60 @@
+src/Lib.antt: 0 declaration(s) admitted, 0 rejected, 0 with holes
+src/Stars.antt: 47 declaration(s) admitted, 0 rejected, 0 with holes
+antt-project.json: library `erdos`: 2 module(s), 47 declaration(s) admitted, 0 not, with 17 module(s) of its dependencies (17 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 554 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 2 module(s), 47 declaration(s) admitted, 0 not, in 0.41 s
+src/Stars.antt: note: this answer rests on 1 native extension(s) enabled (--allow-native-ext, or the project file) (`antt report` has more, under `trust`)
+src/Stars.antt: note: a native extension is enabled, and `antt check` uses none in a core file: this print may not check by itself
+kernel: new
+checked: 1198 items
+native extensions enabled: nat; items that took an answer from native code: 156
+passed
+delete retained + H * e ≤ m => retained + H * e ≤ 1 + m exit 1 src/Stars.antt:41:7: TacticRefused: in `delete`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `H * lost` = 1, `H * (e - lost + lost)` = 1, `H * e` = 1, and 0 for every ot
+insert v ≤ H * fresh => v < H * fresh exit 1 src/Stars.antt:45:28: TacticRefused: in `insert`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `v` = 0, `H` = 0, `fresh` = 0, `H * fresh` = 0, `m` = 0, `e` = 0, `H * e` =
+margin A + d ≤ B => A + d ≤ B + 1 exit 1 src/Stars.antt:51:40: TacticRefused: in `margin`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `d` = 1, `v` = 0, `gap` = 0, `A` = 0, `B` = 0. It read 3 hypotheses about n
+votes kept + 4 => kept + 3 exit 1 src/Stars.antt:65:43: TacticRefused: in `votes`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `target` = 4, `kept` = 0, `err` = 1, `raw` = 2, `damaged` = 2. It read 3 hyp
+damage A ≤ 2 => A ≤ 3 exit 1 src/Stars.antt:75:3: TacticRefused: in `damage`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `pts` = 3, `limit` = 2, `A * pow` = 3, `3 * h * H * pow` = 3, `2 * h * H * p
+reject v ≤ cap => v ≤ cap + 1 exit 1 src/Stars.antt:82:46: NoProofFound: in `reject`: change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow.
+  The hypotheses hold, and the goal fails, where it ask
+omit d + 2 => d + 1 exit 1 src/Stars.antt:86:30: TacticRefused: in `omit`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `v` = 2, `d` = 0, `slack` = 1, `q` = 1. It read 2 hypotheses about numbers. A
+extent 2 ≤ h => 1 ≤ h exit 1 src/Stars.antt:94:20: TacticRefused: in `extent`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `k` = 2, `H` = 0, `m` = 0, `2 * H * m` = 0, `R` = 0, `e` = 0, `k * e` = 0,
+retained edges ≤ e => edges ≤ e + 1 exit 1 src/Stars.antt:105:4: TacticRefused: in `retained`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `edges` = 1, and 0 for every other atom. These values may be no real coun
+shrink 2 * k => 1 * k exit 1 src/Stars.antt:117:10: TacticRefused: in `shrink`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `k` = 1, `(crossing + 1) * k` = 2, `2 * H * removed` = 2, `2 * H * removed
+transfer count + edgeErr => count + edgeErr + 1 exit 1 src/Stars.antt:128:4: TacticRefused: in `transfer`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `W` = 1, and 0 for every other atom. These values may be no real countere
+nearOpt H * trim ≤ R + left => H * trim ≤ R + left + 1 exit 1 src/Stars.antt:135:58: TacticRefused: in `nearOpt`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `H * removed` = 1, `H * trim` = 1, and 0 for every other atom. These valu
+balance tests ≤ k * left + err => tests ≤ k * left + err + 1 exit 1 src/Stars.antt:144:37: TacticRefused: in `balance`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `tests` = 1, and 0 for every other atom. These values may be no real coun
+threeBins 3 * num => 2 * num exit 1 src/Stars.antt:151:38: TacticRefused: in `threeBins`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `den * (a + b + c)` = 3, `2 * num * tail` = 2, `den * c` = 1, `num * ta
+totalBins 3 * num * S => 2 * num * S exit 1 src/Stars.antt:159:3: TacticRefused: in `totalBins`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `den * S (suc n) weak` = 3, `2 * num * S (suc n) chosen` = 2, `den * wea
+charged ≤ k * S n w => < k * S n w exit 1 src/Stars.antt:167:4: TacticRefused: in `charged`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `S m (λ j. S n (λ i. charge i j))` = 0, `k` = 0, `S n w` = 0, `k * S n w`
+incidence ≡ k * S n w => ≡ k * S n w + 1 exit 1 src/Stars.antt:175:7: TacticRefused: in `incidence`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `S m (λ j. S n (λ i. charge i j))` = 0, `k` = 0, `S n w` = 0, `k * S n w
+positive predicted + 2 => predicted + 1 exit 1 src/Stars.antt:187:75: TacticRefused: in `positive`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `expected` = 2, `predicted` = 0, `E` = 1, `T` = 0, `realized` = 1, `actu
+absolute 3 * err => 2 * err exit 1 src/Stars.antt:193:50: TacticRefused: in `absolute`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `A` = 1, `B` = 2, `err` = 1, `pred` = 1, `cost` = 0. It read 3 hypothese
+finish gap + err => gap exit 1 src/Stars.antt:199:62: TacticRefused: in `finish`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `k * R` = 1, `err` = 1, and 0 for every other atom. These values may be no
+ternary i ≤ 1 => i ≤ 2 exit 1 src/Stars.antt:205:32: TacticRefused: in `ternary`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `a` = 1, `c` = 0, `b` = 1, `i` = 2, `h` = 1, `j` = 0. It read 4 hypothese
+coverDigit d < 4 => d < 5 exit 1 src/Stars.antt:210:42: TacticRefused: in `coverDigit`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `d` = 4, `d / 2` = 2, `d % 2` = 0. It read 1 hypothesis about numbers.
+guard 2 * l < base => 2 * l ≤ base exit 1 src/Stars.antt:218:48: TacticRefused: in `guard`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `y` = 1, and 0 for every other atom. These values may be no real counterexa
+noHole (2 * y) % q => (3 * y) % q exit 1 src/Stars.antt:234:36: NoProofFound: in `noHole`: change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow.
+  The hypotheses hold, and the goal fails, where it as
+endpoint 2 * t + 3 => 2 * t + 2 exit 1 src/Stars.antt:239:32: TacticRefused: in `endpoint`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `x` = 1, `y` = 2, `t` = 0, `d` = 1. It read 2 hypotheses about numbers.
+intervalCount 4 * j => 3 * j exit 1 src/Stars.antt:246:33: TacticRefused: in `intervalCount`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `n` = 3, `j` = 1, `n - 2 * j` = 1, `j * (n - 2 * j)` = 0, `cost` =
+pointCost d ≤ q + eps => d ≤ q + eps + 1 exit 1 src/Stars.antt:255:5: TacticRefused: in `pointCost`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `w` = 1, `w * d` = 1, `d * w` = 1, `(q + eps + 1) * w` = 1, and 0 for ev
+carry e ≤ 1 => e ≤ 3 exit 1 src/Stars.antt:261:25: TacticRefused: in `carry`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `e` = 3. It read 1 hypothesis about numbers. A fact that it needs may stand
+roles 2 * a + d => 3 * a + d exit 1 src/Stars.antt:267:26: TacticRefused: in `roles`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `b` = 1, `d` = 0, `a` = 1, `c` = 1. It read 2 hypotheses about numbers. A f
+packing used ≤ 3 => used ≤ 4 exit 1 src/Stars.antt:272:33: TacticRefused: in `packing`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `total` = 4, `packed` = 1, `used` = 4. It read 2 hypotheses about numbers
+projection x + z ≡ 2 => x + z ≡ 3 exit 1 src/Stars.antt:278:3: NoProofFound: in `projection`: change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow.
+  The hypotheses hold, and the goal fails, where it
+pairLoss ≤ 2 + hits => ≤ 1 + hits exit 1 src/Stars.antt:287:6: NoProofFound: in `pairLoss`: change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow.
+  The hypotheses hold, and the goal fails, where it a
+success 2 * overlap => 1 * overlap exit 1 src/Stars.antt:295:77: TacticRefused: in `success`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `lowerBound` = 1, `hit` = 0, `count` = 0, `unit` = 0, `count * unit` = 1,
+sample origin ≤ retained + b => origin ≤ retained + b + 1 exit 1 src/Stars.antt:306:4: TacticRefused: in `sample`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `actual` = 1, `s` = 1, `origin * s` = 1, `(retained + b + 1) * s` = 1, `s *
+forced 2 ≤ k => 1 ≤ k exit 1 src/Stars.antt:313:34: TacticRefused: in `forced`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `k` = 1, `q` = 2, `k * H * (holes + seeds)` = 1, `H * seeds` = 1, `k * (H
+pairEstimate size ≤ p * m + a => size ≤ p * m + a + 1 exit 1 src/Stars.antt:324:5: TacticRefused: in `pairEstimate`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `t` = 1, `t * size` = 1, `size * t` = 1, `(p * m + a + 1) * t` = 1, a
+excess gap + err ≤ => gap ≤ exit 1 src/Stars.antt:330:52: TacticRefused: in `excess`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `t * p * r` = 1, `t * p * c` = 1, `err` = 1, and 0 for every other atom. T
+pairWitness hit + 3 => hit + 2 exit 1 src/Stars.antt:338:77: TacticRefused: in `pairWitness`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `raw` = 3, `hit` = 0, `budget` = 1, `deleted` = 1, `damaged` = 1, `ov
+exact maximizers, above-rank, mixed ties, first 591 170 26 (3, 8, 1, [0, 1, 3, 4, 6], [1, 0, 5, 1, 0, 3, 1, 1], 4, 4)
+conditional price tables, weak sites 56250 3739
+thinning tests, colored cases, positive damage, lost votes 60 180792 52 51
+greedy trims, positive removals, systems, outcomes, extra factor test 400 214 782 13282 (14, 3, 816, 448, 1352, 256)
+digit pairs, residue tests 349524 642660
+balanced words, representations 29523 110739
+column maps, votes, distinct sites, protected sites 300 954 511 75
+pair optima, assignments, strict losses, first strict 60 148554 32 (5, 3, 4, [0, 1, 2, 3, 4], 3000000, 2992001, 31250000000000)

@@ -1,0 +1,65 @@
+src/Excess.antt: 40 declaration(s) admitted, 0 rejected, 0 with holes
+src/Lib.antt: 0 declaration(s) admitted, 0 rejected, 0 with holes
+antt-project.json: library `erdos`: 2 module(s), 40 declaration(s) admitted, 0 not, with 17 module(s) of its dependencies (17 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 543 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 2 module(s), 40 declaration(s) admitted, 0 not, in 0.50 s
+src/Excess.antt: note: this answer rests on 1 native extension(s) enabled (--allow-native-ext, or the project file) (`antt report` has more, under `trust`)
+src/Excess.antt: note: a native extension is enabled, and `antt check` uses none in a core file: this print may not check by itself
+kernel: new
+checked: 1173 items
+native extensions enabled: nat; items that took an answer from native code: 142
+passed
+envelope 4 * r * r + 2 => 4 * r * r + 1 exit 1 src/Excess.antt:311:23: NoProofFound: in `envelope`: change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow.
+  The hypotheses hold, and the goal fails, where it
+units 10 * pos ≤ Q => 9 * pos ≤ Q exit 1 src/Excess.antt:317:36: TacticRefused: in `units`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `T` = 2, `Q` = 0, `pos` = 30, `neg` = 27. It read 2 hypotheses about numbe
+barrier 15 * H * m * U + P * e => 15 * H * m * U + 2 * P * e exit 1 src/Excess.antt:328:7: TacticRefused: in `barrier`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `2 * P * e` = 16, `14 * P * b` = 14, `15 * P * e` = 120, `14 * P * (e + w
+toll e ≤ 14 * b => e ≤ 13 * b exit 1 src/Excess.antt:337:7: NoProofFound: in `toll`: change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow.
+  The hypotheses hold, and the goal fails, where it asks
+ceiling n ≤ 126 * m => n ≤ 125 * m exit 1 src/Excess.antt:345:7: NoProofFound: in `ceiling`: change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow.
+  The hypotheses hold, and the goal fails, where it a
+freeTie N * w ≤ => 0 * w ≤ exit 1 src/Excess.antt:353:34: TacticRefused: in `freeTie`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `N` = 1, `w` = 1, `w * N` = 1, `H` = 1, `N * (H * cut + w)` = 1, `H * m
+global D ≤ T → => D ≤ T + 1 → exit 1 src/Excess.antt:284:6: TacticRefused: in `global`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `D * s` = 1, `miss` = 1, `miss - d` = 1, `D * (miss - d)` = 1, `(T + 1) *
+global T * d < R → => T * d + 1 < R → exit 1 src/Excess.antt:286:7: NoProofFound: in `global`: change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow.
+  The hypotheses hold, and the goal fails, where it as
+aggregate R * S n U ≤ => R * S n U + 1 ≤ exit 1 src/Excess.antt:191:32: TacticRefused: in `aggregate`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `R` = 0, `N` = 0. It read 0 hypotheses about numbers. It passed over 4
+ordinary (U + N * L * m) * e => (N * L * m) * e exit 1 src/Excess.antt:199:3: TacticRefused: in `ordinary`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `H * m * U` = 1, `(R + e) * U` = 1, and 0 for every other atom. These va
+obstruction b ≤ L * m * e => b ≤ L * m * e + 1 exit 1 src/Excess.antt:208:3: TacticRefused: in `obstruction`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `R * U` = 1, `N` = 1, `b * N` = 1, `(L * m * e + 1) * N` = 1, `N * (D
+few 8 * q * L * m => 7 * q * L * m exit 1 src/Excess.antt:222:7: NoProofFound: in `few`: list a lemma about the terms that it did not look into — `grind` found no proof.
+  It did not look into `7 * q * L * m`, `7 * q * L`, `q * N * L * m * R`, so these may not b
+gapFold clean + bad + gap => clean + bad exit 1 src/Excess.antt:232:4: TacticRefused: in `gapFold`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `R * U` = 1, `R * (P + U)` = 1, `R * N` = 1, `N * (H * m + gap)` = 1, `N
+nearOrdinary N * (D + n * gap) => N * D exit 1 src/Excess.antt:239:4: TacticRefused: in `nearOrdinary`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `gap * U` = 1, `(H * m + gap) * U` = 1, `(R + e) * U` = 1, `R * U` =
+coarse 2 * W + 4 * L => W + 4 * L exit 1 src/Excess.antt:248:36: TacticRefused: in `coarse`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `P` = 2, `(i + 1) * P` = 2, `j` = 1, `j * P` = 2, `P * j` = 2, `A` = 2, `
+fine 4 * L < d => 4 * L ≤ d exit 1 src/Excess.antt:256:36: TacticRefused: in `fine`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `A` = 0, `d` = 0, `(A + 1) * d` = 0, `B` = 1, `B * d` = 0, `d * B` = 0, `d
+insertion removed ≤ K * c => removed ≤ K * c + 1 exit 1 src/Excess.antt:264:52: TacticRefused: in `insertion`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `H` = 1, `left` = 0, `deg` = 1, `removed` = 1, `K` = 0, `c` = 0, `K *
+sampling 7 * R + gap => 6 * R + gap exit 1 src/Excess.antt:271:38: TacticRefused: in `sampling`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `H` = 0, `m` = 0, `3 * H * m` = 9, `R` = 1, `gap` = 2, `4 * H * m` = 12
+claims S n gain ≤ D * m => S n gain + 1 ≤ D * m exit 1 src/Excess.antt:40:3: TacticRefused: in `claims`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `S n gain` = 0, `D` = 0, `m` = 0, `D * m` = 0, `S n (λ i. S m (load i))` =
+clean 16 * H * c ≤ R => 15 * H * c ≤ R exit 1 src/Excess.antt:48:46: TacticRefused: in `clean`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `R` = 2663, `k * f` = 158, `bad` = 7, `H * s` = 143, `live` = 7, `H * (c +
+quotient 3 * N ≤ 4 * P => 2 * N ≤ 4 * P exit 1 src/Excess.antt:57:8: TacticRefused: in `quotient`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `N` = 1, `(8 * b + 1) * N` = 9, `a` = 1, `3 * a * N` = 9, `2 * N * a` = 6
+tail 16 * q * S n bad => 15 * q * S n bad exit 1 src/Excess.antt:67:3: TacticRefused: in `tail`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `R` = 16, `suc n * R` = 16, `15 * q * S (suc n) bad` = 15, `R * q` = 16, `k *
+graphTail 32 * q * K * L => 31 * q * K * L exit 1 src/Excess.antt:80:7: NoProofFound: in `graphTail`: change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow.
+  The hypotheses hold, and the goal fails, where it
+bound g ≤ D * e => g ≤ D * e + D exit 1 src/Excess.antt:90:9: TacticRefused: in `bound`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `D` = 1, `(H * (r + err) + 1) * D` = 1, `R` = 1, `R * D` = 1, `D * (R + e)`
+third 3 * x < N => x < N exit 1 src/Excess.antt:99:24: TacticRefused: in `third`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `x` = 3, `P` = 3, `N` = 4, and 0 for every other atom. These values may be
+localRank 3 * r => 2 * r exit 1 src/Excess.antt:107:43: TacticRefused: in `localRank`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `size` = 3, `cost` = 0, `r` = 1, `c` = 1, `b` = 1, `a` = 1. It read 4
+allBlocks 3 * n * r ≤ R => 2 * n * r ≤ R exit 1 src/Excess.antt:114:4: TacticRefused: in `allBlocks`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `S n size` = 3, `R` = 2, `S n size - R` = 1, `S n (λ i. cost i + 3 * r)
+binary x ≤ 1 => x ≤ 2 exit 1 src/Excess.antt:122:25: TacticRefused: in `binary`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `x` = 2, `y` = 1, `z` = 0. It read 4 hypotheses about numbers. A fact tha
+near 4 * L < P => 3 * L < P exit 1 src/Excess.antt:128:36: TacticRefused: in `near`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `x` = 3, `z` = 1, `y` = 0, `P` = 4, `u` = 2, `w` = 0, `v` = 1, `L` = 1. It
+patternCut live ≤ L * w => live ≤ L * w + 1 exit 1 src/Excess.antt:136:4: TacticRefused: in `patternCut`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `b` = 1, `b * A` = 1, `b * (hit + live)` = 1, `live * b` = 1, `(L * w
+sheet H * b * L ≤ D => H * b * L ≤ 2 * D exit 1 src/Excess.antt:145:9: TacticRefused: in `sheet`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `D` = 1, `(H * cut + w + H * loss + 1) * D` = 2, `H * Q` = 1, `H * Q * D` =
+affine H * C + H * Q + H * V => H * C + H * Q exit 1 src/Excess.antt:158:4: TacticRefused: in `affine`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `H * Y` = 1, `Y * H` = 1, `(A + B + C) * H` = 1, `H * B` = 1, `H * V` = 1,
+hardPack H * m ≤ 16 * k * f => H * m ≤ 15 * k * f exit 1 src/Excess.antt:170:7: NoProofFound: in `hardPack`: list a lemma about the terms that it did not look into — `grind` found no proof.
+  It did not look into `15 * k * f`, `H * m`, `H * s`, so these may not break the goal:
+editedRank inside ≤ l => inside ≤ l + 1 exit 1 src/Excess.antt:175:51: TacticRefused: in `editedRank`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `m` = 1, `r` = 0, `l` = 0, `outside` = 0, `inside` = 1. It read 3 hyp
+exchange H * a ≤ fresh => H * a ≤ fresh + 1 exit 1 src/Excess.antt:184:4: TacticRefused: in `exchange`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `H * m2` = 1, `H * (m2 + c)` = 1, `H * (m + a)` = 1, `H * a` = 1, and 0
+rank comparison 6 r 4 price 3 score numerator 13 ordinary 2 folded subsets incl. repeats 2
+rank comparison 8 r 4 price 4 score numerator 22 ordinary 6 folded subsets incl. repeats 280
+clean cuts {'multiplier cuts': 1228452, 'cuts': 1844388, 'period choices': 1207, 'nonempty clean packings': 94, 'clean packings': 96, 'optimizers': 936, 'strict optimizers': 469, 'multiple periods': 271, 'strict collision-free periods': 2} best lower bound minus m-r at strict optimizers -645119/645123
+at or below free threshold (20, 3, 3, (0, 1, 3, 4, 9, 10, 12, 13, 18, 19), 15, 9, 6, 28, 2, 2) above threshold (6, 3, 3, (0, 1, 2, 4, 5), 5, 4, 3, 13, 2, 1)
+optimum (0, 1, 2, 5, 6, 11, 13, 14, 18, 19) period 15 wraps 25 clean 19 cost and witness (12, (0, 1, 2, 5, 6, 11, 13, 18))
+optimum (0, 1, 2, 5, 6, 11, 13, 14, 18, 19) period 17 wraps 13 clean 8 cost and witness (10, (0, 1, 2, 5, 6, 11, 13))
+optimum (0, 1, 3, 4, 9, 10, 12, 13, 18, 19) period 15 wraps 12 clean 4 cost and witness (6, (0, 1, 9, 10, 12, 13, 18, 19))
+optimum (0, 1, 3, 4, 9, 10, 12, 13, 18, 19) period 17 wraps 17 clean 9 cost and witness (9, (0, 1, 3, 9, 10, 12, 13, 19))
+spacing negative control (1025, 1029, 1027, 4)
+template tests {'mixed wraps': 24552, 'external completions': 65022, 'lifted triples': 44794, 'affine maps': 5032, 'block checks': 460800, 'block projections': 1774, 'exchange cases': 118543}
+edited global, n=8: rank 6; full rank 4; maximizing through price 5, failure at 6
+translated maximum-set pattern tests {3: 1536, 4: 3628, 5: 7104}
+multiplier counts {'orders': 2047, 'all lifts': 420, 'steps': 13362, 'tight': 16} max 14/15 [15]

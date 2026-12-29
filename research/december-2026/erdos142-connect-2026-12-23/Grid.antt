@@ -1,0 +1,67 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌*◌, ◌<◌, ◌≤◌, ◌-◌
+from std.Path use ap, ◌≡◌
+from native.Nat use mul-le-mul_right, mul-pos, le_of_mul-le-mul_left
+
+-- A sum over all h-site progressions meeting the test interval.
+-- v=A/B, w=C/D.  S counts possible pairs of index and increment.
+pub exactWindows : (A B C D S h R m e n u g : ℕ) →
+    u ≡ h * R * m → C * u ≤ n + D * g →
+    g ≤ S * e → A * D * S ≤ B * C * h * R →
+    A * C * h * R * m ≤ A * n + B * C * h * R * e
+exactWindows A B C D S h R m e n u g size avg bound prices =
+   omega (ap (λ x. A * C * x) size,mul-le-mul_right A avg,
+          mul-le-mul_right (A * D) bound,mul-le-mul_right e prices)
+
+pub intervalLength : (h R T starts tail : ℕ) →
+    2 * tail ≡ R * (R + 1) →
+    starts + tail ≡ R * T + h * tail →
+    2 * starts + R * (R + 1) ≡ 2 * R * T + h * R * (R + 1)
+intervalLength h R T starts tail sum weights =
+   omega (ap (λ x. h * x) sum)
+
+-- Exact count of third coordinate completions on a grid, in either orientation.
+pub projectedWord : (D a b h s p q i j x y : ℕ) →
+    D * x + b * (h + s * i) + p ≡ a * (h + s * i) + q →
+    D * y + b * (h + s * j) + p ≡ a * (h + s * j) + q →
+    D * x + a * s * j + b * s * i ≡ D * y + a * s * i + b * s * j
+projectedWord D a b h s p q i j x y one two = omega
+
+pub noCollapse : (s t a b i j : ℕ) →
+    0 < s → i < j → b < a →
+    t + a * s * i + b * s * j < t + a * s * j + b * s * i
+noCollapse s t a b i j pos steps nz =
+   let p : 0 < (a - b) * s * (j - i) = mul-pos (mul-pos (omega) pos) (omega)
+   in let da : a - b + b ≡ a = omega
+   in let dj : j - i + i ≡ j = omega
+   in omega (ap (λ x. x * s * (j - i)) da,
+             ap (λ x. a * s * x) dj,ap (λ x. b * s * x) dj)
+
+pub twoTerms : (z : ℕ) → 2 * z + z ≤ 2 + z * z
+twoTerms z =
+   let a : z ≤ 2 → 2 * z + z ≤ 2 + z * z =
+      λ h.
+        let a0 : z ≡ 0 → 2 * z + z ≤ 2 + z * z = λ l. omega
+        in let a1 : z ≡ 1 → 2 * z + z ≤ 2 + z * z = λ l. omega (ap (λ x. z * x) l)
+        in let a2 : z ≡ 2 → 2 * z + z ≤ 2 + z * z = λ l. omega (ap (λ x. z * x) l)
+        in grind (a0,a1,a2)
+   in let b : 3 ≤ z → 2 * z + z ≤ 2 + z * z =
+      λ h. omega (mul-le-mul_right z h)
+   in grind (a,b)
+
+-- Reciprocal sum lies in [rho,2rho], with 4rho <= 1. The constants
+-- below are scaled to avoid division. P=number of primes.
+pub gridCount : (A B T lower upper union P : ℕ) →
+   4 * A ≤ B → A * T ≤ B * (lower + P) →
+   B * B * upper ≤ 4 * A * A * T + B * B * P * P →
+   2 * lower ≤ 2 * union + upper →
+   A * T ≤ 2 * B * union + 2 * B * P + B * P * P
+gridCount A B T lower upper union P small low high pack =
+   let f : B * (A * T) ≤ B * (2 * B * union + 2 * B * P + B * P * P) =
+     omega (mul-le-mul_right (A * T) small,mul-le-mul_right (2 * B) low,
+            mul-le-mul_right (B * B) pack)
+   in let g : 0 < B → A * T ≤ 2 * B * union + 2 * B * P + B * P * P =
+     λ h. le_of_mul-le-mul_left f h
+   in let z : B ≡ 0 → A * T ≤ 2 * B * union + 2 * B * P + B * P * P =
+     λ h. omega (mul-le-mul_right T small,ap (λ x. x * T) h)
+   in grind (g,z)
+

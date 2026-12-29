@@ -1,0 +1,7 @@
+# BZ verification
+
+Run python3 check.py and python3 obstruction.py from this directory. Compare with checks.log and obstruction.log. The audit checks the BY inputs, the installed snapshots and the new section and equation numbers. Installation expects the saved pre-BZ state.
+
+The main check enumerates maximum triple-free sets on zero-based intervals of lengths 4 through 10. It tests pairs differing by one site on each side at heights 1 and 3. For two differences per side it requires at most five ordinary triples in the union, and tests both heights with at most twelve mixed supports, otherwise height 3 alone with at most nine supports. The cap is one. It compares direct switch enumeration and resource covers for each nonempty height subset, projection, one perfect matching per projection and all omission witnesses. It also checks the residual matching criterion and tests (375) directly on the full height list before caps. Of 381 tested pairs, 20 permit a strict improvement over both parents.
+
+A separate cap-two check reproduces BM.3 at length 18 and verifies the specified three payments after capping height 3. The script also computes the constants from (276) through k equal to 17. The obstruction search finds the first length with a three-site obstruction of the stated kind and prints all eligible maxima for the example. These checks concern finite deductions. They do not establish the hypotheses or the asymptotic upper bound.

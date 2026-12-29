@@ -1,0 +1,358 @@
+from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌*◌, ◌-◌, ◌<◌, ◌≤◌, ◌%◌
+from std.Path use ap, ◌≡◌
+from native.Nat use mul-le-mul_right, mod-eq_of_lt
+
+abbrev pub S : ℕ → (ℕ → ℕ) → ℕ
+S zero f = 0
+S (suc n) f = S n f + f n
+
+pub mono : (n : ℕ) (f g : ℕ → ℕ) → ((i : ℕ) → i < n → f i ≤ g i) →
+  S n f ≤ S n g
+mono zero f g h = omega
+mono (suc n) f g h = omega (h n omega, mono n f g (λ i e. h i omega))
+
+pub add : (n : ℕ) (f g : ℕ → ℕ) →
+  S n (λ i. f i + g i) ≡ S n f + S n g
+add zero f g = omega
+add (suc n) f g = omega (add n f g)
+
+pub scale : (n t : ℕ) (f : ℕ → ℕ) →
+  S n (λ i. t * f i) ≡ t * S n f
+scale zero t f = omega
+scale (suc n) t f = omega (scale n t f)
+
+pub constant : (n t : ℕ) → S n (λ i. t) ≡ n * t
+constant zero t = omega
+constant (suc n) t = omega (constant n t)
+
+pub swap : (n m : ℕ) (f : ℕ → ℕ → ℕ) →
+  S n (λ i. S m (f i)) ≡ S m (λ j. S n (λ i. f i j))
+swap zero m f = omega (constant m 0)
+swap (suc n) m f =
+   omega (swap n m f, add m (λ j. S n (λ i. f i j)) (f n))
+
+-- A sum of gain claims, with one unit of budget for each actual edge.
+pub claims : (n m D : ℕ) (gain : ℕ → ℕ) (load : ℕ → ℕ → ℕ) →
+  ((i : ℕ) → i < n → gain i ≤ S m (load i)) →
+  ((j : ℕ) → j < m → S n (λ i. load i j) ≤ D) →
+  S n gain ≤ D * m
+claims n m D gain load rank cap =
+  omega (mono n gain (λ i. S m (load i)) rank, swap n m load,
+    mono m (λ j. S n (λ i. load i j)) (λ j. D) cap, constant m D)
+
+-- Per-period cut after removing the words meeting two sites of an old edge.
+pub clean : (H R c s live bad k f : ℕ) →
+  16 * H * c ≤ R → R ≤ 8 * (H * (c + s) + live + bad) →
+  H * s + live ≤ k * f →
+  R ≤ 16 * (k * f + bad)
+clean H R c s live bad k f coll cut greedy = omega
+
+-- For each ordinary edge pair and assigned positions, a noncollinear third
+-- site gives an integer multiple of P, bounded by a constant times N.
+pub quotient : (N P b a : ℕ) → 0 < N → 3 * N ≤ 4 * P →
+   a * P ≤ 2 * b * N → 3 * a ≤ 8 * b
+quotient N P b a pos band small =
+  let bad : 8 * b < 3 * a → 1 ≤ 0 = λ u.
+    let h : 8 * b + 1 ≤ 3 * a = omega
+    in omega (mul-le-mul_right N h, mul-le-mul_right a band)
+  in grind (bad)
+
+-- The cutoff is projected in units of 16*k*f. Loss by a fraction 1/q.
+pub tail : (R k q n : ℕ) (f bad : ℕ → ℕ) →
+  ((i : ℕ) → i < n → R ≤ 16 * (k * f i + bad i)) →
+  ((i : ℕ) → i < n → R + 16 * q * k * f i ≤ q * R) →
+  n * R ≤ 16 * q * S n bad
+tail R k q zero f bad h small = omega
+tail R k q (suc n) f bad h small =
+  omega (tail R k q n f bad (λ i l. h i omega) (λ i l. small i omega),
+    mul-le-mul_right q (h n omega), small n omega)
+
+-- L forbidden pairs. R is the H multiple of the original score.
+pub graphTail : (n q H R K m L total : ℕ) →
+   n * R ≤ 16 * q * total →
+   total ≤ K * m * L → H * m ≤ 2 * R → 0 < R →
+   n * H ≤ 32 * q * K * L
+graphTail n q H R K m L total tail pre mass pos =
+   let bad : 32 * q * K * L < n * H → 1 ≤ 0 = λ u.
+     let h : 32 * q * K * L + 1 ≤ n * H = omega
+     in omega (mul-le-mul_right R h, mul-le-mul_right H tail,
+       mul-le-mul_right (16 * q * H) pre, mul-le-mul_right (16 * q * K * L) mass)
+   in grind (bad)
+
+-- Clearing the integer price H. R is H times the optimized score.
+pub bound : (H m r err R e D g : ℕ) →
+   0 < D → R + e ≡ H * m →
+   g ≤ D * e → D * H * m ≤ g + D * H * (r + err) →
+   R ≤ H * (r + err)
+bound H m r err R e D g pos score cap gain =
+   let bad : H * (r + err) < R → 1 ≤ 0 = λ u.
+     let h : H * (r + err) + 1 ≤ R = omega
+     in omega (mul-le-mul_right D h, ap (λ x. D * x) score)
+   in grind (bad)
+
+-- If all three images are in one of the thirds, local congruence is equality.
+-- Coordinates measured from the left endpoint of that third.
+pub third : (N P x y z : ℕ) →
+   3 * N ≤ 4 * P → 3 * x < N → 3 * y < N → 3 * z < N →
+   (x + z) % P ≡ (2 * y) % P → x + z ≡ 2 * y
+third N P x y z p a b c h =
+   let u : x + z < P = omega
+   in let v : 2 * y < P = omega
+   in omega (mod-eq_of_lt u, mod-eq_of_lt v)
+
+-- One block occupies at most three local ranks, after covering target edges.
+pub localRank : (size cost a b c r : ℕ) →
+   size ≤ cost + a + b + c → a ≤ r → b ≤ r → c ≤ r →
+   size ≤ cost + 3 * r
+localRank size cost a b c r cover l m n = omega
+
+pub allBlocks : (n r R : ℕ) (size cost : ℕ → ℕ) →
+   3 * n * r ≤ R →
+   ((i : ℕ) → i < n → size i ≤ cost i + 3 * r) →
+   S n size - R ≤ S n cost
+allBlocks n r R size cost small h =
+   omega (mono n size (λ i. cost i + 3 * r) h,
+          add n cost (λ i. 3 * r), constant n (3 * r))
+
+-- A binary sheet assignment is constant on a k-AP if all its
+-- consecutive second differences vanish. The first triple is enough to
+-- rule out a mixed local step, and one can then move down the word.
+pub binary : (x y z : ℕ) → x ≤ 1 → y ≤ 1 → z ≤ 1 →
+    x + z ≡ y + y → (x ≡ y) × (y ≡ z)
+binary x y z a b c h = (omega, omega)
+
+-- Positions in the same block as their images cannot hide a wrap.
+pub near : (L P x y z u v w : ℕ) → 4 * L < P →
+  x ≤ u + L → z ≤ w + L → v ≤ y + L → u + w ≡ 2 * v →
+  x + z < 2 * y + P
+near L P x y z u v w big l r m h = omega
+
+-- Count A embeddings. Every embedding with no surviving mixed word
+-- loses b sites. D bounds the load of a site and L that of a word.
+pub patternCut : (A b D L cut hit live w : ℕ) →
+   A ≡ hit + live → b * hit ≤ D * cut → live ≤ L * w →
+   b * A ≤ D * cut + b * L * w
+patternCut A b D L cut hit live w split covered forced =
+   omega (ap (λ x. b * x) split, mul-le-mul_right b forced)
+
+pub sheet : (A b D L cut w H Q loss : ℕ) →
+   0 < D → D * Q ≤ b * A + D * loss → H * b * L ≤ D →
+   b * A ≤ D * cut + b * L * w →
+   H * Q ≤ H * cut + w + H * loss
+sheet A b D L cut w H Q loss pos many cheap count =
+   let bad : H * cut + w + H * loss < H * Q → 1 ≤ 0 = λ u.
+     let h : H * cut + w + H * loss + 1 ≤ H * Q = omega
+     in omega (mul-le-mul_right D h, mul-le-mul_right H many,
+       mul-le-mul_right w cheap, mul-le-mul_right H count)
+   in grind (bad)
+
+-- Q and V are masses for one colour on the overlap and its duplicated part.
+-- The errors here are in units of the cleared score.
+pub affine : (H m Q V A B C Y w0 w1 e0 e1 e2 : ℕ) →
+   Y ≤ A + B + C →
+   H * A ≤ H * Q + w0 + e0 →
+   H * B ≤ H * V + w1 + e1 →
+   H * C + H * Q + H * V ≤ H * m + e2 →
+   H * Y ≤ H * m + w0 + w1 + e0 + e1 + e2
+affine H m Q V A B C Y w0 w1 e0 e1 e2 split u v out =
+   omega (mul-le-mul_right H split)
+
+pub hardPack : (N H m U c s w k f : ℕ) →
+   0 < N → N ≤ 8 * U → 16 * c ≤ m →
+   H * m * U ≤ N * (H * (c + s) + w) →
+   H * s + w ≤ k * f → H * m ≤ 16 * k * f
+hardPack N H m U c s w k f pos band coll cut deg =
+   let bad : 16 * k * f < H * m → 1 ≤ 0 = λ u.
+     let h : 16 * k * f + 1 ≤ H * m = omega
+     in omega (mul-le-mul_right N h, mul-le-mul_right (H * m) band,
+       mul-le-mul_right (N * H) coll, mul-le-mul_right N deg,
+       mul-le-mul_right 16 cut)
+   in grind (bad)
+
+-- Whole-interval rank after retaining every edge meeting the exterior.
+pub editedRank : (inside outside m r l : ℕ) →
+   m ≡ inside + outside → inside ≤ l → outside ≤ r → m ≤ r + l
+editedRank inside outside m r l split block ext = omega
+
+-- Deletion and insertion at the edited set. new counts only edges
+-- with exactly one newly inserted site.
+pub exchange : (H m m2 c a e e2 lost fresh : ℕ) →
+   m2 + c ≡ m + a → e + fresh ≤ e2 + lost →
+   lost ≤ H * c → H * a ≤ fresh →
+   H * m2 + e ≤ H * m + e2
+exchange H m m2 c a e e2 lost fresh size cost del ins =
+   omega (ap (λ x. H * x) size)
+
+-- Minimized cost D_i counts H per deleted site and one per clean wrap.
+-- For the chosen cut, bad_i counts the supported wraps still present.
+pub aggregate : (n N R : ℕ) (U D bad : ℕ → ℕ) →
+  ((i : ℕ) → i < n → R * U i ≤ N * (D i + bad i)) →
+  R * S n U ≤ N * (S n D + S n bad)
+aggregate zero N R U D bad h = omega
+aggregate (suc n) N R U D bad h =
+  omega (aggregate n N R U D bad (λ i l. h i omega), h n omega)
+
+pub ordinary : (R H m e U N D b L : ℕ) →
+  R + e ≡ H * m → R * U ≤ N * (D + b) → b ≤ L * m * e →
+  H * m * U ≤ N * D + (U + N * L * m) * e
+ordinary R H m e U N D b L score cut pairs =
+  omega (ap (λ x. x * U) score, mul-le-mul_right N pairs)
+
+-- Finite loss at a set of periods where the clean cost is at the rank level.
+-- r is the free rank, err is any nonnegative integer tolerance on score mass.
+pub obstruction : (R H r m e U N D b L err : ℕ) →
+  R * U ≤ N * (D + b) → b ≤ L * m * e →
+  N * D ≤ (H * r + err) * U → e ≤ R →
+  R * U ≤ (H * r + err) * U + N * L * m * R
+obstruction R H r m e U N D b L err cut pairs low deg =
+  omega (mul-le-mul_right N pairs, mul-le-mul_right (N * L * m) deg)
+
+-- A persistent gap forces the set of favourable periods to be small.
+pub few : (R H r m U N L q n : ℕ) →
+  0 < R → 0 < N → R + q * H * r ≤ q * R →
+  R * U ≤ H * r * U + N * L * m * R → n * N ≤ 8 * U →
+  n ≤ 8 * q * L * m
+few R H r m U N L q n pos npos gap cmp wide =
+   let c : R * U ≤ q * N * L * m * R =
+      omega (mul-le-mul_right U gap, mul-le-mul_right q cmp)
+   in let bad : 8 * q * L * m < n → 1 ≤ 0 = λ u.
+     let h : 8 * q * L * m + 1 ≤ n = omega
+     in let lo : N ≤ N * R = omega (mul-le-mul_right N pos)
+     in omega (mul-le-mul_right (R * N) h, mul-le-mul_right R wide)
+   in grind (bad)
+
+-- Allow a score shortfall gap at the original length.  R is the optimal
+-- numerator; the same B must be used for every period in this sum.
+pub gapFold : (H N P U m e R gap cut clean bad count kept : ℕ) →
+   P + U ≡ N → H * m + gap ≡ R + e →
+   kept + N * cut ≡ N * m → count ≤ N * (e + clean + bad) →
+   H * kept ≤ P * R + count →
+   R * U ≤ N * (H * cut + clean + bad + gap)
+gapFold H N P U m e R gap cut clean bad count kept len price mass cnt opt =
+   omega (ap (λ x. R * x) len, ap (λ x. N * x) price, ap (λ x. H * x) mass)
+
+pub nearOrdinary : (H m e R gap U N D b L n : ℕ) →
+   H * m + gap ≡ R + e → R * U ≤ N * (D + b + n * gap) →
+   b ≤ L * m * e →
+   H * m * U + gap * U ≤ N * (D + n * gap) + (U + N * L * m) * e
+nearOrdinary H m e R gap U N D b L n score cmp cnt =
+   omega (ap (λ x. x * U) score, mul-le-mul_right N cnt)
+
+-- If a possible completion of a pattern lies entirely in the pattern
+-- blocks, both the binary sheets and the sparse indices must be APs.
+pub coarse : (P W L A B i j : ℕ) →
+  2 * W + 4 * L < P → A ≤ 2 * W → B ≤ 2 * W →
+  A + P * i ≤ B + P * j + 4 * L → B + P * j ≤ A + P * i + 4 * L →
+  i ≡ j
+coarse P W L A B i j big x y u v =
+  let l : i + 1 ≤ j → 1 ≤ 0 = λ h. omega (mul-le-mul_right P h)
+  in let r : j + 1 ≤ i → 1 ≤ 0 = λ h. omega (mul-le-mul_right P h)
+  in grind (l, r)
+
+pub fine : (d L A B : ℕ) →
+    4 * L < d → d * A ≤ d * B + 4 * L → d * B ≤ d * A + 4 * L →
+    A ≡ B
+fine d L A B big u v =
+  let l : A + 1 ≤ B → 1 ≤ 0 = λ h. omega (mul-le-mul_right d h)
+  in let r : B + 1 ≤ A → 1 ≤ 0 = λ h. omega (mul-le-mul_right d h)
+  in grind (l, r)
+
+-- H extra completions survive for each inserted site when pairs
+-- have codegree bounded by K.
+pub insertion : (H K c deg removed left : ℕ) →
+   H + K * c ≤ deg → removed ≤ K * c → deg ≤ removed + left → H ≤ left
+insertion H K c deg removed left high bound kept = omega
+
+-- Half sampling: retaining each vertex independently has expected
+-- score at least m/2 - e/(8H) for all k >= 3.
+pub sampling : (H m R gap e : ℕ) →
+  H * m + gap ≡ R + e → 4 * H * m ≤ 8 * R + e →
+  (3 * H * m ≤ 7 * R + gap) × (3 * e ≤ 4 * R + 4 * gap)
+sampling H m R gap e score sample = (omega, omega)
+
+-- The edited example. Y need not be a fold. Deleting d protected
+-- sites can never save more than all other deletions on the matching.
+-- R bounds the exterior numerator; W counts mixed edges paid in Y.
+pub global : (T D m y inside x d miss s retain exterior W R : ℕ) →
+  D ≤ T → y ≡ inside + x → inside + miss ≡ m → d ≤ miss →
+  s + d ≤ retain + miss → T * x ≤ R + D * exterior →
+  (T * d < R → T * x ≤ D * W) →
+  T * y + D * s ≤ T * m + D * (retain + exterior + W)
+global T D m y inside x d miss s retain exterior W R price split size sub save ext fresh =
+   let v : d + (miss - d) ≡ miss = omega
+   in let a : D * s + T * d ≤ D * retain + T * miss =
+     omega (mul-le-mul_right (miss - d) price, mul-le-mul_right D save,
+       ap (λ z. T * z) v, ap (λ z. D * z) v)
+   in grind (fresh, a, ap (λ z. T * z) split, ap (λ z. T * z) size)
+
+-- The upper envelope sums (4*r - 6*i)_+ over i=1,...,r-1.
+-- v=floor(2*r/3), s=r mod 3. The last summand may be zero.
+pub envelope : (r j v T s : ℕ) → r ≡ 3 * j + s → s ≤ 2 →
+   3 * v ≤ 2 * r → 2 * r < 3 * v + 3 →
+   T + 3 * v * (v + 1) ≡ 4 * r * v →
+   (s ≡ 0 → 3 * T + 6 * r ≡ 4 * r * r) ×
+   (1 ≤ s → 3 * T + 6 * r ≡ 4 * r * r + 2)
+envelope r j v T s div small low high total =
+   let zeroCase : s ≡ 0 → 3 * T + 6 * r ≡ 4 * r * r = λ a.
+     let u : r ≡ 3 * j = omega
+     in let b : v ≡ 2 * j = omega
+     in omega (ap (λ x. v * x) u, ap (λ x. j * x) u, ap (λ x. r * x) u,
+               ap (λ x. v * x) b, ap (λ x. j * x) b)
+   in let oneCase : s ≡ 1 → 3 * T + 6 * r ≡ 4 * r * r + 2 = λ a.
+     let u : r ≡ 3 * j + 1 = omega
+     in let b : v ≡ 2 * j = omega
+     in omega (ap (λ x. v * x) u, ap (λ x. j * x) u, ap (λ x. r * x) u,
+               ap (λ x. v * x) b, ap (λ x. j * x) b)
+   in let twoCase : s ≡ 2 → 3 * T + 6 * r ≡ 4 * r * r + 2 = λ a.
+     let u : r ≡ 3 * j + 2 = omega
+     in let b : v ≡ 2 * j + 1 = omega
+     in omega (ap (λ x. v * x) u, ap (λ x. j * x) u, ap (λ x. r * x) u,
+               ap (λ x. v * x) b, ap (λ x. j * x) b)
+   in (zeroCase, λ h. grind (oneCase, twoCase))
+
+-- Q=q*phi(q). pos-neg is the signed correction after inversion.
+pub units : (Q T pos neg : ℕ) →
+   3 * T + 2 * neg ≡ 4 * Q + 2 * pos → 10 * pos ≤ Q + 10 * neg →
+   15 * (2 * T) ≤ 14 * (3 * Q)
+units Q T pos neg identity small = omega
+
+-- score after averaging over unit multipliers. Cut counts all removed
+-- sources. w counts the remaining clean words, b the others.
+pub barrier : (N P U H m e cut w b : ℕ) →
+   P + U ≡ N →
+   15 * N * H * m + 15 * P * e ≤
+      15 * P * H * m + 15 * N * H * cut + 14 * P * (e + w + b) →
+   15 * H * m * U + P * e + N * w ≤ 15 * N * (H * cut + w) + 14 * P * b
+barrier N P U H m e cut w b len opt =
+   let n : P ≤ N = omega
+   in omega (ap (λ x. H * m * x) len, mul-le-mul_right w n)
+
+pub toll : (N P U H m e D b : ℕ) →
+   0 < P → 15 * H * m * U + P * e ≤ 15 * N * D + 14 * P * b →
+   N * D ≤ H * m * U → e ≤ 14 * b
+toll N P U H m e D b pos cut low =
+   let bad : 14 * b < e → 1 ≤ 0 = λ u.
+     let h : 14 * b + 1 ≤ e = omega
+     in omega (mul-le-mul_right P h)
+   in grind (bad)
+
+pub ceiling : (n m e total : ℕ) → 0 < e →
+   n * e ≤ 14 * total → total ≤ 9 * m * e → n ≤ 126 * m
+ceiling n m e total pos sum limit =
+   let bad : 126 * m < n → 1 ≤ 0 = λ u.
+     let h : 126 * m + 1 ≤ n = omega
+     in omega (mul-le-mul_right e h)
+   in grind (bad)
+
+pub freeTie : (N U H m cut w : ℕ) →
+   0 < N → 0 < H →
+   15 * H * m * U + N * w ≤ 15 * N * (H * cut + w) →
+   N * (H * cut + w) ≤ H * m * U →
+   (w ≡ 0) × (N * cut ≡ m * U)
+freeTie N U H m cut w pos price high low =
+   let nz : 1 ≤ w → 1 ≤ 0 = λ h. omega (mul-le-mul_right N h)
+   in let z : w ≡ 0 = grind (nz)
+   in let eq : H * (N * cut) ≡ H * (m * U) = omega (ap (λ x. N * x) z)
+   in let l : N * cut + 1 ≤ m * U → 1 ≤ 0 = λ p. omega (mul-le-mul_right H p)
+   in let r : m * U + 1 ≤ N * cut → 1 ≤ 0 = λ p. omega (mul-le-mul_right H p)
+   in (z, grind (l, r))

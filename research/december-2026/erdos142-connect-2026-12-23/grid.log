@@ -1,0 +1,18 @@
+src/Lib.antt: 0 declaration(s) admitted, 0 rejected, 0 with holes
+src/Rows.antt: 6 declaration(s) admitted, 0 rejected, 0 with holes
+antt-project.json: library `erdos`: 2 module(s), 6 declaration(s) admitted, 0 not, with 17 module(s) of its dependencies (17 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 468 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 2 module(s), 6 declaration(s) admitted, 0 not, in 0.52 s
+src/Rows.antt: note: this answer rests on 1 native extension(s) enabled (--allow-native-ext, or the project file) (`antt report` has more, under `trust`)
+src/Rows.antt: note: a native extension is enabled, and `antt check` uses none in a core file: this print may not check by itself
+kernel: new
+checked: 1065 items
+native extensions enabled: nat; items that took an answer from native code: 70
+passed
+d2adc36780a77bbe94a01738d8580cbce929cb97db5be403bd5a82d6e868431a  src/Rows.antt
+52a228159c732f0b97e380a98744a128d446539e2926ed7c22004a4d9ded7a12  Grid.core.antt
+exactWindows src/Rows.antt:12:4: TacticRefused: in `exactWindows`: `omega`: the goal does not follow from what it read. All
+intervalLength src/Rows.antt:20:4: TacticRefused: in `intervalLength`: `omega`: the goal does not follow from what it read. A
+projectedWord src/Rows.antt:27:47: TacticRefused: in `projectedWord`: `omega`: the goal does not follow from what it read. A
+noCollapse src/Rows.antt:33:58: TacticRefused: in `noCollapse`: `omega`: the goal does not follow from what it read. All 
+twoTerms src/Rows.antt:49:7: NoProofFound: in `twoTerms`: change the statement, or bring in a hypothesis that rules out
+gridCount src/Rows.antt:66:7: NoProofFound: in `gridCount`: list a lemma about the terms that it did not look into — `gr

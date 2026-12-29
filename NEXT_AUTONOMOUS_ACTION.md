@@ -1,3 +1,5 @@
+> **29 December 2026** · Research resumed after the December 18 pause. See the [latest findings and open questions](research/december-2026/README.md). The earlier record follows.
+
 # Research handoff · Paused 18 December 2026
 
 Read this before using earlier prompts. Check for later work with `git log -5 -- research/continuation output/erdos142_matching NEXT_AUTONOMOUS_ACTION.md`. The [archived snapshot](https://github.com/mangeshraut712/erdos142/tree/open-notebook-2026-12-18) records the work before this handoff. The pause remains in effect until the user explicitly resumes research.

@@ -1,3 +1,5 @@
+> **29 December 2026** · Research resumed after the December 18 pause. See the [latest findings and open questions](research/december-2026/README.md). The earlier record follows.
+
 > **13 December 2026** · [Study guide](docs/STUDY.md) · [Working papers and checks](output/erdos142_dec13/README.md) · [Current checkpoint](checkpoints/AUTONOMOUS_CHECKPOINT_20261213_release.json)
 >
 > The material below preserves the earlier research record. Later estimates and their dependencies are described in the study guide.

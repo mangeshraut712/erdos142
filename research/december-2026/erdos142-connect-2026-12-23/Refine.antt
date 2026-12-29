@@ -1,0 +1,71 @@
+from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌*◌, ◌<◌, ◌≤◌, ◌-◌
+from std.Path use ap, ◌≡◌
+from native.Nat use mul-le-mul_right
+
+pub total : ℕ → (ℕ → ℕ) → ℕ
+total zero f = 0
+total (suc n) f = total n f + f n
+
+-- The normalized refinement probabilities are a i / (p m) and b i / (p m).
+pub positivePart : (n : ℕ) (a b : ℕ → ℕ) →
+   total n a + total n (λ j. b j - a j) ≡ total n b + total n (λ j. a j - b j)
+unfolding total
+positivePart zero a b = omega
+positivePart (suc n) a b = omega (positivePart n a b)
+
+pub hit : (a b z cap : ℕ) → z ≤ 1 → b ≤ cap →
+     z * a ≤ z * cap + (a - b)
+hit a b z cap bit high =
+   let p : z ≡ 0 → z * a ≤ z * cap + (a - b) =
+      λ eq. omega (ap (λ t. t * a) eq)
+   in let q : z ≡ 1 → z * a ≤ z * cap + (a - b) =
+      λ eq. omega (ap (λ t. t * a) eq,ap (λ t. t * cap) eq)
+   in grind (p,q)
+
+pub restrictSum : (n cap : ℕ) (a b z : ℕ → ℕ) →
+    ((j : ℕ) → j < n → z j ≤ 1) →
+    ((j : ℕ) → j < n → b j ≤ cap) →
+    total n (λ j. z j * a j) ≤ cap * total n z + total n (λ j. a j - b j)
+unfolding total
+restrictSum zero cap a b z bits bound = omega
+restrictSum (suc n) cap a b z bits bound =
+    let prev = restrictSum n cap a b z (λ i h. bits i omega) (λ i h. bound i omega)
+    in omega (hit (a n) (b n) (z n) cap (bits n omega) (bound n omega))
+
+pub refinement : (p m cap s cost : ℕ) (a b z : ℕ → ℕ) →
+   total p a ≡ p * m → total p b ≡ p * m →
+   ((j : ℕ) → j < p → z j ≤ 1) →
+   ((j : ℕ) → j < p → b j ≤ cap) →
+   total p z ≤ s →
+   total p (λ j. a j - b j) + total p (λ j. b j - a j) ≤ cost →
+   2 * total p (λ j. z j * a j) ≤ 2 * cap * s + cost
+refinement p m cap s cost a b z mass model bits bound count dist =
+   omega (restrictSum p cap a b z bits bound,positivePart p a b,mul-le-mul_right cap count)
+
+-- A list of sets of residues may be removed at the same time.
+pub unionCost : (n A B : ℕ) (u atoms : ℕ → ℕ) →
+    u 0 ≡ 0 →
+    ((i : ℕ) → i < n → u (suc i) ≤ u i + atoms i) →
+    ((i : ℕ) → i < n → A * atoms i ≤ B) →
+    A * u n ≤ n * B
+unionCost zero A B u atoms empty step limit = omega (ap (λ x. A * x) empty)
+unionCost (suc n) A B u atoms empty step limit =
+    let prev = unionCost n A B u atoms empty (λ i h. step i omega) (λ i h. limit i omega)
+    in omega (mul-le-mul_right A (step n omega),limit n omega)
+
+-- Always measure the lost score at the original price.
+pub addForbidden : (A B u e z y old new cost next : ℕ) →
+     cost + B * e ≡ A * z + B * old →
+     next + B * e ≡ A * y + B * new →
+     y ≤ z + u → new ≤ old → next ≤ cost + A * u
+addForbidden A B u e z y old new cost next first second count less =
+   omega (mul-le-mul_right A count,mul-le-mul_right B less)
+
+-- Arithmetic of the weighted descent, after common scaling.
+pub descentBudget : (c x m d : ℕ) →
+    x ≤ m * d → d * d ≤ c * x → d ≤ c * m
+descentBudget c x m d length price =
+   let cut : c * m < d → d ≤ c * m = λ h.
+      omega (mul-le-mul_right c length,mul-le-mul_right d h)
+   in grind (cut)
+

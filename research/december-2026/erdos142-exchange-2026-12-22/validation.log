@@ -1,0 +1,119 @@
+src/Exchange.antt: 65 declaration(s) admitted, 0 rejected, 0 with holes
+src/Lib.antt: 0 declaration(s) admitted, 0 rejected, 0 with holes
+antt-project.json: library `erdos`: 2 module(s), 65 declaration(s) admitted, 0 not, with 17 module(s) of its dependencies (17 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 596 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 2 module(s), 65 declaration(s) admitted, 0 not, in 0.47 s
+src/Exchange.antt: note: this answer rests on 1 native extension(s) enabled (--allow-native-ext, or the project file) (`antt report` has more, under `trust`)
+src/Exchange.antt: note: a native extension is enabled, and `antt check` uses none in a core file: this print may not check by itself
+kernel: new
+checked: 1264 items
+native extensions enabled: nat; items that took an answer from native code: 206
+passed
+sparseSlope 4 * s ≤ K => 1 * s ≤ K exit 1 src/Exchange.antt:523:34: TacticRefused: in `sparseSlope`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `s` = 2, `z` = 2, `K` = 4, `M` = 8, `K - z` = 2, `g` = 6, `q` = 2,
+highStage 4 * B + 2 * (A + B) => 3 * B + 2 * (A + B) exit 1 src/Exchange.antt:498:9: TacticRefused: in `highStage`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `a` = 1, `a * (h * T)` = 4, `a * (3 * B + 2 * (A + B) * K)` = 3, `h *
+geometricStep ≤ 8 * (A + B) => ≤ 7 * (A + B) exit 1 src/Exchange.antt:507:5: TacticRefused: in `geometricStep`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `A` = 1, `B` = 0, `weight` = 1, `2 * (2 * A + B) * (weight + 1)`
+translateOverlap 2 * u ≤ both => 3 * u ≤ both exit 1 src/Exchange.antt:472:47: TacticRefused: in `translateOverlap`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `u` = 1, `both` = 2, `M` = 0, `union` = 0. It read 2 hypothes
+blockCount M * u ≤ 4 => M * u ≤ 2 exit 1 src/Exchange.antt:476:31: TacticRefused: in `blockCount`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `M` = 0, `u` = 0, `M * u` = 3, `g` = 1, `(M + u) * (2 * u)` = 6. Th
+maskEdge z ≤ 2 => z ≤ 1 exit 1 src/Exchange.antt:480:33: TacticRefused: in `maskEdge`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `x` = 1, `y` = 1, `z` = 0, `t` = 1. It read 4 hypotheses about number
+maskVariance + n * N
+ => + n * N + 1
+ exit 1 src/Exchange.antt:487:5: TacticRefused: in `maskVariance`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at 0 for every atom. These values may be no real counterexample: `ome
+largeStage 4 * b + 2 * (d * X + b) => 3 * b + 2 * (d * X + b) exit 1 src/Exchange.antt:447:9: TacticRefused: in `largeStage`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `a` = 1, `a * (h * X * X)` = 4, `a * (3 * b + 2 * (d * X + b) * K)`
+largeBudget g ≤ 4 * v * b => g ≤ 3 * v * b exit 1 src/Exchange.antt:455:5: TacticRefused: in `largeBudget`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `g` = 4, `3 * v * b` = 3, `d * v` = 1, `b * v` = 1, `t * v` = 2, `2
+triangle gap y z ≡ 2 => gap y z ≡ 3 exit 1 src/Exchange.antt:16:24: TacticRefused: in `triangle`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `mono x y z` = 1, and 0 for every other atom. It read 3 hypotheses abo
+flipSame ≡ gap u v => ≡ 2 * gap u v exit 1 src/Exchange.antt:26:30: TacticRefused: in `flipSame`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `x` = 1, `x - u` = 1, `y` = 1, `v` = 1, `gap x u - gap y v` = 1, `v -
+exchange 2 * current + minus => 2 * current + 1 + minus exit 1 src/Exchange.antt:43:71: TacticRefused: in `exchange`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `current` = 0, `minus` = 0, `old` = 0, `plus` = 0, `oldCut` = 0, `newC
+cubeClip + 6 * u => + 7 * u exit 1 src/Exchange.antt:133:15: TacticRefused: in `cubeClip`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `X ^ 3` = 1, `7 * u * u * X` = 7, `(X + u) ^ 3` = 8, `X * X * X` = 1,
+curvature (n + 3) * (n + 2) => (n + 4) * (n + 2) exit 1 src/Exchange.antt:147:5: TacticRefused: in `curvature`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `(0 + 4) * (0 + 2) * u * u * X ^ 1` = 8, `(X + u) ^ 3` = 6, `6 * u *
+sharp + 2 * (n + 2) * p => + 3 * (n + 2) * p exit 1 src/Exchange.antt:182:9: TacticRefused: in `sharp`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `e` = 1, `(n + 3) * e` = 3, `minus` = 4, `(n + 3) * e * ((n + 3) * e * q
+quadraticCase + p * p * t * t => + 2 * p * p * t * t exit 1 src/Exchange.antt:195:8: TacticRefused: in `quadraticCase`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `e` = 1, `minus` = 4, `2 * e * (e * q * q * minus + 2 * p * p * t
+signedCut + gap a b * gap a b => + 2 * gap a b * gap a b exit 1 src/Exchange.antt:245:16: TacticRefused: in `signedCut`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `b * c` = 1, `2 * gap a b * gap a b` = 2, `(gap a b + a) * gap a b`
+birth + 2 * ((x => + 3 * ((x exit 1 src/Exchange.antt:255:17: TacticRefused: in `birth`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `z` = 1, `z - x` = 1, `z - y` = 1, and 0 for every other atom. It read 1
+repair 2 * cost ≤ => 1 * cost ≤ exit 1 src/Exchange.antt:272:87: TacticRefused: in `repair`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `phi` = 4, `met` = 1, `cost` = 2, `curve` = 2, and 0 for every other at
+shortPhi 2 * a * x ≤ b => 1 * a * x ≤ b exit 1 src/Exchange.antt:292:8: TacticRefused: in `shortPhi`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `a * x * x` = 2, `b * u` = 1, `1 * a * x * u` = 1, `x * (2 * a * x)` =
+longPhi ≤ b * b + => ≤ 0 * b * b + exit 1 src/Exchange.antt:299:8: TacticRefused: in `longPhi`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `4 * a * b * x` = 4, `x * (4 * a * b)` = 4, `(u + (x - u)) * (4 * a * b
+compare born ≤ 3 * => born ≤ 2 * exit 1 src/Exchange.antt:308:72: TacticRefused: in `compare`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `born` = 3, `touched` = 1, `untouched` = 0, `free` = 0, `cap` = 3, `me
+boundedSum sumN n f ≤ => sumN n f + 1 ≤ exit 1 src/Exchange.antt:327:27: TacticRefused: in `boundedSum`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `cap` = 0. It read 0 hypotheses about numbers. It passed over 2 in
+ledger 4 * e + sites => 3 * e + sites exit 1 src/Exchange.antt:340:5: TacticRefused: in `ledger`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `h * a` = 4, `e` = 1, `inside` = 4, and 0 for every other atom. These va
+stage 4 * (1 + K) => 3 * (1 + K) exit 1 src/Exchange.antt:351:9: TacticRefused: in `stage`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `a` = 1, `X` = 1, `a * X` = 1, `a * X * (h * X)` = 4, `a * X * (3 * (1 +
+deletion (8 * d + l) => (7 * d + l) exit 1 src/Exchange.antt:363:8: TacticRefused: in `deletion`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `total * l` = 8, `lost * (7 * d + l)` = 7, `v * l * (4 * d)` = 8, `2 *
+slackPair + 5 * g => + 4 * g exit 1 src/Exchange.antt:371:68: TacticRefused: in `slackPair`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `left` = 54, `right` = 1, `t` = 6, `g` = 25, `excess` = 2, `cost` =
+mixed M * u ≤ 4 => M * u ≤ 3 exit 1 src/Exchange.antt:379:8: TacticRefused: in `mixed`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `M * u` = 4, `g` = 1, `(x + y) * u` = 4, `(M + u) * u` = 4, `2 * y * (x +
+positiveSide + M * t ≤ => + 2 * M * t ≤ exit 1 src/Exchange.antt:387:5: TacticRefused: in `positiveSide`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `M` = 4, `t` = 0, `2 * M * t` = 6, `core` = 4, `mixedEdges` = 1, `
+negativeSide M - t ≤ => M - t + 1 ≤ exit 1 src/Exchange.antt:393:5: TacticRefused: in `negativeSide`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `M` = 4, `t` = 0, `M - t` = 4, `core` = 4, `mixedEdges` = 0, `z` =
+powerChord t ≤ M => t ≤ M + 1 exit 1 src/Exchange.antt:405:37: TacticRefused: in `powerChord`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `B` = 0, `t` = 0, `R` = 1, `t * R` = 1, `M` = 0, `M * R` = 0, `(M +
+powerPositive ≤ g * (B ^ n) => + 1 ≤ g * (B ^ n) exit 1 src/Exchange.antt:417:5: TacticRefused: in `powerPositive`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at 0 for every atom. These values may be no real counterexample: `om
+powerNegative ≤ g * (B ^ suc n) => + 1 ≤ g * (B ^ suc n) exit 1 src/Exchange.antt:423:5: TacticRefused: in `powerNegative`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at 0 for every atom. These values may be no real counterexample: `om
+clipNegative D ≤ v => D ≤ 2 * v exit 1 src/Exchange.antt:433:19: TacticRefused: in `clipNegative`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `D * M` = 2, `t * v` = 1, `D * M - t * v` = 1, `D * t` = 2, `2 *
+ten 16 + 2 * (l0 => 15 + 2 * (l0 exit 1 src/Exchange.antt:556:4: TacticRefused: in `ten`: under `only` the hypotheses are just those that the goal binds: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `u0` = 1, `
+rankTwelve 6 + 1 * (l0 => 5 + 1 * (l0 exit 1 src/Exchange.antt:592:4: TacticRefused: in `rankTwelve`: under `only` the hypotheses are just those that the goal binds: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `u0`
+middle 29 + 1 * (l0 => 28 + 1 * (l0 exit 1 src/Exchange.antt:628:4: TacticRefused: in `middle`: under `only` the hypotheses are just those that the goal binds: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `u0` = 1
+top 68 + 1 * (l0 => 67 + 1 * (l0 exit 1 src/Exchange.antt:664:4: TacticRefused: in `top`: under `only` the hypotheses are just those that the goal binds: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `u0` = 1, `
+witness 10 667 869 -2
+witness 12 3471 3867 44
+reversed priority 24 allowed 23
+deletion walk 362 5262
+thresholds 16000
+mixed subsets 4 256
+mixed subsets 6 4096
+mixed subsets 8 65536
+model bound 12 2 2 61
+model bound 1024 8 8 5121
+binary labels 19 edges 11 masks 32 pairs 171
+binary labels 79 edges 171 masks 128 pairs 3081
+binary labels 319 edges 2731 masks 512 pairs 50721
+binary labels 1279 edges 43691 masks 2048 pairs 817281
+block 2 subsets 8
+block 4 subsets 128
+block 8 subsets 32768
+sparse slopes 1603952 groups 11505
+parity moments 399 cutoff failures 7
+dyadic terms 4125
+N=23 checked 8388608 subsets, paired prices 27/4 and 7
+Complete through 52
+Counter({'pairs': 247949, 'masks': 4212, 'contacts': 633, 'cells': 605, 'cpairs': 483})
+Counter({'all': 247949, 'all-indef': 80130, 'mirror': 1887, 'power': 483, 'global': 466, 'mirror-indef': 387, 'shift': 277, 'shift-indef': 114, 'global-fails': 36})
+all (10, 6, 1, Fraction(1, 1), Fraction(2, 1), None, 667, 839, [2, 3, 4, 6, 7, 8], [21, 26, 19, 28, 0, 0], -252)
+mirror (10, 6, 1, Fraction(1, 1), Fraction(2, 1), None, 667, 869, [1, 2, 3, 4, 5, 6, 7, 8], [15, 7, 0, 0, 3, 0, 0, 0], -42)
+curved (12, 8, 3, Fraction(2, 1), Fraction(4, 1), Fraction(3, 1), 3471, 3867, [2, 4, 7, 9], [3, 0, 1, 0], -12)
+shift (19, 9, 1, Fraction(1, 1), Fraction(2, 1), None, 186395, 372790, [0, 2, 3, 5, 11, 13, 14, 16, 17, 18], [10, 10, 10, 10, 20, 8, 0, 0, 0, 19], -38)
+Counter({'support-pairs': 483, 'never': 429, 'throughout': 34, 'outside': 16, 'sometimes': 4})
+never (7, 5, 91, 115, Fraction(2, 1), Fraction(2, 1), Fraction(4, 1))
+throughout (12, 8, 3471, 3867, Fraction(3, 1), Fraction(3, 1), Fraction(6, 1))
+sometimes (23, 16, 8110335, 8356335, Fraction(3352084238343640229201281, 500000000000000000000000), Fraction(7331501776206202217027301, 1000000000000000000000000), Fraction(46, 1))
+start 6 after 0
+start 7 after 2
+start 8 after 38
+start 9 after 48
+start 10 after 50
+start 11 after 1006
+start 12 after 1022
+start 13 after 1208
+start 14 after 1446
+start 15 after 1458
+start 16 after 1564
+start 17 after 3738
+start 18 after 4730
+start 19 after 14402
+start 20 after 2466816
+start 21 after 2774190
+start 22 after 2791094
+start 23 after 5424744
+start 24 after 5470066
+start 25 after 7138302
+start 26 after 7509882
+start 27 after 7526888
+start 28 after 7537292
+start 29 after 7921674
+start 30 after 11270494
+start 31 after 11280476
+start 32 after 12535062
+start 33 after 12543324
+start 34 after 34571478
+start 35 after 43675906
+start 36 after 43773572
+start 37 after 87923064
+start 38 after 88260610
+start 39 after 133698592
+pairs 19098 binary 137599842 power 42518 quadratic 34361
+N 7 k 3 families 511 paths 65408 charged-keeps 81020 discards 228928 charges 142130 inside 51254 repeated-arity-changes 24399 delayed 56727
+N 9 k 4 families 511 paths 261632 charged-keeps 358454 discards 1177344 charges 612072 inside 127424 repeated-arity-changes 136689 delayed 312311

@@ -1,0 +1,195 @@
+from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌*◌, ◌-◌, ◌<◌, ◌≤◌, ◌%◌, ◌/◌
+from std.Logic use ◌⊎◌, inl, inr
+from native.Nat use sub-add_cancel
+from std.Path use ap, ◌≡◌
+from native.Nat use add-mod_left, mod-eq_of_lt, mul-le-mul_right
+
+-- Each of two sums of representatives lies below twice the modulus.
+pub lift : (p s t : ℕ) → 0 < p → s < p + p → t < p + p → s % p ≡ t % p →
+   (s < p → t < p → s ≡ t) ×
+   ((p ≤ s → p ≤ t → s ≡ t) ×
+   ((s < p → p ≤ t → t ≡ s + p) × (p ≤ s → t < p → s ≡ t + p)))
+lift p s t hp hs ht h =
+   let l : (x : ℕ) → x < p + p → p ≤ x → x % p + p ≡ x =
+      λ x b c. let d : x - p < p = omega
+               in grind (add-mod_left p (x - p), mod-eq_of_lt d)
+   in (λ a b. omega (mod-eq_of_lt a, mod-eq_of_lt b),
+      (λ a b. omega (l s hs a, l t ht b),
+      (λ a b. omega (mod-eq_of_lt a, l t ht b),
+       λ a b. omega (l s hs a, mod-eq_of_lt b))))
+
+pub parity : (p h x y z : ℕ) → p ≡ 2 * h + 1 → x < p → y < p → z < p →
+  (x + z) % p ≡ (y + y) % p →
+  ((x % 2 ≡ z % 2) → x + z ≡ y + y) × ((x + z ≡ y + y) → x % 2 ≡ z % 2)
+parity p h x y z odd a b c hm =
+  let g = lift p (x + z) (y + y) omega omega omega hm
+  in (λ e. grind (g.0, g.1.0, g.1.1.0, g.1.1.1), λ e. omega)
+
+-- A missing triple forces one of the two crossing triples.
+-- Arguments are residues after mapping the whole configuration.
+pub replacement : (p h x m y v c d : ℕ) →
+    p ≡ 2 * h + 1 → x < p → m < p → y < p → v < p → c < p → d < p →
+    (x + y) % p ≡ (m + m) % p →
+    (x + v) % p ≡ (c + c) % p →
+    (y + v) % p ≡ (d + d) % p →
+    (x + y ≡ m + m → 1 ≤ 0) →
+    (x + v ≡ c + c → 1 ≤ 0) → y + v ≡ d + d
+replacement p h x m y v c d odd a b e f g i old left right gone miss =
+    let l = (parity p h x m y odd a b e old).0
+    in let r = (parity p h x c v odd a g f left).0
+    in (parity p h y d v odd e i f right).0 (grind (l, r, gone, miss))
+
+-- Large-base arithmetic. Argument i,j,k is encoded by the two nonzero macro-gaps.
+-- Residue j0 on the partner and c on the center implement any low-digit residue.
+pub residues : (r : ℕ) → r < 5 →
+    (j : ℕ) × (c : ℕ) × ((j ≤ 2) × ((c ≤ 1) × ((j + 5 - 2 * c) % 5 ≡ r)))
+residues r h =
+    (r % 3, r / 3, (omega, (omega, omega)))
+
+pub project : (X Y Z i j k P u v w a b : ℕ) →
+    X ≡ i + 5 * u → Y ≡ j + 5 * v + a → Z ≡ k + 5 * w + b →
+    i + j + 5 * (u + v) + a ≡ k + k + 10 * w + 2 * b + P →
+    (X + Y ≡ 2 * Z + P) × (X + 2 + Y ≡ 2 * (Z + 1) + P)
+project X Y Z i j k P u v w a b e f g t = (omega, omega)
+
+pub inner : (u v w a b c : ℕ) → a ≤ 2 → b ≤ 2 → c ≤ 2 →
+  5 * u + a + (5 * v + b) ≡ 2 * (5 * w + c) →
+  (u + v ≡ w + w) × (a + b ≡ c + c)
+inner u v w a b c i j k h = (omega, omega)
+
+-- Squared discrepancy converts pointwise slack into a summable charge.
+ordered : (a b : ℕ) → a ≤ b → 2 * a * b ≤ a * a + b * b
+ordered a b h = rw (← sub-add_cancel h) omega
+square : (a b : ℕ) → (a ≤ b) ⊎ (b ≤ a) → 2 * a * b ≤ a * a + b * b
+square a b (inl h) = ordered a b h
+square a b (inr h) = omega (ordered b a h)
+
+pub supply : (b a d : ℕ) → 5 * b ≤ 4 * (d + a) →
+    b * b ≤ b * d + a * a
+supply b a d h = omega (mul-le-mul_right b h, square b (2 * a) omega)
+pub load : (b a d K : ℕ) → 4 * d + b ≤ 4 * (K * b + a) →
+    b * d ≤ K * b * b + a * a
+load b a d K h = omega (mul-le-mul_right b h, square b (2 * a) omega)
+
+abbrev pub S : ℕ → (ℕ → ℕ) → ℕ
+S zero f = 0
+S (suc n) f = S n f + f n
+
+pub low : (n b : ℕ) (err deg : ℕ → ℕ) →
+   ((i : ℕ) → i < n → 5 * b ≤ 4 * (deg i + err i)) →
+   b * b * n ≤ b * S n deg + S n (λ i. err i * err i)
+low zero b err deg h = omega
+low (suc n) b err deg h =
+  omega (low n b err deg (λ i l. h i omega), supply b (err n) (deg n) (h n omega))
+
+pub high : (n b K : ℕ) (err deg : ℕ → ℕ) →
+   ((i : ℕ) → i < n → 4 * deg i + b ≤ 4 * (K * b + err i)) →
+   b * S n deg ≤ K * b * b * n + S n (λ i. err i * err i)
+high zero b K err deg h = omega
+high (suc n) b K err deg h =
+   omega (high n b K err deg (λ i l. h i omega), load b (err n) (deg n) K (h n omega))
+
+-- Untouched triples split into surviving and broken. Each surviving witness
+-- outside the cut supplies a new triple. The two target roles are permutations.
+pub robust : (b s killed survives broken hits costV costZ fresh D e eU eV eZ : ℕ) →
+   1 ≤ b → s ≡ killed + survives + broken → killed ≤ D →
+   b * b * broken ≤ b * hits + eU →
+   hits ≤ fresh + costV + costZ →
+   b * costV ≤ 3 * b * b * D + eV →
+   b * costZ ≤ 4 * b * b * D + eZ →
+   survives + fresh ≤ e →
+   b * b * s ≤ b * b * (e + 8 * D) + eU + eV + eZ
+robust b s killed survives broken hits costV costZ fresh D e eU eV eZ pos split touch many witness v z count =
+   let bf : b * fresh ≤ b * b * fresh = omega (mul-le-mul_right (b * fresh) pos)
+   in let part : s ≤ killed + survives + broken = omega
+   in omega (mul-le-mul_right (b * b) touch, mul-le-mul_right b witness,
+        mul-le-mul_right (b * b) count, mul-le-mul_right (b * b) part)
+
+pub noGain : (b s D e t E : ℕ) → 8 ≤ t →
+  b * b * s ≤ b * b * (e + 8 * D) + E →
+  b * b * s ≤ b * b * (e + t * D) + E
+noGain b s D e t E eight cover = omega (mul-le-mul_right (b * b * D) eight)
+
+-- M = p(p-1) affine maps. Q=N(p-1), K=twice the AP count in [N].
+-- Rational price num/den. count is the total of chart edges.
+pub mixed : (M Q K m r e w count kept : ℕ) →
+   kept ≡ Q * m → count ≡ K * (e + w) →
+   kept ≤ M * r + count →
+   Q * m ≤ M * r + K * (e + w)
+mixed M Q K m r e w count kept h g rank = omega
+
+-- Kept is total surviving mass after a source cut of size cut.
+pub contact : (M Q K m cut e old w num den kept count : ℕ) →
+  kept + Q * cut ≡ Q * m → count ≡ K * (old + w) →
+  old ≤ e →
+  num * kept + M * den * e ≤ num * M * m + den * count →
+  num * Q * m + M * den * e ≤
+    num * M * m + num * Q * cut + den * K * (e + w)
+contact M Q K m cut e old w num den kept count mass edges sub opt =
+    omega (ap (λ j. num * j) mass, ap (λ j. den * j) edges, mul-le-mul_right (den * K) sub)
+
+-- Greedy capped packing. f is the number selected, w all surviving wraps.
+pub packing : (M Q K m cut e w num den k d f : ℕ) →
+    num * Q * m + M * den * e ≤
+      num * M * m + num * Q * cut + den * K * (e + w) →
+    2 * K ≤ M → 8 * num * M * m ≤ 8 * num * Q * m + den * M * e →
+    num * Q ≤ den * K * d →
+    d * cut + w ≤ k * f →
+    3 * den * M * e ≤ 8 * den * K * k * f
+packing M Q K m cut e w num den k d f cover half clip cap degree =
+    omega (mul-le-mul_right (den * e) half, mul-le-mul_right cut cap,
+          mul-le-mul_right (den * K) degree)
+
+-- Apply supply to all the untouched sources before choosing an affine map.
+pub crowded : (b s killed live hits costV costZ w D eU eV eZ : ℕ) →
+   s ≡ killed + live → killed ≤ D →
+   b * b * live ≤ b * hits + eU →
+   hits ≤ w + costV + costZ →
+   b * costV ≤ 3 * b * b * D + eV →
+   b * costZ ≤ 4 * b * b * D + eZ →
+   b * b * s ≤ b * w + 8 * b * b * D + eU + eV + eZ
+crowded b s killed live hits costV costZ w D eU eV eZ split touch many witness v z =
+   let part : s ≤ killed + live = omega
+   in omega (mul-le-mul_right (b * b) touch, mul-le-mul_right b witness,
+        mul-le-mul_right (b * b) part)
+
+pub largePacking : (b s w D d f E : ℕ) →
+   b * b * s ≤ b * w + 8 * b * b * D + E →
+   d * D + w ≤ 3 * f → d ≤ 8 * b →
+   b * b * d * s ≤ 24 * b * b * f + d * E
+largePacking b s w D d f E crowd cap small =
+   omega (mul-le-mul_right d crowd, mul-le-mul_right (8 * b * b) cap,
+          mul-le-mul_right (b * w) small)
+
+-- A modular word of step d and its reverse in a period P.
+pub multiplicity : (N P d h : ℕ) → N ≤ 2 * P → d ≤ P → 2 ≤ h →
+  (N - h * d) + (N - h * (P - d)) ≤ N
+multiplicity N P d h short small len =
+  omega (mul-le-mul_right d len, mul-le-mul_right (P - d) len)
+
+-- Score R = num*m - den*e at the optimizer. The mass lost is cut.
+pub fold : (N P m e R num den cut w mass count : ℕ) →
+   R + den * e ≡ num * m → mass + N * cut ≡ N * m →
+   count ≤ N * (e + w) → num * mass ≤ P * R + den * count →
+   N * R ≤ P * R + N * (num * cut + den * w)
+fold N P m e R num den cut w mass count score total edges opt =
+  omega (ap (λ j. N * j) score, ap (λ j. num * j) total, mul-le-mul_right den edges)
+
+pub foldPack : (N P R num den c s w k d f : ℕ) →
+   8 * P ≤ 7 * N → 16 * num * c ≤ R → num ≤ den * d →
+   N * R ≤ P * R + N * (num * (c + s) + den * w) →
+   d * s + w ≤ k * f →
+   N * R ≤ 16 * N * den * k * f
+foldPack N P R num den c s w k d f gap collisions price cut degrees =
+   omega (mul-le-mul_right R gap, mul-le-mul_right N collisions,
+     mul-le-mul_right (N * s) price, mul-le-mul_right (N * den) degrees)
+
+-- In the specified band, the absolute nonzero second difference has
+-- only one possible period, including the case of twice the period.
+pub uniquePeriod : (N P Q x : ℕ) → 3 * N ≤ 4 * P → 4 * P ≤ 7 * N / 2 →
+   3 * N ≤ 4 * Q → 4 * Q ≤ 7 * N / 2 →
+   ((x ≡ P) ⊎ (x ≡ 2 * P)) → ((x ≡ Q) ⊎ (x ≡ 2 * Q)) → P ≡ Q
+uniquePeriod N P Q x a b c d (inl h) (inl g) = omega
+uniquePeriod N P Q x a b c d (inr h) (inl g) = omega
+uniquePeriod N P Q x a b c d (inl h) (inr g) = omega
+uniquePeriod N P Q x a b c d (inr h) (inr g) = omega

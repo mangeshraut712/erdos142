@@ -1,0 +1,64 @@
+src/Incidence.antt: 45 declaration(s) admitted, 0 rejected, 0 with holes
+src/Lib.antt: 0 declaration(s) admitted, 0 rejected, 0 with holes
+antt-project.json: library `erdos`: 2 module(s), 45 declaration(s) admitted, 0 not, with 17 module(s) of its dependencies (17 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 548 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 2 module(s), 45 declaration(s) admitted, 0 not, in 0.42 s
+src/Incidence.antt: note: this answer rests on 1 native extension(s) enabled (--allow-native-ext, or the project file) (`antt report` has more, under `trust`)
+src/Incidence.antt: note: a native extension is enabled, and `antt check` uses none in a core file: this print may not check by itself
+kernel: new
+checked: 1182 items
+native extensions enabled: nat; items that took an answer from native code: 146
+passed
+nine ≤ 21 + => ≤ 20 + exit 1 src/Incidence.antt:47:115: TacticRefused: in `nine`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `a` = 1, `b` = 1, `c` = 1, `d` = 1, `f` = 1, `g` = 1, `h` = 1, `i` = 1,
+ten ≤ 11 + => ≤ 10 + exit 1 src/Incidence.antt:73:207: TacticRefused: in `ten`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `a` = 1, `b` = 1, `d` = 1, `h` = 1, `i` = 1, `j` = 1, `z19` = 1, and 0 fo
+internalNine right ≤ 3 => right ≤ 4 exit 1 src/Incidence.antt:78:31: TacticRefused: in `internalNine`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `left` = 3, `right` = 4. It read 2 hypotheses about numbers. A fa
+uniqueNine 3 * d < n => 3 * d ≤ n exit 1 src/Incidence.antt:84:25: TacticRefused: in `uniqueNine`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `n` = 3, `d` = 1. It read 2 hypotheses about numbers. A fact that i
+uniqueNine n < 6 * d => n ≤ 6 * d exit 1 src/Incidence.antt:84:31: TacticRefused: in `uniqueNine`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `n` = 6, `d` = 1. It read 2 hypotheses about numbers. A fact that i
+triangle 2 ≤ a => 3 ≤ a exit 1 src/Incidence.antt:90:30: TacticRefused: in `triangle`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `a` = 1, `b` = 0, `c` = 0, `x` = 0, `y` = 1, `z` = 0. It read 3 hypot
+half c + a ≡ p => c + a ≡ 2 * p exit 1 src/Incidence.antt:94:26: TacticRefused: in `half`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `a` = 1, `p` = 1, `c` = 1, `b` = 0. It read 3 hypotheses about numbers. A
+rows ≤ n * (m * bound) => < n * (m * bound) exit 1 src/Incidence.antt:103:7: TacticRefused: in `rows`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `S n (λ i. S m (a i))` = 0, `n` = 0, `m` = 0, `bound` = 0, `m * bound` =
+hit link ≤ h => link ≤ h + 1 exit 1 src/Incidence.antt:110:41: TacticRefused: in `hit`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `endpoint` = 0, `absent` = 0, `kept` = 1, `link` = 0, `h` = 0. It read 3
+group ≡ v
+ => ≡ v + 1
+ exit 1 src/Incidence.antt:122:7: TacticRefused: in `group`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `S p (λ i. S v (report i))` = 0, `v` = 0, `S v (λ j. S p (λ i. report i
+expose 3 * D => 2 * D exit 1 src/Incidence.antt:128:42: TacticRefused: in `expose`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `cost` = 3, `D` = 1, `dep` = 1, `extra` = 1, `erased` = 1. It read 4 h
+localProduct p 0 ≡ c => p 0 + 1 ≡ c exit 1 src/Incidence.antt:135:31: TacticRefused: in `localProduct`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `c` = 1, `p 0` = 0. It read 1 hypothesis about numbers. It passe
+localRatio unit ≤ 2 => unit ≤ 3 exit 1 src/Incidence.antt:143:5: TacticRefused: in `localRatio`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `num * unit` = 3, `weight * den` = 2, `2 * num * den` = 2, `unit *
+ledger H * S n y ≡ => H * S n y + 1 ≡ exit 1 src/Incidence.antt:159:7: TacticRefused: in `ledger`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at 0 for every atom. These values may be no real counterexample: `omega` t
+two small ≤ k * g => small ≤ k * g + 1 exit 1 src/Incidence.antt:166:33: TacticRefused: in `two`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `D` = 1, `a` = 0, `k` = 0, `g` = 0, `k * g` = 0, `b` = 0, `small` = 1. Th
+alone small ≤ k * g => small ≤ k * g + 1 exit 1 src/Incidence.antt:170:31: TacticRefused: in `alone`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `D` = 1, `a` = 0, `k` = 0, `g` = 0, `k * g` = 0, `small` = 1. These val
+threshold left < j => left ≤ j exit 1 src/Incidence.antt:175:48: TacticRefused: in `threshold`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `D` = 1, `j` = 1, `right` = 0, `left` = 1. It read 4 hypotheses abo
+average ≤ S n y + n => < S n y + n exit 1 src/Incidence.antt:184:7: TacticRefused: in `average`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at 0 for every atom. These values may be no real counterexample: `omega`
+best target < D => target ≤ D exit 1 src/Incidence.antt:191:64: TacticRefused: in `best`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `target` = 0, `D` = 1, `cost j` = 0, `D * cost j` = 0, `j` = 0, `S D cos
+convert m + X ≤ r + removed => m + X ≤ r + removed + 1 exit 1 src/Incidence.antt:200:3: TacticRefused: in `convert`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `H * D` = 1, `H * D * (m + X)` = 1, `(m + X) * (H * D)` = 1, `(r + rem
+gap H * D * X + allowance => H * D * X + allowance + 1 exit 1 src/Incidence.antt:206:48: TacticRefused: in `gap`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `H * D * m` = 1, `H * y` = 1, `H * D * (m + X)` = 1, `H * (y + extra)` =
+change e + over + spare → => e + over + spare + 1 → exit 1 src/Incidence.antt:214:3: TacticRefused: in `change`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `H * ext` = 1, `H * (m + ext)` = 1, `H * (rank + gone)` = 1, `H * gone`
+outside H ≤ d => H ≤ d + 1 exit 1 src/Incidence.antt:218:40: TacticRefused: in `outside`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `H` = 1, `J` = 0, `gone` = 0, `J * gone` = 0, `d` = 0. These values m
+fork 4 * lp => 3 * lp exit 1 src/Incidence.antt:224:34: TacticRefused: in `fork`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `gap` = 9, `odd` = 4, `loss` = 2, `lp` = 3. It read 3 hypotheses about n
+heavy g * sel i ≤ y i => g * sel i ≤ y i + 1 exit 1 src/Incidence.antt:233:5: TacticRefused: in `heavy`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `g * t * sel i` = 1, `deficient i` = 1, `sel i * (g * t)` = 1, `sel i *
+cycles 4 * num => 3 * num exit 1 src/Incidence.antt:241:49: TacticRefused: in `cycles`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `m` = 4, `num` = 0, `len` = 0, `3 * num * len` = 3, `cut` = 2, `repair
+digit a ≤ 2 => a ≤ 3 exit 1 src/Incidence.antt:249:30: TacticRefused: in `digit`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `A` = 1, `B` = 0, `C` = 1, `a` = 3, `b` = 2, `c` = 0. It read 4 hypothe
+parity r ≤ 1 => r ≤ 2 exit 1 src/Incidence.antt:254:26: TacticRefused: in `parity`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `r` = 2, `s` = 0, `a` = 0, `b` = 0, `z` = 1. It read 3 hypotheses abou
+clique 3 ≤ pairs => 2 ≤ pairs exit 1 src/Incidence.antt:264:30: NoProofFound: in `clique`: change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow.
+  The hypotheses hold, and the goal fails, where i
+factors H ≤ 4 => H ≤ 5 exit 1 src/Incidence.antt:275:5: TacticRefused: in `factors`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `F` = 1, `5 * F * U` = 20, `8 * F * (de + dm)` = 16, `H` = 1, `H * dm`
+maskBudget used ≤ H => used ≤ H + 1 exit 1 src/Incidence.antt:283:34: TacticRefused: in `maskBudget`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `used` = 1, `allMasks` = 1, `H` = 0. It read 2 hypotheses about nu
+model M ≤ 5 => M ≤ 6 exit 1 src/Incidence.antt:288:41: TacticRefused: in `model`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `rank` = 6018, `M` = 6751, `U` = 1129, `removed` = 709. It read 3 hypot
+lift z ≤ 4 => z ≤ 5 exit 1 src/Incidence.antt:295:73: TacticRefused: in `lift`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `z` = 5, `z / 3` = 1, `z % 3` = 2, `(z + 1) / 3` = 2, and 0 for every ot
+concatenate a + b + 2 * z ≡ => a + b + 1 + 2 * z ≡ exit 1 src/Incidence.antt:303:45: TacticRefused: in `concatenate`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `x` = 1, and 0 for every other atom. It read 2 hypotheses about n
+transfer a + b + 2 * z ≡ => a + b + 1 + 2 * z ≡ exit 1 src/Incidence.antt:310:36: TacticRefused: in `transfer`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `h` = 2, `h * c` = 1, `h * (a + b + 1 + 2 * z)` = 2, `x` = 1, `h * (
+expansion count * per ≤ r => count * per ≤ r + 1 exit 1 src/Incidence.antt:314:45: TacticRefused: in `expansion`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `C` = 1, `r` = 0, `deficit` = 0, `count` = 0, `per` = 0, `count * p
+rankBound H * D * m + D * H * X => H * D * m + D * H * X + 1 exit 1 src/Incidence.antt:330:6: TacticRefused: in `rankBound`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `D` = 1, and 0 for every other atom. These values may be no real cou
+residual s ≤ r + k * v => s ≤ r + k * v + 1 exit 1 src/Incidence.antt:342:6: TacticRefused: in `residual`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `D * H` = 1, `D * H * m` = 1, `D * H * (s + removed)` = 1, `s * (D *
+residualCover v ≤ y => v ≤ y + 1 exit 1 src/Incidence.antt:348:45: TacticRefused: in `residualCover`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `t * H` = 1, `t * H * v` = 1, `v * (t * H)` = 1, `(y + 1) * (t
+residualExcess ≤ 2 * D * H => ≤ 1 * D * H exit 1 src/Incidence.antt:353:42: TacticRefused: in `residualExcess`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `H * m * a` = 2, `1 * D * H * k * v` = 1, `g` = 2, `H * m * a
+indicator check 9 4 9 masks 512 r, internal, numerator 7 6 21
+indicator check 10 3 20 masks 1024 r, internal, numerator 5 5 11
+optimizer cases, covers, integer thresholds, exterior, graph deletions, excess covers 598 4186 334880 2541 2873 1407
+field tuples, independent, oriented directions 4889 1800 6744
+optimizer systems, lists, oriented recoveries, reports, erased points, ambiguous reports, cumulative misses 5 20560 70 3924 656 118 13
+signed sum tests, center triples, eligible, pairs, varying steps counterexample 335922 6000 2196 7501491 (9, [], [(6, 12, 9)])
+digit examples, vertices, edges, sampled covers 5 1872 7648 900
+small cube, full high choices, rank, fractional prediction 65536 18 20
+simple graphs, positive odd-cycle transversal 33864 28263
+peeling runs, positive residual matchings, individual removals 3588 721 2191
+first-price search matched saved table

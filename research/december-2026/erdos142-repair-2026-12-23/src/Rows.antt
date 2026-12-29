@@ -1,0 +1,253 @@
+from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌*◌, ◌<◌, ◌≤◌
+from std.Path use ap, ◌≡◌
+from native.Nat use mul-le-mul_right
+
+-- All inputs are scaled by a common positive denominator.
+pub total : ℕ → (ℕ → ℕ) → ℕ
+total zero f = 0
+total (suc n) f = total n f + f n
+
+pub totalLower : (n a : ℕ) (g : ℕ → ℕ) →
+      ((i : ℕ) → i < n → a ≤ g i) → n * a ≤ total n g
+unfolding total
+totalLower zero a g hyp = omega
+totalLower (suc n) a g hyp =
+   omega (totalLower n a g (λ j h. hyp j omega),hyp n omega)
+
+pub summedCost : (n base fee : ℕ) (g count hit : ℕ → ℕ) →
+      ((i : ℕ) → i < n → g i + hit i ≡ base + fee * count i) →
+      total n g + total n hit ≡ n * base + fee * total n count
+unfolding total
+summedCost zero base fee g count hit hyp = omega
+summedCost (suc n) base fee g count hit hyp =
+   omega (summedCost n base fee g count hit (λ j h. hyp j omega),hyp n omega)
+
+-- The three-term affine-phase criterion. Here a is the width, n=p(p-1),
+-- T=a(p-1), M=a(a-1) and K=twice the number of ascending triples.
+pub affineRepair : (n base fee m T M K l1 l2 l3 threshold : ℕ)
+   (g count hit : ℕ → ℕ) →
+   ((i : ℕ) → i < n → g i + hit i ≡ base + fee * count i) →
+   total n count ≡ T * m →
+   total n hit + M * (l2 + 3 * l3) ≡ T * (l1 + 2 * l2 + 3 * l3) + K * l3 →
+   n * base + fee * T * m + M * (l2 + 3 * l3) <
+     n * threshold + T * (l1 + 2 * l2 + 3 * l3) + K * l3 →
+   ((i : ℕ) → i < n → threshold ≤ g i) → 1 ≤ 0
+affineRepair n base fee m T M K l1 l2 l3 threshold g count hit cost cnt cover strict every =
+   omega (summedCost n base fee g count hit cost,ap (λ x. fee * x) cnt,totalLower n threshold g every)
+
+-- Congruence of two slopes under the width hypothesis means exact collinearity.
+pub noWrap : (l p A B : ℕ) → A < p → B < p → A + l * p ≡ B → A ≡ B
+noWrap l p A B low high same =
+   let zeroCase : l ≡ 0 → A ≡ B = λ h. omega (ap (λ x. x * p) h)
+   in let pos : 1 ≤ l → A ≡ B = λ h. omega (mul-le-mul_right p h)
+   in grind (zeroCase,pos)
+
+pub boundedLine : (a b c x y z r : ℕ) →
+  a + b ≡ c → x ≤ r → y ≤ r → z ≤ r →
+  a * x + b * z ≤ c * r
+boundedLine a b c x y z r span left mid right =
+   omega (mul-le-mul_right a left,mul-le-mul_right b right,ap (λ u. u * r) span)
+
+-- One inclusion-exclusion term on a triple, all masks included.
+pub unionThree : (i j k : ℕ) → i ≤ 1 → j ≤ 1 → k ≤ 1 →
+  1 ≤ i + j + k →
+  1 + i * j + j * k + i * k ≡ i + j + k + i * j * k
+unionThree i j k a b c live =
+  let both : i ≡ 1 → 1 + i * j + j * k + i * k ≡ i + j + k + i * j * k =
+     λ h. omega (ap (λ x. x * j) h,ap (λ x. x * k) h,ap (λ x. x * j * k) h)
+  in let one : i ≡ 0 → 1 + i * j + j * k + i * k ≡ i + j + k + i * j * k =
+     λ h.
+       let off : j ≡ 0 → 1 + j * k ≡ j + k = λ s. omega (ap (λ x. x * k) s)
+       in let on : j ≡ 1 → 1 + j * k ≡ j + k = λ s. omega (ap (λ x. x * k) s)
+       in let sub : 1 + j * k ≡ j + k = grind (off,on)
+       in omega (ap (λ x. x * j) h,ap (λ x. x * k) h,ap (λ x. x * j * k) h)
+  in grind (both,one)
+
+pub evenWidth : (h a M K : ℕ) →
+   a ≡ 2 * h → M + a ≡ a * a → K + 2 * h ≡ 2 * h * h →
+   2 * (3 * M) + 4 * a ≡ 5 * a * a + 2 * K
+evenWidth h a M K width pair triples =
+    omega (ap (λ x. x * x) width)
+
+pub oddWidth : (h a M K : ℕ) →
+   a ≡ 2 * h + 1 → M + a ≡ a * a → K ≡ 2 * h * h →
+   2 * (3 * M) + 4 * a + 1 ≡ 5 * a * a + 2 * K
+oddWidth h a M K width pair triples =
+    omega (ap (λ x. x * x) width)
+
+-- Price comparison and a residual branch bound for arbitrary k.
+pub prefix : (base cand fee size hit target : ℕ) →
+   cand + hit ≡ base + fee * size →
+   cand < target → fee * size + base < target + hit
+prefix base cand fee size hit target eq strict = omega
+
+pub residual : (base cand price add hit pos target : ℕ) →
+    cand + hit ≡ base + price * add →
+    hit ≤ price * add + pos →
+    target + pos ≤ base → target ≤ cand
+residual base cand price add hit pos target identity budget bound = omega
+
+pub exchange : (fee R A first second live restored : ℕ) →
+   first + restored + fee * A ≡ second + live + fee * R →
+   restored + fee * A < live + fee * R →
+   second < first
+exchange fee R A first second live restored eq margin = omega
+
+pub removeLast : (v paid candidate before load : ℕ) →
+   candidate + load ≡ before + v → load ≤ v →
+   paid ≤ before → paid ≤ candidate
+removeLast v paid candidate before load step cap upper = omega
+
+
+-- Counts use unordered endpoints, roles are their two positions and the middle.
+-- M1,M2 are scaled minima at t and 2t. C1,C2 are the screened counts
+-- in the two individual survivors, all costs in the same units.
+pub copiesCap : (e m vm M1 M2 A1 A2 C1 C2 F1 F2 edges : ℕ) →
+    M1 ≤ vm → M2 ≤ vm → e ≤ vm → m ≤ vm →
+    2 * A1 + C1 ≡ 2 * M1 → 2 * A2 + C2 ≡ 2 * M2 →
+    F1 ≤ C1 + 36 * e → F2 ≤ C2 + 36 * e →
+    edges ≤ 2 * e + 2 * F1 + F2 + 24 * m →
+    edges ≤ 140 * vm
+copiesCap e m vm M1 M2 A1 A2 C1 C2 F1 F2 edges a b c d eq1 eq2 p q bound = omega
+
+-- w is an upper bound on the overshoot above m in units of price.
+pub jointBill : (v m z1 z2 b r j e M1 M2 w : ℕ) →
+    v * z1 ≤ M1 + e → v * z2 ≤ M2 + e →
+    2 * m ≤ j + 2 * (z1 + z2) + b + r →
+    v * j ≤ v * m + w →
+    v * m ≤ 2 * (M1 + M2) + 4 * e + v * (b + r) + w
+jointBill v m z1 z2 b r j e M1 M2 w one two size bound =
+   omega (mul-le-mul_right v size)
+
+pub powerCap : (e edges extra vm : ℕ) →
+    extra * extra ≤ 4 * e * edges → edges ≤ 140 * vm →
+    extra * extra ≤ 560 * e * vm
+powerCap e edges extra vm fromPower bound =
+   omega (mul-le-mul_right (4 * e) bound)
+
+-- Sum the intersection counts over any grid, charging the jth progression
+-- of sites at a test price u. Old edges occur at most T times.
+pub overlaps : (T m u e occ errors score : ℕ) →
+   u * occ ≤ u * m * score + errors → errors ≤ T * e →
+   u * occ ≤ m * score * u + T * e
+overlaps T m u e occ errors score local cap = omega
+
+
+-- AB uses scaled fractional errors < period, period = c*t.
+-- Two sources with common image have scaled distance a multiple of period.
+pub inject : (period a b h : ℕ) → a < period → b < period →
+    a + h * period ≡ b → h ≡ 0
+inject period a b h first second eq =
+   let other : 1 ≤ h → h ≡ 0 = λ pos. omega (mul-le-mul_right period pos)
+   in grind (other)
+
+-- Relative to the shortest source gap, the gap difference is h*t.
+-- The four errors are its two endpoints and those of the shortest gap.
+pub twoGaps : (period a b c d h : ℕ) →
+   a < period → b < period → c < period → d < period →
+   a + b + h * period ≡ c + d → h ≤ 1
+twoGaps period a b c d h h1 h2 h3 h4 eq =
+   let other : 2 ≤ h → h ≤ 1 = λ pos. omega (mul-le-mul_right period pos)
+   in grind (other)
+
+pub carrySlope : (period a b c d step : ℕ) →
+    a < period → b < period → c < period → d < period →
+    a + step ≡ b → c + step ≡ period + d →
+    1 ≤ step
+carrySlope period a b c d step h1 h2 h3 h4 s l = omega
+
+pub carryUpper : (period a b step : ℕ) →
+    b < period → a + step ≡ b → step < period
+carryUpper period a b step h s = omega
+
+pub shortLength : (p g n t extra : ℕ) →
+   4 * p * (t + 1) ≤ g * n → g ≤ p →
+   extra ≤ p * t + p →
+   2 * p * n + 2 * extra ≤ g * n + 2 * p * n
+shortLength p g n t extra room width err = omega
+
+-- W includes the old-pair restoration and nonconstant carry weight factors.
+pub shortBound : (m v inside outside z image old bill W atShort total gap : ℕ) →
+    m ≡ inside + outside →
+    inside ≤ image + z →
+    v * z ≤ old + bill →
+    v * image ≤ atShort + W →
+    atShort + gap ≤ total →
+    total ≤ v * m →
+    gap ≤ v * outside + old + bill + W
+shortBound m v inside outside z image old bill W atShort total gap partition map price upper slope score =
+   omega (mul-le-mul_right v map,ap (λ x. v * x) partition)
+
+
+-- AC. Pair of finite sums. Matrix a stores the allocated weight
+-- for each incident site of each support, paid by the deletion bit.
+pub sumAdd : (n : ℕ) (f g : ℕ → ℕ) →
+   total n (λ i. f i + g i) ≡ total n f + total n g
+unfolding total
+sumAdd zero f g = omega
+sumAdd (suc n) f g = omega (sumAdd n f g)
+
+pub sumZero : (n : ℕ) → total n (λ i. 0) ≡ 0
+unfolding total
+sumZero zero = omega
+sumZero (suc n) = omega (sumZero n)
+
+pub swapSums : (m n : ℕ) (a : ℕ → ℕ → ℕ) →
+   total m (λ i. total n (a i)) ≡ total n (λ j. total m (λ i. a i j))
+unfolding total
+swapSums zero n a = omega (sumZero n)
+swapSums (suc m) n a = omega (swapSums m n a,sumAdd n (λ j. total m (λ i. a i j)) (a m))
+
+pub sumLe : (n : ℕ) (f g : ℕ → ℕ) →
+     ((j : ℕ) → j < n → f j ≤ g j) →
+     total n f ≤ total n g
+unfolding total
+sumLe zero f g h = omega
+sumLe (suc n) f g h = omega (sumLe n f g (λ j a. h j omega),h n omega)
+
+pub sumScale : (n v : ℕ) (z : ℕ → ℕ) →
+   total n (λ j. v * z j) ≡ v * total n z
+unfolding total
+sumScale zero v z = omega
+sumScale (suc n) v z = omega (sumScale n v z)
+
+pub packing : (m n v : ℕ) (a : ℕ → ℕ → ℕ) (pay live del : ℕ → ℕ) →
+    ((i : ℕ) → i < m → pay i ≤ live i + total n (a i)) →
+    ((j : ℕ) → j < n → total m (λ i. a i j) ≤ v * del j) →
+    total m pay ≤ total m live + v * total n del
+packing m n v a pay live del rows cols =
+   omega (sumLe m pay (λ i. live i + total n (a i)) rows,
+          sumAdd m live (λ i. total n (a i)),swapSums m n a,
+          sumLe n (λ j. total m (λ i. a i j)) (λ j. v * del j) cols,
+          sumScale n v del)
+
+pub localCover : (weight pay live inc : ℕ) →
+   pay ≤ weight → 1 ≤ live + inc →
+   pay ≤ weight * live + pay * inc
+localCover weight pay live inc cap hit =
+   omega (mul-le-mul_right pay hit,mul-le-mul_right live cap)
+
+pub denseLeaf : (degree old unit v : ℕ) →
+   4 * degree * unit ≤ v → 2 * old ≤ v →
+   old + degree * unit ≤ v
+denseLeaf degree old unit v light margin = omega
+
+pub tail : (degree mean scale delta : ℕ) →
+   scale ≤ 20 * degree → 40 * mean ≤ scale →
+   degree ≡ mean + delta →
+   degree * scale ≤ 80 * delta * delta
+tail degree mean scale delta large small diff =
+   let weak : degree ≤ 2 * delta = omega
+   in let upper : scale ≤ 40 * delta = omega
+   in omega (mul-le-mul_right scale weak,mul-le-mul_right (2 * delta) upper)
+
+pub finitePair : (L H : ℕ) →
+    96 + 3 * 16 ≤ L + 96 → L ≤ 3 * 16 →
+    96 + 3 * 32 ≤ H + 96 → H ≤ 3 * 32 →
+    1000 * L < 693 * 96
+finitePair L H a b c d = omega
+
+pub finiteOther : (H : ℕ) →
+    96 + 3 * 32 ≤ H + 96 → 6932 * 96 < 10000 * H
+finiteOther H c = omega
+

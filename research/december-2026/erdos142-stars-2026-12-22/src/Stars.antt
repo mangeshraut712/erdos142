@@ -1,0 +1,338 @@
+from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌*◌, ◌-◌, ◌<◌, ◌≤◌, ◌%◌, ◌/◌
+from std.Path use ap, ◌≡◌
+from native.Nat use mul-le-mul_right, mul-mod-mod, add-mod-mod, zero-mod
+
+abbrev pub S : ℕ → (ℕ → ℕ) → ℕ
+S zero f = 0
+S (suc n) f = S n f + f n
+
+pub mono : (n : ℕ) (f g : ℕ → ℕ) → ((i : ℕ) → i < n → f i ≤ g i) →
+  S n f ≤ S n g
+mono zero f g h = omega
+mono (suc n) f g h = omega (h n omega, mono n f g (λ i e. h i omega))
+
+pub add : (n : ℕ) (f g : ℕ → ℕ) →
+  S n (λ i. f i + g i) ≡ S n f + S n g
+add zero f g = omega
+add (suc n) f g = omega (add n f g)
+
+pub scale : (n t : ℕ) (f : ℕ → ℕ) →
+  S n (λ i. t * f i) ≡ t * S n f
+scale zero t f = omega
+scale (suc n) t f = omega (scale n t f)
+
+pub constant : (n t : ℕ) → S n (λ i. t) ≡ n * t
+constant zero t = omega
+constant (suc n) t = omega (constant n t)
+
+pub swap : (n m : ℕ) (f : ℕ → ℕ → ℕ) →
+  S n (λ i. S m (f i)) ≡ S m (λ j. S n (λ i. f i j))
+swap zero m f = omega (constant m 0)
+swap (suc n) m f =
+   omega (swap n m f, add m (λ j. S n (λ i. f i j)) (f n))
+
+-- Insertion and deletion at a genuine maximizer with site rewards.
+pub delete : (H m e retained v lost : ℕ) →
+   m ≡ retained + v → lost ≤ e →
+   retained + H * e ≤ m + H * (e - lost) →
+   H * lost ≤ v
+delete H m e retained v lost split sub opt =
+   let a : e - lost + lost ≡ e = omega
+   in omega (ap (λ z. H * z) a)
+
+pub insert : (H m e v fresh : ℕ) →
+   m + v + H * e ≤ m + H * (e + fresh) → v ≤ H * fresh
+insert H m e v fresh opt = omega
+
+-- Fix all other prices. A is the best value with a site, before its
+-- price, B the best without it. A common offset makes both nonnegative.
+pub margin : (A B v d gap : ℕ) → B ≤ A + v → A + d ≤ B →
+   v ≤ d + gap → (d ≤ v) × (B ≤ A + v) × (A + v ≤ B + gap)
+margin A B v d gap chosen drop weak = (omega, omega, omega)
+
+-- d counts the truncated set of links, H the score denominator.
+-- t denotes units of measurement per link. Use common integer units.
+pub witness : (raw lost overlaps success L : ℕ) →
+   raw ≤ success + lost + overlaps → 2 * (lost + overlaps) ≤ L →
+   2 * raw ≤ 2 * success + L
+witness raw lost overlaps success L union cost = omega
+
+-- Upper and lower sample tails, with raw and damaged successes counted
+-- separately. The normalized slack is expressed before dividing.
+pub votes : (target raw damaged kept err : ℕ) →
+   target ≤ raw + 2 * err → damaged ≤ 2 * err →
+   raw ≤ kept + damaged → target ≤ kept + 4 * err
+votes target raw damaged kept err u v w = omega
+
+-- At most h * degree candidate internal edges touch a fixed witness.
+-- The second term pays for shared vertices with the witness.
+pub damage : (h H codeg A B pts q pow limit : ℕ) →
+  A ≤ 2 * h * H → B ≤ h * h * codeg →
+  pts ≤ A * pow + B * q →
+  2 * h * H * pow + h * h * codeg * q ≤ limit →
+  pts ≤ limit
+damage h H codeg A B pts q pow limit singles pairs sum budget =
+  omega (mul-le-mul_right pow singles, mul-le-mul_right q pairs)
+
+-- If q underestimates the clipped count by at most slack, an exterior
+-- point cannot pass. Every omitted interior point has small price margin.
+pub reject : (d q v cap slack : ℕ) →
+    v ≤ cap → v ≤ d → (d ≤ cap → d ≤ q + slack) →
+    (cap ≤ d → cap ≤ q + slack) → v ≤ q + slack
+reject d q v cap slack lim ext small large = grind (small, large)
+
+pub omit : (d q v slack : ℕ) → q ≤ d + slack → v ≤ q + slack →
+   v ≤ d + 2 * slack
+omit d q v slack error out = omega
+
+-- Thinning at a fixed constant rate. The price cap bounds size via
+-- the ordinary rank proxy C at that price.
+pub extent : (k h m e H R : ℕ) →
+   k ≡ h + 1 → 2 ≤ h → k * e ≤ 2 * H * m →
+   2 * H * m ≤ 2 * R + e → 2 * H * m ≤ 3 * R
+extent k h m e H R size big deg score =
+   let t : 3 ≤ k = omega
+   in omega (mul-le-mul_right e t)
+
+pub unweight : (V H m e R premium : ℕ) →
+  V + e ≡ H * m + premium → R ≤ V → R + e ≤ H * m + premium
+unweight V H m e R premium score low = omega
+
+pub retained : (H m e R premium omitted size edges : ℕ) →
+   R + e ≤ H * m + premium → m ≤ size + omitted → edges ≤ e →
+   R + edges ≤ H * size + premium + H * omitted
+retained H m e R premium omitted size edges score sub monotone =
+   omega (mul-le-mul_right H sub)
+
+-- A maximal packing caps the expected mass of each weighted link by
+-- twice k*H. The saturated sites are removed in a single pass.
+pub shrink : (H k mass trim removed W crossing left : ℕ) →
+   mass ≡ trim + removed →
+   2 * k * H * removed ≤ k * crossing → 0 < k →
+   left + crossing ≤ W →
+   H * mass + left + H * removed ≤ H * trim + W
+shrink H k mass trim removed W crossing left split charge pos rest =
+   let bad : crossing < 2 * H * removed → 1 ≤ 0 = λ h.
+      let a : crossing + 1 ≤ 2 * H * removed = omega
+      in omega (mul-le-mul_right k a)
+   in let enough : 2 * H * removed ≤ crossing = grind (bad)
+   in omega (ap (λ z. H * z) split)
+
+-- Transfer a sampled lower score bound using only a lower-tail
+-- estimate on the packed count and upper-tail estimate on size.
+pub transfer : (R H count size W mass loss sizeErr edgeErr : ℕ) →
+   R + count ≤ H * size + loss →
+   size ≤ mass + sizeErr → W ≤ count + edgeErr →
+   R + W ≤ H * mass + loss + H * sizeErr + edgeErr
+transfer R H count size W mass loss sizeErr edgeErr score upper lowerBound =
+   omega (mul-le-mul_right H upper)
+
+pub nearOpt : (H R mass trim W left removed E : ℕ) →
+   R + W ≤ H * mass + E →
+   H * mass + left + H * removed ≤ H * trim + W →
+   H * trim ≤ R + left →
+   (H * removed ≤ E) × (R + left ≤ H * trim + E)
+nearOpt H R mass trim W left removed E before cut cap = (omega, omega)
+
+-- The ordinary sum of incidences is k times the edge count.
+pub balance : (H k mass R left tests gap err : ℕ) →
+  H * mass ≤ R + left → R + left ≤ H * mass + gap →
+  tests ≤ k * left + err → k * left ≤ tests + err →
+  (k * H * mass ≤ k * R + tests + err) ×
+  (k * R + tests ≤ k * H * mass + k * gap + err)
+balance H k mass R left tests gap err ceil lowerBound up down =
+  (omega (mul-le-mul_right k ceil), omega (mul-le-mul_right k lowerBound))
+
+-- The real rounding argument uses a geometric upper tail. This is the
+-- integer mass comparison for a slice of three consecutive price bins.
+pub threeBins : (tail a b c den num : ℕ) →
+  den * a ≤ num * tail → den * b ≤ num * tail → den * c ≤ num * tail →
+  den * (a + b + c) ≤ 3 * num * tail
+threeBins tail a b c den num x y z = omega
+
+-- Capping the high end may use an additional exceptional bin.
+pub totalBins : (n den num : ℕ) (weak chosen cap : ℕ → ℕ) →
+   ((i : ℕ) → i < n → den * weak i ≤ 3 * num * chosen i + den * cap i) →
+   den * S n weak ≤ 3 * num * S n chosen + den * S n cap
+totalBins zero den num weak chosen cap h = omega
+totalBins (suc n) den num weak chosen cap h =
+  omega (totalBins n den num weak chosen cap (λ i a. h i omega), h n omega)
+
+-- Finite double counting of capped edge masses, charging all
+-- incident saturated vertices, and the total rank identity.
+pub charged : (n m k : ℕ) (w : ℕ → ℕ) (charge : ℕ → ℕ → ℕ) →
+   ((i : ℕ) → i < n → S m (charge i) ≤ k * w i) →
+   S m (λ j. S n (λ i. charge i j)) ≤ k * S n w
+charged n m k w charge row =
+   omega (swap n m charge, mono n (λ i. S m (charge i)) (λ i. k * w i) row, scale n k w)
+
+pub incidence : (n m k : ℕ) (w : ℕ → ℕ) (charge : ℕ → ℕ → ℕ) →
+   ((i : ℕ) → i < n → S m (charge i) ≡ k * w i) →
+   S m (λ j. S n (λ i. charge i j)) ≡ k * S n w
+incidence n m k w charge row =
+   let u : S n (λ i. k * w i) ≤ S n (λ i. S m (charge i)) =
+     mono n (λ i. k * w i) (λ i. S m (charge i)) (λ i h. omega (row i h))
+   in omega (charged n m k w charge (λ i h. omega (row i h)), swap n m charge, scale n k w)
+
+-- At most k sites can be shared and each pair has bounded codegree.
+pub joint : (base k K H C near far : ℕ) →
+   near ≤ k * K * H * base → far ≤ k * k * C * base →
+   near + far ≤ (k * K * H + k * k * C) * base
+joint base k K H C near far h s = omega
+
+-- Positive part of mismatch on a deterministic set of sites.
+pub positive : (expected actual predicted realized E T : ℕ) →
+   expected ≤ actual + E → actual ≤ realized + T →
+   realized ≤ predicted + E → expected ≤ predicted + 2 * E + T
+positive expected actual predicted realized E T edges calibration votes = omega
+
+-- On a mask q, sum of positive errors is A, negative errors B.
+pub absolute : (A B cost pred err : ℕ) →
+  cost + B ≡ pred + A → A ≤ err → pred ≤ cost + err →
+  A + B ≤ 3 * err
+absolute A B cost pred err split positive side = omega
+
+pub finish : (H k mass r R scoreCost err gap : ℕ) →
+  k * R + scoreCost ≤ k * H * mass + err →
+  k * H * mass ≤ k * H * r + scoreCost + gap →
+  k * R ≤ k * H * r + gap + err
+finish H k mass r R scoreCost err gap calibration proposed = omega
+
+-- Digit range. The inputs i,j,h denote low digits in {0,1}.
+pub ternary : (a b c i j h : ℕ) → i ≤ 1 → j ≤ 1 → h ≤ 1 →
+   3 * a + i + (3 * c + h) ≡ 2 * (3 * b + j) →
+   (a + c ≡ 2 * b) × (i ≡ j) × (h ≡ j)
+ternary a b c i j h l m r e = (omega, omega, omega)
+
+-- Signed digits in {-1,0,1} are shifted by one.
+pub coverDigit : (d : ℕ) → d < 4 →
+   (x : ℕ) × (y : ℕ) × ((x ≤ 1) × (y ≤ 1) × (2 * x + 1 ≡ y + d))
+coverDigit d low = (d / 2, (d + 1) % 2, (omega, omega, omega))
+
+-- Concatenating a low and a high part, with a guard interval.
+pub guard : (base l x y z i j h : ℕ) → 2 * l < base →
+   i ≤ l → j ≤ l → h ≤ l →
+   base * x + i + (base * z + h) ≡ 2 * (base * y + j) →
+   (x + z ≡ 2 * y) × (i + h ≡ 2 * j)
+guard base l x y z i j h big a b c e =
+   let left : x + z + 1 ≤ 2 * y → 1 ≤ 0 = λ p. omega (mul-le-mul_right base p)
+   in let right : 2 * y + 1 ≤ x + z → 1 ≤ 0 = λ p. omega (mul-le-mul_right base p)
+   in let eq : x + z ≡ 2 * y = grind (left, right)
+   in (eq, omega (ap (λ v. base * v) eq))
+
+-- If two selected classes could complete residue zero, at least one
+-- of these three congruences would hold. Use the corresponding exclusion.
+pub noHole : (q x y z : ℕ) → z % q ≡ 0 →
+  ((x + y) % q ≡ 0 → 1 ≤ 0) →
+  (x % q ≡ (2 * y) % q → 1 ≤ 0) →
+  (y % q ≡ (2 * x) % q → 1 ≤ 0) →
+  (x + y ≡ 2 * z → 1 ≤ 0) × (x + z ≡ 2 * y → 1 ≤ 0) × (y + z ≡ 2 * x → 1 ≤ 0)
+noHole q x y z hz a b c =
+   let u : (2 * z) % q ≡ 0 = grind (mul-mod-mod 2 z q, zero-mod q)
+   in let l : (x + z) % q ≡ x % q = grind (add-mod-mod x z q)
+   in let r : (y + z) % q ≡ y % q = grind (add-mod-mod y z q)
+   in (λ h. a (grind (u)), λ h. b (grind (l)), λ h. c (grind (r)))
+
+-- The three tests for the pair t+d,t+2d, after setting y=t+2d.
+pub endpoint : (t d x y : ℕ) → x ≡ t + d → y ≡ t + 2 * d →
+   (t + y ≡ 2 * x) × (x + y ≡ 2 * t + 3 * d) × (2 * y ≡ x + (t + 3 * d))
+endpoint t d x y a b = (omega, omega, omega)
+
+-- If a band of sites is still present, many old APs are forced.
+pub intervalCount : (n j removed cost : ℕ) →
+   4 * j ≤ n → j * (n - 2 * j) ≤ cost + 3 * j * removed →
+   j * n ≤ 2 * cost + 6 * j * removed
+intervalCount n j removed cost span count =
+  let e : n ≤ 2 * (n - 2 * j) = omega
+  in omega (mul-le-mul_right j e)
+
+-- Conditional on fixed prices, balance an encoded set against the
+-- true optimizer. Prices have been cleared to a common denominator.
+pub pointCost : (q d w eps : ℕ) →
+  d ≤ q + eps → q ≤ d + eps →
+  (w * d ≤ w * q + w * eps) × (w * q ≤ w * d + w * eps)
+pointCost q d w eps up down =
+   (omega (mul-le-mul_right w up), omega (mul-le-mul_right w down))
+
+-- Two balanced ternary digits. Input (-1,e), output (2,e-1).
+-- Store e itself and shift both pairs by (1,1).
+pub carry : (e : ℕ) → e ≤ 1 →
+  (3 * (e + 1) ≡ 3 + 3 * e) × (e + 1 < 4) × (e < e + 1)
+carry e small = (omega, omega, omega)
+
+-- A family of candidate ordered pairs at a fixed endpoint has
+-- at most one candidate in each role through any given vertex.
+pub roles : (a b c d : ℕ) → 2 * a + d ≡ 2 * c + b →
+   (a ≡ c → b ≡ d) × (b ≡ d → a ≡ c)
+roles a b c d eq = (λ h. omega, λ h. omega)
+
+-- At most three candidates are lost per matched pair.
+pub packing : (total used packed : ℕ) → total ≤ used →
+  used ≤ 3 * packed → total ≤ 3 * packed
+packing total used packed h t = omega
+
+-- Modular projection and the case of a repeated residue.
+pub projection : (q x y z : ℕ) → x + z ≡ 2 * y →
+   (x % q + z % q) % q ≡ (2 * (y % q)) % q
+projection q x y z eq =
+  grind (add-mod-mod x z q, add-mod-mod (z % q) x q, mul-mod-mod 2 y q)
+
+-- First two terms of the union inequality on a finite space.
+pub pairLoss : (hits : ℕ) →
+    2 * hits ≤ 2 + hits * (hits - 1)
+pairLoss hits =
+  let big : 2 ≤ hits → 2 * hits ≤ 2 + hits * (hits - 1) = λ h.
+    let s : 2 * (hits - 1) ≤ hits * (hits - 1) = mul-le-mul_right (hits - 1) h
+    in omega
+  in grind (big)
+
+-- Conditional on the geometric events, A of B candidates survive
+-- in expectation and pair overlaps are at most half the first sum.
+pub success : (hit overlap first count unit lowerBound : ℕ) →
+   first ≤ hit + overlap → 2 * overlap ≤ first →
+   count * unit ≤ first → lowerBound ≤ count * unit →
+   lowerBound ≤ 2 * hit
+success hit overlap first count unit lowerBound raw overlapSmall each low = omega
+
+-- Comparison between a representative sample, the optimizer,
+-- its retained subset and the decoded mass, after clearing units.
+pub sample : (actual s origin retained decoded a b c : ℕ) →
+  actual ≤ s * origin + a → s * origin ≤ actual + a →
+  origin ≤ retained + b → retained ≤ origin →
+  retained ≤ decoded + c → decoded ≤ retained + c →
+  (actual ≤ s * decoded + a + s * (b + c)) ×
+  (s * decoded ≤ actual + a + s * (b + c))
+sample actual s origin retained decoded a b c up down miss sub hi lo =
+  (omega (mul-le-mul_right s miss, mul-le-mul_right s hi),
+   omega (mul-le-mul_right s sub, mul-le-mul_right s lo))
+
+-- An exact comparison allowing a small forced part of the prediction.
+pub forced : (k H holes seeds q : ℕ) →
+    2 ≤ k → q ≤ 2 * H * seeds →
+    k * H * holes + q ≤ k * H * (holes + seeds)
+forced k H holes seeds q h lim = omega (mul-le-mul_right (H * seeds) h)
+
+-- Pair estimator in cleared units. c is the score in the same
+-- units as m, t the multiplier k*lambda, p the sample rate.
+pub pairEstimate : (m c p t size hits a b : ℕ) →
+  p * m ≤ size + a → size ≤ p * m + a →
+  t * p * m ≤ t * p * c + hits + b →
+  t * p * c + hits ≤ t * p * m + b →
+  (t * size ≤ t * p * c + hits + t * a + b) ×
+  (t * p * c + hits ≤ t * size + t * a + b)
+pairEstimate m c p t size hits a b up down under over =
+   (omega (mul-le-mul_right t down), omega (mul-le-mul_right t up))
+
+pub excess : (r c p t size hits err gap : ℕ) →
+   t * p * c + hits ≤ t * size + err →
+   t * p * r + gap + err ≤ t * p * c →
+   t * p * r + hits + gap ≤ t * size
+excess r c p t size hits err gap estimator slack = omega
+
+-- Conditioning on a raw witness, losses at its test vertex
+-- are charged separately from losses within the witness.
+pub pairWitness : (raw hit overlap damaged deleted budget : ℕ) →
+  raw ≤ hit + overlap + damaged + deleted →
+  overlap ≤ budget → damaged ≤ budget → deleted ≤ budget →
+  raw ≤ hit + 3 * budget
+pairWitness raw hit overlap damaged deleted budget union coll touch erase = omega

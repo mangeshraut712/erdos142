@@ -1,0 +1,353 @@
+from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌*◌, ◌<◌, ◌≤◌, ◌-◌, ◌%◌, ◌/◌
+from std.Path use ap, ◌≡◌
+from native.Nat use mul-le-mul_right
+
+abbrev pub S : ℕ → (ℕ → ℕ) → ℕ
+S zero f = 0
+S (suc n) f = S n f + f n
+
+pub mono : (n : ℕ) (f g : ℕ → ℕ) → ((i : ℕ) → i < n → f i ≤ g i) →
+  S n f ≤ S n g
+mono zero f g h = omega
+mono (suc n) f g h = omega (h n omega, mono n f g (λ i e. h i omega))
+
+pub add : (n : ℕ) (f g : ℕ → ℕ) →
+  S n (λ i. f i + g i) ≡ S n f + S n g
+add zero f g = omega
+add (suc n) f g = omega (add n f g)
+
+pub scale : (n t : ℕ) (f : ℕ → ℕ) →
+  S n (λ i. t * f i) ≡ t * S n f
+scale zero t f = omega
+scale (suc n) t f = omega (scale n t f)
+
+pub constant : (n t : ℕ) → S n (λ i. t) ≡ n * t
+constant zero t = omega
+constant (suc n) t = omega (constant n t)
+
+pub swap : (n m : ℕ) (f : ℕ → ℕ → ℕ) →
+  S n (λ i. S m (f i)) ≡ S m (λ j. S n (λ i. f i j))
+swap zero m f = omega (constant m 0)
+swap (suc n) m f =
+   omega (swap n m f, add m (λ j. S n (λ i. f i j)) (f n))
+
+-- Integer indicator relaxation for the 9 ordinary progressions in [9].
+pub nine : (a b c d e f g h i : ℕ) (z0 z1 z2 z3 z4 z5 z6 z7 z8 : ℕ) →
+   a ≤ 1 → b ≤ 1 → c ≤ 1 → d ≤ 1 → e ≤ 1 → f ≤ 1 → g ≤ 1 → h ≤ 1 → i ≤ 1 →
+   a + b + c + d ≤ 3 + z0 →
+   a + c + e + g ≤ 3 + z1 →
+   b + c + d + e ≤ 3 + z2 →
+   b + d + f + h ≤ 3 + z3 →
+   c + d + e + f ≤ 3 + z4 →
+   c + e + g + i ≤ 3 + z5 →
+   d + e + f + g ≤ 3 + z6 →
+   e + f + g + h ≤ 3 + z7 →
+   f + g + h + i ≤ 3 + z8 →
+  3 * (a + b + c + d + e + f + g + h + i) ≤ 21 + z0 + z1 + z2 + z3 + z4 + z5 + z6 + z7 + z8
+nine a b c d e f g h i z0 z1 z2 z3 z4 z5 z6 z7 z8 h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 = omega
+
+-- Integer indicator relaxation for the 20 ordinary progressions in [10].
+pub ten : (a b c d e f g h i j : ℕ) (z0 z1 z2 z3 z4 z5 z6 z7 z8 z9 z10 z11 z12 z13 z14 z15 z16 z17 z18 z19 : ℕ) →
+   a ≤ 1 → b ≤ 1 → c ≤ 1 → d ≤ 1 → e ≤ 1 → f ≤ 1 → g ≤ 1 → h ≤ 1 → i ≤ 1 → j ≤ 1 →
+   a + b + c ≤ 2 + z0 →
+   a + c + e ≤ 2 + z1 →
+   a + d + g ≤ 2 + z2 →
+   a + e + i ≤ 2 + z3 →
+   b + c + d ≤ 2 + z4 →
+   b + d + f ≤ 2 + z5 →
+   b + e + h ≤ 2 + z6 →
+   b + f + j ≤ 2 + z7 →
+   c + d + e ≤ 2 + z8 →
+   c + e + g ≤ 2 + z9 →
+   c + f + i ≤ 2 + z10 →
+   d + e + f ≤ 2 + z11 →
+   d + f + h ≤ 2 + z12 →
+   d + g + j ≤ 2 + z13 →
+   e + f + g ≤ 2 + z14 →
+   e + g + i ≤ 2 + z15 →
+   f + g + h ≤ 2 + z16 →
+   f + h + j ≤ 2 + z17 →
+   g + h + i ≤ 2 + z18 →
+   h + i + j ≤ 2 + z19 →
+  2 * (a + b + c + d + e + f + g + h + i + j) ≤ 11 + z0 + z1 + z2 + z3 + z4 + z5 + z6 + z7 + z8 + z9 + z10 + z11 + z12 + z13 + z14 + z15 + z16 + z17 + z18 + z19
+ten a b c d e f g h i j z0 z1 z2 z3 z4 z5 z6 z7 z8 z9 z10 z11 z12 z13 z14 z15 z16 z17 z18 z19 h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 = omega
+
+-- The first and last four sites are disjoint edges inside [9] minus 4.
+pub internalNine : (left right : ℕ) →
+    left ≤ 3 → right ≤ 3 → left + right ≤ 6
+internalNine left right a b = omega
+
+-- Exact dependence on the test price numerator n and denominator d.
+pub uniqueNine : (n d : ℕ) → 3 * d < n → n < 6 * d →
+ (7 * n + 3 * d < 8 * n) × (9 * n + 3 * d < 8 * n + 9 * d) ×
+ (8 * n + 3 * d < 8 * n + 4 * d)
+uniqueNine n d lo hi = (omega,omega,omega)
+
+-- The triangle of pair demands, with three private leaves.
+pub triangle : (a b c x y z : ℕ) →
+  1 ≤ a + b + x → 1 ≤ b + c + y → 1 ≤ a + c + z →
+  2 ≤ a + b + c + x + y + z
+triangle a b c x y z u v w = omega
+
+pub half : (p a b c : ℕ) → a + b ≡ p → b + c ≡ p → c + a ≡ p →
+  (2 * a ≡ p) × (2 * b ≡ p) × (2 * c ≡ p)
+half p a b c ab bc ca = (omega,omega,omega)
+
+-- The number of isolated hits in one list cannot exceed its hit sum.
+pub rows : (n m bound : ℕ) (a : ℕ → ℕ → ℕ) →
+  ((i j : ℕ) → i < n → j < m → a i j ≤ bound) →
+   S n (λ i. S m (a i)) ≤ n * (m * bound)
+rows n m bound a h =
+   let q : (i : ℕ) → i < n → S m (a i) ≤ m * bound =
+      λ i p. omega (mono m (a i) (λ j. bound) (λ j r. h i j p r), constant m bound)
+   in omega (mono n (λ i. S m (a i)) (λ i. m * bound) q, constant n (m * bound))
+
+-- If an edge has an isolated hit for the indicated endpoint, a free
+-- complement must delete its endpoint or a member of the shown link.
+pub hit : (endpoint kept link absent h : ℕ) →
+   endpoint + kept ≡ 1 → link + absent ≡ h →
+   kept + link ≤ h → 1 ≤ endpoint + absent
+hit endpoint kept link absent h a b d = omega
+
+-- The list has an exact count after grouping all repeated reports.
+pub group : (p v : ℕ) (report : ℕ → ℕ → ℕ) →
+  ((x : ℕ) → x < v → S p (λ i. report i x) ≡ 1) →
+  S p (λ i. S v (report i)) ≡ v
+group p v report unique =
+   let f : ℕ → ℕ = λ x. S p (λ i. report i x)
+   in let up : S v f ≤ S v (λ j. 1) =
+      mono v f (λ j. 1) (λ x q. omega (unique x q))
+   in let dn : S v (λ j. 1) ≤ S v f =
+      mono v (λ j. 1) f (λ x q. omega (unique x q))
+   in omega (swap p v report, constant v 1)
+
+-- Union bounds in a single direction of a geometric construction.
+pub expose : (dep extra erased cost D : ℕ) →
+   dep ≤ D → extra ≤ D → erased ≤ D → cost ≤ dep + extra + erased →
+   cost ≤ 3 * D
+expose dep extra erased cost D a b c u = omega
+
+-- Product bound used in the conditional avoidance induction.
+pub localProduct : (n c : ℕ) (w p : ℕ → ℕ) →
+   p 0 ≡ c →
+   ((i : ℕ) → i < n → p i ≤ p (suc i) + w i) →
+   c ≤ p n + S n w
+localProduct zero c w p e h = omega
+localProduct (suc n) c w p e h =
+  omega (localProduct n c w p e (λ i q. h i omega),h n omega)
+
+pub localRatio : (num den weight unit : ℕ) →
+    2 * num ≤ weight → unit ≤ 2 * den →
+    num * unit ≤ weight * den
+localRatio num den weight unit a b =
+    omega (mul-le-mul_right den a, mul-le-mul_right num b)
+
+-- For a fractional deletion vector in integer units the incidence
+-- sum can be read in either order, grouped by edge or by site.
+pub ledger : (m n H unit : ℕ) (a : ℕ → ℕ → ℕ) (y spare over : ℕ → ℕ) →
+   ((i : ℕ) → i < m → S n (a i) ≡ unit + over i) →
+   ((j : ℕ) → j < n → S m (λ i. a i j) + spare j ≡ H * y j) →
+   H * S n y ≡ m * unit + S m over + S n spare
+ledger m n H unit a y spare over row col =
+   let f : ℕ → ℕ = λ j. S m (λ i. a i j)
+   in let e : S m (λ i. S n (a i)) ≡ S m (λ i. unit + over i) =
+     let u = mono m (λ i. S n (a i)) (λ i. unit + over i) (λ i h. omega (row i h))
+     in let v = mono m (λ i. unit + over i) (λ i. S n (a i)) (λ i h. omega (row i h))
+     in omega
+   in let r = mono n (λ j. f j + spare j) (λ j. H * y j) (λ j h. omega (col j h))
+   in let s = mono n (λ j. H * y j) (λ j. f j + spare j) (λ j h. omega (col j h))
+   in omega (swap m n a,add n f spare,scale n H y,add m (λ i. unit) over,constant m unit)
+
+-- If all members except up to two carry less than g units, the two
+-- large members can be topped up before rounding. An absent member
+-- is represented by zero. The decision rule compares opposite tails.
+pub two : (D a b small k g : ℕ) →
+ D ≤ a + b + small → small ≤ k * g → D ≤ a + k * g + b
+two D a b small k g cover low = omega
+
+pub alone : (D a small k g : ℕ) →
+ D ≤ a + small → small ≤ k * g → D ≤ a + k * g
+alone D a small k g cov low = omega
+
+pub threshold : (D left right j : ℕ) →
+    D ≤ left + right → left < j → 1 ≤ j → j ≤ D →
+    D + 1 ≤ j + right
+threshold D left right j cov miss pos inside = omega
+
+-- Each deleted site is selected at most y+k*g times in D draws
+-- outside the exception set. Count the sites inside that set fully.
+pub average : (n k g D : ℕ) (a : ℕ → ℕ → ℕ) (y bad : ℕ → ℕ) →
+  ((i : ℕ) → i < n → S D (a i) ≤ y i + k * g + D * bad i) →
+   S D (λ j. S n (λ i. a i j)) ≤ S n y + n * (k * g) + D * S n bad
+average n k g D a y bad h =
+   let m = mono n (λ i. S D (a i)) (λ i. y i + k * g + D * bad i) h
+   in omega (swap n D a, add n (λ i. y i + k * g) (λ i. D * bad i),
+             add n y (λ i. k * g), constant n (k * g),scale n D bad)
+
+pub best : (D target : ℕ) (cost : ℕ → ℕ) →
+  0 < D → S D cost ≤ target →
+  ((j : ℕ) → j < D → target < D * cost j) → 1 ≤ 0
+best D target cost pos total deny =
+  let low = mono D (λ j. target + 1) (λ j. D * cost j) (λ j h. omega (deny j h))
+  in omega (constant D (target + 1), scale D D cost, mul-le-mul_right D total)
+
+-- X exterior sites. Input y is the sum of deletion numerators.
+pub convert : (H D m r X removed y extra : ℕ) →
+  D * removed ≤ y + extra →
+  m + X ≤ r + removed →
+  H * D * (m + X) ≤ H * D * r + H * (y + extra)
+convert H D m r X removed y extra small free =
+  omega (mul-le-mul_right H small,mul-le-mul_right (H * D) free)
+
+pub gap : (H D m r X e y extra allowance : ℕ) →
+  H * D * (m + X) ≤ H * D * r + H * (y + extra) →
+  H * y ≤ D * e + H * D * X + allowance →
+  H * D * m ≤ H * D * r + D * e + H * extra + allowance
+gap H D m r X e y extra allowance bound cost = omega
+
+-- The integral deficiency identity with arbitrary external gain.
+pub change : (m H rank ext gone e over spare : ℕ) →
+  m + ext ≡ rank + gone →
+  H * gone ≡ e + over + spare →
+  H * m + H * ext ≡ H * rank + e + over + spare
+change m H rank ext gone e over spare size budget =
+  omega (ap (λ x. H * x) size)
+
+-- Pair codegree limits the number of witnesses destroyed by a deletion.
+pub outside : (d H J gone : ℕ) → H ≤ d → d ≤ J * gone → H ≤ J * gone
+outside d H J gone optimizer destroy = omega
+
+-- Conditional lower bounds for the two alternatives.
+pub fork : (gap lp loss odd : ℕ) →
+   gap ≤ lp + loss + odd → 4 * lp ≤ gap → 4 * loss ≤ gap →
+   gap ≤ 2 * odd
+fork gap lp loss odd bound a b = omega
+
+pub heavy : (n g t : ℕ) (y deficient sel : ℕ → ℕ) →
+    ((i : ℕ) → i < n → g * sel i ≤ y i) →
+    ((i : ℕ) → i < n → t * sel i ≤ deficient i) →
+    ((i : ℕ) → i < n → sel i ≤ sel i * sel i) →
+    g * t * S n sel ≤ S n (λ i. y i * deficient i)
+heavy n g t y deficient sel hi slack bit =
+  let one : (i : ℕ) → i < n → g * t * sel i ≤ y i * deficient i = λ i h.
+    omega (mul-le-mul_right (g * t) (bit i h),
+      mul-le-mul_right (t * sel i) (hi i h),mul-le-mul_right (y i) (slack i h))
+  in omega (mono n (λ i. g * t * sel i) (λ i. y i * deficient i) one, scale n (g * t) sel)
+
+-- A short odd cycle costs all its vertices if packed greedily.
+pub cycles : (m num len cut repair : ℕ) →
+    cut ≤ num * len + repair → 4 * repair ≤ m → m ≤ 2 * cut →
+    m ≤ 4 * num * len
+cycles m num len cut repair price small large = omega
+
+-- The digit construction. With base 5 the discrepancy in one
+-- position is at most four. No carry can cross a position.
+pub digit : (A B C a b c : ℕ) →
+   a ≤ 2 → b ≤ 2 → c ≤ 2 →
+   5 * A + a + (5 * B + b) ≡ 2 * (5 * C + c) →
+   (A + B ≡ 2 * C) × (a + b ≡ 2 * c)
+digit A B C a b c u v w h = (omega,omega)
+
+-- Endpoint digits are encoded by 2*bit + flag. The flag indicates 1.
+pub parity : (a b r s z : ℕ) →
+   r ≤ 1 → s ≤ 1 → 2 * a + r + (2 * b + s) ≡ 2 * z → r ≡ s
+parity a b r s z u v e = omega
+
+-- In a clique of four vertices, d deletions leave pairs
+-- that satisfy the linear lower bound used for a clique.
+pub clique : (d pairs : ℕ) →
+   d ≤ 4 →
+   (d ≡ 0 → 6 ≤ pairs) →
+   (d ≡ 1 → 3 ≤ pairs) →
+   (d ≡ 2 → 1 ≤ pairs) →
+   5 ≤ pairs + 2 * d
+clique d pairs bound a b c = grind (a,b,c)
+
+-- F factors use three masks apiece. A removed midpoint destroys at
+-- most H/2 remaining edges across all factors.
+pub factors : (H F U de dm pairs : ℕ) →
+   0 < H → H ≤ 4 * F →
+   5 * F * U ≤ 4 * pairs + 8 * F * de →
+   2 * pairs ≤ H * dm →
+   5 * U ≤ 8 * (de + dm)
+factors H F U de dm pairs pos many cliqueSum killed =
+  let upper : 5 * F * U ≤ 8 * F * (de + dm) =
+    omega (mul-le-mul_right dm many)
+  in let bad : 8 * (de + dm) < 5 * U → 1 ≤ 0 = λ h.
+    let s : 8 * (de + dm) + 1 ≤ 5 * U = omega
+    in omega (mul-le-mul_right F s)
+  in grind (bad)
+
+pub maskBudget : (H used allMasks : ℕ) →
+    used ≤ H → 3 * H < allMasks → 3 * used < allMasks
+maskBudget H used allMasks h b = omega
+
+pub model : (U M rank removed : ℕ) →
+  M ≤ 5 * U → removed + rank ≤ M → 5 * U ≤ 8 * removed →
+  40 * rank + M + 20 * U ≤ 40 * M
+model U M rank removed size score cut = omega
+
+-- Each digit of an integer shifted into [0,4] has the form
+-- a+b-2*c+2 where a,b,c are binary digits.
+pub lift : (z : ℕ) → z ≤ 4 →
+  (a : ℕ) × (b : ℕ) × (c : ℕ) ×
+  ((a ≤ 1) × (b ≤ 1) × (c ≤ 1) × (a + b + 2 ≡ z + 2 * c))
+lift z small = (z / 3, (z + 1) % 3 / 2, (4 - z) / 3, (omega,omega,omega,omega))
+
+-- Shifted discrepancies concatenate without losing the exact equality.
+pub concatenate : (A B C X Y Z a b c x y z : ℕ) →
+    A + B + 2 * Z ≡ X + Y + 2 * C →
+    a + b + 2 * z ≡ x + y + 2 * c →
+   (5 * A + a) + (5 * B + b) + 2 * (5 * Z + z) ≡
+   (5 * X + x) + (5 * Y + y) + 2 * (5 * C + c)
+concatenate A B C X Y Z a b c x y z hi lo = omega
+
+-- Same spacing in three translates, with arbitrary nonnegative centers.
+pub transfer : (p q r h a b c x y z : ℕ) →
+  a + b + 2 * z ≡ x + y + 2 * c →
+  p + h * x + (q + h * y) ≡ 2 * (r + h * z) →
+  p + h * a + (q + h * b) ≡ 2 * (r + h * c)
+transfer p q r h a b c x y z e f = omega (ap (λ i. h * i) e)
+
+pub expansion : (count per r C deficit : ℕ) →
+   count * per ≤ r → C ≤ count * per + deficit → C ≤ r + deficit
+expansion count per r C deficit size mass = omega
+
+-- Discrete form of (39). j indexes D threshold choices. The rows
+-- across j record deletions of one site. Each resulting free set
+-- has at most r sites. All sites are counted in the original optimizer.
+pub rankBound : (m D H r X k g : ℕ) (cost : ℕ → ℕ → ℕ) (y bad : ℕ → ℕ) →
+  0 < D →
+  ((i : ℕ) → i < m → S D (cost i) ≤ y i + k * g + D * bad i) →
+  ((j : ℕ) → j < D → m + X ≤ r + S m (λ i. cost i j)) →
+  H * D * m + D * H * X ≤
+    H * D * r + H * S m y + H * m * k * g + H * D * S m bad
+rankBound m D H r X k g cost y bad positive rowsBound cap =
+  let per = mono D (λ j. m + X) (λ j. r + S m (λ i. cost i j)) cap
+  in let total : D * (m + X) ≤ D * r + S m y + m * (k * g) + D * S m bad =
+    omega (constant D (m + X),add D (λ j. r) (λ j. S m (λ i. cost i j)),
+       constant D r,average m k g D cost y bad rowsBound)
+  in omega (mul-le-mul_right H total)
+
+-- In the removal process, the residual matching covers all remaining
+-- edges by its endpoints. Score units are multiplied by H*D.
+pub residual : (H D m r s e removed lost t k v : ℕ) →
+  m ≡ s + removed → lost ≤ e →
+  D * H * removed ≤ D * lost + t * H * removed →
+  s ≤ r + k * v →
+  D * H * m + D * (e - lost) ≤
+    D * H * r + D * e + t * H * removed + D * H * k * v
+residual H D m r s e removed lost t k v split sub charge endpoint =
+  let rest : (e - lost) + lost ≡ e = omega
+  in omega (ap (λ x. D * H * x) split,ap (λ x. D * x) rest,
+          mul-le-mul_right (D * H) endpoint)
+
+pub residualCover : (H D y e t v : ℕ) →
+   v ≤ y → D * e + t * H * y ≤ D * H * y →
+   D * e + t * H * v ≤ D * H * y
+residualCover H D y e t v packing deficit = omega (mul-le-mul_right (t * H) packing)
+
+pub residualExcess : (H D m k v a g : ℕ) →
+  H * m * a ≤ g → g ≤ H * m * a / 2 + D * H * k * v →
+  H * m * a ≤ 2 * D * H * k * v
+residualExcess H D m k v a g loss cost = omega

@@ -1,0 +1,224 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\Lw}{\mathcal L}
+\begin{document}
+\begin{center}
+{\Large Simultaneous restrictions at the prime-weight cutoff}\\[4pt]
+Private proof for review $\cdot$ joint17 $\cdot$ conditional rigidity
+\end{center}
+Fix $k\ge3$, $f=(k-1)/k$, $X=\log N$ and
+$H=2^k\lceil\log_2(2N)\rceil^{4(k-1)}$. On $[N]=\{0,\ldots,N-1\}$
+count increasing $k$-term progressions once. Let $B$ maximize
+$C=|B|-e(B)/H$ with smallest size $m$, put $e=e(B)$,
+$z=e/(Hm)$ and write $r(n)$ for the largest free size on $[n]$.
+Then every degree is below $H$ by deletion, $z\le1/k$ and $C=m(1-z)$.
+
+Extend $r$ by linear interpolation including $r(0)=0$. For real
+$1\le q\le N$ put
+\[
+ R(q)=q r(N/q),\qquad v(q)=R(q)/m.
+\]
+At integral $q$ this is exactly the sum of the free ranks in the
+$q$ residue classes, using both rounded lengths. Thus for $e_q$ edges
+with step divisible by $q$,
+$e_q\ge(m-R(q))_+$ by one deletion per internal edge. Also
+$v(q)/q$ is nonincreasing. Write $\Lw(S)=\sum_{p\in S}\log p$ for primes.
+
+\paragraph{Hypothesis throughout.}
+Fix $f<\rho<1$ with $\lambda=(\rho^2-f^2)/(1-f^2)>(k-1)/(2k-1)$.
+Suppose along a sequence tending to infinity there are prime families
+$\Pp\subseteq[2,N]$ with
+\[
+ W=\Lw(\Pp),\quad W/(HX)\to\lambda/\rho,\qquad
+ \overline R=W^{-1}\sum_{\Pp}R(p)\log p\le(\rho+o(1))C.
+\]
+This is the limiting case of the exclusion in bridge17. No existence
+is assumed elsewhere. Set $T=W/\rho$. We prove
+\[
+ z\to z_*=\frac{\rho^2-f^2}{2\rho^2},\qquad
+ v(tT)\to\max(f,t)\quad(0<t\le1),\qquad
+ \inf_{T\le q\le N}v(q)\ge1-o(1). \tag{1}
+\]
+Convergence is uniform on compact subsets of $(0,1]$.
+In particular the actual shorter density $r(n)/n$ for $N/n\ge T$
+must be at least $(1-o(1))m/N$, exceeding $C/N$ by a fixed factor.
+The profile also forbids two such sequences whose lengths have a
+fixed limiting ratio strictly between one and infinity, for the same
+$k,\rho$. These statements leave open isolated exceptions and families
+of smaller weight.
+\newpage
+\section*{The equality argument}
+We use the inequalities on pages 1--3 of bridge17 (source pinned in
+the manifest). For clarity, their inputs are $e_p$, the number $\ell_p$
+remaining after removing internal degrees at least $D\to\infty$,
+and $u_p=\ell_p/m$. For any fixed $a$ near $\rho$ put
+$L=(a^2-f^2)/(1-f^2)$. The two bounds on $v(p)$, up to errors
+$\epsilon_p=ke_p/(Dm)$, are $1-u_p$ and $f+L(1/k-u_p)$.
+They follow respectively by deletion and the priority bound in that
+proof. Their total weighted error divided by $W$ is $o(1)$ since
+$\sum_p e_p\log p\le Xe$ by factoring each step.
+
+Here are the precise distributional facts used. Put
+$G(s)=\Lw\{p\in\Pp:v(p)\le s\}/W$ and
+$K=\max(1,\max_{f\le s\le1}G(s)/s)$. Inside $\Pp$, averaging
+$v(p)+Lu_p$ gives at least
+\[
+ (1-L)f+L+(1-L)\int_f^1(1-G(s))\,ds-o(1).
+\]
+The integral exceeds or equals $(1-Kf)^2/(2K)$ by $G(s)\le Ks$.
+Outside $\Pp$ the sum of $(1-v(p))_+\log p$ divided by $W$ is
+at least $(K-1)^2/(2K)-o(1)$. Indeed if $K>1$ take the maximizing
+$s$ and largest qualifying $p$. Then $p\ge(Ks-o(1))W$ by the prime
+number theorem. For $1/K\le u\le1$ primes in $(p,pu/s]$ have
+$v\le u$ and weight at least $(K(u-s)-o(1))W$, by the same theorem
+uniformly for bounded ratios (take the positive part before using
+the lower bound on $p$). Here $p\le R(p)\le sm\le sN$.
+Subtract at most $(1-Ks)W$ for family primes and integrate in $u$.
+
+Adding with coefficient $L$ and using the divisor budget yields
+\[
+ \rho(1-z)+ L z HX/W+o(1)\ge (1/K+Ka^2)/2\ge a.
+\]
+At $a=\rho$ equality holds in the limit, forcing $K\to1/\rho$.
+For any subsequential limit $z_0$ the function
+$\rho(1-z_0)+Lz_0\rho/\lambda-a$ has an interior minimum zero
+at $a=\rho$. Differentiation gives $z_0=z_*$.
+Since $1-\lambda>0$, the integral bound must be tight up to $o(1)$.
+Monotonicity of $G$ then implies $G(s)\to s/\rho$ at every
+$f<s<\rho$ (a fixed shortfall persists on a left interval).
+Taking $s$ down to $f$ sufficiently slowly gives $s_N\to f$ and
+$G(s_N)\to f/\rho$ by a diagonal choice.
+\newpage
+\section*{Where the divisor budget goes}
+Let $A=\{p\in\Pp:v(p)\le s_N\}$ and $b=\max A/T$, meaning
+$b=(\max A)/T$. Then $\Lw(A)/T\to f$ and $b\ge f-o(1)$.
+Above $bT$ monotonicity gives $v(p)\le s_N p/(bT)$. Charge just
+$A$ and $(bT,bT/s_N]$, whose right endpoint is at most $N$.
+The prime number theorem by partial summation yields
+\[
+ \frac{1-f^2}{2}+o(1)=\frac{Xe}{mT}
+ \ge \frac{\sum_p e_p\log p}{mT}
+ \ge f(1-f)+o(1)+b\left(\frac{(1-s_N)^2}{2s_N}+o(1)\right).
+\]
+The last error inside parentheses tends to zero even for unbounded
+$b$, since the prime sum is scaled by $bT\to\infty$ over bounded ratios.
+Thus $b$ is bounded and $b\to f$ by equality at $b=f$.
+Consequently $A$ misses only $o(T)$ weight below $fT$.
+For $p$ prime define
+\[
+ w_p=(1-\max(f,p/T))_+,\qquad
+ \sum_{p\le N}|e_p/m-w_p|\log p=o(T). \tag{2}
+\]
+Indeed the lower charges $1-s_N$ on $A$, $(1-s_N p/(bT))_+$
+above $bT$ and zero elsewhere differ from $w_p$ by $o(T)$ in
+weighted absolute sum. The total remaining nonnegative slack is $o(T)$.
+
+For $t$ bounded away from zero up to $f$, a prime of $A$ lies just
+below $tT$ within $o(T)$ uniformly (every fixed relative window has
+positive limiting weight). Monotonicity of $v(q)/q$ gives the upper
+bound $f+o(1)$, and using a prime just below $fT$ gives $t+o(1)$
+up to $t=1$. If $v(tT)$ falls below $\min(1,\max(f,t))$ by fixed
+$\epsilon>0$ anywhere with $t$ bounded away from zero, the same
+shortfall of at least $\epsilon/2$ persists up to $(1+\epsilon/2)tT$
+by monotonicity of the ratio. This endpoint is at most $N$ because
+$q\le R(q)$ and $v(tT)\le1-\epsilon$. The primes in this right
+window contradict (2) by $e_p/m\ge1-v(p)$. This proves (1).
+
+Suppose two sequences have $N'/N\to d>1$ finite. Then $T'/T\to1$.
+At $n=\lfloor N/(tT)\rfloor$ we have $N/(nT)\to t$ and $N^\prime/(nT^\prime)\to dt$. For $0<t<f/d$, (1) forces
+$(m'/N')/(m/N)\to1$ by evaluating the same $r(n)/n$ twice.
+Taking $f/d<t<\min(f,1/d)$ instead gives distinct limits $f$ and
+$dt$ for that density in the same units, a contradiction.
+\newpage
+\section*{Simultaneous matching and survival}
+For a prime $p$ set $s_p=e_p+R(p)-m\ge0$. In the graph of internal
+edges choose a maximal collection of pairs of intersecting edges,
+without reusing any edge. If there are $a$ pairs, deleting one common
+site per pair and one site per unpaired edge costs at most $e_p-a$,
+so $a\le s_p$. Deleting just the common sites leaves a matching.
+It destroys at most $2s_p$ edges, since the residual count is at
+least $m-R(p)-a$. A subsequent deletion of $l$ sites destroys
+at most $l$ further matching edges.
+
+Fix $0<\alpha<f$ and $D>1$. Draw primes independently by log weight
+in each of $[\alpha T,T]$ and $(T,DT]$. By (1)--(2) the mean of
+$s_p/m$ in the first band and of $e_p/m$ in the second tend to zero.
+For any sufficiently slowly growing number $j\to\infty$ of draws per
+band, with probability tending to one all are distinct and the sum
+of these errors is $o(1)$ (use Markov and $j^2\log T/T=o(1)$).
+Use the preceding matching deletions in the first band and delete one
+site per internal edge in the second, taking a single union $Z$.
+Thus $|Z|=o(m)$ and $B\setminus Z$ simultaneously has matchings
+of sizes $mw_p+o(m)$ for every first-band draw and no internal edge
+for any second-band draw. For the size claim also include
+$|e_p/m-w_p|$ in the sampled errors using (2). The score remains
+$C-o(m)$ by deletion and maximality.
+
+Fix a deterministic deletion rule for every sample. Since
+$|Z|\le m$ and $|Z|/m\to0$ in probability, $\mathbb E|Z|=o(m)$.
+Thus outside $o(m)$ exceptional sites, each site has deletion probability
+$o(1)$ uniformly (use a threshold tending to zero sufficiently slowly).
+For any one nonempty family of edges avoiding those sites, prescribed
+before sampling, the expected fraction touched by either band's
+deletions is $o(1)$ by a union bound over their $k$ sites.
+This is not a simultaneous guarantee over all possible families.
+
+There is such a family of disjoint edges of one step. Only $o(e)$
+edges meet exceptional sites since $\Delta<H$ and $z_*>0$.
+The budget equality and (2) imply that all but $o(e)$ original edges
+carry at least $(1-o(1))X$ in distinct prime log divisors up to $T$,
+by averaging the nonnegative shortfall from $X$.
+Greedy selection leaves $\gg m$ disjoint such edges.
+For $a=4(k-1)+1$ and $0<u<1/a$, the possible steps number at most
+$N^{1-u+o(1)}\prod_{p\le T}(1+p^{u-1})=N^{1-u+o(1)}$
+by counting multiples of squarefree products, since $T=O(X^a)$
+and the log product is $O(T^u)=o(X)$.
+Since $m\ge r(N)=N^{1-o(1)}$ by the elementary digit construction,
+one step occurs on at least $N^\gamma$ disjoint edges for
+each fixed $0<\gamma<1/a$ eventually. A $1-o(1)$ fraction of that
+chosen family survives with probability tending to one.
+
+\newpage
+\section*{An induced matching test at every length in a band}
+Write $C_2(n)=\max_{U\subseteq[n]}(|U|-e(U)/2)$.
+A smallest maximizer has maximum degree at most one by deletion.
+With $s$ disjoint edges and $i$ isolates its score is
+$(k-1/2)s+i$, while $r(n)\ge(k-1)s+i$ by deletion. Therefore
+\[
+ C_2(n)\le A r(n)- (A-1)i,\qquad A=1+1/(2(k-1)).
+\]
+We claim that (1)--(2) force $C_2(n)/r(n)\to A$ uniformly for
+$\alpha\le N/(nT)\le f$ for every fixed $0<\alpha<f$.
+
+Indeed put $q=N/n$. Take a prime just above $q$ with
+$p/q=1+o(1)$ and $e_p/m=1/k+o(1)$. This is possible uniformly by
+(2) and the prime number theorem, first using windows of any fixed
+small relative width and then letting the width go to zero slowly.
+Here $w_p=1/k+o(1)$ even at the upper endpoint by continuity.
+All $p$ classes have length at most $n$ since $\lceil N/p\rceil\le n$.
+Their summed scores yield
+\[
+ p C_2(n)\ge m-e_p/2,\qquad p r(n)=(p/q)m v(q)=(f+o(1))m.
+\]
+The ratio gives the asserted lower bound. In every smallest maximizer
+$i=o(r(n))$ and $s=(1+o(1))r(n)/(k-1)$. In particular $[n]$
+must contain an induced matching of this many edges after omitting
+isolates. A uniform fixed-factor improvement on this matching bound
+at even one selected length per band would contradict saturation.
+
+\paragraph{A finite exchange obstruction.}
+For $N=8$, $k=3$ and denominator five, maximizing $5|B|-e(B)$
+gives exactly two maximizers, $[8]\setminus\{4\}$ and its reflection,
+both of score 29 by enumeration. In the first, delete 3. All internal
+edges for both 2 and 3 disappear, while $(0,1,2)$ and $(5,6,7)$
+remain. The reduced score is 28. Inserting 3 back improves it,
+yet no exchange improves the original maximum.
+More generally if a move on $B\setminus Z$ deletes $S$ and adds
+$Y$ outside $B$, its gain in integral score drops on restoration of
+$Z$ by the change in the number of edges touching $Z$. Ignoring
+that term can invalidate a proposed improvement. This finite example
+does not test the limiting hypotheses. The saturation case at one
+isolated sequence and the other weight regimes remain open.
+\end{document}

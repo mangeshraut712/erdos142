@@ -1,0 +1,89 @@
+src/Lib.antt: 0 declaration(s) admitted, 0 rejected, 0 with holes
+src/Price.antt: 56 declaration(s) admitted, 0 rejected, 0 with holes
+antt-project.json: library `erdos`: 2 module(s), 56 declaration(s) admitted, 0 not, with 17 module(s) of its dependencies (17 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 582 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 2 module(s), 56 declaration(s) admitted, 0 not, in 0.92 s
+src/Price.antt: note: this answer rests on 1 native extension(s) enabled (--allow-native-ext, or the project file) (`antt report` has more, under `trust`)
+src/Price.antt: note: a native extension is enabled, and `antt check` uses none in a core file: this print may not check by itself
+kernel: new
+checked: 1240 items
+native extensions enabled: nat; items that took an answer from native code: 192
+passed
+support d * (x ^ suc n) ≤ => d * (x ^ suc n) + 1 ≤ exit 1 src/Price.antt:15:5: TacticRefused: in `support`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at 0 for every atom. These values may be no real counterexample: `omega` takes
+young (n + 1) * x => (n + 2) * x exit 1 src/Price.antt:29:18: TacticRefused: in `young`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `x` = 1, `(0 + 2) * x * z ^ 0` = 2, `x ^ 1` = 1, `x * z ^ 0` = 1, `x ^ 0 * x
+converse (z ^ n) * y * => (z ^ n) * y * 2 * exit 1 src/Price.antt:49:5: TacticRefused: in `converse`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `z ^ n * y * 2 * (j + (n + 1) * d)` = 2, `z ^ n * (y * m + n * d * z)` = 1
+separation D ≤ v => D + 1 ≤ v exit 1 src/Price.antt:59:8: NoProofFound: in `separation`: change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow.
+  The hypotheses hold, and the goal fails, where it
+endpoint (j - r) * y ≤ => (j - r) * y + 1 ≤ exit 1 src/Price.antt:77:7: TacticRefused: in `endpoint`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `j` = 1, `j - r` = 1, `m` = 1, `m - r` = 1, `D * d` = 1, and 0 for every o
+endpointPower a * y ≤ => a * y ≤ 2 * exit 1 src/Price.antt:96:9: TacticRefused: in `endpointPower`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `y ^ D` = 1, `y ^ D * (e * a ^ D)` = 1, `(a * y) ^ D * e` = 1, `(2 *
+binom2 + n * x * x => + 0 * x * x exit 1 src/Price.antt:111:8: TacticRefused: in `binom2`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `suc n * suc n` = 1, `(2 * t * t + 2 * suc n * t * x + suc n * suc n * x *
+insertion 2 * D * d * s => 1 * D * d * s exit 1 src/Price.antt:129:8: TacticRefused: in `insertion`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `D` = 1, `d` = 1, `D * d` = 1, `(D * d) ^ D` = 1, `D * d * (D * d) ^ D`
+tripleMean 27 * a => 28 * a exit 1 src/Price.antt:146:7: TacticRefused: in `tripleMean`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `28 * a * b * c` = 28, `z * z * z` = 27, `2 * a * b * (a + b + 7 * c)`
+chord 19 * t => 18 * t exit 1 src/Price.antt:156:7: TacticRefused: in `chord`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `z * z * z` = 19, `18 * t * t * rem` = 18, `z * (z * z + 2 * z * t + 4 * t *
+survival 19 * t => 18 * t exit 1 src/Price.antt:164:7: TacticRefused: in `survival`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `27 * a * b * c` = 27, `8 * t * t * t` = 8, `18 * t * t * rem` = 18, `(a
+chordCost qnum * E ≤ => qnum * E ≤ 1 + exit 1 src/Price.antt:175:59: TacticRefused: in `chordCost`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `qden * t * L` = 1, `qden * (t * L + e)` = 1, `qnum * E` = 1, and 0 for
+slope D * G ≤ => D * G ≤ 2 * exit 1 src/Price.antt:183:7: TacticRefused: in `slope`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `A` = 1, `A * (D * P)` = 2, `A * C` = 1, `D * (P * A)` = 2, `D * (C * G)` =
+forcedOutside y ≤ charge => y ≤ 1 + charge exit 1 src/Price.antt:191:5: TacticRefused: in `forcedOutside`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `m` = 1, `k` = 1, `y * k` = 1, `(1 + charge + d + x) * k` = 1, `k *
+largeSurplus 4 * d * s => 3 * d * s exit 1 src/Price.antt:200:8: TacticRefused: in `largeSurplus`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `D` = 2, `D * (x * x)` = 4, `D * (3 * d * s)` = 3, `D - 1` = 1, `2 *
+aggregate T * S n y ≤ => T * S n y + 1 ≤ exit 1 src/Price.antt:213:28: TacticRefused: in `aggregate`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `T` = 0, `W` = 0. It read 0 hypotheses about numbers. It passed over 3
+lift 15 * m * P => 16 * m * P exit 1 src/Price.antt:221:5: TacticRefused: in `lift`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `16 * m * P` = 36128, `14 * N * remaining` = 35336, `8 * P * (15 * m)` = 2709
+wraps 3 * v * m => 4 * v * m exit 1 src/Price.antt:230:6: TacticRefused: in `wraps`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `N` = 1, `N * (4 * v * m * A)` = 16, `N * (4 * D * w * B + 4 * v * m * B)` =
+wrapPacking P ≤ Q * cap => P ≤ 2 * Q * cap exit 1 src/Price.antt:243:12: TacticRefused: in `wrapPacking`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `P * m` = 33, `k` = 1, `32 * Q * k * num` = 32, `2 * Q * cap * m` = 3
+part g * (y ^ suc n) ≡ => g * (y ^ suc n) ≡ 2 * exit 1 src/Price.antt:258:8: TacticRefused: in `part`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `z ^ n * (y * (i + w * (n + 1) * d))` = 2, `z` = 1, `z ^ n * (y * w * m + w *
+anchor e * (y ^ suc n) ≤ => e * (y ^ suc n) ≤ 2 * exit 1 src/Price.antt:269:6: TacticRefused: in `anchor`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `x` = 1, `x ^ n * ((n + 1) * e * y + e * x)` = 2, `x ^ n * ((n + 1) * e * x
+remainder s ≤ b => s ≤ 2 * b exit 1 src/Price.antt:280:4: TacticRefused: in `remainder`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `f * f` = 2, `b * f` = 1, `s * s` = 2, `2 * b * s` = 2, `f * (b * q + s)
+strideSum f ≤ hits i => f ≤ 1 + hits i exit 1 src/Price.antt:289:5: TacticRefused: in `strideSum`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `f` = 1, `2 * suc q * f` = 2, and 0 for every other atom. These values m
+squareBound 2 * b ≤ => 1 * b ≤ exit 1 src/Price.antt:294:34: TacticRefused: in `squareBound`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `f * f` = 1, `1 * b * f` = 1, `b * f` = 1, and 0 for every other atom
+smallBound 1 ≤ g => 0 ≤ g exit 1 src/Price.antt:299:4: TacticRefused: in `smallBound`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `f * f` = 1, `4 * b * b` = 4, `2 * b * f` = 2, `f * b` = 1, `2 * b * b`
+sameSide 2 * R ≤ 3 * V => 2 * R ≤ 4 * V exit 1 src/Price.antt:308:5: TacticRefused: in `sameSide`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `2 * T * R` = 4, `3 * M * (U + V)` = 3, `T * R` = 2, `M * R` = 2, `2 * R
+oneOver 2 * M ≤ => 1 * M ≤ exit 1 src/Price.antt:313:22: TacticRefused: in `oneOver`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `M` = 2, `U` = 1, `V` = 0. It read 1 hypothesis about numbers. A fact tha
+twoOver 2 * M ≤ => 1 * M ≤ exit 1 src/Price.antt:318:28: TacticRefused: in `twoOver`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `M` = 2, `V` = 1, `U` = 1. It read 2 hypotheses about numbers. A fact tha
+bothLow 2 * M ≤ => 1 * M ≤ exit 1 src/Price.antt:323:28: TacticRefused: in `bothLow`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `M` = 1, `U` = 0, `V` = 1, `T` = 0. It read 2 hypotheses about numbers. A
+bothHigh 2 * M ≤ => 1 * M ≤ exit 1 src/Price.antt:328:29: TacticRefused: in `bothHigh`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `M` = 1, `U` = 0, `V` = 1. It read 2 hypotheses about numbers. A fact th
+diagonal T ≤ M => T ≤ 2 * M exit 1 src/Price.antt:333:5: TacticRefused: in `diagonal`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `2 * T * T` = 4, `3 * M * U` = 3, `T * T` = 2, `2 * M * T` = 2, `2 * T *
+sumPairs 2 * Z ≤ => 1 * Z ≤ exit 1 src/Price.antt:344:9: TacticRefused: in `sumPairs`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `M` = 1, `3 * M * (2 * M * O + W)` = 6, `2 * X * Y` = 6, `Y * Y` = 6, `3
+central t ≤ parity => t ≤ 2 * parity exit 1 src/Price.antt:353:70: TacticRefused: in `central`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `h * (h - 1)` = 1, `t` = 2, `parity` = 1, and 0 for every other atom. The
+thinLow 12 * r * m => 8 * r * m exit 1 src/Price.antt:363:8: TacticRefused: in `thinLow`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `r` = 1, `r * (4 * m * m * (m - r))` = 4, `(m - r) * (4 * r * m * m)` = 4,
+thinHigh m ≤ r + g => m ≤ r + 4 * g exit 1 src/Price.antt:370:25: TacticRefused: in `thinHigh`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `m` = 6, `r` = 4, `m - r` = 2, `g` = 1. It read 2 hypotheses about numbe
+deficit ≡ m * (N - r) => ≡ m * (N - r) + 1 exit 1 src/Price.antt:384:8: TacticRefused: in `deficit`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at 0 for every atom. These values may be no real counterexample: `omega` take
+pathCount 2 * i + 1 => 2 * i + 2 exit 1 src/Price.antt:393:5: TacticRefused: in `pathCount`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `a` = 2, `suc t * (a + b)` = 2, `suc t * (h + suc t)` = 1, and 0 for eve
+combine a ≤ oddEven => a ≤ oddEven + 1 exit 1 src/Price.antt:401:70: TacticRefused: in `combine`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `a` = 1, and 0 for every other atom. It read 5 hypotheses about numbers.
+threshold z ≤ k * x => z ≤ k * x + 1 exit 1 src/Price.antt:407:34: TacticRefused: in `threshold`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `k` = 0, `x` = 0, `k * x` = 0, `R` = 0, `z` = 1. These values may be no
+shared g ≤ r => g ≤ r + 1 exit 1 src/Price.antt:413:5: TacticRefused: in `shared`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `w * gap` = 1, `g` = 1, and 0 for every other atom. These values may be no
+saturated T * s ≤ k * a => T * s ≤ k * a + 1 exit 1 src/Price.antt:419:41: TacticRefused: in `saturated`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `T * m` = 1, `T * s` = 1, and 0 for every other atom. These values may
+rounds z ≤ k * r => z ≤ k * r + 1 exit 1 src/Price.antt:427:5: TacticRefused: in `rounds`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `w` = 1, `w * r` = 1, `((k + 1) * r + C) * w` = 1, `m * w` = 1, `z * w` = 1
+carry u < T => u < 3 * T exit 1 src/Price.antt:438:13: TacticRefused: in `carry`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `T` = 1, `suc (a + c) * T` = 2, `b` = 1, `2 * b * T` = 2, `2 * T * (a + c)`
+lowDigits a + c ≡ 2 * b => a + c ≡ 2 * b + 1 exit 1 src/Price.antt:447:37: TacticRefused: in `lowDigits`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `v` = 1, `T` = 1, `a` = 1, `T * (a + c)` = 1, `T * (2 * b + 1)` = 1, `2
+digitOrder a < b => a ≤ b exit 1 src/Price.antt:451:33: TacticRefused: in `digitOrder`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `T` = 1, and 0 for every other atom. These values may be no real count
+blockScore E * m + (T + 2 * E) => E * m + (T + 3 * E) exit 1 src/Price.antt:459:8: TacticRefused: in `blockScore`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `edges` = 3, `(T + 2 * E) * g` = 2, `(T + 3 * E) * g` = 3, and 0 for ev
+freeBlocks 4 * E ≤ => 3 * E ≤ exit 1 src/Price.antt:464:36: TacticRefused: in `freeBlocks`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `3 * T * T * m` = 9, `cost` = 1, `4 * T * T * m` = 12, `3 * E * m` = 3
+high8 22 + 1 * (l0 => 21 + 1 * (l0 exit 1 src/Price.antt:486:4: TacticRefused: in `high8`: under `only` the hypotheses are just those that the goal binds: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `u0` = 1, `u
+low8 138 + 27 * (l0 => 137 + 27 * (l0 exit 1 src/Price.antt:504:4: TacticRefused: in `low8`: under `only` the hypotheses are just those that the goal binds: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `u0` = 1, `u1
+high19 189 + 1 * (l0 => 188 + 1 * (l0 exit 1 src/Price.antt:591:4: TacticRefused: in `high19`: under `only` the hypotheses are just those that the goal binds: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `u0` = 1, `
+low19 1078 + 27 * (l0 => 1077 + 27 * (l0 exit 1 src/Price.antt:687:9: TacticRefused: in `low19`: under `only` the hypotheses are just those that the goal binds: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `u0` = 1, `u
+rank searches, last completed lengths 142 143 128 128 ; joint limit 142
+direct comparisons 3325
+k, limit, checks 3 54 {'cells': 1539, 'central': 220, 'contacts': 1102, 'proper': 136, 'interior': 856}
+k, limit, checks 4 48 {'cells': 1224, 'contacts': 948, 'proper': 108, 'interior': 448}
+k, limit, checks 5 58 {'cells': 1769, 'contacts': 1137, 'proper': 112, 'interior': 444}
+k, limit, checks 6 58 {'cells': 1769, 'contacts': 1113, 'proper': 103, 'interior': 359}
+k, limit, checks 7 62 {'cells': 2015, 'contacts': 1178, 'proper': 91, 'interior': 277}
+AnTT interval statements and examples at 8,19,44,81 verified
+stride 142 33 7 70 range 66071/284000 3/5
+stride 21 9 2 10 range 3/5 4/5
+D=24 endpoint cutoff 136622166673067056
+central pair checks 4662516
+product checks 73710
+rank searches, last completed lengths 142 143 128 128 ; joint limit 142
+propagation vs exact cells 1530 ; first inconclusive n,m,lower {3: (61, 36, 59), 4: (131, 73, 123)}
+k,N,certs 3 54 {'total': 1974, 'nonuniform required': 235, 'optimal above uniform': 1830, 'equality certified': 478, 'drop attained': 1}
+k,N,certs 4 48 {'total': 1122, 'nonuniform required': 0, 'optimal above uniform': 977, 'equality certified': 529, 'drop attained': 3}
+k,N,certs 5 58 {'total': 948, 'nonuniform required': 36, 'optimal above uniform': 768, 'equality certified': 659, 'drop attained': 16}
+k,N,certs 6 58 {'total': 897, 'nonuniform required': 3, 'optimal above uniform': 706, 'equality certified': 470, 'drop attained': 27}
+k,N,certs 7 62 {'total': 627, 'nonuniform required': 3, 'optimal above uniform': 442, 'equality certified': 276, 'drop attained': 38}
+3 1974 certificates 235 require nonuniform weights 478 exact optima
+4 1122 certificates 0 require nonuniform weights 529 exact optima
+5 948 certificates 36 require nonuniform weights 659 exact optima
+6 897 certificates 3 require nonuniform weights 470 exact optima
+7 627 certificates 3 require nonuniform weights 276 exact optima
+stronger factor fails: n=7 k=3 B=127 T=3 G=232 edges=4 gapNumerator=9
+nonempty edge subsets 1486024, maximal cases 47963, positive gaps 43284, full B 17316, stronger factor failures 1233
