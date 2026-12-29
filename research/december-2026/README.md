@@ -4,6 +4,12 @@ Mangesh Raut · Research conducted with OpenAI Codex
 
 **The problem remains open.** For a fixed integer $k\ge 3$, how large can a subset of the first $N$ integers be if it contains no nonconstant arithmetic progression of length $k$? Write $r_k(N)$ for this maximum. We seek an independent formula whose ratio to the maximum tends to one.
 
+## Can one set predict the optimum after random deletion?
+
+The [new argument](erdos142-binary-join/persistent_parent.md) studies what would happen if the estimate called A1 failed by a fixed proportion. In that case, at a suitable sampling probability, we argue that one can choose a set before a second round of random deletions. Even after independently deleting half the points on average, that set would still contain a progression-free subset nearly as large as the best one in the entire surviving sample.
+
+The error would be smaller than the predicted gain over simply keeping half an old optimum. The missing step is to rule out such sets. We welcome scrutiny of the continuous choice of probability and the simultaneous concentration argument. The [earlier degree bound](erdos142-binary-join/sparse_parent.md) and [finite checks](erdos142-binary-join/sparse_parent.log) cover only parts of the reasoning.
+
 ## What changed since the odd-defect construction
 
 The [sparse density test](erdos142-binary-join/sparse_score.md) gives a sufficient condition for the estimator to work for each fixed progression length. It allows individual losses when doubling the interval, provided the total relative loss across each specified block tends to zero. Proving that condition remains open.

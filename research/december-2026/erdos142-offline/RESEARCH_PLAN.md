@@ -2,6 +2,118 @@
 
 **29 December 2026 · Open** · [Proof summary](FINAL_SOLUTIONS_AND_PROOFS.md) · [Full working record](ERDOS_142.md)
 
+### Test a fixed set under fresh thinning
+
+[Conditional reduction](../erdos142-binary-join/persistent_parent.md). Under fixed A1 failure a single bounded-degree set chosen before half-sampling captures the child optimum within o(R/L). The next question is whether its internal progressions force a larger loss uniformly. The sampling probability can be non-dyadic. Inequality (259) remains open.
+
+### Sparse induced obstruction at a sampled rank
+
+The [two-stage covering argument](../erdos142-binary-join/sparse_parent.md) reduces fixed A1 failure to excess of order R divided by log log n in a typical sampled parent, with maximum degree at most a fixed power of log log n. The initial interval pools must be intersected with the sample before the second counting stage. The missing comparison is to the sampled rank at this smaller degree scale, uniformly over the dyadic grid.
+
+### Separated families forced by rank loss
+
+The [conditional thinning argument](../erdos142-binary-join/thinning_entropy.md) converts any fixed A1 excess into an exponential lower bound for approximate covers of large free sets in a typical sampled parent, at a deterministic density selected by telescoping. The next comparison must bound pool size relative to the sampled rank with error smaller than the one-step gain. The earlier score-based containers do not establish this.
+
+### Joint optimization on random layers
+
+The [balanced layer argument](../erdos142-binary-join/layer_rank.md) determines all small union ranks simultaneously at a selected price. In particular free repairs of random full-block representatives typically retain only a vanishing fraction when the blocks can each contain one winner site. The gap is to control how the normalized rank declines as the number of layers grows beyond the small-union range. A telescoping identity on its own does not control this decline.
+
+### Column choices at every fixed progression length
+
+The [interpolation and distance bound](../erdos142-binary-join/column_repairs.md) handles arbitrary positive retained fractions for each fixed k without AG.2. Independent uniform representatives typically require a linear number of replacements to recover low degree. Coordinated choices remain possible. For k above three the obstruction involves several simultaneous insertions, with the original endpoints retained.
+
+### Midpoint abundance after heavier deletions
+
+The [rough modulus argument](../erdos142-binary-join/midpoint_abundance.md) handles every positive retained fraction, even certain vanishing fractions. Each resulting hole has many disjoint pairs of retained endpoints. The proof uses a price with a bounded score ratio. The missing step is forcing contact between these holes and a repair or a comparison set large enough to bound the score excess.
+
+### Low-cost insertions under isometries
+
+The [two-copy inequality](../erdos142-binary-join/isometry_insertions.md) improves the deletion threshold to any fixed fraction below one half at a new selected price. It gives a positive fraction of all interval sites with large insertion cost and is uniform over deletions. The weighted form also compares different sources. The outstanding issue is coupling this to sites that an actual repair must use.
+
+### Balanced insertion witnesses
+
+The [degree-capped selection](../erdos142-binary-join/balanced_insertions.md) gives simultaneous resilience to deletions and pair payments and avoids every pair in an original progression. It controls many candidate holes per surviving root, but a repair selecting a single low-weight option can evade the aggregate estimate. Test whether these witnesses can be coupled to necessary moves in a rank repair.
+
+### Insertion gap at a pair of comparable scores
+
+The [price selection and column argument](../erdos142-binary-join/insertion_gap.md) forces many distinct holes with insertion degrees exponentially larger in the square root of log log n than the occupied degree cap. It applies to genuine triple score maximizers, including any selected with fixed excess. Investigate whether their ordinary edges and these completing pairs can coexist under near-optimality at the higher price. For (259), the local lower bound already rules out a gain from rounding constants alone under B1.
+
+### Upper bound on unchanged rows
+
+The [common threshold and pair ordering](../erdos142-binary-join/nested_cover.md) give an upper bound for the triple case with coefficients one for caps, three for sites and 89/35 for pairs. The more precise residual expression rewards shared payments. A strict test needs actual feasible prices on genuine optimizers. DZ still permits a smaller fractional saving when enlarging the common deletion.
+
+### Quadratic bound for distant pairs
+
+The [three-role count](../erdos142-binary-join/outer_quadratic.md) improves the distance penalty from cubic to quadratic, and improves the noninterior fraction for cubic weights to 10/27. The short cycles of DO.1 prevent a direct extension to every distance. The remaining gaps include the boundary and the local payments.
+
+### The outer row of a three-use pair
+
+The [weighted inequality](../erdos142-binary-join/outer_growth.md) bounds how much a pair-only cover can rely on distant pairs used three times away from the list boundary. The unknowns are the weight on short pairs, the boundary terms, and local payments on the forced rows. This lower-bound argument does not supply the upper estimate required by (259).
+
+### Fractional saturation at the integral threshold
+
+The [bounded-degree selection](../erdos142-binary-join/cap_degree.md) lowers the fractional sufficient threshold to three times the cap for triples. Use the improved constant in the fixed-pivot results. A sharp five-site example shows why further improvement of this general lower bound needs additional structure. The required upper bound for exact optimizers is still missing.
+
+### Half-list saturation at the B1 size scale
+
+The [largest pivot](../erdos142-binary-join/fixed_pivot.md) gives half the list up to lower-order losses with one move. For integral cost this fits inside the B1 cardinality allowance but changes the sites. The cost-only iteration now pays a fixed multiple of the demand per round. Almost full coverage with uniformly bounded loss and the exact-optimizer case remain unresolved.
+
+### Almost all odd heights on one near-maximum
+
+The [dense pivot iteration](../erdos142-binary-join/almost_list.md) raises the one-third guarantee to any fixed coverage below one at a loss bounded by a coverage-dependent multiple of the demand plus a lower-order trim. A diagonal choice gives almost full combined cost with vanishing relative size loss. This rules out a fixed proportional saving uniformly on all near-maxima. It leaves a strict saving on genuine optimizers open, including savings smaller than a fixed fraction.
+
+### Positive fraction of the full BF list
+
+The [one-pivot argument](../erdos142-binary-join/whole_list.md) improves the near-maximum saturation count from order square root of m to at least one third of m up to lower-order losses. It uses the common prime denominator for every input, with only one actual deletion and move. The obstruction to (259) on exact optimizers is still the rank loss and the restriction to a sublist.
+
+### Quantitative midpoint gap
+
+The [finite chain count](../erdos142-binary-join/midpoint_gap.md) gives a logarithmic correction and residue histogram stability by controlling irregular sites linearly. At the B1 deletion scale the loss term may overwhelm the correction. The next useful test is whether many heights on one optimizer can share the required long chains despite pair separation.
+
+### Near equality in the even midpoint count
+
+The [chain stability argument](../erdos142-binary-join/midpoint_chain.md) forces alternating gaps growing by three near the two-sided lower bound, assuming no odd supports remain. A useful next comparison is between these chains at different heights on the same source. The argument gives no upper bound on the even count and cannot assume near equality in (259).
+
+### Short defects on actual rank maximizers
+
+The [local sieve](../erdos142-binary-join/local_sieve.md) gives almost spanning matchings and high degree at many distinct short defect magnitudes after BF.3 cleanup. The even-only version achieves the same order. Any use toward (259) must distinguish the endpoint parity classes on actual residue progressions or exploit the even families independently.
+
+### Limit of a common cancellation set
+
+The [digit bound](../erdos142-binary-join/shift_palette.md) rules out reaching positive rank fraction by averaging a single set of allowed shifts whose every discrepancy cancels. The test loses information about which triples occur. Further work on this route needs to use realized triples or index-dependent restrictions.
+
+### Divisibility constraints on coordinated shifts
+
+The [affine filter](../erdos142-binary-join/shift_sieve.md) forces many nonzero shift discrepancies divisible by every modulus up to a constant times the quotient rank ratio. It rules out bounded perturbations of affine shifts at the low-digit scale on half the indices. The remaining question is intersection with the pattern discrepancy set, since divisibility alone does not ensure a physical triple.
+
+### Random shifts at positive rank fraction
+
+The [matching estimate](../erdos142-binary-join/shift_probability.md) excludes typical independent shifts for fixed block indices at positive rank fraction. It does not exclude coordinated shifts. A deterministic approach must exploit additional constraints on the assignment, since an exponentially small fraction of assignments can still be nonempty.
+
+### Progressions of occupied intervals
+
+[Independent shifts](../erdos142-binary-join/quotient_mass.md) defeat the fixed residue test for the signed examples. In an exact winner, a positive fraction in comparably sparse blocks forces a high minimum degree among block indices. The next question is how the allowed low-digit discrepancies on these index progressions interact with one shared shift per block.
+
+### Excluding repeated boxes in winners
+
+The [residue estimate](../erdos142-binary-join/box_escape.md) rules out concentration of exact rank and score winners on the preceding construction even with arbitrary low digits. Under A1 failure the joint degree argument survives removal of a prescribed union of these boxes. The remaining issue is whether any structural constraint forces such concentration or limits families distributed across many different residues.
+
+### Size threshold for the sign obstruction
+
+The [three-box construction](../erdos142-binary-join/dense_signed.md) reaches a subpower of log factor of the maximum with arbitrarily large fixed polylogarithmic degrees. A size argument must track the actual loss. Test simultaneous dilations or exact optimizer conditions before inferring a contradiction from high defect degrees.
+
+### Opposite signs alone are insufficient
+
+The [two-layer example](../erdos142-binary-join/signed_layers.md) has high minimum degrees per defect and many common midpoints with opposite defects but no exact triple. Retire the sign-only implication suggested below. A useful strengthening would exploit near-full size or the score insertion condition at holes, which this example does not provide.
+
+### Simultaneous defects at each site
+
+The [joint stripping argument](../erdos142-binary-join/joint_score.md) gives many defects per site on one large subset, with high degree at every retained incidence, even after forbidding a sparse graph. For triples a positive fraction of sites work on many disjoint magnitude ranges. Next test whether repeated representations at opposite signs force actual zero-defect tuples. The current bound does not guarantee opposite signs at the same site or the same slot.
+
+### High degree at nonzero defects
+
+The [score argument](../erdos142-binary-join/score_core.md) forces many defect covers even after low-degree tuples are stripped from every score winner at a selected scale. Next compare these cores across different q on the same winner. A contradiction needs an upper bound on their joint cover mass at the stated threshold. The zero-defect degree bound alone is insufficient. Keep this separate from (259) for exact progression-free optimizers.
+
 ### Simultaneous deletion costs across records
 
 The graph of all attached pairs gives an exact slack identity using disagreement with a cut. Odd cycles crossing records can improve the local triangle count. This is a necessary obstruction to insertion, not a way to produce an improvement in rank. A successful exchange must also address all unselected blockers and progressions involving multiple new sites.
