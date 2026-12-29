@@ -4,6 +4,12 @@ Mangesh Raut · Research conducted with OpenAI Codex
 
 **The problem remains open.** For a fixed integer $k\ge 3$, how large can a subset of the first $N$ integers be if it contains no nonconstant arithmetic progression of length $k$? Write $r_k(N)$ for this maximum. We seek an independent formula whose ratio to the maximum tends to one.
 
+## Pair covers and the remaining gap
+
+When each triple is a three-term arithmetic progression on rational labels, the [proof summary](erdos142-offline/FINAL_SOLUTIONS_AND_PROOFS.md) bounds the minimum number of pairs covering the triples by **5/3 times** the largest number of triples that share no pair. The proof colors progressions by a ternary digit of their centers and uses matching theory. Under the notebook’s local realization assumptions the factor becomes $5/3+o(1)$.
+
+The [intersection experiments](erdos142-intersection/README.md) explore the underlying progression structure. The key outstanding question is how many triples can be packed after paying for site deletions in genuine extremal sets. The comparison alone gives no asymptotic formula.
+
 ## What changed since December 18
 
 Splitting an interval into halves gives an upper bound immediately. Joining two large progression-free sets is harder because a progression can cross the boundary. The [proof summary](erdos142-offline/FINAL_SOLUTIONS_AND_PROOFS.md) studies the relative gap

@@ -2,6 +2,108 @@
 
 **29 December 2026 · Open** · [Proof summary](FINAL_SOLUTIONS_AND_PROOFS.md) · [Full working record](ERDOS_142.md)
 
+### Five-thirds pair-cover bound
+
+The proof summary now gives a factor of $5/3$ for rational triples via three-coloring and matching. Next bound the actual packing number after preliminary payments at the demand in (259). A better conversion factor alone cannot rule out exceptional sequences.
+
+### Pair payments from shortest rational progressions
+
+The pair-only cost on rotation lists is at most $(2+o(1))$ times the maximum pair packing after arbitrary local choices. To improve (259), seek preliminary caps and local payments with a provably small residual pair packing. A packing is allowed to reuse sites within a height, so the simultaneous site-disjoint packing number is not an upper bound for it.
+
+### Full odd-multiple lists with simultaneous rational realizations
+
+The same rotation yields both arbitrary-start lists and fewer primitive odd-multiple lists. Every small system of selected midpoint rows now admits distinct simultaneous rational labels across heights. Use this to test local configurations obstructing a shared pair payment, counting local sites separately by height. Only subsets of at most $s_0$ sites have a guaranteed common labeling.
+
+### One rotation for many simultaneous height progressions
+
+The rotation proof gives one common source and ordered-slot uniqueness on a union of long height progressions. Use the anchored exclusion budget once across this union. Exact congruence arguments still require separate justification. Seek an upper bound on the resulting global incidence count using arithmetic of the common source. The rotation does not force the prescribed odd-multiple starts of BF.
+
+### A per-list bound for adaptive difference and sum exclusions
+
+On each BF modulus list one can now exclude source distances or steps in arbitrary arithmetic progressions of total rank $o(m/L)$, losing only $o(m)$ heights. This includes triples. Test dispersed choices against the simultaneous-modulus estimates. Per-list incidence control does not bound global repetition of the same value on other moduli.
+
+### Repeated projections on an entire list of four-term heights
+
+Unweighted repetition and disjointness of pairs can coexist on a full four-term list. The example spends four separate sites per row across all heights. At B1 demand each site must instead serve many heights on average. Use this reuse requirement together with the repeated projections, retaining their multiplicities and the available common source size.
+
+### Height-dependent exclusions and repeated projections
+
+The new estimate allows moving exclusions and reduces arbitrary choices to records with every projection repeated many times, provided the per-height count is controlled. Test the feasibility of such high-multiplicity families with $H=D-2t$ and all four differences represented. The polynomial case is covered. Controlling the total number of contributing exceptional values at each height remains necessary.
+
+### Four-term pair recurrence and simultaneous exclusions
+
+For four terms treat the step, offset and sum separately. Arbitrary common collections of up to any fixed power of $m$ values can be excluded on almost all disjoint candidate lists. The remaining obstruction is height-dependent concentration on a much larger set of popular values. For $k\ge5$ the same fixed-collection estimate applies to steps alone.
+
+### Frequent pairs reduce to a sparse set of steps for five or more terms
+
+For $k\ge5$ the second moment removes frequent opposite-row pairs by deleting very few sites. Same-row pairs reduce to a common sparse step set. To eliminate the second branch, control the site-cover cost on that step set at every height of most lists. The argument uses two spare slots of the same parity and does not give the triple result.
+
+### Keeping every height by controlling collisions between lists
+
+The energy argument now gives full BF lists at order $Q/(g\log(2m))$ under the same inputs. Its key restriction is site-disjointness in the competing height, which permits deduplicating the linear forms in the pair pool. It does not control arbitrary unselected words. The raw pair budget remains too large. Look for a restriction on simultaneous use of the same sites across many moduli or a different joining construction.
+
+### More simultaneous BF lists forced by the original B1 gap
+
+The strengthened EG count uses all multipliers for full lists and a separate multiplicity truncation for almost full lists. A packing contradiction now has to use arithmetic beyond the number of available pairs. The full triple lists already attain the cap under B1. Look for constraints on repeating a site across many moduli with different partners. Retain the distinction between the two list counts.
+
+### A shared-payment bound at unchanged local caps
+
+Compare the maximum total capped packing with (259) via the two-payment rule. The new bound uses no intersecting-family assumption and preserves the cap. The outstanding issue is an upper bound on the total packing or a cheaper joint choice of payments, particularly when the list already fills every height. Do not confuse the total packing with the count of full heights in (255).
+
+### A uniform improvement on the factor three for residual triples
+
+The two-color decomposition now gives a strict uniform improvement on three for residual triple covers under the hereditary two-site condition. For B1 the stronger matching demand still exceeds the cap. Focus on the tradeoff between a single shared payment $P$ and the residual matching numbers $v_h(P)$. Account for exceptional-site costs at the target fraction. Further constant improvements alone cannot yield (259).
+
+### A linear saving from disjoint replacements
+
+A near-tight factor-three cover forces only $o(v)$ disjoint replacements. Pay their blocks and external sites, then study the residual edges with at least two matched sites. Split them into those wholly inside the matching and pairs of matched sites completed by a single external site. A uniform improvement needs to control the latter without charging the same external site repeatedly.
+
+### A sharp odd-defect example and simultaneous removal of exceptions
+
+The exact height-13 optimizer rules out a universal two-site cover. On arithmetic lists discard the rational-separation witnesses simultaneously and compare their total cost with the actual target fraction. After this removal focus on the matching sizes and links. The discarded mass estimate is uniform over subsequent pair payments but need not be negligible at a shrinking target fraction.
+
+### Two-site covers of intersecting arithmetic triples
+
+For the local residual triples, the intersecting-family certificate saves one site per independent good matching index. On injective prime lists every index is good for primes above 31. For general heights quantify repeated rational-separation witnesses and seek a sparse choice of links. The bound is only useful for (259) if it survives the caps and shared pair costs.
+
+### Removing mandatory pairs before the odd-defect cut
+
+For (259) account first for unpaid distance-$h$ pairs and the separate cost on unmatched sites. The remaining component choices give an upper bound via the smaller projected cost on each side. Seek control of the components with conflicting orientation requirements. On heights without repeated sites this decomposition gives no savings.
+
+### Sparse blocks force cross-block progressions or pair costs
+
+Use the sparse-bin inequality to distinguish costly shared pairs from numerous genuine cross-bin defects. For odd triples the relevant mass is the sum of the smaller parity counts per bin. The bound loses a factor when converting triples to local deletions. Test whether a local degree bound or a sharper sampling argument can reach (259). Occupancy and parity mixing remain separate conditions.
+
+### Almost complete phase matchings with no cycles
+
+The digit example attains nearly complete matchings in all phases with no cycles. Its ratio to the optimum tends to zero, even after the high-digit extension. Avoid trying to force many paths solely from margin and third-site equations. A useful strengthening would derive a density loss from acyclic incidence structure for general sources without assuming a product decomposition.
+
+### Three simultaneous rounding tests for adjacent pairs
+
+The three phase matchings impose a count and path condition on a putative paired join. To obtain an obstruction, bound the eligible defect-three and defect-four triples or force many path endpoints using the actual third sites. The near-cycle conclusion requires a separate rank comparison at two thirds of the source length. It is not available unconditionally on B1 lengths.
+
+### An exact test for two residues in a shortest-span counterexample
+
+For a two-residue improvement, test paths from the last point to the first in the unit-defect graph of a shortest free configuration. Every separating successor-closed set must trigger an oppositely oriented defect-two obstruction. A proof that such a separation is impossible would still leave the three-residue case.
+
+### A persistent gap when midpoint signs are fixed
+
+The five-block construction disproves sign-preserving factor-three equality at unbounded sizes. Its spans grow too fast to compete with genuine shortest sources. For unrestricted spans, now checked through 20 points, study sign changes that compress a configuration, or prove a restriction specific to patterns minimizing the margin-three span. Independent floor and ceiling choices already fail at four points.
+
+### Joining by adjacent pairs from two ordered configurations
+
+The exact paired construction for triples reduces to finding two near-maximal configurations with the same defect signs and few common unit conflicts. The finite equality $S_3=3S_1$ through size 16 warns that a factor-three dilation may be hard to improve. A structural bound on the common conflicts, or a counterexample to that span equality, would clarify this approach. Paired configurations are only a sufficient construction for the full joining estimate.
+
+### A shared budget for odd and even defects in triples
+
+At triple heights compare the full odd covers with the even residual using the joint role count. Once full odd covers are cheap, each paid even occurrence excuses only one physical progression. A route requiring both families cheaply covered with the same bounded activity budget fails. Target a construction avoiding the even family entirely or prove independent restrictions on its unavoidable occurrence count.
+
+### Intersections of competing residue covers
+
+For each fixed payment and height, $k+1$ cheap coprime alternatives yield an unrestricted cover of order $t/L^2$. The global exceptional primes depend only on the source. Look for competing covers of the same residual words, or a way to exploit the at most $k$ cheap single primes on a height where this fails. Check the resulting cost against the actual multiplicity factor in (259).
+
+For polynomial multiplicity $D\le L^d$, target $k(a-1)+1$ alternatives for fixed $a>d+1$ using higher intersections.
+
 ### Cost of residue covers after a fixed shared pair payment
 
 For fixed shared pairs the new estimate rules out cheap whole-class payments on most heights with substantial residual cover, simultaneously over products of surviving primes. To attack (259), study whether low-cost pairs can force the residual cover below $t/L^2$ on the required fraction of heights, or construct covers selecting individual sites within classes. The exceptional primes depend on the pairs.

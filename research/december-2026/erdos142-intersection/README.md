@@ -1,0 +1,3 @@
+# Two-site covers of intersecting arithmetic triples
+
+Run `python3 certify.py` and `python3 primes.py` with assertions enabled. The outputs are in [certificate.log](certificate.log) and [primes.log](primes.log). The first run reports seed count, valid specializations including generic cases, maximum coefficient difference, its crude determinant bound, maximum reduced determinant and prime divisors. The second reports the number of checked seed unions with fixed second edge or one explicit failure per exceptional prime. The proof of coverage is in the [notebook](../erdos142-offline/ERDOS_142.md). The exploratory small.py is not needed.

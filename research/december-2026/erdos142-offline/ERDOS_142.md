@@ -4,6 +4,655 @@
 
 [Solution and proof status](FINAL_SOLUTIONS_AND_PROOFS.md) · [Research plan and public sources](RESEARCH_PLAN.md)
 
+### A five-thirds bound for pair covers
+
+For the residual families defined in the next section, the pair-only estimate improves to
+$$
+v(F)\le p(F)\le (5/3+o(1))v(F).
+$$
+Here $p$ counts pairs needed to cover every triple by containment and $v$ counts a largest collection of triples sharing no pair. For globally rational progressions the error is zero.
+
+**Proof.** Form the graph $G$ on distinct triples with adjacency for sharing a pair. Thus $v(F)=\alpha(G)$, its independence number. Scale the rational labels to integers. Color a row with center $m$ and positive step $d$ by
+$$
+\lfloor m/3^{v_3(d)}\rfloor\pmod 3,
+$$
+where $v_3$ denotes the exponent of three. Rows through $a<b$ have possible centers $a,b,(a+b)/2$. Their steps have the same exponent as $b-a$. After division by this power of three the centers differ by integers prime to three, so their floors are distinct modulo three. Hence $G$ is three-colorable.
+
+Every triangle shares a common pair. Otherwise its three rows are three distinct triples on four sites, since the third row must meet the first two in different pairs. Normalize the first row to $0,1,2$. The possible fourth sites completing its three pairs $01,12,02$ are respectively $\{-1,1/2\},\{3/2,3\},\{-2,4\}$, which are disjoint.
+
+Remove a maximal collection of $t$ vertex-disjoint triangles, paying one pair each. The remaining graph $H$ is triangle-free with $r$ vertices. A maximum matching of size $q$ saves one payment per matched edge, giving $p(F)\le t+r-q$. By the [Tutte–Berge formula](https://courses.grainger.illinois.edu/cs598csc/sp2010/Lectures/Lecture7.pdf), some $S\subseteq V(H)$ satisfies
+$$
+r-q=\sum_{C\text{ component of }H-S}\lceil |C|/2\rceil.
+$$
+For each such component of order $n$,
+$$
+\lceil n/2\rceil\le n/3+2\alpha(C)/3.
+$$
+Indeed this requires $\alpha(C)\ge n/4$ for even orders and $(n+3)/4$ for odd orders. Three-colorability suffices by rounding up $n/3$ except at $n=3$, where triangle-freeness gives two independent vertices. Independent sets from distinct components combine. Thus
+$$
+p(F)\le t+r/3+2\alpha(G)/3\le 5\alpha(G)/3,
+$$
+using $3t+r\le3\alpha(G)$. This proves the global case.
+
+In the local transfer below, pay for the removed rows as before and use maximum packings in the remaining rational pieces. They combine because no pair crosses pieces after removal. This gives $p(F)\le(5/3+84\eta)v(F)$ under exactly the stated realization and rotation assumptions. Letting $R$ grow sufficiently slowly gives the claim.
+
+This changes the cost per packed row. Inequality (259) still needs control of the packing size together with the preliminary payments for genuine optimizers.
+
+### Pair payments from shortest rational progressions
+
+For a residual family $F$ of distinct three-site supports let $p(F)$ be the least number of source pairs meeting all supports by containment, and $v(F)$ the maximum number of supports no two sharing a pair. With the common rotation deletion below, uniformly over all subfamilies of the selected triple heights,
+$$
+ v(F)\le p(F)\le (2+o(1))v(F).
+$$
+The error tends to zero as the guaranteed local rational realization size $s_0$ tends to infinity. This comparison uses **only global pairs** after preliminary payments. A pair packing can reuse sites within a height.
+
+**Global rational case.** In any finite family of three-term progressions with distinct rational site labels choose a progression $(x,x+d,x+2d)$ of least positive step, breaking ties by least start. Its first pair can belong to no other remaining progression. The alternatives have step $d/2$ or start $x-d$ at step $d$. Pay its other two pairs, select this progression for the packing and remove all progressions sharing a pair with it, including itself. Iteration gives a cover using twice the selected packing size. The lower bound is immediate. [Finite check](../erdos142-intersection/short.py) · [Output](../erdos142-intersection/short.log) verifies the greedy construction on all 4,096 subfamilies on eight consecutive sites.
+
+**Local transfer.** Join two rows when they share a pair. Merge identical supports. The graph has degree at most six since a pair has only three rational completions, and a violation would already occur on six sites. Fix $R$ and take $D=2^R$, $W=3D^3$, $Z=2(2R+1)W$, $\eta=1/(2R+1)+2/D$. Assume $s_0\ge 3\sum_{j=0}^{Z+2}6^j$. Then every graph ball of radius $Z+2$ admits one injective rational labeling realizing its rows. This holds for every induced subgraph too. Orient each row permanently by its source order, allowing signed rational step. Labelings on a connected collection agree up to a common invertible affine map: the first row fixes the map and two common sites propagate it, since the designated center of each row is fixed by its source word.
+
+In a rationally labeled ball apply the ticket partition of CG.2 over the rationals. Specifically a row of start $x$ and signed step $d$ has tickets
+$$
+ (x+\ell rd/D,rd),\qquad r=\pm2^j,\quad |j|\le R,\quad 0\le\ell<W.
+$$
+A ticket determines at most $Z$ rows by inverting the parameters. Two adjacent rows have step ratio $\lambda\in\{\pm1,\pm2,\pm1/2\}$. If a shared site has indices $i,u$ in the two rows, matching $r'=r/\lambda$ and $\ell'=\ell-D(i/r-u/r')$ loses at most an $\eta$ fraction of tickets by the exponent and interval boundaries. Assign each row its earliest ticket under a uniform random ordering. Adjacent rows separate with probability at most $2\eta$. Split each group into connected components, which preserves this bound on edges.
+
+For each vertex $x$ let $\mu_x$ be the law of its component, a probability on actual vertex subsets of size at most $Z$ computed in its radius-$Z$ ball. This is local because a component of equal assignments has at most $Z$ vertices, all reachable within $Z-1$ steps, and restricting a random ticket ordering preserves its uniform law. Affine changes of labels only rename tickets. Consequently for neighbors $x,y$ one can compute both laws in a single larger ball, obtaining total variation at most $2\eta$. No global rational labeling is assumed.
+
+In any nonempty remaining induced graph, sum $|\mu_x(S)-\mu_y(S)|$ over subsets $S$ and edges $xy$. This is at most $4\eta$ times the edge count, hence at most $12\eta$ times the vertex count. For each $S$, integrate the edge boundary sizes of $\{x:\mu_x(S)>t\}$ over $0<t<1$. This gives exactly the corresponding absolute differences. The integrated set sizes sum to the vertex count. Hence some nonempty set of size at most $Z$ has boundary at most $12\eta$ times its size, since $\mu_x(S)>0$ implies $x\in S$. Peel it off and repeat with fresh laws. The partition has at most $12\eta|F|$ crossing edges.
+
+Remove one row per crossing edge, paying any one of its pairs. The remaining pieces have no common pairs, so their greedy rational packings combine. Since $|F|\le7v(F)$ by maximum degree,
+$$
+ p(F)\le 2v(F)+12\eta|F|\le(2+84\eta)v(F).
+$$
+Take $R$ tending to infinity sufficiently slowly for the ball condition. The same argument works on all residual families with the same error.
+
+**Combined cost.** Let $J$ range over all preliminary choices of caps and local sites, of cost $c_J$, and $F_J$ be the remaining supports. Then
+$$
+ \min_J(c_J+v(F_J))\le U_s\le\min_J(c_J+(2+o(1))v(F_J)).
+$$
+On a list where B1 forces $U_s=ms$, every such choice therefore leaves $v(F_J)\ge(ms-c_J)/(2+o(1))$. This does not prove an upper bound below the target in (259). It separates the pair-only question from the choice of local payments.
+
+### Full odd-multiple lists with simultaneous rational realizations
+
+Use BF.3 and the rotation parameters below, with $H=\lfloor n/L^{1+\zeta}\rfloor$, $Q=\lfloor n/(4mL^{1+\zeta})\rfloor$ and $\beta=1/(gL\log L)$. Under the BF.3 density input one rotation and one deletion of $o(g/L)$ sites give both of the following choices on the same source.
+
+* There are $\gg_k Q\beta/m$ disjoint **prescribed** lists $q,3q,\ldots,(2m-1)q$, with $Q\le q<2Q$ and $q$ coprime to $(k-1)!$.
+* As an alternative there are $\gg H\beta/m$ disjoint progressions of length $m$ with arbitrary odd starts and a common even step.
+
+The two collections need not be disjoint from each other. Ordered-slot uniqueness and the bound of $k$ heights per pair apply throughout their union. Under B1 the packing argument below applies on the distinct heights of the union after truncating both collections to the indicated orders. The prescribed count is smaller than the separate energy-based packing bound. Its extra feature is joint separation.
+
+**Reduced fractions.** Put $\eta=\beta/(2m-1)$. All odd multiples of $q$ in the prescribed list pass the rotation test exactly when $\|q\alpha\|\le\eta$. Indeed start with the signed representative $x$ of $q\alpha$ of magnitude at most $\beta$. If an odd multiple has representative $ux$ in this interval then $|(u+2)x|\le3\beta<1/2$, so the next successful test has no wrap. Induct through $2m-1$.
+
+Use only returns with $p$ the nearest integer to $q\alpha$ and $\gcd(p,q)=1$. Two lists sharing a height $uq=u'q'$ have $up=u'p'$ by nearest-integer uniqueness at the shared height. Reduction gives $q=q'$. Also the fractions $p/q$ lie within $\eta/Q$ of $\alpha$ and are mutually separated by at least $1/(4Q^2)$. Thus the number of primitive returns is always at most $1+8Q\eta$.
+
+For uniform $\alpha$ in $[0,1)$ the expected count is $2\eta\sum_q\varphi(q)/q$ on the eligible moduli. This is $\gg_k Q\eta$. Indeed restrict to $q\equiv1\pmod{(k-1)!}$, writing $F=(k-1)!$. Use $\varphi(q)/q\ge1-\sum_{p\mid q}1/p$ over prime divisors. Each prime not dividing $F$ occurs at most $Q/(Fp)+1$ times, and $\sum_{j\ge2}j^{-2}<1$ while $\sum_{j\le2Q}1/j=O(\log Q)$. Since $Q\eta\to\infty$ by BF.3, the deterministic upper bound gives a probability bounded below in terms of $k$ of obtaining $\gg_k Q\eta$ returns. This intersects any events of probability tending to one. The order is sharp for this primitive test only.
+
+**Joint realization.** Let $s_0=\lfloor\log\log L/(2\log 6)\rfloor$ and $B=\lceil6^{s_0/2}\rceil$. In addition to the deletion below, remove both sites of each distinct pair $x,y$ with
+$$
+ \|D(x-y)\alpha\|\le s_0 B\beta\quad\text{for some }1\le D\le B.
+$$
+The expected combined deletion is $O_k((1+s_0B^2)\beta g^2)=o(g/L)$. By Markov it is $o(g/L)$ with probability tending to one, simultaneously with the arbitrary-start count below. Fix a rotation also achieving the primitive count.
+
+On **any** set of at most $s_0$ surviving sites, label the sites by distinct rational numbers so every consecutive source triple from the selected mixed words lying in this set becomes an exact midpoint equation. To prove existence, put all those midpoint rows in a matrix $M$. On the original coordinates each row evaluates to a signed selected height. If a coordinate difference vanishes on the rational kernel, express it using $r\le s_0-1$ independent rows. Cramer's rule on independent columns and the row norms $\sqrt6$ give a common denominator $1\le D\le B$ and absolute numerators at most $B$. Applying this relation to the original coordinates yields $\|D(x-y)\alpha\|\le rB\beta$, excluded above. Hence no coordinate equality holds identically on the kernel. A finite union of proper hyperplanes cannot cover a rational vector space, giving the desired labeling. The labeling may depend on the small set.
+
+**Triple consequence.** For $s_0\ge21$ every pairwise intersecting family of source triples across the entire union has a two-site cover. Otherwise use the three seed edges and at most 15 further edges from the rational-separation argument below to retain a counterexample on at most 21 sites, contradicting the rational two-site lemma. In particular two distinct triples sharing a pair in such a family need not come from the same height for this conclusion. A site used at multiple heights is still charged separately in (259). Rational realizability on small sets does not supply a global cheap payment.
+
+[Exact checks](../erdos142-list-energy/primitive.py) · [Output](../erdos142-list-energy/primitive.log) verify 51,455 rotation equivalences and three samples of primitive-list disjointness and spacing. They do not establish the asymptotic conclusions independently.
+
+### One rotation for many simultaneous height progressions
+
+**Finite separation principle.** Let $A$ have $g$ integer sites, fix $k\ge3$, and put $0<\beta<1/(16k)$. Suppose $H\beta/\log(2H)\to\infty$ and $m^2=o(H\beta)$. There is one deletion of $O_k(\beta g^2)$ sites and a union of $\gg H\beta/m$ disjoint arithmetic progressions of $m$ positive odd heights at most $H$, all with the same even step, having these properties on the remaining source $Y$.
+
+* Every mixed word of length $k$ in $2Y,2Y+h$ has distinct sources.
+* Two source sites in specified ordered slots determine the full word and height throughout the union. Each unordered source pair occurs at at most $k$ distinct heights throughout the union.
+
+**Choosing the rotation.** Write $\|\cdot\|$ for distance to the nearest integer and take $\alpha$ uniform modulo one. Delete both members of every distinct pair $x,y$ with $\|2d(x-y)\alpha\|\le 8k\beta$ for some $1\le d<k$. The expected cost is $O_k(\beta g^2)$ by uniformity. Use all odd $h\le H$ satisfying $\|h\alpha\|\le\beta$ as potential heights.
+
+There are $\gg H\beta$ odd starts $a\le H/2$ with $\|a\alpha\|\le\beta/2$ with probability tending to one. Indeed for $a<b$ and $0<\eta<1/2$, conditional on $b\alpha$ modulo one, $a\alpha$ modulo one is uniform on a translate of the grid of size $b/\gcd(a,b)$. Thus the covariance of the two interval indicators at radius $\eta$ has magnitude at most $4\eta\gcd(a,b)/b$. Summing uses $\sum_{a<b}\gcd(a,b)/b\le\sum_{d\mid b}1$ for each $b$, and the divisor counts sum to $O(H\log(2H))$ by counting multiples. The variance is $O(\beta H\log(2H))$, negligible compared to the squared mean. Chebyshev and Markov jointly give the desired starts and deletion cost.
+
+By pigeonholing multiples of $2\alpha$ choose $1\le j\le\lceil2m/\beta\rceil$ with $\|2j\alpha\|\le\beta/(2m)$. Each start generates $a+2ji$ for $0\le i<m$, within $H$ by $m^2=o(H\beta)$ and within radius $\beta$ by the triangle inequality. Each chosen progression rules out at most $2m-1$ starts by intersection, proving the count.
+
+**Why uniqueness survives approximation.** Write $2x_i+e_i h$ for an oriented word with alternating bits. For $i<j$, $d=j-i$ and any slot $t$,
+$$
+ 2d x_t-2(j-t)x_i-2(t-i)x_j
+ =[(j-t)e_i+(t-i)e_j-d e_t]h.
+$$
+The bracket has absolute value at most $3k$. Equal sites in slots $i,j$ would therefore force all sites equal by separation, impossible. For two words agreeing at $i,j$, subtraction gives $\|2d(x_t-x'_t)\alpha\|\le6k\beta$, forcing equality throughout. Consecutive source second differences then recover $h$ and the bits. Orient a given pair in fixed order. At any distance $d\ge2$ the intervening segment is unique by the same calculation with relative slots, hence gives one height. At distance one the left and right single-slot extensions each give at most one height. This gives $k$ in total. Clipping only removes words.
+
+**Application to B1.** Take $H=\lfloor n/L^{1+\zeta}\rfloor$ from (234), $\beta=1/(gL\log L)$ and $m$ from BF.3. The BF density assumption ensures both growth conditions since $n/g\ge\exp(c_k(\log n)^{\varepsilon_k})$ and $\log m=O(L^\gamma)$. The common loss is $o(\delta g)$. On every selected height the local cover demand is $(1-o(1))\delta g$ or larger, by the original clipping estimate. The anchored exclusion bound in the following section now holds **once over the entire union** for $k$-free $Y$, since its proof uses only ordered-slot uniqueness. For example a prescribed physical step used by at least $w$ words per chosen height can occur at most $g/w$ times across all lists together.
+
+The EG packing argument also works on the whole union. Start with $b=\lfloor3\delta g/(4k)\rfloor$ disjoint supports at each height. The graph joining supports at different heights sharing a pair has maximum degree $D=\binom{k}{2}(k-1)$. Retain those first in their closed neighborhood under independent continuous priorities. Per height the mean is at least $b/(D+1)$ and variance at most $b(1+D^2)$ by independence beyond distance two. Keep exactly $\Theta(H\beta/m)$ lists from the construction. Since $H\beta=o(b)$ by $g=n^{1-o(1)}$, a union bound gives an outcome meeting $W=\lfloor\delta g/(2k(D+1))\rfloor$ at every height. No source pair repeats in these selected supports.
+
+This gives $\gg n/(g m L^{2+\zeta}\log L)$ full arithmetic progressions with one common trim. Compared with the guaranteed count $Q/(g\log(2m))$ below this gains a factor of order $\log m/(L\log L)$, **allowing arbitrary starts**. These progressions need not start at half their step, so exact common-divisor conclusions do not automatically transfer. This does not prove (259).
+
+[Exact checks](../erdos142-list-energy/rotation.py) · [Output](../erdos142-list-energy/rotation.log) cover 240 covariance inequalities and ordered-slot uniqueness on test sources for lengths three through seven. The test sources check separation only, without any extremality assumption.
+
+### A per-list bound for adaptive difference and sum exclusions
+
+Fix $k\ge3$, an odd $q$ coprime to $(k-1)!$, and a $k$-free source $Y$ injective modulo $q$. Consider increasing mixed words of length $k$ in $2Y,2Y+h$ over **all** positive odd multiples $h$ of $q$, allowing any clipping. Use the source slots $x_i$. Fix distinct slots $i,j$, constants $a,b$ with $b\ne0$, and a collection of finite arithmetic progressions $I_l$ of lengths $n_l$ and nonzero steps. Then the total number of words with $a x_i+b x_j\in\bigcup_l I_l$ is at most
+$$
+ |Y|\sum_l r_k(n_l).
+$$
+The progressions can be chosen after seeing the source and separately on every modulus list. No common choice across moduli or polynomial dependence on height is required.
+
+**Proof.** Fix $x_i$. The label determines $x_j$. Modulo $q$ the source slots form a progression, and $j-i$ is invertible there. Hence both sites determine the entire residue sequence, and injectivity recovers every site. Its absolute second difference determines $h$, since physical parity alternates. The signed second difference determines the initial row, and this recovers the increasing physical word. Thus a given label occurs at most once at this anchor. The labels at this anchor form a subset of $a x_i+bY$, which is $k$-free. The indices of the labels lying on $I_l$ are therefore $k$-free as well. Sum over progressions and anchors.
+
+**Use on a BF list.** Apply this to any fixed finite number of slot and coefficient choices and sum their costs, writing $C$ for the total of the ranks $r_k(n_l)$ across these choices. If $C=o(m/L)$, at all but $o(m)$ heights the union of the excluded words costs $o(g/L)$ sites. Indeed the total count is at most $gC$ and one site per word suffices. The total loss in the capped combined cost is at most $gC$ by adding back those local payments to any residual cover. Under B1 on a trimmed BF list the remaining local cover demand is still $(1-o(1))\delta g$ at these heights. On the BF.3 scale with its density hypothesis, $r_k(m)=o(m/L^J)$ for every fixed $J$. Thus even $L^J$ progressions of length $m$ per slot choice are allowed for fixed $J$. For example one can simultaneously discard all words using a physical step in the chosen progressions, since $D=x_2-x_0$. This works also for triples. By taking both signs and all slot pairs one may exclude every support using a source distance in the collection.
+
+**Repetition versus mass.** For the seven labels in the four-term argument below, each type is a fixed two-slot linear form, so a single value accounts for at most $|Y|$ words per type over the whole list. For instance, if $u$ distinct heights each have at least $w$ words with one prescribed physical step at that height, then any one such step is prescribed at most $|Y|/w$ times and any progression of $n$ steps accounts for at most $|Y|r_k(n)/w$ of those heights. At $w\gg g/L$ this bounds repetition by $O(L)$ instead of the $m^{1/4}$ repetitions in the low-mass example below. It does not exclude dispersed labels or the same value reappearing on different moduli, so the global removal rule still needs separate control.
+
+[Finite check](../erdos142-list-energy/anchors.py) · [Output](../erdos142-list-energy/anchors.log). For three small injective models with $k=3,4,5$ the check enumerates physical words, tests anchored uniqueness across heights, and compares label counts on eight-term progressions with exhaustive ranks.
+
+### Repeated projections on an entire list of four-term heights
+
+The repetition condition below can hold on actual free sources even with one prescribed step per height and injectivity modulo the common divisor. The construction also shows the quantitative limitation of this example.
+
+Let $d\ge2$, $m=3d^4$, and choose $q\equiv1\pmod6$ sufficiently large. For $r=0,1,2$ and $0\le a,b,c,e<d$ put
+$$
+ j=a+db+d^2c+d^3e,\qquad h=q(2(r+3j)+1),
+$$
+$$
+ t=1+q(10m-3a-2d^2c-6d^3e),\qquad
+ D=2+q(20m+2r+1+6db+2d^2c-6d^3e).
+$$
+These heights run once through $q,3q,\ldots,(2m-1)q$. We have $D-2t=h$, $t>0$ and $D$ odd. The values $D,t,D+t,D-t$ are independent of $a,b,c,e$ respectively when all other indices are fixed. Thus each of the four difference labels occurs at least $d$ times. No record can be removed by the rule below with threshold less than $d$.
+
+**Realization.** Put $v=\lfloor q/24\rfloor$. Choose a four-term-free subset of $[0,v)$ of size $r_4(v)$ and retain $mB$ of its elements, $B=\lfloor r_4(v)/m\rfloor\ge1$. Assign $B$ distinct elements $s$ to each height without reuse. For each such element put into $A$ the four sites
+$$
+ x=8s,\qquad x+t,\qquad x+D,\qquad x+t+D.
+$$
+All sites lie in $[0,40mq)$ by the formulas. Their residues modulo $q$ are $8s+i$ for $0\le i\le3$, distinct and below $q/2$. In any modular progression of four such residues the second differences must vanish as integers. The contributions of the low digits $i$ are at most six in magnitude, so the four $s$ values themselves form an arithmetic progression. They must coincide. A nonconstant residue progression therefore uses one block in forward or reverse order. The four source sites there have unequal successive gaps $t,D-t,t$ since $D-2t=h>0$. This proves ordinary four-term freeness.
+
+At any tested height $h'$ a mixed physical progression in $2A\cup(2A+h')$ alternates rows. Its source residues are a modular progression since $q$ is odd and divides $h'$. Constant residues would give just one source and at most two physical sites. The reverse order is impossible since positions zero and two lie in the same row and must increase. The forward order requires $2t\pm h'=D$, forcing $h'=h$ and the plus sign. Conversely that choice works. All lifts fit in $[0,80mq)$ by the displayed formulas. Hence each height has **exactly** $B$ disjoint supports, all with its single prescribed step. No pair is shared across heights.
+
+**Why this leaves B1 open.** With $g=r_4(40mq)$, the product of maxima at lengths $m,v$ in base $2v$ gives $g\ge r_4(m)r_4(v)$ by separating second differences. Consequently $|A|/g\le4/r_4(m)$ and $B/g\le1/(m r_4(m))$. The example cannot reach the original demand when $L=\log\log(80mq)=o(m)$ and $m\to\infty$. It tests the repetition condition alone, without the high occupancy or precise scale requirements of BF.3.
+
+[Construction](../erdos142-list-energy/full.py) · [Results](../erdos142-list-energy/full.log). The check uses one ternary tag per height, verifies the four multiplicities, lifts and injectivity through 12,288 heights, and directly checks ordinary freeness at 48 and 243 heights.
+
+### Height-dependent exclusions and repeated projections
+
+Assume the BF.3 hypotheses used below, $k\ge4$. Write $E=E(A)$. At each positive odd height $h$ choose at most $P$ typed values of step $D$, offset $t$ or sum $S$ in the first four positions. The choices may depend arbitrarily on the height and the source. For each sign $H=\pm h$ make a record for each chosen value that occurs, merging identical $(H,D,t)$ records when $D$ and $t$ both specify the same row parameters. Keep sum records $(H,S)$ separate. Let $w$ count physical words in a record, and $N_h$ count distinct words covered by the choices at $h$.
+
+Attach the following labels, keeping different representation functions separate but identifying equal arguments of the same function.
+$$
+\begin{array}{c|c}
+ (H,D,t),\ H=D-2t & r_-(D),\ r_-(t),\ r_-(D+t),\ r_-(D-t)\\
+ (H,S)& r_+(S),\ r_{1,-3}(H-S),\ r_{1,-3}(-H-S).
+\end{array}
+$$
+A label consists of the function name and argument, not its numerical count. Every attached count bounds $w$. For the first row use respectively the ordered pairs $(x+D,x),(y,x),(y+D,x),(x+D,y)$ from $(x,y,x+D,y+D)$. Each pair recovers the whole word given the record. For the second row use $(x,y+D),(x,y),(y+D,x+D)$. Indeed $x-3y=H-S$ and $(y+D)-3(x+D)=-H-S$. Given the sum and signed height each of these pairs determines the other sites. This works with clipping and any extra restrictions.
+
+**Removal rule.** Repeatedly pick any label on at most $d$ remaining records and remove all its incident records, for a positive integer $d$. Ignore labels with zero incidence. Let $N_h^*$ count the union of the words in removed records at height $h$. Then
+$$
+ \sum_h (N_h^*)^2\le 6PdE.
+$$
+Charge each removed record to the label removing it. Each label receives at most $d$ charges, and the squared counts over all labels sum to at most $3E$. Cauchy–Schwarz at each height costs at most $2P$ since both signs are allowed. This proof works for any assignment of records to incident labels of load at most $d$.
+
+Consequently at most $6PdEL^4/g^2$ of the disjoint candidate lists have any height with $N_h^*\ge g/L^2$. If $Pd=o(Qg^2/(EL^4\log(2m)))$, the removed records can be excluded while preserving $(1-o(1))\delta g$ cover demand at every height of all but $o(Q/\log(2m))$ lists. This includes $P,d$ bounded by arbitrary fixed powers of $m$. In the remaining records **every attached label occurs more than $d$ times**. At a fixed signed height each of $D,t,D+t,D-t$ determines the others, and each sum label argument determines $S$. Hence every remaining label occurs at more than $d/8$ distinct positive heights. This conclusion concerns the chosen records only. It cannot be applied to the entire exceptional family without checking the per-height bound $P$.
+
+**Moving values with no restriction on their combined range.** Suppose the exclusions are described by $P$ prescribed polynomial functions of positive height, each of degree at most $b\ge1$ and with a fixed type. For each sign and function, the corresponding $D,t$ are polynomials, at least one nonconstant since $D-2t=\pm h$. For a sum function at least one of $S,H-S$ is nonconstant. Charge every record to such a nonconstant argument, choosing a generating function once if duplicated. A label receives at most $2bP$ charges by the polynomial root bound. Thus $\sum_h N_h^2\le12bP^2 E$ even if no two heights use the same excluded value. This controls polynomially varying concentrations but leaves arbitrary families with many repeated projections.
+
+[Slot check](../erdos142-list-energy/adaptive.py) · [Output](../erdos142-list-energy/adaptive.log). All seven representation bounds were tested over 38,194 nonempty signed groups from subsets of $[0,10)$, including repeated sites.
+
+### Four-term pair recurrence and simultaneous exclusions
+
+Assume the same BF.3 and energy hypotheses as below, including the density input for the chosen $k$. For four terms the ordered source sites of any alternating physical progression are
+$$
+ (x,y,x+D,y+D),\qquad t=y-x,\quad S=x+y+D,\quad H=D-2t=\pm h.
+$$
+Here $D$ is the positive physical step. Write $r_-(u),r_+(u),r_{1,-3}(u)$ for the ordered representation counts in $A^2$ of $a-b,a+b,a-3b$, respectively. Each has squared sum at most $E=E(A)$ by Cauchy–Schwarz on scaled difference counts.
+
+**Three possibilities for a frequent pair.** The two pairs in slots $(0,2),(1,3)$ have common difference $D$, those in $(0,1),(2,3)$ have common difference $t$, and those in $(0,3),(1,2)$ have common sum $S$. Once two sites and their slots are fixed, the complementary pair is a representation of that same value. Each completion fixes the height. Discard words with any of
+$$
+ r_-(D)\ge T,\qquad r_-(t)\ge T,\qquad r_+(S)\ge T.
+$$
+There are at most $3E/T^2$ exceptional values counted with their types. Each unordered pair occurs on fewer than $12T$ heights among retained words, allowing both slot orders. For $T=g/m^a$ with fixed $a>0$, the exceptional count is $o(g/m^J)$ for every fixed $J$ by the energy estimate. The step alone does not account for all six pairs.
+
+**A fixed collection of values.** For any $k\ge4$ take the first four physical positions. Fix an arbitrary collection of $P$ typed values of $D,t,S$ before choosing lists, possibly depending on the source. Let $N_h$ count increasing physical progressions at height $h$ using any of them. Then
+$$
+ \sum_{h>0,\ h\ \mathrm{odd}} N_h^2\le 2P^2 E.
+$$
+For fixed signed $H$ and prescribed $D$, the first pair has difference $(D-H)/2$. For prescribed $t$, the first and third sites have difference $2t+H$. For prescribed $S$, use $x-3y=H-S$. In each case a representation fixes all four positions and the remaining physical progression. For each prescribed value the argument of its representation function is injective in $H$ (omit nonintegral arguments). Summing squares over both signs costs a factor two, and summing the $P$ functions costs the stated $P^2$ by Cauchy–Schwarz.
+
+On the mutually disjoint candidate lists below, at most $2P^2 E L^4/g^2$ lists contain any height with $N_h\ge g/L^2$. Hence for
+$$
+ P=o\left(\frac{g}{L^2}\sqrt{\frac{Q}{E\log(2m)}}\right)
+$$
+one may discard every word using the collection while retaining $(1-o(1))\delta g$ local cover demand at every height of all but $o(Q/\log(2m))$ lists. One site per discarded word suffices. This allowance includes $P=m^J$ for every fixed $J$ by (558) and BF.3. The excluded values must be common to the lists.
+
+**Four-term alternative under B1.** Use the disjoint candidates below and first remove any such fixed collection. Either at least half the remaining lists allow $b=\lfloor3\delta g/16\rfloor$ disjoint supports at every height avoiding all three exceptional types, or on at least half there is a height where one exceptional type alone has cover number at least $(1/12-o(1))\delta g$. Indeed in the second case a maximal matching of ordinary remaining words covers them by at most $4b$ sites, and the union of the three exceptional subfamilies can be covered by summing their costs. In the first case the full-list energy argument below applies with sampling probability $c_4/T$ by the $12T$ bound, yielding $\gg m^a Q/(g\log(2m))$ full lists at EG's $W$. This does not claim the larger EH demand. The second case still permits many different exceptional values depending on the height. The energy upper bound $3E/T^2$ need not fit the fixed-collection allowance.
+
+[Finite verification](../erdos142-list-energy/four.py) · [Output](../erdos142-list-energy/four.log) checked the slot and signed-height bounds on 7,424 ordered rows over subsets of $[0,10)$.
+
+### Frequent pairs reduce to a sparse set of steps for five or more terms
+
+Take $k\ge5$ and the BF.3 scale with its density assumption. Fix $A$ of size $g=r_k(n)$ as below. For any fixed $a>0$ put $T=g/m^a$. There are sets $X\subseteq A$ and $\Delta\subseteq[1,n]$ with
+$$
+ |X|+|\Delta|=o(g/m^J)\qquad\text{for every fixed }J>0
+$$
+such that the following holds simultaneously over **all positive odd heights**. Remove $X$ and consider mixed progressions in $2A,2A+h$ with distinct sources and with physical step outside $\Delta$. Any fixed source pair appears at only $O_k(T)$ heights. The step restriction is unnecessary for occurrences in opposite rows.
+
+**Proof.** Use $E(A)=o(g^3/m^B)$ for every fixed $B$ as justified from DS below. For fixed nonzero integer coefficients $c,d$ let $R_{c,d}(w)$ count ordered solutions of $cu+dv=w$ in $A^2$. Cauchy–Schwarz on the two scaled difference counts gives $\sum_w R_{c,d}(w)^2\le E(A)$. Thus fewer than or equal to $E(A)/T^2$ values have at least $T$ solutions. Only finitely many coefficient choices depending on $k$ will be used.
+
+Write the physical progression as $2x_i+e_i h=b+iD$, with $D>0$. Mixed parity forces alternating $e_i\in\{0,1\}$. Fix the ordered pair $x_i,x_j$ and its two slots $i<j$, and the initial bit.
+
+* If the slots have opposite parity, at least two other slots $t<u$ have the same parity as one of the fixed slots $v\in\{i,j\}$. This is where $k\ge5$ is used. Then
+$$
+ (u-v)x_t+(v-t)x_u=(u-t)x_v.
+$$
+The coefficients are nonzero. The pair $x_t,x_u$ fixes $D$ and then $h$ by the original opposite-row pair. Put in $X$ every $x_v$ with at least $T$ solutions for any of these slot choices.
+* If the slots have equal parity then $D=2(x_j-x_i)/(j-i)$ is fixed. Take any two slots $t<u$ of the opposite parity. Then $x_u-x_t=(u-t)D/2$. Again their values determine $h$ since $D$ is known. Put in $\Delta$ every possible step with at least $T$ solutions to this difference equation for some slot choice. Here $D\le n-1$ by the same-row spacing of two consecutive slots of that parity.
+
+Both exceptional sets have the asserted bound by the second moment and injectivity of the target value in $x_v$ or $D$. Summing over slot choices proves the occurrence bound. [Exact slot check](../erdos142-list-energy/roles.py) · [Results](../erdos142-list-energy/roles.log) for $5\le k\le12$.
+
+**Consequence under B1.** Use the disjoint candidate lists $\mathcal Q$ and $b=\lfloor3\delta g/(4k)\rfloor$ of the next argument. Remove $X$ before choosing any supports. At least one of these conclusions holds.
+
+1. On $\gg_k m^a Q/(g\log(2m))$ complete lists we can retain the same $W$ per height without repeating any pair, using no step in $\Delta$.
+2. On at least half the candidate lists there is a height at which the supports with steps in $\Delta$ alone require a site cover of size at least $(1/4-o(1))\delta g$ on the trimmed source.
+
+Indeed if at least half the lists admit $b$ disjoint supports avoiding $\Delta$ at every height, fix them and apply the next proof to those lists. The first moment becomes $O_k(bT)$ by the occurrence bound and disjointness of heights. The large-collision square bound is unchanged. In particular the number of incompatible pairs is $o(|\mathcal Q|T)$ by using a sufficiently large fixed power in that bound. Use sampling probability $c_k/T$ and the same truncation. Otherwise each failing list has a height where a maximal matching outside $\Delta$ costs at most $kb$ sites to cover by its union. The full cover lower bound there is $(1-o(1))\delta g$ by BF and $|X|=o(\delta g)$, proving the second conclusion. At $k=5$ or larger the $W$ here is the EG demand, not necessarily the original cap. This dichotomy does not exclude the concentrated-step case or settle (259).
+
+### Keeping every height by controlling collisions between lists
+
+**Conditional strengthening of EG.** Use BF.3 and EG with the same fixed $k$, source $A$, original B1 gap, $m,Q,L,g,K=\binom{k}{2},D=K(k-1)$ and $W=\lfloor\delta g/(2k(D+1))\rfloor$. Use the density input of BF.3, in particular AG.2 where required. Then there are
+$$
+ \gg_k \frac{Q}{g\log(2m)}
+$$
+mutually disjoint **full** height lists $H_q$ with $W$ site-disjoint crossing supports per height on their BF remainders and no repeated source pair anywhere. This improves (613) by a factor of order $m^2 L/\log(2m)$ and exceeds the almost-full count below by order $L^3$. For triples $W\ge s$ eventually. The conclusion is a necessary consequence of failure, not an unconditional packing assertion.
+
+**Disjoint candidate lists.** Write $z=2m$. There are $\gg Q/\log z$ integers $Q\le q<2Q$ with no prime factor at most $z$. Here are details to avoid any uniform sieve assumption. For $\sigma=1+1/\log z$,
+$$
+ \prod_{p\le z}(1-1/p)^{-1}\le
+ \exp\left(2\sum_{p\le z}\frac{\log p}{p\log z}\right)
+ \sum_{j\ge1}j^{-\sigma}\ll\log z .
+$$
+Compare each factor to $(1-p^{-\sigma})^{-1}$ using $1-e^{-x}\le x$. The sum of $\log p/p$ is at most $2\log z$ from $\sum_{p\le z}\lfloor z/p\rfloor\log p\le\log(z!)$ and $\lfloor z/p\rfloor\ge z/(2p)$. Truncate inclusion-exclusion after the first odd integer $r\ge10\log z$, a lower bound by the alternating binomial identity. Replacing counts by $Q$ divided by the squarefree product costs $O((r+1)z^r)=Q^{o(1)}$ in total since $(\log z)^2=o(\log Q)$. The discarded product tail is bounded in absolute value by $\sum_{j>r}(\sum_{p\le z}1/p)^j/j!=o(1/\log z)$ using $\sum_{p\le z}1/p\le\log z$. This proves the count. Equation (267) and Markov remove $o(Q/\log z)$ choices for the BF trim. For the remaining set $\mathcal Q$, equality $uq=u'q'$ with positive odd multipliers below $2m$ implies $q\mid q'$ and conversely, so lists are disjoint.
+
+**Prepare before sampling.** At each height of every candidate list fix a site-disjoint family of
+$b=\lfloor3\delta g/(4k)\rfloor$ crossing supports, possible by the cover lower bound in EG. Fix witnesses for these supports. No inter-height avoidance is imposed yet. For a fixed list $q$ and height $h$ therein let $w_{q,h}(q')$ count its fixed supports sharing a pair with any fixed support on list $q'\ne q$. Then
+$$
+ \sum_{q'\ne q}w_{q,h}(q')\ll_k bg.
+$$
+Indeed each pair has $O_k(g)$ possible heights by the nonzero slot identity of EG and each height lies in only one list.
+
+**Large collisions are scarce.** Uniformly in $q,h$, for every fixed $J>0$,
+$$
+ \sum_{q'\ne q} w_{q,h}(q')^2=o(g^3m^{-J}).
+$$
+To see this form the pool of at most $Kb$ unordered pairs from the fixed family at $q,h$. For a competing support at $uq'$, specify the order and slots $i<j$ of a shared pair $x,y$, a third slot $t$, and a nonzero coefficient $c$ as in EG. There are $O_k(1)$ patterns. With $a=j-i$, define the **set**
+$$
+ P=\{(j-t)x+(t-i)y:(x,y)\text{ from the pool in the specified order}\}.
+$$
+The competing third site $v$ satisfies $av-p=cuq'$ for $p\in P$. For fixed pattern, multiplier and competing modulus the competing supports are disjoint, hence their third sites are distinct. Each competing support can account for at most $K$ old supports. Thus $w$ is bounded by $K$ times a sum of $O_k(m)$ counts $f(cuq')$, where $f(d)=\#\{(v,p)\in A\times P:av-p=d\}$ for that pattern. In particular repeated values in the pool do not require multiplicity weights. For fixed pattern and multiplier the arguments are distinct as $q'$ varies. By Cauchy–Schwarz,
+$$
+ \sum_d f(d)^2\le\sqrt{E(A)E(P)}\le\sqrt{E(A)|P|^3}.
+$$
+Here $E$ counts equal differences. Another Cauchy–Schwarz over patterns and multipliers costs $O_k(m^2)$ in total. Apply (558) with an arbitrarily large fixed power. For general $k$ the proof of DS works with AG.2 in place of the triple density estimate. The reduction modulo the chosen prime reflects each consecutive midpoint equation separately, so an increasing $k$-term progression among representatives would lift to a nonconstant progression in $A$ (reverse if decreasing). The density contradiction uses $\log m=O(L^\gamma)=o((\log n)^{\varepsilon_k})$. This explains exactly where the external density assumption is used.
+
+**Random selection.** Mark a pair of lists incompatible if in either direction some $w>b/m$. Since $b\asymp_k g/L$, the square estimate, summed over $m$ heights per source list, gives $o(|\mathcal Q|g)$ incompatible pairs. Select each list independently with probability $p_0=c_k/g$ for a sufficiently small fixed positive constant. Expected selected incompatible pairs are $o(p_0|\mathcal Q|)$. For each height of a selected list sum the weights from selected compatible lists. Conditional on selection of this list, the mean is at most $b/100$ by the first moment. Each summand is bounded by $b/m$. Multiplying the sum by $m/b$ and using $e^x\le1+(e-1)x$ on $[0,1]$, the probability of exceeding $b/10$ is at most $\exp((-1/10+(e-1)/100)m)$. The union over its $m$ heights is $o(1)$. Discard lists failing this test and one endpoint of each selected incompatible pair. By expectation some outcome leaves $\gg_k |\mathcal Q|/g$ lists. Removing every fixed support with an outside pair conflict loses at most $b/10$ at each retained height.
+
+**Finish.** Within each list apply EG's independent-priority argument to the survivors. The conflict degree is at most $D$ by (266), and $0.9b/(D+1)$ exceeds $W$ by a fixed positive fraction of $b$ for fixed $k$. The probability of any short height is $O_k(m/b)=o(1)$ per list, so choose a successful outcome separately on each. No cross-list conflict can reappear. This proves the claim.
+
+[Finite checks](../erdos142-list-energy/verify.py) · [Results](../erdos142-list-energy/verify.log) test the distinct-completion count on 442 disjoint triple subfamilies, the correlation inequality on their pools and list disjointness on four small scales. They do not test the asymptotic inputs. At the guaranteed list count the total selected pair use is only $O_k(Qm\delta/\log(2m))=o(g^2)$. An independent obstruction beyond the raw pair budget is still needed for (259).
+
+### More simultaneous BF lists forced by the original B1 gap
+
+Use exactly BF.3 and EG, including their density hypothesis, $m,Q,g,L,K,D,W$ and the same common source at every modulus. Write
+$$
+ R_m=\sum_{u=1}^{2m}\frac1{r_k(\lceil u/2\rceil)},\qquad
+ B_1'=\left\lfloor\frac{Q}{mgLR_m}\right\rfloor,\qquad
+ B_2'=\left\lfloor\frac{Q}{gL^3\log(2m)}\right\rfloor .
+$$
+Under B1 failure one can select $B_1'$ **full** lists as in EG, or separately $B_2'$ lists with at most $O_k(m/L)$ heights omitted in each. All original height lists chosen within either construction are mutually disjoint. On every retained height there are $W$ site-disjoint supports, with no source pair used twice anywhere in the construction. For triples this fills the original cap $s$ since $W\ge s$ eventually. Relative to (613) the factors are $m^{1-o(1)}$ and $m^{2-o(1)}$ respectively. Indeed $R_m\le O_k(\log(2m)\exp(C_k\sqrt{\log(2m)}))$ by the digit lower bound, and the BF.3 scale makes all three list counts diverge.
+
+**Full lists.** For a fixed source pair and multiplier $u$, use the nonzero identity in EG following (613),
+$$
+ (j-i)z-(j-t)x-(t-i)y=c u q,\qquad c\ne0.
+$$
+For each of the boundedly many slot and sign choices, $z$ belongs to at most $j-i$ classes modulo $u$ and determines $q$. Thus the number of incidences $(q,u)$ per pair, summed over the list multipliers, is at most
+$$
+ O_k\left(\sum_{u\le 2m} r_k(\lceil n/u\rceil)\right)=O_k(gR_m).
+$$
+For the last inequality use maxima of lengths $\lfloor n/u\rfloor$ and $\lceil u/2\rceil$ as high and low digits in base $u$. Low second differences are strictly smaller than $u$ in absolute value, and the high rank loses at most a factor two compared to $r_k(\lceil n/u\rceil)$. Here $2m<n$. This is the residue argument of (609) applied to the full lists.
+
+Before each new stage there are at most $KB_1'mW$ previously used pairs. Averaging over the remaining $\gg_k Q$ good moduli gives $O_k(W/L)$ old pair incidences in the entire new list. As in EG, avoiding earlier heights removes at most $B_1'm^2=o(Q)$ choices. Choose a modulus meeting the average bound. Even concentrating every collision at one height costs only $O_k(W/L)$ members of its initial disjoint family. The truncation and independent-priority argument after (614) therefore apply unchanged.
+
+**Almost full lists.** Count multiplicities $a_h$ of $h=uq$ over all integer $Q\le q<2Q$ and odd $1\le u<2m$. Then
+$$
+ \sum_h a_h^2=O(Qm\log(2m)).
+$$
+Indeed in $uq=u'q'$ write $u=da,u'=db$ with $a,b$ coprime, so $q=bz,q'=az$. For $l=\max(a,b)$ there are at most $2l$ choices of $(a,b)$, at most $2m/l$ choices of $d$ and at most $2Q/l$ choices of $z$. Summing proves the estimate. Discard heights with $a_h>L\log(2m)$. This loses $O(Qm/L)$ incidences. By choosing the implicit constant sufficiently large, $\gg_k Q$ good moduli each lose at most $O_k(m/L)$ heights, since BF supplies a fixed positive proportion before discarding.
+
+For any pair there are $O_k(g)$ distinct possible heights by the same nonzero identity, since each third site determines $h$. The remaining incidences per pair are therefore $O_k(gL\log(2m))$. The $KB_2'mW$ old pairs cost on average $O_k(mW/L^2)$ incidences in a new list, even after excluding $B_2'm^2=o(Q)$ moduli overlapping earlier full lists. Here $m^2=o(g)$ by the digit bound. Choose a list meeting this estimate and additionally omit heights with more than $W/L$ old pair incidences, at most $O_k(m/L)$ heights. Apply EG on the retained heights as before.
+
+**Consequence for (259).** On the retained triple heights these simultaneous selections certify full capped cost by themselves, even if payments are shared across the chosen moduli. Thus a purely local improvement of the upper comparison with the total packing number cannot settle this case. To exclude B1 by this route one needs an independent obstruction to the simultaneous configurations. The elementary pair budget is still insufficient, since even $KB_2'mW=O_k(Qm\delta/(L^3\log(2m)))=o(g^2)$. The larger second count cannot be claimed for full lists.
+
+### A shared-payment bound at unchanged local caps
+
+Use the three-site residual supports at each height, with duplicates at the same height merged. Write $U_s$ for the minimum combined cost on these families as in (260). Let $v$ be the maximum **total number of triples** selectable with at most $s$ per height, disjoint within a height and with no unordered source pair used twice anywhere. This differs from counting heights filled to demand. Let $f$ count filled heights in one such maximum selection. Let $B\ge1$ bound the number of labelled triples containing any fixed pair across the list. Then
+$$
+ v\le U_s\le 6v-2sf-\left\lceil\frac{v}{1+3(B-1)}\right\rceil.
+$$
+The lower bound follows since a pair or local site pays for at most one selected triple and a cap pays for at most $s$. For full odd-defect supports $B=6D$ suffices by the six completions per height. If all heights are multiples of a common odd modulus $q>1$ on which the source is injective, take $B=3$. Indeed each of the three center roles determines the missing residue modulo $q$, hence the missing site, then its absolute defect determines the height. This gives $U_s\le (41/7)v-2sf$ in that setting.
+
+**Proof of the upper bound.** Pay the $f$ caps and the selected sites at every unfilled height, costing $3v-2sf$. Each remaining triple contains a selected pair, else it could be added. Call a selected triple an owner of a remaining triple if one of its pairs occurs there. For one owner $abc$, consider the remaining triples having only this owner. First put aside copies of $abc$ itself at other heights. Each other private triple contains exactly one pair of $abc$.
+
+Group the other private triples by their pair in $abc$. Record each by its height and third site outside $abc$. For triples in different groups these records must agree in height or in third site. Otherwise removing the owner and inserting both increases the total by one. The two insertions are at different unfilled heights, avoid all selected local sites, share only one site, and use no pair of any other owner.
+
+If at most two groups are nonempty, pay their pairs and if necessary one owner pair for the set-aside copies, at cost at most two. With three nonempty groups, two groups have a common constant coordinate throughout their union. To see this, if one group contains two records differing in both coordinates, each other group is confined to the two opposite corners of their rectangle. These corners disagree in both coordinates, forcing the two other groups to be the same singleton. Otherwise any nonsingleton group lies on one row or column, and every record of the other groups lies on that line too. For three singletons use any two. In the common-height case pay the shared site of the two group pairs locally at that height. In the common-third-site case pay the pair of that site with the shared site of the two group pairs globally. Pay the remaining group pair globally, covering the set-aside copies too. Thus two payments always suffice for one owner's private triples.
+
+For each remaining triple with multiple owners, link two of them arbitrarily. The simple graph on the $v$ owners has maximum degree at most $3(B-1)$ since each owner uses three pairs and itself counts against each multiplicity. Greedily select an independent set of at least $\lceil v/(1+3(B-1))\rceil$ owners. Pay only the two private payments there and all three pairs for every other owner. Each multiply owned triple still has a fully paid owner. If extra local payments exceed a cap, take the cap instead. This proves the bound.
+
+**Scope for (259).** With preliminary removals charge their costs separately. For example, on an injective list with $U_s=|H|s$ for the residual instance, $v\ge(7/41)(|H|+2f)s$. Conversely a strict upper estimate on the displayed combined bound below the target would suffice. This comparison alone supplies no such estimate. It requires neither the two-site lemma nor a change of demand. [Record check](../erdos142-intersection/shared.py) · [Output](../erdos142-intersection/shared.log) covers all 2,535 compatible ordered triples of nonempty groups in a three-by-three grid.
+
+### A uniform improvement on the factor three for residual triples
+
+**Theorem.** Let $F$ be a finite family of three-element sets with a two-coloring having no monochromatic edge. Assume each pair belongs to at most six edges and every pairwise intersecting subfamily has a cover of size at most two. Write $v=\nu(F)$ for the maximum number of disjoint edges and $\tau=\tau(F)$ for the minimum number of sites meeting every edge. Then
+$$
+ \tau\le(3-\epsilon_0)v,\qquad
+ \epsilon_0=1/374755040.
+$$
+The assumptions pass to all subfamilies. For the odd-defect problem, two endpoints have opposite parity, and a fixed pair has at most six completions. The intersecting-family hypothesis is supplied by either of the arithmetic tests below. It is essential to impose a restriction of this kind, as the height-13 example shows.
+
+**Proof.** Fix a maximum matching with site union $S$. A replacement is an edge meeting $S$ in just one site. By the disjoint replacement bound proved below, $r$, the matching number of the replacements, satisfies $r\le K(3v-\tau)$ for $K=4998$. The proof there uses only the codegree and intersecting-family assumptions. Let $C$ consist of all sites of $r$ disjoint replacements. It meets every replacement by maximality, with $|C|=3r$ and $|C\cap S|=r$. Every edge meets $S$.
+
+First suppose every edge has exactly two sites of one fixed color $X$ and one of the other color. Paying $C$ and all $2v$ matched sites of color $X$ suffices, since every edge avoiding $C$ meets $S$ at least twice. With $d=3v-\tau$ this gives
+$$
+ v\le d+3r\le(1+3K)d,\qquad
+ \tau\le(3-\alpha)v,\quad \alpha=1/14995.
+$$
+
+In the general case use the two colors $X,Y$. Let $F_X$ consist of edges avoiding $C$ whose intersection with $S$ consists of two $X$ sites. Their remaining site is in $Y$ outside $S$. Define $F_Y$ symmetrically. These families have **disjoint vertex sets**, because their possible sites are respectively
+$$
+ (S\cap X)\cup(Y\setminus S),\qquad
+ (S\cap Y)\cup(X\setminus S).
+$$
+Thus $\nu(F_X)+\nu(F_Y)\le v$. One cover pays $C$, all sites of $(S\cap Y)\setminus C$ and a minimum cover of $F_X$. Indeed an uncovered edge would meet $S$ at least twice and only in $X$, hence exactly twice by the coloring. Interchanging colors gives another cover. Adding their costs and applying the first case to both subfamilies yields
+$$
+ 2\tau\le 6r+(3v-r)+(3-\alpha)v.
+$$
+Therefore $\alpha v\le2d+5r\le(2+5K)d$, giving the claimed constant. This resolves the near-equality case left in the replacement argument below.
+
+**Application at the original demand.** In BD.4 for $k=3$, write $v_h(P)$ for the residual matching number after exceptional-site removal $W_h$ and the payment $P$. For every $P$ the combined cost is bounded above by
+$$
+ |P|+\sum_h\min\{s, |W_h|+(3-\epsilon_0)v_h(P)\}.
+$$
+On any good height with $|W_h|=o(\delta g)$, B1 therefore forces
+$$
+ v_h(\varnothing)\ge
+ \left(\frac14+\frac{\epsilon_0}{4(3-\epsilon_0)}-o(1)\right)\delta g.
+$$
+This follows by dividing the BD.4 lower bound after subtracting $|W_h|$. On the arithmetic lists below with $r_3(M)/M=o(\delta)$ the removal condition holds outside $o(M)$ heights by averaging. The matching lower bound still exceeds the cap $s\sim\delta g/48$. An upper estimate after shared payments is missing, so this does not establish (259).
+
+[Exhaustive check](../erdos142-intersection/parity.py) · [Output](../erdos142-intersection/parity.log). For a fixed three-versus-three coloring, all 262,144 families were classified by the hereditary intersecting-family test. The 197,184 eligible families passed the replacement, disjointness and cost inequalities. This small check supplements the argument and does not verify the arithmetic classification by itself.
+
+### A linear saving from disjoint replacements
+
+Fix one residual family of three-site supports at an odd height, after pair payments and any preliminary deletions. Assume every intersecting subfamily has a two-site cover, as ensured by the removal below. Let $M_1,\ldots,M_v$ be a maximum matching, $U$ the sites outside it and $\tau$ the cover number. A replacement for $i$ is an edge consisting of one site of $M_i$ (its anchor) and two sites of $U$. Let $r$ be the maximum number of disjoint replacements. Then
+$$
+ \boxed{\tau\le 3v-\lceil r/4998\rceil.}
+$$
+This saving is independent of the total number of links. The constant is deliberately conservative.
+
+**Anchored covers.** The family $F_i$ of edges meeting only $M_i$ among matched edges is intersecting, since otherwise two edges replace one. Call a replacement eligible if $F_i$ has a cover of size at most two including its anchor. Whenever $i$ admits a replacement it admits an eligible one. Indeed if a site has no replacement anchored there, the other two matched sites cover $F_i$, and every replacement is eligible. Otherwise every site is an anchor and a two-site cover must contain a site of $M_i$ to hit $M_i$ itself.
+
+Take any $s$ disjoint eligible replacements $E_i$, necessarily on distinct indices. Choose corresponding covers $C_i$ containing their anchors. Start with all matched sites paid. We want to substitute $C_i$ for $M_i$ on many indices. Any edge meeting three distinct substituted blocks and avoiding all their anchors would allow those three matched edges to be replaced by their disjoint replacements plus this edge, impossible. For the same reason an edge meeting exactly two blocks $i,j$ of the entire matching and avoiding their anchors must meet $E_i$ or $E_j$ outside the matching. It therefore has exactly one site in each block and a third site in $U$ belonging to one of these replacements.
+
+On the $s$ indices join such conflicting pairs. Charge a link to an index whose replacement contains that third site. At the charged index there are at most two choices of nonanchor matched site and two choices of external site. A fixed pair has at most six completions, by choosing which of three positions is the center and the sign of the defect. Hence at most $24s$ links occur. An independent set has size at least $s/49$ by the random-order bound. Substituting there is safe, since edges meeting just one matched block are covered locally, and every edge meets the maximum matching. Thus $3v-\tau\ge s/49$.
+
+**Removing the eligibility restriction.** Take a maximal disjoint collection of eligible replacements of size $s$. Temporarily pay the $s$ corresponding matched blocks and their $2s$ external sites, and discard all incident edges. The remaining $v-s$ matched edges still form a maximum matching, since a larger one could be combined with the removed matched edges. Each remaining block now has at least one site without a replacement. Otherwise all its original sites were anchors and some originally eligible anchor still has a replacement avoiding the paid sites, contradicting maximality. So every surviving replacement is eligible in the reduced family.
+
+From $r$ disjoint replacements at least $r-3s$ survive, losing at most $s$ indices and at most $2s$ further replacements through external sites. Applying the first step to the reduced family gives
+$$
+ 3v-\tau\ge (r-3s)/49-2s=(r-101s)/49.
+$$
+Together with $3v-\tau\ge s/49$ this gives the stated bound by $r\le102\cdot49(3v-\tau)$ and integrality.
+
+**Remaining structure.** If $3v-\tau=o(v)$ then $r=o(v)$. Pay the two external sites of each member of a maximal disjoint replacement family and all its matched blocks, costing at most $5r$. Every surviving edge now meets the remaining matched union in at least two sites by maximality. The residual cover number is still $3(v-r)-o(v)$. Thus the near-equality case addressed above reduces to supports with at least two matched sites. A linear saving in the other case alone does not prove (259).
+
+### A sharp odd-defect example and simultaneous removal of exceptions
+
+**The two-site lemma does not hold at every height on genuine maxima.** At $h=13$ take $A=\{0,2,3,8,9,11\}$ in $[0,12)$. The [finite check](../erdos142-intersection/sharp.py) verifies freeness and excludes all $\binom{12}{7}=792$ larger seven-site candidates. The full supports of $|x+z-2y|=13$ are
+$$
+  (0,2,11),\ (0,3,8),\ (0,9,11),\ (2,3,9),\ (2,8,9),\ (3,8,11)
+$$
+listed in increasing order irrespective of role. There are no repeated-site supports. Every two supports intersect. Each site appears three times, so two sites cover all six only if their incidence lists are disjoint. The only pairs never appearing together would give such a cover, and all fifteen pairs appear. Thus $\nu=1$ and $\tau=3$. The lift fits in $[0,36)$, outside the short-height regime at this source length.
+
+**Persistence at short relative height.** For any free $B\subset[0,n)$ the set $A+36B$ is free, and its full defect-13 family is the disjoint union of $|B|$ copies of that example. A nonconstant high triple has absolute defect at least one before scaling, while the low contribution has magnitude at most 22, giving absolute defect at least 14. Thus $\tau=3\nu=3|B|$ exactly. For maximum $B$ this source has at least $r_3(36n)/6$ points by subadditivity. Scaling the set and height by any odd integer preserves the supports. The height can therefore have large prime divisors, though the sites then collide modulo those divisors. This does not produce near-maxima at the B1 accuracy. [Check output](../erdos142-intersection/sharp.log).
+
+**A uniform replacement on long arithmetic lists.** Let $Y$ be any free source of size $t$ and $H$ an arithmetic progression of $M$ distinct positive odd heights. Put $K=6^{10}$ and discard at height $h$ all sites $a$ participating in any relation
+$$
+ D(a-b)=Jh,\quad b\in Y,\quad 1\le D\le K,\quad 1\le |J|\le20K.
+$$
+Call the discarded set $W_h$. Then
+$$
+ \sum_{h\in H}|W_h|\le 40K^2 t\,r_3(M).
+$$
+Indeed for fixed $a,D,J$ the admissible indices of the height progression are triple-free. A progression of indices gives a nonconstant progression of partners $b=a-Jh/D$ in $Y$. Sum over these choices. This also removes the repeated-site cases $D=1$, $|J|=1$.
+
+The rational-separation certificate below now applies to every intersecting subfamily remaining at every height, simultaneously for all later pair payments and preliminary deletions. No injective reduction is required. For the local cost in (259) take a maximum matching of size $v_h$ after this removal and all payments, with $e_h$ links as below. An upper bound before removal, including the cap, is
+$$
+ \min\left(s,|W_h|+3v_h-\left\lceil v_h^2/(v_h+2e_h)\right\rceil\right),
+$$
+with zero saving when $v_h=0$. If $s\asymp t/L$ and $Lr_3(M)/M=o(1)$ the total cost of removal is $o(Ms)$. At a shrinking target fraction $\theta$ one instead needs $Lr_3(M)/M=o(\theta)$ for this error estimate to suffice. This transfers the local saving to the lists at the stated cost, without proving that the remaining matching and link counts meet (259).
+
+### Two-site covers of intersecting arithmetic triples
+
+**Computer-assisted lemma.** A pairwise intersecting family of nonconstant three-term arithmetic progressions in the rationals or in a prime field of characteristic greater than 31 has a vertex cover of size at most two. Edges are unordered supports. The bound on the characteristic cannot simply be dropped. The [finite evidence](../erdos142-intersection/README.md) includes counterexamples at 5, 7, 11, 13, 17, 19, 29 and 31. This lemma concerns intersecting families only.
+
+**Reduction to the certificate.** Suppose no two vertices cover. Normalize an edge to $E=\{0,1,2\}$ by an affine map. There is a second edge $F$ meeting it in just one point $i$ since otherwise any two points of $E$ cover. Write $F=\{i,u,v\}$. Given any two distinct points $a,b$, the only possible completions are $2a-b,2b-a,(a+b)/2$. Thus $v$ has three choices as an affine function of $u$. A third edge $G$ avoids $i$ and contains one point each of $E-\{i\}$ and $F-\{i\}$ plus a completion. This gives $3\cdot3\cdot2\cdot2\cdot3=108$ seeds. Every edge meets the union of these three edges in at least two vertices, since they have no common vertex. Enumerate all completions of all pairs in the union. This includes edges with a new vertex outside the union.
+
+[certify.py](../erdos142-intersection/certify.py) represents the resulting coordinates by integer pairs $(a,b)$ for $(au+b)/8$. There are at most three successive halvings. Only equality patterns matter. For each seed the program tests generic distinct forms and each rational collision value of $u$ separately. It rejects degenerate seeds, keeps distinct triples meeting the seed edges and searches for an intersecting extension without a two-site cover. At each recursive step any prospective cover pair of the current family must be avoided by some next edge. Both vertices of every such pair are already in the current union since there is no common vertex. Branch on the first avoiding edge in a fixed enumeration, dropping earlier avoiding candidates and retaining only candidates meeting the added edge. A branch with no available avoiding edge fails. A family with no cover pair triggers an assertion. The [run](../erdos142-intersection/certificate.log) exhausted 9,684 valid seed specializations, including generic cases, without this assertion.
+
+**Transfer to primes.** For each seed include the point at infinity $(1,0)$ with the reduced homogeneous pairs representing the finite collision values. The largest coefficient difference is 192. Distinct collision values stay distinct modulo a prime exceeding 192 unless it divides a nonzero determinant of two reduced pairs. The certificate computes all such determinants, including those with infinity. None has a prime divisor larger than 113. For primes through 192 use [direct enumeration](../erdos142-intersection/primes.py) in the field. Reflection permits $i=0,1$ and the two remaining entries of $F$ are sorted. For each distinct pair consisting of the seed union and $F$, the program retries all eligible third edges on that union before the same extension search. The [output](../erdos142-intersection/primes.log) has no counterexample above 31.
+
+**At any odd height.** Consider a pairwise intersecting family of three-site supports of $x+z-2y=\pm h$ on integers. If the sites are injective modulo a prime $p>31$ dividing $h$, the lemma applies immediately. Even without injectivity, failure of a two-site cover forces a pair of distinct sites $a,b$ with
+$$
+ D(a-b)=Jh,\qquad 1\le D\le6^{10},\qquad 1\le |J|\le20\cdot6^{10}.
+$$
+Indeed take three seed edges as above without normalizing. For each of at most 15 pairs in their union of at most six vertices choose an edge avoiding it. Each added edge adds at most one vertex. This subfamily still has no cover pair and has at most 21 vertices. Choose one signed equation per edge, with coefficient matrix $M$. The rational kernel of $M$ has no vector with all coordinates distinct by the rational lemma. Hence some coordinate difference vanishes on the entire kernel (a finite union of proper linear subspaces cannot cover a rational vector space, by taking the product of their nonzero defining linear forms). This difference belongs to the row span. Express it in a basis of $r\le20$ rows, since constants lie in the kernel. Restrict to $r$ independent columns. By Cramer's rule and the row norm bound $\sqrt6$, the common positive denominator and absolute numerators are at most $6^{10}$. Evaluating on the actual coordinates gives the claimed relation, with $J\ne0$ by distinctness.
+
+**Saving on the local cost in (259).** Fix the paid pairs and discard their supports. Suppose only three-site supports remain. Take a maximum disjoint family of size $v$. For each matched edge collect the supports meeting that edge and no other matched edge. They intersect pairwise, since otherwise two could replace one. Call an index good when this local family admits a two-site cover. On the $b$ good indices put a graph by choosing one link between two matched indices for each support meeting at least two matched edges, retaining that link only if both indices are good. Let $e$ count distinct retained links. For any independent set of good indices replace each of their three payments by its two-site cover. Every support meeting several matched edges still meets a fully paid matched edge by its chosen link. Thus for $b>0$
+$$
+ \tau\le 3v-\left\lceil b^2/(b+2e)\right\rceil.
+$$
+The independent-set bound follows by taking vertices preceding all neighbors in a random ordering and applying Cauchy–Schwarz. On the injective prime lists above $b=v$. For arbitrary heights each bad local family contains a pair with the displayed rational separation. There is no claim that these witness pairs are distinct across indices. Dense links can reduce the guaranteed saving to one, and this does not prove (259).
+
+### Removing mandatory pairs before the odd-defect cut
+
+For triples take a free source $A$ after any preliminary deletions, a positive odd height $h$ with both rows fitting, and fixed paid pairs $P$. Let $F$ consist of the supports of $x,z,y\in A$ with $|x+z-2y|=h$ containing no paid pair. Write $L=\{x\in A:x+h\in A,\ \{x,x+h\}\notin P\}$, $R=L+h$, $U=A\setminus(L\cup R)$ and $d=|L|$. The two-site supports are exactly the unpaid distance-$h$ pairs. They form a matching because $A$ contains no triple of step $h$.
+
+**Orientation rule.** No three-site support lies wholly in $L$ or wholly in $R$. For signed defect $+h$, a matched endpoint cannot be upper, since shifting it down gives a progression in $A$. If the shifted endpoint equals the center, the other endpoint must already equal the center, excluded here. Moreover if a matched endpoint and the center are both lower, shifting both up gives a progression. Its moved endpoint differs from its moved center, so it is nonconstant. Reflection gives the assertions for $-h$. In fact an all-matched support has two lower endpoints and an upper center or the reverse.
+
+Let $F_U$ be the supports wholly in $U$. For $B=L,R$ define $G_B=\{e\cap U:e\in F,\ e\cap B=\varnothing\}$. No projected edge is empty by the rule. Then
+$$
+ d+\tau(F_U)\le \tau(F)\le d+\min(\tau(G_L),\tau(G_R)).
+$$
+The lower bound uses disjoint obligations. The upper deletes one whole side and then covers only unmatched sites. It applies directly to the local cost in (259) for this $P$.
+
+**Independent choices.** Fix a minimum cover $X$ of $F_U$ and discard every support meeting $X$. Connect the mandatory pairs whenever one surviving support meets both. In each connected component $J$, group the remaining mixed supports (meeting matched and unmatched sites) that use only lower matched sites or only upper matched sites. Write $a_J,b_J$ for the minimum cover costs of their unmatched projections respectively. Deleting a uniform side in each component hits every all-matched support and every support using both sides. Hence
+$$
+ \tau(F)\le d+|X|+\sum_J\min(a_J,b_J).
+$$
+The same bound holds after minimizing over all covers $X$ of $F_U$. In particular if each component has at most one nonempty group for some minimum $X$, the lower bound is attained. This construction permits a different orientation in every component and height. It does not show that the summed costs fall below the target.
+
+**Dense-bin consequence.** For a common $A,P$ and all positive odd heights up to $2q-3$ with $q\ge2$, each opposite-parity pair within one length-$q$ bin contributes once to a mandatory matching unless paid. Thus $|P|+\sum_h\tau(F_h)\ge\sum_i e_i o_i$ for the uncapped costs. With caps $s$ one still has $|P|+\sum_h\min(s,\tau(F_h))\ge\sum_h\min(s,d_h^{\rm full})$ where the full counts precede pair payments, since one paid pair removes at most one mandatory edge across this list. No parity balance is assumed, so the bound can vanish on a monochromatic source.
+
+[Exact enumeration](../erdos142-mandatory-pairs/test.py) · [Counts](../erdos142-mandatory-pairs/test.log). For every maximum through length 15, odd height at most the length, and either no paid pair or one paid source pair, 7,783 tests verified the two uniform-side bounds. The lower bound was strict 1,172 times and the upper strict 291 times. The largest uniform-side excess observed was one. This does not bound that excess in general.
+
+### Sparse blocks force cross-block progressions or pair costs
+
+Fix $k\ge3$. Divide $[0,m)$ into consecutive bins of length $q$ with the last possibly short, $4\le q\le m$. Put $R=r_k(\lceil m/q\rceil)$ and $g=r_k(m)$. Take any surviving sites after common deletions. Write $T$ for their number, $a_i$ for their bin counts and $B=\sum_i\binom{a_i}{2}$. Fix any set $P$ of paid pairs. Count by $U$ increasing site tuples in $k$ distinct bins whose bin indices form an arithmetic progression and which contain no paid pair. Every consecutive second difference in a tuple has magnitude at most $2(q-1)$. For a free source at least one is nonzero.
+
+For every $0\le p\le1$,
+$$
+ R\ge pT-p^2(B+|P|)-p^k U.
+$$
+Indeed sample sites independently with probability $p$. For every sampled same-bin pair, paid pair and unpaid tuple remove one member if still present. The survivors occupy different bins and their indices are free, proving the estimate by expectation. In particular if $T\ge 2R$, taking $p=2R/T$ yields
+$$
+ B+|P|+(2R/T)^{k-2}U\ge T^2/(4R).
+$$
+This is a lower bound on a shared payment, without any assumed factorization of the source.
+
+**Scale for genuine maxima.** Write $v=\lfloor q/2\rfloor$. Then $g\ge Rr_k(v)/2$. Indeed $qX+Y$ fits for maxima of lengths $\lfloor m/q\rfloor,v$, and the low second differences have magnitude below $q$, forcing both coordinates affine separately. Increasing the quotient length by one at most doubles its rank. Thus for $q\to\infty$, $T\ge c g$ with fixed $c>0$, and $\max_i a_i\le q^{1-\epsilon}$ for fixed $\epsilon>0$, the digit lower bound gives $T/R\ge q^{1-o(1)}$ and $B=o(T^2/R)$. Either $|P|\ge T^2/(16R)$ or $U\ge 2^{-k-1}T(T/R)^{k-1}$ for all sufficiently large $q$. In particular a positive fraction of a maximum cannot occupy sparse bins whose occupied indices are free. This excludes the high-digit example below at its bin length $Q$ even if the low patterns vary independently from bin to bin.
+
+**Odd defects with three distinct sites.** For triples instead match even to odd surviving sites disjointly inside each bin, using $a_i=\min(e_i,o_i)$ matched pairs there and $T=\sum a_i$. Use the same $B$ formula. Take as $U$ the number of unpaid triples in three bins in progression with odd defect $|x+z-2y|$. The displayed inequalities still hold. Sample the matched pairs as units. A paid pair between different units forbids their simultaneous selection, and payments within a unit are irrelevant. For any three retained units in bins in progression, choose the even left site, even middle site and odd right site. They have odd defect at most $2q-3$, and specify their three units uniquely. Hence the expected cost of deleting one unit for each sampled unpaid canonical triple is at most $p^3U$. This proves the assertion. These are actual mixed progressions in the doubled lift whenever both rows fit.
+
+With $T\ge2R$, any subsequent height-dependent deletions covering those odd triples must satisfy
+$$
+ \sum_{h\le 2q-3,\ h\ \mathrm{odd}} |Z_h|
+ \ge \frac{(T^2/(4R)-B-|P|)_+}{12R}.
+$$
+Indeed each fixed site at height $h$ belongs to at most $6T$ canonical triples. Choose its role, a unit for one specified other role and the sign. The last site is determined. Apply the sampling inequality to the canonical triples alone and divide their lower bound by $6T$. The resulting scale can be too small for (259), and parity mixing is an additional hypothesis. No bound for a single specified height follows.
+
+**Stronger payment bound with local deletions.** In either version let $Z$ count all additional site payments with multiplicity covering the unpaid tuples, and put $T'=(T-Z)_+$. Then
+$$
+ |P|\ge \frac{(T')^2}{2R}-\frac{T'}{2}-B.
+$$
+Keep exactly $T'$ units untouched by the local payments. Join units sharing a bin or a paid pair. An independent set has at most $R$ members, since a progression in its indices would give an untouched unpaid tuple. In a uniform random ordering, the units preceding every neighbor are independent and have expected count $\sum_v(1+\deg v)^{-1}\ge (T')^2/(T'+2B+2|P|)$ for $T'>0$. Rearranging proves the bound. In particular with sparse bins, $T\ge cg$ and $|P|=o(T^2/R)$ one needs $Z\ge(1-o(1))T$. This aggregate bound may still fall below the sum of the individual caps.
+
+### Almost complete phase matchings with no cycles
+
+The third sites alone do not force a positive fraction of path endpoints in the three-rounding test below. There exist margin-three sets of size $t$ for which every phase requires $(1/3-o(1))t$ deletions to remove rounded triples. All projected edges are forced and the union is acyclic. These examples can have size $m^{1-o(1)}$ in $[0,2m-2]$. This exponent does not ensure proximity to a genuine maximum at the accuracy needed for joining.
+
+**Construction.** Fix $n\ge2$. Starting with $W_0=0$, put
+$$
+ d_i=3W_{i-1}+3n+4,\qquad W_i=W_{i-1}+2d_i+3.
+$$
+Take all sums choosing one entry from $(0,d_i,2d_i+3)$ in each coordinate. The entries have residues $0,1,2$. The largest differing coordinate separates two sums by at least $d_i-W_{i-1}$. Thus all $3^n$ points are distinct with gaps at least three.
+
+In an ordered triple of sums each coordinate is constant, runs through the three entries in either direction (defect $+3$ in both cases), or has absolute defect at least $d_i$. The last assertion follows by writing the entries as digit times $d_i$ plus three on digit two. A nonzero digit defect of magnitude one has correction zero or of the same sign, and larger magnitudes lose at most six. If $i$ is the highest coordinate of this last kind, the lower coordinates contribute at most $2W_{i-1}$ in magnitude and the higher ones at most $3n$. Hence the total absolute defect is at least four, in fact at least $W_{i-1}+3i+4$ using $3(n-i)$ above. Otherwise a nonconstant triple has defect three times the number of varying coordinates. Thus margin three holds and the only defects of magnitude three or four are single-coordinate lines.
+
+**Cover bound.** Each line rounds to a progression in exactly the phase where its center has shifted residue zero. Its forced directed pair changes digit one to two, so the sum of digits increases strictly. Each phase has $n3^{n-2}$ lines by uniformity of the other digits modulo three. For a word $w$ with value $x$, the number of incident lines in phase $p$ equals the count of digit $(x+p+1)\bmod3$ in $w$. Each fixed digit count on uniform words has mean $n/3$ and variance $2n/9$. Thus the sum over all words of the positive excess of the incident count over $n/3$ is at most $3^n\sqrt{2n}$ by summing the three mean absolute deviation bounds. A cover of size $u$ must satisfy
+$$
+ n3^{n-2}\le nu/3+3^n\sqrt{2n},\qquad
+ u\ge 3^n(1/3-3\sqrt{2/n}).
+$$
+One residue class of size $3^{n-1}$ covers. Every cover of the projected graph covers these lines, so the bipartite matching theorem gives the same lower bound on matching size. Taking all three matchings produces only $O(3^n/\sqrt n)$ paths and no cycles.
+
+**Larger sources.** Let $W=W_n$, $Q=2W+5$, and add $Q B$ to this digit set for any ordinary triple-free $B$ in $[0,\lfloor m/Q\rfloor)$. A nonconstant high-coordinate triple has nonzero integer defect, even allowing repetitions, so its physical defect has magnitude at least $Q-2W=5$. The argument therefore applies separately in every copy, with phases permuted. Take $n=\lfloor\log\log m\rfloor$ and $B$ maximum. Since $W=O(n7^n)$ and $r_3(v)=v^{1-o(1)}$ by the digit bound, the total size is $m^{1-o(1)}$. However placing $\lfloor Q/3\rfloor$ as a potential low-digit length also gives
+$$
+ r_3(m)\ge |B|r_3(\lfloor Q/3\rfloor)
+$$
+by the same product argument. As $Q\asymp n7^n$, the ratio $3^n|B|/r_3(m)$ tends to zero. This explicitly separates the example from the near-maximum regime.
+
+[Construction check](../erdos142-paired-span/cube.py) · [Output](../erdos142-paired-span/cube.log). Dimensions two through seven were checked for spacing, margin, rounded lines and exact incidence counts.
+
+### Three simultaneous rounding tests for adjacent pairs
+
+Let $C$ be $t$ increasing integers of margin three (gaps and absolute triple defects at least three), normalized to start at zero and end at $M$. For $p=0,1,2$ put
+$$
+ f_p(x)=\lfloor(x+p)/3\rfloor,\qquad
+ R_p=r_3(1+f_p(M)),\qquad b_p=(t-R_p)_+.
+$$
+Count increasing triples in $C$ of absolute defect three with all residues distinct by $T_3$, and of absolute defect four with endpoints congruent modulo three by $T_4$. Then
+$$
+ T_3+T_4\ge\sum_p b_p.
+$$
+More precisely there is a selection of $\sum_p b_p$ distinct such triples, each represented by an ordered pair of its sites, forming disjoint directed paths and cycles on $C$ (including isolated vertices as paths). Every cycle has length divisible by three. The number of paths is $t-\sum_p b_p$.
+
+**Proof.** Each $f_p$ is injective. For $x<y<z$ set $d=x+z-2y$ and take residues of $x+p,y+p,z+p$ in $\{0,1,2\}$. The images form a progression exactly when the residue defect equals $d$. For $d=3$ the center must have residue zero and the ends one and two. This occurs in exactly one phase if the residues are distinct, and never otherwise. For $d=4$ the center must be zero and both ends two. Congruent ends suffice since $d\equiv1\pmod3$ forces the required offset from the center. For negative defects complement the residues by $r\mapsto2-r$. Larger magnitudes cannot occur in the rounded progression. In particular no triple is used twice.
+
+For every resulting progression choose arbitrarily one source pair directed from shifted residue zero to shifted residue two. Every vertex cover of this bipartite graph meets every rounded progression, so it costs at least $b_p$. The bipartite matching theorem gives $b_p$ disjoint edges, even if duplicate edges are merged. Choose one witnessing triple per edge. In the combined graph every residue is the tail class once and the head class once. Indegree and outdegree are at most one and each step decreases the original residue by one modulo three. This proves the decomposition and path count.
+
+**Consequence at the joining scale.** For $M\le2m-2$ put $R=r_3(\lfloor2m/3\rfloor+1)$. Each residue class has at least $(t-R)_+$ sites and at most $t-2(t-R)_+$ sites. At least $t-2(t-\sum_p b_p)$ sites have both incoming and outgoing edges. Consequently if $R\le(2/3+o(1))t$, the three classes each have size $(1/3+o(1))t$ and all but $o(t)$ sites have both incidences, for every choice of projections. This is conditional on the displayed rank comparison. It does not assert that comparison on B1 lengths. For a first strict improvement $M<3S_1(t)$, at least $\min(3,3S_1(t)-M)$ phases have $b_p\ge1$ since $M+p<3S_1(t)$ on those phases.
+
+[Finite check](../erdos142-paired-span/phases.py) · [Results](../erdos142-paired-span/phases.log). Across all normalized configurations of at least two points through span 24, the count rule and matching bounds passed for 387 configurations and 1,199 choices of phase and projection. Both residue qualifications matter. For example $(0,3,9)$ has defect three but contributes in no phase.
+
+### An exact test for two residues in a shortest-span counterexample
+
+For $t\ge2$, a margin-three configuration of span strictly below $3S_1(t)$ using at most two residues modulo three exists **if and only if** some shortest ordinary triple-free configuration $0=a_1<\cdots<a_t=S_1(t)$ has no directed path from $t$ to $1$ in the following graph.
+
+* For a unit gap put $i+1\to i$.
+* For $i<j<l$ with $a_i+a_l-2a_j=1$ put $i\to j$ and $l\to j$. For defect $-1$ reverse both arrows.
+
+**Proof.** Normalize the margin-three configuration to start at zero. With residues in $\{0,1\}$ rounding down after division by three gives a shorter ordinary free configuration. Indeed rounded values increase strictly and a rounded progression would give original defect at most two in magnitude. This contradicts minimality. With residues in $\{0,2\}$ use ceilings instead. The same argument works because the entries have form $3a_i-b_i$ with $b_i\in\{0,1\}$. The rounded span must equal $S_1(t)$ and the original span must be exactly $3S_1(t)-1$, so $b_1=0,b_t=1$.
+
+Conversely for any such shortest $a$, the unit gaps and unit defects retain margin three exactly when $b_u\le b_v$ on each arrow $u\to v$. For instance at defect $+1$ the inequality is $b_i+b_l\le2b_j$, equivalent for bits to both endpoint inequalities. Larger defects remain of magnitude at least four. Thus reachability forbids the required endpoint bits, and if the path is absent the indicator of the vertices reachable from $t$ works.
+
+**Further constraint from genuine minimality.** For any working bits, the integers $a_i-b_i$ are strictly increasing by the gap arrows and have span $S_1(t)-1$. They must contain a progression. Unit defects retain their sign and absolute value at least one, so some defect $+2$ has endpoint bits both one and center bit zero, or some defect $-2$ has the complementary bits. In particular every successor-closed set containing $t$ and omitting $1$ must realize one of these two obstructions.
+
+**Finite scope.** The [enumeration](../erdos142-paired-span/rigid.cpp) found the path on all shortest sources for $3\le t\le26$ ([counts](../erdos142-paired-span/rigid.log)). It uses the span search below with margin one and continues through all solutions at the first feasible span. Reflection reverses both vertex order and arrows, preserving the test. Counts include both orientations on equal outer gaps when distinct. The case $t=2$ follows directly. A [separate bit enumeration](../erdos142-paired-span/check_rigid.py) agreed on [2,162 configurations](../erdos142-paired-span/check_rigid.log) through span 16. The two-residue result does not extend the unrestricted span search beyond 20.
+
+### A persistent gap when midpoint signs are fixed
+
+In the adjacent-pair test below, fixing all midpoint signs changes the dilation question. For every $j\ge1$ there is a sign pattern on $5^j$ ordered points whose minimum integer spans with gaps and absolute defects at least $1$ and $3$ respectively are
+$$
+ 9(17^j-1)/16\quad\text{and}\quad 25(17^j-1)/16.
+$$
+Thus tripling the first minimum overshoots the second by a fixed proportion, even for arbitrarily many points.
+
+**Five points.** Use the signs of $0,1,4,6,9$. For odd margin $s\ge1$ the exact minimum is $8s+1$. Indeed for $0,b,c,d,e$ the signs and gap constraint give
+$$
+ b\ge s,\quad 2c\ge b+d+s,\quad e\ge2c+s,\quad 2d\ge b+e+s.
+$$
+Hence $e\ge b+d+2s\ge(3b+e+5s)/2$, so $e\ge8s$. Equality forces $b=s,d=5s,c=7s/2$, impossible for odd $s$. The witness
+$$
+ 0,\ s,\ (7s+1)/2,\ 5s+1,\ 8s+1
+$$
+has signed defects in lexicographic index order
+$((3s+1)/2,3s+1,6s+1,-2s,s,-2s-1,-s,2s,-s-1,(3s-1)/2)$.
+In particular the two witnesses at margins one and three have spans 9 and 25.
+
+**Iteration.** Start with a singleton. At each level use five consecutive copies of the preceding pattern. Triples from three distinct blocks have the five-point signs. For two points in an earlier block and one later require positive defect, and for one earlier and two later require negative defect. Fix the original margin $d_0\in\{1,3\}$ and let $W$ be the preceding minimum span. Every block has width at least $W$. Its five block starts must have gaps at least $2W+d_0$ by testing the first and last points of one block against the next start (use the ordinary gap for singletons). For positive cross-block signs take the two outer starts and the middle block's last point. For negative signs take the outer last points and the middle start. Thus every signed constraint on starts has margin at least $s=2W+d_0$. By the five-point calculation the total span is at least $8s+1+W$. Conversely use the displayed starts and five optimal blocks of width $W$. Within-block offsets change a defect by at most $2W$, and the start gaps ensure the required two-block signs with margin $d_0$. This attains $17W+8d_0+1$, proving the formulas by induction.
+
+**Limits of rounding.** Even allowing independent floor or ceiling at every point after division by three fails on $(0,7,11,18)$ with margin three. The two interior points must round to $2$ or $3$ and $3$ or $4$. A $3$ gives a midpoint of $0,6$, and $2,4$ give a triple with $0$. This rules out a coordinatewise proof.
+
+**Unrestricted comparison.** These patterns need not minimize span over all signs. Already $0,1,3,7,8$ has margin one and span eight. The [second exhaustive search](../erdos142-paired-span/search.cpp) finds $S_3(t)=3S_1(t)$ through $t=20$. It fixes both endpoints, reflects so the first gap is no larger than the last, and uses the smaller-size minimum span between each pair of chosen indices. Each placed pair excludes all third points violating the margin in any role. The first gap is at most half the span left after reserving the minimum width of the interior points. These prunings preserve a witness at the minimum. [Search output](../erdos142-paired-span/search.log) · [Rounding search](../erdos142-paired-span/rounding.py) · [Witness checks](../erdos142-paired-span/verify.py) · [Results](../erdos142-paired-span/verify.log). No asymptotic claim about unrestricted optimizers follows.
+
+### Joining by adjacent pairs from two ordered configurations
+
+For triples define $S_d(t)$ as the least span of $t$ increasing integers with all successive gaps and all absolute defects $|x_i+x_l-2x_j|$ for $i<j<l$ at least $d$. Thus $S_1(t)=a(t)-1$. The following three statements are equivalent.
+
+1. A triple-free subset of $[0,2m)$ consists of $t$ disjoint pairs of consecutive integers.
+2. $S_3(t)\le 2m-2$.
+3. There are increasing triple-free configurations $A,B$ of size $t$ in $[0,m)$ with identical defect signs on every ordered index triple $i<j<l$, no such triple having absolute defect one in both, and no successive gap equal to one in both.
+
+**Proof.** Write the pairs as $c_i+\{0,1\}$. Two starts at distance two give a progression, and distance one violates disjointness. With gaps at least three, a progression using two points from one pair is impossible, since its step would be one. For three different pairs the offsets contribute every integer in $[-2,2]$ to the defect. This proves the first equivalence by translating the least start to zero.
+
+Given the configurations in 3, add corresponding entries to get starts. Each gap is at least three and like-signed defects add in magnitude to at least three. Conversely split each start into $\lfloor c_i/2\rfloor$ and $\lceil c_i/2\rceil$. Both lists are strictly increasing in $[0,m)$, and their gaps sum to the original gaps. Each defect differs from half the original defect by at most one, hence is nonzero with the original sign. The two defects sum to the original, proving the remaining conditions. In particular one may impose $B_i-A_i\in\{0,1\}$ without loss of existence.
+
+**Quantitative use.** For two configurations with identical signs, mark all common unit triples and **all pairs of indices** at distance one in both configurations. Removing a hitting set of $u$ indices leaves a free construction of size $2(t-u)$ in $[0,2m)$. No new common unit pair can arise since distances of retained points do not change. Therefore any such hitting set costs at least $t-r_3(2m)/2$. With $g=r_3(m)$, finding configurations with $g-t+u=o(g/\log\log m)$ along the prescribed lengths below would suffice for the triple joining estimate there. For $A=B$ the conflicts reduce to those of the original height-one lift.
+
+**Finite check.** [Search](../erdos142-paired-span/spans.py) and [output](../erdos142-paired-span/spans.log) give $S_3(t)=3S_1(t)$ for $2\le t\le16$. The upper bound follows by dilation. For the lower search, normalize the first point to zero and test spans from $S_d(t-1)+d$ upward. After appending $x$, exclude future points below $x+d$ and within distance $d-1$ of any $2x-y$ for earlier $y$. This checks every triple when its final point is chosen. With $j$ points already fixed, the next candidate must leave span $S_d(t-j)$ for the tail including itself. These exhaustive bounds use only previously determined smaller sizes. The computation gives no general equality. For example $m=7$ admits starts $0,3,9,12$, while four identical-source pairs would require even starts with gaps at least four, forcing $0,4,8,12$ and a progression.
+
+### A shared budget for odd and even defects in triples
+
+Let $A\subset[0,m)$ be triple-free of size $t$. Take a nonempty set $H$ of distinct positive odd heights at most $w$. For $h\in H$ consider source triples $x,z,y\in A$ with $|x+z-2y|=h$ or $2h$ respectively, allowing repeated sites. Use one common set $P$ of unordered distinct source pairs. At height $h$ let $U_h,V_h$ cover the odd and even families respectively after ignoring supports containing a paid pair. These are full families without clipping. The odd family is exactly the mixed obstruction for $2A,2A+h$ by alternating parity.
+
+For each paid pair fix in turn its three roles (endpoints, or either site as center). Count possible third sites giving absolute defect in $H$ or $2H$ in that role. Let $D$ bound the total over roles per pair. Then
+$$
+ 2\sum_{h\in H}(|U_h|+|V_h|)+2D|P|\ge |H|(2t-r_3(m+w)).
+$$
+If pairs are used **only** to excuse even supports and $U_h$ covers every odd support, the coefficient $2D$ improves to $D$.
+
+**Proof.** A role and third site determine a unique height and defect type since $H$ and $2H$ are disjoint. Charge each paid odd triple to a witnessing pair and delete one source per such triple, in addition to $U_h\cup V_h$. The remaining set $B$ satisfies $B\cap(B+h)=\varnothing$ since a difference $h$ gives an odd defect with repeated site. In $B\cup(B+h)$ any mixed progression has source defect of absolute value $h$ or $2h$ by the second difference of its binary row labels. Only $2h$ remains. Its signed defect uniquely fixes the alternating labels, so a paid even triple with specified center and unordered endpoints yields at most one physical progression. Delete one physical site per such progression. The resulting free set has size at most $r_3(m+w)$. Each charged odd triple costs at most two physical sites and each even triple at most one. Sum over heights using the role count. This also proves the improved coefficient.
+
+If all heights are multiples of an odd $q$ and $A$ is injective modulo $q$, take $D=3$ since every role determines the missing residue. More generally take three times the largest column occupancy. For $t=r_3(m)$ and $r_3(w)=o(t)$, subadditivity gives $2t-r_3(m+w)\ge(1-o(1))t$. Thus if the full odd covers cost $o(|H|t)$ in total, even covers of total cost $o(|H|t)$ require $D|P|\ge(1-o(1))|H|t$. This rules out a simultaneous cheap payment at scale $|H|t/(DL)$ for $L\to\infty$. It gives no contradiction for the odd family alone in (259). The injectivity condition is optional and is not asserted for a general optimizer.
+
+### Intersections of competing residue covers
+
+Use $A,t,L$ as below and fix $C>0$. From the primes up to $\exp(CL)$ one can remove $O_{k,C}(L^{11})$ primes depending only on $A$ so that the following holds simultaneously for **every** height, preliminary deletion, shared pair payment $P$ and residual family $F$ of nonempty supports of size at most $k$ on $A$. Write $c=\tau(F)$ and let $c(q)$ count whole classes as below.
+
+If $q_1,\ldots,q_{k+1}$ are pairwise coprime products of at most $L$ distinct surviving primes each and $c(q_i)\le\alpha t$ for every $i$, then
+$$
+ c\le {k+1\choose2}t\big((\alpha+L^{-2})^2+L^{-2}\big).
+$$
+
+**Proof.** Write $e=L^{-2}$. Apply the single-law argument below to the uniform law on $A$, allowing products of up to $2L$ primes. Explicitly, for $u$ pairwise coprime products whose total variation errors exceed $e$, (88) gives $2ue^2\le O_{k,C}(1+L\sqrt u)$ while their product is at most the source length. The first $u$ past a sufficiently large constant times $L^{10}$ still has log product $O_C(L^{12})=o(\log m)$, so a maximal such collection uses $O_{k,C}(L^{11})$ prime factors. Remove them. This ensures error at most $e$ both for each $q_i$ and for $q_iq_j$ with $i\ne j$.
+
+Take minimizing covers $B_i$ in $A$. The selected fraction of all residues modulo $q_i$ is at most $\alpha+e$. By the Chinese remainder theorem and the product error, $|B_i\cap B_j|/t\le(\alpha+e)^2+e$. Every support hits all $k+1$ covers. Since it has at most $k$ sites, some site lies in two covers. Hence the union of pairwise intersections covers $F$, proving the bound.
+
+**Adaptive choices at the B1 scale.** Fix $s\asymp t/L$ and $K={k+1\choose2}((sL/t+1)^2+1)$. For each height and each $P$, either $c\le Kt/L^2$ or all products with $c(q)\le s$ meet a set of at most $kL$ primes. Indeed take the prime factors of a maximal pairwise coprime collection of cheap products. Modulus one cannot be cheap for a nonempty family when $s<t$. In particular at most $k$ single surviving primes are cheap at that height. The small hitting set may depend on both height and payment.
+
+For (259), consider a proposed payment $P$ and heights on which there are $k+1$ such alternatives for the **same residual family**. Replace the local choices on all those heights by the intersection covers. Their total cost is at most $Kt/L^2$ times their number, with $P$ unchanged. This saves a factor of order $L$ against the cap there. It does not establish that competing covers exist, and if the right side of (259) is much smaller than $|H|t/L^2$, even that cost can be too large.
+
+**Higher intersections.** For any fixed integer $a\ge2$ remove instead $O_{k,C,a}(L^{4a+3})$ primes by the same argument with error $L^{-a}$ and products of at most $aL$ primes. Given $k(a-1)+1$ pairwise coprime cheap alternatives at one height, each support has a site in at least $a$ covers. Taking the union of all $a$-fold intersections gives
+$$
+ c\le {k(a-1)+1\choose a}t\big((s/t+L^{-a})^a+L^{-a}\big)=O_{k,a}(t/L^a)
+$$
+for $s\le t/L$. Thus if $D\le L^d$ for fixed $d\ge0$, any fixed integer $a>d+1$ would suffice for (259) given these alternatives at every height with $P=\varnothing$ and $s\asymp t/L$, $s\le t/L$. The required existence remains unproved.
+
 ### Cost of residue covers after a fixed shared pair payment
 
 Use the divisible lengths below, $L=\log\log N$, a maximum source $A$ of size $t$ and any nonempty finite height list $H$. Fix the shared pair set $P$ and all preliminary deletions. Write $F_h$ for the residual support family on $A$ after discarding words paid by $P$. Every support is nonempty of size at most $k$. Let $c_h=\tau(F_h)$ and let $c_h(q)$ be the least number of sites of $A$ paid by a cover that selects whole residue classes modulo $q$ within $A$. This counts even inactive sites in selected classes. For fixed $b,C>0$ and $\eta=L^{-b}$ the following holds.
